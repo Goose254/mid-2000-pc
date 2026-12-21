@@ -63,6 +63,12 @@ test('les boutons de la barre des tâches rétrécissent au lieu de déborder', 
     await xp.run('notepad');
     await expect(xp.windows).toHaveCount(count);
   }
+  await xp.taskbar.click({ button: 'right', position: { x: 1000, y: 4 } });
+  await xp.menuItem('Propriétés').click();
+  await page.getByLabel('Grouper les boutons similaires').uncheck({ force: true });
+  await page.getByRole('button', { name: 'OK', exact: true }).click();
+  await expect(page.locator('[data-taskbar-button]')).toHaveCount(12);
+
   const last = (await page.locator('[data-taskbar-button]').last().boundingBox())!;
   const bar = (await xp.taskbar.boundingBox())!;
   expect(last.x + last.width).toBeLessThan(bar.width - 40);

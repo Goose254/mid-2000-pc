@@ -1,4 +1,5 @@
 import { TASKBAR_HEIGHT } from '../constants/layout';
+import { useTaskbarSettingsStore } from '../stores/taskbarSettingsStore';
 import type { WindowInfo } from '../types/window';
 import type { WindowGeometry } from './windowGeometry';
 
@@ -7,6 +8,12 @@ export interface WorkArea {
   height: number;
 }
 
+/** Liseré qui reste d'une barre des tâches masquée. */
+const HIDDEN_TASKBAR_HEIGHT = 3;
+
+const taskbarHeight = (): number =>
+  useTaskbarSettingsStore.getState().settings.autoHide ? HIDDEN_TASKBAR_HEIGHT : TASKBAR_HEIGHT;
+
 /**
  * Zone de travail du bureau : l'écran moins la barre des tâches. Sans DOM
  * (tests en environnement `node`), elle est infinie : rien n'est borné.
@@ -14,7 +21,7 @@ export interface WorkArea {
 export const getWorkArea = (): WorkArea =>
   typeof window === 'undefined'
     ? { width: Infinity, height: Infinity }
-    : { width: window.innerWidth, height: Math.max(0, window.innerHeight - TASKBAR_HEIGHT) };
+    : { width: window.innerWidth, height: Math.max(0, window.innerHeight - taskbarHeight()) };
 
 /** Rectangle réellement occupé à l'écran : une fenêtre agrandie remplit la zone de travail. */
 export const getWindowRect = (

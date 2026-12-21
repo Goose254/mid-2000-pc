@@ -14,17 +14,17 @@ $start-button-letter-spacing: 0.8px;
 $start-button-line-height: 27px;
 $start-button-text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
 
-$start-btn-default-left: url(../../../assets/start-button-default-background-left.png);
-$start-btn-default-right: url(../../../assets/start-button-default-background-right.png);
-$start-btn-default-center: url(../../../assets/start-button-default-background-center.png);
+$start-btn-default-left: var(--chrome-start-button-default-background-left, url(../../../assets/start-button-default-background-left.png));
+$start-btn-default-right: var(--chrome-start-button-default-background-right, url(../../../assets/start-button-default-background-right.png));
+$start-btn-default-center: var(--chrome-start-button-default-background-center, url(../../../assets/start-button-default-background-center.png));
 
-$start-btn-hover-left: url(../../../assets/start-button-hover-background-left.png);
-$start-btn-hover-right: url(../../../assets/start-button-hover-background-right.png);
-$start-btn-hover-center: url(../../../assets/start-button-hover-background-center.png);
+$start-btn-hover-left: var(--chrome-start-button-hover-background-left, url(../../../assets/start-button-hover-background-left.png));
+$start-btn-hover-right: var(--chrome-start-button-hover-background-right, url(../../../assets/start-button-hover-background-right.png));
+$start-btn-hover-center: var(--chrome-start-button-hover-background-center, url(../../../assets/start-button-hover-background-center.png));
 
-$start-btn-active-left: url(../../../assets/start-button-active-background-left.png);
-$start-btn-active-right: url(../../../assets/start-button-active-background-right.png);
-$start-btn-active-center: url(../../../assets/start-button-active-background-center.png);
+$start-btn-active-left: var(--chrome-start-button-active-background-left, url(../../../assets/start-button-active-background-left.png));
+$start-btn-active-right: var(--chrome-start-button-active-background-right, url(../../../assets/start-button-active-background-right.png));
+$start-btn-active-center: var(--chrome-start-button-active-background-center, url(../../../assets/start-button-active-background-center.png));
 
 $start-button-bg-position: left top, right top, left top;
 $start-button-bg-repeat: no-repeat, no-repeat;
@@ -62,7 +62,7 @@ $start-button-bg-size: contain, contain, calc(100% - 8px) 100%;
 }
 
 // Styles pour la Taskbar
-$taskbar-bg: url(../../../assets/taskbar-gradient.png);
+$taskbar-bg: var(--chrome-taskbar-gradient, url(../../../assets/taskbar-gradient.png));
 
 .taskbar {
   display: flex;
@@ -75,16 +75,107 @@ $taskbar-bg: url(../../../assets/taskbar-gradient.png);
   z-index: 10000;
 }
 
+// « Masquer automatiquement » : il en reste un liseré, que la souris fait remonter.
+.autoHide {
+  transform: translateY(calc(100% - 3px));
+  transition: transform 0.2s ease-out 0.3s;
+
+  &:hover,
+  &:focus-within {
+    transform: none;
+    transition-delay: 0s;
+  }
+}
+
+.quickLaunch {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+  height: $taskbar-height;
+  margin-left: 4px;
+  padding-right: 6px;
+  border-right: 1px solid rgba(0, 0, 0, 0.25);
+  box-shadow: 1px 0 rgba(255, 255, 255, 0.25);
+
+  button {
+    width: 22px;
+    height: 22px;
+    padding: 3px;
+    border-radius: 2px;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    &:active {
+      background: rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  img {
+    display: block;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.volume {
+  position: relative;
+  display: flex;
+
+  > button {
+    padding: 0;
+  }
+
+  img {
+    display: block;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.volumePopup {
+  position: absolute;
+  right: -20px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 72px;
+  padding: 8px 4px;
+  border: 1px solid #fff;
+  box-shadow: 0 0 0 1px #716f64, 2px 2px 3px 1px rgba(0, 0, 0, 0.4);
+  background: #ece9d8;
+  color: #000;
+  text-shadow: none;
+
+  input[type='range'] {
+    width: 24px;
+    height: 100px;
+    writing-mode: vertical-lr;
+    direction: rtl;
+  }
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
 // Styles pour la zone des outils de la Taskbar
 $taskbar-tools-height: $taskbar-height;
 $taskbar-tools-padding: 6px 14px;
-$taskbar-tools-color: white;
+$taskbar-tools-color: var(--taskbar-color, white);
 $taskbar-tools-font-family: Tahoma, 'Segoe UI', Verdana, sans-serif;
 $taskbar-tools-font-size: 11px;
-$taskbar-tools-text-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
+$taskbar-tools-text-shadow: var(--taskbar-shadow, 0 0 2px rgba(0, 0, 0, 0.4));
 
-$taskbar-tools-bg-left: url(../../../assets/taskbar-tools-background-left.png);
-$taskbar-tools-bg-center: url(../../../assets/taskbar-tools-background-center.png);
+$taskbar-tools-bg-left: var(--chrome-taskbar-tools-background-left, url(../../../assets/taskbar-tools-background-left.png));
+$taskbar-tools-bg-center: var(--chrome-taskbar-tools-background-center, url(../../../assets/taskbar-tools-background-center.png));
 
 $taskbar-window-buttons-margin-left: 8px;
 
