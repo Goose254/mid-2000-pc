@@ -4,7 +4,7 @@ import { openPath, OpenResult } from '@/apps/openPath';
 import { runControl } from '@/apps/controlCommand';
 import { findAppByCommand, parseExecutableName } from '@/apps/registry';
 import { isInstalled } from '@/common/stores/componentsStore';
-import type { NotepadLaunchArgs } from '@/apps/Notepad/main';
+import type { DocumentLaunchArgs } from '@/components/organisms/FileDialog/useFileDocument';
 import type { ExplorerLaunchArgs } from '@/apps/Explorer/locations';
 import { useAppsStore } from '@/common/stores/appsStore';
 
@@ -65,13 +65,13 @@ export const runCommand = (input: string): OpenResult => {
 
   const { launchApp } = useAppsStore.getState();
   const path = args === '' ? null : existingPath(args);
-  if (path && app.id === 'notepad.exe') {
-    void launchApp(app.id, { path } satisfies NotepadLaunchArgs);
+  if (path && app.opens) {
+    void launchApp(app.id, { path } satisfies DocumentLaunchArgs);
   } else if (path && app.id === 'explorer.exe') {
     // « explorer fichier.txt » ouvre le fichier, comme un double-clic.
     if (extensionOf(path) !== '') return openPath(path);
     void launchApp(app.id, { location: { kind: 'folder', path } } satisfies ExplorerLaunchArgs);
-  } else if (args !== '' && !args.startsWith('/') && (app.id === 'notepad.exe' || app.id === 'explorer.exe')) {
+  } else if (args !== '' && !args.startsWith('/') && (app.opens || app.id === 'explorer.exe')) {
     return 'missing';
   } else {
     void launchApp(app.id);

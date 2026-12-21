@@ -1,0 +1,148 @@
+{
+    "tool": {
+        "freeSelect": "Sélection libre",
+        "select": "Sélection",
+        "eraser": "Gomme/Gomme couleur",
+        "fill": "Remplissage",
+        "pickColor": "Pipette",
+        "magnifier": "Loupe",
+        "pencil": "Crayon",
+        "brush": "Pinceau",
+        "airbrush": "Aérographe",
+        "text": "Texte",
+        "line": "Ligne",
+        "curve": "Courbe",
+        "rectangle": "Rectangle",
+        "polygon": "Polygone",
+        "ellipse": "Ellipse",
+        "roundedRectangle": "Rectangle arrondi"
+    },
+    "hint": {
+        "freeSelect": "Sélectionne une partie de forme libre de l'image.",
+        "select": "Sélectionne une partie rectangulaire de l'image.",
+        "eraser": "Efface une partie de l'image.",
+        "fill": "Remplit une zone avec la couleur de dessin en cours.",
+        "pickColor": "Sélectionne une couleur dans l'image.",
+        "magnifier": "Change l'agrandissement.",
+        "pencil": "Dessine une ligne de forme libre d'un pixel de large.",
+        "brush": "Dessine avec un pinceau de la forme et de la taille sélectionnées.",
+        "airbrush": "Dessine avec un aérographe de la taille sélectionnée.",
+        "text": "Insère du texte dans l'image.",
+        "line": "Dessine une ligne droite de l'épaisseur sélectionnée.",
+        "curve": "Dessine une ligne courbe de l'épaisseur sélectionnée.",
+        "rectangle": "Dessine un rectangle avec le style de remplissage sélectionné.",
+        "polygon": "Dessine un polygone avec le style de remplissage sélectionné.",
+        "ellipse": "Dessine une ellipse avec le style de remplissage sélectionné.",
+        "roundedRectangle": "Dessine un rectangle arrondi avec le style de remplissage sélectionné."
+    },
+    "untitled": "Sans titre",
+    "unsaved": "Enregistrer les modifications apportées à {{name}} ?",
+    "unreadable": "{{path}}\nPaint ne peut pas lire ce fichier.\nCe n'est pas un fichier image valide, ou son format n'est pas pris en charge.",
+    "sheet": "Feuille de dessin",
+    "toolbox": "Boîte à outils",
+    "filter": {
+        "bitmap": "Image bitmap (*.bmp)",
+        "jpeg": "JPEG (*.jpg;*.jpeg)",
+        "gif": "GIF (*.gif)",
+        "png": "PNG (*.png)",
+        "images": "Tous les fichiers image"
+    },
+    "color": {
+        "palette": "Palette de couleurs",
+        "foreground": "Couleur de premier plan",
+        "background": "Couleur d'arrière-plan"
+    },
+    "option": {
+        "pixels_one": "{{count}} pixel",
+        "pixels_other": "{{count}} pixels",
+        "opaque": "Fond opaque",
+        "transparent": "Fond transparent",
+        "round": "Rond",
+        "square": "Carré",
+        "slash": "Oblique montant",
+        "backslash": "Oblique descendant",
+        "outline": "Contour",
+        "both": "Contour et remplissage",
+        "fill": "Remplissage"
+    },
+    "attributes": {
+        "title": "Attributs",
+        "width": "Largeur :",
+        "height": "Hauteur :",
+        "unit": "pixels"
+    },
+    "flip": {
+        "title": "Retourner et faire pivoter",
+        "legend": "Retourner ou faire pivoter",
+        "flipHorizontal": "Retourner horizontalement",
+        "flipVertical": "Retourner verticalement",
+        "rotate": "Faire pivoter d'un angle de :",
+        "rotate90": "90°",
+        "rotate180": "180°",
+        "rotate270": "270°"
+    },
+    "stretch": {
+        "title": "Étirer et incliner",
+        "stretch": "Étirer",
+        "skew": "Incliner",
+        "horizontal": "Horizontal :",
+        "vertical": "Vertical :",
+        "degrees": "degrés"
+    },
+    "zoom": {
+        "title": "Zoom personnalisé",
+        "current": "Zoom actuel : {{value}} %",
+        "legend": "Zoom"
+    },
+    "menu": {
+        "file": {
+            "label": "Fichier",
+            "new": "Nouveau",
+            "open": "Ouvrir...",
+            "save": "Enregistrer",
+            "saveAs": "Enregistrer sous...",
+            "scan": "À partir d'un scanneur ou d'un appareil photo...",
+            "print": "Imprimer...",
+            "wallpaperTiled": "Papier peint par défaut (mosaïque)",
+            "wallpaperCentered": "Papier peint par défaut (centré)",
+            "exit": "Quitter"
+        },
+        "edit": {
+            "label": "Edition",
+            "undo": "Annuler",
+            "redo": "Répéter",
+            "cut": "Couper",
+            "copy": "Copier",
+            "paste": "Coller",
+            "clearSelection": "Effacer la sélection",
+            "deleteKey": "Suppr",
+            "selectAll": "Sélectionner tout"
+        },
+        "view": {
+            "label": "Affichage",
+            "statusBar": "Barre d'état",
+            "zoom": "Zoom",
+            "normal": "Taille normale",
+            "large": "Grande taille",
+            "custom": "Personnalisé...",
+            "grid": "Afficher la grille"
+        },
+        "image": {
+            "label": "Image",
+            "flip": "Retourner/Faire pivoter...",
+            "stretch": "Étirer/Incliner...",
+            "invert": "Inverser les couleurs",
+            "attributes": "Attributs...",
+            "clear": "Effacer l'image",
+            "opaque": "Dessin opaque"
+        },
+        "colors": {
+            "label": "Couleurs",
+            "edit": "Modifier les couleurs..."
+        },
+        "help": {
+            "topics": "Rubriques d'aide",
+            "about": "À propos de Paint"
+        }
+    }
+}

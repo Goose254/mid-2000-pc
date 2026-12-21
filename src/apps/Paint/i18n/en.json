@@ -1,0 +1,148 @@
+{
+    "tool": {
+        "freeSelect": "Free-Form Select",
+        "select": "Select",
+        "eraser": "Eraser/Color Eraser",
+        "fill": "Fill With Color",
+        "pickColor": "Pick Color",
+        "magnifier": "Magnifier",
+        "pencil": "Pencil",
+        "brush": "Brush",
+        "airbrush": "Airbrush",
+        "text": "Text",
+        "line": "Line",
+        "curve": "Curve",
+        "rectangle": "Rectangle",
+        "polygon": "Polygon",
+        "ellipse": "Ellipse",
+        "roundedRectangle": "Rounded Rectangle"
+    },
+    "hint": {
+        "freeSelect": "Selects a free-form part of the picture to move, copy, or edit.",
+        "select": "Selects a rectangular part of the picture to move, copy, or edit.",
+        "eraser": "Erases a portion of the picture, using the selected eraser shape.",
+        "fill": "Fills an area with the current drawing color.",
+        "pickColor": "Picks up a color from the picture for drawing.",
+        "magnifier": "Changes the magnification.",
+        "pencil": "Draws a free-form line one pixel wide.",
+        "brush": "Draws using a brush with the selected shape and size.",
+        "airbrush": "Draws using an airbrush of the selected size.",
+        "text": "Inserts text into the picture.",
+        "line": "Draws a straight line with the selected line width.",
+        "curve": "Draws a curved line with the selected line width.",
+        "rectangle": "Draws a rectangle with the selected fill style.",
+        "polygon": "Draws a polygon with the selected fill style.",
+        "ellipse": "Draws an ellipse with the selected fill style.",
+        "roundedRectangle": "Draws a rounded rectangle with the selected fill style."
+    },
+    "untitled": "untitled",
+    "unsaved": "Save changes to {{name}}?",
+    "unreadable": "{{path}}\nPaint cannot read this file.\nThis is not a valid picture file, or its format is not currently supported.",
+    "sheet": "Drawing area",
+    "toolbox": "Tool Box",
+    "filter": {
+        "bitmap": "Bitmap (*.bmp)",
+        "jpeg": "JPEG (*.jpg;*.jpeg)",
+        "gif": "GIF (*.gif)",
+        "png": "PNG (*.png)",
+        "images": "All Picture Files"
+    },
+    "color": {
+        "palette": "Color Box",
+        "foreground": "Foreground color",
+        "background": "Background color"
+    },
+    "option": {
+        "pixels_one": "{{count}} pixel",
+        "pixels_other": "{{count}} pixels",
+        "opaque": "Opaque background",
+        "transparent": "Transparent background",
+        "round": "Round",
+        "square": "Square",
+        "slash": "Slash",
+        "backslash": "Backslash",
+        "outline": "Outline",
+        "both": "Outline and fill",
+        "fill": "Fill only"
+    },
+    "attributes": {
+        "title": "Attributes",
+        "width": "Width:",
+        "height": "Height:",
+        "unit": "pixels"
+    },
+    "flip": {
+        "title": "Flip and Rotate",
+        "legend": "Flip or rotate",
+        "flipHorizontal": "Flip horizontal",
+        "flipVertical": "Flip vertical",
+        "rotate": "Rotate by angle:",
+        "rotate90": "90°",
+        "rotate180": "180°",
+        "rotate270": "270°"
+    },
+    "stretch": {
+        "title": "Stretch and Skew",
+        "stretch": "Stretch",
+        "skew": "Skew",
+        "horizontal": "Horizontal:",
+        "vertical": "Vertical:",
+        "degrees": "degrees"
+    },
+    "zoom": {
+        "title": "Custom Zoom",
+        "current": "Current zoom: {{value}}%",
+        "legend": "Zoom to"
+    },
+    "menu": {
+        "file": {
+            "label": "File",
+            "new": "New",
+            "open": "Open...",
+            "save": "Save",
+            "saveAs": "Save As...",
+            "scan": "From Scanner or Camera...",
+            "print": "Print...",
+            "wallpaperTiled": "Set As Background (Tiled)",
+            "wallpaperCentered": "Set As Background (Centered)",
+            "exit": "Exit"
+        },
+        "edit": {
+            "label": "Edit",
+            "undo": "Undo",
+            "redo": "Repeat",
+            "cut": "Cut",
+            "copy": "Copy",
+            "paste": "Paste",
+            "clearSelection": "Clear Selection",
+            "deleteKey": "Del",
+            "selectAll": "Select All"
+        },
+        "view": {
+            "label": "View",
+            "statusBar": "Status Bar",
+            "zoom": "Zoom",
+            "normal": "Normal Size",
+            "large": "Large Size",
+            "custom": "Custom...",
+            "grid": "Show Grid"
+        },
+        "image": {
+            "label": "Image",
+            "flip": "Flip/Rotate...",
+            "stretch": "Stretch/Skew...",
+            "invert": "Invert Colors",
+            "attributes": "Attributes...",
+            "clear": "Clear Image",
+            "opaque": "Draw Opaque"
+        },
+        "colors": {
+            "label": "Colors",
+            "edit": "Edit Colors..."
+        },
+        "help": {
+            "topics": "Help Topics",
+            "about": "About Paint"
+        }
+    }
+}

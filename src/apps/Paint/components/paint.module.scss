@@ -1,0 +1,366 @@
+// Paint de Windows XP : boîte à outils à gauche, feuille sur fond gris, palette en bas.
+
+.paint {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #ece9d8;
+  outline: none;
+  font-family: Tahoma, 'Segoe UI', Verdana, sans-serif;
+  font-size: 11px;
+}
+
+.workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.toolbox {
+  flex-shrink: 0;
+  width: 56px;
+  padding: 4px 3px;
+  box-sizing: border-box;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: 25px 25px;
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    border: 1px solid;
+    border-color: #fff #716f64 #716f64 #fff;
+    background: #ece9d8;
+
+    &.activeTool {
+      border-color: #716f64 #fff #fff #716f64;
+      background: #f8f7f0;
+    }
+  }
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  width: 42px;
+  height: 68px;
+  margin: 5px auto 0;
+  border: 1px solid;
+  border-color: #716f64 #fff #fff #716f64;
+  box-sizing: border-box;
+
+  &.brushes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    place-items: center;
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 12px;
+    min-height: 12px;
+    padding: 1px;
+    border: 0;
+    background: none;
+    color: #000;
+    font-size: 9px;
+
+    &.activeOption {
+      background: var(--selection, #316ac5);
+      color: #fff;
+      fill: #fff;
+
+      path {
+        stroke: #fff;
+      }
+    }
+  }
+}
+
+.opaqueSample,
+.transparentSample {
+  width: 28px;
+  height: 18px;
+  border: 1px solid #000;
+  background: #fff radial-gradient(circle at 50% 50%, #d02020 5px, transparent 5.5px);
+}
+
+.transparentSample {
+  background-color: transparent;
+}
+
+.spraySample {
+  border-radius: 50%;
+  background: radial-gradient(currentColor 0.6px, transparent 1px) 0 0 / 3px 3px;
+}
+
+.shapeSample {
+  width: 28px;
+  height: 11px;
+  border: 1px solid currentColor;
+  box-sizing: border-box;
+
+  &.both {
+    background: #808080;
+  }
+
+  &.fill {
+    border-color: #808080;
+    background: #808080;
+  }
+}
+
+.desk {
+  flex: 1;
+  min-width: 0;
+  padding: 3px;
+  overflow: auto;
+  border: 1px solid;
+  border-color: #716f64 #fff #fff #716f64;
+  background: #808080;
+}
+
+.sheet {
+  position: relative;
+  margin: 0 8px 8px 0;
+}
+
+.drawing {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: crosshair;
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+}
+
+.cursor-magnifier {
+  cursor: zoom-in;
+}
+
+.cursor-text {
+  cursor: text;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(90deg, #808080 1px, transparent 1px), linear-gradient(#808080 1px, transparent 1px);
+  pointer-events: none;
+}
+
+.selection {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px dashed #000;
+  outline: 1px dashed #fff;
+  outline-offset: -1px;
+  cursor: url(../../../assets/cursors/move.cur), move;
+}
+
+.textBox {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 0 2px;
+  border: 1px dashed #000;
+  border-radius: 0;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  line-height: 1.25;
+}
+
+.resizing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 1px dotted #000;
+  pointer-events: none;
+}
+
+.handle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #0a246a;
+  touch-action: none;
+
+  // Plus facile à saisir que les 5 pixels visibles.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+  }
+
+  &.right {
+    top: calc(50% - 2px);
+    left: calc(100% + 1px);
+    cursor: url(../../../assets/cursors/ew-resize.cur), ew-resize;
+  }
+
+  &.bottom {
+    top: calc(100% + 1px);
+    left: calc(50% - 2px);
+    cursor: url(../../../assets/cursors/ns-resize.cur), ns-resize;
+  }
+
+  &.corner {
+    top: calc(100% + 1px);
+    left: calc(100% + 1px);
+    cursor: url(../../../assets/cursors/nwse-resize.cur), nwse-resize;
+  }
+}
+
+.colorBox {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+  padding: 6px 4px;
+}
+
+.currentColors {
+  position: relative;
+  flex-shrink: 0;
+  width: 30px;
+  height: 32px;
+  border: 1px solid;
+  border-color: #716f64 #fff #fff #716f64;
+  background: #f5f4ea;
+  box-sizing: border-box;
+
+  span {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 1px solid;
+    border-color: #fff #716f64 #716f64 #fff;
+    box-sizing: border-box;
+  }
+
+  span:first-child {
+    right: 3px;
+    bottom: 3px;
+  }
+
+  span:last-child {
+    top: 3px;
+    left: 3px;
+  }
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(14, 16px);
+
+  button {
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: 1px solid;
+    border-color: #716f64 #fff #fff #716f64;
+  }
+}
+
+.colorPicker {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.statusBar {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+  height: 21px;
+  padding: 1px;
+  box-sizing: border-box;
+  border-top: 1px solid #fff;
+
+  span {
+    flex: 0 0 100px;
+    padding: 2px 6px;
+    border: 1px solid;
+    border-color: #aca899 #fff #fff #aca899;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-sizing: border-box;
+  }
+
+  span:first-child {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.dialog {
+  display: flex;
+  gap: 12px;
+
+  fieldset {
+    margin: 0 0 8px;
+    padding: 6px 10px 8px;
+    border: 1px solid #d0d0bf;
+    border-radius: 4px;
+  }
+
+  legend {
+    color: #0046d5;
+  }
+
+  p {
+    margin: 0 0 8px;
+  }
+}
+
+.dialogFields {
+  min-width: 190px;
+
+  > fieldset > label,
+  > label {
+    display: flex;
+    margin: 5px 0;
+  }
+}
+
+.dialogButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.angles {
+  margin-left: 22px;
+}
+
+.dialogFields .numberField {
+  display: grid;
+  grid-template-columns: 80px 60px 1fr;
+  align-items: center;
+  gap: 8px;
+}
