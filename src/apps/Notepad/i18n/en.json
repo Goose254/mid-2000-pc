@@ -76,9 +76,5 @@
         "bold": "Bold",
         "boldItalic": "Bold Italic",
         "sample": "Sample"
-    },
-    "about": {
-        "title": "About Notepad",
-        "text": "Notepad\nA recreation of the Windows XP Notepad\nmid-2000-pc — a tribute, with no original code"
     }
 }

@@ -60,7 +60,11 @@ export const MenuBar: React.FC = () => {
           />
           <MenuItem label={t('menu.file.delete')} disabled={!canCut && !(isTrash && hasSelection)} onClick={() => explorer.deleteSelection()} />
           <MenuItem label={t('menu.file.rename')} disabled={!single?.editable} onClick={() => single && explorer.beginRename(single.key)} />
-          <MenuItem label={t('menu.file.properties')} onClick={() => setDialog({ kind: 'properties', item: single })} />
+          <MenuItem
+            label={t('menu.file.properties')}
+            disabled={state.location.kind === 'control'}
+            onClick={() => explorer.showProperties(single)}
+          />
           <MenuSeparator />
           <MenuItem label={t('menu.file.close')} onClick={() => useWindowsStore.getState().requestCloseWindow(explorer.windowId)} />
         </FloatingMenu>

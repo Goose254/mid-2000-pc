@@ -65,6 +65,13 @@ export class XpDesktop {
     await this.page.keyboard.press('Enter');
   }
 
+  /** Menu Démarrer > Fermer la session, puis la confirmation. */
+  async logOff(): Promise<void> {
+    await this.startButton.click();
+    await this.page.getByRole('button', { name: 'Fermer la session' }).click();
+    await this.dialog('Fermer la session Windows').getByRole('button', { name: 'Fermer la session' }).click();
+  }
+
   /** Boutons de la barre de titre, de gauche à droite. */
   async minimize(window: Locator): Promise<void> {
     await this.titleBar(window).locator('button').first().click();

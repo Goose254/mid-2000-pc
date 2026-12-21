@@ -34,6 +34,8 @@ const ItemMenu: React.FC<{ item: ExplorerItem }> = ({ item }) => {
   const { t } = useTranslation('Explorer');
   const { openSelection, navigate, setClipboard, sendTo, deleteSelection, beginRename, setDialog, currentFolderPath } =
     useExplorer();
+  if (item.kind === 'applet') return <MenuItem label={t('menu.file.open')} primary onClick={openSelection} />;
+
   const { navigateTo } = item;
   const isDrive = item.kind === 'drive';
   const args: ExplorerLaunchArgs = { location: navigateTo ?? undefined, showTree: true };
@@ -77,7 +79,7 @@ const ItemMenu: React.FC<{ item: ExplorerItem }> = ({ item }) => {
 const BackgroundMenu: React.FC = () => {
   const { t } = useTranslation('Explorer');
   const { t: tTrash } = useTranslation('common', { keyPrefix: 'explorer.recycleBin' });
-  const { state, clipboard, currentFolderPath, refresh, paste, pasteShortcut, undoKind, undo, trashCount, emptyTrash, setDialog } =
+  const { state, clipboard, currentFolderPath, refresh, paste, pasteShortcut, undoKind, undo, trashCount, emptyTrash, showProperties } =
     useExplorer();
   const canPaste = clipboard !== null && currentFolderPath !== null;
   return (
@@ -103,7 +105,11 @@ const BackgroundMenu: React.FC = () => {
         </>
       )}
       <MenuSeparator />
-      <MenuItem label={t('menu.file.properties')} onClick={() => setDialog({ kind: 'properties', item: null })} />
+      <MenuItem
+        label={t('menu.file.properties')}
+        disabled={state.location.kind === 'control'}
+        onClick={() => showProperties(null)}
+      />
     </>
   );
 };

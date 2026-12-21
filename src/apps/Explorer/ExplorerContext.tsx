@@ -16,6 +16,7 @@ import {
   createEntry,
   createShortcuts,
   deleteQuestion,
+  emptyRecycleBin,
   fsErrorMessage,
   pasteFiles,
   renameEntry,
@@ -28,9 +29,12 @@ import { FileClipboard, useFileClipboardStore } from '@/common/stores/fileClipbo
 import { useFolderOptionsStore } from '@/common/stores/folderOptionsStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 
-import { driveToItem, entryToItem, ExplorerGroup, ExplorerItem, groupItems, sortItems, trashToItem } from './items';
+import { playSound } from '@/common/sound/playSound';
+import { APPLETS } from './controlPanel';
+import { appletToItem, driveToItem, entryToItem, ExplorerGroup, ExplorerItem, groupItems, sortItems, trashToItem } from './items';
 import {
   COMPUTER,
+  CONTROL_PANEL,
   folderLocation,
   Location,
   locationIcon,
@@ -59,6 +63,9 @@ const readItems = (location: Location, showHidden: boolean): ExplorerItem[] => {
       ];
     case 'trash':
       return fs.trash.map(trashToItem);
+    case 'control':
+      // Les catégories ont leur propre vue (`CategoryView`).
+      return useFolderOptionsStore.getState().options.classicControlPanel ? APPLETS.map(appletToItem) : [];
     case 'folder':
       if (!fs.exists(location.path)) return [];
       return fs
@@ -146,7 +153,10 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({
 
   // --- Navigation ------------------------------------------------------------
 
-  const navigate = (target: Location) => dispatch({ type: 'navigate', location: target });
+  const navigate = (target: Location) => {
+    playSound('navigate');
+    dispatch({ type: 'navigate', location: target });
+  };
 
   const openFile = (path: string) => {
     const result = openPath(path);
@@ -156,6 +166,10 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({
   const open = (item: ExplorerItem) => {
     if (item.notReady) {
       showError(item.label, t('message.notReady'));
+    } else if (item.action === 'folderOptions') {
+      setDialog({ kind: 'folderOptions' });
+    } else if (item.action) {
+      item.action();
     } else if (item.navigateTo) {
       if (options.ownWindow) {
         const args: ExplorerLaunchArgs = { location: item.navigateTo };
@@ -171,7 +185,7 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({
   const navigatePath = (input: string) => {
     const typed = input.trim();
     if (typed === '') return;
-    const known = [COMPUTER, TRASH, ...Object.values(SPECIAL_PATHS).map(folderLocation)].find(
+    const known = [COMPUTER, TRASH, CONTROL_PANEL, ...Object.values(SPECIAL_PATHS).map(folderLocation)].find(
       (place) => locationTitle(place).toLowerCase() === typed.toLowerCase()
     );
     const stat = known ? null : (() => {
@@ -304,7 +318,7 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({
 
   const emptyTrash = () => {
     const names = trash.map((item) => item.node.name);
-    if (names.length > 0) confirmPermanentDeletion(names, useFsStore.getState().emptyTrash);
+    if (names.length > 0) confirmPermanentDeletion(names, emptyRecycleBin);
   };
 
   const value: ExplorerContextValue = {
@@ -355,6 +369,10 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({
     emptyTrash,
     dialog,
     setDialog,
+    showProperties: (item) => {
+      if (item === null && location.kind === 'computer') void useAppsStore.getState().launchApp('sysdm.cpl');
+      else setDialog({ kind: 'properties', item });
+    },
     message,
     setMessage,
     contextMenu,

@@ -7,7 +7,7 @@ import { Button } from '@/components/atoms/Button/Button';
 import { Input } from '@/components/atoms/Input/Input';
 import { WindowToolbar } from '@/components/atoms/WindowToolbar/WindowToolbar';
 
-import { COMPUTER, folderLocation, locationIcon, locationTitle, SPECIAL_PATHS, TRASH } from '../model';
+import { COMPUTER, CONTROL_PANEL, folderLocation, locationIcon, locationTitle, SPECIAL_PATHS, TRASH } from '../model';
 import { useExplorer } from '../useExplorer';
 
 /** Emplacements proposés dans la liste déroulante. */
@@ -16,6 +16,7 @@ const PLACES = [
   folderLocation(SPECIAL_PATHS.myDocuments),
   COMPUTER,
   folderLocation(ROOT_PATH),
+  CONTROL_PANEL,
   folderLocation(SPECIAL_PATHS.sharedDocuments),
   TRASH,
 ];

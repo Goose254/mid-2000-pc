@@ -12,6 +12,7 @@ import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { WindowToolbar } from '@/components/atoms/WindowToolbar/WindowToolbar';
 import { WindowToolbarMenuButton } from '@/components/atoms/WindowToolbarMenuButton/WindowToolbarMenuButton';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
+import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { FileDialog, FileFilter } from '@/components/organisms/FileDialog/FileDialog';
 import { DEFAULT_FONT, fontStyle, NotepadFont } from '../font';
@@ -19,6 +20,7 @@ import { caretPosition, findNext, lineStart, replaceAll, SearchOptions } from '.
 import { FontDialog } from './FontDialog';
 import { GoToDialog } from './GoToDialog';
 import { SearchDialog } from './SearchDialog';
+import NotepadIcon from '@/assets/windows-icons/file-text-32.png';
 
 interface NotepadProps {
   windowId: string;
@@ -456,13 +458,12 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
         />
       )}
       {dialog?.kind === 'about' && (
-        <MessageBox
+        <AboutDialog
           windowId={windowId}
-          title={t('about.title')}
-          icon="info"
-          message={t('about.text')}
-          confirmLabel={tCommon('dialog.ok')}
-          onConfirm={closeDialog}
+          title={t('menu.help.about')}
+          program={tCommon('apps.notepad')}
+          icon={NotepadIcon}
+          onClose={closeDialog}
         />
       )}
       {message && (

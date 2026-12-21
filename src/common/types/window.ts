@@ -18,6 +18,8 @@ export interface WindowInfo {
   fixedSize?: boolean;
   /** « Toujours visible » : reste au-dessus des fenêtres ordinaires. */
   alwaysOnTop?: boolean;
+  /** Bouton dans la barre des tâches même sans pouvoir être réduite (feuille de propriétés). */
+  taskbarButton?: boolean;
   /** Réduite, la fenêtre n'a pas de bouton dans la barre des tâches. */
   hideWhenMinimized?: boolean;
   /**

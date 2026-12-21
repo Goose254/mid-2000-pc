@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import type { ScreensaverId } from './displayStore';
 import { useWindowsStore } from './windowsStore';
 
 /**
@@ -17,6 +18,16 @@ export interface SystemState {
   sessionRequest: SessionRequest;
   /** Nom du processus fatal ayant déclenché l'écran bleu (null si aucun). */
   bsodProcessName: string | null;
+  /** Écran de veille montré en plein écran par « Aperçu ». */
+  screensaverPreview: ScreensaverId | null;
+  /** L'écran d'accueil couvre la session, qui reste ouverte derrière. */
+  isLocked: boolean;
+  /** L'ordinateur est en veille : écran noir jusqu'à la première action. */
+  isStandby: boolean;
+  previewScreensaver: (id: ScreensaverId | null) => void;
+  lock: () => void;
+  unlock: () => void;
+  setStandby: (isStandby: boolean) => void;
   /** Ferme la session courante et revient à l'écran de logon. */
   requestLogoff: () => void;
   /** Éteint l'ordinateur (écran d'extinction). */
@@ -44,6 +55,13 @@ const afterConfirmation = (request: () => void): void =>
 export const useSystemStore = create<SystemState>((set) => ({
   sessionRequest: null,
   bsodProcessName: null,
+  screensaverPreview: null,
+  isLocked: false,
+  isStandby: false,
+  previewScreensaver: (screensaverPreview) => set({ screensaverPreview }),
+  lock: () => set({ isLocked: true }),
+  unlock: () => set({ isLocked: false }),
+  setStandby: (isStandby) => set({ isStandby }),
   requestLogoff: () => afterConfirmation(() => set({ sessionRequest: 'logoff' })),
   requestShutdown: () => afterConfirmation(() => set({ sessionRequest: 'shutdown' })),
   requestRestart: () => afterConfirmation(() => set({ sessionRequest: 'restart' })),

@@ -1,0 +1,118 @@
+.view {
+  flex: 1;
+  min-width: 0;
+  padding: 18px 24px;
+  background: linear-gradient(180deg, var(--explorer-pane-bottom, #6375d6), var(--explorer-pane-top, #7a99dd));
+  color: #fff;
+  overflow-y: auto;
+
+  h3 {
+    margin: 18px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    font-size: 13px;
+  }
+
+  button {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+
+    &:hover:not(:disabled) {
+      text-decoration: underline;
+    }
+
+    &:not(:disabled) {
+      cursor: url(../../../assets/cursors/pointer.cur), pointer;
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      filter: grayscale(1);
+    }
+  }
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  font: bold 20px 'Trebuchet MS', 'Franklin Gothic', sans-serif;
+
+  img {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.categories {
+  display: grid;
+  // Dix catégories sur deux colonnes, remplies de haut en bas.
+  grid-template-rows: repeat(5, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 14px 20px;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+
+  img {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+}
+
+.tasks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 4px 0;
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+
+    &::before {
+      content: '';
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      border-radius: 2px;
+      background: linear-gradient(135deg, #8fd486, #1b701e);
+      clip-path: polygon(0 28%, 50% 28%, 50% 0, 100% 50%, 50% 100%, 50% 72%, 0 72%);
+    }
+  }
+}
+
+.applets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 170px;
+  }
+
+  img {
+    width: 32px;
+    height: 32px;
+  }
+}

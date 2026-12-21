@@ -3,6 +3,8 @@ import i18n from 'i18next';
 import { useFsStore } from '@/common/fs';
 import {
   COMPUTER,
+  CONTROL_PANEL,
+  ControlPanelIcon,
   DesktopFolderIcon,
   driveLabel,
   folderDisplayName,
@@ -82,6 +84,7 @@ export const desktopNode = (showHidden: boolean): TreeNode => ({
             children: location?.kind === 'folder' ? () => subfolders(id, location.path, showHidden) : leaf,
           };
         }),
+        { id: 'control', label: locationTitle(CONTROL_PANEL), icon: ControlPanelIcon, location: CONTROL_PANEL, children: leaf },
         folderNode('computer', SPECIAL_PATHS.sharedDocuments, showHidden),
       ],
     },

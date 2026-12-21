@@ -72,6 +72,7 @@ const COLUMN_CLASSES: Record<SortKey, string> = {
   size: styles.colSize,
   totalBytes: styles.colSize,
   freeBytes: styles.colSize,
+  comment: styles.colOrigin,
 };
 
 const DetailsView: React.FC = () => {

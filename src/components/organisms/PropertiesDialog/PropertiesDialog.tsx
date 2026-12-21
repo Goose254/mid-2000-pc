@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Tab, TabList, TabPanel, Tabs } from 'react-tabs';
 import styles from './PropertiesDialog.module.scss';
 
 import type { ExplorerItem } from '@/apps/Explorer/items';
@@ -14,11 +13,10 @@ import {
 import { fileKind, FsFolderNode, getParentPath, resolveNode, splitPath, useFsStore } from '@/common/fs';
 import { fsErrorMessage, renameEntry } from '@/common/fs/operations';
 import { useRecycleBinStore } from '@/common/stores/recycleBinStore';
-import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { Input } from '@/components/atoms/Input/Input';
-import { Dialog } from '@/components/organisms/Dialog/Dialog';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
+import { SheetDialog } from '@/components/organisms/PropertySheet/SheetDialog';
 
 /** Taille d'un bloc du disque : un fichier en occupe un nombre entier. */
 const CLUSTER = 4096;
@@ -63,7 +61,7 @@ const Row: React.FC<{ label: string; children: React.ReactNode }> = ({ label, ch
   </div>
 );
 
-/** Cadre commun : un onglet « Général » et OK, Annuler, Appliquer. */
+/** Cadre commun : une feuille à un seul onglet, « Général ». */
 const Sheet: React.FC<{
   windowId?: string;
   title: string;
@@ -72,34 +70,9 @@ const Sheet: React.FC<{
   onApply: () => boolean;
   onClose: () => void;
   children: React.ReactNode;
-}> = ({ windowId, title, hasChanges, onApply, onClose, children }) => {
-  const { t } = useTranslation();
-  const accept = () => {
-    if (!hasChanges || onApply()) onClose();
-  };
-  return (
-    <Dialog windowId={windowId} title={title} onClose={onClose} onEnter={accept}>
-      <div className={styles.sheet}>
-        <Tabs>
-          <TabList>
-            <Tab>{t('Explorer:properties.general')}</Tab>
-          </TabList>
-          <TabPanel>
-            <div className={styles.panel}>{children}</div>
-          </TabPanel>
-        </Tabs>
-        <div className={styles.buttons}>
-          <Button data-autofocus="" onClick={accept}>
-            {t('dialog.ok')}
-          </Button>
-          <Button onClick={onClose}>{t('dialog.cancel')}</Button>
-          <Button disabled={!hasChanges} onClick={onApply}>
-            {t('dialog.apply')}
-          </Button>
-        </div>
-      </div>
-    </Dialog>
-  );
+}> = ({ children, ...sheet }) => {
+  const { t } = useTranslation('Explorer');
+  return <SheetDialog {...sheet} tabs={[{ label: t('properties.general'), content: children }]} />;
 };
 
 /** Camembert « espace utilisé / espace libre » d'un lecteur. */

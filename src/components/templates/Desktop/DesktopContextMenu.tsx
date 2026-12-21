@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useUndoStore } from '@/common/fs/undoStore';
+import { useAppsStore } from '@/common/stores/appsStore';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
@@ -92,7 +93,10 @@ export const DesktopContextMenu: React.FC<DesktopContextMenuProps> = ({
         </FloatingMenu>
       </MenuItem>
       <MenuSeparator />
-      <MenuItem label={t('properties')} disabled />
+      <MenuItem
+        label={t('properties')}
+        onClick={() => void useAppsStore.getState().launchApp('desk.cpl', { tab: 'desktop' })}
+      />
     </ContextMenu>
   );
 };

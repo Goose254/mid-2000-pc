@@ -16,9 +16,11 @@
  */
 import i18n from 'i18next';
 import type { AppImplementation, AppManifest } from '@/common/types/appTemplate';
-import { COMPUTER, SPECIAL_PATHS, TRASH } from './Explorer/locations';
+import { COMPUTER, CONTROL_PANEL, SPECIAL_PATHS, TRASH } from './Explorer/locations';
 import type { ExplorerLaunchArgs } from './Explorer/locations';
 import type { NotepadLaunchArgs } from './Notepad/main';
+import type { AddRemoveLaunchArgs } from './AddRemovePrograms/main';
+import type { DisplayLaunchArgs } from './DisplayProperties/main';
 
 // Explorateur : icône « Poste de travail » multi-tailles (16/24/32/48), pour
 // éviter le débordement dans la barre des tâches et le Gestionnaire (16px).
@@ -47,6 +49,14 @@ import UserAccountsIcon48 from '@/assets/windows-icons/nusrmgr.cpl_14_200-6.png'
 import UserAccountsIcon32 from '@/assets/windows-icons/nusrmgr.cpl_14_200-7.png';
 import UserAccountsIcon16 from '@/assets/windows-icons/nusrmgr.cpl_14_200-8.png';
 import StartControlPanelIcon from '@/assets/windows-icons/shell32.dll_14_137-10.png';
+
+import CalculatorIcon32 from '@/assets/windows-icons/calc.exe_14_SC-6.png';
+import DisplayIcon from '@/assets/windows-icons/desk.cpl_14_40-6.png';
+import AddRemoveIcon from '@/assets/windows-icons/appwiz.cpl_14_1503.png';
+import SystemIcon16 from '@/assets/windows-icons/sysdm.cpl_14_9-9.png';
+import ClockIcon from '@/assets/icons/clock.svg';
+import SoundIcon from '@/assets/icons/sound.svg';
+import RegionIcon from '@/assets/icons/region.svg';
 
 import MinesweeperIcon32 from '@/assets/windows-icons/winmine.exe_14_100-6.png';
 import MinesweeperIcon16 from '@/assets/windows-icons/winmine.exe_14_100-7.png';
@@ -98,6 +108,8 @@ export interface AppDefinition<Args = unknown> extends AppManifest {
   executables: readonly [string, ...string[]];
   /** Icônes du bureau qui lancent l'application. */
   desktop?: readonly AppShortcut<Args>[];
+  /** Taille en Mo, pour les applications que « Ajout/Suppression de programmes » peut retirer. */
+  installedSize?: number;
   /** Dossier de « Tous les programmes » où l'application est rangée. */
   programFolder?: ProgramFolder;
   /** Entrées du menu Démarrer qui lancent l'application. */
@@ -119,6 +131,9 @@ export interface ResolvedShortcut {
   icon: string;
   args?: unknown;
 }
+
+/** Une seule image pour toutes les tailles : elle est vectorielle, ou seule de son espèce. */
+const sameIcon = (icon: string): AppManifest['icons'] => ({ large: icon, medium: icon, small: icon, xsmall: icon });
 
 /**
  * Déclare une application en vérifiant que les arguments de ses raccourcis
@@ -177,6 +192,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
         args: { location: { kind: 'folder', path: SPECIAL_PATHS.myMusic } },
       },
       { id: 'my-computer', labelKey: 'places.myComputer', icon: StartMyComputerIcon, args: { location: COMPUTER } },
+      { id: 'control-panel', labelKey: 'apps.controlPanel', icon: StartControlPanelIcon, args: { location: CONTROL_PANEL } },
     ],
     load: () => import('./Explorer/main').then((module) => module.ExplorerApp),
   }),
@@ -212,12 +228,8 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     load: () => import('./TaskManager/main').then((module) => module.TaskManagerApp),
   }),
   defineApp({
-    // Applet « Comptes d'utilisateurs » du Panneau de configuration. Sous XP,
-    // `nusrmgr.cpl` l'ouvre directement ; `control` ouvre le Panneau de
-    // configuration, dont cette applet tient lieu ici (comme dans le menu
-    // Démarrer).
     id: 'nusrmgr.cpl',
-    executables: ['nusrmgr.cpl', 'control.exe'],
+    executables: ['nusrmgr.cpl'],
     nameKey: 'apps.userAccounts',
     icons: {
       large: UserAccountsIcon48,
@@ -227,8 +239,72 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     },
     multiInstance: false,
     defaultWindowSize: { width: 640, height: 480 },
-    startMenu: [{ id: 'control-panel', labelKey: 'apps.controlPanel', icon: StartControlPanelIcon }],
     load: () => import('./UserAccounts/main').then((module) => module.UserAccountsApp),
+  }),
+  defineApp({
+    id: 'calc.exe',
+    executables: ['calc.exe'],
+    programFolder: 'accessories',
+    installedSize: 0.11,
+    nameKey: 'apps.calculator',
+    icons: sameIcon(CalculatorIcon32),
+    multiInstance: true,
+    load: () => import('./Calculator/main').then((module) => module.CalculatorApp),
+  }),
+  // --- Panneau de configuration ---------------------------------------------
+  defineApp<DisplayLaunchArgs>({
+    id: 'desk.cpl',
+    executables: ['desk.cpl'],
+    nameKey: 'apps.display',
+    icons: sameIcon(DisplayIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 410, height: 470 },
+    load: () => import('./DisplayProperties/main').then((module) => module.DisplayApp),
+  }),
+  defineApp({
+    id: 'timedate.cpl',
+    executables: ['timedate.cpl'],
+    nameKey: 'apps.dateTime',
+    icons: sameIcon(ClockIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 420, height: 376 },
+    load: () => import('./DateTime/main').then((module) => module.DateTimeApp),
+  }),
+  defineApp({
+    id: 'mmsys.cpl',
+    executables: ['mmsys.cpl'],
+    nameKey: 'apps.sounds',
+    icons: sameIcon(SoundIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 400, height: 420 },
+    load: () => import('./Sounds/main').then((module) => module.SoundsApp),
+  }),
+  defineApp({
+    id: 'intl.cpl',
+    executables: ['intl.cpl'],
+    nameKey: 'apps.regional',
+    icons: sameIcon(RegionIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 400, height: 440 },
+    load: () => import('./Regional/main').then((module) => module.RegionalApp),
+  }),
+  defineApp({
+    id: 'sysdm.cpl',
+    executables: ['sysdm.cpl'],
+    nameKey: 'apps.system',
+    icons: { large: ExplorerIcon48, medium: ExplorerIcon32, small: ExplorerIcon24, xsmall: SystemIcon16 },
+    multiInstance: false,
+    defaultWindowSize: { width: 410, height: 430 },
+    load: () => import('./SystemProperties/main').then((module) => module.SystemPropertiesApp),
+  }),
+  defineApp<AddRemoveLaunchArgs>({
+    id: 'appwiz.cpl',
+    executables: ['appwiz.cpl'],
+    nameKey: 'apps.addRemove',
+    icons: sameIcon(AddRemoveIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 620, height: 440 },
+    load: () => import('./AddRemovePrograms/main').then((module) => module.AddRemoveApp),
   }),
   defineApp({
     // Pas de `defaultWindowSize` : le Démineur déduit la taille de sa fenêtre
@@ -236,6 +312,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     id: 'winmine.exe',
     executables: ['winmine.exe'],
     programFolder: 'games',
+    installedSize: 0.12,
     nameKey: 'apps.minesweeper',
     icons: {
       large: MinesweeperIcon32,

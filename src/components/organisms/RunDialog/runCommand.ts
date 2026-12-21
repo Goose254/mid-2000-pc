@@ -1,7 +1,9 @@
 import { extensionOf, FsError, normalizePath, useFsStore } from '@/common/fs';
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import { openPath, OpenResult } from '@/apps/openPath';
-import { findAppByCommand } from '@/apps/registry';
+import { runControl } from '@/apps/controlCommand';
+import { findAppByCommand, parseExecutableName } from '@/apps/registry';
+import { isInstalled } from '@/common/stores/componentsStore';
 import type { NotepadLaunchArgs } from '@/apps/Notepad/main';
 import type { ExplorerLaunchArgs } from '@/apps/Explorer/locations';
 import { useAppsStore } from '@/common/stores/appsStore';
@@ -53,8 +55,13 @@ export const runCommand = (input: string): OpenResult => {
   if (wholePath) return openPath(wholePath);
   if (/^(https?:\/\/|www\.)/i.test(program)) return openPath(program);
 
+  if (['control', 'control.exe'].includes(parseExecutableName(command) ?? '')) {
+    runControl(args);
+    return 'opened';
+  }
+
   const app = findAppByCommand(command);
-  if (!app) return 'missing';
+  if (!app || !isInstalled(app.id)) return 'missing';
 
   const { launchApp } = useAppsStore.getState();
   const path = args === '' ? null : existingPath(args);

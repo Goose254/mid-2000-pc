@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import styles from './chrome.module.scss';
 
 import { getAppById } from '@/apps/registry';
+import { useFolderOptionsStore } from '@/common/stores/folderOptionsStore';
 import { useAppsStore } from '@/common/stores/appsStore';
 import AddRemoveIcon from '@/assets/windows-icons/appwiz.cpl_14_1503.png';
 import ChangeSettingsIcon from '@/assets/windows-icons/desk.cpl_14_40-6.png';
@@ -10,6 +11,7 @@ import SystemInfoIcon from '@/assets/windows-icons/sysdm.cpl_14_9-9.png';
 
 import {
   COMPUTER,
+  CONTROL_PANEL,
   ControlPanelIcon,
   FolderIcon,
   folderLocation,
@@ -87,6 +89,22 @@ export const TaskPane: React.FC = () => {
   const isMultiple = selectedItems.length > 1;
 
   const tasks = (): { title: string; list: Task[] } => {
+    if (location.kind === 'control') {
+      const { options } = explorer;
+      return {
+        title: tCommon('apps.controlPanel'),
+        list: [
+          {
+            label: t(options.classicControlPanel ? 'controlPanel.toCategories' : 'controlPanel.toClassic'),
+            icon: ControlPanelIcon,
+            onClick: () => {
+              navigate(CONTROL_PANEL);
+              useFolderOptionsStore.getState().setOptions({ ...options, classicControlPanel: !options.classicControlPanel });
+            },
+          },
+        ],
+      };
+    }
     if (location.kind === 'trash') {
       const restore: Task = isMultiple
         ? { label: tTrash('restoreSelected'), icon: RecycleIcon, onClick: () => explorer.restoreFromTrash('selection') }
@@ -108,7 +126,7 @@ export const TaskPane: React.FC = () => {
         list: [
           { label: t('task.systemInfo'), icon: SystemInfoIcon, onClick: launcher('sysdm.cpl') },
           { label: t('task.addRemove'), icon: AddRemoveIcon, onClick: launcher('appwiz.cpl') },
-          { label: t('task.changeSetting'), icon: ChangeSettingsIcon, onClick: launcher('control.exe') },
+          { label: t('task.changeSetting'), icon: ChangeSettingsIcon, onClick: () => navigate(CONTROL_PANEL) },
         ],
       };
     }
@@ -165,7 +183,7 @@ export const TaskPane: React.FC = () => {
     onClick: () => navigate(place),
   }));
   if (location.kind === 'computer') {
-    otherPlaces.push({ label: tCommon('apps.controlPanel'), icon: ControlPanelIcon, onClick: launcher('control.exe') });
+    otherPlaces.push({ label: tCommon('apps.controlPanel'), icon: ControlPanelIcon, onClick: () => navigate(CONTROL_PANEL) });
   }
   otherPlaces.push({ label: t('task.network'), icon: NetworkPlacesIcon });
 
@@ -201,7 +219,7 @@ const Details: React.FC = () => {
     lines = bytes > 0 ? [t('details.totalSize', { value: formatDiskSize(bytes) })] : [];
   } else if (item) {
     title = item.label;
-    lines = [item.typeLabel];
+    lines = [item.comment ?? item.typeLabel];
     if (item.freeBytes !== undefined && item.totalBytes !== undefined) {
       lines.push(
         t('details.fileSystem', { value: 'NTFS' }),

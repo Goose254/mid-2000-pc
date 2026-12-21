@@ -97,6 +97,8 @@ export interface ExplorerContextValue {
   // Dialogues / messages / menu contextuel
   dialog: DialogState | null;
   setDialog: (dialog: DialogState | null) => void;
+  /** « Propriétés » d'un élément, ou de l'emplacement courant (`null`). */
+  showProperties: (item: ExplorerItem | null) => void;
   message: MessageState | null;
   setMessage: (message: MessageState | null) => void;
   contextMenu: ContextMenuState | null;

@@ -4,8 +4,24 @@
   position: relative;
   min-height: 100vh;
   overflow: hidden;
-  background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
+}
+
+// Position du papier peint. « Étirer » garde les proportions : un écran
+// d'aujourd'hui est bien plus large que ceux de 2001.
+.stretch {
+  background-size: cover;
+}
+
+.tile {
+  background-position: 0 0;
+  background-repeat: repeat;
+  background-size: 320px auto;
+}
+
+.center {
+  background-size: auto;
 }
 
 // Une application se charge (voir `appsStore.launchApp`) : curseur « travail en
@@ -28,7 +44,7 @@
 .marquee {
   position: absolute;
   z-index: 3;
-  border: 1px solid #316ac5;
+  border: 1px solid var(--selection, #316ac5);
   background: rgba(49, 106, 197, 0.35);
   pointer-events: none;
 }

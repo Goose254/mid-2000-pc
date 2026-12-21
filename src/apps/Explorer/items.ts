@@ -8,6 +8,7 @@ import i18n from 'i18next';
 import { systemDate } from '@/common/utils/systemClock';
 import { fileKind, useFsStore } from '@/common/fs';
 import type { FsDirEntry, TrashItem } from '@/common/fs';
+import { Applet, AppletAction, appletName } from './controlPanel';
 import {
   driveLabel,
   driveTypeLabel,
@@ -27,7 +28,7 @@ import {
 } from './model';
 
 /** Nature d'affichage d'un élément. */
-export type ItemKind = 'folder' | 'file' | 'drive';
+export type ItemKind = 'folder' | 'file' | 'drive' | 'applet';
 
 export interface ExplorerItem {
   /** Clé unique de sélection (chemin FS, `drive:<id>`, ou `trash:<id>`). */
@@ -67,6 +68,9 @@ export interface ExplorerItem {
   shortcut?: boolean;
   /** Fichier caché, montré estompé. */
   hidden?: boolean;
+  /** Icône du Panneau de configuration : son action et sa description. */
+  action?: AppletAction;
+  comment?: string;
   /** Lecteur non prêt (disquette/CD vide) → message d'erreur au double-clic. */
   notReady?: boolean;
 }
@@ -128,6 +132,24 @@ export const driveToItem = (drive: VirtualDrive): ExplorerItem => ({
   notReady: drive.location === null,
 });
 
+/** Icône du Panneau de configuration → élément d'affichage. */
+export const appletToItem = ({ id, icon, action }: Applet): ExplorerItem => ({
+  key: `applet:${id}`,
+  name: appletName(id),
+  label: appletName(id),
+  kind: 'applet',
+  icon,
+  icons: { 16: icon, 24: icon, 32: icon, 48: icon },
+  typeLabel: i18n.t('Explorer:type.applet'),
+  size: 0,
+  modifiedAt: 0,
+  navigateTo: null,
+  path: null,
+  editable: false,
+  action,
+  comment: i18n.t(`Explorer:applet.${id}.comment`),
+});
+
 /** Préfixe de la clé de sélection des éléments de la Corbeille (`trash:<id>`). */
 export const TRASH_KEY_PREFIX = 'trash:';
 
@@ -155,7 +177,7 @@ export const trashToItem = ({ id, node, originalPath, originalParent, deletedAt 
 // Colonnes et tri
 // ---------------------------------------------------------------------------
 
-export type SortKey = 'name' | 'size' | 'type' | 'modifiedAt' | 'origin' | 'totalBytes' | 'freeBytes';
+export type SortKey = 'name' | 'size' | 'type' | 'modifiedAt' | 'origin' | 'totalBytes' | 'freeBytes' | 'comment';
 export type SortDir = 'asc' | 'desc';
 
 /** Colonnes de la vue Détails, qui sont aussi les critères de tri. */
@@ -165,6 +187,8 @@ export const columnsFor = (location: Location): SortKey[] => {
       return ['name', 'type', 'totalBytes', 'freeBytes'];
     case 'trash':
       return ['name', 'origin', 'modifiedAt', 'size', 'type'];
+    case 'control':
+      return ['name', 'comment'];
     case 'folder':
       return ['name', 'size', 'type', 'modifiedAt'];
   }
@@ -182,6 +206,8 @@ export const columnText = (item: ExplorerItem, column: SortKey): string => {
       return item.typeLabel;
     case 'origin':
       return item.origin ?? '';
+    case 'comment':
+      return item.comment ?? '';
     case 'size':
       return item.kind === 'file' ? formatSize('file', item.size) : '';
     case 'modifiedAt':
@@ -199,7 +225,7 @@ const compareText = (a: string, b: string): number =>
 export const sortItems = (items: ExplorerItem[], key: SortKey, direction: SortDir): ExplorerItem[] => {
   const sign = direction === 'asc' ? 1 : -1;
   const compare = (a: ExplorerItem, b: ExplorerItem): number => {
-    if (key === 'name' || key === 'type' || key === 'origin') return compareText(columnText(a, key), columnText(b, key));
+    if (key === 'name' || key === 'type' || key === 'origin' || key === 'comment') return compareText(columnText(a, key), columnText(b, key));
     return (a[key] ?? 0) - (b[key] ?? 0);
   };
   return [...items].sort((a, b) => {

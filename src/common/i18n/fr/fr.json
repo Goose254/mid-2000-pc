@@ -16,7 +16,9 @@
             "hintTitle": "Indication de mot de passe",
             "wrongTitle": "Avez-vous oublié votre mot de passe ?",
             "wrongText": "Vérifiez les majuscules, puis entrez à nouveau votre mot de passe.",
-            "wrongWithHint": "Vous pouvez cliquer sur le bouton « ? » pour afficher votre indication de mot de passe, ou entrer à nouveau votre mot de passe en vérifiant les majuscules."
+            "wrongWithHint": "Vous pouvez cliquer sur le bouton « ? » pour afficher votre indication de mot de passe, ou entrer à nouveau votre mot de passe en vérifiant les majuscules.",
+            "programs_one": "{{count}} programme en cours d'exécution",
+            "programs_other": "{{count}} programmes en cours d'exécution"
         },
         "loggingOff": "Fermeture de la session...",
         "shuttingDown": "Windows va s'arrêter...",
@@ -180,7 +182,36 @@
         }
     },
     "taskbar": {
-        "start": "démarrer"
+        "start": "démarrer",
+        "volume": "Volume",
+        "mute": "Muet",
+        "openVolume": "Ouvrir le contrôle du volume",
+        "adjustSound": "Régler les propriétés audio",
+        "adjustDate": "Régler la date et l'heure",
+        "toolbars": "Barres d'outils",
+        "quickLaunch": "Lancement rapide",
+        "cascade": "Cascade",
+        "tileHorizontally": "Mosaïque horizontale",
+        "tileVertically": "Mosaïque verticale",
+        "showDesktop": "Afficher le Bureau",
+        "showWindows": "Afficher les fenêtres ouvertes",
+        "taskManager": "Gestionnaire des tâches",
+        "lock": "Verrouiller la barre des tâches",
+        "properties": "Propriétés",
+        "minimizeGroup": "Réduire le groupe",
+        "closeGroup": "Fermer le groupe",
+        "propertiesTitle": "Propriétés de la Barre des tâches et du menu Démarrer",
+        "tab": "Barre des tâches",
+        "appearance": "Apparence de la Barre des tâches",
+        "notificationArea": "Zone de notification",
+        "option": {
+            "locked": "Verrouiller la Barre des tâches",
+            "autoHide": "Masquer automatiquement la Barre des tâches",
+            "groupSimilar": "Grouper les boutons similaires de la Barre des tâches",
+            "showQuickLaunch": "Afficher la zone de lancement rapide",
+            "showClock": "Afficher l'horloge",
+            "showVolume": "Placer l'icône de volume dans la barre des tâches"
+        }
     },
     "appContextMenu": {
         "restore": "Restaurer",
@@ -203,7 +234,13 @@
         "userAccounts": "Comptes d'utilisateurs",
         "minesweeper": "Démineur",
         "calculator": "Calculatrice",
-        "controlPanel": "Panneau de configuration"
+        "controlPanel": "Panneau de configuration",
+        "display": "Propriétés de Affichage",
+        "dateTime": "Propriétés de Date et heure",
+        "sounds": "Propriétés de Sons et périphériques audio",
+        "regional": "Options régionales et linguistiques",
+        "system": "Propriétés système",
+        "addRemove": "Ajouter ou supprimer des programmes"
     },
     "places": {
         "myComputer": "Poste de travail",
@@ -275,7 +312,10 @@
         "title": "Arrêter l'ordinateur",
         "standby": "Mettre en veille",
         "turnOff": "Arrêter",
-        "restart": "Redémarrer"
+        "restart": "Redémarrer",
+        "logOffTitle": "Fermer la session Windows",
+        "switchUser": "Changer d'utilisateur",
+        "logOff": "Fermer la session"
     },
     "fileDialog": {
         "openTitle": "Ouvrir",
@@ -305,5 +345,11 @@
     "boot": {
         "enterSetup": "Entrer dans le Setup du BIOS",
         "skip": "Passer cet écran"
+    },
+    "about": {
+        "notice": "Hommage au Windows de 2005, écrit pour le navigateur. Aucun code de Microsoft n'est utilisé.",
+        "licensed": "L'utilisation de ce produit est concédée à :",
+        "memory": "Mémoire physique disponible pour Windows :",
+        "kilobytes": "Ko"
     }
 }

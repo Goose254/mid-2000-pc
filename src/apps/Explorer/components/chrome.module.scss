@@ -133,14 +133,14 @@ $xp-arrow-svg: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3
   width: 100%;
   min-height: 100%;
   box-sizing: border-box;
-  background: linear-gradient(180deg, #7a99dd 0%, #637fd2 100%);
+  background: linear-gradient(180deg, var(--explorer-pane-top, #7a99dd) 0%, var(--explorer-pane-bottom, #637fd2) 100%);
   padding: 10px 8px;
 }
 
 .taskSection {
   border: 1px solid #ffffff;
   border-radius: 4px;
-  background: linear-gradient(180deg, rgba(206, 220, 245, 0.96) 0%, rgba(192, 208, 239, 0.96) 100%);
+  background: linear-gradient(180deg, var(--explorer-group, #d2dff6) 0%, var(--explorer-group-end, #c4d3f0) 100%);
   margin-bottom: 12px;
   overflow: hidden;
 }
@@ -155,7 +155,7 @@ $xp-arrow-svg: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3
   border: 0;
   border-bottom: 1px solid rgba(133, 157, 206, 0.8);
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(227, 237, 255, 0) 100%);
-  color: #0b3f96;
+  color: var(--explorer-link, #0b3f96);
   font-weight: 700;
   font-size: 11px;
   text-align: left;
@@ -219,7 +219,7 @@ $xp-arrow-svg: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3
   width: 100%;
   border: none;
   background: transparent;
-  color: #003ea8;
+  color: var(--explorer-link, #003ea8);
   text-align: left;
   line-height: 1.2;
   padding: 3px 0;

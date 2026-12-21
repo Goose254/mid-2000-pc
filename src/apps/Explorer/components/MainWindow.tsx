@@ -11,6 +11,7 @@ import { Toolbar } from './Toolbar';
 import { AddressBar } from './AddressBar';
 import { TaskPane } from './TaskPane';
 import { FolderTree } from './FolderTree';
+import { CategoryView } from './CategoryView';
 import { ContentView } from './ContentView';
 import { StatusBar } from './StatusBar';
 import { ExplorerContextMenu } from './ExplorerContextMenu';
@@ -19,6 +20,7 @@ import { ExplorerDialogs } from './ExplorerDialogs';
 /** Corps de l'Explorateur (une fois le contexte fourni). */
 const ExplorerShell: React.FC = () => {
   const { state, options } = useExplorer();
+  const showsCategories = state.location.kind === 'control' && !options.classicControlPanel;
   return (
     <div className={styles.explorer}>
       <MenuBar />
@@ -35,7 +37,7 @@ const ExplorerShell: React.FC = () => {
             <TaskPane />
           </OverlayScrollbarsComponent>
         )}
-        <ContentView />
+        {showsCategories ? <CategoryView /> : <ContentView />}
       </div>
       {state.showStatusBar && <StatusBar />}
       <ExplorerContextMenu />

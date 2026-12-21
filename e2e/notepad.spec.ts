@@ -28,8 +28,7 @@ test("fermer la session s'arrête à un texte non enregistré", async ({ xp, pag
   await xp.run('notepad');
   await expect(xp.window('Bloc-notes').locator('textarea')).toBeFocused();
   await page.keyboard.type('brouillon');
-  await xp.startButton.click();
-  await page.getByRole('button', { name: 'Fermer la session' }).click();
+  await xp.logOff();
   await xp.dialog('Bloc-notes').getByRole('button', { name: 'Annuler' }).click();
   await expect(xp.window('Bloc-notes').locator('textarea')).toHaveValue('brouillon');
 });

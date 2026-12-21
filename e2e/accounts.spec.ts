@@ -14,8 +14,7 @@ test('un compte protégé demande son mot de passe à l’ouverture de session',
   await page.keyboard.press('Enter');
   await expect(accounts.getByRole('button', { name: 'Modifier le mot de passe' })).toBeVisible();
 
-  await xp.startButton.click();
-  await page.getByRole('button', { name: 'Fermer la session' }).click();
+  await xp.logOff();
   const account = page.locator('[data-logon-account]').first();
   await account.click({ timeout: 15_000 });
   await page.keyboard.type('faux');

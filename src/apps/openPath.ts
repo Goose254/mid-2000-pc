@@ -3,6 +3,8 @@ import { extensionOf, fileKind, getBaseName, normalizePath, useFsStore } from '@
 import { useAppsStore } from '@/common/stores/appsStore';
 import type { ExplorerLaunchArgs } from './Explorer/locations';
 import type { NotepadLaunchArgs } from './Notepad/main';
+import { isInstalled } from '@/common/stores/componentsStore';
+import { runControl } from './controlCommand';
 import { findAppByExecutable } from './registry';
 
 /**
@@ -35,8 +37,12 @@ export const openPath = (path: string): OpenResult => {
       launchApp('notepad.exe', { path: target } satisfies NotepadLaunchArgs);
       return 'opened';
     case 'program': {
+      if (name.toLowerCase() === 'control.exe') {
+        runControl();
+        return 'opened';
+      }
       const app = findAppByExecutable(name);
-      if (!app) return 'noProgram';
+      if (!app || !isInstalled(app.id)) return 'noProgram';
       launchApp(app.id);
       return 'opened';
     }

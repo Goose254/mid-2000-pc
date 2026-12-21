@@ -13,6 +13,8 @@ export interface FolderOptions {
   hideExtensions: boolean;
   pathInAddressBar: boolean;
   pathInTitleBar: boolean;
+  /** Panneau de configuration en icônes, sans catégories. */
+  classicControlPanel: boolean;
 }
 
 /** Réglages d'origine de Windows XP. */
@@ -24,6 +26,7 @@ export const DEFAULT_FOLDER_OPTIONS: FolderOptions = {
   hideExtensions: true,
   pathInAddressBar: true,
   pathInTitleBar: false,
+  classicControlPanel: false,
 };
 
 const STORAGE_KEY = 'mid-2000-pc-folder-options-v1';

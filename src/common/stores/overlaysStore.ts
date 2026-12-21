@@ -1,15 +1,17 @@
 import { create } from 'zustand';
 
 export interface OverlayState {
-  isShutdownOverlayVisible: boolean;
-  toggleShutdownOverlay: () => void;
+  /** Boîte « Arrêter l'ordinateur » ou « Fermer la session Windows » ouverte. */
+  powerDialog: 'shutdown' | 'logoff' | null;
+  setPowerDialog: (dialog: OverlayState['powerDialog']) => void;
+  /** « Propriétés de la Barre des tâches et du menu Démarrer ». */
+  showsTaskbarProperties: boolean;
+  setShowsTaskbarProperties: (isOpen: boolean) => void;
 }
-  
+
 export const useOverlaysStore = create<OverlayState>((set) => ({
-  isShutdownOverlayVisible: false,
-  toggleShutdownOverlay: () =>
-    set((state) => ({
-      ...state,
-      isShutdownOverlayVisible: !state.isShutdownOverlayVisible
-    }))
+  powerDialog: null,
+  setPowerDialog: (powerDialog) => set({ powerDialog }),
+  showsTaskbarProperties: false,
+  setShowsTaskbarProperties: (showsTaskbarProperties) => set({ showsTaskbarProperties }),
 }));

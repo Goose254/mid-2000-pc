@@ -1,7 +1,7 @@
 // Zone de contenu de l'Explorateur (les 5 modes d'affichage).
-// Palette XP : fond blanc, sélection bleue #316ac5, texte Tahoma 11px.
+// Palette XP : fond blanc, sélection bleue, texte Tahoma 11px.
 
-$sel: #316ac5;
+$sel: var(--selection, #316ac5);
 
 .contentScroll {
   flex: 1 1 auto;

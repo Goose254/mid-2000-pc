@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { WindowInfo, WindowAnimationState } from '../types/window';
 import { bringToFrontPreservingZOrder } from '../utils/bringWindowToFront';
+import { Arrangement, arrangeWindows } from '../utils/arrangeWindows';
 import { clampWindowPosition, fitWindow } from '../utils/windowGeometry';
 import { getWorkArea } from '../utils/workArea';
 import { getAppIdFromPid } from '../utils/windowId';
@@ -69,13 +70,14 @@ const focusTopWindow = (windows: WindowInfo[], leavingId?: string): WindowInfo[]
 
 /**
  * Fenêtres qui ont un bouton dans la barre des tâches : celles que l'on peut
- * réduire. Les boîtes de dialogue comme « Exécuter » n'en ont pas. L'ordre est
- * celui d'ouverture, indépendant de l'empilement.
+ * réduire, et les feuilles de propriétés. Les boîtes de dialogue comme
+ * « Exécuter » n'en ont pas. L'ordre est celui d'ouverture, indépendant de
+ * l'empilement.
  */
 export const selectTaskbarWindows = (windows: WindowInfo[]): WindowInfo[] =>
   windows.filter(
     (window) =>
-      Boolean(window.buttons?.minimize?.visible && window.buttons.minimize.enabled) &&
+      Boolean(window.taskbarButton || (window.buttons?.minimize?.visible && window.buttons.minimize.enabled)) &&
       !(window.isMinimized && window.hideWhenMinimized)
   );
 
@@ -93,6 +95,7 @@ export interface WindowsState {
       | 'position'
       | 'size'
       | 'fixedSize'
+      | 'taskbarButton'
       | 'buttons'
     >>
   ) => void;
@@ -129,7 +132,14 @@ export interface WindowsState {
   updateWindow: (id: string, newConfig: Partial<WindowInfo>) => void;
   /** Ramène les fenêtres dans l'écran quand celui-ci change de taille. */
   keepWindowsInWorkArea: () => void;
+  /** Cascade ou mosaïque des fenêtres visibles (menu de la barre des tâches). */
+  arrange: (arrangement: Arrangement) => void;
+  /** Réduit toutes les fenêtres ; si elles le sont déjà, remet celles de la dernière fois. */
+  toggleDesktop: () => void;
 }
+
+/** Fenêtres réduites par « Afficher le Bureau », pour les remettre ensuite. */
+let hiddenByShowDesktop = new Set<string>();
 
 export const useWindowsStore = create<WindowsState>((set, get) => ({
   windows: [],
@@ -196,6 +206,7 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
 
           // Les nouvelles options, avec une valeur par défaut si non fourni
           fixedSize,
+          taskbarButton: options.taskbarButton,
           buttons: {
             help: {
               visible: options.buttons?.help?.visible ?? false,
@@ -525,5 +536,39 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
       ...prev,
       windows: prev.windows.map((w) => ({ ...w, position: clampWindowPosition(w.position, w.size, area) })),
     }));
+  },
+
+  arrange: (arrangement) => {
+    set((prev) => {
+      const area = getWorkArea();
+      const visible = prev.windows.filter((w) => !w.isMinimized && !w.fixedSize).sort((a, b) => a.zIndex - b.zIndex);
+      const placements = new Map(arrangeWindows(visible.length, area, arrangement).map((place, index) => [visible[index].id, place]));
+      return {
+        ...prev,
+        windows: prev.windows.map((w) => {
+          const place = placements.get(w.id);
+          return place ? { ...w, ...place, isMaximized: false } : w;
+        }),
+      };
+    });
+  },
+
+  toggleDesktop: () => {
+    set((prev) => {
+      const visible = prev.windows.filter((w) => !w.isMinimized);
+      if (visible.length === 0) {
+        return {
+          ...prev,
+          windows: focusTopWindow(
+            prev.windows.map((w) => (hiddenByShowDesktop.has(w.id) ? { ...w, isMinimized: false, animationState: 'none' } : w))
+          ),
+        };
+      }
+      hiddenByShowDesktop = new Set(visible.map((w) => w.id));
+      return {
+        ...prev,
+        windows: prev.windows.map((w) => ({ ...w, isMinimized: true, isActive: false, animationState: 'none' })),
+      };
+    });
   },
 }));

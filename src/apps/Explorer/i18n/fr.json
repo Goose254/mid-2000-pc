@@ -91,7 +91,8 @@
         "deletedAt": "Date de suppression",
         "origin": "Emplacement d'origine",
         "totalBytes": "Taille totale",
-        "freeBytes": "Espace libre"
+        "freeBytes": "Espace libre",
+        "comment": "Commentaires"
     },
     "group": {
         "files": "Fichiers stockés sur cet ordinateur",
@@ -139,7 +140,8 @@
         "controlPanel": "Extension du Panneau de configuration",
         "html": "Document HTML",
         "compressed": "Dossier compressé",
-        "shortcut": "Raccourci"
+        "shortcut": "Raccourci",
+        "applet": "Panneau de configuration"
     },
     "unit": {
         "bytes_one": "{{value}} octet",
@@ -216,8 +218,7 @@
         "move": "Déplacer"
     },
     "about": {
-        "title": "À propos de Windows",
-        "notice": "Reconstitution nostalgique exécutée dans le navigateur."
+        "title": "À propos de Windows"
     },
     "properties": {
         "title": "Propriétés de {{name}}",
@@ -267,5 +268,73 @@
         "showHidden": "Afficher les fichiers et dossiers cachés",
         "hideExtensions": "Masquer les extensions des fichiers dont le type est connu",
         "restore": "Paramètres par défaut"
+    },
+    "applet": {
+        "display": {
+            "name": "Affichage",
+            "comment": "Modifie l'apparence du Bureau : arrière-plan, écran de veille, couleurs."
+        },
+        "addRemove": {
+            "name": "Ajout/Suppression de programmes",
+            "comment": "Installe ou supprime des programmes et des composants de Windows."
+        },
+        "taskbar": {
+            "name": "Barre des tâches et menu Démarrer",
+            "comment": "Personnalise la barre des tâches et la zone de notification."
+        },
+        "users": {
+            "name": "Comptes d'utilisateurs",
+            "comment": "Modifie les comptes et les mots de passe des utilisateurs."
+        },
+        "dateTime": {
+            "name": "Date et heure",
+            "comment": "Règle la date, l'heure et le fuseau horaire de l'ordinateur."
+        },
+        "folderOptions": {
+            "name": "Options des dossiers",
+            "comment": "Personnalise l'affichage des fichiers et des dossiers."
+        },
+        "regional": {
+            "name": "Options régionales et linguistiques",
+            "comment": "Change la langue et l'affichage des nombres, des dates et des heures."
+        },
+        "sounds": {
+            "name": "Sons et périphériques audio",
+            "comment": "Modifie le modèle de sons et le volume de l'ordinateur."
+        },
+        "system": {
+            "name": "Système",
+            "comment": "Affiche des informations sur l'ordinateur et modifie son nom."
+        }
+    },
+    "category": {
+        "appearance": "Apparence et thèmes",
+        "printers": "Imprimantes et autres périphériques",
+        "network": "Connexions réseau et Internet",
+        "users": "Comptes d'utilisateurs",
+        "addRemove": "Ajouter ou supprimer des programmes",
+        "regional": "Options régionales, date, heure et langue",
+        "sounds": "Sons, voix et périphériques audio",
+        "accessibility": "Options d'accessibilité",
+        "performance": "Performances et maintenance",
+        "security": "Centre de sécurité"
+    },
+    "controlTask": {
+        "theme": "Modifier le thème de l'ordinateur",
+        "background": "Modifier l'arrière-plan du Bureau",
+        "screensaver": "Choisir un écran de veille",
+        "resolution": "Afficher la résolution de l'écran",
+        "dateTime": "Modifier la date et l'heure",
+        "formats": "Modifier la langue et le format des nombres, des dates et des heures",
+        "volume": "Ajuster le volume du système",
+        "soundScheme": "Modifier le modèle de sons",
+        "systemInfo": "Afficher des informations de base sur l'ordinateur"
+    },
+    "controlPanel": {
+        "pickCategory": "Choisissez une catégorie",
+        "pickTask": "Choisissez une tâche...",
+        "pickIcon": "ou une icône du Panneau de configuration",
+        "toClassic": "Basculer vers l'affichage classique",
+        "toCategories": "Basculer vers l'affichage des catégories"
     }
 }

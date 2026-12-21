@@ -74,11 +74,11 @@ test('fermer la session vide le bureau', async ({ xp, page }) => {
   await xp.openIcon('Gestionnaire');
   await expect(xp.windows).toHaveCount(2);
 
-  await xp.startButton.click();
-  await page.getByRole('button', { name: 'Fermer la session' }).click();
+  await xp.logOff();
   await page.clock.runFor(5000);
   await xp.logon();
 
   await expect(xp.windows).toHaveCount(0);
-  await expect(page.locator('[class*=taskbarTools] img')).toHaveCount(0);
+  await expect(xp.taskbar.getByRole('button', { name: 'Volume' })).toBeVisible();
+  await expect(page.locator('[class*=taskbarTools] img')).toHaveCount(1);
 });

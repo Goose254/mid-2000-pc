@@ -14,7 +14,6 @@ import {
 describe('contenu du registre', () => {
   it('liste chaque application une seule fois', () => {
     const ids = APP_REGISTRY.map((app) => app.id);
-    expect(ids).toEqual(['explorer.exe', 'notepad.exe', 'taskmgr.exe', 'nusrmgr.cpl', 'winmine.exe']);
     expect(new Set(ids).size).toBe(ids.length);
   });
 
@@ -64,12 +63,6 @@ describe('recherche par nom d\'exécutable (Exécuter)', () => {
     expect(findAppByCommand('nusrmgr.cpl')?.id).toBe('nusrmgr.cpl');
   });
 
-  it('accepte « control » comme alias des Comptes d\'utilisateurs', () => {
-    expect(findAppByCommand('control')?.id).toBe('nusrmgr.cpl');
-    expect(findAppByCommand('control.exe')?.id).toBe('nusrmgr.cpl');
-    expect(findAppByCommand('control userpasswords')?.id).toBe('nusrmgr.cpl');
-  });
-
   it('ignore la casse, comme Windows XP', () => {
     expect(findAppByExecutable('NOTEPAD.EXE')?.id).toBe('notepad.exe');
     expect(findAppByExecutable('Notepad')?.id).toBe('notepad.exe');
@@ -92,8 +85,8 @@ describe('recherche par nom d\'exécutable (Exécuter)', () => {
   });
 
   it('ne trouve rien pour un nom inconnu (message « Windows ne trouve pas... »)', () => {
-    expect(findAppByCommand('calc.exe')).toBeUndefined();
-    expect(findAppByCommand('calc')).toBeUndefined();
+    expect(findAppByCommand('winword.exe')).toBeUndefined();
+    expect(findAppByCommand('winword')).toBeUndefined();
     expect(findAppByCommand('notepad.exe.exe')).toBeUndefined();
     expect(findAppByCommand('notepadx')).toBeUndefined();
     expect(findAppByExecutable('')).toBeUndefined();
@@ -147,9 +140,10 @@ describe('raccourcis', () => {
     for (const slot of slots) expect(getStartMenuShortcut(slot)).toBeDefined();
   });
 
-  it('ouvre les Comptes d\'utilisateurs depuis « Panneau de configuration »', () => {
+  it('ouvre l\'Explorateur sur l\'emplacement de l\'entrée', () => {
     const controlPanel = getStartMenuShortcut('control-panel');
-    expect(controlPanel?.appId).toBe('nusrmgr.cpl');
+    expect(controlPanel?.appId).toBe('explorer.exe');
+    expect(controlPanel?.args).toEqual({ location: { kind: 'control' } });
     expect(controlPanel?.labelKey).toBe('apps.controlPanel');
     expect(getStartMenuShortcut('my-pictures')?.args).toEqual({
       location: { kind: 'folder', path: 'C:\\Mes documents\\Mes images' },

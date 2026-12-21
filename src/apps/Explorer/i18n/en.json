@@ -91,7 +91,8 @@
         "deletedAt": "Date Deleted",
         "origin": "Original Location",
         "totalBytes": "Total Size",
-        "freeBytes": "Free Space"
+        "freeBytes": "Free Space",
+        "comment": "Comments"
     },
     "group": {
         "files": "Files Stored on This Computer",
@@ -139,7 +140,8 @@
         "controlPanel": "Control Panel extension",
         "html": "HTML Document",
         "compressed": "Compressed (zipped) Folder",
-        "shortcut": "Shortcut"
+        "shortcut": "Shortcut",
+        "applet": "Control Panel"
     },
     "unit": {
         "bytes_one": "{{value}} byte",
@@ -216,8 +218,7 @@
         "move": "Move"
     },
     "about": {
-        "title": "About Windows",
-        "notice": "A nostalgic recreation that runs in the browser."
+        "title": "About Windows"
     },
     "properties": {
         "title": "{{name}} Properties",
@@ -267,5 +268,73 @@
         "showHidden": "Show hidden files and folders",
         "hideExtensions": "Hide extensions for known file types",
         "restore": "Restore Defaults"
+    },
+    "applet": {
+        "display": {
+            "name": "Display",
+            "comment": "Changes the appearance of your desktop, such as the background, screen saver and colors."
+        },
+        "addRemove": {
+            "name": "Add or Remove Programs",
+            "comment": "Installs or removes programs and Windows components."
+        },
+        "taskbar": {
+            "name": "Taskbar and Start Menu",
+            "comment": "Customizes the taskbar and the notification area."
+        },
+        "users": {
+            "name": "User Accounts",
+            "comment": "Changes user account settings and passwords."
+        },
+        "dateTime": {
+            "name": "Date and Time",
+            "comment": "Sets the date, time and time zone for your computer."
+        },
+        "folderOptions": {
+            "name": "Folder Options",
+            "comment": "Customizes the display of files and folders."
+        },
+        "regional": {
+            "name": "Regional and Language Options",
+            "comment": "Customizes settings for the display of languages, numbers, times and dates."
+        },
+        "sounds": {
+            "name": "Sounds and Audio Devices",
+            "comment": "Changes the sound scheme and the volume of your computer."
+        },
+        "system": {
+            "name": "System",
+            "comment": "Shows information about your computer system and changes its name."
+        }
+    },
+    "category": {
+        "appearance": "Appearance and Themes",
+        "printers": "Printers and Other Hardware",
+        "network": "Network and Internet Connections",
+        "users": "User Accounts",
+        "addRemove": "Add or Remove Programs",
+        "regional": "Date, Time, Language, and Regional Options",
+        "sounds": "Sounds, Speech, and Audio Devices",
+        "accessibility": "Accessibility Options",
+        "performance": "Performance and Maintenance",
+        "security": "Security Center"
+    },
+    "controlTask": {
+        "theme": "Change the computer's theme",
+        "background": "Change the desktop background",
+        "screensaver": "Choose a screen saver",
+        "resolution": "View the screen resolution",
+        "dateTime": "Change the date and time",
+        "formats": "Change the language and the format of numbers, dates, and times",
+        "volume": "Adjust the system volume",
+        "soundScheme": "Change the sound scheme",
+        "systemInfo": "See basic information about your computer"
+    },
+    "controlPanel": {
+        "pickCategory": "Pick a category",
+        "pickTask": "Pick a task...",
+        "pickIcon": "or pick a Control Panel icon",
+        "toClassic": "Switch to Classic View",
+        "toCategories": "Switch to Category View"
     }
 }

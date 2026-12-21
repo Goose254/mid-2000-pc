@@ -2,14 +2,14 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ROOT_PATH, useFsStore } from '@/common/fs';
+import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { FolderPicker } from '@/components/organisms/FolderPicker/FolderPicker';
 import { PropertiesDialog } from '@/components/organisms/PropertiesDialog/PropertiesDialog';
 
 import { driveToItem, entryToItem, ExplorerItem } from '../items';
-import { isDriveRoot, Location, SPECIAL_PATHS, VIRTUAL_DRIVES } from '../model';
+import { COMPUTER, isDriveRoot, Location, locationIcon, SPECIAL_PATHS, VIRTUAL_DRIVES } from '../model';
 import { useExplorer } from '../useExplorer';
-import { AboutDialog } from './AboutDialog';
 import { FolderOptionsDialog } from './FolderOptionsDialog';
 
 /** Ce que décrit « Propriétés » quand rien n'est sélectionné. */
@@ -33,7 +33,15 @@ export const ExplorerDialogs: React.FC = () => {
         <PropertiesDialog windowId={windowId} target={dialog.item ?? locationTarget(state.location)} onClose={closeDialog} />
       )}
       {dialog?.kind === 'folderOptions' && <FolderOptionsDialog windowId={windowId} onClose={closeDialog} />}
-      {dialog?.kind === 'about' && <AboutDialog windowId={windowId} onClose={closeDialog} />}
+      {dialog?.kind === 'about' && (
+        <AboutDialog
+          windowId={windowId}
+          title={t('about.title')}
+          program="Windows"
+          icon={locationIcon(COMPUTER, 32)}
+          onClose={closeDialog}
+        />
+      )}
       {dialog?.kind === 'transfer' && (
         <FolderPicker
           windowId={windowId}

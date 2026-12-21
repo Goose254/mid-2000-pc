@@ -9,6 +9,7 @@ import {
   createEntry,
   createShortcuts,
   deleteQuestion,
+  emptyRecycleBin,
   fsErrorMessage,
   pasteFiles,
   renameEntry,
@@ -16,6 +17,7 @@ import {
   transferFiles,
 } from '@/common/fs/operations';
 import { useUndoStore } from '@/common/fs/undoStore';
+import { useAppsStore } from '@/common/stores/appsStore';
 import { findDropTarget, useFileDragStore } from '@/common/stores/fileDragStore';
 import { isCutPath, useFileClipboardStore } from '@/common/stores/fileClipboardStore';
 import { readStored, writeStored } from '@/common/utils/storage';
@@ -158,11 +160,11 @@ export const DesktopIcons: React.FC = () => {
   const deleteFiles = (paths: string[], permanently = false) =>
     requestDeletion(paths, permanently, setMessage, () => setSelection([]));
 
-  const emptyRecycleBin = () =>
+  const askEmptyRecycleBin = () =>
     setMessage({
       ...deleteQuestion(useFsStore.getState().trash.map((item) => item.node.name), true),
       icon: 'warning',
-      onConfirm: useFsStore.getState().emptyTrash,
+      onConfirm: emptyRecycleBin,
     });
 
   const setClipboard = (op: 'copy' | 'cut') => {
@@ -489,7 +491,7 @@ export const DesktopIcons: React.FC = () => {
             <MenuItem
               label={t('desktop.menu.emptyRecycleBin')}
               disabled={useFsStore.getState().trash.length === 0}
-              onClick={emptyRecycleBin}
+              onClick={askEmptyRecycleBin}
             />
           )}
           <MenuSeparator />
@@ -522,8 +524,11 @@ export const DesktopIcons: React.FC = () => {
           <MenuSeparator />
           <MenuItem
             label={t('desktop.contextMenu.properties')}
-            disabled={!menuTarget}
-            onClick={() => setProperties(menuTarget)}
+            disabled={!menuTarget && menu.item.id !== 'my-computer'}
+            onClick={() => {
+              if (menu.item?.id === 'my-computer') void useAppsStore.getState().launchApp('sysdm.cpl');
+              else setProperties(menuTarget);
+            }}
           />
         </ContextMenu>
       )}

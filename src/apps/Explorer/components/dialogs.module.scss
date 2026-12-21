@@ -1,20 +1,11 @@
 // Boîtes de dialogue de l'Explorateur, dans le corps de `Dialog`.
 
-.sheet {
-  width: 370px;
-  margin: -6px -4px -2px;
-}
-
 .panel {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 10px;
-  width: 100%;
-  min-height: 300px;
-  box-sizing: border-box;
-  padding: 12px;
-  background: linear-gradient(180deg, #fcfcfe, #f4f3ee);
+  min-height: 276px;
 
   > button {
     align-self: flex-end;
@@ -46,20 +37,4 @@
   padding: 8px;
   border: 1px solid #7f9db9;
   background: #fff;
-}
-
-.about {
-  width: 320px;
-  line-height: 1.5;
-
-  p {
-    margin: 12px 0 0;
-  }
-}
-
-.buttons {
-  display: flex;
-  justify-content: flex-end;
-  gap: 6px;
-  margin-top: 10px;
 }

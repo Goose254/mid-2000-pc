@@ -3,18 +3,20 @@ import { useTranslation } from 'react-i18next';
 import styles from './chrome.module.scss';
 
 import { formatDateTime, formatDiskSize, formatSize, MyComputerIcon, objectCount } from '../model';
+import { CATEGORIES } from '../controlPanel';
 import { useExplorer } from '../useExplorer';
 
 /** Barre d'état : nombre d'objets, taille des fichiers et zone « Poste de travail ». */
 export const StatusBar: React.FC = () => {
   const { t } = useTranslation('Explorer');
   const { t: tCommon } = useTranslation();
-  const { items, selectedItems } = useExplorer();
+  const { items, selectedItems, state, options } = useExplorer();
+  const showsCategories = state.location.kind === 'control' && !options.classicControlPanel;
 
   const files = (selectedItems.length > 0 ? selectedItems : items).filter((item) => item.kind === 'file');
   const single = selectedItems.length === 1 ? selectedItems[0] : null;
 
-  let summary = objectCount(items.length);
+  let summary = objectCount(showsCategories ? CATEGORIES.length : items.length);
   if (single?.kind === 'file') {
     summary = t('status.file', {
       type: single.typeLabel,

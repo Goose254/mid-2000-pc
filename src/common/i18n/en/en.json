@@ -16,7 +16,9 @@
             "hintTitle": "Password Hint",
             "wrongTitle": "Did you forget your password?",
             "wrongText": "Please type your password again. Be sure to use the correct uppercase and lowercase letters.",
-            "wrongWithHint": "You can click the \"?\" button to see your password hint. Or you can type your password again. Be sure to use the correct uppercase and lowercase letters."
+            "wrongWithHint": "You can click the \"?\" button to see your password hint. Or you can type your password again. Be sure to use the correct uppercase and lowercase letters.",
+            "programs_one": "{{count}} program running",
+            "programs_other": "{{count}} programs running"
         },
         "loggingOff": "Logging off...",
         "shuttingDown": "Windows is shutting down...",
@@ -180,7 +182,36 @@
         }
     },
     "taskbar": {
-        "start": "start"
+        "start": "start",
+        "volume": "Volume",
+        "mute": "Mute",
+        "openVolume": "Open Volume Control",
+        "adjustSound": "Adjust Audio Properties",
+        "adjustDate": "Adjust Date/Time",
+        "toolbars": "Toolbars",
+        "quickLaunch": "Quick Launch",
+        "cascade": "Cascade Windows",
+        "tileHorizontally": "Tile Windows Horizontally",
+        "tileVertically": "Tile Windows Vertically",
+        "showDesktop": "Show the Desktop",
+        "showWindows": "Show Open Windows",
+        "taskManager": "Task Manager",
+        "lock": "Lock the Taskbar",
+        "properties": "Properties",
+        "minimizeGroup": "Minimize Group",
+        "closeGroup": "Close Group",
+        "propertiesTitle": "Taskbar and Start Menu Properties",
+        "tab": "Taskbar",
+        "appearance": "Taskbar appearance",
+        "notificationArea": "Notification area",
+        "option": {
+            "locked": "Lock the taskbar",
+            "autoHide": "Auto-hide the taskbar",
+            "groupSimilar": "Group similar taskbar buttons",
+            "showQuickLaunch": "Show Quick Launch",
+            "showClock": "Show the clock",
+            "showVolume": "Place volume icon in the taskbar"
+        }
     },
     "appContextMenu": {
         "restore": "Restore",
@@ -203,7 +234,13 @@
         "userAccounts": "User Accounts",
         "minesweeper": "Minesweeper",
         "calculator": "Calculator",
-        "controlPanel": "Control Panel"
+        "controlPanel": "Control Panel",
+        "display": "Display Properties",
+        "dateTime": "Date and Time Properties",
+        "sounds": "Sounds and Audio Devices Properties",
+        "regional": "Regional and Language Options",
+        "system": "System Properties",
+        "addRemove": "Add or Remove Programs"
     },
     "places": {
         "myComputer": "My Computer",
@@ -275,7 +312,10 @@
         "title": "Turn off computer",
         "standby": "Stand By",
         "turnOff": "Turn Off",
-        "restart": "Restart"
+        "restart": "Restart",
+        "logOffTitle": "Log Off Windows",
+        "switchUser": "Switch User",
+        "logOff": "Log Off"
     },
     "fileDialog": {
         "openTitle": "Open",
@@ -305,5 +345,11 @@
     "boot": {
         "enterSetup": "Enter the BIOS Setup",
         "skip": "Skip this screen"
+    },
+    "about": {
+        "notice": "A tribute to the Windows of 2005, written for the browser. No Microsoft code is used.",
+        "licensed": "This product is licensed to:",
+        "memory": "Physical memory available to Windows:",
+        "kilobytes": "KB"
     }
 }
