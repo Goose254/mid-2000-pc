@@ -3,7 +3,7 @@ import styles from './styles.module.scss'
 
 import { Button } from '@/components/atoms/Button/Button'
 import { Input } from '@/components/atoms/Input/Input'
-import { DialogFrame } from './DialogFrame'
+import { Dialog } from '@/components/organisms/Dialog/Dialog'
 
 interface NameEntryDialogProps {
       windowId: string
@@ -27,7 +27,7 @@ export const NameEntryDialog: React.FC<NameEntryDialogProps> = ({ windowId, diff
       }
 
       return (
-            <DialogFrame windowId={windowId} title="Démineur" onClose={submit} onEnter={submit}>
+            <Dialog windowId={windowId} title="Démineur" onClose={submit} onEnter={submit}>
                   <div className={styles.nameEntryContent}>
                         <p className={styles.nameEntryText}>
                               Vous avez le meilleur temps pour le niveau {difficultyLabels[difficulty]}.<br />
@@ -38,6 +38,6 @@ export const NameEntryDialog: React.FC<NameEntryDialogProps> = ({ windowId, diff
                         </div>
                         <Button onClick={submit}>OK</Button>
                   </div>
-            </DialogFrame>
+            </Dialog>
       )
 }

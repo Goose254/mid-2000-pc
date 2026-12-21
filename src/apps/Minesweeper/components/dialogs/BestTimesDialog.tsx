@@ -2,7 +2,7 @@ import React from 'react'
 import styles from './styles.module.scss'
 
 import { Button } from '@/components/atoms/Button/Button'
-import { DialogFrame } from './DialogFrame'
+import { Dialog } from '@/components/organisms/Dialog/Dialog'
 
 type BestScore = {
       time: number;
@@ -22,7 +22,7 @@ interface BestTimesDialogProps {
 
 export const BestTimesDialog: React.FC<BestTimesDialogProps> = ({ windowId, bestTimes, onReset, onClose }) => {
       return (
-            <DialogFrame windowId={windowId} title="Meilleurs temps" onClose={onClose} onEnter={onClose}>
+            <Dialog windowId={windowId} title="Meilleurs temps" onClose={onClose} onEnter={onClose}>
                   <div className={styles.bestTimesTable}>
                         <span>Débutant :</span>
                         <span>{bestTimes.beginner.time} secondes</span>
@@ -38,6 +38,6 @@ export const BestTimesDialog: React.FC<BestTimesDialogProps> = ({ windowId, best
                         <Button onClick={onReset}>Réinitialiser les scores</Button>
                         <Button onClick={onClose}>OK</Button>
                   </div>
-            </DialogFrame>
+            </Dialog>
       )
 }

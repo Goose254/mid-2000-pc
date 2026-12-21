@@ -10,8 +10,8 @@ export class XpDesktop {
     await page.clock.install();
     await page.goto('/');
     const account = page.locator('[class*=accountTile]').first();
-    for (let second = 0; second < 60 && !(await account.isVisible()); second += 1) {
-      await page.clock.runFor(1000);
+    for (let second = 0; second < 90 && !(await account.isVisible()); second += 1) {
+      await page.clock.fastForward(1000);
     }
     await this.logon();
     await page.clock.resume();

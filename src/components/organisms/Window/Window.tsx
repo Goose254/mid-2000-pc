@@ -190,10 +190,13 @@ export const Window: React.FC<WindowProps> = ({
   // Gestion du clic en dehors de la fenêtre pour la rendre inactive
   useEffect(() => {
     const handleClickOutsideWindow = (e: MouseEvent) => {
-      const targetWindowId = (e.target as HTMLDivElement)?.getAttribute("data-window-id") || null;
+      const target = e.target as HTMLElement;
+      const targetWindowId = target.getAttribute('data-window-id');
       if (
+        // Menus et boîtes de dialogue vivent hors du DOM de leur fenêtre.
+        !target.closest('[data-popup]') &&
         windowRef.current &&
-        !windowRef.current.contains(e.target as Node) &&
+        !windowRef.current.contains(target) &&
         targetWindowId !== id
       ) {
         useWindowsStore.getState().setWindowInactive(id);

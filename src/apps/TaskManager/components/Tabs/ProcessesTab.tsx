@@ -18,7 +18,7 @@ import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
 
 import { ContextMenu } from '../ContextMenu';
-import { MessageBox } from '../dialogs/TmDialog';
+import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { AffinityDialog } from '../dialogs/TaskManagerDialogs';
 import { useTaskManagerStore } from '../../stores/taskManagerStore';
 import { formatCpu, formatKo, ProcessCategory } from '../../utils/processMetrics';

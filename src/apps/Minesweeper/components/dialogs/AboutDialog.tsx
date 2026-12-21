@@ -2,7 +2,7 @@ import React from 'react'
 import styles from './styles.module.scss'
 
 import { Button } from '@/components/atoms/Button/Button'
-import { DialogFrame } from './DialogFrame'
+import { Dialog } from '@/components/organisms/Dialog/Dialog'
 
 import minesweeperIcon from '@/assets/windows-icons/winmine.exe_14_100-6.png'
 
@@ -13,7 +13,7 @@ interface AboutDialogProps {
 
 export const AboutDialog: React.FC<AboutDialogProps> = ({ windowId, onClose }) => {
       return (
-            <DialogFrame windowId={windowId} title="À propos du Démineur" onClose={onClose} onEnter={onClose}>
+            <Dialog windowId={windowId} title="À propos du Démineur" onClose={onClose} onEnter={onClose}>
                   <div className={styles.aboutContent}>
                         <img src={minesweeperIcon} alt="Icône du Démineur" className={styles.aboutIcon} />
                         <div className={styles.aboutText}>
@@ -25,6 +25,6 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({ windowId, onClose }) =
                   <div className={styles.aboutButtons}>
                         <Button onClick={onClose}>OK</Button>
                   </div>
-            </DialogFrame>
+            </Dialog>
       )
 }

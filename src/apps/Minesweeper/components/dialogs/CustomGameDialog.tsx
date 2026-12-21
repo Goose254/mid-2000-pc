@@ -3,7 +3,7 @@ import styles from './styles.module.scss'
 
 import { Button } from '@/components/atoms/Button/Button'
 import { Input } from '@/components/atoms/Input/Input'
-import { DialogFrame } from './DialogFrame'
+import { Dialog } from '@/components/organisms/Dialog/Dialog'
 
 interface CustomGameDialogProps {
       windowId: string
@@ -32,7 +32,7 @@ export const CustomGameDialog: React.FC<CustomGameDialogProps> = ({ windowId, in
       }
 
       return (
-            <DialogFrame windowId={windowId} title="Plateau de jeu personnalisé" onClose={onClose} onEnter={submit}>
+            <Dialog windowId={windowId} title="Plateau de jeu personnalisé" onClose={onClose} onEnter={submit}>
                   <div className={styles.customLayout}>
                         <div className={styles.customFields}>
                               <label htmlFor="minesweeper-custom-height">Hauteur :</label>
@@ -53,6 +53,6 @@ export const CustomGameDialog: React.FC<CustomGameDialogProps> = ({ windowId, in
                               <Button onClick={onClose}>Annuler</Button>
                         </div>
                   </div>
-            </DialogFrame>
+            </Dialog>
       )
 }

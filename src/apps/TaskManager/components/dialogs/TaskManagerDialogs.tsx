@@ -3,7 +3,7 @@ import styles from './dialogs.module.scss';
 
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
-import { TmDialog } from './TmDialog';
+import { Dialog } from '@/components/organisms/Dialog/Dialog';
 
 import taskmgrIcon from '@/assets/windows-icons/taskmgr-icon-32.png';
 
@@ -14,7 +14,7 @@ interface BaseDialogProps {
 
 /** « À propos du Gestionnaire des tâches de Windows » — boîte sobre. */
 export const AboutDialog: React.FC<BaseDialogProps> = ({ windowId, onClose }) => (
-  <TmDialog windowId={windowId} title="À propos du Gestionnaire des tâches de Windows" onClose={onClose} onEnter={onClose}>
+  <Dialog windowId={windowId} title="À propos du Gestionnaire des tâches de Windows" onClose={onClose} onEnter={onClose}>
     <div className={styles.aboutContent}>
       <img src={taskmgrIcon} alt="Gestionnaire des tâches" className={styles.aboutIcon} />
       <div className={styles.aboutText}>
@@ -28,7 +28,7 @@ export const AboutDialog: React.FC<BaseDialogProps> = ({ windowId, onClose }) =>
         OK
       </Button>
     </div>
-  </TmDialog>
+  </Dialog>
 );
 
 // Colonnes proposées dans la boîte « Sélectionner les colonnes… » (cosmétique).
@@ -60,7 +60,7 @@ export const SelectColumnsDialog: React.FC<BaseDialogProps> = ({ windowId, onClo
   const toggle = (id: string) => setChecked((prev) => ({ ...prev, [id]: !prev[id] }));
 
   return (
-    <TmDialog windowId={windowId} title="Sélectionner les colonnes" onClose={onClose} onEnter={onClose}>
+    <Dialog windowId={windowId} title="Sélectionner les colonnes" onClose={onClose} onEnter={onClose}>
       <p className={styles.columnsIntro}>
         Sélectionnez les colonnes à afficher dans la page Processus du Gestionnaire des tâches.
       </p>
@@ -83,7 +83,7 @@ export const SelectColumnsDialog: React.FC<BaseDialogProps> = ({ windowId, onClo
           Annuler
         </Button>
       </div>
-    </TmDialog>
+    </Dialog>
   );
 };
 
@@ -99,7 +99,7 @@ export const AffinityDialog: React.FC<BaseDialogProps & { processName: string }>
   const [cpu0, setCpu0] = useState(true);
 
   return (
-    <TmDialog windowId={windowId} title="Relation du processeur" onClose={onClose} onEnter={onClose}>
+    <Dialog windowId={windowId} title="Relation du processeur" onClose={onClose} onEnter={onClose}>
       <p className={styles.affinityIntro}>
         La relation du processeur contrôle sur quels processeurs le processus
         <strong> {processName} </strong> est autorisé à s'exécuter.
@@ -120,6 +120,6 @@ export const AffinityDialog: React.FC<BaseDialogProps & { processName: string }>
           Annuler
         </Button>
       </div>
-    </TmDialog>
+    </Dialog>
   );
 };
