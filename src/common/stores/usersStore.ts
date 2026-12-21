@@ -18,6 +18,8 @@ export interface UserAccount {
   isAdmin?: boolean;
   /** Mot de passe cosmétique (pas de vraie sécurité) : présence = compte protégé. */
   password?: string;
+  /** Phrase aidant à se rappeler le mot de passe, visible à l'ouverture de session. */
+  passwordHint?: string;
 }
 
 interface PersistedUsers {
@@ -82,6 +84,22 @@ const saveUsers = (users: UserAccount[]): void => {
   }
 };
 
+/** Ce compte est-il le seul administrateur ? Il ne peut alors être ni supprimé, ni limité. */
+export const isLastAdmin = (users: UserAccount[], id: string): boolean =>
+  users.every((user) => user.id === id || !user.isAdmin);
+
+/** Raison pour laquelle un nom de compte est refusé. */
+export type UserNameError = 'empty' | 'invalid' | 'exists';
+
+/** Vérifie un nom de compte ; `exceptId` est le compte que l'on renomme. */
+export const validateUserName = (users: UserAccount[], name: string, exceptId?: string): UserNameError | null => {
+  const trimmed = name.trim();
+  if (trimmed === '') return 'empty';
+  if (/["/\\[\]:;|=,+*?<>@]/.test(trimmed) || /^\.+$/.test(trimmed)) return 'invalid';
+  const isTaken = users.some((user) => user.id !== exceptId && user.name.toLowerCase() === trimmed.toLowerCase());
+  return isTaken ? 'exists' : null;
+};
+
 export interface UsersState {
   users: UserAccount[];
   /** Compte actuellement connecté (null quand la session est fermée). */
@@ -96,7 +114,7 @@ export interface UsersState {
   setAvatar: (id: string, avatar: string) => void;
   setAccountType: (id: string, isAdmin: boolean) => void;
   /** Mot de passe cosmétique : chaîne vide = suppression du mot de passe. */
-  setPassword: (id: string, password: string) => void;
+  setPassword: (id: string, password: string, hint?: string) => void;
 }
 
 export const useUsersStore = create<UsersState>((set, get) => {
@@ -149,8 +167,8 @@ export const useUsersStore = create<UsersState>((set, get) => {
 
     removeUser: (id) => {
       set((state) => {
-        // On empêche la suppression du dernier compte.
-        if (state.users.length <= 1) {
+        // Il reste toujours un administrateur, donc un compte.
+        if (isLastAdmin(state.users, id)) {
           return state;
         }
 
@@ -177,12 +195,7 @@ export const useUsersStore = create<UsersState>((set, get) => {
     setAccountType: (id, isAdmin) => {
       set((state) => {
         // On empêche de rétrograder le dernier administrateur en compte limité.
-        if (!isAdmin) {
-          const admins = state.users.filter((user) => user.isAdmin);
-          if (admins.length <= 1 && admins[0]?.id === id) {
-            return state;
-          }
-        }
+        if (!isAdmin && isLastAdmin(state.users, id)) return state;
 
         const users = state.users.map((user) =>
           user.id === id ? { ...user, isAdmin } : user
@@ -192,10 +205,10 @@ export const useUsersStore = create<UsersState>((set, get) => {
       });
     },
 
-    setPassword: (id, password) => {
+    setPassword: (id, password, hint = '') => {
       set((state) => {
         const users = state.users.map((user) =>
-          user.id === id ? { ...user, password: password || undefined } : user
+          user.id === id ? { ...user, password: password || undefined, passwordHint: (password && hint.trim()) || undefined } : user
         );
         saveUsers(users);
         return { users };

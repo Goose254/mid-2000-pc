@@ -9,7 +9,14 @@
             "edition": "XP",
             "instruction": "Pour commencer, cliquez sur votre nom d'utilisateur",
             "turnOff": "Arrêter l'ordinateur",
-            "hint": "Après vous être connecté, vous pouvez ajouter ou modifier des comptes.\nPour cela, ouvrez le Panneau de configuration, puis cliquez sur Comptes d'utilisateurs."
+            "hint": "Après vous être connecté, vous pouvez ajouter ou modifier des comptes.\nPour cela, ouvrez le Panneau de configuration, puis cliquez sur Comptes d'utilisateurs.",
+            "password": "Entrez votre mot de passe",
+            "submit": "Ouvrir la session",
+            "showHint": "Afficher l'indication de mot de passe",
+            "hintTitle": "Indication de mot de passe",
+            "wrongTitle": "Avez-vous oublié votre mot de passe ?",
+            "wrongText": "Vérifiez les majuscules, puis entrez à nouveau votre mot de passe.",
+            "wrongWithHint": "Vous pouvez cliquer sur le bouton « ? » pour afficher votre indication de mot de passe, ou entrer à nouveau votre mot de passe en vérifiant les majuscules."
         },
         "loggingOff": "Fermeture de la session...",
         "shuttingDown": "Windows va s'arrêter...",
@@ -24,32 +31,31 @@
         "title": "Comptes d'utilisateurs",
         "back": "Précédent",
         "cancel": "Annuler",
-        "connected": "connecté",
+        "connected": "Session ouverte",
         "administrator": "Administrateur de l'ordinateur",
         "limited": "Compte limité",
         "passwordProtected": "Protégé par mot de passe",
-        "lastAccountNotice": "Impossible de supprimer le dernier compte de l'ordinateur.",
         "home": {
             "pickTask": "Choisissez une tâche :",
             "taskModify": "Modifier un compte",
             "taskCreate": "Créer un nouveau compte",
             "taskLogon": "Modifier la manière dont les utilisateurs ouvrent et ferment une session",
             "orPickAccount": "ou choisissez un compte à modifier",
-            "seeAlso": "Voir aussi",
-            "seeAlsoManagePasswords": "Gérer mes mots de passe réseau",
-            "seeAlsoPassport": "Configurer mon compte pour utiliser un compte .NET Passport"
+            "seeAlsoManagePasswords": "Gérer mes mots de passe réseau"
         },
         "detail": {
             "relatedTasks": "Tâches apparentées",
             "relManageOther": "Gérer un autre compte",
-            "relLogon": "Modifier la manière dont les utilisateurs ouvrent et ferment une session",
             "question": "Que voulez-vous modifier dans le compte de {{name}} ?",
             "changeName": "Modifier le nom",
             "createPassword": "Créer un mot de passe",
             "changePassword": "Modifier le mot de passe",
             "changePicture": "Modifier l'image",
             "changeType": "Modifier le type de compte",
-            "deleteAccount": "Supprimer le compte"
+            "deleteAccount": "Supprimer le compte",
+            "removePassword": "Supprimer le mot de passe",
+            "cannotDeleteSelf": "Vous ne pouvez pas supprimer le compte avec lequel vous avez ouvert la session.",
+            "cannotDeleteAdmin": "Ce compte ne peut pas être supprimé : c'est le seul administrateur de l'ordinateur."
         },
         "rename": {
             "title": "Choisissez un nouveau nom pour le compte de {{name}}",
@@ -58,20 +64,38 @@
         },
         "picture": {
             "title": "Choisissez une nouvelle image pour le compte de {{name}}",
-            "button": "Modifier l'image"
+            "button": "Modifier l'image",
+            "current": "Image actuelle",
+            "names": {
+                "chess": "Échecs",
+                "blue": "Initiale bleue",
+                "green": "Initiale verte",
+                "orange": "Initiale orange",
+                "red": "Initiale rouge",
+                "teal": "Initiale turquoise",
+                "purple": "Initiale violette",
+                "pink": "Initiale rose"
+            }
         },
         "type": {
             "title": "Choisissez un nouveau type de compte pour {{name}}",
             "adminDesc": "Avec un compte d'administrateur de l'ordinateur, vous pouvez créer et supprimer des comptes, et modifier tous les paramètres.",
             "limitedDesc": "Avec un compte limité, vous pouvez modifier votre image et créer, modifier ou supprimer votre mot de passe.",
-            "button": "Modifier le type de compte"
+            "button": "Modifier le type de compte",
+            "lastAdmin": "Vous ne pouvez pas limiter ce compte : l'ordinateur doit garder au moins un administrateur. Donnez d'abord ce type à un autre compte."
         },
         "password": {
             "title": "Créer un mot de passe pour le compte de {{name}}",
             "field": "Entrez un nouveau mot de passe :",
             "confirm": "Confirmez le nouveau mot de passe :",
             "mismatch": "Les mots de passe saisis ne correspondent pas.",
-            "button": "Créer le mot de passe"
+            "button": "Créer le mot de passe",
+            "changeTitle": "Modifier le mot de passe du compte de {{name}}",
+            "changeButton": "Modifier le mot de passe",
+            "current": "Entrez le mot de passe actuel :",
+            "wrongCurrent": "Le mot de passe actuel est incorrect.",
+            "hint": "Entrez un mot ou une phrase servant d'indication de mot de passe (facultatif) :",
+            "hintNote": "L'indication de mot de passe sera visible par toutes les personnes utilisant cet ordinateur."
         },
         "create": {
             "title": "Nommez le nouveau compte",
@@ -79,6 +103,26 @@
             "typeTitle": "Choisissez un type de compte",
             "next": "Suivant",
             "button": "Créer le compte"
+        },
+        "homePage": "Accueil",
+        "nameNote": "Ce nom apparaîtra dans l'écran d'accueil et dans le menu Démarrer.",
+        "nameError": {
+            "empty": "Entrez un nom pour le compte.",
+            "invalid": "Un nom de compte ne peut pas contenir les caractères suivants : \" / \\ [ ] : ; | = , + * ? < > @",
+            "exists": "Un compte nommé « {{name}} » existe déjà. Entrez un autre nom."
+        },
+        "pick": {
+            "title": "Choisissez un compte à modifier"
+        },
+        "removePassword": {
+            "title": "Voulez-vous vraiment supprimer le mot de passe de {{name}} ?",
+            "text": "Sans mot de passe, toute personne pourra ouvrir une session avec ce compte et en modifier les paramètres.",
+            "button": "Supprimer le mot de passe"
+        },
+        "delete": {
+            "title": "Voulez-vous vraiment supprimer le compte de {{name}} ?",
+            "text": "Le nom, l'image et le mot de passe du compte seront supprimés. Les fichiers de cet ordinateur seront conservés.",
+            "button": "Supprimer le compte"
         }
     },
     "desktop": {

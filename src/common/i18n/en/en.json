@@ -9,7 +9,14 @@
             "edition": "XP",
             "instruction": "To begin, click your user name",
             "turnOff": "Turn off computer",
-            "hint": "After you log on, you can add or change accounts.\nJust go to Control Panel and click User Accounts."
+            "hint": "After you log on, you can add or change accounts.\nJust go to Control Panel and click User Accounts.",
+            "password": "Type your password",
+            "submit": "Log on",
+            "showHint": "Show the password hint",
+            "hintTitle": "Password Hint",
+            "wrongTitle": "Did you forget your password?",
+            "wrongText": "Please type your password again. Be sure to use the correct uppercase and lowercase letters.",
+            "wrongWithHint": "You can click the \"?\" button to see your password hint. Or you can type your password again. Be sure to use the correct uppercase and lowercase letters."
         },
         "loggingOff": "Logging off...",
         "shuttingDown": "Windows is shutting down...",
@@ -24,32 +31,31 @@
         "title": "User Accounts",
         "back": "Back",
         "cancel": "Cancel",
-        "connected": "logged on",
+        "connected": "Logged on",
         "administrator": "Computer administrator",
         "limited": "Limited account",
         "passwordProtected": "Password protected",
-        "lastAccountNotice": "You cannot delete the last account on the computer.",
         "home": {
             "pickTask": "Pick a task:",
             "taskModify": "Change an account",
             "taskCreate": "Create a new account",
             "taskLogon": "Change the way users log on or off",
             "orPickAccount": "or pick an account to change",
-            "seeAlso": "See Also",
-            "seeAlsoManagePasswords": "Manage my network passwords",
-            "seeAlsoPassport": "Set up my account to use a .NET Passport"
+            "seeAlsoManagePasswords": "Manage my network passwords"
         },
         "detail": {
             "relatedTasks": "Related Tasks",
             "relManageOther": "Manage another account",
-            "relLogon": "Change the way users log on or off",
             "question": "What do you want to change about {{name}}'s account?",
             "changeName": "Change the name",
             "createPassword": "Create a password",
             "changePassword": "Change the password",
             "changePicture": "Change the picture",
             "changeType": "Change the account type",
-            "deleteAccount": "Delete the account"
+            "deleteAccount": "Delete the account",
+            "removePassword": "Remove the password",
+            "cannotDeleteSelf": "You cannot delete the account you are logged on with.",
+            "cannotDeleteAdmin": "This account cannot be deleted: it is the only computer administrator."
         },
         "rename": {
             "title": "Provide a new name for {{name}}'s account",
@@ -58,20 +64,38 @@
         },
         "picture": {
             "title": "Pick a new picture for {{name}}'s account",
-            "button": "Change Picture"
+            "button": "Change Picture",
+            "current": "Current picture",
+            "names": {
+                "chess": "Chess",
+                "blue": "Blue initial",
+                "green": "Green initial",
+                "orange": "Orange initial",
+                "red": "Red initial",
+                "teal": "Teal initial",
+                "purple": "Purple initial",
+                "pink": "Pink initial"
+            }
         },
         "type": {
             "title": "Pick a new account type for {{name}}",
             "adminDesc": "With a computer administrator account, you can create and delete accounts and change all settings.",
             "limitedDesc": "With a limited account, you can change your picture and create, change or remove your password.",
-            "button": "Change Account Type"
+            "button": "Change Account Type",
+            "lastAdmin": "You cannot limit this account: there must be at least one computer administrator. Make another account an administrator first."
         },
         "password": {
             "title": "Create a password for {{name}}'s account",
             "field": "Type a new password:",
             "confirm": "Type the new password again to confirm:",
             "mismatch": "The passwords you typed do not match.",
-            "button": "Create Password"
+            "button": "Create Password",
+            "changeTitle": "Change {{name}}'s password",
+            "changeButton": "Change Password",
+            "current": "Type the current password:",
+            "wrongCurrent": "The current password is incorrect.",
+            "hint": "Type a word or phrase to use as a password hint (optional):",
+            "hintNote": "The password hint will be visible to everyone who uses this computer."
         },
         "create": {
             "title": "Name the new account",
@@ -79,6 +103,26 @@
             "typeTitle": "Pick an account type",
             "next": "Next",
             "button": "Create Account"
+        },
+        "homePage": "Home",
+        "nameNote": "This name will appear on the Welcome screen and on the Start menu.",
+        "nameError": {
+            "empty": "Type a name for the account.",
+            "invalid": "An account name cannot contain any of the following characters: \" / \\ [ ] : ; | = , + * ? < > @",
+            "exists": "An account named \"{{name}}\" already exists. Type a different name."
+        },
+        "pick": {
+            "title": "Pick an account to change"
+        },
+        "removePassword": {
+            "title": "Are you sure you want to remove {{name}}'s password?",
+            "text": "Without a password, anyone can log on with this account and change its settings.",
+            "button": "Remove Password"
+        },
+        "delete": {
+            "title": "Are you sure you want to delete {{name}}'s account?",
+            "text": "The account's name, picture and password will be removed. The files on this computer will be kept.",
+            "button": "Delete Account"
         }
     },
     "desktop": {

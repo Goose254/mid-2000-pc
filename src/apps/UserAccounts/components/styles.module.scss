@@ -1,347 +1,369 @@
-$font-stack: Tahoma, 'Segoe UI', Verdana, sans-serif;
-$task-blue: #1c3f95;
-$task-blue-hover: #1b60c9;
+$link: #003399;
 $pointer: url(../../../assets/cursors/pointer.cur), pointer;
 
 .applet {
   display: flex;
   flex-direction: column;
-  width: 100%;
   height: 100%;
-  background: #ffffff;
-  font-family: $font-stack;
-  font-size: 12px;
-  color: #333333;
+  background: #fff;
+  color: #000;
   overflow: hidden;
+
+  button {
+    font-family: inherit;
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
 }
 
-/* Barre de navigation (flèche « Précédent ») */
+/* Barre « Précédent / Accueil » */
 .navBar {
   display: flex;
-  align-items: center;
-  height: 30px;
-  padding: 0 8px;
-  background: linear-gradient(180deg, #f6f6f0 0%, #e7e7db 100%);
-  border-bottom: 1px solid #b7b6a5;
   flex-shrink: 0;
-}
+  gap: 4px;
+  padding: 3px 6px;
+  border-bottom: 1px solid #fff;
+  background: linear-gradient(180deg, #4d6fd0 0%, #003399 100%);
 
-.backButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
-  border: 1px solid transparent;
-  border-radius: 3px;
-  background: transparent;
-  color: #0b3d0b;
-  font-family: $font-stack;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: $pointer;
+  button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 8px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: none;
+    color: #fff;
+    font-size: 11px;
 
-  &:hover {
-    border-color: #b7cdb7;
-    background: #eaf3ea;
+    &:hover:not(:disabled) {
+      border-color: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.15);
+      cursor: $pointer;
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      filter: grayscale(1);
+    }
+  }
+
+  img {
+    width: 20px;
+    height: 20px;
   }
 }
 
 .backArrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
   width: 18px;
   height: 18px;
+  border: 1px solid #fff;
   border-radius: 50%;
-  background: #3aa03a;
-  color: #ffffff;
-  font-size: 12px;
-  line-height: 1;
-}
+  background: radial-gradient(circle at 35% 30%, #9be08f 0%, #3aa03a 55%, #1c7a1c 100%);
 
-/* Bandeau bleu de titre */
-.banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 16px;
-  background: linear-gradient(90deg, #5a7edc 0%, #6f95e6 45%, #98b3ec 100%);
-  border-bottom: 2px solid #2c4a9a;
-  color: #ffffff;
-  flex-shrink: 0;
-}
-
-.bannerTitle {
-  font-size: 18px;
-  font-weight: 700;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.35);
-}
-
-.bannerIcon {
-  width: 32px;
-  height: 32px;
+  &::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 3px;
+    border: solid transparent;
+    border-width: 4px 7px 4px 0;
+    border-right-color: #fff;
+  }
 }
 
 .content {
   display: flex;
-  flex: 1 1 auto;
+  flex: 1;
   min-height: 0;
 }
 
-/* Panneau latéral gauche */
+/* Volet bleu */
 .sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 176px;
+  width: 188px;
   flex-shrink: 0;
   padding: 14px 12px;
-  background: linear-gradient(180deg, #dbe6fb 0%, #c5d8f6 100%);
-  border-right: 1px solid #a7bfe6;
-}
-
-.sidebarTitle {
-  color: #16336f;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-/* Zone principale */
-.main {
-  flex: 1 1 auto;
-  min-width: 0;
   overflow-y: auto;
-  padding: 16px 20px;
-  background: #ffffff;
+  background: linear-gradient(180deg, #7ba2e7 0%, #6375d6 100%);
+}
+
+.sidebarHeader {
+  margin-bottom: 16px;
+  color: #fff;
+
+  h1 {
+    margin-top: 6px;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 20px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.sidebarPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 10px 10px;
+  border: 1px solid #fff;
+  border-radius: 4px 4px 0 0;
+  background: #d6dff7;
+
+  h3 {
+    margin: 0 -10px;
+    padding: 5px 10px;
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(90deg, #fff 0%, #c6d3f7 100%);
+    color: #215dc6;
+    font-size: 11px;
+  }
+
+  .taskLink {
+    color: #215dc6;
+    font-size: 11px;
+    line-height: 13px;
+
+    img {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:disabled {
+      color: #7f8db5;
+    }
+  }
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 18px 24px;
+  overflow-y: auto;
+
+  p {
+    max-width: 420px;
+    line-height: 15px;
+  }
 }
 
 .mainHeading {
-  color: $task-blue;
-  font-size: 15px;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
+  margin-bottom: 14px !important;
+  color: $link;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 21px;
 
-.mainSubHeading {
-  color: #444444;
-  font-weight: 700;
-  margin: 4px 0 10px;
-}
-
-.separator {
-  height: 1px;
-  margin: 16px 0;
-  background: #d2d2c8;
+  .taskList + & {
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 1px solid #c8d4f0;
+  }
 }
 
 /* Liens de tâches */
 .taskList {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .taskLink {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
-  padding: 2px 2px;
-  border: none;
-  background: transparent;
-  color: $task-blue;
-  font-family: $font-stack;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $link;
   font-size: 12px;
+  line-height: 16px;
   text-align: left;
-  cursor: $pointer;
 
-  &:hover .taskLinkLabel {
-    color: $task-blue-hover;
-    text-decoration: underline;
+  &:hover:not(:disabled) {
+    cursor: $pointer;
+
+    span {
+      text-decoration: underline;
+    }
+  }
+
+  &:disabled {
+    color: #aca899;
+
+    img,
+    .taskArrow {
+      opacity: 0.5;
+      filter: grayscale(1);
+    }
   }
 }
 
-.taskLinkDisabled {
-  color: #9a9a9a;
-  cursor: default;
-
-  &:hover .taskLinkLabel {
-    color: #9a9a9a;
-    text-decoration: none;
-  }
-}
-
-.taskLinkIcon {
+.taskArrow {
+  position: relative;
+  flex-shrink: 0;
   width: 16px;
   height: 16px;
-  flex-shrink: 0;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #6fc06b 0%, #2f8f2f 100%);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 5px;
+    border: solid transparent;
+    border-width: 4px 0 4px 6px;
+    border-left-color: #fff;
+  }
 }
 
-.taskLinkBullet {
-  width: 6px;
-  height: 6px;
-  flex-shrink: 0;
-  border-radius: 1px;
-  background: #7fa0dc;
-  transform: rotate(45deg);
-}
-
-.taskLinkLabel {
-  line-height: 16px;
-}
-
-/* Tuiles de comptes (accueil) */
+/* Comptes */
 .accountGrid {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
 }
 
 .accountTile {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 6px 8px;
+  gap: 10px;
+  padding: 5px;
   border: 1px solid transparent;
-  border-radius: 4px;
-  background: transparent;
+  border-radius: 3px;
+  background: none;
   text-align: left;
-  cursor: $pointer;
 
   &:hover {
-    background: #eef3fb;
     border-color: #c4d6f2;
+    background: #eef3fb;
+    cursor: $pointer;
+  }
+
+  > span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  strong {
+    overflow: hidden;
+    color: $link;
+    font-size: 12px;
+    text-overflow: ellipsis;
+  }
+
+  small {
+    color: #666;
+    font-size: 11px;
+    line-height: 13px;
+    white-space: pre-line;
   }
 }
 
-.accountTileText {
+.accountHeader {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+
+  .accountTile {
+    flex-shrink: 0;
+    pointer-events: none;
+  }
 }
 
-.accountTileName {
-  color: $task-blue;
-  font-weight: 700;
-  font-size: 13px;
-}
-
-.accountTileType {
-  color: #6a6a6a;
-  font-size: 11px;
-}
-
-/* En-tête d'écran de détail */
-.detailHeader {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding-bottom: 14px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid #d2d2c8;
-}
-
-.detailHeaderText {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.detailHeaderName {
-  color: $task-blue;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.detailHeaderType {
-  color: #6a6a6a;
-  font-size: 11px;
-}
-
-/* Champs de formulaire */
-.fieldLabel {
+/* Champs */
+.field {
   display: block;
-  margin: 10px 0 4px;
-  color: #333333;
+  margin-bottom: 12px;
+  line-height: 18px;
 }
 
 .textField {
+  display: flex;
   max-width: 260px;
-  margin-bottom: 6px;
 }
 
-.errorText {
+.main .note {
+  margin-top: 14px;
+  color: #666;
+}
+
+.main .errorText {
+  margin-top: 12px;
   color: #b00000;
-  margin: 6px 0;
 }
 
 .actionRow {
   display: flex;
-  gap: 10px;
-  margin-top: 20px;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px solid #c8d4f0;
 }
 
-/* Palette d'avatars */
+/* Images de compte */
+.pictureRow {
+  display: flex;
+  gap: 20px;
+}
+
+.currentPicture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 80px;
+  text-align: center;
+}
+
 .avatarPalette {
   display: flex;
+  flex: 1;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 4px 0;
+  align-content: flex-start;
+  gap: 6px;
+  max-height: 200px;
+  padding: 6px;
+  border: 1px solid #7f9db9;
+  overflow-y: auto;
 }
 
 .avatarChoice {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 3px;
+  padding: 2px;
   border: 2px solid transparent;
-  border-radius: 5px;
-  background: transparent;
+  border-radius: 4px;
+  background: none;
   line-height: 0;
-  cursor: $pointer;
 
   &:hover {
     border-color: #b8cdee;
+    cursor: $pointer;
   }
 }
 
-.avatarChoiceSelected {
-  border-color: #ff8c1a;
+.avatarChoice.avatarChoiceSelected {
+  border-color: #316ac5;
 }
 
-.createAvatarRow {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: 10px;
-}
-
-/* Choix du type de compte */
+/* Type de compte */
 .radioRow {
   display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 8px 0;
-  cursor: $pointer;
-
-  input {
-    margin-top: 2px;
-  }
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-bottom: 12px;
 }
 
-.radioTexts {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.radioTitle {
-  color: $task-blue;
-  font-weight: 700;
-}
-
-.radioDesc {
-  color: #555555;
-  font-size: 11px;
-  max-width: 340px;
+.main .typeDescription {
+  line-height: 16px;
 }

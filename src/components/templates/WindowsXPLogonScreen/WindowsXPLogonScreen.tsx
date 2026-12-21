@@ -1,10 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import styles from './WindowsXPLogonScreen.module.scss';
 import { useTranslation } from 'react-i18next';
 import { useUsersStore } from '@/common/stores/usersStore';
-import { Avatar } from '@/components/atoms/Avatar/Avatar';
 import ShutdownIcon from '@/assets/windows-icons/shell32.dll_14_28-9.png';
 import XPLogo from '@/assets/xp-logon-logo.png';
+import { LogonTile } from './LogonTile';
 
 interface WindowsXPLogonScreenProps {
   /** Appelé après qu'un compte a été sélectionné (session ouverte). */
@@ -23,13 +23,27 @@ export const WindowsXPLogonScreen: React.FC<WindowsXPLogonScreenProps> = ({ onLo
   const users = useUsersStore((state) => state.users);
   const login = useUsersStore((state) => state.login);
 
+  /** Compte protégé dont on tape le mot de passe. */
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === 'Escape') setSelectedId(null);
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    const tiles = [...event.currentTarget.querySelectorAll<HTMLElement>('[data-logon-account]')];
+    const current = tiles.findIndex((tile) => tile.parentElement?.contains(document.activeElement));
+    tiles[current + (event.key === 'ArrowDown' ? 1 : -1)]?.focus();
+  };
+
   const handleSelectAccount = (id: string) => {
     login(id);
     onLogin();
   };
 
   return (
-    <div className={styles.logon}>
+    <div className={styles.logon} onClick={(event) => {
+      if (!(event.target as Element).closest('button, form')) setSelectedId(null);
+    }}>
       <div className={styles.topSeparator} />
 
       <div className={styles.body}>
@@ -45,17 +59,16 @@ export const WindowsXPLogonScreen: React.FC<WindowsXPLogonScreenProps> = ({ onLo
 
         <div className={styles.divider} />
 
-        <div className={styles.accounts}>
+        <div className={styles.accounts} onKeyDown={handleKeyDown}>
           {users.map((user) => (
-            <button
+            <LogonTile
               key={user.id}
-              type="button"
-              className={styles.accountTile}
-              onClick={() => handleSelectAccount(user.id)}
-            >
-              <Avatar avatar={user.avatar} name={user.name} size={48} framed />
-              <span className={styles.accountName}>{user.name}</span>
-            </button>
+              user={user}
+              isSelected={user.id === selectedId}
+              isDimmed={selectedId !== null && user.id !== selectedId}
+              onSelect={() => setSelectedId(user.id)}
+              onLogin={() => handleSelectAccount(user.id)}
+            />
           ))}
         </div>
       </div>
