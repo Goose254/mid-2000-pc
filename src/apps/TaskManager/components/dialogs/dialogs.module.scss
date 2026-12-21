@@ -35,6 +35,11 @@
 }
 
 // --- Sélection des colonnes / Affinité -----------------------------------
+.aboutText,
+.columnsIntro {
+    cursor: default;
+}
+
 .columnsIntro {
     margin: 0 0 10px;
 }

@@ -2,8 +2,8 @@ import { create } from 'zustand';
 
 import { onSessionReset } from '@/common/session';
 import { useAppsStore } from '@/common/stores/appsStore';
-import { useUsersStore } from '@/common/stores/usersStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { readStored, writeStored } from '@/common/utils/storage';
 
 import {
   computeNetworkUsage,
@@ -46,7 +46,53 @@ export const TAB_APPLICATIONS = 0;
 export const TAB_PROCESSES = 1;
 export const TAB_PERFORMANCE = 2;
 
-interface TaskManagerState {
+/** Options du menu « Options ». */
+export interface TaskManagerOptions {
+  alwaysOnTop: boolean;
+  /** « Basculer vers » réduit le Gestionnaire des tâches. */
+  minimizeOnUse: boolean;
+  /** Réduit, il n'a plus de bouton dans la barre des tâches, seulement son icône. */
+  hideWhenMinimized: boolean;
+}
+
+/** Colonnes facultatives de l'onglet Processus, dans l'ordre d'affichage. */
+export const PROCESS_COLUMNS = [
+  'pid',
+  'userName',
+  'sessionId',
+  'cpu',
+  'cpuTime',
+  'memoryKo',
+  'peakMemoryKo',
+  'memoryDeltaKo',
+  'pageFaults',
+  'virtualMemoryKo',
+  'handles',
+  'threads',
+] as const;
+export type ProcessColumn = (typeof PROCESS_COLUMNS)[number];
+
+export type Priority = 'realtime' | 'high' | 'aboveNormal' | 'normal' | 'belowNormal' | 'low';
+
+const SETTINGS_KEY = 'mid-2000-pc-taskmgr-v1';
+
+interface Settings {
+  options: TaskManagerOptions;
+  columns: ProcessColumn[];
+}
+
+/** Comme sous Windows, les options sont retenues d'une utilisation à l'autre. */
+const loadSettings = (): Settings => {
+  const stored = readStored(SETTINGS_KEY) as Partial<Settings> | null;
+  return {
+    options: { alwaysOnTop: false, minimizeOnUse: false, hideWhenMinimized: false, ...stored?.options },
+    columns: Array.isArray(stored?.columns)
+      ? PROCESS_COLUMNS.filter((column) => stored.columns?.includes(column))
+      : ['userName', 'cpu', 'memoryKo'],
+  };
+};
+
+interface TaskManagerState extends Settings {
   tickCount: number;
   refreshRate: RefreshRate;
   metrics: SystemMetrics;
@@ -57,7 +103,7 @@ interface TaskManagerState {
   /** pids des processus système synthétiques terminés par l'utilisateur. */
   terminatedPids: Set<string>;
   /** Priorité affichée par pid (cosmétique, style XP). */
-  priorities: Record<string, string>;
+  priorities: Record<string, Priority>;
   /** Onglet actif (contrôlé pour permettre « Aller au processus »). */
   activeTabIndex: number;
   /** pid à sélectionner dans l'onglet Processus (consommé une fois). */
@@ -72,7 +118,9 @@ interface TaskManagerState {
   /** Repart de zéro (fin de session) : processus terminés, priorités, courbes. */
   resetSession: () => void;
   /** Mémorise la priorité (cosmétique) d'un processus. */
-  setPriority: (pid: string, priority: string) => void;
+  setPriority: (pid: string, priority: Priority) => void;
+  toggleOption: (option: keyof TaskManagerOptions) => void;
+  setColumns: (columns: ProcessColumn[]) => void;
   /** Avance d'un pas la simulation et rafraîchit métriques + historiques. */
   tick: () => void;
 }
@@ -82,12 +130,6 @@ function pushHistory(history: number[], value: number): number[] {
   const next = history.length >= HISTORY_LENGTH ? history.slice(1) : history.slice();
   next.push(value);
   return next;
-}
-
-/** Nom du compte actuellement connecté (ou « Utilisateur » par défaut). */
-function currentUserName(): string {
-  const { users, currentUserId } = useUsersStore.getState();
-  return users.find((user) => user.id === currentUserId)?.name ?? 'Utilisateur';
 }
 
 /**
@@ -104,6 +146,7 @@ function runningUserInstances() {
 }
 
 export const useTaskManagerStore = create<TaskManagerState>((set, get) => ({
+  ...loadSettings(),
   tickCount: 0,
   refreshRate: 'normal',
   metrics: emptyMetrics(),
@@ -146,13 +189,24 @@ export const useTaskManagerStore = create<TaskManagerState>((set, get) => ({
   setPriority: (pid, priority) =>
     set((state) => ({ priorities: { ...state.priorities, [pid]: priority } })),
 
+  toggleOption: (option) => {
+    const { options, columns } = get();
+    const next = { ...options, [option]: !options[option] };
+    set({ options: next });
+    writeStored(SETTINGS_KEY, { options: next, columns } satisfies Settings);
+  },
+
+  setColumns: (columns) => {
+    set({ columns });
+    writeStored(SETTINGS_KEY, { options: get().options, columns } satisfies Settings);
+  },
+
   tick: () => {
     const state = get();
     const nextTick = state.tickCount + 1;
 
     const metrics = computeSystemMetrics(
       runningUserInstances(),
-      currentUserName(),
       nextTick,
       state.terminatedPids
     );

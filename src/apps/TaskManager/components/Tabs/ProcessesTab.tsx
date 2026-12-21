@@ -1,355 +1,192 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import styles from './ApplicationsTab.module.scss';
+import React, { useEffect, useMemo, useState } from 'react';
+import { createColumnHelper } from '@tanstack/react-table';
+import { useTranslation } from 'react-i18next';
+import styles from './tabs.module.scss';
 
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useSystemStore } from '@/common/stores/systemStore';
+import { useCurrentUser } from '@/common/stores/usersStore';
 import { Button } from '@/components/atoms/Button/Button';
-
-import {
-  createColumnHelper,
-  getCoreRowModel,
-  getSortedRowModel,
-  useReactTable,
-} from '@tanstack/react-table';
-import { OverlayScrollbarsComponent, OverlayScrollbarsComponentRef } from 'overlayscrollbars-react';
-import { Table } from '@/components/molecules/Table/Table';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
-
-import { ContextMenu } from '../ContextMenu';
+import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
+import { Priority, ProcessColumn, useTaskManagerStore } from '../../stores/taskManagerStore';
+import { formatCpu, formatCpuTime, formatKo, formatNumber, IDLE_PID, ProcessMetric } from '../../utils/processMetrics';
 import { AffinityDialog } from '../dialogs/TaskManagerDialogs';
-import { useTaskManagerStore } from '../../stores/taskManagerStore';
-import { formatCpu, formatKo, ProcessCategory } from '../../utils/processMetrics';
+import { TabTable } from './TabTable';
 
 interface ProcessesTabProps {
   taskManagerWindowId: string;
 }
 
-type ProcessRow = {
-  pid: string;
-  imageName: string;
-  userName: string;
-  cpu: number;
-  memoryKo: number;
-  category: ProcessCategory;
+const PRIORITIES: Priority[] = ['realtime', 'high', 'aboveNormal', 'normal', 'belowNormal', 'low'];
+
+type NumericField = 'displayPid' | Exclude<ProcessColumn, 'pid' | 'userName' | 'sessionId'>;
+
+/** Colonnes de nombres : champ affiché, mise en forme et largeur. */
+const NUMERIC_COLUMNS: Partial<
+  Record<ProcessColumn, { field: NumericField; format: (value: number) => string; size: number }>
+> = {
+  pid: { field: 'displayPid', format: String, size: 55 },
+  cpu: { field: 'cpu', format: formatCpu, size: 70 },
+  cpuTime: { field: 'cpuTime', format: formatCpuTime, size: 100 },
+  memoryKo: { field: 'memoryKo', format: formatKo, size: 90 },
+  peakMemoryKo: { field: 'peakMemoryKo', format: formatKo, size: 115 },
+  memoryDeltaKo: { field: 'memoryDeltaKo', format: formatKo, size: 90 },
+  pageFaults: { field: 'pageFaults', format: formatNumber, size: 95 },
+  virtualMemoryKo: { field: 'virtualMemoryKo', format: formatKo, size: 90 },
+  handles: { field: 'handles', format: formatNumber, size: 60 },
+  threads: { field: 'threads', format: formatNumber, size: 60 },
 };
 
-// Niveaux de priorité proposés par le menu contextuel (cosmétiques).
-const PRIORITY_LEVELS = [
-  'Temps réel',
-  'Haute',
-  'Supérieure à la normale',
-  'Normale',
-  'Inférieure à la normale',
-  'Basse',
-] as const;
-const DEFAULT_PRIORITY = 'Normale';
-
-const columnHelper = createColumnHelper<ProcessRow>();
-
-/** Coche affichée en regard de la priorité courante dans le sous-menu. */
-const priorityCheck = (checked: boolean): React.ReactNode =>
-  checked ? <span style={{ paddingRight: 4 }}>•</span> : undefined;
+const columnHelper = createColumnHelper<ProcessMetric>();
 
 export const TaskManagerProcessesTab: React.FC<ProcessesTabProps> = ({ taskManagerWindowId }) => {
+  const { t } = useTranslation('TaskManager');
+  const { t: tCommon } = useTranslation();
   const processes = useTaskManagerStore((state) => state.metrics.processes);
   const priorities = useTaskManagerStore((state) => state.priorities);
-  const setPriority = useTaskManagerStore((state) => state.setPriority);
-  const terminateProcess = useTaskManagerStore((state) => state.terminateProcess);
-  const tick = useTaskManagerStore((state) => state.tick);
+  const visibleColumns = useTaskManagerStore((state) => state.columns);
   const processToSelect = useTaskManagerStore((state) => state.processToSelect);
-  const clearProcessToSelect = useTaskManagerStore((state) => state.clearProcessToSelect);
-  const triggerBsod = useSystemStore((state) => state.triggerBsod);
+  const { setPriority, terminateProcess, tick, clearProcessToSelect } = useTaskManagerStore.getState();
+  const userName = useCurrentUser()?.name ?? tCommon('startMenu.defaultUser');
 
-  const [rowSelection, setRowSelection] = useState<Record<string, boolean>>({});
+  const [selectedPid, setSelectedPid] = useState<string | null>(null);
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number; pid: string } | null>(null);
-  // Boîte de message en cours (avertissement de terminaison ou accès refusé).
-  const [messageDialog, setMessageDialog] = useState<
-    { kind: 'warning' | 'accessDenied'; proc: ProcessRow } | null
-  >(null);
+  const [message, setMessage] = useState<{ kind: 'warning' | 'denied'; target: ProcessMetric } | null>(null);
   const [affinityProcess, setAffinityProcess] = useState<string | null>(null);
 
-  const osRef = useRef<OverlayScrollbarsComponentRef>(null);
+  const selected = processes.find((process) => process.pid === selectedPid);
+  const contextProcess = processes.find((process) => process.pid === contextMenu?.pid);
 
-  const data = useMemo<ProcessRow[]>(
-    () =>
-      processes.map((process) => ({
-        pid: process.pid,
-        imageName: process.imageName,
-        userName: process.userName,
-        cpu: process.cpu,
-        memoryKo: process.memoryKo,
-        category: process.category,
-      })),
-    [processes]
-  );
-
-  const getProcess = useCallback((pid: string) => data.find((row) => row.pid === pid), [data]);
-
-  // Clic droit : sélectionne d'abord la ligne, puis ouvre le menu contextuel.
-  const openContextMenu = useCallback((event: React.MouseEvent, pid: string) => {
-    event.preventDefault();
-    event.stopPropagation();
-    setRowSelection({ [pid]: true });
-    setContextMenu({ x: event.clientX, y: event.clientY, pid });
-  }, []);
-
-  const columns = useMemo(
-    () => [
-      columnHelper.accessor('imageName', {
-        cell: (info) => (
-          <div onContextMenu={(event) => openContextMenu(event, info.row.original.pid)}>
-            {info.getValue()}
-          </div>
-        ),
-        header: () => <span>Nom de l'image</span>,
-        enableResizing: true,
-        size: 140,
+  const columns = useMemo(() => {
+    const header = (column: string) => t(`columns.header.${column}`);
+    return [
+      columnHelper.accessor((process) => (process.pid === IDLE_PID ? t('processes.idle') : process.imageName), {
+        id: 'imageName',
+        header: header('imageName'),
+        size: 155,
       }),
-      columnHelper.accessor('userName', {
-        cell: (info) => (
-          <div onContextMenu={(event) => openContextMenu(event, info.row.original.pid)}>
-            {info.getValue()}
-          </div>
-        ),
-        header: () => <span>Nom de l'utilisateur</span>,
-        enableResizing: true,
-        size: 110,
+      ...visibleColumns.map((column) => {
+        const numeric = NUMERIC_COLUMNS[column];
+        if (numeric) {
+          return columnHelper.accessor(numeric.field, {
+            id: column,
+            header: header(column),
+            cell: (info) => <div className={styles.numberCell}>{numeric.format(info.getValue())}</div>,
+            size: numeric.size,
+          });
+        }
+        return column === 'sessionId'
+          ? columnHelper.display({
+              id: column,
+              header: header(column),
+              cell: () => <div className={styles.numberCell}>0</div>,
+              size: 80,
+            })
+          : columnHelper.accessor(
+              (process) => (process.account === 'user' ? userName : t(`processes.account.${process.account}`)),
+              { id: column, header: header(column), size: 125 }
+            );
       }),
-      columnHelper.accessor('cpu', {
-        cell: (info) => (
-          <div
-            style={{ textAlign: 'right', paddingRight: '5px' }}
-            onContextMenu={(event) => openContextMenu(event, info.row.original.pid)}
-          >
-            {formatCpu(info.getValue())}
-          </div>
-        ),
-        header: () => <span>Processeur</span>,
-        enableResizing: true,
-        size: 60,
-      }),
-      columnHelper.accessor('memoryKo', {
-        cell: (info) => (
-          <div
-            style={{ textAlign: 'right', paddingRight: '5px' }}
-            onContextMenu={(event) => openContextMenu(event, info.row.original.pid)}
-          >
-            {formatKo(info.getValue())}
-          </div>
-        ),
-        header: () => <span>Util. mémoire</span>,
-        enableResizing: true,
-        size: 80,
-      }),
-    ],
-    [openContextMenu]
-  );
+    ];
+  }, [t, visibleColumns, userName]);
 
-  const table = useReactTable({
-    data,
-    columns,
-    // La ligne est identifiée par le pid : la sélection reste stable malgré le
-    // rafraîchissement des métriques à chaque tick.
-    getRowId: (row) => row.pid,
-    defaultColumn: {
-      minSize: 60,
-      maxSize: 800,
-    },
-    columnResizeMode: 'onChange',
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    enableSorting: true,
-    enableRowSelection: true,
-    enableMultiRowSelection: false,
-    onRowSelectionChange: setRowSelection,
-    state: {
-      rowSelection,
-    },
-  });
-
-  // Calcul des variables CSS pour définir dynamiquement la largeur des colonnes.
-  const columnSizeVars: { [key: string]: number } = {};
-  table.getFlatHeaders().forEach((header) => {
-    columnSizeVars[`--header-${header.id}-size`] = header.getSize();
-    columnSizeVars[`--col-${header.column.id}-size`] = header.column.getSize();
-  });
-
-  // pid du processus sélectionné (sélection unique).
-  const selectedPid = Object.keys(rowSelection)[0];
-  const selectedProcess = data.find((row) => row.pid === selectedPid);
-  const hasSelection = !!selectedProcess;
-
-  // Basculement inter-onglets : « Aller au processus » demande la sélection d'un
-  // pid ; on l'applique dès qu'il existe dans la liste, puis on consomme la demande.
+  // « Aller au processus », demandé depuis l'onglet Applications.
   useEffect(() => {
     if (!processToSelect) return;
-    if (data.some((row) => row.pid === processToSelect)) {
-      setRowSelection({ [processToSelect]: true });
-    }
+    setSelectedPid(processToSelect);
     clearProcessToSelect();
-  }, [processToSelect, data, clearProcessToSelect]);
+  }, [processToSelect, clearProcessToSelect]);
 
-  /** Termine réellement un processus « normal ». */
-  const performTerminate = useCallback(
-    (proc: ProcessRow) => {
-      // Contrairement à « Fin de tâche », l'application n'a pas son mot à dire :
-      // `killInstance` ferme ses fenêtres sans passer par `beforeClose`.
-      if (useAppsStore.getState().instances.some((instance) => instance.pid === proc.pid)) {
-        useAppsStore.getState().killInstance(proc.pid);
-      } else {
-        // Processus système synthétique (svchost, spoolsv, ...) : on le retire
-        // de la liste virtuelle du Gestionnaire des tâches.
-        terminateProcess(proc.pid);
-      }
+  /** Selon le processus : refus, écran bleu, ou avertissement avant de terminer. */
+  const requestTerminate = (target: ProcessMetric) => {
+    if (target.category === 'protected') setMessage({ kind: 'denied', target });
+    else if (target.category === 'fatal') useSystemStore.getState().triggerBsod(target.imageName);
+    else setMessage({ kind: 'warning', target });
+  };
 
-      tick();
-      setRowSelection({});
-    },
-    [terminateProcess, tick]
-  );
+  const terminate = (target: ProcessMetric) => {
+    // Contrairement à « Fin de tâche », l'application n'a pas son mot à dire :
+    // `killInstance` ferme ses fenêtres sans passer par `beforeClose`.
+    const apps = useAppsStore.getState();
+    if (apps.instances.some((instance) => instance.pid === target.pid)) apps.killInstance(target.pid);
+    else terminateProcess(target.pid);
+    tick();
+  };
 
-  /**
-   * Point d'entrée unique de la terminaison — partagé par le bouton et le menu
-   * contextuel. Aiguille selon la catégorie du processus (fidélité XP).
-   */
-  const requestTerminate = useCallback(
-    (proc: ProcessRow | undefined) => {
-      if (!proc) return;
-      switch (proc.category) {
-        case 'protected':
-          // Processus inactif du système / System : « Accès refusé ».
-          setMessageDialog({ kind: 'accessDenied', proc });
-          break;
-        case 'fatal':
-          // smss/csrss/winlogon/services/lsass : écran bleu puis redémarrage.
-          triggerBsod(proc.imageName);
-          break;
-        case 'normal':
-        default:
-          // Avertissement XP avant de terminer.
-          setMessageDialog({ kind: 'warning', proc });
-          break;
-      }
-    },
-    [triggerBsod]
-  );
-
-  const closeContextMenu = useCallback(() => setContextMenu(null), []);
-
-  const contextProcess = contextMenu ? getProcess(contextMenu.pid) : undefined;
-  const currentPriority = contextMenu ? priorities[contextMenu.pid] ?? DEFAULT_PRIORITY : DEFAULT_PRIORITY;
+  const closeMessage = () => setMessage(null);
 
   return (
     <div className={styles.tabContent}>
-      <OverlayScrollbarsComponent
-        className={`overlayscrollbars-react ${styles.tableContainer}`}
-        ref={osRef}
-        options={{ scrollbars: { autoHide: 'never', clickScroll: true } }}
-        defer
-      >
-        {/* Pas de `onClickOutside` : le molecule Table efface la sélection au
-            `mousedown` (avant le `click`), ce qui désactiverait le bouton
-            « Terminer le processus » au moment même où on le presse. XP conserve
-            d'ailleurs la sélection quand on clique dans le vide. */}
-        <Table table={table} columnSizeVars={columnSizeVars} />
-      </OverlayScrollbarsComponent>
-      <div style={{ display: 'flex', alignSelf: 'end', justifyContent: 'end', flexGrow: 0 }}>
-        <Button
-          disabled={!hasSelection}
-          onClick={() => requestTerminate(selectedProcess)}
-          className="blockOutsideClick"
-        >
-          Terminer le processus
+      <TabTable
+        data={processes}
+        columns={columns}
+        getRowId={(process) => process.pid}
+        selectedId={selectedPid}
+        onSelect={setSelectedPid}
+        onRowContextMenu={(event, process) =>
+          setContextMenu({ x: event.clientX, y: event.clientY, pid: process.pid })
+        }
+      />
+      <div className={styles.buttons}>
+        <Button disabled={!selected} onClick={() => selected && requestTerminate(selected)}>
+          {t('processes.end')}
         </Button>
       </div>
 
       {contextMenu && contextProcess && (
-        <ContextMenu x={contextMenu.x} y={contextMenu.y} onClose={closeContextMenu}>
-          <MenuItem
-            label="Terminer le processus"
-            onClick={() => {
-              closeContextMenu();
-              requestTerminate(contextProcess);
-            }}
-          />
-          <MenuItem
-            label="Terminer l'arborescence du processus"
-            onClick={() => {
-              closeContextMenu();
-              requestTerminate(contextProcess);
-            }}
-          />
-          <MenuItem label="Déboguer" aria-disabled />
+        <ContextMenu x={contextMenu.x} y={contextMenu.y} onClose={() => setContextMenu(null)}>
+          <MenuItem label={t('processes.end')} onClick={() => requestTerminate(contextProcess)} />
+          <MenuItem label={t('processes.endTree')} onClick={() => requestTerminate(contextProcess)} />
+          <MenuItem label={t('processes.debug')} disabled />
           <MenuSeparator />
-          <MenuItem label="Définir la priorité">
+          <MenuItem label={t('processes.setPriority')}>
             <FloatingMenu>
-              {PRIORITY_LEVELS.map((level) => (
+              {PRIORITIES.map((priority) => (
                 <MenuItem
-                  key={level}
-                  label={level}
-                  iconElement={priorityCheck(currentPriority === level)}
-                  onClick={() => {
-                    closeContextMenu();
-                    setPriority(contextProcess.pid, level);
-                  }}
+                  key={priority}
+                  label={t(`processes.priority.${priority}`)}
+                  mark={(priorities[contextProcess.pid] ?? 'normal') === priority && 'bullet'}
+                  onClick={() => setPriority(contextProcess.pid, priority)}
                 />
               ))}
             </FloatingMenu>
           </MenuItem>
           <MenuItem
-            label="Définir l'affinité..."
-            onClick={() => {
-              closeContextMenu();
-              setAffinityProcess(contextProcess.imageName);
-            }}
+            label={t('processes.setAffinity')}
+            onClick={() => setAffinityProcess(contextProcess.imageName)}
           />
         </ContextMenu>
       )}
 
-      {messageDialog?.kind === 'warning' && (
+      {message?.kind === 'warning' && (
         <MessageBox
           windowId={taskManagerWindowId}
-          title="Avertissement du Gestionnaire des tâches"
+          title={t('warning.title')}
           icon="warning"
-          message={
-            <>
-              AVERTISSEMENT : la fin d'un processus peut entraîner des résultats indésirables,
-              dont la perte de données et l'instabilité du système. Le processus n'aura pas la
-              possibilité d'enregistrer son état ou ses données avant d'être terminé. Voulez-vous
-              terminer le processus ?
-            </>
-          }
-          confirmLabel="Oui"
-          cancelLabel="Non"
+          message={t('warning.message')}
+          confirmLabel={tCommon('dialog.yes')}
+          cancelLabel={tCommon('dialog.no')}
           onConfirm={() => {
-            const proc = messageDialog.proc;
-            setMessageDialog(null);
-            performTerminate(proc);
+            closeMessage();
+            terminate(message.target);
           }}
-          onCancel={() => setMessageDialog(null)}
+          onCancel={closeMessage}
         />
       )}
-
-      {messageDialog?.kind === 'accessDenied' && (
+      {message?.kind === 'denied' && (
         <MessageBox
           windowId={taskManagerWindowId}
-          title="Gestionnaire des tâches"
+          title={t('denied.title')}
           icon="error"
-          message={
-            <>
-              Impossible de terminer le processus.
-              <br />
-              Accès refusé.
-            </>
-          }
-          confirmLabel="OK"
-          onConfirm={() => setMessageDialog(null)}
+          message={t('denied.message')}
+          confirmLabel={tCommon('dialog.ok')}
+          onConfirm={closeMessage}
         />
       )}
-
       {affinityProcess && (
         <AffinityDialog
           windowId={taskManagerWindowId}

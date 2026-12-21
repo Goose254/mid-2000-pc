@@ -1,118 +1,57 @@
-import React, { useMemo, useRef } from 'react';
+import React, { useMemo, useState } from 'react';
+import { createColumnHelper } from '@tanstack/react-table';
+import { useTranslation } from 'react-i18next';
 import styles from './NetworkTab.module.scss';
 
 import { useTaskManagerStore } from '../../stores/taskManagerStore';
 import { GraphCanvas } from './PerfCanvas';
+import { TabTable } from './TabTable';
 
-import {
-  createColumnHelper,
-  getCoreRowModel,
-  getSortedRowModel,
-  useReactTable,
-} from '@tanstack/react-table';
-import { OverlayScrollbarsComponent, OverlayScrollbarsComponentRef } from 'overlayscrollbars-react';
-import { Table } from '@/components/molecules/Table/Table';
-
-type AdapterRow = {
+interface Adapter {
   id: string;
-  adapter: string;
-  usage: string;
-  speed: string;
-  state: string;
-};
+  /** Utilisation du réseau, en pourcentage. */
+  usage: number;
+}
 
-const columnHelper = createColumnHelper<AdapterRow>();
-
-const columns = [
-  columnHelper.accessor('adapter', {
-    cell: (info) => info.getValue(),
-    header: () => <span>Carte réseau</span>,
-    enableResizing: true,
-    size: 142,
-  }),
-  columnHelper.accessor('usage', {
-    cell: (info) => info.getValue(),
-    header: () => <span>Utilisation du réseau</span>,
-    enableResizing: true,
-    size: 112,
-  }),
-  columnHelper.accessor('speed', {
-    cell: (info) => info.getValue(),
-    header: () => <span>Vitesse de la liaison</span>,
-    enableResizing: true,
-    size: 92,
-  }),
-  columnHelper.accessor('state', {
-    cell: (info) => info.getValue(),
-    header: () => <span>État</span>,
-    enableResizing: true,
-    size: 84,
-  }),
-];
+const columnHelper = createColumnHelper<Adapter>();
 
 export const TaskManagerNetworkTab: React.FC = () => {
+  const { t } = useTranslation('TaskManager');
   const netHistory = useTaskManagerStore((state) => state.netHistory);
   const tick = useTaskManagerStore((state) => state.tickCount);
-  const [rowSelection, setRowSelection] = React.useState<Record<string, boolean>>({});
-  const osRef = useRef<OverlayScrollbarsComponentRef>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  const currentUsage = netHistory.length > 0 ? netHistory[netHistory.length - 1] : 0;
-  // Une décimale, format français (« 0,5 % »).
-  const usageLabel = `${currentUsage.toLocaleString('fr-FR', {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 1,
-  })} %`;
+  const usage = netHistory[netHistory.length - 1] ?? 0;
+  const adapters = useMemo<Adapter[]>(() => [{ id: 'lan', usage }], [usage]);
 
-  const data = useMemo<AdapterRow[]>(
+  const columns = useMemo(
     () => [
-      {
-        id: 'lan',
-        adapter: 'Connexion au réseau local',
-        usage: usageLabel,
-        speed: '100 Mbits/s',
-        state: 'Opérationnel',
-      },
+      columnHelper.display({ id: 'adapter', header: t('network.adapter'), cell: () => t('network.lan'), size: 142 }),
+      columnHelper.accessor('usage', {
+        header: t('network.usage'),
+        cell: (info) => t('units.percent', { value: info.getValue() }),
+        size: 115,
+      }),
+      columnHelper.display({ id: 'speed', header: t('network.speed'), cell: () => t('network.linkSpeed'), size: 112 }),
+      columnHelper.display({ id: 'state', header: t('network.state'), cell: () => t('network.operational'), size: 80 }),
     ],
-    [usageLabel],
+    [t]
   );
-
-  const table = useReactTable({
-    data,
-    columns,
-    getRowId: (row) => row.id,
-    defaultColumn: { minSize: 55, maxSize: 800 },
-    columnResizeMode: 'onChange',
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    enableSorting: true,
-    enableRowSelection: true,
-    enableMultiRowSelection: false,
-    onRowSelectionChange: setRowSelection,
-    state: { rowSelection },
-  });
-
-  const columnSizeVars: { [key: string]: number } = {};
-  table.getFlatHeaders().forEach((header) => {
-    columnSizeVars[`--header-${header.id}-size`] = header.getSize();
-    columnSizeVars[`--col-${header.column.id}-size`] = header.column.getSize();
-  });
 
   return (
     <div className={styles.netContent}>
       <fieldset className={styles.box}>
-        <legend>Connexion au réseau local</legend>
+        <legend>{t('network.lan')}</legend>
         <GraphCanvas history={netHistory} tick={tick} color="#ffff00" className={styles.graphCanvas} />
       </fieldset>
-
-      {/* Même tableau partagé que les autres onglets (fond blanc, en-tête XP). */}
-      <OverlayScrollbarsComponent
-        className={`overlayscrollbars-react ${styles.tableContainer}`}
-        ref={osRef}
-        options={{ scrollbars: { autoHide: 'never', clickScroll: true } }}
-        defer
-      >
-        <Table table={table} columnSizeVars={columnSizeVars} />
-      </OverlayScrollbarsComponent>
+      <TabTable
+        data={adapters}
+        columns={columns}
+        getRowId={(adapter) => adapter.id}
+        selectedId={selectedId}
+        onSelect={setSelectedId}
+        className={styles.tableContainer}
+      />
     </div>
   );
 };

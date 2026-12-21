@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import styles from './dialogs.module.scss';
 
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { Dialog } from '@/components/organisms/Dialog/Dialog';
+import { PROCESS_COLUMNS, ProcessColumn, useTaskManagerStore } from '../../stores/taskManagerStore';
 
 import taskmgrIcon from '@/assets/windows-icons/taskmgr-icon-32.png';
 
@@ -12,114 +14,97 @@ interface BaseDialogProps {
   onClose: () => void;
 }
 
-/** « À propos du Gestionnaire des tâches de Windows » — boîte sobre. */
-export const AboutDialog: React.FC<BaseDialogProps> = ({ windowId, onClose }) => (
-  <Dialog windowId={windowId} title="À propos du Gestionnaire des tâches de Windows" onClose={onClose} onEnter={onClose}>
-    <div className={styles.aboutContent}>
-      <img src={taskmgrIcon} alt="Gestionnaire des tâches" className={styles.aboutIcon} />
-      <div className={styles.aboutText}>
-        <span className={styles.aboutName}>Gestionnaire des tâches de Windows</span>
-        <span>Reproduction du Gestionnaire des tâches de Windows XP</span>
-        <span>mid-2000-pc — hommage, sans code original</span>
-      </div>
-    </div>
+/** « OK » et, si `onCancel` est fourni, « Annuler ». */
+const DialogButtons: React.FC<{ onOk: () => void; onCancel?: () => void }> = ({ onOk, onCancel }) => {
+  const { t } = useTranslation();
+  return (
     <div className={styles.buttonsRowEnd}>
-      <Button className={styles.dialogButton} onClick={onClose}>
-        OK
+      <Button className={styles.dialogButton} onClick={onOk}>
+        {t('dialog.ok')}
       </Button>
+      {onCancel && (
+        <Button className={styles.dialogButton} onClick={onCancel}>
+          {t('dialog.cancel')}
+        </Button>
+      )}
     </div>
-  </Dialog>
-);
-
-// Colonnes proposées dans la boîte « Sélectionner les colonnes… » (cosmétique).
-const COLUMN_OPTIONS: { id: string; label: string; defaultChecked: boolean }[] = [
-  { id: 'pid', label: 'Identificateur de processus (PID)', defaultChecked: false },
-  { id: 'user', label: "Nom de l'utilisateur", defaultChecked: true },
-  { id: 'session', label: 'ID de session', defaultChecked: false },
-  { id: 'cpu', label: 'Utilisation du processeur', defaultChecked: true },
-  { id: 'cputime', label: 'Durée UC', defaultChecked: false },
-  { id: 'mem', label: 'Utilisation de la mémoire', defaultChecked: true },
-  { id: 'peakmem', label: 'Pic d’utilisation mémoire', defaultChecked: false },
-  { id: 'memdelta', label: 'Delta de mémoire', defaultChecked: false },
-  { id: 'faults', label: 'Défauts de page', defaultChecked: false },
-  { id: 'handles', label: 'Nombre de handles', defaultChecked: false },
-  { id: 'threads', label: 'Nombre de threads', defaultChecked: false },
-  { id: 'vmem', label: 'Taille de la mémoire virtuelle', defaultChecked: false },
-];
-
-/**
- * « Sélectionner les colonnes… » : cases à cocher listant les colonnes de
- * l'onglet Processus. Cosmétique : la sélection n'altère pas le tableau, mais
- * l'état des cases est réel.
- */
-export const SelectColumnsDialog: React.FC<BaseDialogProps> = ({ windowId, onClose }) => {
-  const [checked, setChecked] = useState<Record<string, boolean>>(() =>
-    Object.fromEntries(COLUMN_OPTIONS.map((column) => [column.id, column.defaultChecked]))
   );
+};
 
-  const toggle = (id: string) => setChecked((prev) => ({ ...prev, [id]: !prev[id] }));
+/** « À propos du Gestionnaire des tâches de Windows ». */
+export const AboutDialog: React.FC<BaseDialogProps> = ({ windowId, onClose }) => {
+  const { t } = useTranslation('TaskManager');
+  return (
+    <Dialog windowId={windowId} title={t('about.title')} onClose={onClose} onEnter={onClose}>
+      <div className={styles.aboutContent}>
+        <img src={taskmgrIcon} alt="" className={styles.aboutIcon} />
+        <div className={styles.aboutText}>
+          <span className={styles.aboutName}>{t('about.name')}</span>
+          <span>{t('about.description')}</span>
+          <span>{t('about.notice')}</span>
+        </div>
+      </div>
+      <DialogButtons onOk={onClose} />
+    </Dialog>
+  );
+};
+
+/** « Sélectionner les colonnes... » de l'onglet Processus. */
+export const SelectColumnsDialog: React.FC<BaseDialogProps> = ({ windowId, onClose }) => {
+  const { t } = useTranslation('TaskManager');
+  const [selected, setSelected] = useState<ProcessColumn[]>(() => useTaskManagerStore.getState().columns);
+
+  const toggle = (column: ProcessColumn) =>
+    setSelected((current) =>
+      PROCESS_COLUMNS.filter((other) => current.includes(other) !== (other === column))
+    );
+
+  const apply = () => {
+    useTaskManagerStore.getState().setColumns(selected);
+    onClose();
+  };
 
   return (
-    <Dialog windowId={windowId} title="Sélectionner les colonnes" onClose={onClose} onEnter={onClose}>
-      <p className={styles.columnsIntro}>
-        Sélectionnez les colonnes à afficher dans la page Processus du Gestionnaire des tâches.
-      </p>
+    <Dialog windowId={windowId} title={t('columns.title')} onClose={onClose} onEnter={apply}>
+      <p className={styles.columnsIntro}>{t('columns.intro')}</p>
       <div className={styles.columnsList}>
-        {COLUMN_OPTIONS.map((column) => (
-          <div key={column.id} className={styles.checkRow}>
+        {PROCESS_COLUMNS.map((column) => (
+          <div key={column} className={styles.checkRow}>
             <Checkbox
-              label={column.label}
-              checked={!!checked[column.id]}
-              onChange={() => toggle(column.id)}
+              label={t(`columns.name.${column}`)}
+              checked={selected.includes(column)}
+              onChange={() => toggle(column)}
             />
           </div>
         ))}
       </div>
-      <div className={styles.buttonsRowEnd}>
-        <Button className={styles.dialogButton} onClick={onClose}>
-          OK
-        </Button>
-        <Button className={styles.dialogButton} onClick={onClose}>
-          Annuler
-        </Button>
-      </div>
+      <DialogButtons onOk={apply} onCancel={onClose} />
     </Dialog>
   );
 };
 
 /**
- * « Définir l'affinité du processeur » : cosmétique. Une seule UC dans la
- * machine simulée ; on montre néanmoins la boîte fidèle à XP.
+ * « Relation du processeur ». La machine simulée n'a qu'un processeur : la case
+ * est montrée comme sous Windows, mais ne peut pas être décochée.
  */
 export const AffinityDialog: React.FC<BaseDialogProps & { processName: string }> = ({
   windowId,
   onClose,
   processName,
 }) => {
-  const [cpu0, setCpu0] = useState(true);
-
+  const { t } = useTranslation('TaskManager');
   return (
-    <Dialog windowId={windowId} title="Relation du processeur" onClose={onClose} onEnter={onClose}>
-      <p className={styles.affinityIntro}>
-        La relation du processeur contrôle sur quels processeurs le processus
-        <strong> {processName} </strong> est autorisé à s'exécuter.
-      </p>
+    <Dialog windowId={windowId} title={t('affinity.title')} onClose={onClose} onEnter={onClose}>
+      <p className={styles.affinityIntro}>{t('affinity.intro', { name: processName })}</p>
       <div className={styles.affinityList}>
         <div className={styles.checkRow}>
-          <Checkbox label="UC 0" checked={cpu0} onChange={() => setCpu0((value) => !value)} />
+          <Checkbox label={t('affinity.cpu', { number: 0 })} checked disabled />
         </div>
         <div className={styles.checkRow}>
-          <Checkbox label="UC 1" checked={false} disabled />
+          <Checkbox label={t('affinity.cpu', { number: 1 })} checked={false} disabled />
         </div>
       </div>
-      <div className={styles.buttonsRowEnd}>
-        <Button className={styles.dialogButton} onClick={onClose}>
-          OK
-        </Button>
-        <Button className={styles.dialogButton} onClick={onClose}>
-          Annuler
-        </Button>
-      </div>
+      <DialogButtons onOk={onClose} onCancel={onClose} />
     </Dialog>
   );
 };

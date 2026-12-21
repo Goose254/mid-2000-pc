@@ -1,3 +1,4 @@
+import i18n from 'i18next';
 import { AppInstance } from '@/common/types/appTemplate';
 
 /**
@@ -18,12 +19,9 @@ import { AppInstance } from '@/common/types/appTemplate';
 // Processus inactif du système : ligne synthétique toujours présente qui
 // absorbe le pourcentage d'UC non consommé (comme sous Windows XP).
 export const IDLE_PID = '__system_idle__';
-export const IDLE_IMAGE = 'Processus inactif du système';
 
-// Comptes système utilisés dans la colonne « Nom de l'utilisateur ».
-export const SYSTEM_ACCOUNT = 'SYSTEM';
-export const LOCAL_SERVICE = 'SERVICE LOCAL';
-export const NETWORK_SERVICE = 'SERVICE RÉSEAU';
+/** Compte propriétaire d'un processus ; `user` est le compte connecté. */
+export type ProcessAccount = 'system' | 'local' | 'network' | 'user';
 
 // ---------------------------------------------------------------------------
 // Enveloppe mémoire de la machine simulée (en Ko).
@@ -60,14 +58,24 @@ export type ProcessCategory = 'protected' | 'fatal' | 'normal';
 export interface ProcessMetric {
   /** pid réel de l'instance (ou pid synthétique pour les processus système). */
   pid: string;
-  /** Nom de l'image affiché (ex: svchost.exe). */
+  /** PID affiché. */
+  displayPid: number;
+  /** Nom de l'image (ex: svchost.exe). */
   imageName: string;
-  /** Compte propriétaire du processus. */
-  userName: string;
+  account: ProcessAccount;
   /** Pourcentage d'UC (0..100). */
   cpu: number;
   /** Utilisation mémoire (working set) en Ko. */
   memoryKo: number;
+  /** Plus forte utilisation mémoire (Ko). */
+  peakMemoryKo: number;
+  /** Variation de mémoire depuis l'actualisation précédente (Ko). */
+  memoryDeltaKo: number;
+  /** Mémoire virtuelle (Ko). */
+  virtualMemoryKo: number;
+  pageFaults: number;
+  /** Temps processeur consommé (secondes). */
+  cpuTime: number;
   /** Nombre de threads. */
   threads: number;
   /** Nombre de handles. */
@@ -95,7 +103,8 @@ export interface SystemMetrics {
   kernelNonPagedKo: number;
 }
 
-type AccountKind = 'system' | 'service' | 'local' | 'network' | 'user';
+/** `service` : réparti entre les trois comptes de service. */
+type AccountKind = ProcessAccount | 'service';
 
 interface ProcessProfile {
   memMin: number;
@@ -155,7 +164,7 @@ interface SystemProcessDef {
  * figurent PAS ici : ils proviennent des vraies instances fenêtrées.
  */
 export const SYSTEM_PROCESSES: SystemProcessDef[] = [
-  { pid: IDLE_PID, imageName: IDLE_IMAGE, category: 'protected', account: 'system' },
+  { pid: IDLE_PID, imageName: 'System Idle Process', category: 'protected', account: 'system' },
   { pid: 'system-4', imageName: 'System', category: 'protected', account: 'system' },
   { pid: 'smss-0', imageName: 'smss.exe', category: 'fatal', account: 'system' },
   { pid: 'csrss-0', imageName: 'csrss.exe', category: 'fatal', account: 'system' },
@@ -195,25 +204,10 @@ function wave(seed: number, tick: number): number {
   return (a * 0.6 + b * 0.4 + 1) / 2;
 }
 
-/** Résout le nom de compte affiché à partir d'un type de compte et du pid. */
-function accountToUserName(kind: AccountKind, pid: string, currentUserName: string): string {
-  switch (kind) {
-    case 'system':
-      return SYSTEM_ACCOUNT;
-    case 'local':
-      return LOCAL_SERVICE;
-    case 'network':
-      return NETWORK_SERVICE;
-    case 'service': {
-      // Les instances svchost.exe sans compte explicite se répartissent de
-      // façon stable entre les trois comptes de service, dérivées du pid.
-      const accounts = [SYSTEM_ACCOUNT, LOCAL_SERVICE, NETWORK_SERVICE];
-      return accounts[hashString(pid) % accounts.length];
-    }
-    case 'user':
-    default:
-      return currentUserName;
-  }
+/** Répartit les `svchost.exe` sans compte explicite, de façon stable par pid. */
+function resolveAccount(kind: AccountKind, pid: string): ProcessAccount {
+  if (kind !== 'service') return kind;
+  return (['system', 'local', 'network'] as const)[hashString(pid) % 3];
 }
 
 /**
@@ -226,7 +220,6 @@ function buildMetric(
   imageName: string,
   category: ProcessCategory,
   accountOverride: AccountKind | undefined,
-  currentUserName: string,
   tick: number
 ): ProcessMetric {
   const profile = PROFILES[imageName] ?? DEFAULT_PROFILE;
@@ -234,7 +227,9 @@ function buildMetric(
   // Mémoire : base stable (dérivée du pid) + ondulation ±3 %.
   const span = Math.max(1, profile.memMax - profile.memMin);
   const baseMemory = profile.memMin + (hashString(`${pid}:mem`) % span);
-  const memoryKo = Math.round(baseMemory * (0.97 + 0.06 * wave(hashString(`${pid}:memw`), tick)));
+  const memoryAt = (time: number) =>
+    Math.round(baseMemory * (0.97 + 0.06 * wave(hashString(`${pid}:memw`), time)));
+  const memoryKo = memoryAt(tick);
 
   // UC : la plupart du temps proche de 0, avec de courtes montées (^3).
   const cpuWave = wave(hashString(`${pid}:cpu`), tick);
@@ -245,10 +240,16 @@ function buildMetric(
 
   return {
     pid,
+    displayPid: pid === 'system-4' ? 4 : 200 + (hashString(`${pid}:pid`) % 900) * 4,
     imageName,
-    userName: accountToUserName(accountOverride ?? profile.account, pid, currentUserName),
+    account: resolveAccount(accountOverride ?? profile.account, pid),
     cpu,
     memoryKo,
+    peakMemoryKo: Math.ceil(baseMemory * 1.03),
+    memoryDeltaKo: memoryKo - memoryAt(tick - 1),
+    virtualMemoryKo: Math.round(baseMemory * (0.55 + (hashString(`${pid}:vm`) % 60) / 100)),
+    pageFaults: Math.round(baseMemory / 3) + tick * (hashString(`${pid}:pf`) % 4),
+    cpuTime: Math.floor(tick * profile.cpuMax * 0.012) + (hashString(`${pid}:time`) % (profile.cpuMax * 3)),
     threads,
     handles,
     category,
@@ -260,13 +261,11 @@ function buildMetric(
  * Métriques système complètes à un instant donné.
  *
  * @param userInstances Instances d'applications réellement en cours (fenêtrées).
- * @param currentUserName Nom du compte connecté (colonne utilisateur).
  * @param tick Temps virtuel.
  * @param terminatedPids pids des processus système synthétiques déjà terminés.
  */
 export function computeSystemMetrics(
   userInstances: AppInstance[],
-  currentUserName: string,
   tick: number,
   terminatedPids: ReadonlySet<string> = new Set()
 ): SystemMetrics {
@@ -274,12 +273,12 @@ export function computeSystemMetrics(
   // hors ceux que l'utilisateur a terminés.
   const baseProcesses = SYSTEM_PROCESSES.filter(
     (def) => def.pid !== IDLE_PID && !terminatedPids.has(def.pid)
-  ).map((def) => buildMetric(def.pid, def.imageName, def.category, def.account, currentUserName, tick));
+  ).map((def) => buildMetric(def.pid, def.imageName, def.category, def.account, tick));
 
   // Applications réellement ouvertes par l'utilisateur (winmine.exe, taskmgr.exe,
   // explorer.exe si le Poste de travail est ouvert, ...). Toujours « normal ».
   const userProcesses = userInstances.map((instance) =>
-    buildMetric(instance.pid, instance.appId, 'normal', undefined, currentUserName, tick)
+    buildMetric(instance.pid, instance.appId, 'normal', undefined, tick)
   );
 
   const realProcesses = [...userProcesses, ...baseProcesses];
@@ -291,10 +290,16 @@ export function computeSystemMetrics(
   // Protégé : jamais retiré de la liste.
   const idle: ProcessMetric = {
     pid: IDLE_PID,
-    imageName: IDLE_IMAGE,
-    userName: SYSTEM_ACCOUNT,
+    displayPid: 0,
+    imageName: 'System Idle Process',
+    account: 'system',
     cpu: 100 - cpuUsage,
     memoryKo: 28,
+    peakMemoryKo: 28,
+    memoryDeltaKo: 0,
+    virtualMemoryKo: 0,
+    pageFaults: 0,
+    cpuTime: tick,
     threads: 1,
     handles: 0,
     category: 'protected',
@@ -359,26 +364,25 @@ export function emptyMetrics(): SystemMetrics {
 }
 
 // ---------------------------------------------------------------------------
-// Helpers de formatage (séparateur de milliers français)
+// Mise en forme, dans la langue de l'utilisateur
 // ---------------------------------------------------------------------------
-const numberFormatter = new Intl.NumberFormat('fr-FR');
 
-/** Formate un nombre en français : « 2 916 ». */
-export function formatNumber(value: number): string {
-  return numberFormatter.format(Math.round(value));
-}
+/** « 2 916 » en français, « 2,916 » en anglais. */
+export const formatNumber = (value: number): string =>
+  new Intl.NumberFormat(i18n.language).format(Math.round(value));
 
-/** Formate une quantité de Ko : « 2 916 Ko ». */
-export function formatKo(value: number): string {
-  return `${numberFormatter.format(Math.round(value))} Ko`;
-}
+/** « 2 916 Ko » */
+export const formatKo = (value: number): string => i18n.t('TaskManager:units.kb', { value: formatNumber(value) });
 
-/** Formate une quantité de Ko en Mo : « 95 Mo ». */
-export function formatMo(valueKo: number): string {
-  return `${numberFormatter.format(Math.round(valueKo / 1024))} Mo`;
-}
+/** Une quantité en Ko, affichée en Mo : « 95 Mo ». */
+export const formatMo = (valueKo: number): string =>
+  i18n.t('TaskManager:units.mb', { value: formatNumber(valueKo / 1024) });
 
-/** Formate un pourcentage d'UC sur deux chiffres : « 00 », « 07 ». */
-export function formatCpu(cpu: number): string {
-  return String(Math.round(cpu)).padStart(2, '0');
-}
+/** Pourcentage d'UC sur deux chiffres : « 07 ». */
+export const formatCpu = (cpu: number): string => String(Math.round(cpu)).padStart(2, '0');
+
+/** Temps processeur : « 0:01:07 ». */
+export const formatCpuTime = (seconds: number): string => {
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${Math.floor(seconds / 3600)}:${pad(Math.floor(seconds / 60) % 60)}:${pad(seconds % 60)}`;
+};

@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import styles from './PerformanceTab.module.scss';
 
 import { useTaskManagerStore } from '../../stores/taskManagerStore';
@@ -14,6 +15,7 @@ const CounterLine: React.FC<{ label: string; value: string }> = ({ label, value 
 );
 
 export const TaskManagerPerformanceTab: React.FC = () => {
+  const { t } = useTranslation('TaskManager');
   const metrics = useTaskManagerStore((state) => state.metrics);
   const cpuHistory = useTaskManagerStore((state) => state.cpuHistory);
   const pfHistory = useTaskManagerStore((state) => state.pfHistory);
@@ -27,53 +29,53 @@ export const TaskManagerPerformanceTab: React.FC = () => {
     <div className={styles.perfContent}>
       <div className={styles.graphRow}>
         <fieldset className={`${styles.box} ${styles.gaugeBox}`}>
-          <legend>Utilisation de l'UC</legend>
-          <GaugeCanvas value={metrics.cpuUsage} label={`${metrics.cpuUsage} %`} className={styles.gaugeCanvas} />
+          <legend>{t('performance.cpuUsage')}</legend>
+          <GaugeCanvas value={metrics.cpuUsage} label={t('units.percent', { value: metrics.cpuUsage })} className={styles.gaugeCanvas} />
         </fieldset>
         <fieldset className={`${styles.box} ${styles.graphBox}`}>
-          <legend>Historique de l'utilisation de l'UC</legend>
+          <legend>{t('performance.cpuHistory')}</legend>
           <GraphCanvas history={cpuHistory} tick={tick} className={styles.graphCanvas} />
         </fieldset>
       </div>
 
       <div className={styles.graphRow}>
         <fieldset className={`${styles.box} ${styles.gaugeBox}`}>
-          <legend>Fichier d'échange</legend>
+          <legend>{t('performance.pageFile')}</legend>
           <GaugeCanvas value={pfUsage} label={formatMo(metrics.commitTotalKo)} className={styles.gaugeCanvas} />
         </fieldset>
         <fieldset className={`${styles.box} ${styles.graphBox}`}>
-          <legend>Historique de l'utilisation du fichier d'échange</legend>
+          <legend>{t('performance.pageFileHistory')}</legend>
           <GraphCanvas history={pfHistory} tick={tick} className={styles.graphCanvas} />
         </fieldset>
       </div>
 
       <div className={styles.countersRow}>
         <fieldset className={`${styles.box} ${styles.counterBox}`}>
-          <legend>Totaux</legend>
-          <CounterLine label="Handles" value={formatNumber(metrics.totalHandles)} />
-          <CounterLine label="Threads" value={formatNumber(metrics.totalThreads)} />
-          <CounterLine label="Processus" value={formatNumber(metrics.processCount)} />
+          <legend>{t('performance.totals')}</legend>
+          <CounterLine label={t('performance.handles')} value={formatNumber(metrics.totalHandles)} />
+          <CounterLine label={t('performance.threads')} value={formatNumber(metrics.totalThreads)} />
+          <CounterLine label={t('performance.processes')} value={formatNumber(metrics.processCount)} />
         </fieldset>
         <fieldset className={`${styles.box} ${styles.counterBox}`}>
-          <legend>Mémoire physique (Ko)</legend>
-          <CounterLine label="Total" value={formatNumber(metrics.physicalTotalKo)} />
-          <CounterLine label="Disponible" value={formatNumber(metrics.physicalAvailableKo)} />
-          <CounterLine label="Cache système" value={formatNumber(metrics.systemCacheKo)} />
+          <legend>{t('performance.physicalMemory')}</legend>
+          <CounterLine label={t('performance.total')} value={formatNumber(metrics.physicalTotalKo)} />
+          <CounterLine label={t('performance.available')} value={formatNumber(metrics.physicalAvailableKo)} />
+          <CounterLine label={t('performance.systemCache')} value={formatNumber(metrics.systemCacheKo)} />
         </fieldset>
       </div>
 
       <div className={styles.countersRow}>
         <fieldset className={`${styles.box} ${styles.counterBox}`}>
-          <legend>Charge dédiée (Ko)</legend>
-          <CounterLine label="Total" value={formatNumber(metrics.commitTotalKo)} />
-          <CounterLine label="Limite" value={formatNumber(metrics.commitLimitKo)} />
-          <CounterLine label="Maximum" value={formatNumber(commitPeakKo)} />
+          <legend>{t('performance.commitCharge')}</legend>
+          <CounterLine label={t('performance.total')} value={formatNumber(metrics.commitTotalKo)} />
+          <CounterLine label={t('performance.limit')} value={formatNumber(metrics.commitLimitKo)} />
+          <CounterLine label={t('performance.peak')} value={formatNumber(commitPeakKo)} />
         </fieldset>
         <fieldset className={`${styles.box} ${styles.counterBox}`}>
-          <legend>Mémoire du noyau (Ko)</legend>
-          <CounterLine label="Total" value={formatNumber(kernelTotalKo)} />
-          <CounterLine label="Paginée" value={formatNumber(metrics.kernelPagedKo)} />
-          <CounterLine label="Non paginée" value={formatNumber(metrics.kernelNonPagedKo)} />
+          <legend>{t('performance.kernelMemory')}</legend>
+          <CounterLine label={t('performance.total')} value={formatNumber(kernelTotalKo)} />
+          <CounterLine label={t('performance.paged')} value={formatNumber(metrics.kernelPagedKo)} />
+          <CounterLine label={t('performance.nonpaged')} value={formatNumber(metrics.kernelNonPagedKo)} />
         </fieldset>
       </div>
     </div>

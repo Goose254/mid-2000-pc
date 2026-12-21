@@ -1,0 +1,190 @@
+{
+    "tray": {
+        "cpuUsage": "Utilisation de l'UC : {{value}} %",
+        "restore": "Restaurer",
+        "close": "Fermer"
+    },
+    "menu": {
+        "file": {
+            "label": "Fichier",
+            "newTask": "Nouvelle tâche (Exécuter...)",
+            "exit": "Quitter le Gestionnaire des tâches"
+        },
+        "options": {
+            "label": "Options",
+            "alwaysOnTop": "Toujours visible",
+            "minimizeOnUse": "Réduire lors de l'utilisation",
+            "hideWhenMinimized": "Masquer lorsque réduit"
+        },
+        "view": {
+            "label": "Affichage",
+            "refreshNow": "Actualiser maintenant",
+            "updateSpeed": "Fréquence d'actualisation",
+            "speed": {
+                "high": "Haute",
+                "normal": "Normale",
+                "low": "Basse",
+                "paused": "En pause"
+            },
+            "selectColumns": "Sélectionner les colonnes..."
+        },
+        "shutDown": {
+            "label": "Arrêter",
+            "standBy": "Mettre en veille",
+            "hibernate": "Mettre en veille prolongée",
+            "turnOff": "Arrêter",
+            "restart": "Redémarrer",
+            "logOff": "Fermer la session {{name}}",
+            "switchUser": "Changer d'utilisateur",
+            "switchUserKey": "Touche Windows+L"
+        },
+        "help": {
+            "topics": "Rubriques d'aide du Gestionnaire des tâches",
+            "about": "À propos du Gestionnaire des tâches"
+        }
+    },
+    "tabs": {
+        "applications": "Applications",
+        "processes": "Processus",
+        "performance": "Performances",
+        "networking": "Mise en réseau",
+        "users": "Utilisateurs"
+    },
+    "status": {
+        "processes": "Processus : {{value}}",
+        "cpu": "UC utilisée : {{value}} %",
+        "commit": "Charge dédiée : {{used}} / {{limit}}"
+    },
+    "units": {
+        "kb": "{{value}} Ko",
+        "mb": "{{value}} Mo",
+        "percent": "{{value}} %"
+    },
+    "applications": {
+        "task": "Tâche",
+        "status": "État",
+        "running": "En cours d'exécution",
+        "endTask": "Fin de tâche",
+        "switchTo": "Basculer vers",
+        "newTask": "Nouvelle tâche...",
+        "bringToFront": "Amener au premier plan",
+        "minimize": "Réduire",
+        "maximize": "Agrandir",
+        "goToProcess": "Aller au processus"
+    },
+    "processes": {
+        "idle": "Processus inactif du système",
+        "account": {
+            "system": "SYSTEM",
+            "local": "SERVICE LOCAL",
+            "network": "SERVICE RÉSEAU"
+        },
+        "end": "Terminer le processus",
+        "endTree": "Terminer l'arborescence du processus",
+        "debug": "Déboguer",
+        "setPriority": "Définir la priorité",
+        "priority": {
+            "realtime": "Temps réel",
+            "high": "Haute",
+            "aboveNormal": "Supérieure à la normale",
+            "normal": "Normale",
+            "belowNormal": "Inférieure à la normale",
+            "low": "Basse"
+        },
+        "setAffinity": "Définir l'affinité..."
+    },
+    "columns": {
+        "title": "Sélectionner les colonnes",
+        "intro": "Sélectionnez les colonnes à afficher dans la page Processus du Gestionnaire des tâches.",
+        "header": {
+            "imageName": "Nom de l'image",
+            "pid": "PID",
+            "userName": "Nom de l'utilisateur",
+            "sessionId": "ID de session",
+            "cpu": "Processeur",
+            "cpuTime": "Temps processeur",
+            "memoryKo": "Util. mémoire",
+            "peakMemoryKo": "Util. mémoire max.",
+            "memoryDeltaKo": "Diff. mémoire",
+            "pageFaults": "Défauts de page",
+            "virtualMemoryKo": "Taille de MV",
+            "handles": "Handles",
+            "threads": "Threads"
+        },
+        "name": {
+            "pid": "PID (identificateur de processus)",
+            "userName": "Nom de l'utilisateur",
+            "sessionId": "ID de session",
+            "cpu": "Utilisation du processeur",
+            "cpuTime": "Temps processeur",
+            "memoryKo": "Utilisation de la mémoire",
+            "peakMemoryKo": "Utilisation maximale de la mémoire",
+            "memoryDeltaKo": "Différentiel de mémoire",
+            "pageFaults": "Défauts de page",
+            "virtualMemoryKo": "Taille de la mémoire virtuelle",
+            "handles": "Nombre de handles",
+            "threads": "Nombre de threads"
+        }
+    },
+    "performance": {
+        "cpuUsage": "Utilisation de l'UC",
+        "cpuHistory": "Historique de l'utilisation de l'UC",
+        "pageFile": "Fichier d'échange",
+        "pageFileHistory": "Historique de l'utilisation du fichier d'échange",
+        "totals": "Totaux",
+        "handles": "Handles",
+        "threads": "Threads",
+        "processes": "Processus",
+        "physicalMemory": "Mémoire physique (Ko)",
+        "total": "Total",
+        "available": "Disponible",
+        "systemCache": "Cache système",
+        "commitCharge": "Charge dédiée (Ko)",
+        "limit": "Limite",
+        "peak": "Maximum",
+        "kernelMemory": "Mémoire du noyau (Ko)",
+        "paged": "Paginée",
+        "nonpaged": "Non paginée"
+    },
+    "network": {
+        "adapter": "Carte réseau",
+        "usage": "Utilisation du réseau",
+        "speed": "Vitesse de la liaison",
+        "state": "État",
+        "lan": "Connexion au réseau local",
+        "linkSpeed": "100 Mbits/s",
+        "operational": "Opérationnel"
+    },
+    "users": {
+        "user": "Utilisateur",
+        "id": "Ident.",
+        "status": "État",
+        "client": "Nom du client",
+        "session": "Session",
+        "active": "Actif",
+        "console": "Console",
+        "disconnect": "Déconnecter",
+        "logOff": "Fermer la session",
+        "sendMessage": "Envoyer un message...",
+        "logOffConfirm": "Voulez-vous fermer la session des utilisateurs sélectionnés ?"
+    },
+    "about": {
+        "title": "À propos du Gestionnaire des tâches de Windows",
+        "name": "Gestionnaire des tâches de Windows",
+        "description": "Reproduction du Gestionnaire des tâches de Windows XP",
+        "notice": "mid-2000-pc — hommage, sans code original"
+    },
+    "affinity": {
+        "title": "Relation du processeur",
+        "intro": "La relation du processeur contrôle sur quels processeurs le processus « {{name}} » est autorisé à s'exécuter.",
+        "cpu": "UC {{number}}"
+    },
+    "warning": {
+        "title": "Avertissement du Gestionnaire des tâches",
+        "message": "AVERTISSEMENT : la fin d'un processus peut entraîner des résultats indésirables, dont la perte de données et l'instabilité du système. Le processus n'aura pas la possibilité d'enregistrer son état ou ses données avant d'être terminé. Voulez-vous vraiment terminer le processus ?"
+    },
+    "denied": {
+        "title": "Impossible de terminer le processus",
+        "message": "L'opération n'a pas pu être effectuée.\nAccès refusé."
+    }
+}

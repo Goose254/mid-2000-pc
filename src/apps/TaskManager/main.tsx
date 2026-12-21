@@ -5,6 +5,7 @@ import { TaskManagerTaskbarIcon } from './components/TaskbarIcon';
 // Importe tes stores correspondants
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { useTaskbarStore } from '@/common/stores/taskbarStore';
+import { getAppName } from '@/apps/registry';
 import { getWindowIdForInstance } from '@/common/utils/windowId';
 
 /**
@@ -15,7 +16,8 @@ export const TaskManagerApp: AppImplementation<{ taskManagerWindowId: string }> 
   MainWindow: TaskManagerMainWindow,
   TaskbarIcon: TaskManagerTaskbarIcon,
   init: function (pid: string): AppInstanceControl {
-    const { name, icons, defaultWindowSize, MainWindow, TaskbarIcon } = this
+    const { icons, defaultWindowSize, MainWindow, TaskbarIcon } = this;
+    const name = getAppName(this);
 
     // Génère un ID de fenêtre stable pour cette instance
     const windowId = getWindowIdForInstance(pid, 'main');

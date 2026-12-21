@@ -40,11 +40,12 @@
 .box > legend {
     padding: 0 3px;
     color: #000;
+    white-space: nowrap;
 }
 
 .gaugeBox {
     flex: 0 0 auto;
-    width: 100px;
+    width: 116px;
     align-items: center;
     // Moins de padding latéral : la boîte noire remplit la section (le padding
     // est reporté à l'intérieur de la boîte, autour des LED).

@@ -1,136 +1,73 @@
-import React, { useMemo, useRef } from 'react';
-import styles from './ApplicationsTab.module.scss';
+import React, { useMemo, useState } from 'react';
+import { createColumnHelper } from '@tanstack/react-table';
+import { useTranslation } from 'react-i18next';
+import styles from './tabs.module.scss';
 
-import { useUsersStore } from '@/common/stores/usersStore';
+import { useSystemStore } from '@/common/stores/systemStore';
+import { useCurrentUser, UserAccount } from '@/common/stores/usersStore';
 import { Button } from '@/components/atoms/Button/Button';
+import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
+import { TabTable } from './TabTable';
 
-import {
-  createColumnHelper,
-  getCoreRowModel,
-  getSortedRowModel,
-  useReactTable,
-} from '@tanstack/react-table';
-import { OverlayScrollbarsComponent, OverlayScrollbarsComponentRef } from 'overlayscrollbars-react';
-import { Table } from '@/components/molecules/Table/Table';
+interface UsersTabProps {
+  taskManagerWindowId: string;
+}
 
-type SessionRow = {
-  userId: string;
-  userName: string;
-  sessionId: string;
-  status: string;
-  clientName: string;
-  session: string;
-};
+const columnHelper = createColumnHelper<UserAccount>();
 
-const columnHelper = createColumnHelper<SessionRow>();
+/** Sessions ouvertes : seul le compte connecté en a une, sur la console. */
+export const TaskManagerUsersTab: React.FC<UsersTabProps> = ({ taskManagerWindowId }) => {
+  const { t } = useTranslation('TaskManager');
+  const { t: tCommon } = useTranslation();
+  const currentUser = useCurrentUser();
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [isConfirming, setIsConfirming] = useState(false);
 
-const columns = [
-  columnHelper.accessor('userName', {
-    cell: (info) => info.getValue(),
-    header: () => <span>Utilisateur</span>,
-    enableResizing: true,
-    size: 150,
-  }),
-  columnHelper.accessor('sessionId', {
-    cell: (info) => info.getValue(),
-    header: () => <span>Ident.</span>,
-    enableResizing: true,
-    size: 55,
-  }),
-  columnHelper.accessor('status', {
-    cell: (info) => info.getValue(),
-    header: () => <span>État</span>,
-    enableResizing: true,
-    size: 80,
-  }),
-  columnHelper.accessor('clientName', {
-    cell: (info) => info.getValue(),
-    header: () => <span>Nom du client</span>,
-    enableResizing: true,
-    size: 100,
-  }),
-  columnHelper.accessor('session', {
-    cell: (info) => info.getValue(),
-    header: () => <span>Session</span>,
-    enableResizing: true,
-    size: 80,
-  }),
-];
+  const sessions = useMemo(() => (currentUser ? [currentUser] : []), [currentUser]);
 
-export const TaskManagerUsersTab: React.FC = () => {
-  // Lecture seule : on n'appelle aucune action de mutation de `usersStore`.
-  const users = useUsersStore((state) => state.users);
-  const currentUserId = useUsersStore((state) => state.currentUserId);
-  const [rowSelection, setRowSelection] = React.useState<Record<string, boolean>>({});
-
-  const osRef = useRef<OverlayScrollbarsComponentRef>(null);
-
-  // Seul le compte connecté possède une session active (« Console »).
-  const data = useMemo<SessionRow[]>(() => {
-    const currentUser = users.find((user) => user.id === currentUserId);
-    if (!currentUser) return [];
-    return [
-      {
-        userId: currentUser.id,
-        userName: currentUser.name,
-        sessionId: '0',
-        status: 'Actif',
-        clientName: '',
-        session: 'Console',
-      },
-    ];
-  }, [users, currentUserId]);
-
-  const table = useReactTable({
-    data,
-    columns,
-    getRowId: (row) => row.userId,
-    defaultColumn: {
-      minSize: 55,
-      maxSize: 800,
-    },
-    columnResizeMode: 'onChange',
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    enableSorting: true,
-    enableRowSelection: true,
-    enableMultiRowSelection: false,
-    onRowSelectionChange: setRowSelection,
-    state: {
-      rowSelection,
-    },
-  });
-
-  const columnSizeVars: { [key: string]: number } = {};
-  table.getFlatHeaders().forEach((header) => {
-    columnSizeVars[`--header-${header.id}-size`] = header.getSize();
-    columnSizeVars[`--col-${header.column.id}-size`] = header.column.getSize();
-  });
-
-  const hasSelection = Object.keys(rowSelection).length > 0;
+  const columns = useMemo(
+    () => [
+      columnHelper.accessor('name', { header: t('users.user'), size: 150 }),
+      columnHelper.display({ id: 'sessionId', header: t('users.id'), cell: () => '0', size: 55 }),
+      columnHelper.display({ id: 'status', header: t('users.status'), cell: () => t('users.active'), size: 70 }),
+      columnHelper.display({ id: 'client', header: t('users.client'), cell: () => '', size: 100 }),
+      columnHelper.display({ id: 'session', header: t('users.session'), cell: () => t('users.console'), size: 80 }),
+    ],
+    [t]
+  );
 
   return (
     <div className={styles.tabContent}>
-      <OverlayScrollbarsComponent
-        className={`overlayscrollbars-react ${styles.tableContainer}`}
-        ref={osRef}
-        options={{ scrollbars: { autoHide: 'never', clickScroll: true } }}
-        defer
-      >
-        <Table table={table} columnSizeVars={columnSizeVars} />
-      </OverlayScrollbarsComponent>
-      <div style={{ display: 'flex', alignSelf: 'end', justifyContent: 'end', flexGrow: 0, gap: '10px' }}>
-        {/* Actions de session cosmétiques (fidélité visuelle XP). */}
-        <Button disabled={!hasSelection} className="blockOutsideClick" style={{ width: '95px', maxWidth: 'unset' }}>
-          Déconnecter
+      <TabTable
+        data={sessions}
+        columns={columns}
+        getRowId={(user) => user.id}
+        selectedId={selectedId}
+        onSelect={setSelectedId}
+      />
+      <div className={styles.buttons}>
+        <Button disabled>{t('users.disconnect')}</Button>
+        <Button disabled={selectedId === null} onClick={() => setIsConfirming(true)}>
+          {t('users.logOff')}
         </Button>
-        <Button disabled={!hasSelection} className="blockOutsideClick" style={{ width: '110px', maxWidth: 'unset' }}>
-          Fermer la session
-        </Button>
-        <Button disabled className="blockOutsideClick" style={{ width: '130px', maxWidth: 'unset' }}>
-          Envoyer un message...
-        </Button>
+        <Button disabled>{t('users.sendMessage')}</Button>
       </div>
+
+      {isConfirming && (
+        <MessageBox
+          windowId={taskManagerWindowId}
+          title={tCommon('apps.taskManager')}
+          icon="warning"
+          message={t('users.logOffConfirm')}
+          confirmLabel={tCommon('dialog.yes')}
+          cancelLabel={tCommon('dialog.no')}
+          onConfirm={() => {
+            setIsConfirming(false);
+            useSystemStore.getState().requestLogoff();
+          }}
+          onCancel={() => setIsConfirming(false)}
+        />
+      )}
     </div>
   );
 };

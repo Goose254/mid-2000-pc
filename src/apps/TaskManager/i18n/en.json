@@ -1,0 +1,190 @@
+{
+    "tray": {
+        "cpuUsage": "CPU Usage: {{value}}%",
+        "restore": "Restore",
+        "close": "Close"
+    },
+    "menu": {
+        "file": {
+            "label": "File",
+            "newTask": "New Task (Run...)",
+            "exit": "Exit Task Manager"
+        },
+        "options": {
+            "label": "Options",
+            "alwaysOnTop": "Always On Top",
+            "minimizeOnUse": "Minimize On Use",
+            "hideWhenMinimized": "Hide When Minimized"
+        },
+        "view": {
+            "label": "View",
+            "refreshNow": "Refresh Now",
+            "updateSpeed": "Update Speed",
+            "speed": {
+                "high": "High",
+                "normal": "Normal",
+                "low": "Low",
+                "paused": "Paused"
+            },
+            "selectColumns": "Select Columns..."
+        },
+        "shutDown": {
+            "label": "Shut Down",
+            "standBy": "Stand By",
+            "hibernate": "Hibernate",
+            "turnOff": "Turn Off",
+            "restart": "Restart",
+            "logOff": "Log Off {{name}}",
+            "switchUser": "Switch User",
+            "switchUserKey": "Winkey+L"
+        },
+        "help": {
+            "topics": "Task Manager Help Topics",
+            "about": "About Task Manager"
+        }
+    },
+    "tabs": {
+        "applications": "Applications",
+        "processes": "Processes",
+        "performance": "Performance",
+        "networking": "Networking",
+        "users": "Users"
+    },
+    "status": {
+        "processes": "Processes: {{value}}",
+        "cpu": "CPU Usage: {{value}}%",
+        "commit": "Commit Charge: {{used}} / {{limit}}"
+    },
+    "units": {
+        "kb": "{{value}} K",
+        "mb": "{{value}}M",
+        "percent": "{{value}}%"
+    },
+    "applications": {
+        "task": "Task",
+        "status": "Status",
+        "running": "Running",
+        "endTask": "End Task",
+        "switchTo": "Switch To",
+        "newTask": "New Task...",
+        "bringToFront": "Bring To Front",
+        "minimize": "Minimize",
+        "maximize": "Maximize",
+        "goToProcess": "Go To Process"
+    },
+    "processes": {
+        "idle": "System Idle Process",
+        "account": {
+            "system": "SYSTEM",
+            "local": "LOCAL SERVICE",
+            "network": "NETWORK SERVICE"
+        },
+        "end": "End Process",
+        "endTree": "End Process Tree",
+        "debug": "Debug",
+        "setPriority": "Set Priority",
+        "priority": {
+            "realtime": "Realtime",
+            "high": "High",
+            "aboveNormal": "AboveNormal",
+            "normal": "Normal",
+            "belowNormal": "BelowNormal",
+            "low": "Low"
+        },
+        "setAffinity": "Set Affinity..."
+    },
+    "columns": {
+        "title": "Select Columns",
+        "intro": "Select the columns that will appear on the Process page of the Task Manager.",
+        "header": {
+            "imageName": "Image Name",
+            "pid": "PID",
+            "userName": "User Name",
+            "sessionId": "Session ID",
+            "cpu": "CPU",
+            "cpuTime": "CPU Time",
+            "memoryKo": "Mem Usage",
+            "peakMemoryKo": "Peak Mem Usage",
+            "memoryDeltaKo": "Mem Delta",
+            "pageFaults": "Page Faults",
+            "virtualMemoryKo": "VM Size",
+            "handles": "Handles",
+            "threads": "Threads"
+        },
+        "name": {
+            "pid": "PID (Process Identifier)",
+            "userName": "User Name",
+            "sessionId": "Session ID",
+            "cpu": "CPU Usage",
+            "cpuTime": "CPU Time",
+            "memoryKo": "Memory Usage",
+            "peakMemoryKo": "Peak Memory Usage",
+            "memoryDeltaKo": "Memory Usage Delta",
+            "pageFaults": "Page Faults",
+            "virtualMemoryKo": "Virtual Memory Size",
+            "handles": "Handle Count",
+            "threads": "Thread Count"
+        }
+    },
+    "performance": {
+        "cpuUsage": "CPU Usage",
+        "cpuHistory": "CPU Usage History",
+        "pageFile": "PF Usage",
+        "pageFileHistory": "Page File Usage History",
+        "totals": "Totals",
+        "handles": "Handles",
+        "threads": "Threads",
+        "processes": "Processes",
+        "physicalMemory": "Physical Memory (K)",
+        "total": "Total",
+        "available": "Available",
+        "systemCache": "System Cache",
+        "commitCharge": "Commit Charge (K)",
+        "limit": "Limit",
+        "peak": "Peak",
+        "kernelMemory": "Kernel Memory (K)",
+        "paged": "Paged",
+        "nonpaged": "Nonpaged"
+    },
+    "network": {
+        "adapter": "Adapter Name",
+        "usage": "Network Utilization",
+        "speed": "Link Speed",
+        "state": "State",
+        "lan": "Local Area Connection",
+        "linkSpeed": "100 Mbps",
+        "operational": "Operational"
+    },
+    "users": {
+        "user": "User",
+        "id": "ID",
+        "status": "Status",
+        "client": "Client Name",
+        "session": "Session",
+        "active": "Active",
+        "console": "Console",
+        "disconnect": "Disconnect",
+        "logOff": "Logoff",
+        "sendMessage": "Send Message...",
+        "logOffConfirm": "Do you want to log off the selected user(s)?"
+    },
+    "about": {
+        "title": "About Windows Task Manager",
+        "name": "Windows Task Manager",
+        "description": "A recreation of the Windows XP Task Manager",
+        "notice": "mid-2000-pc — a tribute, with no original code"
+    },
+    "affinity": {
+        "title": "Processor Affinity",
+        "intro": "The Processor Affinity setting controls which CPUs the process \"{{name}}\" will be allowed to execute on.",
+        "cpu": "CPU {{number}}"
+    },
+    "warning": {
+        "title": "Task Manager Warning",
+        "message": "WARNING: Terminating a process can cause undesired results including loss of data and system instability. The process will not be given the chance to save its state or data before it is terminated. Are you sure you want to terminate the process?"
+    },
+    "denied": {
+        "title": "Unable to Terminate Process",
+        "message": "The operation could not be completed.\nAccess is denied."
+    }
+}
