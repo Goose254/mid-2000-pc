@@ -26,3 +26,7 @@ dist-ssr
 # Environment and deployment
 .env*
 .vercel
+
+# Playwright
+/test-results/
+/playwright-report/

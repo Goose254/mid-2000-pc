@@ -1,0 +1,106 @@
+import { expect, test as base, type Locator, type Page } from '@playwright/test';
+
+/** Gestes courants sur le bureau simulé. */
+export class XpDesktop {
+  constructor(readonly page: Page) {}
+
+  /** Démarre l'ordinateur et ouvre la session, en accélérant l'horloge. */
+  async boot(): Promise<void> {
+    const { page } = this;
+    await page.clock.install();
+    await page.goto('/');
+    const account = page.locator('[class*=accountTile]').first();
+    for (let second = 0; second < 60 && !(await account.isVisible()); second += 1) {
+      await page.clock.runFor(1000);
+    }
+    await this.logon();
+    await page.clock.resume();
+  }
+
+  async logon(): Promise<void> {
+    await this.page.locator('[class*=accountTile]').first().click();
+    await this.page.clock.runFor(3500);
+    await expect(this.taskbar).toBeVisible();
+  }
+
+  get taskbar(): Locator {
+    return this.page.locator('[class*=_taskbar_]');
+  }
+
+  get startButton(): Locator {
+    return this.page.locator('button[class*=startButton]');
+  }
+
+  icon(label: string): Locator {
+    return this.page.locator('[class*=desktopIcon_]').filter({ hasText: label });
+  }
+
+  /** Toutes les fenêtres, réduites comprises. */
+  get windows(): Locator {
+    return this.page.locator('div[data-window-id]:not([data-taskbar-button])');
+  }
+
+  window(title: string): Locator {
+    return this.windows.filter({ has: this.page.locator('[class*=titleBarTitleLabel]', { hasText: title }) });
+  }
+
+  titleBar(window: Locator): Locator {
+    return window.locator('[class*=titleBarContainer]');
+  }
+
+  taskbarButton(title: string): Locator {
+    return this.page.locator('[data-taskbar-button]').filter({ hasText: title });
+  }
+
+  async openIcon(label: string): Promise<void> {
+    await this.icon(label).dblclick();
+  }
+
+  /** Lance une commande depuis « Exécuter ». */
+  async run(command: string): Promise<void> {
+    await this.startButton.click();
+    await this.page.getByText('Exécuter...', { exact: true }).click();
+    const dialog = this.window('Exécuter');
+    await dialog.getByRole('textbox').fill(command);
+    await this.page.keyboard.press('Enter');
+  }
+
+  /** Boutons de la barre de titre, de gauche à droite. */
+  async minimize(window: Locator): Promise<void> {
+    await this.titleBar(window).locator('button').first().click();
+    await expect(window).toBeHidden();
+  }
+
+  async close(window: Locator): Promise<void> {
+    await this.titleBar(window).locator('button').last().click();
+  }
+
+  /** Ouvre un menu de la barre de menus puis clique une entrée. */
+  async menu(window: Locator, menu: string, entry: string | RegExp): Promise<void> {
+    await window.locator('[class*=MenuButton]', { hasText: menu }).first().click();
+    await window.getByText(entry, { exact: true }).locator('visible=true').first().click();
+  }
+
+  async dragTitleBar(window: Locator, dx: number, dy: number, button: 'left' | 'right' = 'left'): Promise<void> {
+    const box = (await this.titleBar(window).boundingBox())!;
+    const { mouse } = this.page;
+    await mouse.move(box.x + 60, box.y + 15);
+    await mouse.down({ button });
+    await mouse.move(box.x + 60 + dx, box.y + 15 + dy, { steps: 6 });
+    await mouse.up({ button });
+  }
+}
+
+/** `test` avec un bureau déjà démarré, et l'échec automatique sur toute erreur de page. */
+export const test = base.extend<{ xp: XpDesktop }>({
+  xp: async ({ page }, provide) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    const xp = new XpDesktop(page);
+    await xp.boot();
+    await provide(xp);
+    expect(errors, 'erreurs JavaScript de la page').toEqual([]);
+  },
+});
+
+export { expect };
