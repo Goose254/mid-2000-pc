@@ -38,7 +38,7 @@ test('ouvrir, rechercher et remplacer', async ({ xp, page }) => {
   await xp.run('notepad');
   await expect(xp.window('Bloc-notes').locator('textarea')).toBeFocused();
   await page.keyboard.press('Control+o');
-  await xp.dialog('Ouvrir').getByRole('option', { name: 'Bienvenue.txt' }).dblclick();
+  await xp.dialog('Ouvrir').getByRole('option', { name: 'Bienvenue' }).dblclick();
   const area = xp.window('Bienvenue.txt').locator('textarea');
   await expect(area).toBeVisible();
 
