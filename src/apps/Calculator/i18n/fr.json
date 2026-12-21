@@ -1,0 +1,24 @@
+{
+    "menu": {
+        "edit": "Edition",
+        "copy": "Copier",
+        "paste": "Coller",
+        "view": "Affichage",
+        "standard": "Standard",
+        "scientific": "Scientifique",
+        "grouping": "Groupement des chiffres",
+        "about": "À propos de la Calculatrice"
+    },
+    "display": "Afficheur",
+    "backspace": "Ret. arr.",
+    "angle": {
+        "degrees": "Degrés",
+        "radians": "Radians",
+        "grads": "Grades"
+    },
+    "error": {
+        "divideByZero": "Impossible de diviser par zéro.",
+        "invalidInput": "Entrée non valide pour la fonction.",
+        "overflow": "Dépassement de capacité."
+    }
+}

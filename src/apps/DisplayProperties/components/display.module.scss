@@ -1,0 +1,279 @@
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.monitor {
+  position: relative;
+  align-self: center;
+  width: 180px;
+  height: 164px;
+}
+
+.screen {
+  position: absolute;
+  inset: 0 0 24px;
+  padding: 14px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #f1efe2, #b7b4a2);
+  box-shadow: inset 0 0 0 1px #8b8876, inset 1px 1px 0 1px #fff;
+
+  > * {
+    width: 152px;
+    height: 112px;
+    box-shadow: 0 0 0 1px #55534a;
+  }
+}
+
+.stand {
+  position: absolute;
+  bottom: 0;
+  left: 46px;
+  width: 88px;
+  height: 22px;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(180deg, #a5a292 0 30%, #dedbca 30%, #b7b4a2);
+  clip-path: polygon(22% 0, 78% 0, 82% 45%, 100% 60%, 100% 100%, 0 100%, 0 60%, 18% 45%);
+}
+
+.desktopPreview {
+  background-color: #004e98;
+}
+
+.wallpaperRow {
+  display: flex;
+  gap: 12px;
+}
+
+.listLabel {
+  flex: 1;
+}
+
+.list {
+  height: 106px;
+  margin-top: 4px;
+  border: 1px solid #7f9db9;
+  background: #fff;
+  overflow-y: auto;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    padding: 1px 4px;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: left;
+
+    &[aria-selected='true'] {
+      background: #316ac5;
+      color: #fff;
+    }
+  }
+
+  img {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.wallpaperOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 104px;
+  padding-top: 17px;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+}
+
+.color {
+  width: 100%;
+  height: 23px;
+  box-sizing: border-box;
+  padding: 2px;
+  border: 1px solid #7f9db9;
+  background: #fff;
+}
+
+.saverRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+
+  select {
+    flex: 1;
+  }
+}
+
+.saverText {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  > :last-child {
+    flex: 1;
+  }
+}
+
+.delay {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  input {
+    width: 48px;
+    height: 20px;
+    box-sizing: border-box;
+    border: 1px solid #7f9db9;
+    font: inherit;
+  }
+}
+
+.settingsRow {
+  display: flex;
+  gap: 10px;
+
+  fieldset {
+    flex: 1;
+    margin: 0 !important;
+  }
+}
+
+.spectrum {
+  height: 12px;
+  margin-top: 8px;
+  background: linear-gradient(90deg, red, #ff0, lime, cyan, blue, magenta, red);
+}
+
+.note {
+  color: #666;
+}
+
+/* Fenêtres miniatures */
+.themeSample {
+  position: relative;
+  height: 190px;
+  border: 1px solid #7f9db9;
+
+  > :first-child {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.schemePreview {
+  position: relative;
+  height: 170px;
+  overflow: hidden;
+  background: #004e98;
+
+  .themeSample & {
+    position: absolute;
+    inset: 24px 30px 10px 40px;
+    height: auto;
+    background: none;
+  }
+
+  --title: linear-gradient(180deg, #3b8cf8, #0a51dd 20%, #0c5bf0 80%, #0846c4);
+  --title-inactive: #7a96df;
+  --frame: #0a4fd8;
+
+  &[data-scheme='olive'] {
+    --title: linear-gradient(180deg, #c3cf9b, #96a66b 20%, #a5b47c 80%, #7f8f55);
+    --title-inactive: #d3dbbf;
+    --frame: #8c9d61;
+  }
+
+  &[data-scheme='silver'] {
+    --title: linear-gradient(180deg, #fff, #bdbdcf 25%, #d5d5e2 75%, #9a9ab2);
+    --title-inactive: #dfdfe8;
+    --frame: #a5a5bb;
+  }
+}
+
+.miniWindow,
+.miniMessage {
+  position: absolute;
+  border: 2px solid var(--frame);
+  border-radius: 5px 5px 0 0;
+  background: #ece9d8;
+}
+
+.miniWindow {
+  inset: 34px 30px 20px 26px;
+}
+
+.miniInactive {
+  inset: 14px 50px 40px 12px;
+  border-color: var(--title-inactive);
+
+  .miniTitle {
+    background: var(--title-inactive);
+  }
+}
+
+.miniTitle {
+  display: flex;
+  justify-content: space-between;
+  height: 18px;
+  padding: 0 5px;
+  background: var(--title);
+  color: #fff;
+  font: bold 11px/18px 'Trebuchet MS', sans-serif;
+
+  [data-scheme='silver'] & {
+    color: #20202c;
+  }
+}
+
+.miniClose {
+  align-self: center;
+  width: 13px;
+  height: 13px;
+  border: 1px solid #fff;
+  border-radius: 2px;
+  background: #e0482a;
+  color: #fff;
+  line-height: 12px;
+  text-align: center;
+}
+
+.miniBody {
+  height: calc(100% - 24px);
+  box-sizing: border-box;
+  margin: 3px;
+  padding: 3px;
+  border: 1px solid #7f9db9;
+  background: #fff;
+}
+
+.miniMessage {
+  right: 12px;
+  bottom: 8px;
+  width: 130px;
+  text-align: center;
+}
+
+.miniButton {
+  display: inline-block;
+  width: 44px;
+  margin: 8px;
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  background: #f8f7f2;
+}

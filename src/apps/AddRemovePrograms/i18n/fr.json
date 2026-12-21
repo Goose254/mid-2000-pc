@@ -1,0 +1,30 @@
+{
+    "windowTitle": "Ajouter ou supprimer des programmes",
+    "pane": {
+        "remove": "Modifier ou supprimer des programmes",
+        "add": "Ajouter de nouveaux programmes",
+        "components": "Ajouter ou supprimer des composants Windows"
+    },
+    "title": {
+        "remove": "Programmes actuellement installés :",
+        "add": "Ajouter des programmes à partir du CD de Windows :",
+        "components": "Composants de Windows :"
+    },
+    "sortBy": "Trier par :",
+    "name": "Nom",
+    "size": "Taille",
+    "megabytes": "Mo",
+    "hint": {
+        "remove": "Pour supprimer ce programme de votre ordinateur, cliquez sur Supprimer.",
+        "add": "Pour installer ce programme, cliquez sur Ajouter."
+    },
+    "add": "Ajouter",
+    "remove": "Supprimer",
+    "close": "Fermer",
+    "empty": {
+        "remove": "Aucun programme installé.",
+        "add": "Tous les programmes sont déjà installés."
+    },
+    "confirmRemove": "Voulez-vous vraiment supprimer {{name}} de votre ordinateur ?",
+    "running": "{{name}} est en cours d'exécution. Fermez le programme et recommencez."
+}

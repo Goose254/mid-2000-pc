@@ -1,0 +1,10 @@
+{
+    "dateTime": "Date et heure",
+    "timeZone": "Fuseau horaire",
+    "date": "Date",
+    "time": "Heure",
+    "month": "Mois",
+    "year": "Année",
+    "currentZone": "Fuseau horaire en cours : {{zone}}",
+    "zoneNote": "Le fuseau horaire est celui du navigateur."
+}

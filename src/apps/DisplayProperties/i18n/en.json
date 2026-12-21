@@ -1,0 +1,73 @@
+{
+    "tab": {
+        "themes": "Themes",
+        "desktop": "Desktop",
+        "screensaver": "Screen Saver",
+        "appearance": "Appearance",
+        "settings": "Settings"
+    },
+    "none": "(None)",
+    "browse": "Browse...",
+    "themes": {
+        "description": "A theme is a background plus a set of colors to help you personalize your computer with one click.",
+        "theme": "Theme:",
+        "modified": "Modified theme",
+        "sample": "Sample:"
+    },
+    "desktop": {
+        "background": "Background:",
+        "position": "Position:",
+        "color": "Color:",
+        "center": "Center",
+        "tile": "Tile",
+        "stretch": "Stretch",
+        "pictures": "Pictures"
+    },
+    "wallpaper": {
+        "bliss": "Bliss",
+        "dusk": "Dusk",
+        "lagoon": "Lagoon",
+        "night": "Starry night",
+        "ribbons": "Blue ribbons",
+        "tiles": "Green tiles"
+    },
+    "screensaver": {
+        "title": "Screen saver",
+        "preview": "Preview",
+        "text": "Text:",
+        "delay": "Wait:",
+        "minutes": "minutes",
+        "lock": "On resume, display Welcome screen",
+        "pipes": "3D Pipes",
+        "stars": "Starfield",
+        "curves": "Mystify",
+        "marquee": "Marquee",
+        "logo": "Windows XP",
+        "blank": "Blank"
+    },
+    "appearance": {
+        "style": "Windows and buttons:",
+        "xpStyle": "Windows XP style",
+        "scheme": "Color scheme:"
+    },
+    "scheme": {
+        "blue": "Default (blue)",
+        "olive": "Olive Green",
+        "silver": "Silver"
+    },
+    "preview": {
+        "inactive": "Inactive Window",
+        "active": "Active Window",
+        "text": "Window Text",
+        "message": "Message Box"
+    },
+    "settings": {
+        "display": "Display:",
+        "monitor": "Plug and Play Monitor on NVIDIA GeForce 7800 GTX",
+        "resolution": "Screen resolution",
+        "quality": "Color quality",
+        "pixels": "{{width}} by {{height}} pixels",
+        "bits": "Highest ({{count}} bit)",
+        "note": "The resolution follows the size of the browser window."
+    }
+}

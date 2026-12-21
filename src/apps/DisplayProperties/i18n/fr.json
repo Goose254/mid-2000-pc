@@ -1,0 +1,73 @@
+{
+    "tab": {
+        "themes": "Thèmes",
+        "desktop": "Bureau",
+        "screensaver": "Écran de veille",
+        "appearance": "Apparence",
+        "settings": "Paramètres"
+    },
+    "none": "(Aucun)",
+    "browse": "Parcourir...",
+    "themes": {
+        "description": "Un thème est un arrière-plan et un ensemble de couleurs qui personnalisent votre ordinateur en un seul clic.",
+        "theme": "Thème :",
+        "modified": "Thème en cours modifié",
+        "sample": "Exemple :"
+    },
+    "desktop": {
+        "background": "Arrière-plan :",
+        "position": "Position :",
+        "color": "Couleur :",
+        "center": "Centrer",
+        "tile": "Mosaïque",
+        "stretch": "Étirer",
+        "pictures": "Images"
+    },
+    "wallpaper": {
+        "bliss": "Colline verdoyante",
+        "dusk": "Crépuscule",
+        "lagoon": "Lagon",
+        "night": "Nuit étoilée",
+        "ribbons": "Rubans bleus",
+        "tiles": "Carreaux verts"
+    },
+    "screensaver": {
+        "title": "Écran de veille",
+        "preview": "Aperçu",
+        "text": "Texte :",
+        "delay": "Délai :",
+        "minutes": "minutes",
+        "lock": "À la reprise, afficher l'écran d'accueil",
+        "pipes": "Tuyaux 3D",
+        "stars": "Champ d'étoiles",
+        "curves": "Mystère",
+        "marquee": "Texte défilant",
+        "logo": "Windows XP",
+        "blank": "Écran noir"
+    },
+    "appearance": {
+        "style": "Fenêtres et boutons :",
+        "xpStyle": "Style Windows XP",
+        "scheme": "Modèle de couleurs :"
+    },
+    "scheme": {
+        "blue": "Par défaut (bleu)",
+        "olive": "Vert olive",
+        "silver": "Argent"
+    },
+    "preview": {
+        "inactive": "Fenêtre inactive",
+        "active": "Fenêtre active",
+        "text": "Texte de la fenêtre",
+        "message": "Boîte de message"
+    },
+    "settings": {
+        "display": "Affichage :",
+        "monitor": "Moniteur Plug-and-Play sur NVIDIA GeForce 7800 GTX",
+        "resolution": "Résolution de l'écran",
+        "quality": "Qualité couleur",
+        "pixels": "{{width}} par {{height}} pixels",
+        "bits": "Optimale ({{count}} bits)",
+        "note": "La résolution suit la taille de la fenêtre du navigateur."
+    }
+}

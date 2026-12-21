@@ -1,0 +1,26 @@
+{
+    "general": "General",
+    "computerName": "Computer Name",
+    "hardware": "Hardware",
+    "system": "System:",
+    "edition": "Home Edition",
+    "registeredTo": "Registered to:",
+    "computer": "Computer:",
+    "speed": "2.41 GHz",
+    "memory": "2.00 GB of RAM",
+    "nameDescription": "Windows uses the following information to identify your computer on the network.",
+    "description": "Computer description:",
+    "example": "For example: \"Kitchen Computer\" or \"Mary's Computer\".",
+    "fullName": "Full computer name:",
+    "nameRules": "Up to 15 characters: letters, digits and hyphens.",
+    "workgroup": "Workgroup:",
+    "devicesDescription": "The Device Manager lists all the hardware devices installed on your computer.",
+    "device": {
+        "processors": "Processors",
+        "display": "Display adapters",
+        "disks": "Disk drives",
+        "audio": "Sound, video and game controllers",
+        "network": "Network adapters",
+        "inputs": "Keyboards and mice"
+    }
+}

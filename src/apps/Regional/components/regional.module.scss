@@ -1,0 +1,21 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sample {
+  display: flex;
+  align-items: center;
+
+  span {
+    width: 92px;
+  }
+
+  output {
+    flex: 1;
+    padding: 3px 6px;
+    border: 1px solid #c9c7ba;
+    background: #f5f4ea;
+  }
+}

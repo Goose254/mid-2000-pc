@@ -1,0 +1,75 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+
+  fieldset {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  > button {
+    align-self: flex-end;
+  }
+}
+
+.device {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  img {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.slider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+
+  input {
+    flex: 1;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.events {
+  height: 150px;
+  border: 1px solid #7f9db9;
+  background: #fff;
+  overflow-y: auto;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    min-height: 18px;
+    padding: 1px 4px;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: left;
+
+    &[aria-selected='true'] {
+      background: var(--selection, #316ac5);
+      color: #fff;
+    }
+  }
+
+  img {
+    width: 14px;
+    height: 14px;
+  }
+}

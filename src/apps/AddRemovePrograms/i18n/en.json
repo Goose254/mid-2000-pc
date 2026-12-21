@@ -1,0 +1,30 @@
+{
+    "windowTitle": "Add or Remove Programs",
+    "pane": {
+        "remove": "Change or Remove Programs",
+        "add": "Add New Programs",
+        "components": "Add/Remove Windows Components"
+    },
+    "title": {
+        "remove": "Currently installed programs:",
+        "add": "Add programs from the Windows CD:",
+        "components": "Windows components:"
+    },
+    "sortBy": "Sort by:",
+    "name": "Name",
+    "size": "Size",
+    "megabytes": "MB",
+    "hint": {
+        "remove": "To remove this program from your computer, click Remove.",
+        "add": "To install this program, click Add."
+    },
+    "add": "Add",
+    "remove": "Remove",
+    "close": "Close",
+    "empty": {
+        "remove": "No programs installed.",
+        "add": "All programs are already installed."
+    },
+    "confirmRemove": "Are you sure you want to remove {{name}} from your computer?",
+    "running": "{{name}} is running. Close the program and try again."
+}

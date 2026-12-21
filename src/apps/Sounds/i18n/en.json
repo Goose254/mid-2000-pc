@@ -1,0 +1,25 @@
+{
+    "volume": "Volume",
+    "sounds": "Sounds",
+    "deviceVolume": "Device volume",
+    "low": "Low",
+    "high": "High",
+    "mute": "Mute",
+    "trayIcon": "Place volume icon in the taskbar",
+    "schemeDescription": "A sound scheme is a set of sounds applied to events in Windows and programs.",
+    "scheme": "Sound scheme:",
+    "windowsScheme": "Windows Default",
+    "noSounds": "No Sounds",
+    "events": "Program events:",
+    "play": "Play",
+    "event": {
+        "startup": "Start Windows",
+        "logoff": "Windows Logoff",
+        "ding": "Asterisk",
+        "exclamation": "Exclamation",
+        "error": "Critical Stop",
+        "navigate": "Start Navigation",
+        "recycle": "Empty Recycle Bin",
+        "balloon": "System Notification"
+    }
+}

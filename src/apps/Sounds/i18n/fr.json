@@ -1,0 +1,25 @@
+{
+    "volume": "Volume",
+    "sounds": "Sons",
+    "deviceVolume": "Volume du périphérique",
+    "low": "Bas",
+    "high": "Haut",
+    "mute": "Muet",
+    "trayIcon": "Placer l'icône de volume dans la barre des tâches",
+    "schemeDescription": "Un modèle de sons est un ensemble de sons appliqués aux événements de Windows et des programmes.",
+    "scheme": "Modèle de sons :",
+    "windowsScheme": "Windows par défaut",
+    "noSounds": "Aucun son",
+    "events": "Événements :",
+    "play": "Écouter",
+    "event": {
+        "startup": "Démarrage de Windows",
+        "logoff": "Fermeture de session",
+        "ding": "Astérisque",
+        "exclamation": "Exclamation",
+        "error": "Arrêt critique",
+        "navigate": "Démarrer la navigation",
+        "recycle": "Vider la Corbeille",
+        "balloon": "Notification système"
+    }
+}

@@ -1,0 +1,88 @@
+import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import styles from './sounds.module.scss';
+
+import type { SingleWindowProps } from '@/apps/singleWindowApp';
+import { playSound, SOUND_NAMES, SoundName } from '@/common/sound/playSound';
+import { SoundSettings, useSoundStore } from '@/common/sound/soundStore';
+import { Button } from '@/components/atoms/Button/Button';
+import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
+import { Select } from '@/components/atoms/Select/Select';
+import { SheetWindow } from '@/components/organisms/PropertySheet/SheetWindow';
+import SoundIcon from '@/assets/icons/sound.svg';
+import MutedIcon from '@/assets/icons/sound-muted.svg';
+
+/** « Propriétés de Sons et périphériques audio ». */
+export const SoundsMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
+  const { t } = useTranslation('Sounds');
+  const { settings, change } = useSoundStore();
+  const [draft, setDraft] = useState<SoundSettings>(settings);
+  const [event, setEvent] = useState<SoundName>('startup');
+  const edit = (changes: Partial<SoundSettings>) => setDraft((current) => ({ ...current, ...changes }));
+  const hasChanges = (Object.keys(draft) as (keyof SoundSettings)[]).some((key) => draft[key] !== settings[key]);
+
+  return (
+    <SheetWindow
+      windowId={windowId}
+      hasChanges={hasChanges}
+      onApply={() => change(draft)}
+      tabs={[
+        {
+          label: t('volume'),
+          content: (
+            <div className={styles.panel}>
+              <div className={styles.device}>
+                <img src={draft.isMuted ? MutedIcon : SoundIcon} alt="" />
+                <strong>Realtek AC'97 Audio</strong>
+              </div>
+              <fieldset>
+                <legend>{t('deviceVolume')}</legend>
+                <div className={styles.slider}>
+                  <span>{t('low')}</span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    aria-label={t('deviceVolume')}
+                    value={Math.round(draft.volume * 100)}
+                    onChange={({ target }) => edit({ volume: Number(target.value) / 100 })}
+                  />
+                  <span>{t('high')}</span>
+                </div>
+                <Checkbox label={t('mute')} checked={draft.isMuted} onChange={({ target }) => edit({ isMuted: target.checked })} />
+                <Checkbox label={t('trayIcon')} checked={draft.showTrayIcon} onChange={({ target }) => edit({ showTrayIcon: target.checked })} />
+              </fieldset>
+            </div>
+          ),
+        },
+        {
+          label: t('sounds'),
+          content: (
+            <div className={styles.panel}>
+              <p>{t('schemeDescription')}</p>
+              <label className={styles.field}>
+                {t('scheme')}
+                <Select value={draft.scheme} onChange={({ target }) => edit({ scheme: target.value as SoundSettings['scheme'] })}>
+                  <option value="windows">{t('windowsScheme')}</option>
+                  <option value="none">{t('noSounds')}</option>
+                </Select>
+              </label>
+              <div>{t('events')}</div>
+              <div className={styles.events} role="listbox" aria-label={t('events')}>
+                {SOUND_NAMES.map((name) => (
+                  <button key={name} type="button" role="option" aria-selected={name === event} onClick={() => setEvent(name)}>
+                    {draft.scheme === 'windows' && <img src={SoundIcon} alt="" />}
+                    {t(`event.${name}`)}
+                  </button>
+                ))}
+              </div>
+              <Button disabled={draft.scheme === 'none'} onClick={() => playSound(event)}>
+                {t('play')}
+              </Button>
+            </div>
+          ),
+        },
+      ]}
+    />
+  );
+};

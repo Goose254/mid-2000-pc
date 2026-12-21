@@ -1,0 +1,12 @@
+{
+    "regionalOptions": "Options régionales",
+    "standards": "Normes et formats",
+    "description": "Cette option change la langue de Windows et le format des nombres, symboles monétaires, dates et heures.",
+    "language": "Langue",
+    "samples": "Exemples",
+    "number": "Nombre :",
+    "currency": "Symbole monétaire :",
+    "time": "Heure :",
+    "shortDate": "Date courte :",
+    "longDate": "Date longue :"
+}

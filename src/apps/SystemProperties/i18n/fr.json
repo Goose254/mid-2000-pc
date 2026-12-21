@@ -1,0 +1,26 @@
+{
+    "general": "Général",
+    "computerName": "Nom de l'ordinateur",
+    "hardware": "Matériel",
+    "system": "Système :",
+    "edition": "Édition familiale",
+    "registeredTo": "Enregistré auprès de :",
+    "computer": "Ordinateur :",
+    "speed": "2,41 GHz",
+    "memory": "2,00 Go de RAM",
+    "nameDescription": "Windows utilise les informations suivantes pour identifier votre ordinateur sur le réseau.",
+    "description": "Description de l'ordinateur :",
+    "example": "Par exemple : « Ordinateur du salon » ou « Ordinateur d'Antoine ».",
+    "fullName": "Nom complet de l'ordinateur :",
+    "nameRules": "15 caractères au plus : lettres sans accent, chiffres et tirets.",
+    "workgroup": "Groupe de travail :",
+    "devicesDescription": "Le Gestionnaire de périphériques dresse la liste de tous les périphériques installés sur l'ordinateur.",
+    "device": {
+        "processors": "Processeurs",
+        "display": "Cartes graphiques",
+        "disks": "Lecteurs de disque",
+        "audio": "Contrôleurs audio, vidéo et jeu",
+        "network": "Cartes réseau",
+        "inputs": "Claviers et souris"
+    }
+}

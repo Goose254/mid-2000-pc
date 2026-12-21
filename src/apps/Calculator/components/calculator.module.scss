@@ -1,0 +1,146 @@
+.calculator {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  outline: none;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 7px;
+  padding: 4px 9px 9px;
+
+  fieldset {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 5px 9px;
+    border: 1px solid #aca899;
+    box-shadow: 1px 1px 0 #fff, inset 1px 1px 0 #fff;
+  }
+}
+
+.display {
+  display: block;
+  height: 21px;
+  box-sizing: border-box;
+  padding: 2px 5px;
+  overflow: hidden;
+  border: 1px solid #7f9db9;
+  background: #fff;
+  font-size: 12px;
+  line-height: 15px;
+  text-align: right;
+  user-select: text;
+  white-space: nowrap;
+}
+
+.modes {
+  display: flex;
+  gap: 8px;
+
+  fieldset {
+    flex: 1;
+    justify-content: space-between;
+  }
+}
+
+.top {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 26px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border: 1px solid;
+  border-color: #aca899 #fff #fff #aca899;
+}
+
+.clearRow {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.standardKeys {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 34px repeat(5, 1fr);
+  gap: 5px;
+
+  // La colonne de la mémoire est à part.
+  > :nth-child(6n + 1) {
+    margin-right: 2px;
+  }
+}
+
+.columns {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+}
+
+.functions,
+.scientificKeys {
+  display: grid;
+  gap: 5px;
+}
+
+.functions {
+  flex: 3;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.scientificKeys {
+  flex: 7;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.key {
+  min-width: 0;
+  min-height: 25px;
+  padding: 0;
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #fff, #ecebe5 86%, #d8d0c4);
+  font-family: inherit;
+  font-size: 11px;
+
+  &:hover:not(:disabled) {
+    box-shadow: inset -1px 1px #fff0cf, inset 1px 2px #fdd889, inset -2px 2px #fbc761, inset 2px -2px #e5a01a;
+  }
+
+  &:active:not(:disabled) {
+    background: linear-gradient(180deg, #cdcac3, #e3e3db 8%, #e5e5de 94%, #f2f2f1);
+    box-shadow: none;
+  }
+
+  &.blue {
+    color: #0000ff;
+  }
+
+  &.red {
+    color: #ff0000;
+  }
+
+  &.purple {
+    color: #c000c0;
+  }
+
+  &:disabled {
+    border-color: #c9c7ba;
+    background: #f5f4ea;
+    color: #a1a192;
+  }
+}

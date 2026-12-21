@@ -1,0 +1,24 @@
+{
+    "menu": {
+        "edit": "Edit",
+        "copy": "Copy",
+        "paste": "Paste",
+        "view": "View",
+        "standard": "Standard",
+        "scientific": "Scientific",
+        "grouping": "Digit grouping",
+        "about": "About Calculator"
+    },
+    "display": "Display",
+    "backspace": "Backspace",
+    "angle": {
+        "degrees": "Degrees",
+        "radians": "Radians",
+        "grads": "Grads"
+    },
+    "error": {
+        "divideByZero": "Cannot divide by zero.",
+        "invalidInput": "Invalid input for function.",
+        "overflow": "Overflow."
+    }
+}

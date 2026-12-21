@@ -1,0 +1,10 @@
+{
+    "dateTime": "Date & Time",
+    "timeZone": "Time Zone",
+    "date": "Date",
+    "time": "Time",
+    "month": "Month",
+    "year": "Year",
+    "currentZone": "Current time zone: {{zone}}",
+    "zoneNote": "The time zone is the browser's."
+}
