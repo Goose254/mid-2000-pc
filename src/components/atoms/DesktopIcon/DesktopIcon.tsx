@@ -1,91 +1,75 @@
-import { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import styles from './DesktopIcon.module.scss';
+import { RenameInput } from '../RenameInput/RenameInput';
 import ShortcutOverlayIcon from '@/assets/ui/shortcut-overlay-xp.png';
 
-interface DesktopIconProps {
-  icon: React.ReactElement;
+interface DesktopIconProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'id'> {
+  id: string;
+  icon: string;
   label: string;
   shortcut?: boolean;
-  onDoubleClick: () => void;
-  onMouseDown?: (event: React.MouseEvent<HTMLDivElement>) => void;
-  style?: React.CSSProperties;
-  isDragging?: boolean;
+  selected?: boolean;
+  dragging?: boolean;
+  /** Coupée : estompée jusqu'au collage. */
+  cut?: boolean;
+  renaming?: boolean;
+  onRename?: (id: string, name: string) => void;
+  onRenameCancel?: () => void;
 }
 
+/** Icône du bureau. La sélection et le déplacement sont gérés par le bureau. */
 export const DesktopIcon: React.FC<DesktopIconProps> = ({
+  id,
   icon,
   label,
   shortcut = false,
-  onDoubleClick,
-  onMouseDown,
-  style,
-  isDragging = false,
-}) => {
-  const [active, setActive] = useState<boolean>(false);
-  const iconRef = useRef<HTMLDivElement | null>(null);
-  const iconSrc = icon?.props?.src;
-
-  useEffect(() => {
-    if (isDragging) {
-      setActive(false);
-    }
-  }, [isDragging]);
-
-  useEffect(() => {
-    const handleClickOutsideIcon = (e: MouseEvent) => {
-      if (iconRef.current && !iconRef.current.contains(e.target as Node)) {
-        setActive(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutsideIcon);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutsideIcon);
-    };
-  }, []);
-
-  const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (isDragging) {
-      return;
-    }
-
-    switch (e.detail) {
-      case 1:
-        setActive(true);
-        break;
-      case 2:
-        onDoubleClick();
-        setActive(false);
-        break;
-    }
-  };
-
-  return (
-    <div
-      ref={iconRef}
-      className={`${styles.desktopIcon} ${active || isDragging ? styles.active : ''} ${isDragging ? styles.dragging : ''}`}
-      onClick={handleClick}
-      onMouseDown={onMouseDown}
-      onDragStart={(event) => event.preventDefault()}
-      style={style}
-    >
-      <div className={styles.desktopIconIconWrapper}>
-        <div className={styles.desktopIconIcon}>{icon}</div>
-        {(active || isDragging) && (
-          <div
-            className={styles.desktopIconIconOverlay}
-            style={{ "--icon-image": `url(${iconSrc})` } as React.CSSProperties}
-          ></div>
-        )}
-        {shortcut && (
-          <div className={styles.desktopIconShortcutIndicator}>
-            <img src={ShortcutOverlayIcon} alt="" aria-hidden="true" className={styles.desktopIconShortcutImage} />
-          </div>
-        )}
-      </div>
-      <div className={styles.desktopIconLabelWrapper}>
-        <span className={styles.desktopIconLabel}>{label}</span>
-      </div>
+  selected = false,
+  dragging = false,
+  cut = false,
+  renaming = false,
+  onRename = () => {},
+  onRenameCancel = () => {},
+  ...props
+}) => (
+  <div
+    role="option"
+    aria-selected={selected}
+    data-icon-id={id}
+    className={[
+      styles.desktopIcon,
+      selected ? styles.active : '',
+      dragging ? styles.dragging : '',
+      cut ? styles.cut : '',
+    ].join(' ')}
+    onDragStart={(event) => event.preventDefault()}
+    {...props}
+  >
+    <div className={styles.desktopIconIconWrapper}>
+      <img src={icon} alt="" className={styles.desktopIconIcon} />
+      {selected && (
+        <div
+          className={styles.desktopIconIconOverlay}
+          style={{ '--icon-image': `url(${icon})` } as React.CSSProperties}
+        ></div>
+      )}
+      {shortcut && (
+        <div className={styles.desktopIconShortcutIndicator}>
+          <img src={ShortcutOverlayIcon} alt="" className={styles.desktopIconShortcutImage} />
+        </div>
+      )}
     </div>
-  );
-};
+    <div className={styles.desktopIconLabelWrapper}>
+      {renaming ? (
+        <RenameInput
+          itemKey={id}
+          name={label}
+          onCommit={onRename}
+          onCancel={onRenameCancel}
+          className={styles.renameInput}
+        />
+      ) : (
+        <span className={styles.desktopIconLabel}>{label}</span>
+      )}
+    </div>
+  </div>
+);

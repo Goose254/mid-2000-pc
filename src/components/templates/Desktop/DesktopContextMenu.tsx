@@ -1,51 +1,90 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
-import { useTranslation } from 'react-i18next';
+import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
 
-export const DesktopContextMenu: React.FC = () => {
+export type DesktopSortKey = 'name' | 'size' | 'type' | 'modified';
+
+const SORT_KEYS: DesktopSortKey[] = ['name', 'size', 'type', 'modified'];
+
+interface DesktopContextMenuProps {
+  x: number;
+  y: number;
+  onClose: () => void;
+  canPaste: boolean;
+  autoArrange: boolean;
+  showIcons: boolean;
+  onArrange: (key: DesktopSortKey) => void;
+  onToggleAutoArrange: () => void;
+  onToggleIcons: () => void;
+  onRefresh: () => void;
+  onPaste: () => void;
+  onCreate: (kind: 'folder' | 'text') => void;
+}
+
+/** Menu du bureau, hors des icônes. */
+export const DesktopContextMenu: React.FC<DesktopContextMenuProps> = ({
+  x,
+  y,
+  onClose,
+  canPaste,
+  autoArrange,
+  showIcons,
+  onArrange,
+  onToggleAutoArrange,
+  onToggleIcons,
+  onRefresh,
+  onPaste,
+  onCreate,
+}) => {
   const { t } = useTranslation('common', { keyPrefix: 'desktop.contextMenu' });
 
   return (
-    <FloatingMenu>
+    <ContextMenu x={x} y={y} onClose={onClose}>
       <MenuItem label={t('arrangeIconsBy')}>
         <FloatingMenu>
-          <MenuItem label={t('name')}/>
-          <MenuItem label={t('size')}/>
-          <MenuItem label={t('type')}/>
-          <MenuItem label={t('modified')}/>
+          {SORT_KEYS.map((key) => (
+            <MenuItem key={key} label={t(key)} disabled={!showIcons} onClick={() => onArrange(key)} />
+          ))}
           <MenuSeparator />
-          <MenuItem label={t('showInGroups')} aria-disabled/>
-          <MenuItem label={t('autoArrange')}/>
-          <MenuItem label={t('alignToGrid')}/>
+          <MenuItem label={t('showInGroups')} disabled />
+          <MenuItem
+            label={t('autoArrange')}
+            mark={autoArrange && 'check'}
+            disabled={!showIcons}
+            onClick={onToggleAutoArrange}
+          />
+          {/* La grille est toujours active ici. */}
+          <MenuItem label={t('alignToGrid')} mark="check" disabled />
           <MenuSeparator />
-          <MenuItem label={t('showDesktopIcons')}/>
-          <MenuItem label={t('lockWebItemsOnDesktop')}/>
-          <MenuItem label={t('runDesktopCleanupWizard')}/>
+          <MenuItem label={t('showDesktopIcons')} mark={showIcons && 'check'} onClick={onToggleIcons} />
+          <MenuItem label={t('lockWebItemsOnDesktop')} disabled />
+          <MenuItem label={t('runDesktopCleanupWizard')} disabled />
         </FloatingMenu>
       </MenuItem>
-      <MenuItem label={t('refresh')}/>
+      <MenuItem label={t('refresh')} onClick={onRefresh} />
       <MenuSeparator />
-      <MenuItem label={t('paste')} aria-disabled/>
-      <MenuItem label={t('pasteShortcut')} aria-disabled/>
+      <MenuItem label={t('paste')} disabled={!canPaste} onClick={onPaste} />
+      <MenuItem label={t('pasteShortcut')} disabled />
       <MenuSeparator />
       <MenuItem label={t('new')}>
         <FloatingMenu>
-          <MenuItem label={t('folder')}/>
-          <MenuItem label={t('shortcut')}/>
+          <MenuItem label={t('folder')} onClick={() => onCreate('folder')} />
+          <MenuItem label={t('shortcut')} disabled />
           <MenuSeparator />
-          <MenuItem label={t('briefcase')}/>
-          <MenuItem label={t('bitmapImage')}/>
-          <MenuItem label={t('wordPadDocument')}/>
-          <MenuItem label={t('rtfFormatDocument')}/>
-          <MenuItem label={t('textDocument')}/>
-          <MenuItem label={t('waveSound')}/>
-          <MenuItem label={t('compressedFolder')}/>
+          <MenuItem label={t('briefcase')} disabled />
+          <MenuItem label={t('bitmapImage')} disabled />
+          <MenuItem label={t('wordPadDocument')} disabled />
+          <MenuItem label={t('rtfFormatDocument')} disabled />
+          <MenuItem label={t('textDocument')} onClick={() => onCreate('text')} />
+          <MenuItem label={t('waveSound')} disabled />
+          <MenuItem label={t('compressedFolder')} disabled />
         </FloatingMenu>
       </MenuItem>
       <MenuSeparator />
-      <MenuItem label={t('properties')}/>
-    </FloatingMenu>
+      <MenuItem label={t('properties')} disabled />
+    </ContextMenu>
   );
 };

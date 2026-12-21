@@ -21,6 +21,10 @@ $desktop-icon-text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
   padding: 5px;
   user-select: none;
 
+  &.cut .desktopIconIcon {
+    opacity: 0.5;
+  }
+
   &.dragging {
     opacity: 0.62;
 
@@ -36,6 +40,7 @@ $desktop-icon-text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
   
   // Style commun à l'icône (normal et dans l'état actif)
   .desktopIconIcon {
+    display: block;
     @include icon-size;
   }
   
@@ -94,6 +99,11 @@ $desktop-icon-text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
     width: fit-content;
     margin: auto;
     padding: 0px 2px 2px 2px;
+  }
+
+  .renameInput {
+    width: 100%;
+    text-align: center;
   }
 
   .desktopIconShortcutIndicator {

@@ -15,3 +15,20 @@
 .launching * {
   cursor: url(../../../assets/cursors/progress.cur), progress !important;
 }
+
+// Zone des icônes : toute la hauteur, moins la barre des tâches.
+.icons {
+  position: relative;
+  height: calc(100vh - var(--taskbar-height));
+  outline: none;
+  user-select: none;
+  touch-action: none;
+}
+
+.marquee {
+  position: absolute;
+  z-index: 3;
+  border: 1px solid #316ac5;
+  background: rgba(49, 106, 197, 0.35);
+  pointer-events: none;
+}
