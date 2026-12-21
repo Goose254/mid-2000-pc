@@ -242,7 +242,8 @@
         "system": "Propriétés système",
         "addRemove": "Ajouter ou supprimer des programmes",
         "paint": "Paint",
-        "pictureViewer": "Aperçu des images et des télécopies Windows"
+        "pictureViewer": "Aperçu des images et des télécopies Windows",
+        "commandPrompt": "Invite de commandes"
     },
     "places": {
         "myComputer": "Poste de travail",

@@ -1,0 +1,60 @@
+/** Chemins et motifs tels que les comprend l'Invite de commandes. */
+import { childPath, getBaseName, getParentPath, normalizePath, useFsStore } from '@/common/fs';
+
+/** Chemin absolu de `path`, vu depuis `cwd` ; `null` s'il est invalide ou sur un autre lecteur. */
+export const resolvePath = (cwd: string, path: string): string | null => {
+  const text = path.replace(/\//g, '\\');
+  // « C: » seul désigne le dossier courant du lecteur, « C:nom » un fichier de ce dossier.
+  const relative = /^c:(?!\\)/i.test(text) ? text.slice(2) : text;
+  const isAbsolute = /^([a-z]:)?\\/i.test(relative);
+  // Remonter au-dessus de la racine y reste.
+  const segments: string[] = [];
+  const full = isAbsolute ? relative : `${cwd}\\${relative}`;
+  const drive = full.match(/^[a-z]:/i)?.[0] ?? 'C:';
+  for (const segment of full.replace(/^[a-z]:/i, '').split('\\')) {
+    if (segment === '..') segments.pop();
+    else if (segment !== '' && segment !== '.') segments.push(segment);
+  }
+  try {
+    return normalizePath(`${drive}\\${segments.join('\\')}`);
+  } catch {
+    return null;
+  }
+};
+
+/** Découpe des arguments, les guillemets protégeant les espaces. */
+export const splitArguments = (text: string): string[] =>
+  (text.match(/"[^"]*"?|[^\s"]+/g) ?? []).map((part) => part.replace(/"/g, ''));
+
+/** `*.txt`, `note?.*` → expression régulière. `*.*` vaut `*`, comme sous Windows. */
+export const wildcard = (pattern: string): RegExp => {
+  const escaped = (pattern === '*.*' ? '*' : pattern)
+    .replace(/[.+^${}()|[\]\\]/g, '\\$&')
+    .replace(/\*/g, '.*')
+    .replace(/\?/g, '.');
+  return new RegExp(`^${escaped}$`, 'i');
+};
+
+export const hasWildcard = (path: string): boolean => /[*?]/.test(path);
+
+/** Chemin écrit comme sur le disque : `c:\windows` → `C:\WINDOWS`. */
+const realCase = (path: string): string => {
+  const parent = getParentPath(path);
+  if (parent === null) return path;
+  const folder = realCase(parent);
+  const name = getBaseName(path);
+  const entry = useFsStore.getState().readDir(folder).find((child) => child.name.toLowerCase() === name.toLowerCase());
+  return childPath(folder, entry?.name ?? name);
+};
+
+/** Fichiers et dossiers existants que désigne un chemin, jokers compris. */
+export const matchPaths = (cwd: string, path: string): string[] => {
+  const target = resolvePath(cwd, path);
+  if (target === null) return [];
+  const fs = useFsStore.getState();
+  if (!hasWildcard(path)) return fs.exists(target) ? [realCase(target)] : [];
+  const parent = getParentPath(target);
+  if (parent === null || fs.stat(parent)?.type !== 'folder') return [];
+  const pattern = wildcard(getBaseName(target));
+  return fs.readDir(parent).filter(({ name }) => pattern.test(name)).map((entry) => entry.path);
+};

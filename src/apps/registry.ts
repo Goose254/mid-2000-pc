@@ -16,6 +16,7 @@
  */
 import i18n from 'i18next';
 import type { AppImplementation, AppManifest } from '@/common/types/appTemplate';
+import CommandPromptIcon from '@/assets/icons/cmd.svg';
 import ImageFileIcon from '@/assets/icons/image-file.svg';
 import PaintIcon from '@/assets/icons/paint.svg';
 import { extensionOf, IMAGE_EXTENSIONS, TEXT_EXTENSIONS } from '@/common/fs';
@@ -256,6 +257,16 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     icons: sameIcon(CalculatorIcon32),
     multiInstance: true,
     load: () => import('./Calculator/main').then((module) => module.CalculatorApp),
+  }),
+  defineApp({
+    id: 'cmd.exe',
+    executables: ['cmd.exe', 'command.com'],
+    programFolder: 'accessories',
+    nameKey: 'apps.commandPrompt',
+    icons: sameIcon(CommandPromptIcon),
+    multiInstance: true,
+    defaultWindowSize: { width: 676, height: 342 },
+    load: () => import('./CommandPrompt/main').then((module) => module.CommandPromptApp),
   }),
   defineApp<DocumentLaunchArgs>({
     id: 'shimgvw.dll',

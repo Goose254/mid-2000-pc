@@ -1,0 +1,49 @@
+.screen {
+  height: 100%;
+  overflow-y: scroll;
+  font: 12px/14px 'Lucida Console', 'Consolas', 'DejaVu Sans Mono', monospace;
+  cursor: default;
+
+  pre,
+  input,
+  span {
+    font: inherit;
+  }
+
+  pre {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-all;
+    user-select: text;
+  }
+
+  ::selection {
+    background: #fff;
+    color: #000;
+  }
+}
+
+.line {
+  display: flex;
+  padding-bottom: 14px;
+
+  span {
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  input {
+    flex: 1;
+    min-width: 40px;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: none;
+    // Curseur plein de la console ; un simple trait là où il n'existe pas.
+    caret-shape: underscore;
+  }
+
+  &.busy {
+    visibility: hidden;
+  }
+}

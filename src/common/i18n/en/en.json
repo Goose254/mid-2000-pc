@@ -242,7 +242,8 @@
         "system": "System Properties",
         "addRemove": "Add or Remove Programs",
         "paint": "Paint",
-        "pictureViewer": "Windows Picture and Fax Viewer"
+        "pictureViewer": "Windows Picture and Fax Viewer",
+        "commandPrompt": "Command Prompt"
     },
     "places": {
         "myComputer": "My Computer",
