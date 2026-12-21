@@ -3,44 +3,35 @@ import { AppImplementation, AppInstanceControl } from '../../common/types/appTem
 import { NotepadMainWindow } from './components/MainWindow';
 
 import { useWindowsStore } from '@/common/stores/windowsStore';
-import { useTaskbarStore } from '@/common/stores/taskbarStore';
+import { getAppName } from '@/apps/registry';
 import { getWindowIdForInstance } from '@/common/utils/windowId';
 
 /** Arguments de lancement du Bloc-notes (`notepad.exe`). */
 export interface NotepadLaunchArgs {
-  /** Chemin du fichier à ouvrir, ou `null` pour un document vierge. */
-  path: string | null;
-  /** Nom affiché dans la barre de titre. */
-  name: string;
+  /** Chemin du fichier à ouvrir ; sans argument, le document est vierge. */
+  path: string;
 }
 
 /**
  * Bloc-notes (`notepad.exe`). Sa fiche (nom, icônes, taille) est dans le
- * registre `src/apps/registry.ts`.
- *
- * Pour l'ouvrir sur un fichier existant :
- * `useAppsStore.getState().launchApp('notepad.exe', { path, name })`.
+ * registre `src/apps/registry.ts`. Pour l'ouvrir sur un fichier existant, voir
+ * `openPath` (`src/apps/openPath.ts`).
  */
 export const NotepadApp: AppImplementation<ComponentProps<typeof NotepadMainWindow>, NotepadLaunchArgs> = {
   MainWindow: NotepadMainWindow,
   init: function (pid: string, args?: NotepadLaunchArgs): AppInstanceControl {
-    const { name, icons, defaultWindowSize } = this;
+    const { icons, defaultWindowSize, MainWindow } = this;
     const windowId = getWindowIdForInstance(pid, 'main');
-    const file: NotepadLaunchArgs = args ?? { path: null, name: 'Sans titre' };
 
     useWindowsStore.getState().openWindow(
       windowId,
       pid,
-      `${file.name} - ${name}`,
-      <NotepadMainWindow windowId={windowId} initialPath={file.path} initialName={file.name} />,
+      getAppName(this), // complété par le nom du document dès l'affichage
+      <MainWindow windowId={windowId} initialPath={args?.path ?? null} />,
       <img src={icons.xsmall} alt="" />,
-      { size: defaultWindowSize },
+      { size: defaultWindowSize }
     );
 
-    return {
-      killInstance: () => {
-        useTaskbarStore.getState().removeToolIcon(pid);
-      },
-    };
+    return { killInstance: () => {} };
   },
 };

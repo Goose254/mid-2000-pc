@@ -1,0 +1,84 @@
+{
+    "untitled": "Sans titre",
+    "position": "Ln {{line}}, Col {{column}}",
+    "filter": {
+        "text": "Documents texte (*.txt)",
+        "all": "Tous les fichiers"
+    },
+    "unsaved": "Le texte du fichier {{name}} a été modifié.\n\nVoulez-vous enregistrer les modifications ?",
+    "pasteBlocked": "Le navigateur ne donne pas accès au presse-papiers depuis ce menu. Utilisez Ctrl+V.",
+    "menu": {
+        "file": {
+            "label": "Fichier",
+            "new": "Nouveau",
+            "open": "Ouvrir...",
+            "save": "Enregistrer",
+            "saveAs": "Enregistrer sous...",
+            "pageSetup": "Mise en page...",
+            "print": "Imprimer...",
+            "exit": "Quitter"
+        },
+        "edit": {
+            "label": "Edition",
+            "undo": "Annuler",
+            "cut": "Couper",
+            "copy": "Copier",
+            "paste": "Coller",
+            "delete": "Supprimer",
+            "deleteKey": "Suppr",
+            "find": "Rechercher...",
+            "findNext": "Rechercher le suivant",
+            "replace": "Remplacer...",
+            "goTo": "Atteindre...",
+            "selectAll": "Sélectionner tout",
+            "timeDate": "Heure/Date"
+        },
+        "format": {
+            "label": "Format",
+            "wordWrap": "Retour à la ligne automatique",
+            "font": "Police..."
+        },
+        "view": {
+            "label": "Affichage",
+            "statusBar": "Barre d'état"
+        },
+        "help": {
+            "topics": "Rubriques d'aide",
+            "about": "À propos du Bloc-notes"
+        }
+    },
+    "search": {
+        "findTitle": "Rechercher",
+        "replaceTitle": "Remplacer",
+        "query": "Rechercher :",
+        "replacement": "Remplacer par :",
+        "matchCase": "Respecter la casse",
+        "direction": "Direction",
+        "up": "Haut",
+        "down": "Bas",
+        "next": "Suivant",
+        "replace": "Remplacer",
+        "replaceAll": "Remplacer tout",
+        "notFound": "Impossible de trouver « {{query}} »"
+    },
+    "goTo": {
+        "title": "Atteindre la ligne",
+        "line": "Numéro de ligne :",
+        "outOfRange": "Le numéro de ligne dépasse le nombre total de lignes."
+    },
+    "font": {
+        "title": "Police",
+        "family": "Police :",
+        "style": "Style :",
+        "size": "Taille :",
+        "regular": "Normal",
+        "italic": "Italique",
+        "bold": "Gras",
+        "boldItalic": "Gras italique",
+        "sample": "Exemple"
+    },
+    "about": {
+        "title": "À propos du Bloc-notes",
+        "text": "Bloc-notes\nReproduction du Bloc-notes de Windows XP\nmid-2000-pc — hommage, sans code original"
+    }
+}

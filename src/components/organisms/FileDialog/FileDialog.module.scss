@@ -1,0 +1,141 @@
+// « Ouvrir » / « Enregistrer sous » : lieux à gauche, fichiers au centre,
+// nom et type en bas, boutons à droite.
+.fileDialog {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 78px;
+  gap: 6px 8px;
+  width: min(500px, calc(100vw - 40px));
+  align-items: center;
+}
+
+.lookIn {
+  display: flex;
+  grid-column: 1 / 3;
+  align-items: center;
+  gap: 8px;
+
+  > span {
+    width: 92px;
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  > select {
+    flex: 1;
+  }
+}
+
+.tools {
+  display: flex;
+  gap: 4px;
+
+  button {
+    display: flex;
+    padding: 2px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+
+    &:hover:not(:disabled) {
+      border-color: #cecec3;
+      background: #fff;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+    }
+
+    img {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
+
+.places {
+  display: flex;
+  grid-row: 2 / 5;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 6px;
+  padding: 6px 2px;
+  border: 1px solid #7f9db9;
+  background: #f1efe2;
+
+  button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 4px 2px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    text-align: center;
+
+    &:hover,
+    &.current {
+      border-color: #c1d2ee;
+      background: #e0e8f6;
+    }
+  }
+
+  img {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.list {
+  display: flex;
+  grid-column: 2 / 4;
+  flex-flow: column wrap;
+  align-content: flex-start;
+  height: 190px;
+  padding: 3px;
+  border: 1px solid #7f9db9;
+  background: #fff;
+  overflow: auto hidden;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 180px;
+    height: 18px;
+    padding: 0 2px;
+    text-align: left;
+
+    span {
+      padding: 1px 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &.selected span,
+    &:focus-visible span {
+      background: #316ac5;
+      color: #fff;
+    }
+  }
+
+  img {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.field {
+  display: flex;
+  grid-column: 2;
+  align-items: center;
+  gap: 6px;
+
+  > span {
+    flex: 0 0 92px;
+  }
+
+  > :last-child {
+    flex: 1;
+    min-width: 0;
+  }
+}

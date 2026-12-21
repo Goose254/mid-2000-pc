@@ -1,0 +1,84 @@
+{
+    "untitled": "Untitled",
+    "position": "Ln {{line}}, Col {{column}}",
+    "filter": {
+        "text": "Text Documents (*.txt)",
+        "all": "All Files"
+    },
+    "unsaved": "The text in the {{name}} file has changed.\n\nDo you want to save the changes?",
+    "pasteBlocked": "The browser does not allow access to the clipboard from this menu. Use Ctrl+V.",
+    "menu": {
+        "file": {
+            "label": "File",
+            "new": "New",
+            "open": "Open...",
+            "save": "Save",
+            "saveAs": "Save As...",
+            "pageSetup": "Page Setup...",
+            "print": "Print...",
+            "exit": "Exit"
+        },
+        "edit": {
+            "label": "Edit",
+            "undo": "Undo",
+            "cut": "Cut",
+            "copy": "Copy",
+            "paste": "Paste",
+            "delete": "Delete",
+            "deleteKey": "Del",
+            "find": "Find...",
+            "findNext": "Find Next",
+            "replace": "Replace...",
+            "goTo": "Go To...",
+            "selectAll": "Select All",
+            "timeDate": "Time/Date"
+        },
+        "format": {
+            "label": "Format",
+            "wordWrap": "Word Wrap",
+            "font": "Font..."
+        },
+        "view": {
+            "label": "View",
+            "statusBar": "Status Bar"
+        },
+        "help": {
+            "topics": "Help Topics",
+            "about": "About Notepad"
+        }
+    },
+    "search": {
+        "findTitle": "Find",
+        "replaceTitle": "Replace",
+        "query": "Find what:",
+        "replacement": "Replace with:",
+        "matchCase": "Match case",
+        "direction": "Direction",
+        "up": "Up",
+        "down": "Down",
+        "next": "Find Next",
+        "replace": "Replace",
+        "replaceAll": "Replace All",
+        "notFound": "Cannot find \"{{query}}\""
+    },
+    "goTo": {
+        "title": "Goto line",
+        "line": "Line Number:",
+        "outOfRange": "Line number out of range."
+    },
+    "font": {
+        "title": "Font",
+        "family": "Font:",
+        "style": "Font style:",
+        "size": "Size:",
+        "regular": "Regular",
+        "italic": "Italic",
+        "bold": "Bold",
+        "boldItalic": "Bold Italic",
+        "sample": "Sample"
+    },
+    "about": {
+        "title": "About Notepad",
+        "text": "Notepad\nA recreation of the Windows XP Notepad\nmid-2000-pc — a tribute, with no original code"
+    }
+}

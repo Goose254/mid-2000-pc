@@ -1,0 +1,18 @@
+.select {
+  height: 21px;
+  min-width: 0;
+  padding: 0 2px;
+  border: 1px solid #7f9db9;
+  border-radius: 0;
+  background: #fff;
+  color: #000;
+  font-family: Tahoma, 'Segoe UI', Verdana, sans-serif;
+  font-size: 11px;
+  outline: none;
+
+  &:disabled {
+    border-color: #c9c7ba;
+    background: #ece9d8;
+    color: #aca899;
+  }
+}
