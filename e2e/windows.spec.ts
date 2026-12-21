@@ -11,7 +11,7 @@ test('réduire une fenêtre conserve son contenu', async ({ xp, page }) => {
   await expect(notepad.locator('textarea')).toBeVisible();
   await expect(notepad.locator('textarea')).toHaveValue('texte non enregistré');
 
-  await xp.openIcon('Mes Documents');
+  await xp.openIcon('Mes documents');
   await page.locator('[data-itemkey]').filter({ hasText: 'Ma musique' }).dblclick();
   const explorer = xp.window('Ma musique');
   await xp.minimize(explorer);
@@ -20,7 +20,7 @@ test('réduire une fenêtre conserve son contenu', async ({ xp, page }) => {
 });
 
 test('la barre de titre ne sort jamais de la zone de travail', async ({ xp }) => {
-  await xp.openIcon('Mes Documents');
+  await xp.openIcon('Mes documents');
   const explorer = xp.window('Mes documents');
 
   await xp.dragTitleBar(explorer, 300, 1000);

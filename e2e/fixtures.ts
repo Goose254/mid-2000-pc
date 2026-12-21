@@ -10,8 +10,8 @@ export class XpDesktop {
     await page.clock.install();
     await page.goto('/');
     const account = page.locator('[class*=accountTile]').first();
-    for (let second = 0; second < 90 && !(await account.isVisible()); second += 1) {
-      await page.clock.fastForward(1000);
+    for (let second = 0; second < 60 && !(await account.isVisible()); second += 1) {
+      await page.clock.runFor(1000);
     }
     await this.logon();
     await page.clock.resume();
@@ -32,7 +32,7 @@ export class XpDesktop {
   }
 
   icon(label: string): Locator {
-    return this.page.locator('[class*=desktopIcon_]').filter({ hasText: label });
+    return this.page.locator('[data-icon-id]').filter({ hasText: label });
   }
 
   /** Toutes les fenêtres, réduites comprises. */
@@ -59,7 +59,7 @@ export class XpDesktop {
   /** Lance une commande depuis « Exécuter ». */
   async run(command: string): Promise<void> {
     await this.startButton.click();
-    await this.page.getByText('Exécuter...', { exact: true }).click();
+    await this.menuItem('Exécuter...').click();
     const dialog = this.window('Exécuter');
     await dialog.getByRole('textbox').fill(command);
     await this.page.keyboard.press('Enter');
@@ -75,10 +75,20 @@ export class XpDesktop {
     await this.titleBar(window).locator('button').last().click();
   }
 
+  /** Entrée d'un menu ouvert : les menus sont rendus à côté des fenêtres. */
+  menuItem(label: string): Locator {
+    return this.page.locator(`[data-popup] [role=menuitem]:visible:has(> [class*=_label_]:text-is("${label}"))`);
+  }
+
   /** Ouvre un menu de la barre de menus puis clique une entrée. */
-  async menu(window: Locator, menu: string, entry: string | RegExp): Promise<void> {
-    await window.locator('[class*=MenuButton]', { hasText: menu }).first().click();
-    await window.getByText(entry, { exact: true }).locator('visible=true').first().click();
+  async menu(window: Locator, menu: string, entry: string): Promise<void> {
+    await window.locator('[data-menu-button]').filter({ hasText: menu }).first().click();
+    await this.menuItem(entry).click();
+  }
+
+  /** Boîte de dialogue ouverte. */
+  dialog(title?: string): Locator {
+    return this.page.getByRole('dialog', title === undefined ? {} : { name: title, exact: true });
   }
 
   async dragTitleBar(window: Locator, dx: number, dy: number, button: 'left' | 'right' = 'left'): Promise<void> {
