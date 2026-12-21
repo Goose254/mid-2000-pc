@@ -7,6 +7,7 @@ import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
 import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
 
+import { FileMenuItems } from '@/components/organisms/FileMenu/FileMenuItems';
 import type { ExplorerItem } from '../items';
 import type { ExplorerLaunchArgs } from '../locations';
 import { useExplorer } from '../useExplorer';
@@ -53,6 +54,7 @@ const ItemMenu: React.FC<{ item: ExplorerItem }> = ({ item }) => {
           <MenuItem label={t('menu.file.search')} disabled />
         </>
       )}
+      {item.kind === 'file' && item.path && <FileMenuItems path={item.path} />}
       <MenuSeparator />
       {!isDrive && (
         <>

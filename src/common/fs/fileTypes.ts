@@ -9,9 +9,12 @@ export const extensionOf = (name: string): string => {
 
 export type FileKind = 'text' | 'image' | 'audio' | 'program' | 'shortcut' | 'other';
 
+export const TEXT_EXTENSIONS: readonly string[] = ['', 'txt', 'text', 'log', 'ini', 'inf', 'nfo', 'me', '1st', 'csv', 'bat', 'cmd', 'reg', 'htm', 'html', 'xml'];
+export const IMAGE_EXTENSIONS: readonly string[] = ['bmp', 'jpg', 'jpeg', 'gif', 'png', 'tif', 'tiff', 'ico'];
+
 const EXTENSIONS: Record<Exclude<FileKind, 'other'>, readonly string[]> = {
-  text: ['', 'txt', 'text', 'log', 'ini', 'inf', 'nfo', 'me', '1st', 'csv', 'bat', 'cmd', 'reg', 'htm', 'html', 'xml'],
-  image: ['bmp', 'jpg', 'jpeg', 'gif', 'png', 'tif', 'tiff', 'ico'],
+  text: TEXT_EXTENSIONS,
+  image: IMAGE_EXTENSIONS,
   audio: ['mp3', 'wav', 'wma', 'mid', 'midi'],
   program: ['exe', 'com', 'cpl', 'dll', 'msc'],
   shortcut: ['lnk'],

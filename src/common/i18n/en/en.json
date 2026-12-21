@@ -240,7 +240,9 @@
         "sounds": "Sounds and Audio Devices Properties",
         "regional": "Regional and Language Options",
         "system": "System Properties",
-        "addRemove": "Add or Remove Programs"
+        "addRemove": "Add or Remove Programs",
+        "paint": "Paint",
+        "pictureViewer": "Windows Picture and Fax Viewer"
     },
     "places": {
         "myComputer": "My Computer",
@@ -355,5 +357,10 @@
     "input": {
         "showHistory": "Show history"
     },
-    "defaultUser": "User"
+    "defaultUser": "User",
+    "fileMenu": {
+        "edit": "Edit",
+        "setWallpaper": "Set as Desktop Background",
+        "openWith": "Open With"
+    }
 }

@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { OverlayScrollbarsComponent } from 'overlayscrollbars-react';
 import styles from './content.module.scss';
 
+import { fileKind } from '@/common/fs';
+import { imageSource } from '@/common/wallpapers';
 import { isCutPath } from '@/common/stores/fileClipboardStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { RenameInput } from '@/components/atoms/RenameInput/RenameInput';
@@ -131,6 +133,12 @@ const DetailsView: React.FC = () => {
   );
 };
 
+/** Miniature d'une image, ou icône de tout autre élément. */
+const Thumbnail: React.FC<{ item: ExplorerItem }> = ({ item }) => {
+  const source = item.kind === 'file' && item.path && fileKind(item.path) === 'image' ? imageSource(item.path) : null;
+  return source ? <img src={source} alt="" className={styles.thumbImage} draggable={false} /> : <ItemIcon item={item} size={48} />;
+};
+
 /** Éléments côte à côte, dans la présentation d'une vue. */
 const ItemCells: React.FC<{ items: ExplorerItem[]; mode: Exclude<ViewMode, 'details'> }> = ({ items, mode }) => {
   const itemProps = useItemProps();
@@ -163,7 +171,7 @@ const ItemCells: React.FC<{ items: ExplorerItem[]; mode: Exclude<ViewMode, 'deta
           {items.map((item) => (
             <div key={item.key} {...itemProps(item, styles.thumbItem)}>
               <div className={styles.thumbFrame}>
-                <ItemIcon item={item} size={48} />
+                <Thumbnail item={item} />
               </div>
               <ItemLabel item={item} className={styles.iconLabel} />
             </div>

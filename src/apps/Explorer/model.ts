@@ -28,6 +28,15 @@ const language = (): string => i18n.language ?? 'fr';
 // --- Icônes multi-tailles (16/24/32/48) ------------------------------------
 // Chaque entité expose un jeu d'icônes ; les vues choisissent la taille adaptée
 // (16 pour Détails/Liste/arborescence, 32 pour Icônes, 48 pour Mosaïques/Miniatures).
+import { findAppByExecutable } from '@/apps/registry';
+import CommandFile from '@/assets/icons/cmd.svg';
+import AudioFile from '@/assets/icons/audio-file.svg';
+import FontsFolder from '@/assets/icons/fonts.svg';
+import HtmlFile from '@/assets/icons/html-file.svg';
+import ImageFile from '@/assets/icons/image-file.svg';
+import ProgramFile from '@/assets/icons/program.svg';
+import RichTextFile from '@/assets/icons/rich-text-file.svg';
+import SystemFile from '@/assets/icons/system-file.svg';
 import Computer16 from '@/assets/windows-icons/mycomputer-16.png';
 import Computer24 from '@/assets/windows-icons/mycomputer-24.png';
 import Computer32 from '@/assets/windows-icons/mycomputer-32.png';
@@ -269,13 +278,36 @@ export const fileDisplayName = (name: string): string => {
   return isHidden ? name.slice(0, -extension.length - 1) : name;
 };
 
+/** Extensions dont l'icône n'est pas celle de leur catégorie. */
+const EXTENSION_ICONS: Record<string, IconSet> = {
+  htm: uniform(HtmlFile),
+  html: uniform(HtmlFile),
+  rtf: uniform(RichTextFile),
+  doc: uniform(RichTextFile),
+  ini: uniform(SystemFile),
+  inf: uniform(SystemFile),
+  sys: uniform(SystemFile),
+  dll: uniform(SystemFile),
+  bat: uniform(CommandFile),
+  cmd: uniform(CommandFile),
+  ttf: uniform(FontsFolder),
+};
+
 /** Jeu d'icônes d'un fichier selon son extension. */
 export const fileIconSet = (name: string): IconSet => {
+  const byExtension = EXTENSION_ICONS[extensionOf(name)];
+  if (byExtension) return byExtension;
   switch (fileKind(name)) {
     case 'text':
       return FILE_TEXT_ICONS;
+    case 'image':
+      return uniform(ImageFile);
     case 'audio':
-      return MUSIC_ICONS;
+      return uniform(AudioFile);
+    case 'program': {
+      const icons = findAppByExecutable(name)?.icons;
+      return icons ? iconSet(icons.xsmall, icons.small, icons.medium, icons.large) : uniform(ProgramFile);
+    }
     default:
       return FILE_GENERIC_ICONS;
   }

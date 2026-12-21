@@ -1,0 +1,20 @@
+{
+    "noPicture": "Aucune image à afficher.",
+    "noPreview": "Aucun aperçu disponible.",
+    "allFiles": "Tous les fichiers",
+    "previous": "Image précédente (Flèche gauche)",
+    "next": "Image suivante (Flèche droite)",
+    "fit": "Meilleure taille",
+    "actualSize": "Taille réelle",
+    "slideshow": "Démarrer le diaporama (F11)",
+    "zoomIn": "Zoom avant (+)",
+    "zoomOut": "Zoom arrière (-)",
+    "rotateRight": "Faire pivoter vers la droite",
+    "rotateLeft": "Faire pivoter vers la gauche",
+    "delete": "Supprimer (Suppr)",
+    "copyTo": "Copier vers...",
+    "edit": "Fermer ce programme et ouvrir l'image pour la modifier",
+    "play": "Démarrer le diaporama",
+    "pause": "Suspendre le diaporama",
+    "close": "Fermer la fenêtre"
+}

@@ -25,6 +25,7 @@ import { DesktopIcon } from '@/components/atoms/DesktopIcon/DesktopIcon';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
+import { FileMenuItems } from '@/components/organisms/FileMenu/FileMenuItems';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { PropertiesDialog } from '@/components/organisms/PropertiesDialog/PropertiesDialog';
 import { DesktopContextMenu, DesktopSortKey } from './DesktopContextMenu';
@@ -494,6 +495,7 @@ export const DesktopIcons: React.FC = () => {
               onClick={askEmptyRecycleBin}
             />
           )}
+          {menu.item.file?.kind === 'file' && menu.item.file.path && <FileMenuItems path={menu.item.file.path} />}
           <MenuSeparator />
           <MenuItem
             label={t('desktop.menu.cut')}

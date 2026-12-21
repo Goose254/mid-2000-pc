@@ -2,10 +2,10 @@
 import { extensionOf, fileKind, getBaseName, normalizePath, useFsStore } from '@/common/fs';
 import { useAppsStore } from '@/common/stores/appsStore';
 import type { ExplorerLaunchArgs } from './Explorer/locations';
-import type { NotepadLaunchArgs } from './Notepad/main';
+import type { DocumentLaunchArgs } from '@/components/organisms/FileDialog/useFileDocument';
 import { isInstalled } from '@/common/stores/componentsStore';
 import { runControl } from './controlCommand';
-import { findAppByExecutable } from './registry';
+import { findAppByExecutable, getAppsForFile } from './registry';
 
 /**
  * Résultat d'une ouverture : `noProgram` si aucune application ne lit ce type
@@ -33,9 +33,6 @@ export const openPath = (path: string): OpenResult => {
 
   const name = getBaseName(target);
   switch (fileKind(name)) {
-    case 'text':
-      launchApp('notepad.exe', { path: target } satisfies NotepadLaunchArgs);
-      return 'opened';
     case 'program': {
       if (name.toLowerCase() === 'control.exe') {
         runControl();
@@ -51,7 +48,11 @@ export const openPath = (path: string): OpenResult => {
       // Un raccourci ne vise jamais un autre raccourci (voir `createShortcuts`).
       return extensionOf(destination) === 'lnk' ? 'missing' : openPath(destination);
     }
-    default:
-      return 'noProgram';
+    default: {
+      const app = getAppsForFile(name).find(({ id }) => isInstalled(id));
+      if (!app) return 'noProgram';
+      launchApp(app.id, { path: target } satisfies DocumentLaunchArgs);
+      return 'opened';
+    }
   }
 };

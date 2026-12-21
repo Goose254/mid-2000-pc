@@ -16,9 +16,12 @@
  */
 import i18n from 'i18next';
 import type { AppImplementation, AppManifest } from '@/common/types/appTemplate';
+import ImageFileIcon from '@/assets/icons/image-file.svg';
+import PaintIcon from '@/assets/icons/paint.svg';
+import { extensionOf, IMAGE_EXTENSIONS, TEXT_EXTENSIONS } from '@/common/fs';
 import { COMPUTER, CONTROL_PANEL, SPECIAL_PATHS, TRASH } from './Explorer/locations';
 import type { ExplorerLaunchArgs } from './Explorer/locations';
-import type { NotepadLaunchArgs } from './Notepad/main';
+import type { DocumentLaunchArgs } from '@/components/organisms/FileDialog/useFileDocument';
 import type { AddRemoveLaunchArgs } from './AddRemovePrograms/main';
 import type { DisplayLaunchArgs } from './DisplayProperties/main';
 
@@ -110,6 +113,8 @@ export interface AppDefinition<Args = unknown> extends AppManifest {
   desktop?: readonly AppShortcut<Args>[];
   /** Taille en Mo, pour les applications que « Ajout/Suppression de programmes » peut retirer. */
   installedSize?: number;
+  /** Extensions des fichiers que l'application ouvre (« Ouvrir avec ») ; la première venue les ouvre par défaut. */
+  opens?: readonly string[];
   /** Dossier de « Tous les programmes » où l'application est rangée. */
   programFolder?: ProgramFolder;
   /** Entrées du menu Démarrer qui lancent l'application. */
@@ -196,7 +201,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     ],
     load: () => import('./Explorer/main').then((module) => module.ExplorerApp),
   }),
-  defineApp<NotepadLaunchArgs>({
+  defineApp<DocumentLaunchArgs>({
     id: 'notepad.exe',
     executables: ['notepad.exe'],
     programFolder: 'accessories',
@@ -207,6 +212,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
       small: NotepadIcon16,
       xsmall: NotepadIcon16,
     },
+    opens: TEXT_EXTENSIONS,
     multiInstance: true,
     defaultWindowSize: { width: 600, height: 440 },
     load: () => import('./Notepad/main').then((module) => module.NotepadApp),
@@ -250,6 +256,28 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     icons: sameIcon(CalculatorIcon32),
     multiInstance: true,
     load: () => import('./Calculator/main').then((module) => module.CalculatorApp),
+  }),
+  defineApp<DocumentLaunchArgs>({
+    id: 'shimgvw.dll',
+    executables: ['shimgvw.dll'],
+    nameKey: 'apps.pictureViewer',
+    icons: sameIcon(ImageFileIcon),
+    opens: IMAGE_EXTENSIONS,
+    multiInstance: true,
+    defaultWindowSize: { width: 640, height: 520 },
+    load: () => import('./PictureViewer/main').then((module) => module.PictureViewerApp),
+  }),
+  defineApp<DocumentLaunchArgs>({
+    id: 'mspaint.exe',
+    executables: ['mspaint.exe', 'pbrush.exe'],
+    programFolder: 'accessories',
+    installedSize: 2.4,
+    nameKey: 'apps.paint',
+    icons: sameIcon(PaintIcon),
+    opens: IMAGE_EXTENSIONS,
+    multiInstance: true,
+    defaultWindowSize: { width: 660, height: 520 },
+    load: () => import('./Paint/main').then((module) => module.PaintApp),
   }),
   // --- Panneau de configuration ---------------------------------------------
   defineApp<DisplayLaunchArgs>({
@@ -367,6 +395,10 @@ export const findAppByExecutable = (executable: string): AppDefinition | undefin
     app.executables.some((known) => candidates.includes(known.toLowerCase()))
   );
 };
+
+/** Applications qui ouvrent un fichier, celle par défaut en tête. */
+export const getAppsForFile = (name: string): AppDefinition[] =>
+  APP_REGISTRY.filter((app) => app.opens?.includes(extensionOf(name)));
 
 /** Retrouve l'application désignée par une ligne de commande de « Exécuter ». */
 export const findAppByCommand = (command: string): AppDefinition | undefined => {

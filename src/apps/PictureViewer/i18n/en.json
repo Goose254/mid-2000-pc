@@ -1,0 +1,20 @@
+{
+    "noPicture": "No picture to display.",
+    "noPreview": "No preview available.",
+    "allFiles": "All Files",
+    "previous": "Previous Image (Left Arrow)",
+    "next": "Next Image (Right Arrow)",
+    "fit": "Best Fit",
+    "actualSize": "Actual Size",
+    "slideshow": "Start Slide Show (F11)",
+    "zoomIn": "Zoom In (+)",
+    "zoomOut": "Zoom Out (-)",
+    "rotateRight": "Rotate Clockwise",
+    "rotateLeft": "Rotate Counterclockwise",
+    "delete": "Delete (Del)",
+    "copyTo": "Copy To...",
+    "edit": "Closes this program and opens the image for editing",
+    "play": "Start Slide Show",
+    "pause": "Pause Slide Show",
+    "close": "Close Window"
+}

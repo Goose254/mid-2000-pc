@@ -240,7 +240,9 @@
         "sounds": "Propriétés de Sons et périphériques audio",
         "regional": "Options régionales et linguistiques",
         "system": "Propriétés système",
-        "addRemove": "Ajouter ou supprimer des programmes"
+        "addRemove": "Ajouter ou supprimer des programmes",
+        "paint": "Paint",
+        "pictureViewer": "Aperçu des images et des télécopies Windows"
     },
     "places": {
         "myComputer": "Poste de travail",
@@ -355,5 +357,10 @@
     "input": {
         "showHistory": "Afficher l'historique"
     },
-    "defaultUser": "Utilisateur"
+    "defaultUser": "Utilisateur",
+    "fileMenu": {
+        "edit": "Modifier",
+        "setWallpaper": "Établir en tant qu'élément d'arrière-plan du Bureau",
+        "openWith": "Ouvrir avec"
+    }
 }
