@@ -15,6 +15,7 @@ const SYSTEM32 = {
   'control.exe': 8192,
   'desk.cpl': 135168,
   'hal.dll': 134400,
+  'inetcpl.cpl': 358400,
   'intl.cpl': 129536,
   'kernel32.dll': 989696,
   'mmsys.cpl': 618496,
@@ -129,10 +130,24 @@ const SAMPLE_MUSIC = {
   'Lettre à Élise (Beethoven).mid': 'elise',
 };
 
+/** Favoris d'Internet Explorer ; les sites sont dans `apps/InternetExplorer/pages`. */
+const SAMPLE_FAVORITES = {
+  'Astuces XP.url': 'http://www.astuces-xp.pc/',
+  'Bidouille PC - Forum.url': 'http://www.bidouille.pc/',
+  'La page perso de Kévin.url': 'http://membres.toile2000.pc/kevin/',
+  'Télécharge.pc.url': 'http://www.telecharge.pc/',
+  'Toile 2000.url': 'http://www.toile2000.pc/',
+};
+
+const findFolder = (root: FsFolderNode, names: string[]): FsFolderNode | undefined =>
+  names.reduce<FsFolderNode | undefined>((folder, name) => {
+    const child = folder && findChild(folder, name);
+    return child?.type === 'folder' ? child : undefined;
+  }, root);
+
 const addSamples = (root: FsFolderNode, folderName: string, samples: Record<string, string>, size: number, now: number): void => {
-  const documents = findChild(root, 'Mes documents');
-  const folder = documents?.type === 'folder' ? findChild(documents, folderName) : undefined;
-  if (folder?.type !== 'folder') return;
+  const folder = findFolder(root, ['Mes documents', folderName]);
+  if (!folder) return;
   for (const [name, content] of Object.entries(samples)) {
     if (!findChild(folder, name)) folder.children.push({ ...createFileNode(name, `builtin:${content}`, now), size });
   }
@@ -141,6 +156,14 @@ const addSamples = (root: FsFolderNode, folderName: string, samples: Record<stri
 /** Ajoutés une seule fois : supprimés, les exemples ne reviennent pas. */
 export const addSampleMusic = (root: FsFolderNode, now: number): void =>
   addSamples(root, 'Ma musique', SAMPLE_MUSIC, 18432, now);
+
+export const addSampleFavorites = (root: FsFolderNode, now: number): void => {
+  const folder = findFolder(root, ['Documents and Settings', 'Utilisateur', 'Favoris']);
+  if (!folder) return;
+  for (const [name, url] of Object.entries(SAMPLE_FAVORITES)) {
+    if (!findChild(folder, name)) folder.children.push(createFileNode(name, `[InternetShortcut]\r\nURL=${url}\r\n`, now));
+  }
+};
 
 export const addSamplePictures = (root: FsFolderNode, now: number): void =>
   addSamples(root, 'Mes images', SAMPLE_PICTURES, 71189, now);

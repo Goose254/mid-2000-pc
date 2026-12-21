@@ -52,20 +52,26 @@ export const createFolderNode = (name: string, now: number): FsFolderNode => ({
   children: [],
 });
 
-/** Fabrique un nouveau nœud fichier (la taille est dérivée du contenu). */
 /** Octets d'une data URL en base64 : trois pour quatre caractères. */
 const dataLength = (dataUrl: string): number => {
   const data = dataUrl.slice(dataUrl.indexOf(',') + 1).replace(/=+$/, '');
   return Math.floor((data.length * 3) / 4);
 };
 
+/** Taille d'une image ou d'un morceau fourni par le site : son contenu n'en est que le nom. */
+const BUILT_IN_SIZE = 98304;
+
+const contentLength = (content: string): number =>
+  content.startsWith('builtin:') ? BUILT_IN_SIZE : byteLength(content);
+
+/** Fabrique un nouveau nœud fichier (la taille est dérivée du contenu). */
 export const createFileNode = (name: string, content: string, now: number, dataUrl?: string): FsFileNode => ({
   id: generateNodeId(),
   name,
   type: 'file',
   content,
   ...(dataUrl !== undefined && { dataUrl }),
-  size: dataUrl === undefined ? byteLength(content) : dataLength(dataUrl),
+  size: dataUrl === undefined ? contentLength(content) : dataLength(dataUrl),
   createdAt: now,
   modifiedAt: now,
 });

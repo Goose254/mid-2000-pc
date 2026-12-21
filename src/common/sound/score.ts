@@ -128,6 +128,23 @@ const hill = (): ScoreNote[] => {
   ];
 };
 
+/** Thème de l'« Ode à la joie » (Beethoven, 1824), harmonisé simplement. */
+const ode = (): ScoreNote[] => {
+  const line = 'F#4 F#4 G4 A4 | A4 G4 F#4 E4 | D4 D4 E4 F#4 |';
+  const first = `${line} F#4:1.5 E4:0.5 E4:2 | ${line} E4:1.5 D4:0.5 D4:2`;
+  const middle = 'E4 E4 F#4 D4 | E4 F#4:0.5 G4:0.5 F#4 D4 | E4 F#4:0.5 G4:0.5 F#4 E4 | D4 E4 A3:2 |';
+  const last = `${line} E4:1.5 D4:0.5 D4:2`;
+  const bassLine = 'D3 A3 D3 A3 | A2 E3 A2 E3 | D3 A3 D3 A3 |';
+  const bassFirst = `${bassLine} D3 A2 A2:2 | ${bassLine} A2 A2 D3:2`;
+  const bassMiddle = 'A2 A3 D3 A3 | A2 A3 D3 A3 | A2 A3 D3 A3 | G2 E3 A2:2 |';
+  const melody = `${first} | ${middle} ${last} | ${middle} ${last}`;
+  const left = `${bassFirst} | ${bassMiddle} ${bassLine} A2 A2 D3:2 | ${bassMiddle} ${bassLine} A2 A2 D3:2`;
+  return [
+    ...parsePart(melody, { instrument: 'piano', unit: 0.46, gain: 0.5, sustain: 0.3 }),
+    ...parsePart(left, { instrument: 'piano', unit: 0.46, gain: 0.32, sustain: 0.4 }),
+  ];
+};
+
 export interface Composition {
   title: string;
   artist: string;
@@ -139,6 +156,7 @@ export interface Composition {
 export const COMPOSITIONS: Record<string, Composition> = {
   elise: { title: 'Lettre à Élise', artist: 'Ludwig van Beethoven', album: 'Bagatelles', notes: furElise },
   gymnopedie: { title: 'Gymnopédie n° 1', artist: 'Erik Satie', album: 'Trois Gymnopédies', notes: gymnopedie },
+  ode: { title: 'Ode à la joie', artist: 'Ludwig van Beethoven', album: 'Symphonie n° 9', notes: ode },
   highway: { title: 'Autoroute 2001', artist: 'Mid-2000 PC', album: 'Échantillons de musique', notes: highway },
   hill: { title: 'Colline verte', artist: 'Mid-2000 PC', album: 'Échantillons de musique', notes: hill },
 };

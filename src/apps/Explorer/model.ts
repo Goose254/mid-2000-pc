@@ -248,6 +248,7 @@ const KNOWN_TYPES: Record<string, string> = {
   cpl: 'controlPanel',
   htm: 'html',
   html: 'html',
+  url: 'internetShortcut',
   zip: 'compressed',
   lnk: 'shortcut',
 };
@@ -272,6 +273,7 @@ export const fileDisplayName = (name: string): string => {
   // L'extension d'un raccourci ne se voit jamais, même sous le vrai Windows.
   const isHidden =
     extension === 'lnk' ||
+    extension === 'url' ||
     (useFolderOptionsStore.getState().options.hideExtensions &&
       extension in KNOWN_TYPES &&
       !ALWAYS_SHOWN.includes(extension));
@@ -282,6 +284,7 @@ export const fileDisplayName = (name: string): string => {
 const EXTENSION_ICONS: Record<string, IconSet> = {
   htm: uniform(HtmlFile),
   html: uniform(HtmlFile),
+  url: uniform(HtmlFile),
   rtf: uniform(RichTextFile),
   doc: uniform(RichTextFile),
   ini: uniform(SystemFile),

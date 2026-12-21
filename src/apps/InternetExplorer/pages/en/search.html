@@ -1,0 +1,15 @@
+<title>Web 2000 - Search: {{query}}</title>
+<meta name="description" content="Search engine">
+<style>
+  body { background: #fff; color: #000; font: 12px Verdana, Arial, sans-serif; margin: 0; padding: 0; }
+  .top { background: linear-gradient(90deg, #003399, #3366cc 60%, #99ccff); color: #fff; padding: 8px 14px; font: bold italic 22px 'Arial Black', Arial, sans-serif; }
+  .top a { color: #fff; text-decoration: none; }
+  .search { padding: 10px 14px; background: #eef4ff; border-bottom: 1px solid #99b3e6; }
+  .search input[type=text] { width: 45%; border: 1px solid #003399; padding: 2px; }
+  main { padding: 10px 14px; }
+  li { margin-bottom: 10px; }
+  small { color: #008000; }
+</style>
+<div class="top"><a href="http://www.toile2000.pc/">Web2000</a></div>
+<form class="search" action="http://www.toile2000.pc/recherche"><input type="text" name="q" value="{{query}}" aria-label="Search"> <input type="submit" value="Go get it!"></form>
+<main><p>Results for <b>{{query}}</b>:</p>{{results}}</main>

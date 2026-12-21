@@ -3,17 +3,19 @@ import { useTranslation } from 'react-i18next';
 import styles from './prompt.module.scss';
 
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
+import { getParentPath } from '@/common/fs';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import type { CommandPromptLaunchArgs } from '../main';
 import { CommandResult, Shell, TimedText } from '../shell';
 
 /** Lignes gardées en mémoire, comme le tampon d'écran d'une console. */
 const MAX_LINES = 600;
 
 /** Fenêtre de console. */
-export const CommandPromptMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
+export const CommandPromptMainWindow: React.FC<SingleWindowProps<CommandPromptLaunchArgs>> = ({ windowId, args }) => {
   const { t: tCommon } = useTranslation();
-  const [shell] = useState(() => new Shell());
-  const [output, setOutput] = useState(() => Shell.banner());
+  const [shell] = useState(() => new Shell(args?.path && getParentPath(args.path)));
+  const [output, setOutput] = useState(() => (args?.path ? '' : Shell.banner()));
   const [line, setLine] = useState('');
   const [question, setQuestion] = useState<CommandResult['ask'] | null>(null);
   const [isBusy, setIsBusy] = useState(false);
@@ -40,10 +42,16 @@ export const CommandPromptMainWindow: React.FC<SingleWindowProps> = ({ windowId 
 
   const print = (text: string) => setOutput((current) => `${current}\n${text}`.split('\n').slice(-MAX_LINES).join('\n'));
 
+  /** Fin d'une commande : un fichier lancé depuis le Bureau emporte sa fenêtre. */
+  const finish = () => {
+    if (args?.path) useWindowsStore.getState().requestCloseWindow(windowId);
+    else print('');
+  };
+
   const printLater = ([next, ...others]: TimedText[]) => {
     if (!next) {
       setIsBusy(false);
-      print('');
+      finish();
       return;
     }
     setIsBusy(true);
@@ -62,8 +70,15 @@ export const CommandPromptMainWindow: React.FC<SingleWindowProps> = ({ windowId 
     if (result.text) print(result.text);
     setQuestion(result.ask ?? null);
     if (result.timed) printLater(result.timed);
-    else if (!result.clear && !result.ask) print('');
+    else if (!result.ask && (args?.path || !result.clear)) finish();
   };
+
+  const hasStartedRef = useRef(false);
+  useEffect(() => {
+    if (!args?.path || hasStartedRef.current) return;
+    hasStartedRef.current = true;
+    show(shell.run(`"${args.path}"`));
+  });
 
   const submit = () => {
     const typed = line;
@@ -116,6 +131,11 @@ export const CommandPromptMainWindow: React.FC<SingleWindowProps> = ({ windowId 
       return;
     }
     if (isBusy) return;
+    if (question?.isAnyKey && !['Shift', 'Control', 'Alt', 'Meta'].includes(event.key)) {
+      event.preventDefault();
+      submit();
+      return;
+    }
     const action = {
       Enter: submit,
       ArrowUp: () => recall(-1),

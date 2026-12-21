@@ -1,0 +1,65 @@
+.toolbar {
+  position: relative;
+  z-index: 1;
+
+  > div {
+    min-height: 26px;
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0 8px;
+  box-sizing: border-box;
+}
+
+.label {
+  color: #4f4a3f;
+  min-width: 45px;
+}
+
+.fieldRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+}
+
+.shell {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+}
+
+.icon {
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.wrapper {
+  width: 100%;
+}
+
+.field {
+  padding-left: 27px !important;
+  min-height: 21px !important;
+  height: 24px;
+}
+
+.okButton {
+  min-width: 41px !important;
+  min-height: 21px !important;
+  max-width: none !important;
+  padding: 0 7px !important;
+}

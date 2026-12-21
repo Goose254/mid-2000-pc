@@ -1,0 +1,181 @@
+/** Le Web de la simulation : quelques sites d'époque, rangés dans `pages/<langue>`. */
+import i18n from 'i18next';
+
+import { getBaseName, useFsStore } from '@/common/fs';
+import { useComputerStore } from '@/common/stores/computerStore';
+import { useUsersStore } from '@/common/stores/usersStore';
+import { readStored, writeStored } from '@/common/utils/storage';
+import { systemDate, systemNow } from '@/common/utils/systemClock';
+import { BLANK_URL, pathOfUrl } from './address';
+
+const sources = import.meta.glob<string>('./pages/*/*.html', { query: '?raw', import: 'default' });
+
+/** Adresses et leur page ; un site a plusieurs entrées. */
+const PAGES: Record<string, string> = {
+  'www.toile2000.pc/': 'home',
+  'www.toile2000.pc/recherche': 'search',
+  'membres.toile2000.pc/kevin/': 'kevin',
+  'www.bidouille.pc/': 'forum',
+  'www.bidouille.pc/sujet/1': 'topic-reveal',
+  'www.bidouille.pc/sujet/2': 'topic-blue',
+  'www.telecharge.pc/': 'downloads',
+  'www.astuces-xp.pc/': 'tips',
+};
+
+export interface DownloadFile {
+  name: string;
+  content: string;
+  /** Octets annoncés. */
+  size: number;
+}
+
+/** Fichiers de `www.telecharge.pc/fichiers/`. */
+const DOWNLOADS: Record<string, () => DownloadFile> = {
+  'rubans.jpg': () => ({ name: 'rubans.jpg', content: 'builtin:ribbons', size: 143_212 }),
+  'carreaux.jpg': () => ({ name: 'carreaux.jpg', content: 'builtin:tiles', size: 98_304 }),
+  'ode.mid': () => ({ name: 'Ode à la joie (Beethoven).mid', content: 'builtin:ode', size: 21_504 }),
+  'salut.bat': () => ({ name: 'salut.bat', content: i18n.t('InternetExplorer:download.batch'), size: 312 }),
+};
+
+export type Page =
+  | { kind: 'html'; html: string }
+  | { kind: 'download'; file: DownloadFile }
+  /** Dossier du disque : l'Explorateur s'en charge. */
+  | { kind: 'folder'; path: string }
+  | { kind: 'document'; path: string }
+  | { kind: 'unreachable' };
+
+const STATE_KEY = 'mid-2000-pc-web-v1';
+
+interface GuestbookEntry {
+  name: string;
+  message: string;
+  time: number;
+}
+
+interface WebState {
+  visits: Record<string, number>;
+  guestbook: GuestbookEntry[];
+}
+
+const loadState = (): WebState => ({ visits: {}, guestbook: [], ...(readStored(STATE_KEY) as Partial<WebState> | null) });
+
+export const escapeHtml = (text: string): string =>
+  text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
+
+const load = async (name: string): Promise<string> => {
+  const language = i18n.language.startsWith('en') ? 'en' : 'fr';
+  return sources[`./pages/${language}/${name}.html`]();
+};
+
+/** Compteur à six chiffres, comme on en voyait en bas de chaque page. */
+const countVisit = (name: string): string => {
+  const state = loadState();
+  const visits = (state.visits[name] ?? 0) + 1;
+  writeStored(STATE_KEY, { ...state, visits: { ...state.visits, [name]: visits } });
+  return String(4128 + visits).padStart(6, '0');
+};
+
+const titleOf = (html: string): string => html.match(/<title>([^<]*)/i)?.[1] ?? '';
+const descriptionOf = (html: string): string => html.match(/<meta name="description" content="([^"]*)/i)?.[1] ?? '';
+const fold = (text: string): string => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+/** Pages qui contiennent tous les mots cherchés. */
+export const searchPages = async (query: string): Promise<{ url: string; title: string; description: string }[]> => {
+  const words = fold(query).split(/\s+/).filter(Boolean);
+  if (words.length === 0) return [];
+  const pages = await Promise.all(
+    Object.entries(PAGES)
+      .filter(([, name]) => name !== 'search')
+      .map(async ([address, name]) => ({ url: `http://${address}`, html: await load(name) }))
+  );
+  return pages
+    .filter(({ html }) => {
+      const text = fold(html.replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]*>/g, ' ') + descriptionOf(html));
+      return words.every((word) => text.includes(word));
+    })
+    .map(({ url, html }) => ({ url, title: titleOf(html), description: descriptionOf(html) }));
+};
+
+const resultsHtml = async (query: string): Promise<string> => {
+  const results = await searchPages(query);
+  if (results.length === 0) return `<p>${escapeHtml(i18n.t('InternetExplorer:search.none', { query, interpolation: { escapeValue: false } }))}</p>`;
+  return `<ol>${results
+    .map(({ url, title, description }) => `<li><a href="${url}">${title}</a><br>${description}<br><small>${url}</small></li>`)
+    .join('')}</ol>`;
+};
+
+const guestbookHtml = (): string =>
+  loadState()
+    .guestbook.map(({ name, message, time }) => {
+      const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'short', timeStyle: 'short' }).format(time);
+      return `<div class="entry"><b>${escapeHtml(name)}</b> <small>${date}</small><br>${escapeHtml(message)}</div>`;
+    })
+    .join('');
+
+const sign = (parameters: URLSearchParams): void => {
+  const message = parameters.get('message')?.trim().slice(0, 300);
+  if (!message) return;
+  const state = loadState();
+  const name = parameters.get('pseudo')?.trim().slice(0, 30) || '???';
+  // Actualiser la page renvoie le formulaire : un même message ne s'inscrit qu'une fois.
+  const [last] = state.guestbook;
+  if (last?.name === name && last.message === message) return;
+  writeStored(STATE_KEY, { ...state, guestbook: [{ name, message, time: systemNow() }, ...state.guestbook].slice(0, 20) });
+};
+
+/** Remplit les `{{...}}` d'une page. */
+const fill = async (name: string, html: string, parameters: URLSearchParams): Promise<string> => {
+  const { users, currentUserId } = useUsersStore.getState();
+  const query = parameters.get('q') ?? '';
+  const date = systemDate();
+  const values: Record<string, string> = {
+    query: escapeHtml(query),
+    results: name === 'search' ? await resultsHtml(query) : '',
+    guestbook: name === 'kevin' ? guestbookHtml() : '',
+    visits: html.includes('{{visits}}') ? countVisit(name) : '',
+    user: escapeHtml(users.find(({ id }) => id === currentUserId)?.name ?? ''),
+    computer: escapeHtml(useComputerStore.getState().name),
+    date: new Intl.DateTimeFormat(i18n.language, { dateStyle: 'full' }).format(date),
+    year: String(date.getFullYear()),
+  };
+  return html.replace(/\{\{(\w+)\}\}/g, (whole, key: string) => values[key] ?? whole);
+};
+
+/** Nature d'une adresse, sans charger la page : `web` si elle se montre dans la fenêtre. */
+type Target = { kind: 'web'; name: string } | { kind: 'local'; path: string } | Exclude<Page, { kind: 'html' }>;
+
+const findTarget = (url: string): Target => {
+  const path = pathOfUrl(url);
+  if (path !== null) {
+    const fs = useFsStore.getState();
+    const stat = fs.exists(path) ? fs.stat(path) : null;
+    if (!stat) return { kind: 'unreachable' };
+    if (stat.type === 'folder') return { kind: 'folder', path };
+    return { kind: /\.html?$/i.test(path) ? 'local' : 'document', path };
+  }
+  if (!/^https?:/.test(url)) return { kind: 'unreachable' };
+  const { hostname, pathname } = new URL(url);
+  const host = /^[\w-]+\.pc$/.test(hostname) ? `www.${hostname}` : hostname;
+  const download = host === 'www.telecharge.pc' && DOWNLOADS[pathname.replace('/fichiers/', '')];
+  if (download) return { kind: 'download', file: download() };
+  const name = PAGES[host + pathname] ?? PAGES[`${host}${pathname}/`];
+  return name ? { kind: 'web', name } : { kind: 'unreachable' };
+};
+
+/** Ce qu'un lien demande de faire, avant de quitter la page en cours. */
+export const inspectAddress = async (url: string): Promise<Target> => findTarget(url);
+
+/** Page d'une adresse complète. */
+export const fetchPage = async (url: string): Promise<Page> => {
+  if (url === BLANK_URL) return { kind: 'html', html: '' };
+  const target = findTarget(url);
+  if (target.kind === 'local') {
+    const html = useFsStore.getState().readFile(target.path);
+    return { kind: 'html', html: /<title/i.test(html) ? html : `<title>${escapeHtml(getBaseName(target.path))}</title>${html}` };
+  }
+  if (target.kind !== 'web') return target;
+  const { searchParams } = new URL(url);
+  if (target.name === 'kevin') sign(searchParams);
+  return { kind: 'html', html: await fill(target.name, await load(target.name), searchParams) };
+};

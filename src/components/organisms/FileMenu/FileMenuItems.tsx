@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { getAppName, getAppsForFile } from '@/apps/registry';
-import { fileKind, getBaseName } from '@/common/fs';
+import { extensionOf, fileKind, getBaseName } from '@/common/fs';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { isInstalled } from '@/common/stores/componentsStore';
 import { useDisplayStore } from '@/common/stores/displayStore';
@@ -15,11 +15,14 @@ export const FileMenuItems: React.FC<{ path: string }> = ({ path }) => {
   const { t } = useTranslation('common', { keyPrefix: 'fileMenu' });
   const apps = getAppsForFile(getBaseName(path)).filter(({ id }) => isInstalled(id));
   const isImage = fileKind(path) === 'image';
+  /** « Modifier » : ce qui s'ouvre avec un programme s'écrit parfois avec un autre. */
+  const isSource = ['bat', 'cmd', 'htm', 'html'].includes(extensionOf(path));
+  const editor = isImage ? 'mspaint.exe' : isSource && 'notepad.exe';
   const openWith = (appId: string) => void useAppsStore.getState().launchApp(appId, { path } satisfies DocumentLaunchArgs);
 
   return (
     <>
-      {isImage && isInstalled('mspaint.exe') && <MenuItem label={t('edit')} onClick={() => openWith('mspaint.exe')} />}
+      {editor && isInstalled(editor) && <MenuItem label={t('edit')} onClick={() => openWith(editor)} />}
       {isImage && (
         <MenuItem
           label={t('setWallpaper')}

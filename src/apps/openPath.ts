@@ -2,6 +2,7 @@
 import { extensionOf, fileKind, getBaseName, normalizePath, useFsStore } from '@/common/fs';
 import { useAppsStore } from '@/common/stores/appsStore';
 import type { ExplorerLaunchArgs } from './Explorer/locations';
+import type { InternetExplorerLaunchArgs } from './InternetExplorer/main';
 import type { DocumentLaunchArgs } from '@/components/organisms/FileDialog/useFileDocument';
 import { isInstalled } from '@/common/stores/componentsStore';
 import { runControl } from './controlCommand';
@@ -17,7 +18,9 @@ const isWebAddress = (text: string): boolean => /^(https?:\/\/|www\.)\S+$/i.test
 
 export const openPath = (path: string): OpenResult => {
   if (isWebAddress(path)) {
-    window.open(/^www\./i.test(path) ? `https://${path}` : path, '_blank', 'noopener,noreferrer');
+    if (!isInstalled('iexplore.exe')) return 'noProgram';
+    const url = /^www\./i.test(path) ? `http://${path}` : path;
+    useAppsStore.getState().launchApp('iexplore.exe', { url } satisfies InternetExplorerLaunchArgs);
     return 'opened';
   }
 

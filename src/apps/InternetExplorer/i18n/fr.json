@@ -1,0 +1,119 @@
+{
+    "menu": {
+        "file": "Fichier",
+        "newWindow": "Nouvelle fenêtre",
+        "open": "Ouvrir...",
+        "saveAs": "Enregistrer sous...",
+        "print": "Imprimer...",
+        "workOffline": "Travailler hors connexion",
+        "close": "Fermer",
+        "edit": "Edition",
+        "copy": "Copier",
+        "selectAll": "Sélectionner tout",
+        "view": "Affichage",
+        "toolbar": "Boutons standard",
+        "address": "Barre d'adresses",
+        "status": "Barre d'état",
+        "explorerBar": "Volet d'exploration",
+        "textSize": "Taille du texte",
+        "source": "Source",
+        "escape": "Échap",
+        "favorites": "Favoris",
+        "tools": "Outils",
+        "options": "Options Internet...",
+        "about": "À propos de Internet Explorer"
+    },
+    "textSize": {
+        "largest": "La plus grande",
+        "larger": "Plus grande",
+        "medium": "Moyenne",
+        "smaller": "Plus petite",
+        "smallest": "La plus petite"
+    },
+    "toolbar": {
+        "back": "Précédente",
+        "forward": "Suivante",
+        "stop": "Arrêter",
+        "refresh": "Actualiser",
+        "home": "Démarrage",
+        "search": "Rechercher",
+        "favorites": "Favoris",
+        "history": "Historique"
+    },
+    "address": "Adresse",
+    "status": {
+        "done": "Terminé",
+        "opening": "Ouverture de la page {{url}}..."
+    },
+    "favorites": {
+        "add": "Ajouter aux Favoris...",
+        "addShort": "Ajouter...",
+        "organize": "Organiser les Favoris...",
+        "title": "Ajout de Favoris",
+        "explain": "Internet Explorer ajoutera cette page à votre liste des Favoris.",
+        "name": "Nom :"
+    },
+    "panel": {
+        "close": "Fermer le volet",
+        "empty": {
+            "favorites": "Aucun favori.",
+            "history": "Aucune page visitée."
+        }
+    },
+    "history": {
+        "today": "Aujourd'hui"
+    },
+    "search": {
+        "none": "Aucune page ne contient « {{query}} »."
+    },
+    "filter": {
+        "html": "Fichiers HTML"
+    },
+    "error": {
+        "windowTitle": "Impossible de trouver le serveur",
+        "title": "Impossible d'afficher la page",
+        "description": "La page que vous recherchez est actuellement indisponible. Le site Web rencontre peut-être des problèmes techniques, ou n'existe pas encore : cet ordinateur vit dans les années 2000.",
+        "try": "Essayez de la manière suivante :",
+        "refresh": "Cliquez sur le bouton <action>Actualiser</action> ou réessayez plus tard.",
+        "spelling": "Si vous avez entré l'adresse dans la barre d'adresses, vérifiez qu'elle est correcte.",
+        "back": "Cliquez sur <action>Précédente</action> pour essayer un autre lien.",
+        "real": "Pour voir le site d'aujourd'hui, <action>ouvrez-le dans votre vrai navigateur</action>.",
+        "server": "Impossible de trouver le serveur ou erreur DNS"
+    },
+    "download": {
+        "title": "Téléchargement de fichier",
+        "warning": "Certains fichiers peuvent endommager votre ordinateur. Si les informations ci-dessous vous semblent suspectes ou si vous ne faites pas entièrement confiance à la source, n'ouvrez pas ou n'enregistrez pas ce fichier.",
+        "name": "Nom de fichier :",
+        "from": "Depuis :",
+        "question": "Voulez-vous ouvrir le fichier ou l'enregistrer sur votre ordinateur ?",
+        "open": "Ouvrir",
+        "save": "Enregistrer",
+        "cancel": "Annuler",
+        "close": "Fermer",
+        "openFolder": "Ouvrir le dossier",
+        "allFiles": "Tous les fichiers",
+        "progressTitle": "{{percent}} % de {{name}} effectués",
+        "doneTitle": "Téléchargement terminé",
+        "done": "Téléchargement terminé",
+        "saving": "Enregistrement : {{name}} de {{host}}",
+        "remaining": "Durée estimée :",
+        "seconds_one": "{{count}} s ({{done}} Ko sur {{total}} copiés)",
+        "seconds_other": "{{count}} s ({{done}} Ko sur {{total}} copiés)",
+        "target": "Télécharger vers :",
+        "closeWhenDone": "Fermer la boîte de dialogue une fois le téléchargement terminé",
+        "batch": "@echo off\r\ntitle Salut\r\ncolor 1f\r\necho.\r\necho   Salut %USERNAME% !\r\necho   Ton ordinateur s'appelle %COMPUTERNAME%.\r\necho.\r\nver\r\necho.\r\npause\r\n"
+    },
+    "options": {
+        "general": "Général",
+        "homePage": "Page de démarrage",
+        "homePageHint": "Vous pouvez changer la page utilisée comme page de démarrage.",
+        "address": "Adresse",
+        "current": "Page actuelle",
+        "default": "Par défaut",
+        "blank": "Page vierge",
+        "history": "Historique",
+        "historyHint_one": "L'historique contient un lien vers {{count}} page visitée.",
+        "historyHint_other": "L'historique contient des liens vers {{count}} pages visitées.",
+        "clearHistory": "Effacer l'historique"
+    }
+}

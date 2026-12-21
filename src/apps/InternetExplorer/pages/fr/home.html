@@ -1,0 +1,46 @@
+<title>Toile 2000 - Le portail de ceux qui surfent</title>
+<meta name="description" content="L'annuaire, la météo, l'horoscope et toute l'actualité du Net. Bienvenue sur la Toile !">
+<style>
+  body { background: #fff; color: #000; font: 11px Verdana, Arial, sans-serif; margin: 0; padding: 0; }
+  .top { background: linear-gradient(90deg, #003399, #3366cc 60%, #99ccff); color: #fff; padding: 10px 14px; }
+  .logo { font: bold italic 28px 'Arial Black', Arial, sans-serif; letter-spacing: -1px; }
+  .logo span { color: #ffcc00; }
+  .tabs { background: #ffcc00; padding: 3px 14px; font-weight: bold; }
+  .tabs a { color: #003399; margin-right: 14px; text-decoration: none; }
+  .search { text-align: center; padding: 14px; background: #eef4ff; border-bottom: 1px solid #99b3e6; }
+  .search input[type=text] { width: 45%; border: 1px solid #003399; padding: 2px; }
+  .cols { display: flex; flex-wrap: wrap; gap: 12px; padding: 12px; }
+  .box { flex: 1; min-width: 170px; border: 1px solid #99b3e6; }
+  .box h3 { margin: 0; padding: 3px 6px; background: #3366cc; color: #fff; font-size: 11px; }
+  .box ul { margin: 6px; padding-left: 16px; }
+  .box p { margin: 6px; }
+  .new { color: #f00; font-weight: bold; animation: blink 1s steps(2) infinite; }
+  .ad { margin: 0 12px 12px; padding: 10px; border: 2px dashed #c00; background: #ffff99; text-align: center; font-weight: bold; }
+  .foot { padding: 8px; text-align: center; color: #666; border-top: 1px solid #ccc; }
+  a { color: #0000cc; }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>
+<div class="top"><div class="logo">Toile<span>2000</span></div>Le portail de ceux qui surfent &nbsp;|&nbsp; {{date}}</div>
+<div class="tabs"><a href="http://www.toile2000.pc/">Accueil</a><a href="http://www.bidouille.pc/">Forum</a><a href="http://www.telecharge.pc/">Téléchargements</a><a href="http://www.astuces-xp.pc/">Astuces</a><a href="http://membres.toile2000.pc/kevin/">Pages perso</a></div>
+<form class="search" action="http://www.toile2000.pc/recherche"><b>Rechercher sur la Toile :</b> <input type="text" name="q" aria-label="Rechercher"> <input type="submit" value="Trouver !"></form>
+<div class="cols">
+  <div class="box"><h3>L'annuaire</h3><ul>
+    <li><a href="http://www.bidouille.pc/">Informatique</a> <small>(2 sujets)</small></li>
+    <li><a href="http://www.telecharge.pc/">Logiciels et fichiers</a> <small>(4)</small></li>
+    <li><a href="http://www.astuces-xp.pc/">Windows XP</a> <span class="new">NEW</span></li>
+    <li><a href="http://membres.toile2000.pc/kevin/">Pages personnelles</a> <small>(1)</small></li>
+  </ul></div>
+  <div class="box"><h3>À la une</h3>
+    <p><b>Windows XP débarque !</b><br>Adieu le gris, bonjour la colline verte. Nos testeurs sont formels : le bouton Démarrer est désormais… vert.</p>
+    <p><b>Le 56k a-t-il dit son dernier mot ?</b><br>L'ADSL arrive dans les campagnes. Maman pourra bientôt téléphoner pendant que vous surfez.</p>
+    <p><b>Astuce :</b> le <a href="http://www.astuces-xp.pc/">Solitaire cache une surprise</a> à qui le termine.</p>
+  </div>
+  <div class="box"><h3>Météo de votre bureau</h3>
+    <p style="text-align:center"><svg width="60" height="44" viewBox="0 0 60 44"><circle cx="38" cy="16" r="11" fill="#ffcc00"/><path d="M12 38a9 9 0 0 1 1-18 12 12 0 0 1 23-2 10 10 0 0 1 6 20z" fill="#fff" stroke="#7a9fd8"/></svg><br><b>Colline verte : 22 °C</b><br>Ciel bleu, quelques nuages.<br>Demain : pareil.</p>
+  </div>
+  <div class="box"><h3>Horoscope du surfeur</h3>
+    <p><b>Bélier</b> : évitez de fermer le Bloc-notes sans enregistrer.<br><b>Balance</b> : une fenêtre s'ouvre à vous. Puis trois autres.<br><b>Verseau</b> : votre Corbeille déborde, faites le vide.</p>
+  </div>
+</div>
+<div class="ad"><marquee>*** Vous êtes le 1 000 000e visiteur !!! *** Vous n'avez rien gagné, mais félicitations quand même *** </marquee></div>
+<div class="foot">Visiteurs : <b style="background:#000;color:#0f0;font-family:monospace;padding:0 4px">{{visits}}</b><br>Site optimisé pour Internet Explorer 6 en 800 × 600. © {{year}} Toile 2000, portail imaginaire.</div>

@@ -245,7 +245,9 @@
         "pictureViewer": "Aperçu des images et des télécopies Windows",
         "commandPrompt": "Invite de commandes",
         "solitaire": "Solitaire",
-        "mediaPlayer": "Lecteur Windows Media"
+        "mediaPlayer": "Lecteur Windows Media",
+        "internetExplorer": "Internet Explorer",
+        "internetOptions": "Propriétés de Internet"
     },
     "places": {
         "myComputer": "Poste de travail",

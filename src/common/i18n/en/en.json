@@ -245,7 +245,9 @@
         "pictureViewer": "Windows Picture and Fax Viewer",
         "commandPrompt": "Command Prompt",
         "solitaire": "Solitaire",
-        "mediaPlayer": "Windows Media Player"
+        "mediaPlayer": "Windows Media Player",
+        "internetExplorer": "Internet Explorer",
+        "internetOptions": "Internet Properties"
     },
     "places": {
         "myComputer": "My Computer",

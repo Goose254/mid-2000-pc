@@ -141,7 +141,8 @@
         "html": "HTML Document",
         "compressed": "Compressed (zipped) Folder",
         "shortcut": "Shortcut",
-        "applet": "Control Panel"
+        "applet": "Control Panel",
+        "internetShortcut": "Internet Shortcut"
     },
     "unit": {
         "bytes_one": "{{value}} byte",
@@ -311,6 +312,10 @@
         "system": {
             "name": "System",
             "comment": "Shows information about your computer system and changes its name."
+        },
+        "internet": {
+            "name": "Internet Options",
+            "comment": "Configure your home page and Internet Explorer history."
         }
     },
     "category": {
@@ -334,7 +339,8 @@
         "formats": "Change the language and the format of numbers, dates, and times",
         "volume": "Adjust the system volume",
         "soundScheme": "Change the sound scheme",
-        "systemInfo": "See basic information about your computer"
+        "systemInfo": "See basic information about your computer",
+        "homePage": "Change the Internet Explorer home page"
     },
     "controlPanel": {
         "pickCategory": "Pick a category",

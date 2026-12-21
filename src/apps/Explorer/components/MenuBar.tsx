@@ -2,6 +2,8 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './chrome.module.scss';
 
+import { FavoriteItems } from '@/apps/InternetExplorer/components/FavoriteItems';
+import { openPath } from '@/apps/openPath';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
@@ -132,11 +134,12 @@ export const MenuBar: React.FC = () => {
       <WindowToolbarMenuButton label={t('menu.favorites.label')}>
         <FloatingMenu>
           <MenuItem label={t('menu.favorites.add')} disabled />
-          <MenuItem label={t('menu.favorites.organize')} disabled />
+          <MenuItem label={t('menu.favorites.organize')} onClick={() => explorer.navigate(folderLocation(SPECIAL_PATHS.favoris))} />
           <MenuSeparator />
           {[COMPUTER, folderLocation(SPECIAL_PATHS.myDocuments), folderLocation(SPECIAL_PATHS.favoris)].map((place) => (
             <MenuItem key={locationTitle(place)} label={locationTitle(place)} onClick={() => explorer.navigate(place)} />
           ))}
+          <FavoriteItems onOpen={openPath} />
         </FloatingMenu>
       </WindowToolbarMenuButton>
 

@@ -97,6 +97,15 @@ describe('commandes', () => {
     expect(fs().exists('C:\\essai\\créé')).toBe(true);
   });
 
+  it('reprend un fichier de commandes après pause', () => {
+    fs().writeFile('C:\\essai\\attente.bat', '@echo off\r\necho un\r\npause\r\necho deux\r\npause\r\necho trois');
+    const first = shell.run('attente');
+    expect(first.text).toBe('un');
+    const second = first.ask!.answer('');
+    expect(second.text).toBe('deux');
+    expect(second.ask!.answer('')).toMatchObject({ text: 'trois' });
+  });
+
   it('signale une commande inconnue', () => {
     expect(run('coucou')).toContain("'coucou' n'est pas reconnu");
   });

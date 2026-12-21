@@ -1,0 +1,39 @@
+<title>~*~ KEVIN'S HOMEPAGE ~*~</title>
+<meta name="description" content="My life, my PC, my games, my guestbook. Leave a message!!!">
+<style>
+  body { margin: 0; padding: 12px; color: #ffff66; font: 13px 'Comic Sans MS', 'Comic Neue', cursive; text-align: center;
+    background: #000033 radial-gradient(circle at 20% 30%, #fff 1px, transparent 1.5px) 0 0 / 70px 70px; }
+  body { background-image: radial-gradient(circle at 20% 30%, #fff 1px, transparent 1.5px), radial-gradient(circle at 70% 80%, #99f 1px, transparent 1.5px), radial-gradient(circle at 60% 10%, #ff9 1px, transparent 1.5px); background-size: 70px 70px, 110px 90px, 160px 130px; }
+  h1 { margin: 6px; font-size: 30px; background: linear-gradient(90deg, red, orange, yellow, lime, cyan, violet); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h2 { color: #66ffff; margin: 18px 0 6px; font-size: 17px; }
+  a { color: #66ff66; }
+  hr { border: 0; height: 4px; background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, violet); }
+  .works { display: inline-block; padding: 6px 14px; color: #000; font-weight: bold; background: repeating-linear-gradient(45deg, #ffcc00 0 12px, #222 12px 24px); }
+  .works span { background: #ffcc00; padding: 2px 8px; }
+  .spin { display: inline-block; animation: spin 3s linear infinite; }
+  table { margin: 0 auto; border: 3px outset #99f; background: #000066; }
+  td { padding: 4px 10px; border: 1px inset #99f; text-align: left; }
+  .book { max-width: 420px; margin: 0 auto; text-align: left; }
+  .entry { margin: 6px 0; padding: 6px; background: #000066; border: 1px solid #99f; color: #fff; }
+  .book input[type=text], .book textarea { width: 100%; box-sizing: border-box; font: inherit; }
+  @keyframes spin { to { transform: rotateY(360deg); } }
+</style>
+<marquee behavior="alternate">Welcome to my page {{user}}!!! Make yourself at home!!!</marquee>
+<h1>KEVIN'S HOMEPAGE</h1>
+<div class="works"><span>UNDER CONSTRUCTION since 2001</span></div>
+<h2><span class="spin">@</span> Who am I? <span class="spin">@</span></h2>
+<p>Hi! I'm Kevin, I'm 14 and I'm in 9th grade.<br>I made this site all by myself with <b>Notepad</b> (yes really!!). I like video games, skateboarding and my cat Pixel.</p>
+<h2>My crazy rig</h2>
+<table><tr><td>Processor</td><td>Athlon 64 (heats up my whole room)</td></tr><tr><td>Memory</td><td>2 GB!!!! (Dad says it's too much)</td></tr><tr><td>Minesweeper record</td><td>12 seconds on Beginner</td></tr><tr><td>Solitaire record</td><td>I've seen the cards bounce 7 times</td></tr></table>
+<h2>My favorite links</h2>
+<p><a href="http://www.bidouille.pc/">The forum where I hang out</a> - <a href="http://www.telecharge.pc/">Awesome wallpapers</a> - <a href="http://www.astuces-xp.pc/">XP tips</a></p>
+<hr>
+<h2>My guestbook</h2>
+<div class="book">
+<form action="http://membres.toile2000.pc/kevin/"><p>Nickname: <input type="text" name="pseudo" maxlength="30" aria-label="Nickname"></p><p>Message: <textarea name="message" rows="2" maxlength="300" aria-label="Message"></textarea></p><p><input type="submit" value="Sign it!!!"></p></form>
+{{guestbook}}
+<div class="entry"><b>Grandma</b> <small>02/14/2002</small><br>Very pretty dear, but the writing is hard to read. Kisses.</div>
+<div class="entry"><b>xX_DarkLuke_Xx</b> <small>01/09/2002</small><br>not bad, come see mine (its not finished)</div>
+</div>
+<p>You are visitor number <b style="background:#000;color:#f00;font-family:monospace;padding:2px 6px;border:2px inset #999">{{visits}}</b>!</p>
+<p><small>Imaginary character. The guestbook stays on your computer.</small></p>

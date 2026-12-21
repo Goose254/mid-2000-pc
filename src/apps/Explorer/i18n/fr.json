@@ -141,7 +141,8 @@
         "html": "Document HTML",
         "compressed": "Dossier compressé",
         "shortcut": "Raccourci",
-        "applet": "Panneau de configuration"
+        "applet": "Panneau de configuration",
+        "internetShortcut": "Raccourci Internet"
     },
     "unit": {
         "bytes_one": "{{value}} octet",
@@ -311,6 +312,10 @@
         "system": {
             "name": "Système",
             "comment": "Affiche des informations sur l'ordinateur et modifie son nom."
+        },
+        "internet": {
+            "name": "Options Internet",
+            "comment": "Configure votre page de démarrage et l'historique d'Internet Explorer."
         }
     },
     "category": {
@@ -334,7 +339,8 @@
         "formats": "Modifier la langue et le format des nombres, des dates et des heures",
         "volume": "Ajuster le volume du système",
         "soundScheme": "Modifier le modèle de sons",
-        "systemInfo": "Afficher des informations de base sur l'ordinateur"
+        "systemInfo": "Afficher des informations de base sur l'ordinateur",
+        "homePage": "Modifier la page de démarrage d'Internet Explorer"
     },
     "controlPanel": {
         "pickCategory": "Choisissez une catégorie",

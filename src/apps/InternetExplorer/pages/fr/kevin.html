@@ -1,0 +1,39 @@
+<title>~*~ LA PAGE PERSO DE KÉVIN ~*~</title>
+<meta name="description" content="Ma vie, mon PC, mes jeux, mon livre d'or. Laissez un message !!!">
+<style>
+  body { margin: 0; padding: 12px; color: #ffff66; font: 13px 'Comic Sans MS', 'Comic Neue', cursive; text-align: center;
+    background: #000033 radial-gradient(circle at 20% 30%, #fff 1px, transparent 1.5px) 0 0 / 70px 70px; }
+  body { background-image: radial-gradient(circle at 20% 30%, #fff 1px, transparent 1.5px), radial-gradient(circle at 70% 80%, #99f 1px, transparent 1.5px), radial-gradient(circle at 60% 10%, #ff9 1px, transparent 1.5px); background-size: 70px 70px, 110px 90px, 160px 130px; }
+  h1 { margin: 6px; font-size: 30px; background: linear-gradient(90deg, red, orange, yellow, lime, cyan, violet); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h2 { color: #66ffff; margin: 18px 0 6px; font-size: 17px; }
+  a { color: #66ff66; }
+  hr { border: 0; height: 4px; background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, violet); }
+  .works { display: inline-block; padding: 6px 14px; color: #000; font-weight: bold; background: repeating-linear-gradient(45deg, #ffcc00 0 12px, #222 12px 24px); }
+  .works span { background: #ffcc00; padding: 2px 8px; }
+  .spin { display: inline-block; animation: spin 3s linear infinite; }
+  table { margin: 0 auto; border: 3px outset #99f; background: #000066; }
+  td { padding: 4px 10px; border: 1px inset #99f; text-align: left; }
+  .book { max-width: 420px; margin: 0 auto; text-align: left; }
+  .entry { margin: 6px 0; padding: 6px; background: #000066; border: 1px solid #99f; color: #fff; }
+  .book input[type=text], .book textarea { width: 100%; box-sizing: border-box; font: inherit; }
+  @keyframes spin { to { transform: rotateY(360deg); } }
+</style>
+<marquee behavior="alternate">Bienvenue sur ma page {{user}} !!! Mets-toi à l'aise !!!</marquee>
+<h1>LA PAGE PERSO DE KÉVIN</h1>
+<div class="works"><span>SITE EN CONSTRUCTION depuis 2001</span></div>
+<h2><span class="spin">@</span> Qui suis-je ? <span class="spin">@</span></h2>
+<p>Salut ! Moi c'est Kévin, 14 ans, et je suis en 3e.<br>J'ai fait ce site tout seul avec le <b>Bloc-notes</b> (si si !!). J'aime les jeux vidéo, le skate et ma chatte Pixel.</p>
+<h2>Ma config de fou</h2>
+<table><tr><td>Processeur</td><td>Athlon 64 (il chauffe la chambre)</td></tr><tr><td>Mémoire</td><td>2 Go !!!! (mon père dit que c'est trop)</td></tr><tr><td>Record au Démineur</td><td>12 secondes en Débutant</td></tr><tr><td>Record au Solitaire</td><td>j'ai vu les cartes rebondir 7 fois</td></tr></table>
+<h2>Mes liens préférés</h2>
+<p><a href="http://www.bidouille.pc/">Le forum où je traîne</a> - <a href="http://www.telecharge.pc/">Des fonds d'écran trop beaux</a> - <a href="http://www.astuces-xp.pc/">Des astuces pour XP</a></p>
+<hr>
+<h2>Mon livre d'or</h2>
+<div class="book">
+<form action="http://membres.toile2000.pc/kevin/"><p>Pseudo : <input type="text" name="pseudo" maxlength="30" aria-label="Pseudo"></p><p>Message : <textarea name="message" rows="2" maxlength="300" aria-label="Message"></textarea></p><p><input type="submit" value="Signer !!!"></p></form>
+{{guestbook}}
+<div class="entry"><b>Mamie</b> <small>14/02/2002</small><br>Très joli mon chéri, mais on ne voit pas bien les écritures. Bisous.</div>
+<div class="entry"><b>xX_DarkLuc_Xx</b> <small>09/01/2002</small><br>pas mal ton site, passe voir le mien (il est pas fini)</div>
+</div>
+<p>Vous êtes le <b style="background:#000;color:#f00;font-family:monospace;padding:2px 6px;border:2px inset #999">{{visits}}</b>e visiteur !</p>
+<p><small>Personnage imaginaire. Le livre d'or reste sur votre ordinateur.</small></p>

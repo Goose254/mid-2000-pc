@@ -9,6 +9,7 @@ import AddRemoveIcon from '@/assets/windows-icons/appwiz.cpl_14_1503.png';
 import DisplayIcon from '@/assets/windows-icons/desk.cpl_14_40-6.png';
 import SystemIcon from '@/assets/windows-icons/mycomputer-48.png';
 import UsersIcon from '@/assets/windows-icons/nusrmgr.cpl_14_200-6.png';
+import InternetIcon from '@/assets/program-icons/IEXPLORE.EXE_14_32528-6.png';
 import AccessibilityIcon from '@/assets/icons/accessibility.svg';
 import ClockIcon from '@/assets/icons/clock.svg';
 import FolderOptionsIcon from '@/assets/icons/folder-options.svg';
@@ -40,6 +41,7 @@ export const APPLETS: Applet[] = [
   { id: 'dateTime', icon: ClockIcon, action: launch('timedate.cpl') },
   { id: 'folderOptions', icon: FolderOptionsIcon, action: 'folderOptions' },
   { id: 'regional', icon: RegionIcon, action: launch('intl.cpl') },
+  { id: 'internet', icon: InternetIcon, action: launch('inetcpl.cpl') },
   { id: 'sounds', icon: SoundIcon, action: launch('mmsys.cpl') },
   { id: 'system', icon: SystemIcon, action: launch('sysdm.cpl') },
 ];
@@ -77,7 +79,12 @@ export const CATEGORIES: Category[] = [
     applets: ['display', 'folderOptions', 'taskbar'],
   },
   { id: 'printers', icon: PrinterIcon },
-  { id: 'network', icon: NetworkIcon },
+  {
+    id: 'network',
+    icon: NetworkIcon,
+    tasks: [{ id: 'homePage', action: launch('inetcpl.cpl') }],
+    applets: ['internet'],
+  },
   { id: 'users', icon: UsersIcon, opens: launch('nusrmgr.cpl') },
   { id: 'addRemove', icon: AddRemoveIcon, opens: launch('appwiz.cpl', { pane: 'remove' } satisfies AddRemoveLaunchArgs) },
   {

@@ -6,6 +6,7 @@ import WMPIcon from '@/assets/program-icons/wmplayer.exe_14_IDR_MAINFRAME-6.png'
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { extensionOf, fileKind, getBaseName, useFsStore } from '@/common/fs';
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
+import { useFocusWhenActive } from '@/common/utils/useFocusWhenActive';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
@@ -87,11 +88,7 @@ export const MediaPlayerMainWindow: React.FC<Pick<SingleWindowProps, 'windowId'>
   }, [windowId, isPlaying, current, program]);
 
   // Les raccourcis (Ctrl+P...) répondent dès que la fenêtre est active.
-  const isActive = useWindowsStore((state) => state.windows.some((window) => window.id === windowId && window.isActive));
-  useEffect(() => {
-    const element = playerRef.current;
-    if (isActive && !element?.contains(document.activeElement)) element?.focus({ preventScroll: true });
-  }, [isActive]);
+  useFocusWhenActive(windowId, playerRef);
 
   const playAll = (list: Track[], start = 0) => {
     player.setTracks(list);

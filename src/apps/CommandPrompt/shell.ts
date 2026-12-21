@@ -20,13 +20,20 @@ export interface TimedText {
   delay: number;
 }
 
+export interface Question {
+  question: string;
+  /** N'importe quelle touche répond, sans attendre Entrée. */
+  isAnyKey?: boolean;
+  answer: (reply: string) => CommandResult;
+}
+
 /** Ce que rend une commande. */
 export interface CommandResult {
   text?: string;
   /** Suite du texte, écrite peu à peu (`ping`). */
   timed?: TimedText[];
   /** Question ; la ligne suivante y répond. */
-  ask?: { question: string; answer: (reply: string) => CommandResult };
+  ask?: Question;
   clear?: boolean;
   exit?: boolean;
   failed?: boolean;
@@ -78,6 +85,10 @@ export class Shell {
     USERPROFILE: HOME,
     windir: 'C:\\WINDOWS',
   };
+
+  constructor(directory?: string | null) {
+    if (directory) this.cwd = directory;
+  }
 
   static readonly banner = (): string => `Microsoft Windows XP [${t('version')} 5.1.2600]\n(C) Copyright 1985-2001 Microsoft Corp.\n`;
 
@@ -186,20 +197,34 @@ export class Shell {
   }
 
   private runBatch(path: string, args: string[]): CommandResult {
-    const texts: string[] = [];
-    let result: CommandResult = {};
     const echoes = this.echoes;
     const lines = useFsStore.getState().readFile(path).split(/\r?\n/);
-    for (const line of lines) {
-      const command = line.trim().replace(/%(\d)/g, (_, index: string) => (index === '0' ? path : args[Number(index) - 1] ?? ''));
+    return this.runLines(lines, path, args, () => (this.echoes = echoes));
+  }
+
+  /** Une question (`pause`) suspend le fichier : la suite s'exécute après la réponse. */
+  private runLines(lines: string[], path: string, args: string[], onEnd: () => void): CommandResult {
+    const texts: string[] = [];
+    let result: CommandResult = {};
+    for (const [index, line] of lines.entries()) {
+      const command = line.trim().replace(/%(\d)/g, (_, digit: string) => (digit === '0' ? path : args[Number(digit) - 1] ?? ''));
       if (command === '' || command.startsWith(':')) continue;
       if (this.echoes && !command.startsWith('@')) texts.push(`\n${this.prompt}${command}`);
       result = this.run(command);
       if (result.text) texts.push(result.text);
       if (result.clear) texts.length = 0;
-      if (result.exit || result.ask || result.timed) break;
+      if (result.ask) {
+        const suspend = (ask: Question): Question => ({ ...ask, answer: (reply) => resume(ask.answer(reply)) });
+        const resume = (answered: CommandResult): CommandResult => {
+          if (answered.ask) return { ...answered, ask: suspend(answered.ask) };
+          const rest = this.runLines(lines.slice(index + 1), path, args, onEnd);
+          return { ...rest, text: [answered.text, rest.text].filter(Boolean).join('\n') };
+        };
+        return { text: texts.join('\n'), ask: suspend(result.ask) };
+      }
+      if (result.exit || result.timed) break;
     }
-    this.echoes = echoes;
+    onEnd();
     return { ...result, clear: false, text: texts.join('\n') };
   }
 
@@ -279,7 +304,7 @@ export class Shell {
     mkdir: (args) => this.makeDirectory(args),
     move: (args) => this.move(args),
     path: () => ({ text: `PATH=${this.variables.PATH}` }),
-    pause: () => ({ ask: { question: t('pause'), answer: () => ({}) } }),
+    pause: () => ({ ask: { question: t('pause'), isAnyKey: true, answer: () => ({}) } }),
     ping: ([host]) => this.ping(host),
     prompt: ([format = '$P$G']) => {
       this.promptFormat = format;

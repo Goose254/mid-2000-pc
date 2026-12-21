@@ -1,0 +1,119 @@
+{
+    "menu": {
+        "file": "File",
+        "newWindow": "New Window",
+        "open": "Open...",
+        "saveAs": "Save As...",
+        "print": "Print...",
+        "workOffline": "Work Offline",
+        "close": "Close",
+        "edit": "Edit",
+        "copy": "Copy",
+        "selectAll": "Select All",
+        "view": "View",
+        "toolbar": "Standard Buttons",
+        "address": "Address Bar",
+        "status": "Status Bar",
+        "explorerBar": "Explorer Bar",
+        "textSize": "Text Size",
+        "source": "Source",
+        "escape": "Esc",
+        "favorites": "Favorites",
+        "tools": "Tools",
+        "options": "Internet Options...",
+        "about": "About Internet Explorer"
+    },
+    "textSize": {
+        "largest": "Largest",
+        "larger": "Larger",
+        "medium": "Medium",
+        "smaller": "Smaller",
+        "smallest": "Smallest"
+    },
+    "toolbar": {
+        "back": "Back",
+        "forward": "Forward",
+        "stop": "Stop",
+        "refresh": "Refresh",
+        "home": "Home",
+        "search": "Search",
+        "favorites": "Favorites",
+        "history": "History"
+    },
+    "address": "Address",
+    "status": {
+        "done": "Done",
+        "opening": "Opening page {{url}}..."
+    },
+    "favorites": {
+        "add": "Add to Favorites...",
+        "addShort": "Add...",
+        "organize": "Organize Favorites...",
+        "title": "Add Favorite",
+        "explain": "Internet Explorer will add this page to your Favorites list.",
+        "name": "Name:"
+    },
+    "panel": {
+        "close": "Close pane",
+        "empty": {
+            "favorites": "No favorites.",
+            "history": "No pages visited."
+        }
+    },
+    "history": {
+        "today": "Today"
+    },
+    "search": {
+        "none": "No page contains \"{{query}}\"."
+    },
+    "filter": {
+        "html": "HTML Files"
+    },
+    "error": {
+        "windowTitle": "Cannot find server",
+        "title": "The page cannot be displayed",
+        "description": "The page you are looking for is currently unavailable. The Web site might be experiencing technical difficulties, or might not exist yet: this computer lives in the 2000s.",
+        "try": "Please try the following:",
+        "refresh": "Click the <action>Refresh</action> button, or try again later.",
+        "spelling": "If you typed the page address in the Address bar, make sure that it is spelled correctly.",
+        "back": "Click <action>Back</action> to try another link.",
+        "real": "To see today's site, <action>open it in your real browser</action>.",
+        "server": "Cannot find server or DNS Error"
+    },
+    "download": {
+        "title": "File Download",
+        "warning": "Some files can harm your computer. If the file information below looks suspicious, or you do not fully trust the source, do not open or save this file.",
+        "name": "File name:",
+        "from": "From:",
+        "question": "Would you like to open the file or save it to your computer?",
+        "open": "Open",
+        "save": "Save",
+        "cancel": "Cancel",
+        "close": "Close",
+        "openFolder": "Open Folder",
+        "allFiles": "All Files",
+        "progressTitle": "{{percent}}% of {{name}} Completed",
+        "doneTitle": "Download complete",
+        "done": "Download Complete",
+        "saving": "Saving: {{name}} from {{host}}",
+        "remaining": "Estimated time left:",
+        "seconds_one": "{{count}} sec ({{done}} KB of {{total}} KB copied)",
+        "seconds_other": "{{count}} sec ({{done}} KB of {{total}} KB copied)",
+        "target": "Download to:",
+        "closeWhenDone": "Close this dialog box when download completes",
+        "batch": "@echo off\r\ntitle Hello\r\ncolor 1f\r\necho.\r\necho   Hello %USERNAME%!\r\necho   Your computer is called %COMPUTERNAME%.\r\necho.\r\nver\r\necho.\r\npause\r\n"
+    },
+    "options": {
+        "general": "General",
+        "homePage": "Home page",
+        "homePageHint": "You can change which page to use for your home page.",
+        "address": "Address",
+        "current": "Use Current",
+        "default": "Use Default",
+        "blank": "Use Blank",
+        "history": "History",
+        "historyHint_one": "The History folder contains a link to {{count}} page you have visited.",
+        "historyHint_other": "The History folder contains links to {{count}} pages you have visited.",
+        "clearHistory": "Clear History"
+    }
+}

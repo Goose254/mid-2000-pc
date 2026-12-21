@@ -17,6 +17,9 @@
 import i18n from 'i18next';
 import type { AppImplementation, AppManifest } from '@/common/types/appTemplate';
 import CommandPromptIcon from '@/assets/icons/cmd.svg';
+import InternetExplorerIcon48 from '@/assets/program-icons/IEXPLORE.EXE_14_32528-6.png';
+import InternetExplorerIcon32 from '@/assets/program-icons/IEXPLORE.EXE_14_32528-7.png';
+import InternetExplorerIcon16 from '@/assets/program-icons/IEXPLORE.EXE_14_32528-8.png';
 import MediaPlayerIcon48 from '@/assets/program-icons/wmplayer.exe_14_IDR_MAINFRAME-6.png';
 import MediaPlayerIcon32 from '@/assets/program-icons/wmplayer.exe_14_IDR_MAINFRAME-7.png';
 import MediaPlayerIcon16 from '@/assets/program-icons/wmplayer.exe_14_IDR_MAINFRAME-8.png';
@@ -24,6 +27,8 @@ import ImageFileIcon from '@/assets/icons/image-file.svg';
 import SolitaireIcon from '@/assets/icons/solitaire.svg';
 import PaintIcon from '@/assets/icons/paint.svg';
 import type { PictureViewerLaunchArgs } from './PictureViewer/main';
+import type { CommandPromptLaunchArgs } from './CommandPrompt/main';
+import type { InternetExplorerLaunchArgs } from './InternetExplorer/main';
 import type { MediaPlayerLaunchArgs } from './MediaPlayer/main';
 import { AUDIO_EXTENSIONS, extensionOf, IMAGE_EXTENSIONS, TEXT_EXTENSIONS } from '@/common/fs';
 import { COMPUTER, CONTROL_PANEL, SPECIAL_PATHS, TRASH } from './Explorer/locations';
@@ -208,22 +213,6 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     ],
     load: () => import('./Explorer/main').then((module) => module.ExplorerApp),
   }),
-  defineApp<DocumentLaunchArgs>({
-    id: 'notepad.exe',
-    executables: ['notepad.exe'],
-    programFolder: 'accessories',
-    nameKey: 'apps.notepad',
-    icons: {
-      large: NotepadIcon32,
-      medium: NotepadIcon32,
-      small: NotepadIcon16,
-      xsmall: NotepadIcon16,
-    },
-    opens: TEXT_EXTENSIONS,
-    multiInstance: true,
-    defaultWindowSize: { width: 600, height: 440 },
-    load: () => import('./Notepad/main').then((module) => module.NotepadApp),
-  }),
   defineApp({
     id: 'taskmgr.exe',
     executables: ['taskmgr.exe'],
@@ -264,15 +253,35 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     multiInstance: true,
     load: () => import('./Calculator/main').then((module) => module.CalculatorApp),
   }),
-  defineApp({
+  defineApp<CommandPromptLaunchArgs>({
     id: 'cmd.exe',
     executables: ['cmd.exe', 'command.com'],
     programFolder: 'accessories',
     nameKey: 'apps.commandPrompt',
     icons: sameIcon(CommandPromptIcon),
+    opens: ['bat', 'cmd'],
     multiInstance: true,
     defaultWindowSize: { width: 676, height: 342 },
     load: () => import('./CommandPrompt/main').then((module) => module.CommandPromptApp),
+  }),
+  defineApp<InternetExplorerLaunchArgs>({
+    id: 'iexplore.exe',
+    executables: ['iexplore.exe'],
+    nameKey: 'apps.internetExplorer',
+    icons: { large: InternetExplorerIcon48, medium: InternetExplorerIcon32, small: InternetExplorerIcon32, xsmall: InternetExplorerIcon16 },
+    opens: ['htm', 'html', 'url'],
+    multiInstance: true,
+    defaultWindowSize: { width: 760, height: 540 },
+    load: () => import('./InternetExplorer/main').then((module) => module.InternetExplorerApp),
+  }),
+  defineApp({
+    id: 'inetcpl.cpl',
+    executables: ['inetcpl.cpl'],
+    nameKey: 'apps.internetOptions',
+    icons: sameIcon(InternetExplorerIcon32),
+    multiInstance: false,
+    defaultWindowSize: { width: 400, height: 360 },
+    load: () => import('./InternetOptions/main').then((module) => module.InternetOptionsApp),
   }),
   defineApp<MediaPlayerLaunchArgs>({
     id: 'wmplayer.exe',
@@ -305,6 +314,22 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     multiInstance: true,
     defaultWindowSize: { width: 660, height: 520 },
     load: () => import('./Paint/main').then((module) => module.PaintApp),
+  }),
+  defineApp<DocumentLaunchArgs>({
+    id: 'notepad.exe',
+    executables: ['notepad.exe'],
+    programFolder: 'accessories',
+    nameKey: 'apps.notepad',
+    icons: {
+      large: NotepadIcon32,
+      medium: NotepadIcon32,
+      small: NotepadIcon16,
+      xsmall: NotepadIcon16,
+    },
+    opens: TEXT_EXTENSIONS,
+    multiInstance: true,
+    defaultWindowSize: { width: 600, height: 440 },
+    load: () => import('./Notepad/main').then((module) => module.NotepadApp),
   }),
   // --- Panneau de configuration ---------------------------------------------
   defineApp<DisplayLaunchArgs>({

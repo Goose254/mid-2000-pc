@@ -1,0 +1,46 @@
+<title>Web 2000 - The portal for people who surf</title>
+<meta name="description" content="Directory, weather, horoscope and all the news from the Net. Welcome to the Web!">
+<style>
+  body { background: #fff; color: #000; font: 11px Verdana, Arial, sans-serif; margin: 0; padding: 0; }
+  .top { background: linear-gradient(90deg, #003399, #3366cc 60%, #99ccff); color: #fff; padding: 10px 14px; }
+  .logo { font: bold italic 28px 'Arial Black', Arial, sans-serif; letter-spacing: -1px; }
+  .logo span { color: #ffcc00; }
+  .tabs { background: #ffcc00; padding: 3px 14px; font-weight: bold; }
+  .tabs a { color: #003399; margin-right: 14px; text-decoration: none; }
+  .search { text-align: center; padding: 14px; background: #eef4ff; border-bottom: 1px solid #99b3e6; }
+  .search input[type=text] { width: 45%; border: 1px solid #003399; padding: 2px; }
+  .cols { display: flex; flex-wrap: wrap; gap: 12px; padding: 12px; }
+  .box { flex: 1; min-width: 170px; border: 1px solid #99b3e6; }
+  .box h3 { margin: 0; padding: 3px 6px; background: #3366cc; color: #fff; font-size: 11px; }
+  .box ul { margin: 6px; padding-left: 16px; }
+  .box p { margin: 6px; }
+  .new { color: #f00; font-weight: bold; animation: blink 1s steps(2) infinite; }
+  .ad { margin: 0 12px 12px; padding: 10px; border: 2px dashed #c00; background: #ffff99; text-align: center; font-weight: bold; }
+  .foot { padding: 8px; text-align: center; color: #666; border-top: 1px solid #ccc; }
+  a { color: #0000cc; }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>
+<div class="top"><div class="logo">Web<span>2000</span></div>The portal for people who surf &nbsp;|&nbsp; {{date}}</div>
+<div class="tabs"><a href="http://www.toile2000.pc/">Home</a><a href="http://www.bidouille.pc/">Forum</a><a href="http://www.telecharge.pc/">Downloads</a><a href="http://www.astuces-xp.pc/">Tips</a><a href="http://membres.toile2000.pc/kevin/">Homepages</a></div>
+<form class="search" action="http://www.toile2000.pc/recherche"><b>Search the Web:</b> <input type="text" name="q" aria-label="Search"> <input type="submit" value="Go get it!"></form>
+<div class="cols">
+  <div class="box"><h3>Directory</h3><ul>
+    <li><a href="http://www.bidouille.pc/">Computers</a> <small>(2 topics)</small></li>
+    <li><a href="http://www.telecharge.pc/">Software and files</a> <small>(4)</small></li>
+    <li><a href="http://www.astuces-xp.pc/">Windows XP</a> <span class="new">NEW</span></li>
+    <li><a href="http://membres.toile2000.pc/kevin/">Personal pages</a> <small>(1)</small></li>
+  </ul></div>
+  <div class="box"><h3>Headlines</h3>
+    <p><b>Windows XP is here!</b><br>Goodbye grey, hello green hill. Our testers are positive: the Start button is now… green.</p>
+    <p><b>Is 56k dead yet?</b><br>Broadband is reaching the countryside. Soon Mum will be able to use the phone while you surf.</p>
+    <p><b>Tip:</b> <a href="http://www.astuces-xp.pc/">Solitaire has a surprise</a> for those who finish it.</p>
+  </div>
+  <div class="box"><h3>Desktop weather</h3>
+    <p style="text-align:center"><svg width="60" height="44" viewBox="0 0 60 44"><circle cx="38" cy="16" r="11" fill="#ffcc00"/><path d="M12 38a9 9 0 0 1 1-18 12 12 0 0 1 23-2 10 10 0 0 1 6 20z" fill="#fff" stroke="#7a9fd8"/></svg><br><b>Green hill: 72 °F</b><br>Blue sky, a few clouds.<br>Tomorrow: same again.</p>
+  </div>
+  <div class="box"><h3>Surfer's horoscope</h3>
+    <p><b>Aries</b>: do not close Notepad without saving.<br><b>Libra</b>: a window opens for you. Then three more.<br><b>Aquarius</b>: your Recycle Bin is overflowing, let it go.</p>
+  </div>
+</div>
+<div class="ad"><marquee>*** You are visitor number 1,000,000!!! *** You have won nothing, but congratulations anyway *** </marquee></div>
+<div class="foot">Visitors: <b style="background:#000;color:#0f0;font-family:monospace;padding:0 4px">{{visits}}</b><br>Best viewed with Internet Explorer 6 at 800 × 600. © {{year}} Web 2000, an imaginary portal.</div>
