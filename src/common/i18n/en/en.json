@@ -143,5 +143,10 @@
         "minimize": "Minimize",
         "maximize": "Maximize",
         "close": "Close"
+    },
+    "appCrash": {
+        "title": "{{program}} has encountered a problem and needs to close.",
+        "message": "We are sorry for the inconvenience. Your other programs are not affected.",
+        "close": "Close"
     }
 }

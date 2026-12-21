@@ -143,5 +143,10 @@
         "minimize": "Réduire",
         "maximize": "Agrandir",
         "close": "Fermer"
+    },
+    "appCrash": {
+        "title": "{{program}} a rencontré un problème et doit fermer.",
+        "message": "Nous vous prions de nous excuser pour le désagrément encouru. Les autres programmes ne sont pas concernés.",
+        "close": "Fermer"
     }
 }

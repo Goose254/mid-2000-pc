@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import StartButtonLogo from '../../../assets/start-button-logo.png';
 import styles from './Taskbar.module.scss';
 import { StartMenu } from '../StartMenu/StartMenu';
+import { ErrorBoundary } from '../ErrorBoundary/ErrorBoundary';
 import { TaskbarButton } from '../../atoms/TaskbarButton/TaskbarButton';
 import { selectTaskbarWindows, useWindowsStore } from '@/common/stores/windowsStore';
 import { useStartMenuStore } from '@/common/stores/startMenuStore';
@@ -61,7 +62,9 @@ export const Taskbar: React.FC = () => {
       </div>
 
       <div className={styles.taskbarTools}>
-        {toolIcons.map((Icon) => (Icon.icon))}
+        {toolIcons.map(({ appPid, icon }) => (
+          <ErrorBoundary key={appPid}>{icon}</ErrorBoundary>
+        ))}
         {new Intl.DateTimeFormat(i18n.language, { hour: '2-digit', minute: '2-digit' }).format(date)}
       </div>
     </div>

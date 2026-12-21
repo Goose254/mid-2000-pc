@@ -324,7 +324,14 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({ windowId, in
     }
   }, [currentFolderPath, showMessage]);
 
-  const beginRename = useCallback((key: string) => dispatch({ type: 'beginRename', key }), []);
+  const beginRename = useCallback(
+    (key: string) => {
+      // F2 arrive ici quel que soit l'élément : lecteurs, Corbeille et dossiers
+      // système n'ont pas de nom modifiable.
+      if (items.some((it) => it.key === key && it.editable)) dispatch({ type: 'beginRename', key });
+    },
+    [items],
+  );
   const cancelRename = useCallback(() => dispatch({ type: 'endRename' }), []);
 
   const commitRename = useCallback(
@@ -437,7 +444,7 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({ windowId, in
   }, [selectedItems]);
 
   const copy = useCallback(() => {
-    const paths = selectedItems.filter((it) => it.editable && it.path).map((it) => it.path as string);
+    const paths = selectedItems.filter((it) => it.kind !== 'drive' && it.path).map((it) => it.path as string);
     if (paths.length) setClipboard({ paths, op: 'copy' });
   }, [selectedItems]);
 

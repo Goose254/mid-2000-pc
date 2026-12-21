@@ -17,6 +17,7 @@ import {
   formatDateTime,
   formatDiskSize,
   formatSize,
+  isSystemFolder,
   Location,
   pickIcon,
 } from './model';
@@ -48,7 +49,10 @@ export interface ExplorerItem {
   navigateTo: Location | null;
   /** Chemin FS (fichier/dossier) ou null (lecteur non prêt, sentinelle). */
   path: string | null;
-  /** L'élément peut-il être renommé / supprimé ? (faux pour les lecteurs). */
+  /**
+   * L'élément peut-il être renommé, coupé ou supprimé ? Faux pour les lecteurs,
+   * les éléments de la Corbeille et les dossiers dont Windows a besoin.
+   */
   editable: boolean;
   /** Deuxième ligne des Mosaïques (type de lecteur, espace libre…). */
   secondary?: string;
@@ -70,7 +74,7 @@ export const entryToItem = (entry: FsDirEntry): ExplorerItem => ({
   modifiedText: formatDateTime(entry.modifiedAt),
   navigateTo: entry.type === 'folder' ? folderLocation(entry.path) : null,
   path: entry.path,
-  editable: true,
+  editable: !isSystemFolder(entry.path),
 });
 
 /** Lecteur virtuel → élément d'affichage (vue Poste de travail). */

@@ -1,10 +1,11 @@
 import React, { useEffect, useRef } from 'react';
 import styles from './content.module.scss';
-import { getBaseName } from '@/common/fs';
 
 interface RenameInputProps {
   /** Clé (= chemin) de l'élément renommé. */
   itemKey: string;
+  /** Nom actuel. */
+  name: string;
   onCommit: (key: string, newName: string) => void;
   onCancel: () => void;
   className?: string;
@@ -15,10 +16,9 @@ interface RenameInputProps {
  * pré-sélectionne le nom SANS l'extension, valide sur Entrée ou perte de focus,
  * annule sur Échap.
  */
-export const RenameInput: React.FC<RenameInputProps> = ({ itemKey, onCommit, onCancel, className }) => {
+export const RenameInput: React.FC<RenameInputProps> = ({ itemKey, name, onCommit, onCancel, className }) => {
   const ref = useRef<HTMLInputElement>(null);
   const committed = useRef(false);
-  const name = getBaseName(itemKey);
 
   useEffect(() => {
     const input = ref.current;

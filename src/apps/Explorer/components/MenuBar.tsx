@@ -86,9 +86,10 @@ export const MenuBar: React.FC = () => {
   const sel = selectedItems;
   const single = sel.length === 1 ? sel[0] : null;
   const hasEditableSel = sel.some((it) => it.editable);
+  const hasCopyableSel = sel.some((it) => it.kind !== 'drive' && it.path !== null);
   const inFolder = currentFolderPath !== null;
 
-  const closeSelf = () => useWindowsStore.getState().closeWindow(windowId);
+  const closeSelf = () => useWindowsStore.getState().requestCloseWindow(windowId);
 
   return (
     <WindowToolbar variant="gradient" className={styles.menuToolbar}>
@@ -121,7 +122,7 @@ export const MenuBar: React.FC = () => {
           <Item label="Annuler" info="Ctrl+Z" disabled />
           <MenuSeparator />
           <Item label="Couper" info="Ctrl+X" disabled={!hasEditableSel} onClick={cut} />
-          <Item label="Copier" info="Ctrl+C" disabled={!hasEditableSel} onClick={copy} />
+          <Item label="Copier" info="Ctrl+C" disabled={!hasCopyableSel} onClick={copy} />
           <Item label="Coller" info="Ctrl+V" disabled={!canPaste} onClick={paste} />
           <MenuSeparator />
           <Item label="Sélectionner tout" info="Ctrl+A" onClick={selectAll} />

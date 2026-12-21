@@ -121,6 +121,21 @@ export const sameLocation = (a: Location, b: Location): boolean => {
   return true;
 };
 
+/** Dossiers que le bureau, le menu Démarrer et l'Explorateur supposent présents. */
+const SYSTEM_FOLDERS = [
+  ...Object.values(SPECIAL_PATHS),
+  'C:\\Documents and Settings',
+  'C:\\Documents and Settings\\Utilisateur',
+  'C:\\Documents and Settings\\Utilisateur\\Bureau',
+  'C:\\Program Files',
+  'C:\\WINDOWS',
+  'C:\\WINDOWS\\system32',
+].map((path) => path.toLowerCase());
+
+/** Dossier protégé : le renommer ou le supprimer casserait les raccourcis. */
+export const isSystemFolder = (path: string): boolean =>
+  SYSTEM_FOLDERS.includes(normalizePath(path).toLowerCase());
+
 /** Un dossier « images » (vue Miniatures + tâches « Gestion des images » par défaut). */
 export const isPictureFolder = (path: string): boolean =>
   normalizePath(path).toLowerCase() === SPECIAL_PATHS.myPictures.toLowerCase();

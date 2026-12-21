@@ -30,7 +30,7 @@ const ItemIcon: React.FC<{ item: ExplorerItem; size: IconSize; selected: boolean
 const ItemLabel: React.FC<{ item: ExplorerItem; className?: string }> = ({ item, className }) => {
   const { state, commitRename, cancelRename } = useExplorer();
   if (state.renaming === item.key) {
-    return <RenameInput itemKey={item.key} onCommit={commitRename} onCancel={cancelRename} />;
+    return <RenameInput itemKey={item.key} name={item.name} onCommit={commitRename} onCancel={cancelRename} />;
   }
   return <span className={className}>{item.name}</span>;
 };

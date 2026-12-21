@@ -94,6 +94,7 @@ export const ExplorerContextMenu: React.FC = () => {
     // Menu d'un élément (fichier / dossier / lecteur)
     const editable = target.editable;
     const isDrive = target.kind === 'drive';
+    const copyable = !isDrive && target.path !== null;
     content = (
       <>
         <Row label="Ouvrir" bold onClick={() => open(target)} />
@@ -114,7 +115,7 @@ export const ExplorerContextMenu: React.FC = () => {
           </>
         )}
         <Row label="Couper" disabled={!editable} onClick={cut} />
-        <Row label="Copier" disabled={!editable} onClick={copy} />
+        <Row label="Copier" disabled={!copyable} onClick={copy} />
         <MenuSeparator />
         <Row label="Créer un raccourci" disabled />
         <Row label="Supprimer" disabled={!editable} onClick={deleteSelection} />

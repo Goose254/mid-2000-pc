@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import styles from './dialogs.module.scss';
 
-import { TmDialog, MessageBox } from '@/apps/TaskManager/components/dialogs/TmDialog';
+import { Dialog } from '@/components/organisms/Dialog/Dialog';
+import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { Button } from '@/components/atoms/Button/Button';
 import { getBaseName, getParentPath, useFsStore } from '@/common/fs';
 
@@ -171,7 +172,7 @@ const PropertiesDialog: React.FC<{ windowId: string; item: ExplorerItem | null; 
   const title = item ? `Propriétés de ${item.name}` : `Propriétés de ${currentFolderPath ? folderDisplayName(currentFolderPath) : 'Poste de travail'}`;
 
   return (
-    <TmDialog windowId={windowId} title={title} onClose={onClose} onEnter={onClose}>
+    <Dialog windowId={windowId} title={title} onClose={onClose} onEnter={onClose}>
       <div className={styles.dialogRoot}>
         <div className={styles.tabsRow}>
           <span className={`${styles.tab} ${styles.tabActive}`}>Général</span>
@@ -208,7 +209,7 @@ const PropertiesDialog: React.FC<{ windowId: string; item: ExplorerItem | null; 
           </Button>
         </div>
       </div>
-    </TmDialog>
+    </Dialog>
   );
 };
 
@@ -226,7 +227,7 @@ const FolderOptionsDialog: React.FC<{ windowId: string; onClose: () => void }> =
     setClick('double');
   };
   return (
-    <TmDialog windowId={windowId} title="Options des dossiers" onClose={onClose} onEnter={onClose}>
+    <Dialog windowId={windowId} title="Options des dossiers" onClose={onClose} onEnter={onClose}>
       <div className={`${styles.dialogRoot} ${styles.wide}`}>
         <div className={styles.tabsRow}>
           <span className={`${styles.tab} ${styles.tabActive}`}>Général</span>
@@ -294,7 +295,7 @@ const FolderOptionsDialog: React.FC<{ windowId: string; onClose: () => void }> =
           </Button>
         </div>
       </div>
-    </TmDialog>
+    </Dialog>
   );
 };
 
@@ -303,7 +304,7 @@ const FolderOptionsDialog: React.FC<{ windowId: string; onClose: () => void }> =
 // ---------------------------------------------------------------------------
 
 const AboutDialog: React.FC<{ windowId: string; onClose: () => void }> = ({ windowId, onClose }) => (
-  <TmDialog windowId={windowId} title="À propos de Windows" onClose={onClose} onEnter={onClose}>
+  <Dialog windowId={windowId} title="À propos de Windows" onClose={onClose} onEnter={onClose}>
     <div className={styles.dialogRoot}>
       <div className={styles.aboutText}>
         <strong>Microsoft&nbsp;Windows</strong>
@@ -321,7 +322,7 @@ const AboutDialog: React.FC<{ windowId: string; onClose: () => void }> = ({ wind
         </Button>
       </div>
     </div>
-  </TmDialog>
+  </Dialog>
 );
 
 // ---------------------------------------------------------------------------

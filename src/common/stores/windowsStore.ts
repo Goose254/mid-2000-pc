@@ -3,6 +3,7 @@ import { WindowInfo, WindowAnimationState } from '../types/window';
 import { bringToFrontPreservingZOrder } from '../utils/bringWindowToFront';
 import { clampWindowPosition, fitWindow } from '../utils/windowGeometry';
 import { getWorkArea } from '../utils/workArea';
+import { getAppIdFromPid } from '../utils/windowId';
 import { useAppsStore } from './appsStore';
 
 const DEFAULT_WINDOW_POSITION: WindowInfo['position'] = { x: 100, y: 100 };
@@ -10,8 +11,6 @@ const DEFAULT_WINDOW_SIZE: WindowInfo['size'] = { width: 600, height: 400 };
 const WINDOW_CASCADE_OFFSET = 30;
 
 const windowPlacementMemory: Record<string, { position: WindowInfo['position']; size: WindowInfo['size'] }> = {};
-
-const getAppIdFromPid = (appPid: string): string => appPid.replace(/-\d+$/, '');
 
 const hasPositionCollision = (windows: WindowInfo[], position: WindowInfo['position']): boolean =>
   windows.some(

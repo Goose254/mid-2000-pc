@@ -5,6 +5,7 @@ import { useOverlaysStore } from '@/common/stores/overlaysStore';
 import { WindowsShutdownOverlay } from '@/components/templates/WindowsShutdownOverlay/WindowsShutdownOverlay';
 import { DesktopIcon } from '@/components/atoms/DesktopIcon/DesktopIcon';
 import { Window } from '@/components/organisms/Window/Window';
+import { WindowErrorBoundary } from '@/components/organisms/ErrorBoundary/WindowErrorBoundary';
 import { Taskbar } from '@/components/organisms/Taskbar/Taskbar';
 
 import XPWallpaper from '@/assets/xp-wallpaper.jpg';
@@ -573,7 +574,9 @@ export const Desktop: React.FC = () => {
       {/* Fenêtres : les réduites restent montées, `Window` les masque. */}
       {windows.map((window) => (
         <Window key={window.id} id={window.id}>
-          {window.content}
+          <WindowErrorBoundary windowId={window.id} appPid={window.appPid}>
+            {window.content}
+          </WindowErrorBoundary>
         </Window>
       ))}
 
