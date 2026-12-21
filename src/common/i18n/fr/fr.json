@@ -115,7 +115,8 @@
             "copy": "Copier",
             "delete": "Supprimer",
             "rename": "Renommer",
-            "emptyRecycleBin": "Vider la Corbeille"
+            "emptyRecycleBin": "Vider la Corbeille",
+            "createShortcut": "Créer un raccourci"
         }
     },
     "explorer": {
@@ -126,20 +127,12 @@
             "restoreThis": "Restaurer cet élément",
             "restoreSelected": "Restaurer les éléments sélectionnés",
             "restoreAll": "Restaurer tous les éléments",
-            "confirmDeleteTitle": "Confirmation de la suppression du fichier",
-            "confirmDeleteMultipleTitle": "Confirmation de la suppression de plusieurs fichiers",
-            "confirmDeleteOne": "Voulez-vous vraiment supprimer « {{name}} » ?",
-            "confirmDeleteMany": "Voulez-vous vraiment supprimer ces {{total}} éléments ?",
-            "yes": "Oui",
-            "no": "Non",
-            "ok": "OK",
             "restoreErrorTitle": "Erreur lors de la restauration du fichier ou du dossier",
             "restoreError": {
                 "nameTaken": "Impossible de restaurer « {{name}} » : un élément du même nom existe déjà à son emplacement d'origine.",
                 "folderMissing": "Impossible de restaurer « {{name}} » : son dossier d'origine n'existe plus.",
                 "unknown": "Impossible de restaurer « {{name}} »."
-            },
-            "confirmEmpty": "Voulez-vous vraiment supprimer définitivement tous les éléments de la Corbeille ?"
+            }
         }
     },
     "taskbar": {
@@ -192,13 +185,19 @@
             "EINVAL": "un nom de fichier ne peut pas contenir les caractères suivants : \\ / : * ? \" < > |",
             "EPERM": "cette opération n'est pas autorisée sur cet élément.",
             "ENOENT": "l'élément n'existe plus à cet emplacement.",
-            "unknown": "l'opération a échoué."
+            "unknown": "l'opération a échoué.",
+            "EREADONLY": "le fichier est en lecture seule."
         },
         "noProgram": "Windows ne peut pas ouvrir « {{name}} » : aucun programme n'est associé à ce type de fichier.",
-        "trashTitle": "Confirmation de la suppression du fichier",
-        "trashManyTitle": "Confirmation de la suppression de plusieurs fichiers",
+        "deleteTitle": "Confirmation de la suppression du fichier",
+        "deleteManyTitle": "Confirmation de la suppression de plusieurs fichiers",
         "trashOne": "Voulez-vous vraiment envoyer « {{name}} » dans la Corbeille ?",
-        "trashMany": "Voulez-vous vraiment envoyer ces {{total}} éléments dans la Corbeille ?"
+        "trashMany": "Voulez-vous vraiment envoyer ces {{total}} éléments dans la Corbeille ?",
+        "deleteOne": "Voulez-vous vraiment supprimer « {{name}} » définitivement ?",
+        "deleteMany": "Voulez-vous vraiment supprimer ces {{total}} éléments définitivement ?",
+        "shortcutTo": "Raccourci vers {{name}}",
+        "missing": "L'élément auquel mène « {{name}} » a été modifié ou déplacé : ce raccourci ne fonctionne plus.",
+        "undoErrorTitle": "Impossible d'annuler l'opération"
     },
     "dialog": {
         "ok": "OK",
@@ -250,5 +249,13 @@
         "invalidName": "{{name}}\nCe nom de fichier n'est pas valide.",
         "missingFolder": "{{name}}\nLe chemin d'accès n'existe pas.\nVérifiez que le chemin d'accès est correct.",
         "overwrite": "{{path}} existe déjà.\nVoulez-vous le remplacer ?"
+    },
+    "run": {
+        "description": "Entrez le nom d'un programme, dossier, document ou d'une ressource Internet, et Windows l'ouvrira pour vous.",
+        "open": "Ouvrir :",
+        "browse": "Parcourir...",
+        "programs": "Programmes",
+        "allFiles": "Tous les fichiers",
+        "notFound": "Windows ne trouve pas « {{name}} ». Vérifiez que vous avez entré le nom correctement, puis réessayez. Pour rechercher un fichier, cliquez sur le bouton Démarrer, puis sur Rechercher."
     }
 }

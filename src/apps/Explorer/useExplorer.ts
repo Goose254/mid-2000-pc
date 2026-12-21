@@ -8,35 +8,29 @@
  * composants pour que le rechargement à chaud de React fonctionne.
  */
 import { createContext, useContext } from 'react';
-import type React from 'react';
 
-import type { Location, SortDir, SortKey, ViewMode } from './model';
-import type { ExplorerItem } from './items';
-import type { ExplorerState } from './state';
-
-// ---------------------------------------------------------------------------
-// Types auxiliaires (presse-papiers, dialogues, messages, menu contextuel)
-// ---------------------------------------------------------------------------
-
-export interface Clipboard {
-  /** Chemins FS des éléments copiés/coupés. */
-  paths: string[];
-  op: 'copy' | 'cut';
-}
+import type { DropTarget } from '@/common/stores/fileDragStore';
+import type { FileClipboard } from '@/common/stores/fileClipboardStore';
+import type { UndoKind } from '@/common/fs/undoStore';
+import type { FolderOptions } from '@/common/stores/folderOptionsStore';
+import type { ExplorerGroup, ExplorerItem } from './items';
+import type { Location } from './model';
+import type { ExplorerAction, ExplorerState } from './state';
 
 export type DialogState =
-  | { kind: 'properties'; item: ExplorerItem | null } // null = propriétés du dossier courant
+  /** Propriétés d'un élément, ou de l'emplacement courant (`null`). */
+  | { kind: 'properties'; item: ExplorerItem | null }
   | { kind: 'folderOptions' }
-  | { kind: 'about' };
+  | { kind: 'about' }
+  /** Choix du dossier où copier ou déplacer la sélection. */
+  | { kind: 'transfer'; op: 'copy' | 'move' };
 
 export interface MessageState {
   title: string;
   icon: 'warning' | 'error' | 'info';
-  message: React.ReactNode;
-  confirmLabel: string;
+  text: string;
+  /** Présent, la boîte est une question Oui / Non. */
   onConfirm?: () => void;
-  cancelLabel?: string;
-  onCancel?: () => void;
 }
 
 export interface ContextMenuState {
@@ -46,74 +40,67 @@ export interface ContextMenuState {
   target: ExplorerItem | null;
 }
 
-export interface ExplorerGroup {
-  title: string;
-  items: ExplorerItem[];
-}
-
 export interface ExplorerContextValue {
   windowId: string;
   state: ExplorerState;
+  dispatch: (action: ExplorerAction) => void;
+  options: FolderOptions;
+
   // Données affichées
   items: ExplorerItem[];
-  groups: ExplorerGroup[] | null; // regroupement (vue Poste de travail) ou null
+  /** Regroupement (Poste de travail, « Afficher par groupe ») ou null. */
+  groups: ExplorerGroup[] | null;
   selectedItems: ExplorerItem[];
   currentFolderPath: string | null;
-  // Capacités de navigation
-  canBack: boolean;
-  canForward: boolean;
-  canUp: boolean;
+
   // Navigation
-  navigate: (loc: Location) => void;
-  goBack: () => void;
-  goForward: () => void;
-  goUp: () => void;
-  refresh: () => void;
-  open: (item: ExplorerItem) => void;
+  /** `null` au sommet (Poste de travail). */
+  parent: Location | null;
+  navigate: (location: Location) => void;
   navigatePath: (path: string) => void;
+  open: (item: ExplorerItem) => void;
+  openSelection: () => void;
+  refresh: () => void;
+  isRefreshing: boolean;
+
   // Sélection
   isSelected: (key: string) => boolean;
-  clickSelect: (key: string, e: { ctrlKey: boolean; shiftKey: boolean; metaKey: boolean }) => void;
-  selectKeys: (keys: string[]) => void;
-  clearSelection: () => void;
-  selectAll: () => void;
-  // Affichage
-  setView: (m: ViewMode) => void;
-  toggleTree: () => void;
-  setTree: (v: boolean) => void;
-  toggleStatusBar: () => void;
-  setSort: (k: SortKey) => void;
-  sortKey: SortKey;
-  sortDir: SortDir;
+  clickSelect: (key: string, event: { ctrlKey: boolean; shiftKey: boolean; metaKey: boolean }) => void;
+  select: (keys: string[]) => void;
+
   // Opérations
-  createFolder: () => void;
-  createTextFile: () => void;
+  create: (kind: 'folder' | 'text') => void;
   beginRename: (key: string) => void;
   commitRename: (key: string, newName: string) => void;
   cancelRename: () => void;
-  deleteSelection: () => void;
-  cut: () => void;
-  copy: () => void;
+  /** Vers la Corbeille ; définitivement avec `permanently` ou depuis la Corbeille. */
+  deleteSelection: (permanently?: boolean) => void;
+  setClipboard: (op: FileClipboard['op']) => void;
+  clipboard: FileClipboard | null;
   paste: () => void;
-  clipboard: Clipboard | null;
-  canPaste: boolean;
+  pasteShortcut: () => void;
+  /** Raccourci sur le Bureau ou sur place ; copie dans Mes documents. */
+  sendTo: (place: 'desktop' | 'myDocuments' | 'here') => void;
+  /** Fichiers glissés (d'ici ou d'ailleurs) et lâchés sur une cible. */
+  dropFiles: (paths: string[], target: DropTarget, isCopy: boolean) => void;
+  transferSelection: (directory: string, op: 'copy' | 'move') => void;
+  /** Dernière opération que « Annuler » peut défaire. */
+  undoKind: UndoKind | null;
+  undo: () => void;
+
   // Corbeille
-  /** Nombre d'éléments dans la Corbeille. */
   trashCount: number;
   /** Restaure les éléments sélectionnés (`selection`) ou toute la Corbeille (`all`). */
   restoreFromTrash: (scope: 'selection' | 'all') => void;
-  /** Vide la Corbeille après confirmation. */
   emptyTrash: () => void;
+
   // Dialogues / messages / menu contextuel
   dialog: DialogState | null;
-  openDialog: (d: DialogState) => void;
-  closeDialog: () => void;
+  setDialog: (dialog: DialogState | null) => void;
   message: MessageState | null;
-  showMessage: (m: MessageState) => void;
-  clearMessage: () => void;
+  setMessage: (message: MessageState | null) => void;
   contextMenu: ContextMenuState | null;
-  openContextMenu: (x: number, y: number, target: ExplorerItem | null) => void;
-  closeContextMenu: () => void;
+  setContextMenu: (menu: ContextMenuState | null) => void;
 }
 
 /** Le contexte lui-même ; seul `ExplorerProvider` le fournit. */

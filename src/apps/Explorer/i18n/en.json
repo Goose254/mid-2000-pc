@@ -1,0 +1,271 @@
+{
+    "content": "Folder contents",
+    "closePane": "Close pane",
+    "menu": {
+        "file": {
+            "label": "File",
+            "open": "Open",
+            "explore": "Explore",
+            "search": "Search...",
+            "new": "New",
+            "newFolder": "Folder",
+            "newText": "Text Document",
+            "sendTo": "Send To",
+            "sendToDesktop": "Desktop (create shortcut)",
+            "sendToMail": "Mail Recipient",
+            "sendToZip": "Compressed (zipped) Folder",
+            "shortcut": "Create Shortcut",
+            "delete": "Delete",
+            "rename": "Rename",
+            "properties": "Properties",
+            "close": "Close"
+        },
+        "edit": {
+            "label": "Edit",
+            "undo": "Undo",
+            "undoKind": {
+                "copy": "Undo Copy",
+                "move": "Undo Move",
+                "rename": "Undo Rename",
+                "delete": "Undo Delete",
+                "create": "Undo New"
+            },
+            "cut": "Cut",
+            "copy": "Copy",
+            "paste": "Paste",
+            "pasteShortcut": "Paste Shortcut",
+            "copyTo": "Copy To Folder...",
+            "moveTo": "Move To Folder...",
+            "selectAll": "Select All",
+            "invert": "Invert Selection"
+        },
+        "view": {
+            "label": "View",
+            "statusBar": "Status Bar",
+            "explorerBar": "Explorer Bar",
+            "arrange": "Arrange Icons by",
+            "groups": "Show in Groups",
+            "goTo": "Go To",
+            "refresh": "Refresh"
+        },
+        "favorites": {
+            "label": "Favorites",
+            "add": "Add to Favorites...",
+            "organize": "Organize Favorites..."
+        },
+        "tools": {
+            "label": "Tools",
+            "mapDrive": "Map Network Drive...",
+            "unmapDrive": "Disconnect Network Drive...",
+            "synchronize": "Synchronize...",
+            "folderOptions": "Folder Options..."
+        },
+        "help": {
+            "center": "Help and Support Center",
+            "about": "About Windows"
+        }
+    },
+    "toolbar": {
+        "back": "Back",
+        "forward": "Forward",
+        "up": "Up",
+        "search": "Search",
+        "folders": "Folders",
+        "views": "Views"
+    },
+    "address": {
+        "label": "Address"
+    },
+    "view": {
+        "thumbnails": "Thumbnails",
+        "tiles": "Tiles",
+        "icons": "Icons",
+        "list": "List",
+        "details": "Details"
+    },
+    "column": {
+        "name": "Name",
+        "size": "Size",
+        "type": "Type",
+        "modifiedAt": "Date Modified",
+        "deletedAt": "Date Deleted",
+        "origin": "Original Location",
+        "totalBytes": "Total Size",
+        "freeBytes": "Free Space"
+    },
+    "group": {
+        "files": "Files Stored on This Computer",
+        "hardDisks": "Hard Disk Drives",
+        "removable": "Devices with Removable Storage",
+        "folders": "Folders",
+        "zero": "Zero",
+        "tiny": "Tiny",
+        "small": "Small",
+        "medium": "Medium",
+        "large": "Large",
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "lastWeek": "Last week",
+        "older": "Older"
+    },
+    "drive": {
+        "C": "Local Disk (C:)",
+        "A": "3½ Floppy (A:)",
+        "D": "CD Drive (D:)",
+        "localDisk": "Local Disk",
+        "floppy": "3½-Inch Floppy Disk",
+        "cd": "CD Drive",
+        "space": "{{free}} free of {{total}}"
+    },
+    "type": {
+        "system": "System Folder",
+        "folder": "File Folder",
+        "file": "File",
+        "unknown": "{{extension}} File",
+        "text": "Text Document",
+        "configuration": "Configuration Settings",
+        "setup": "Setup Information",
+        "word": "WordPad Document",
+        "rtf": "Rich Text Document",
+        "bitmap": "Bitmap Image",
+        "jpeg": "JPEG Image",
+        "gif": "GIF Image",
+        "png": "PNG Image",
+        "mp3": "MP3 Format Sound",
+        "wave": "Wave Sound",
+        "midi": "MIDI Sequence",
+        "application": "Application",
+        "library": "Application Extension",
+        "controlPanel": "Control Panel extension",
+        "html": "HTML Document",
+        "compressed": "Compressed (zipped) Folder",
+        "shortcut": "Shortcut"
+    },
+    "unit": {
+        "bytes_one": "{{value}} byte",
+        "bytes_other": "{{value}} bytes",
+        "kilobytes": "{{value}} KB",
+        "megabytes": "{{value}} MB",
+        "gigabytes": "{{value}} GB"
+    },
+    "status": {
+        "objects_one": "{{count}} object",
+        "objects_other": "{{count}} objects",
+        "selected_one": "{{count}} object selected",
+        "selected_other": "{{count}} objects selected",
+        "file": "Type: {{type}} Date Modified: {{date}} Size: {{size}}"
+    },
+    "task": {
+        "system": "System Tasks",
+        "systemInfo": "View system information",
+        "addRemove": "Add or remove programs",
+        "changeSetting": "Change a setting",
+        "files": "File and Folder Tasks",
+        "pictures": "Picture Tasks",
+        "music": "Music Tasks",
+        "newFolder": "Make a new folder",
+        "share": "Share this folder",
+        "rename": {
+            "file": "Rename this file",
+            "folder": "Rename this folder"
+        },
+        "move": {
+            "file": "Move this file",
+            "folder": "Move this folder",
+            "items": "Move the selected items"
+        },
+        "copy": {
+            "file": "Copy this file",
+            "folder": "Copy this folder",
+            "items": "Copy the selected items"
+        },
+        "publish": {
+            "file": "Publish this file to the Web",
+            "folder": "Publish this folder to the Web",
+            "items": "Publish the selected items to the Web"
+        },
+        "delete": {
+            "file": "Delete this file",
+            "folder": "Delete this folder",
+            "items": "Delete the selected items"
+        },
+        "otherPlaces": "Other Places",
+        "network": "My Network Places",
+        "details": "Details"
+    },
+    "details": {
+        "fileSystem": "File System: {{value}}",
+        "free": "Free Space: {{value}}",
+        "total": "Total Size: {{value}}",
+        "totalSize": "Total File Size: {{value}}",
+        "origin": "Original Location: {{value}}",
+        "modified": "Date Modified: {{value}}",
+        "deleted": "Date Deleted: {{value}}",
+        "size": "Size: {{value}}"
+    },
+    "message": {
+        "notReady": "Please insert a disk into the drive.",
+        "pathNotFound": "Cannot find '{{path}}'. Make sure the path or Internet address is correct."
+    },
+    "transfer": {
+        "copyTitle": "Copy Items",
+        "copyMessage": "Select the place where you want to copy the selected items. Then click the Copy button.",
+        "copy": "Copy",
+        "moveTitle": "Move Items",
+        "moveMessage": "Select the place where you want to move the selected items. Then click the Move button.",
+        "move": "Move"
+    },
+    "about": {
+        "title": "About Windows",
+        "notice": "A nostalgic recreation that runs in the browser."
+    },
+    "properties": {
+        "title": "{{name}} Properties",
+        "general": "General",
+        "type": "Type:",
+        "fileSystem": "File system:",
+        "used": "Used space:",
+        "free": "Free space:",
+        "capacity": "Capacity:",
+        "drive": "Drive {{name}}",
+        "target": "Target:",
+        "opensWith": "Opens with:",
+        "location": "Location:",
+        "origin": "Origin:",
+        "size": "Size:",
+        "sizeOnDisk": "Size on disk:",
+        "contains": "Contains:",
+        "files_one": "{{count}} File",
+        "files_other": "{{count}} Files",
+        "folders_one": "{{count}} Folder",
+        "folders_other": "{{count}} Folders",
+        "created": "Created:",
+        "modified": "Modified:",
+        "deleted": "Deleted:",
+        "attributes": "Attributes:",
+        "readOnly": "Read-only",
+        "hidden": "Hidden",
+        "bypassRecycleBin": "Do not move files to the Recycle Bin.\nRemove files immediately when deleted.",
+        "confirmDelete": "Display delete confirmation dialog"
+    },
+    "folderOptions": {
+        "title": "Folder Options",
+        "general": "General",
+        "view": "View",
+        "tasks": "Tasks",
+        "tasksOn": "Show common tasks in folders",
+        "tasksOff": "Use Windows classic folders",
+        "browse": "Browse folders",
+        "browseSame": "Open each folder in the same window",
+        "browseOwn": "Open each folder in its own window",
+        "click": "Click items as follows",
+        "clickSingle": "Single-click to open an item (point to select)",
+        "clickDouble": "Double-click to open an item (single-click to select)",
+        "advanced": "Advanced settings:",
+        "pathInAddressBar": "Display the full path in the address bar",
+        "pathInTitleBar": "Display the full path in the title bar",
+        "showHidden": "Show hidden files and folders",
+        "hideExtensions": "Hide extensions for known file types",
+        "restore": "Restore Defaults"
+    }
+}

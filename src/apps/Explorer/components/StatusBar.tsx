@@ -1,41 +1,39 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import styles from './chrome.module.scss';
 
+import { formatDateTime, formatDiskSize, formatSize, MyComputerIcon, objectCount } from '../model';
 import { useExplorer } from '../useExplorer';
-import { MyComputerIcon, objectCount } from '../model';
 
-/** Somme d'octets formatée façon barre d'état XP (Ko / Mo). */
-const formatTotal = (bytes: number): string => {
-  if (bytes >= 1024 * 1024) {
-    return `${(bytes / 1024 / 1024).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Mo`;
-  }
-  if (bytes > 0) return `${Math.ceil(bytes / 1024).toLocaleString('fr-FR')} Ko`;
-  return '';
-};
-
-/**
- * Barre d'état de l'Explorateur : élément de flux (non absolu) placé sous la
- * zone de contenu — le contenu défilant s'arrête donc au-dessus d'elle. Panneaux
- * gravés (sunken) façon XP, avec l'icône « Mon ordinateur » à droite.
- */
+/** Barre d'état : nombre d'objets, taille des fichiers et zone « Poste de travail ». */
 export const StatusBar: React.FC = () => {
+  const { t } = useTranslation('Explorer');
+  const { t: tCommon } = useTranslation();
   const { items, selectedItems } = useExplorer();
 
-  const selCount = selectedItems.length;
-  const relevant = selCount > 0 ? selectedItems : items;
-  const totalBytes = relevant.filter((it) => it.kind === 'file').reduce((sum, it) => sum + it.size, 0);
-  const sizeText = formatTotal(totalBytes);
+  const files = (selectedItems.length > 0 ? selectedItems : items).filter((item) => item.kind === 'file');
+  const single = selectedItems.length === 1 ? selectedItems[0] : null;
 
-  const leftLabel =
-    selCount > 0 ? `${objectCount(selCount)} sélectionné${selCount > 1 ? 's' : ''}` : objectCount(items.length);
+  let summary = objectCount(items.length);
+  if (single?.kind === 'file') {
+    summary = t('status.file', {
+      type: single.typeLabel,
+      date: formatDateTime(single.modifiedAt),
+      size: formatSize('file', single.size),
+    });
+  } else if (selectedItems.length > 0) {
+    summary = t('status.selected', { count: selectedItems.length });
+  }
 
   return (
     <div className={styles.statusBar}>
-      <div className={`${styles.statusPanel} ${styles.statusMain}`}>{leftLabel}</div>
-      <div className={`${styles.statusPanel} ${styles.statusSize}`}>{sizeText}</div>
+      <div className={`${styles.statusPanel} ${styles.statusMain}`}>{summary}</div>
+      <div className={`${styles.statusPanel} ${styles.statusSize}`}>
+        {files.length > 0 && formatDiskSize(files.reduce((sum, file) => sum + file.size, 0))}
+      </div>
       <div className={`${styles.statusPanel} ${styles.statusZone}`}>
         <img src={MyComputerIcon} alt="" width={16} height={16} />
-        <span>Mon ordinateur</span>
+        <span>{tCommon('places.myComputer')}</span>
       </div>
     </div>
   );

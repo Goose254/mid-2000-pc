@@ -39,6 +39,12 @@ $xp-arrow-svg: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3
   padding-left: 2px;
 }
 
+.historyArrow {
+  min-width: 13px;
+  padding: 0;
+  margin-left: -4px;
+}
+
 .toolbarActive {
   background: rgba(0, 0, 0, 0.08);
   box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.25);
@@ -145,10 +151,14 @@ $xp-arrow-svg: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3
   justify-content: space-between;
   min-height: 23px;
   padding: 0 8px;
+  width: 100%;
+  border: 0;
   border-bottom: 1px solid rgba(133, 157, 206, 0.8);
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(227, 237, 255, 0) 100%);
   color: #0b3f96;
   font-weight: 700;
+  font-size: 11px;
+  text-align: left;
   cursor: pointer;
   user-select: none;
 }
@@ -215,9 +225,22 @@ $xp-arrow-svg: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3
   padding: 3px 0;
   cursor: default;
 
-  &:hover span {
+  &:not(:disabled) {
+    cursor: pointer;
+  }
+
+  &:hover:not(:disabled) span {
     text-decoration: underline;
     color: #2b6ad0;
+  }
+
+  &:disabled {
+    color: #7f8db5;
+
+    img {
+      opacity: 0.5;
+      filter: grayscale(1);
+    }
   }
 
   img {
@@ -274,60 +297,17 @@ $xp-arrow-svg: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3
   min-height: 0;
 }
 
-.treeInner {
-  padding: 4px 2px;
-}
-
-.treeRow {
-  display: flex;
-  align-items: center;
-  height: 18px;
-  padding-right: 6px;
-  cursor: default;
-  white-space: nowrap;
+.treeClose {
+  padding: 0 3px;
+  border: 1px solid transparent;
+  background: none;
+  font-size: 14px;
+  line-height: 14px;
 
   &:hover {
-    background: #e8eef9;
+    border-color: #aca899;
+    background: #fff;
   }
-}
-
-.treeRowActive {
-  background: #316ac5 !important;
-  color: #fff;
-}
-
-.treeToggle {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
-  border: 1px solid #808080;
-  background: #fff;
-  color: #000;
-  font-size: 10px;
-  line-height: 11px;
-  text-align: center;
-  padding: 0;
-  margin-right: 2px;
-  cursor: default;
-}
-
-.treeToggleSpacer {
-  display: inline-block;
-  width: 15px;
-  margin-right: 2px;
-  flex-shrink: 0;
-}
-
-.treeIcon {
-  width: 16px;
-  height: 16px;
-  margin-right: 4px;
-  flex-shrink: 0;
-}
-
-.treeLabel {
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 /* --------------------------------------------------------------------------

@@ -1,0 +1,122 @@
+.sheet {
+  width: 330px;
+  margin: -6px -4px -2px;
+}
+
+.panel {
+  width: 100%;
+  min-height: 320px;
+  box-sizing: border-box;
+  padding: 14px 12px;
+  background: linear-gradient(180deg, #fcfcfe, #f4f3ee);
+
+  hr {
+    height: 0;
+    margin: 8px 0;
+    border: 0;
+    border-top: 1px solid #aca899;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 36px;
+
+  img {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  > :last-child {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  padding: 3px 0;
+  line-height: 14px;
+}
+
+.rowLabel {
+  width: 92px;
+  flex-shrink: 0;
+}
+
+.rowValue {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.program {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  img {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.attributes {
+  display: flex;
+  gap: 18px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.diskRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.swatch {
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 1px solid #000;
+}
+
+.diskLabel {
+  flex: 1;
+}
+
+.diskBytes,
+.diskSize {
+  text-align: right;
+}
+
+.diskSize {
+  width: 54px;
+}
+
+.pie {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 10px;
+}

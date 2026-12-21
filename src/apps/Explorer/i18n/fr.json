@@ -1,0 +1,271 @@
+{
+    "content": "Contenu du dossier",
+    "closePane": "Fermer le volet",
+    "menu": {
+        "file": {
+            "label": "Fichier",
+            "open": "Ouvrir",
+            "explore": "Explorer",
+            "search": "Rechercher...",
+            "new": "Nouveau",
+            "newFolder": "Dossier",
+            "newText": "Document texte",
+            "sendTo": "Envoyer vers",
+            "sendToDesktop": "Bureau (créer un raccourci)",
+            "sendToMail": "Destinataire",
+            "sendToZip": "Dossier compressé",
+            "shortcut": "Créer un raccourci",
+            "delete": "Supprimer",
+            "rename": "Renommer",
+            "properties": "Propriétés",
+            "close": "Fermer"
+        },
+        "edit": {
+            "label": "Edition",
+            "undo": "Annuler",
+            "undoKind": {
+                "copy": "Annuler Copier",
+                "move": "Annuler Déplacer",
+                "rename": "Annuler Renommer",
+                "delete": "Annuler Supprimer",
+                "create": "Annuler Nouveau"
+            },
+            "cut": "Couper",
+            "copy": "Copier",
+            "paste": "Coller",
+            "pasteShortcut": "Coller le raccourci",
+            "copyTo": "Copier dans un dossier...",
+            "moveTo": "Déplacer vers un dossier...",
+            "selectAll": "Sélectionner tout",
+            "invert": "Inverser la sélection"
+        },
+        "view": {
+            "label": "Affichage",
+            "statusBar": "Barre d'état",
+            "explorerBar": "Volet d'exploration",
+            "arrange": "Réorganiser les icônes par",
+            "groups": "Afficher par groupes",
+            "goTo": "Atteindre",
+            "refresh": "Actualiser"
+        },
+        "favorites": {
+            "label": "Favoris",
+            "add": "Ajouter aux Favoris...",
+            "organize": "Organiser les Favoris..."
+        },
+        "tools": {
+            "label": "Outils",
+            "mapDrive": "Connecter un lecteur réseau...",
+            "unmapDrive": "Déconnecter un lecteur réseau...",
+            "synchronize": "Synchroniser...",
+            "folderOptions": "Options des dossiers..."
+        },
+        "help": {
+            "center": "Centre d'aide et de support",
+            "about": "À propos de Windows"
+        }
+    },
+    "toolbar": {
+        "back": "Précédente",
+        "forward": "Suivante",
+        "up": "Dossier parent",
+        "search": "Rechercher",
+        "folders": "Dossiers",
+        "views": "Affichages"
+    },
+    "address": {
+        "label": "Adresse"
+    },
+    "view": {
+        "thumbnails": "Miniatures",
+        "tiles": "Mosaïques",
+        "icons": "Icônes",
+        "list": "Liste",
+        "details": "Détails"
+    },
+    "column": {
+        "name": "Nom",
+        "size": "Taille",
+        "type": "Type",
+        "modifiedAt": "Date de modification",
+        "deletedAt": "Date de suppression",
+        "origin": "Emplacement d'origine",
+        "totalBytes": "Taille totale",
+        "freeBytes": "Espace libre"
+    },
+    "group": {
+        "files": "Fichiers stockés sur cet ordinateur",
+        "hardDisks": "Lecteurs de disque dur",
+        "removable": "Périphériques utilisant des supports de stockage amovibles",
+        "folders": "Dossiers",
+        "zero": "Zéro",
+        "tiny": "Minuscule",
+        "small": "Petit",
+        "medium": "Moyen",
+        "large": "Grand",
+        "today": "Aujourd'hui",
+        "yesterday": "Hier",
+        "lastWeek": "La semaine dernière",
+        "older": "Plus ancien"
+    },
+    "drive": {
+        "C": "Disque local (C:)",
+        "A": "Disquette 3½ (A:)",
+        "D": "Lecteur CD (D:)",
+        "localDisk": "Disque local",
+        "floppy": "Disquette 3½ pouces",
+        "cd": "Lecteur CD",
+        "space": "{{free}} libres sur {{total}}"
+    },
+    "type": {
+        "system": "Dossier système",
+        "folder": "Dossier de fichiers",
+        "file": "Fichier",
+        "unknown": "Fichier {{extension}}",
+        "text": "Document texte",
+        "configuration": "Paramètres de configuration",
+        "setup": "Informations de configuration",
+        "word": "Document WordPad",
+        "rtf": "Document au format RTF",
+        "bitmap": "Image bitmap",
+        "jpeg": "Image JPEG",
+        "gif": "Image GIF",
+        "png": "Image PNG",
+        "mp3": "Son au format MP3",
+        "wave": "Son Wave",
+        "midi": "Séquence MIDI",
+        "application": "Application",
+        "library": "Extension de l'application",
+        "controlPanel": "Extension du Panneau de configuration",
+        "html": "Document HTML",
+        "compressed": "Dossier compressé",
+        "shortcut": "Raccourci"
+    },
+    "unit": {
+        "bytes_one": "{{value}} octet",
+        "bytes_other": "{{value}} octets",
+        "kilobytes": "{{value}} Ko",
+        "megabytes": "{{value}} Mo",
+        "gigabytes": "{{value}} Go"
+    },
+    "status": {
+        "objects_one": "{{count}} objet",
+        "objects_other": "{{count}} objets",
+        "selected_one": "{{count}} objet sélectionné",
+        "selected_other": "{{count}} objets sélectionnés",
+        "file": "Type : {{type}} Modifié le : {{date}} Taille : {{size}}"
+    },
+    "task": {
+        "system": "Tâches système",
+        "systemInfo": "Afficher les informations système",
+        "addRemove": "Ajouter ou supprimer des programmes",
+        "changeSetting": "Modifier un paramètre",
+        "files": "Gestion des fichiers",
+        "pictures": "Gestion des images",
+        "music": "Gestion de la musique",
+        "newFolder": "Créer un nouveau dossier",
+        "share": "Partager ce dossier",
+        "rename": {
+            "file": "Renommer ce fichier",
+            "folder": "Renommer ce dossier"
+        },
+        "move": {
+            "file": "Déplacer ce fichier",
+            "folder": "Déplacer ce dossier",
+            "items": "Déplacer les éléments sélectionnés"
+        },
+        "copy": {
+            "file": "Copier ce fichier",
+            "folder": "Copier ce dossier",
+            "items": "Copier les éléments sélectionnés"
+        },
+        "publish": {
+            "file": "Publier ce fichier sur le Web",
+            "folder": "Publier ce dossier sur le Web",
+            "items": "Publier les éléments sélectionnés sur le Web"
+        },
+        "delete": {
+            "file": "Supprimer ce fichier",
+            "folder": "Supprimer ce dossier",
+            "items": "Supprimer les éléments sélectionnés"
+        },
+        "otherPlaces": "Autres emplacements",
+        "network": "Favoris réseau",
+        "details": "Détails"
+    },
+    "details": {
+        "fileSystem": "Système de fichiers : {{value}}",
+        "free": "Espace libre : {{value}}",
+        "total": "Taille totale : {{value}}",
+        "totalSize": "Taille totale des fichiers : {{value}}",
+        "origin": "Emplacement d'origine : {{value}}",
+        "modified": "Date de modification : {{value}}",
+        "deleted": "Date de suppression : {{value}}",
+        "size": "Taille : {{value}}"
+    },
+    "message": {
+        "notReady": "Insérez un disque dans le lecteur.",
+        "pathNotFound": "Impossible de trouver « {{path}} ». Vérifiez le chemin ou l'adresse Internet, puis réessayez."
+    },
+    "transfer": {
+        "copyTitle": "Copier les éléments",
+        "copyMessage": "Sélectionnez l'emplacement où vous voulez copier les éléments sélectionnés, puis cliquez sur le bouton Copier.",
+        "copy": "Copier",
+        "moveTitle": "Déplacer les éléments",
+        "moveMessage": "Sélectionnez l'emplacement où vous voulez déplacer les éléments sélectionnés, puis cliquez sur le bouton Déplacer.",
+        "move": "Déplacer"
+    },
+    "about": {
+        "title": "À propos de Windows",
+        "notice": "Reconstitution nostalgique exécutée dans le navigateur."
+    },
+    "properties": {
+        "title": "Propriétés de {{name}}",
+        "general": "Général",
+        "type": "Type :",
+        "fileSystem": "Système de fichiers :",
+        "used": "Espace utilisé :",
+        "free": "Espace libre :",
+        "capacity": "Capacité :",
+        "drive": "Lecteur {{name}}",
+        "target": "Cible :",
+        "opensWith": "S'ouvre avec :",
+        "location": "Emplacement :",
+        "origin": "Origine :",
+        "size": "Taille :",
+        "sizeOnDisk": "Sur disque :",
+        "contains": "Contenu :",
+        "files_one": "{{count}} fichier",
+        "files_other": "{{count}} fichiers",
+        "folders_one": "{{count}} dossier",
+        "folders_other": "{{count}} dossiers",
+        "created": "Créé le :",
+        "modified": "Modifié le :",
+        "deleted": "Supprimé le :",
+        "attributes": "Attributs :",
+        "readOnly": "Lecture seule",
+        "hidden": "Caché",
+        "bypassRecycleBin": "Ne pas déplacer les fichiers vers la Corbeille.\nSupprimer les fichiers dès leur suppression.",
+        "confirmDelete": "Afficher la demande de confirmation de suppression"
+    },
+    "folderOptions": {
+        "title": "Options des dossiers",
+        "general": "Général",
+        "view": "Affichage",
+        "tasks": "Tâches",
+        "tasksOn": "Afficher les tâches habituelles dans les dossiers",
+        "tasksOff": "Utiliser les dossiers classiques de Windows",
+        "browse": "Parcourir les dossiers",
+        "browseSame": "Ouvrir tous les dossiers dans une même fenêtre",
+        "browseOwn": "Ouvrir chaque dossier dans une fenêtre qui lui est propre",
+        "click": "Cliquer sur les éléments de la manière suivante",
+        "clickSingle": "Ouvrir les éléments par simple clic (sélection par pointage)",
+        "clickDouble": "Ouvrir les éléments par double-clic (sélection par simple clic)",
+        "advanced": "Paramètres avancés :",
+        "pathInAddressBar": "Afficher le chemin complet dans la barre d'adresse",
+        "pathInTitleBar": "Afficher le chemin complet dans la barre de titre",
+        "showHidden": "Afficher les fichiers et dossiers cachés",
+        "hideExtensions": "Masquer les extensions des fichiers dont le type est connu",
+        "restore": "Paramètres par défaut"
+    }
+}

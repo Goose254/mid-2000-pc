@@ -7,11 +7,13 @@
  *  - la résolution d'icône, de libellé de type et de nom affiché d'un élément ;
  *  - le formatage XP des tailles (Ko) et des dates (JJ/MM/AAAA HH:MM).
  *
- * Ces fonctions sont directement testables et réutilisables par tous les
- * sous-composants (volet des tâches, arborescence, vues, barre d'état…).
+ * Les textes viennent des catalogues `Explorer` et `common`, dans la langue
+ * de l'utilisateur ; les chemins du disque, eux, ne changent pas.
  */
-import { DRIVE, ROOT_PATH, SEPARATOR, extensionOf, fileKind, getBaseName, getParentPath, normalizePath } from '@/common/fs';
+import i18n from 'i18next';
+import { DRIVE, ROOT_PATH, extensionOf, fileKind, getBaseName, getParentPath, normalizePath } from '@/common/fs';
 import type { FsDirEntry, FsNodeType } from '@/common/fs';
+import { useFolderOptionsStore } from '@/common/stores/folderOptionsStore';
 import { COMPUTER, SPECIAL_PATHS, TRASH } from './locations';
 import type { Location } from './locations';
 
@@ -19,6 +21,9 @@ import type { Location } from './locations';
 // dépendance, utilisable par le registre des applications) et réexportés ici.
 export { COMPUTER, SPECIAL_PATHS, TRASH };
 export type { Location };
+
+const text = (key: string, values?: Record<string, unknown>): string => i18n.t(`Explorer:${key}`, values);
+const language = (): string => i18n.language ?? 'fr';
 
 // --- Icônes multi-tailles (16/24/32/48) ------------------------------------
 // Chaque entité expose un jeu d'icônes ; les vues choisissent la taille adaptée
@@ -48,9 +53,11 @@ import MyDocs48 from '@/assets/windows-icons/shell32.dll_14_235-8.png';
 import LocalDisk48 from '@/assets/windows-icons/shell32.dll_14_9-6.png';
 import Floppy48 from '@/assets/windows-icons/shell32.dll_14_7-6.png';
 import Cd48 from '@/assets/windows-icons/shell32.dll_14_12-6.png';
+import Desktop48 from '@/assets/windows-icons/desk.cpl_14_40-6.png';
 import Recycle32 from '@/assets/windows-icons/shell32.dll_14_254-7.png';
 import ControlPanel32 from '@/assets/windows-icons/shell32.dll_14_137-8.png';
-import NetworkPlaces from '@/assets/windows-icons/hnetcfg.dll_14_60.png';
+import NetworkPlaces from '@/assets/windows-icons/shell32.dll_14_47-8.png';
+import SharedFolder48 from '@/assets/windows-icons/shell32.dll_14_267-6.png';
 import FileText16 from '@/assets/windows-icons/file-text-16.png';
 import FileText32 from '@/assets/windows-icons/file-text-32.png';
 import FileGeneric16 from '@/assets/windows-icons/file-generic-16.png';
@@ -82,6 +89,7 @@ export const COMPUTER_ICONS = iconSet(Computer16, Computer24, Computer32, Comput
 export const FOLDER_ICONS = iconSet(Folder16, Folder24, Folder32, Folder48);
 export const PICS_ICONS = iconSet(Pics16, Pics24, Pics32, Pics48);
 export const MUSIC_ICONS = iconSet(Music16, Music24, Music32, Music48);
+export const SHARED_ICONS = uniform(SharedFolder48);
 export const FAVORIS_ICONS = iconSet(Favoris16, Favoris24, Favoris32, Favoris48);
 export const MYDOCS_ICONS = iconSet(MyDocs32, MyDocs32, MyDocs32, MyDocs48);
 export const FILE_TEXT_ICONS = iconSet(FileText16, FileText16, FileText32, FileText32);
@@ -93,17 +101,15 @@ export const RECYCLE_ICONS = uniform(Recycle32);
 
 // Icônes uniques (16px) pour le volet des tâches / l'arborescence / les dialogues.
 export const MyComputerIcon = Computer16;
+export const SharedFolderIcon = SharedFolder48;
 export const FolderIcon = Folder16;
 export const OpenFolderIcon = Folder16;
 export const MyDocumentsIcon = MyDocs32;
-export const MyPicturesIcon = Pics16;
-export const MyMusicIcon = Music16;
-export const FavorisIcon = Favoris16;
+export const DesktopFolderIcon = Desktop48;
 export const RecycleIcon = Recycle32;
 export const ControlPanelIcon = ControlPanel32;
 export const NetworkPlacesIcon = NetworkPlaces;
 export const FileTextIcon = FileText32;
-export const FileGenericIcon = FileGeneric16;
 export const LocalDiskIcon = LocalDisk48;
 export const FloppyIcon = Floppy48;
 export const CdDriveIcon = Cd48;
@@ -151,15 +157,15 @@ export type DriveGroup = 'hdd' | 'removable';
 
 export interface VirtualDrive {
   id: string;
-  /** Libellé affiché, ex. « Disque local (C:) ». */
-  label: string;
+  /** Clé du libellé affiché, ex. « Disque local (C:) ». */
+  labelKey: string;
   icon: string;
   icons: IconSet;
   group: DriveGroup;
   /** Emplacement ouvert au double-clic (null = lecteur non prêt). */
   location: Location | null;
-  /** Libellé de type (colonne Type / volet Détails). */
-  typeLabel: string;
+  /** Clé du libellé de type (colonne Type / volet Détails). */
+  typeKey: string;
   /** Capacité totale simulée (octets), pour le volet Détails. */
   totalBytes?: number;
   /** Espace libre simulé (octets). */
@@ -170,54 +176,37 @@ export interface VirtualDrive {
 export const VIRTUAL_DRIVES: VirtualDrive[] = [
   {
     id: 'C',
-    label: 'Disque local (C:)',
+    labelKey: 'drive.C',
     icon: LocalDiskIcon,
     icons: LOCALDISK_ICONS,
     group: 'hdd',
     location: folderLocation(ROOT_PATH),
-    typeLabel: 'Disque local',
+    typeKey: 'drive.localDisk',
     totalBytes: 40 * 1024 ** 3, // 40 Go
     freeBytes: 27 * 1024 ** 3,
   },
   {
     id: 'A',
-    label: 'Disquette 3½ (A:)',
+    labelKey: 'drive.A',
     icon: FloppyIcon,
     icons: FLOPPY_ICONS,
     group: 'removable',
     location: null,
-    typeLabel: 'Disquette 3½ pouces',
+    typeKey: 'drive.floppy',
   },
   {
     id: 'D',
-    label: 'Lecteur CD (D:)',
+    labelKey: 'drive.D',
     icon: CdDriveIcon,
     icons: CD_ICONS,
     group: 'removable',
     location: null,
-    typeLabel: 'Disque compact',
+    typeKey: 'drive.cd',
   },
 ];
 
-/** Groupes de la vue « Poste de travail » (ordre et intitulés FR par défaut). */
-export interface DriveGroupDef {
-  key: string;
-  title: string;
-  drives: VirtualDrive[];
-}
-
-export const computerGroups = (): DriveGroupDef[] => [
-  {
-    key: 'hdd',
-    title: 'Disques durs',
-    drives: VIRTUAL_DRIVES.filter((d) => d.group === 'hdd'),
-  },
-  {
-    key: 'removable',
-    title: 'Périphériques utilisant des supports amovibles',
-    drives: VIRTUAL_DRIVES.filter((d) => d.group === 'removable'),
-  },
-];
+export const driveLabel = (drive: VirtualDrive): string => text(drive.labelKey);
+export const driveTypeLabel = (drive: VirtualDrive): string => text(drive.typeKey);
 
 /** Un chemin C:\… correspond-il à un lecteur (racine C:\) ? */
 export const isDriveRoot = (path: string): boolean => normalizePath(path) === ROOT_PATH;
@@ -226,56 +215,56 @@ export const isDriveRoot = (path: string): boolean => normalizePath(path) === RO
 // Résolution d'icône / type / nom affiché
 // ---------------------------------------------------------------------------
 
-/** Libellé de type d'un fichier d'après son extension (colonne Type). */
-export const fileTypeLabel = (name: string): string => {
-  const ext = extensionOf(name);
-  switch (ext) {
-    case '':
-      return 'Fichier';
-    case 'txt':
-    case 'text':
-      return 'Document texte';
-    case 'log':
-      return 'Document texte';
-    case 'ini':
-      return 'Paramètres de configuration';
-    case 'inf':
-      return "Informations d'installation";
-    case 'doc':
-      return 'Document Microsoft Word';
-    case 'rtf':
-      return 'Format RTF';
-    case 'bmp':
-      return 'Image bitmap';
-    case 'jpg':
-    case 'jpeg':
-      return 'Image JPEG';
-    case 'gif':
-      return 'Image GIF';
-    case 'png':
-      return 'Image PNG';
-    case 'mp3':
-      return 'Son MP3';
-    case 'wav':
-      return 'Son Wave';
-    case 'exe':
-      return 'Application';
-    case 'dll':
-      return "Extension de l'application";
-    case 'htm':
-    case 'html':
-      return 'Document HTML';
-    case 'zip':
-      return 'Dossier compressé';
-    default:
-      return `Fichier ${ext.toUpperCase()}`;
-  }
+/** Extensions qui ont un libellé de type à elles ; Windows sait donc les masquer. */
+const KNOWN_TYPES: Record<string, string> = {
+  txt: 'text',
+  text: 'text',
+  log: 'text',
+  ini: 'configuration',
+  inf: 'setup',
+  doc: 'word',
+  rtf: 'rtf',
+  bmp: 'bitmap',
+  jpg: 'jpeg',
+  jpeg: 'jpeg',
+  gif: 'gif',
+  png: 'png',
+  mp3: 'mp3',
+  wav: 'wave',
+  mid: 'midi',
+  exe: 'application',
+  dll: 'library',
+  cpl: 'controlPanel',
+  htm: 'html',
+  html: 'html',
+  zip: 'compressed',
+  lnk: 'shortcut',
 };
 
-/** Libellé de type d'un dossier (spécial ou générique). */
-export const folderTypeLabel = (path: string): string => {
-  if (isDriveRoot(path)) return 'Disque local';
-  return 'Dossier de fichiers';
+/** Types que l'Explorateur ne masque jamais : leur extension compte. */
+const ALWAYS_SHOWN = ['ini', 'inf', 'dll', 'cpl'];
+
+/** Libellé de type d'un fichier d'après son extension (colonne Type). */
+export const fileTypeLabel = (name: string): string => {
+  const extension = extensionOf(name);
+  if (extension === '') return text('type.file');
+  const known = KNOWN_TYPES[extension];
+  return known ? text(`type.${known}`) : text('type.unknown', { extension: extension.toUpperCase() });
+};
+
+/** Libellé de type d'un dossier (racine d'un lecteur, ou dossier). */
+export const folderTypeLabel = (path: string): string => text(isDriveRoot(path) ? 'drive.localDisk' : 'type.folder');
+
+/** Nom montré pour un fichier : sans son extension si les options la masquent. */
+export const fileDisplayName = (name: string): string => {
+  const extension = extensionOf(name);
+  // L'extension d'un raccourci ne se voit jamais, même sous le vrai Windows.
+  const isHidden =
+    extension === 'lnk' ||
+    (useFolderOptionsStore.getState().options.hideExtensions &&
+      extension in KNOWN_TYPES &&
+      !ALWAYS_SHOWN.includes(extension));
+  return isHidden ? name.slice(0, -extension.length - 1) : name;
 };
 
 /** Jeu d'icônes d'un fichier selon son extension. */
@@ -297,6 +286,7 @@ export const folderIconSet = (path: string): IconSet => {
   if (p === SPECIAL_PATHS.myPictures.toLowerCase()) return PICS_ICONS;
   if (p === SPECIAL_PATHS.myMusic.toLowerCase()) return MUSIC_ICONS;
   if (p === SPECIAL_PATHS.favoris.toLowerCase()) return FAVORIS_ICONS;
+  if (p === SPECIAL_PATHS.sharedDocuments.toLowerCase()) return SHARED_ICONS;
   return FOLDER_ICONS;
 };
 
@@ -315,20 +305,31 @@ export const entryTypeLabel = (entry: Pick<FsDirEntry, 'name' | 'type' | 'path'>
 // Libellés d'emplacement
 // ---------------------------------------------------------------------------
 
+/** Dossiers spéciaux : leur nom suit la langue, pas leur chemin. */
+const SPECIAL_NAMES: Record<string, string> = {
+  [SPECIAL_PATHS.myDocuments]: 'myDocuments',
+  [SPECIAL_PATHS.myPictures]: 'myPictures',
+  [SPECIAL_PATHS.myMusic]: 'myMusic',
+  [SPECIAL_PATHS.desktop]: 'desktop',
+  [SPECIAL_PATHS.favoris]: 'favorites',
+  [SPECIAL_PATHS.sharedDocuments]: 'sharedDocuments',
+};
+
 /** Nom affiché d'un dossier (dossiers spéciaux → nom convivial, racine → lecteur). */
 export const folderDisplayName = (path: string): string => {
-  const norm = normalizePath(path);
-  if (isDriveRoot(norm)) return 'Disque local (C:)';
-  return getBaseName(norm) || DRIVE;
+  const normalized = normalizePath(path);
+  if (isDriveRoot(normalized)) return text('drive.C');
+  const special = SPECIAL_NAMES[normalized];
+  return special ? i18n.t(`common:places.${special}`) : getBaseName(normalized) || DRIVE;
 };
 
 /** Nom affiché d'un emplacement (barre de titre, barre d'adresse, onglet…). */
 export const locationTitle = (loc: Location): string => {
   switch (loc.kind) {
     case 'computer':
-      return 'Poste de travail';
+      return i18n.t('common:places.myComputer');
     case 'trash':
-      return 'Corbeille';
+      return i18n.t('common:places.recycleBin');
     case 'folder':
       return folderDisplayName(loc.path);
   }
@@ -368,30 +369,41 @@ export const parentLocation = (loc: Location): Location | null => {
 // Formatage XP
 // ---------------------------------------------------------------------------
 
-/** Taille façon XP : arrondi supérieur au Ko, séparateur de milliers FR. Dossiers → ''. */
-export const formatSize = (type: FsNodeType, bytes: number): string => {
-  if (type === 'folder') return '';
-  const ko = Math.max(bytes === 0 ? 0 : 1, Math.ceil(bytes / 1024));
-  return `${ko.toLocaleString('fr-FR')} Ko`;
-};
+/** Taille façon XP : arrondi supérieur au Ko. Dossiers → ''. */
+export const formatSize = (type: FsNodeType, bytes: number): string =>
+  type === 'folder' ? '' : text('unit.kilobytes', { value: Math.ceil(bytes / 1024).toLocaleString(language()) });
 
 /** Taille d'espace disque façon XP : « 27,0 Go », « 512 Mo »… */
 export const formatDiskSize = (bytes: number): string => {
-  const go = bytes / 1024 ** 3;
-  if (go >= 1) return `${go.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} Go`;
-  const mo = bytes / 1024 ** 2;
-  return `${Math.round(mo).toLocaleString('fr-FR')} Mo`;
+  const gigabytes = bytes / 1024 ** 3;
+  if (gigabytes >= 1) {
+    const value = gigabytes.toLocaleString(language(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    return text('unit.gigabytes', { value });
+  }
+  if (bytes >= 1024 ** 2) {
+    return text('unit.megabytes', { value: (bytes / 1024 ** 2).toLocaleString(language(), { maximumFractionDigits: 2 }) });
+  }
+  return bytes >= 1024 ? formatSize('file', bytes) : formatBytes(bytes);
 };
 
-/** Date/heure façon XP : « JJ/MM/AAAA HH:MM ». */
+export const formatBytes = (bytes: number): string =>
+  text('unit.bytes', { count: bytes, value: bytes.toLocaleString(language()) });
+
+/** Date et heure courtes : « 21/12/2026 14:05 », « 12/21/2026 2:05 PM ». */
 export const formatDateTime = (epochMs: number): string => {
-  const d = new Date(epochMs);
-  const p2 = (n: number) => String(n).padStart(2, '0');
-  return `${p2(d.getDate())}/${p2(d.getMonth() + 1)}/${d.getFullYear()} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
+  const isEnglish = language().startsWith('en');
+  const day = isEnglish ? 'numeric' : '2-digit';
+  const date = new Intl.DateTimeFormat(language(), { year: 'numeric', month: day, day }).format(epochMs);
+  const time = new Intl.DateTimeFormat(language(), { hour: day, minute: '2-digit' }).format(epochMs);
+  return `${date} ${time}`;
 };
+
+/** Date et heure en toutes lettres, comme dans « Propriétés ». */
+export const formatLongDateTime = (epochMs: number): string =>
+  new Intl.DateTimeFormat(language(), { dateStyle: 'full', timeStyle: 'medium' }).format(epochMs);
 
 /** Compteur d'objets façon barre d'état : « 3 objets » / « 1 objet ». */
-export const objectCount = (n: number): string => `${n} ${n <= 1 ? 'objet' : 'objets'}`;
+export const objectCount = (count: number): string => text('status.objects', { count });
 
 // ---------------------------------------------------------------------------
 // Modes d'affichage
@@ -399,52 +411,8 @@ export const objectCount = (n: number): string => `${n} ${n <= 1 ? 'objet' : 'ob
 
 export type ViewMode = 'thumbnails' | 'tiles' | 'icons' | 'list' | 'details';
 
-export const VIEW_MODES: { mode: ViewMode; label: string }[] = [
-  { mode: 'thumbnails', label: 'Miniatures' },
-  { mode: 'tiles', label: 'Mosaïques' },
-  { mode: 'icons', label: 'Icônes' },
-  { mode: 'list', label: 'Liste' },
-  { mode: 'details', label: 'Détails' },
-];
+export const VIEW_MODES: ViewMode[] = ['thumbnails', 'tiles', 'icons', 'list', 'details'];
 
 /** Vue par défaut d'un emplacement (Miniatures pour les dossiers d'images). */
-export const defaultViewMode = (loc: Location): ViewMode => {
-  if (loc.kind === 'folder' && isPictureFolder(loc.path)) return 'thumbnails';
-  return 'tiles';
-};
-
-// ---------------------------------------------------------------------------
-// Tri (colonnes Détails)
-// ---------------------------------------------------------------------------
-
-export type SortKey = 'name' | 'size' | 'type' | 'modifiedAt';
-export type SortDir = 'asc' | 'desc';
-
-const collator = new Intl.Collator('fr', { sensitivity: 'base', numeric: true });
-
-/** Compare deux entrées selon la colonne/direction, dossiers toujours avant fichiers. */
-export const compareEntries = (
-  a: FsDirEntry,
-  b: FsDirEntry,
-  key: SortKey,
-  dir: SortDir,
-): number => {
-  if (a.type !== b.type) return a.type === 'folder' ? -1 : 1; // dossiers d'abord
-  const sign = dir === 'asc' ? 1 : -1;
-  switch (key) {
-    case 'size':
-      return sign * (a.size - b.size);
-    case 'modifiedAt':
-      return sign * (a.modifiedAt - b.modifiedAt);
-    case 'type': {
-      const ta = a.type === 'folder' ? folderTypeLabel(a.path) : fileTypeLabel(a.name);
-      const tb = b.type === 'folder' ? folderTypeLabel(b.path) : fileTypeLabel(b.name);
-      return sign * (collator.compare(ta, tb) || collator.compare(a.name, b.name));
-    }
-    case 'name':
-    default:
-      return sign * collator.compare(a.name, b.name);
-  }
-};
-
-export { SEPARATOR };
+export const defaultViewMode = (loc: Location): ViewMode =>
+  loc.kind === 'folder' && isPictureFolder(loc.path) ? 'thumbnails' : 'tiles';

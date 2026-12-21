@@ -1,65 +1,84 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import styles from './chrome.module.scss';
 
+import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
+import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { WindowToolbar } from '@/components/atoms/WindowToolbar/WindowToolbar';
 import { WindowToolbarButton } from '@/components/atoms/WindowToolbarButton/WindowToolbarButton';
-import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
-import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 
 import BackIcon from '@/assets/explorer-icons/back.png';
-import ForwardIcon from '@/assets/explorer-icons/forward.png';
-import UpIcon from '@/assets/explorer-icons/up.png';
-import SearchIcon from '@/assets/explorer-icons/search.png';
 import FoldersIcon from '@/assets/explorer-icons/folders.png';
+import ForwardIcon from '@/assets/explorer-icons/forward.png';
+import SearchIcon from '@/assets/explorer-icons/search.png';
+import UpIcon from '@/assets/explorer-icons/up.png';
 import ViewsIcon from '@/assets/explorer-icons/views.png';
 
+import { Location, locationTitle } from '../model';
 import { useExplorer } from '../useExplorer';
-import { VIEW_MODES } from '../model';
+import { ViewModeItems } from './menus';
+
+/** Longueur maximale des historiques déroulants, comme sous XP. */
+const MAX_HISTORY = 9;
+
+/** Bouton de navigation suivi de la flèche qui déroule son historique. */
+const HistoryButton: React.FC<{
+  icon: string;
+  title: string;
+  label?: string;
+  /** Emplacements atteints, du plus proche au plus lointain. */
+  places: Location[];
+  onTravel: (steps: number) => void;
+}> = ({ icon, title, label, places, onTravel }) => (
+  <>
+    <WindowToolbarButton icon={icon} label={label} title={title} disabled={places.length === 0} onClick={() => onTravel(1)} />
+    <WindowToolbarButton className={styles.historyArrow} aria-label={`${title} ▾`} disabled={places.length === 0}>
+      <FloatingMenu>
+        {places.slice(0, MAX_HISTORY).map((place, index) => (
+          <MenuItem key={index} label={locationTitle(place)} onClick={() => onTravel(index + 1)} />
+        ))}
+      </FloatingMenu>
+    </WindowToolbarButton>
+  </>
+);
 
 /** Barre d'outils standard : navigation, Rechercher, Dossiers, Affichages. */
 export const Toolbar: React.FC = () => {
-  const { canBack, canForward, canUp, goBack, goForward, goUp, state, setView, toggleTree } = useExplorer();
+  const { t } = useTranslation('Explorer');
+  const { state, dispatch, parent, navigate } = useExplorer();
+  const travel = (steps: number) => dispatch({ type: 'travel', steps });
 
   return (
     <WindowToolbar variant="gradient" className={styles.navToolbar}>
-      <WindowToolbarButton
+      <HistoryButton
         icon={BackIcon}
-        label="Précédente"
-        disabled={!canBack}
-        onClick={goBack}
+        label={t('toolbar.back')}
+        title={t('toolbar.back')}
+        places={[...state.back].reverse()}
+        onTravel={(steps) => travel(-steps)}
       />
-      <WindowToolbarButton
-        icon={ForwardIcon}
-        disabled={!canForward}
-        onClick={goForward}
-      />
+      <HistoryButton icon={ForwardIcon} title={t('toolbar.forward')} places={state.forward} onTravel={travel} />
       <WindowToolbarButton
         icon={UpIcon}
-        title="Dossier parent"
-        disabled={!canUp}
-        onClick={goUp}
+        title={t('toolbar.up')}
+        aria-label={t('toolbar.up')}
+        disabled={!parent}
+        onClick={() => parent && navigate(parent)}
       />
       <MenuSeparator direction="vertical" />
-      <WindowToolbarButton icon={SearchIcon} label="Rechercher" disabled />
+      <WindowToolbarButton icon={SearchIcon} label={t('toolbar.search')} disabled />
       <WindowToolbarButton
         icon={FoldersIcon}
-        label="Dossiers"
-        onClick={toggleTree}
+        label={t('toolbar.folders')}
+        onClick={() => dispatch({ type: 'toggle', option: 'showTree' })}
         className={state.showTree ? styles.toolbarActive : undefined}
         aria-pressed={state.showTree}
       />
       <MenuSeparator direction="vertical" />
-      <WindowToolbarButton icon={ViewsIcon}>
+      <WindowToolbarButton icon={ViewsIcon} title={t('toolbar.views')} aria-label={t('toolbar.views')}>
         <FloatingMenu>
-          {VIEW_MODES.map((v) => (
-            <MenuItem
-              key={v.mode}
-              label={v.label}
-              mark={state.viewMode === v.mode && 'bullet'}
-              onClick={() => setView(v.mode)}
-            />
-          ))}
+          <ViewModeItems />
         </FloatingMenu>
       </WindowToolbarButton>
     </WindowToolbar>

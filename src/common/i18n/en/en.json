@@ -115,7 +115,8 @@
             "copy": "Copy",
             "delete": "Delete",
             "rename": "Rename",
-            "emptyRecycleBin": "Empty Recycle Bin"
+            "emptyRecycleBin": "Empty Recycle Bin",
+            "createShortcut": "Create Shortcut"
         }
     },
     "explorer": {
@@ -126,20 +127,12 @@
             "restoreThis": "Restore this item",
             "restoreSelected": "Restore the selected items",
             "restoreAll": "Restore all items",
-            "confirmDeleteTitle": "Confirm File Delete",
-            "confirmDeleteMultipleTitle": "Confirm Multiple File Delete",
-            "confirmDeleteOne": "Are you sure you want to delete '{{name}}'?",
-            "confirmDeleteMany": "Are you sure you want to delete these {{total}} items?",
-            "yes": "Yes",
-            "no": "No",
-            "ok": "OK",
             "restoreErrorTitle": "Error Restoring File or Folder",
             "restoreError": {
                 "nameTaken": "Cannot restore '{{name}}': an item with the same name already exists in its original location.",
                 "folderMissing": "Cannot restore '{{name}}': its original folder no longer exists.",
                 "unknown": "Cannot restore '{{name}}'."
-            },
-            "confirmEmpty": "Are you sure you want to permanently delete all the items in the Recycle Bin?"
+            }
         }
     },
     "taskbar": {
@@ -192,13 +185,19 @@
             "EINVAL": "a file name cannot contain any of the following characters: \\ / : * ? \" < > |",
             "EPERM": "this operation is not allowed on this item.",
             "ENOENT": "the item no longer exists at this location.",
-            "unknown": "the operation failed."
+            "unknown": "the operation failed.",
+            "EREADONLY": "the file is read-only."
         },
         "noProgram": "Windows cannot open \"{{name}}\": no program is associated with this type of file.",
-        "trashTitle": "Confirm File Delete",
-        "trashManyTitle": "Confirm Multiple File Delete",
+        "deleteTitle": "Confirm File Delete",
+        "deleteManyTitle": "Confirm Multiple File Delete",
         "trashOne": "Are you sure you want to send \"{{name}}\" to the Recycle Bin?",
-        "trashMany": "Are you sure you want to send these {{total}} items to the Recycle Bin?"
+        "trashMany": "Are you sure you want to send these {{total}} items to the Recycle Bin?",
+        "deleteOne": "Are you sure you want to permanently delete '{{name}}'?",
+        "deleteMany": "Are you sure you want to permanently delete these {{total}} items?",
+        "shortcutTo": "Shortcut to {{name}}",
+        "missing": "The item that '{{name}}' refers to has been changed or moved, so this shortcut will no longer work properly.",
+        "undoErrorTitle": "Cannot undo the operation"
     },
     "dialog": {
         "ok": "OK",
@@ -250,5 +249,13 @@
         "invalidName": "{{name}}\nThis file name is not valid.",
         "missingFolder": "{{name}}\nPath does not exist.\nPlease verify the correct path was given.",
         "overwrite": "{{path}} already exists.\nDo you want to replace it?"
+    },
+    "run": {
+        "description": "Type the name of a program, folder, document, or Internet resource, and Windows will open it for you.",
+        "open": "Open:",
+        "browse": "Browse...",
+        "programs": "Programs",
+        "allFiles": "All Files",
+        "notFound": "Windows cannot find '{{name}}'. Make sure you typed the name correctly, and then try again. To search for a file, click the Start button, and then click Search."
     }
 }

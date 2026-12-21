@@ -31,4 +31,6 @@ export const SPECIAL_PATHS = {
 export interface ExplorerLaunchArgs {
   /** Emplacement affiché à l'ouverture ; « Poste de travail » par défaut. */
   location?: Location;
+  /** Ouvre le volet « Dossiers » (commande « Explorer »). */
+  showTree?: boolean;
 }

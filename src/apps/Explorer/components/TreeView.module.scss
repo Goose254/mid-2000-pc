@@ -1,0 +1,58 @@
+.tree {
+  min-width: max-content;
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: 4px 2px;
+  font-size: 11px;
+  outline: none;
+  user-select: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  height: 18px;
+  padding-right: 6px;
+  white-space: nowrap;
+  cursor: default;
+
+  img {
+    width: 16px;
+    height: 16px;
+    margin-right: 3px;
+    flex-shrink: 0;
+  }
+
+  &[aria-selected='true'] .label {
+    background: #ece9d8;
+  }
+}
+
+.tree:focus .row[aria-selected='true'] .label {
+  background: #316ac5;
+  color: #fff;
+}
+
+.label {
+  padding: 1px 3px;
+}
+
+.toggle,
+.spacer {
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.toggle {
+  padding: 0;
+  border: 1px solid #7898b5;
+  border-radius: 1px;
+  background: linear-gradient(135deg, #fff, #d6d2c6);
+  color: #000;
+  font: 9px/6px Tahoma, 'Segoe UI', Verdana, sans-serif;
+  text-align: center;
+  cursor: default;
+}

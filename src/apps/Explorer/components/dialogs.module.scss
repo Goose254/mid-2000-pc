@@ -1,200 +1,65 @@
-// Boîtes de dialogue de l'Explorateur (rendu dans le corps de Dialog, fond
-// Luna #ece9d8). Largeur fixe façon XP.
+// Boîtes de dialogue de l'Explorateur, dans le corps de `Dialog`.
 
-.dialogRoot {
-  width: 300px;
-  padding: 12px;
-  font-size: 11px;
-  color: #000;
-  box-sizing: border-box;
+.sheet {
+  width: 370px;
+  margin: -6px -4px -2px;
 }
 
-.wide {
-  width: 340px;
-}
-
-/* --- Propriétés --- */
-.propHeader {
+.panel {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   gap: 10px;
-  padding-bottom: 8px;
-}
-
-.propHeader img {
-  width: 32px;
-  height: 32px;
-}
-
-.propName {
-  flex: 1;
-  min-width: 0;
-  font-weight: normal;
-  word-break: break-word;
-}
-
-.sep {
-  height: 0;
-  border: 0;
-  border-top: 1px solid #aca899;
-  border-bottom: 1px solid #ffffff;
-  margin: 6px 0;
-}
-
-.propRow {
-  display: flex;
-  align-items: baseline;
-  padding: 2px 0;
-}
-
-.propLabel {
-  width: 96px;
-  flex-shrink: 0;
-  color: #000;
-}
-
-.propValue {
-  flex: 1;
-  min-width: 0;
-  word-break: break-word;
-}
-
-/* --- Onglets (Propriétés / Options des dossiers) --- */
-.tabsRow {
-  display: flex;
-  padding-left: 3px;
-  margin-bottom: -1px;
-  position: relative;
-  z-index: 1;
-}
-
-.tab {
-  padding: 3px 10px;
-  border: 1px solid #aca899;
-  border-bottom: none;
-  border-radius: 3px 3px 0 0;
-  background: #dedbcc;
-  margin-right: 2px;
-  color: #333;
-  cursor: default;
-}
-
-.tabActive {
-  background: #ece9d8;
-  padding-bottom: 4px;
-  color: #000;
-}
-
-.tabPanel {
-  border: 1px solid #aca899;
-  border-radius: 0 3px 3px 3px;
-  padding: 12px;
-  background: #ece9d8;
-}
-
-/* --- Options des dossiers / radios --- */
-.optionGroup {
-  border: 1px solid #aca899;
-  border-radius: 3px;
-  padding: 8px 12px 10px;
-  margin-top: 10px;
-  position: relative;
-}
-
-.optionGroup > legend {
-  padding: 0 4px;
-  color: #000;
-}
-
-.radioRow {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-  padding: 3px 0;
-  cursor: default;
-}
-
-.radioRow input {
-  margin: 1px 0 0;
-}
-
-.subRadios {
-  margin-left: 20px;
-}
-
-.optionHint {
-  color: #333;
-  margin: 2px 0 0 22px;
-}
-
-.resetRight {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 12px;
-}
-
-/* --- Propriétés : attributs / ligne « s'ouvre avec » --- */
-.attrRow {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: 4px;
-}
-
-.checkRow {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.opensWith {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.opensWith img {
-  width: 16px;
-  height: 16px;
-}
-
-.opensWith .grow {
-  flex: 1;
-}
-
-/* --- Visionneuse texte (Bloc-notes) --- */
-.viewerBody {
-  padding: 0;
-  width: 420px;
-}
-
-.viewerTextarea {
   width: 100%;
-  height: 240px;
+  min-height: 300px;
   box-sizing: border-box;
-  resize: none;
-  font-family: 'Lucida Console', 'Courier New', monospace;
-  font-size: 12px;
-  line-height: 15px;
-  border: 1px solid #7f9db9;
-  padding: 3px 4px;
-  background: #fff;
-  color: #000;
-  outline: none;
+  padding: 12px;
+  background: linear-gradient(180deg, #fcfcfe, #f4f3ee);
+
+  > button {
+    align-self: flex-end;
+  }
 }
 
-/* --- Boutons --- */
-.buttonsRow {
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 12px 12px;
+  border: 1px solid #d0d0bf;
+  border-radius: 4px;
+
+  legend {
+    padding: 0 4px;
+    color: #0046d5;
+  }
+}
+
+.optionList {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #7f9db9;
+  background: #fff;
+}
+
+.about {
+  width: 320px;
+  line-height: 1.5;
+
+  p {
+    margin: 12px 0 0;
+  }
+}
+
+.buttons {
   display: flex;
   justify-content: flex-end;
   gap: 6px;
-  margin-top: 12px;
-}
-
-.dialogButton {
-  min-width: 73px !important;
-}
-
-.aboutText {
-  line-height: 1.5;
+  margin-top: 10px;
 }

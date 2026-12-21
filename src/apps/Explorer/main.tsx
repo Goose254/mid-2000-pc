@@ -32,7 +32,7 @@ export const ExplorerApp: AppImplementation<ComponentProps<typeof ExplorerMainWi
       windowId,
       pid,
       initialLocation.kind === 'computer' ? name : locationTitle(initialLocation),
-      <ExplorerMainWindow windowId={windowId} initialLocation={initialLocation} />,
+      <ExplorerMainWindow windowId={windowId} initialLocation={initialLocation} initialShowTree={args?.showTree ?? false} />,
       <img src={locationIcon(initialLocation)} alt="" />,
       { size: defaultWindowSize },
     );

@@ -2,53 +2,57 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './chrome.module.scss';
 
-import { useExplorer } from '../useExplorer';
+import { getAppById } from '@/apps/registry';
+import { useAppsStore } from '@/common/stores/appsStore';
+import AddRemoveIcon from '@/assets/windows-icons/appwiz.cpl_14_1503.png';
+import ChangeSettingsIcon from '@/assets/windows-icons/desk.cpl_14_40-6.png';
+import SystemInfoIcon from '@/assets/windows-icons/sysdm.cpl_14_9-9.png';
+
 import {
   COMPUTER,
   ControlPanelIcon,
   FolderIcon,
-  MyComputerIcon,
-  MyDocumentsIcon,
-  NetworkPlacesIcon,
-  OpenFolderIcon,
-  RecycleIcon,
-  SPECIAL_PATHS,
-  folderDisplayName,
   folderLocation,
+  folderTypeLabel,
   formatDateTime,
   formatDiskSize,
   isMusicFolder,
   isPictureFolder,
+  Location,
   locationIcon,
-  parentLocation,
+  locationTitle,
+  MyDocumentsIcon,
+  NetworkPlacesIcon,
+  OpenFolderIcon,
+  RecycleIcon,
+  sameLocation,
+  SharedFolderIcon,
+  SPECIAL_PATHS,
 } from '../model';
-import { VIRTUAL_DRIVES } from '../model';
-import { ExplorerItem } from '../items';
-
-import SystemInfoIcon from '@/assets/windows-icons/sysdm.cpl_14_9-9.png';
-import AddRemoveIcon from '@/assets/windows-icons/appwiz.cpl_14_1503.png';
-import ChangeSettingsIcon from '@/assets/windows-icons/desk.cpl_14_40-6.png';
+import { useExplorer } from '../useExplorer';
 
 interface Task {
   label: string;
   icon: string;
+  /** Absent : tâche sans équivalent ici, grisée. */
   onClick?: () => void;
 }
 
 /** Section repliable du volet des tâches. */
 const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => {
-  const [open, setOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(true);
   return (
     <section className={styles.taskSection}>
-      <header className={styles.taskSectionHeader} onClick={() => setOpen((o) => !o)}>
+      <button
+        type="button"
+        className={styles.taskSectionHeader}
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen(!isOpen)}
+      >
         <span>{title}</span>
-        <button
-          type="button"
-          className={`${styles.collapseButton} ${open ? '' : styles.collapsed}`}
-          aria-label={open ? 'Réduire' : 'Développer'}
-        />
-      </header>
-      {open && <div className={styles.taskSectionBody}>{children}</div>}
+        <span className={`${styles.collapseButton} ${isOpen ? '' : styles.collapsed}`} />
+      </button>
+      {isOpen && children}
     </section>
   );
 };
@@ -57,8 +61,8 @@ const TaskList: React.FC<{ tasks: Task[] }> = ({ tasks }) => (
   <ul className={styles.taskList}>
     {tasks.map((task) => (
       <li key={task.label}>
-        <button type="button" className={styles.taskButton} onClick={task.onClick}>
-          <img src={task.icon} alt="" aria-hidden />
+        <button type="button" className={styles.taskButton} disabled={!task.onClick} onClick={task.onClick}>
+          <img src={task.icon} alt="" />
           <span>{task.label}</span>
         </button>
       </li>
@@ -66,198 +70,161 @@ const TaskList: React.FC<{ tasks: Task[] }> = ({ tasks }) => (
   </ul>
 );
 
-/** Volet des tâches contextuel (bleu) : 3 sections repliables. */
+/** Lance une application du registre ; `undefined` si elle n'existe pas. */
+const launcher = (appId: string): (() => void) | undefined =>
+  getAppById(appId) && (() => void useAppsStore.getState().launchApp(appId));
+
+/** Volet bleu des tâches : actions selon la sélection, autres emplacements, détails. */
 export const TaskPane: React.FC = () => {
+  const { t } = useTranslation('Explorer');
+  const { t: tCommon } = useTranslation();
   const { t: tTrash } = useTranslation('common', { keyPrefix: 'explorer.recycleBin' });
   const explorer = useExplorer();
-  const {
-    state,
-    selectedItems,
-    currentFolderPath,
-    navigate,
-    createFolder,
-    beginRename,
-    deleteSelection,
-    copy,
-    cut,
-    restoreFromTrash,
-    emptyTrash,
-  } = explorer;
+  const { state, selectedItems, navigate, setDialog } = explorer;
+  const { location } = state;
 
-  const loc = state.location;
-  const sel = selectedItems;
-  const single = sel.length === 1 ? sel[0] : null;
-  const multiple = sel.length > 1;
+  const single = selectedItems.length === 1 ? selectedItems[0] : null;
+  const isMultiple = selectedItems.length > 1;
 
-  // -- Section 1 : tâches contextuelles -------------------------------------
-  const noop = () => {};
-
-  let tasksTitle = 'Gestion des fichiers';
-  let tasks: Task[] = [];
-
-  if (loc.kind === 'computer') {
-    tasksTitle = 'Gestion du système';
-    tasks = [
-      { label: 'Afficher les informations système', icon: SystemInfoIcon, onClick: noop },
-      { label: 'Ajouter ou supprimer des programmes', icon: AddRemoveIcon, onClick: noop },
-      { label: 'Modifier un paramètre', icon: ChangeSettingsIcon, onClick: noop },
-    ];
-  } else if (loc.kind === 'folder') {
-    const isImg = isPictureFolder(loc.path);
-    if (multiple) {
-      tasks = [
-        { label: 'Copier les éléments sélectionnés', icon: FolderIcon, onClick: copy },
-        { label: 'Déplacer les éléments sélectionnés', icon: OpenFolderIcon, onClick: cut },
-        { label: 'Supprimer les éléments sélectionnés', icon: RecycleIcon, onClick: deleteSelection },
-      ];
-    } else if (single) {
-      const noun = single.kind === 'folder' ? 'ce dossier' : 'ce fichier';
-      tasks = [
-        { label: `Renommer ${noun}`, icon: single.icon, onClick: () => beginRename(single.key) },
-        { label: `Déplacer ${noun}`, icon: OpenFolderIcon, onClick: cut },
-        { label: `Copier ${noun}`, icon: FolderIcon, onClick: copy },
-        { label: `Publier ${noun} sur le Web`, icon: NetworkPlacesIcon, onClick: noop },
-        {
-          label:
-            single.kind === 'folder'
-              ? 'Envoyer les fichiers de ce dossier par courrier électronique'
-              : 'Envoyer ce fichier par courrier électronique',
-          icon: NetworkPlacesIcon,
-          onClick: noop,
-        },
-        { label: `Supprimer ${noun}`, icon: RecycleIcon, onClick: deleteSelection },
-      ];
-    } else if (isImg) {
-      tasksTitle = 'Gestion des images';
-      tasks = [
-        { label: 'Afficher un diaporama', icon: MyDocumentsIcon, onClick: noop },
-        { label: 'Commander des photos via internet', icon: NetworkPlacesIcon, onClick: noop },
-        { label: 'Imprimer les images', icon: ChangeSettingsIcon, onClick: noop },
-        { label: 'Créer un nouveau dossier', icon: FolderIcon, onClick: createFolder },
-      ];
-    } else {
-      tasks = [
-        { label: 'Créer un nouveau dossier', icon: FolderIcon, onClick: createFolder },
-        { label: 'Publier ce dossier sur le Web', icon: NetworkPlacesIcon, onClick: noop },
-        { label: 'Partager ce dossier', icon: OpenFolderIcon, onClick: noop },
-      ];
-    }
-  } else {
-    // Corbeille : la vider, ou restaurer la sélection (tout, sans sélection).
-    tasksTitle = tTrash('tasksTitle');
-    tasks = [
-      { label: tTrash('empty'), icon: RecycleIcon, onClick: emptyTrash },
-      multiple
-        ? { label: tTrash('restoreSelected'), icon: RecycleIcon, onClick: () => restoreFromTrash('selection') }
+  const tasks = (): { title: string; list: Task[] } => {
+    if (location.kind === 'trash') {
+      const restore: Task = isMultiple
+        ? { label: tTrash('restoreSelected'), icon: RecycleIcon, onClick: () => explorer.restoreFromTrash('selection') }
         : single
-          ? { label: tTrash('restoreThis'), icon: single.icon, onClick: () => restoreFromTrash('selection') }
-          : { label: tTrash('restoreAll'), icon: RecycleIcon, onClick: () => restoreFromTrash('all') },
-    ];
-  }
-
-  // -- Section 2 : autres emplacements --------------------------------------
-  const otherPlaces: Task[] = [];
-  if (loc.kind === 'computer') {
-    otherPlaces.push(
-      { label: 'Favoris réseau', icon: NetworkPlacesIcon, onClick: noop },
-      { label: 'Mes documents', icon: MyDocumentsIcon, onClick: () => navigate(folderLocation(SPECIAL_PATHS.myDocuments)) },
-      { label: 'Documents partagés', icon: FolderIcon, onClick: noop },
-      { label: 'Panneau de configuration', icon: ControlPanelIcon, onClick: noop },
-    );
-  } else if (loc.kind === 'folder') {
-    const parent = parentLocation(loc);
-    if (parent && parent.kind === 'folder') {
-      otherPlaces.push({
-        label: folderDisplayName(parent.path),
-        icon: locationIcon(parent),
-        onClick: () => navigate(parent),
-      });
+          ? { label: tTrash('restoreThis'), icon: RecycleIcon, onClick: () => explorer.restoreFromTrash('selection') }
+          : { label: tTrash('restoreAll'), icon: RecycleIcon, onClick: () => explorer.restoreFromTrash('all') };
+      const isEmpty = explorer.trashCount === 0;
+      return {
+        title: tTrash('tasksTitle'),
+        list: [
+          { label: tTrash('empty'), icon: RecycleIcon, onClick: isEmpty ? undefined : explorer.emptyTrash },
+          { ...restore, onClick: isEmpty ? undefined : restore.onClick },
+        ],
+      };
     }
-    otherPlaces.push(
-      { label: 'Mes documents', icon: MyDocumentsIcon, onClick: () => navigate(folderLocation(SPECIAL_PATHS.myDocuments)) },
-      { label: 'Poste de travail', icon: MyComputerIcon, onClick: () => navigate(COMPUTER) },
-      { label: 'Favoris réseau', icon: NetworkPlacesIcon, onClick: noop },
-    );
-  } else {
-    otherPlaces.push(
-      { label: 'Poste de travail', icon: MyComputerIcon, onClick: () => navigate(COMPUTER) },
-      { label: 'Mes documents', icon: MyDocumentsIcon, onClick: () => navigate(folderLocation(SPECIAL_PATHS.myDocuments)) },
-    );
-  }
+    if (location.kind === 'computer') {
+      return {
+        title: t('task.system'),
+        list: [
+          { label: t('task.systemInfo'), icon: SystemInfoIcon, onClick: launcher('sysdm.cpl') },
+          { label: t('task.addRemove'), icon: AddRemoveIcon, onClick: launcher('appwiz.cpl') },
+          { label: t('task.changeSetting'), icon: ChangeSettingsIcon, onClick: launcher('control.exe') },
+        ],
+      };
+    }
 
+    const isPictures = isPictureFolder(location.path);
+    const title = t(isPictures ? 'task.pictures' : isMusicFolder(location.path) ? 'task.music' : 'task.files');
+    if (selectedItems.length > 0) {
+      const target = isMultiple ? 'items' : single?.kind === 'folder' ? 'folder' : 'file';
+      const isEditable = selectedItems.every((item) => item.editable);
+      return {
+        title,
+        list: [
+          ...(single
+            ? [{
+                label: t(`task.rename.${target}`),
+                icon: single.icon,
+                onClick: isEditable ? () => explorer.beginRename(single.key) : undefined,
+              }]
+            : []),
+          {
+            label: t(`task.move.${target}`),
+            icon: OpenFolderIcon,
+            onClick: isEditable ? () => setDialog({ kind: 'transfer', op: 'move' }) : undefined,
+          },
+          { label: t(`task.copy.${target}`), icon: FolderIcon, onClick: () => setDialog({ kind: 'transfer', op: 'copy' }) },
+          { label: t(`task.publish.${target}`), icon: NetworkPlacesIcon },
+          { label: t(`task.delete.${target}`), icon: RecycleIcon, onClick: isEditable ? () => explorer.deleteSelection() : undefined },
+        ],
+      };
+    }
+    return {
+      title,
+      list: [
+        { label: t('task.newFolder'), icon: FolderIcon, onClick: () => explorer.create('folder') },
+        { label: t('task.publish.folder'), icon: NetworkPlacesIcon },
+        { label: t('task.share'), icon: SharedFolderIcon },
+      ],
+    };
+  };
+
+  // Le dossier parent, puis les emplacements habituels, sans celui où on est.
+  const places: Location[] = [];
+  const addPlace = (place: Location | null) => {
+    if (place && ![...places, location].some((known) => sameLocation(known, place))) places.push(place);
+  };
+  addPlace(explorer.parent);
+  addPlace(folderLocation(SPECIAL_PATHS.desktop));
+  addPlace(folderLocation(SPECIAL_PATHS.myDocuments));
+  addPlace(folderLocation(SPECIAL_PATHS.sharedDocuments));
+  addPlace(COMPUTER);
+  const otherPlaces: Task[] = places.map((place) => ({
+    label: locationTitle(place),
+    icon: place.kind === 'folder' && place.path === SPECIAL_PATHS.myDocuments ? MyDocumentsIcon : locationIcon(place),
+    onClick: () => navigate(place),
+  }));
+  if (location.kind === 'computer') {
+    otherPlaces.push({ label: tCommon('apps.controlPanel'), icon: ControlPanelIcon, onClick: launcher('control.exe') });
+  }
+  otherPlaces.push({ label: t('task.network'), icon: NetworkPlacesIcon });
+
+  const { title, list } = tasks();
   return (
     <div className={styles.taskPane}>
-      {tasks.length > 0 && (
-        <Section title={tasksTitle}>
-          <TaskList tasks={tasks} />
-        </Section>
-      )}
-      <Section title="Autres emplacements">
+      <Section title={title}>
+        <TaskList tasks={list} />
+      </Section>
+      <Section title={t('task.otherPlaces')}>
         <TaskList tasks={otherPlaces} />
       </Section>
-      <Section title="Détails">
-        <DetailsBlock single={single} multiple={multiple} count={sel.length} currentFolderPath={currentFolderPath} />
+      <Section title={t('task.details')}>
+        <Details />
       </Section>
     </div>
   );
 };
 
-/** Bloc « Détails » : métadonnées de l'élément sélectionné ou de l'emplacement. */
-const DetailsBlock: React.FC<{
-  single: ExplorerItem | null;
-  multiple: boolean;
-  count: number;
-  currentFolderPath: string | null;
-}> = ({ single, multiple, count, currentFolderPath }) => {
-  if (multiple) {
-    return (
-      <div className={styles.detailsBlock}>
-        <div className={styles.detailsTitle}>{count} éléments sélectionnés</div>
-      </div>
-    );
-  }
-  if (single) {
-    if (single.kind === 'drive') {
-      const drive = VIRTUAL_DRIVES.find((d) => `drive:${d.id}` === single.key);
-      return (
-        <div className={styles.detailsBlock}>
-          <div className={styles.detailsTitle}>{single.name}</div>
-          <div className={styles.detailsText}>{single.typeLabel}</div>
-          {drive?.totalBytes && drive.freeBytes !== undefined && (
-            <>
-              <div className={styles.detailsText}>Système de fichiers : NTFS</div>
-              <div className={styles.detailsText}>Espace libre : {formatDiskSize(drive.freeBytes)}</div>
-              <div className={styles.detailsText}>Taille totale : {formatDiskSize(drive.totalBytes)}</div>
-            </>
-          )}
-        </div>
+/** Bloc « Détails » : l'élément sélectionné, ou l'emplacement courant. */
+const Details: React.FC = () => {
+  const { t } = useTranslation('Explorer');
+  const { state, selectedItems } = useExplorer();
+  const { location } = state;
+  const item = selectedItems.length === 1 ? selectedItems[0] : null;
+
+  let title = locationTitle(location);
+  let lines = [location.kind === 'folder' ? folderTypeLabel(location.path) : t('type.system')];
+
+  if (selectedItems.length > 1) {
+    const bytes = selectedItems.reduce((sum, selected) => sum + selected.size, 0);
+    title = t('status.selected', { count: selectedItems.length });
+    lines = bytes > 0 ? [t('details.totalSize', { value: formatDiskSize(bytes) })] : [];
+  } else if (item) {
+    title = item.label;
+    lines = [item.typeLabel];
+    if (item.freeBytes !== undefined && item.totalBytes !== undefined) {
+      lines.push(
+        t('details.fileSystem', { value: 'NTFS' }),
+        t('details.free', { value: formatDiskSize(item.freeBytes) }),
+        t('details.total', { value: formatDiskSize(item.totalBytes) })
       );
     }
-    return (
-      <div className={styles.detailsBlock}>
-        <div className={styles.detailsTitle}>{single.name}</div>
-        <div className={styles.detailsText}>{single.typeLabel}</div>
-        {single.kind === 'file' && single.sizeText && (
-          <div className={styles.detailsText}>Taille : {single.sizeText}</div>
-        )}
-        {single.modifiedAt > 0 && (
-          <div className={styles.detailsText}>Modifié le : {formatDateTime(single.modifiedAt)}</div>
-        )}
-      </div>
-    );
+    if (item.origin !== undefined) lines.push(t('details.origin', { value: item.origin }));
+    if (item.modifiedAt > 0) {
+      const key = location.kind === 'trash' ? 'details.deleted' : 'details.modified';
+      lines.push(t(key, { value: formatDateTime(item.modifiedAt) }));
+    }
+    if (item.kind === 'file') lines.push(t('details.size', { value: formatDiskSize(item.size) }));
   }
-  if (currentFolderPath) {
-    return (
-      <div className={styles.detailsBlock}>
-        <div className={styles.detailsTitle}>{folderDisplayName(currentFolderPath)}</div>
-        <div className={styles.detailsText}>{isMusicFolder(currentFolderPath) ? 'Dossier de musique' : 'Dossier de fichiers'}</div>
-      </div>
-    );
-  }
+
   return (
     <div className={styles.detailsBlock}>
-      <div className={styles.detailsTitle}>Poste de travail</div>
-      <div className={styles.detailsText}>Dossier système</div>
+      <div className={styles.detailsTitle}>{title}</div>
+      {lines.map((line) => (
+        <div key={line} className={styles.detailsText}>
+          {line}
+        </div>
+      ))}
     </div>
   );
 };

@@ -2,9 +2,21 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './Desktop.module.scss';
 
+import type { ExplorerItem } from '@/apps/Explorer/items';
 import { openPath } from '@/apps/openPath';
-import { getBaseName, useFsStore } from '@/common/fs';
-import { createEntry, fsErrorMessage, pasteFiles, renameEntry, trashQuestion } from '@/common/fs/operations';
+import { useFsStore } from '@/common/fs';
+import {
+  createEntry,
+  createShortcuts,
+  deleteQuestion,
+  fsErrorMessage,
+  pasteFiles,
+  renameEntry,
+  requestDeletion,
+  transferFiles,
+} from '@/common/fs/operations';
+import { useUndoStore } from '@/common/fs/undoStore';
+import { findDropTarget, useFileDragStore } from '@/common/stores/fileDragStore';
 import { isCutPath, useFileClipboardStore } from '@/common/stores/fileClipboardStore';
 import { readStored, writeStored } from '@/common/utils/storage';
 import { DesktopIcon } from '@/components/atoms/DesktopIcon/DesktopIcon';
@@ -12,6 +24,7 @@ import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
+import { PropertiesDialog } from '@/components/organisms/PropertiesDialog/PropertiesDialog';
 import { DesktopContextMenu, DesktopSortKey } from './DesktopContextMenu';
 import {
   arrangeInOrder,
@@ -81,6 +94,7 @@ export const DesktopIcons: React.FC = () => {
   const [marquee, setMarquee] = useState<Rect | null>(null);
   const [menu, setMenu] = useState<{ x: number; y: number; item: DesktopItem | null } | null>(null);
   const [message, setMessage] = useState<Message | null>(null);
+  const [properties, setProperties] = useState<ExplorerItem | 'recycleBin' | null>(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   const bounds = useMemo(() => getGridBounds(size.width, size.height), [size]);
@@ -133,27 +147,20 @@ export const DesktopIcons: React.FC = () => {
     setSelection([]);
     if (item.path === null) {
       item.launch?.();
-    } else if (openPath(item.path) === 'noProgram') {
-      setMessage({ title: item.label, text: t('files.noProgram', { name: item.label }), icon: 'error' });
+      return;
+    }
+    const result = openPath(item.path);
+    if (result !== 'opened') {
+      setMessage({ title: item.label, text: t(`files.${result}`, { name: item.label }), icon: 'error' });
     }
   };
 
-  const sendToRecycleBin = (paths: string[]) => {
-    if (paths.length === 0) return;
-    setMessage({
-      ...trashQuestion(paths.map(getBaseName)),
-      icon: 'warning',
-      onConfirm: () => {
-        paths.forEach((path) => useFsStore.getState().remove(path));
-        setSelection([]);
-      },
-    });
-  };
+  const deleteFiles = (paths: string[], permanently = false) =>
+    requestDeletion(paths, permanently, setMessage, () => setSelection([]));
 
   const emptyRecycleBin = () =>
     setMessage({
-      title: t('explorer.recycleBin.confirmDeleteMultipleTitle'),
-      text: t('explorer.recycleBin.confirmEmpty'),
+      ...deleteQuestion(useFsStore.getState().trash.map((item) => item.node.name), true),
       icon: 'warning',
       onConfirm: useFsStore.getState().emptyTrash,
     });
@@ -162,9 +169,17 @@ export const DesktopIcons: React.FC = () => {
     if (selectedPaths.length > 0) useFileClipboardStore.getState().setClipboard({ paths: selectedPaths, op });
   };
 
-  const paste = () => {
-    const error = pasteFiles(DESKTOP_PATH);
+  const showPasteError = (error: string | null) => {
     if (error) setMessage({ title: t('files.pasteErrorTitle'), text: error, icon: 'error' });
+  };
+  const paste = () => showPasteError(pasteFiles(DESKTOP_PATH));
+
+  const undo = () => {
+    try {
+      useUndoStore.getState().undoLast();
+    } catch (error) {
+      setMessage({ title: t('files.undoErrorTitle'), text: fsErrorMessage(error), icon: 'error' });
+    }
   };
 
   const create = (kind: 'folder' | 'text', x: number, y: number) => {
@@ -179,8 +194,10 @@ export const DesktopIcons: React.FC = () => {
     setRenamingId(null);
     areaRef.current?.focus();
     const item = items.find((candidate) => candidate.id === id);
-    const name = input.trim();
-    if (!item?.path || name === '' || name === item.label) return;
+    const typed = input.trim();
+    if (!item?.path || typed === '' || typed === item.label) return;
+    // L'extension masquée n'est pas perdue.
+    const name = typed + item.name.slice(item.label.length);
     try {
       const renamedId = fileIconId(renameEntry(item.path, name));
       setPositions(({ [id]: cell, ...others }) => ({ ...others, [renamedId]: cell }));
@@ -232,6 +249,7 @@ export const DesktopIcons: React.FC = () => {
     const start = { x: event.clientX - origin.left, y: event.clientY - origin.top };
     let moved = false;
     let offset = { dx: 0, dy: 0 };
+    const files = items.filter((item) => dragged.includes(item.id)).flatMap((item) => item.path ?? []);
     area.setPointerCapture(event.pointerId);
 
     const handleMove = (move: PointerEvent) => {
@@ -243,6 +261,15 @@ export const DesktopIcons: React.FC = () => {
       if (id) {
         offset = { dx: x - start.x, dy: y - start.y };
         setDrag(offset);
+        // Au-dessus d'une fenêtre, les icônes du bureau sont cachées : une
+        // icône translucide prend le relais.
+        const isOverWindow = document.elementFromPoint(move.clientX, move.clientY)?.closest('[data-window-id]');
+        const icon = items.find((item) => item.id === id)?.icon ?? '';
+        useFileDragStore.getState().setDrag(
+          isOverWindow && files.length > 0
+            ? { icon, count: files.length, x: move.clientX, y: move.clientY, isCopy: move.ctrlKey }
+            : null
+        );
         return;
       }
       const rect = {
@@ -271,6 +298,7 @@ export const DesktopIcons: React.FC = () => {
       area.removeEventListener('pointercancel', handleEnd);
       setDrag(null);
       setMarquee(null);
+      useFileDragStore.getState().setDrag(null);
       if (!id) return;
       if (!moved) {
         select([id]);
@@ -278,14 +306,18 @@ export const DesktopIcons: React.FC = () => {
       }
       if (end.type === 'pointercancel') return;
 
-      const dropCell = cellAt(start.x + offset.dx, start.y + offset.dy, bounds);
-      const bin = layout[RECYCLE_BIN_ID];
-      const isOverBin = bin && bin.col === dropCell.col && bin.row === dropCell.row;
-      const files = items.filter((item) => dragged.includes(item.id)).flatMap((item) => item.path ?? []);
-      if (isOverBin && !dragged.includes(RECYCLE_BIN_ID) && files.length > 0) {
-        sendToRecycleBin(files);
+      const target = findDropTarget(end.clientX, end.clientY);
+      const isOnDesktop = target?.kind === 'folder' && target.path === DESKTOP_PATH;
+      if (files.length > 0 && target?.kind === 'trash') {
+        deleteFiles(files);
         return;
       }
+      if (files.length > 0 && target && !isOnDesktop) {
+        if (target.kind === 'folder') showPasteError(transferFiles(files, target.path, end.ctrlKey ? 'copy' : 'move'));
+        return;
+      }
+      // Une fenêtre qui n'accepte pas de fichiers : les icônes ne bougent pas.
+      if (!target) return;
       const delta = { col: Math.round(offset.dx / CELL_WIDTH), row: Math.round(offset.dy / CELL_HEIGHT) };
       setPositions((current) => ({ ...current, ...moveIcons(layout, dragged, delta, bounds) }));
     };
@@ -333,6 +365,7 @@ export const DesktopIcons: React.FC = () => {
         c: () => setClipboard('copy'),
         x: () => setClipboard('cut'),
         v: paste,
+        z: undo,
       }[letter];
       if (!action) return;
       event.preventDefault();
@@ -347,7 +380,7 @@ export const DesktopIcons: React.FC = () => {
     } else if (key === 'Enter') {
       selectedItems.forEach(open);
     } else if (key === 'Delete') {
-      sendToRecycleBin(selectedPaths);
+      deleteFiles(selectedPaths, event.shiftKey);
     } else if (key === 'F2') {
       event.preventDefault();
       if (selectedItems.length === 1 && selectedItems[0].path !== null) setRenamingId(selectedItems[0].id);
@@ -367,6 +400,8 @@ export const DesktopIcons: React.FC = () => {
 
   const menuPosition = menu ? { x: menu.x, y: menu.y, onClose: () => setMenu(null) } : null;
 
+  const menuTarget = menu?.item?.id === RECYCLE_BIN_ID ? 'recycleBin' : menu?.item?.file ?? null;
+
   return (
     <>
       <div
@@ -376,6 +411,7 @@ export const DesktopIcons: React.FC = () => {
         aria-multiselectable="true"
         tabIndex={0}
         className={styles.icons}
+        data-drop-path={DESKTOP_PATH}
         onPointerDown={handlePointerDown}
         onDoubleClick={handleDoubleClick}
         onContextMenu={handleContextMenu}
@@ -396,7 +432,9 @@ export const DesktopIcons: React.FC = () => {
                 shortcut={item.shortcut}
                 selected={isSelected}
                 dragging={drag !== null && isSelected}
-                cut={isCutPath(clipboard, item.path)}
+                cut={item.hidden || isCutPath(clipboard, item.path)}
+                data-drop-path={item.dropPath}
+                data-drop-trash={item.id === RECYCLE_BIN_ID ? '' : undefined}
                 renaming={renamingId === item.id}
                 onRename={rename}
                 onRenameCancel={() => {
@@ -439,6 +477,8 @@ export const DesktopIcons: React.FC = () => {
           onToggleIcons={() => setSettings((current) => ({ ...current, showIcons: !current.showIcons }))}
           onRefresh={refresh}
           onPaste={paste}
+          onPasteShortcut={() => clipboard && showPasteError(createShortcuts(clipboard.paths, DESKTOP_PATH))}
+          onUndo={undo}
           onCreate={(kind) => create(kind, menu.x, menu.y)}
         />
       )}
@@ -465,18 +505,30 @@ export const DesktopIcons: React.FC = () => {
           />
           <MenuSeparator />
           <MenuItem
+            label={t('desktop.menu.createShortcut')}
+            disabled={selectedPaths.length === 0}
+            onClick={() => showPasteError(createShortcuts(selectedPaths, DESKTOP_PATH))}
+          />
+          <MenuItem
             label={t('desktop.menu.delete')}
             disabled={selectedPaths.length === 0}
-            onClick={() => sendToRecycleBin(selectedPaths)}
+            onClick={() => deleteFiles(selectedPaths)}
           />
           <MenuItem
             label={t('desktop.menu.rename')}
             disabled={menu.item.path === null}
             onClick={() => menu.item && setRenamingId(menu.item.id)}
           />
+          <MenuSeparator />
+          <MenuItem
+            label={t('desktop.contextMenu.properties')}
+            disabled={!menuTarget}
+            onClick={() => setProperties(menuTarget)}
+          />
         </ContextMenu>
       )}
 
+      {properties && <PropertiesDialog target={properties} onClose={() => setProperties(null)} />}
       {message && (
         <MessageBox
           title={message.title}

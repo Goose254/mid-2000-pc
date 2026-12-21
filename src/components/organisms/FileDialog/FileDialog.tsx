@@ -200,7 +200,7 @@ export const FileDialog: React.FC<FileDialogProps> = ({
                 onDoubleClick={() => activate(item)}
               >
                 <img src={item.kind === 'folder' && item.icons[16] === item.icons[48] ? FolderIcon : item.icons[16]} alt="" />
-                <span>{item.kind === 'folder' && item.path ? folderDisplayName(item.path) : item.name}</span>
+                <span>{item.label}</span>
               </button>
             ))}
           </div>

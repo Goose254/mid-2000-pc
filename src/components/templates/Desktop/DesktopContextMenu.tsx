@@ -1,5 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { useUndoStore } from '@/common/fs/undoStore';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
@@ -21,6 +22,8 @@ interface DesktopContextMenuProps {
   onToggleIcons: () => void;
   onRefresh: () => void;
   onPaste: () => void;
+  onPasteShortcut: () => void;
+  onUndo: () => void;
   onCreate: (kind: 'folder' | 'text') => void;
 }
 
@@ -37,9 +40,13 @@ export const DesktopContextMenu: React.FC<DesktopContextMenuProps> = ({
   onToggleIcons,
   onRefresh,
   onPaste,
+  onPasteShortcut,
+  onUndo,
   onCreate,
 }) => {
   const { t } = useTranslation('common', { keyPrefix: 'desktop.contextMenu' });
+  const { t: tExplorer } = useTranslation('Explorer');
+  const undoKind = useUndoStore((state) => state.entries[state.entries.length - 1]?.kind);
 
   return (
     <ContextMenu x={x} y={y} onClose={onClose}>
@@ -67,7 +74,8 @@ export const DesktopContextMenu: React.FC<DesktopContextMenuProps> = ({
       <MenuItem label={t('refresh')} onClick={onRefresh} />
       <MenuSeparator />
       <MenuItem label={t('paste')} disabled={!canPaste} onClick={onPaste} />
-      <MenuItem label={t('pasteShortcut')} disabled />
+      <MenuItem label={t('pasteShortcut')} disabled={!canPaste} onClick={onPasteShortcut} />
+      {undoKind && <MenuItem label={tExplorer(`menu.edit.undoKind.${undoKind}`)} info="Ctrl+Z" onClick={onUndo} />}
       <MenuSeparator />
       <MenuItem label={t('new')}>
         <FloatingMenu>

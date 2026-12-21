@@ -1,0 +1,22 @@
+.picker {
+  width: 300px;
+
+  p {
+    margin: 0 0 10px;
+    line-height: 14px;
+  }
+}
+
+.tree {
+  height: 220px;
+  border: 1px solid #7f9db9;
+  background: #fff;
+  overflow: auto;
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 14px;
+}

@@ -6,6 +6,7 @@ import { useAppsStore } from '@/common/stores/appsStore';
 import { useOverlaysStore } from '@/common/stores/overlaysStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { WindowErrorBoundary } from '@/components/organisms/ErrorBoundary/WindowErrorBoundary';
+import { FileDragLayer } from '@/components/organisms/FileDrag/FileDragLayer';
 import { Taskbar } from '@/components/organisms/Taskbar/Taskbar';
 import { Window } from '@/components/organisms/Window/Window';
 import { WindowsShutdownOverlay } from '@/components/templates/WindowsShutdownOverlay/WindowsShutdownOverlay';
@@ -50,6 +51,7 @@ export const Desktop: React.FC = () => {
       ))}
 
       <Taskbar />
+      <FileDragLayer />
 
       {isShutdownOverlayVisible && <WindowsShutdownOverlay />}
     </div>

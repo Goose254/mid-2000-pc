@@ -18,16 +18,15 @@ import { ExplorerDialogs } from './ExplorerDialogs';
 
 /** Corps de l'Explorateur (une fois le contexte fourni). */
 const ExplorerShell: React.FC = () => {
-  const { state } = useExplorer();
+  const { state, options } = useExplorer();
   return (
     <div className={styles.explorer}>
       <MenuBar />
       <Toolbar />
       <AddressBar />
       <div className={styles.body}>
-        {state.showTree ? (
-          <FolderTree />
-        ) : (
+        {state.showTree && <FolderTree />}
+        {!state.showTree && options.commonTasks && (
           <OverlayScrollbarsComponent
             className={`overlayscrollbars-react ${styles.taskScroll}`}
             options={{ scrollbars: { autoHide: 'never', clickScroll: true } }}
@@ -48,11 +47,12 @@ const ExplorerShell: React.FC = () => {
 interface ExplorerMainWindowProps {
   windowId: string;
   initialLocation: Location;
+  initialShowTree: boolean;
 }
 
 /** Fenêtre principale de l'Explorateur, branchée sur le système de fichiers. */
-export const ExplorerMainWindow: React.FC<ExplorerMainWindowProps> = ({ windowId, initialLocation }) => (
-  <ExplorerProvider windowId={windowId} initialLocation={initialLocation}>
+export const ExplorerMainWindow: React.FC<ExplorerMainWindowProps> = (props) => (
+  <ExplorerProvider {...props}>
     <ExplorerShell />
   </ExplorerProvider>
 );

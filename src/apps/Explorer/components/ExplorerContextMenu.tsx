@@ -1,158 +1,122 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
+import { useAppsStore } from '@/common/stores/appsStore';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
+import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
 
+import type { ExplorerItem } from '../items';
+import type { ExplorerLaunchArgs } from '../locations';
 import { useExplorer } from '../useExplorer';
-import { VIEW_MODES } from '../model';
-import type { SortKey } from '../model';
+import { ArrangeMenu, NewMenu, SendToMenu, ViewModeItems } from './menus';
 
-const SORTS: { key: SortKey; label: string }[] = [
-  { key: 'name', label: 'Nom' },
-  { key: 'size', label: 'Taille' },
-  { key: 'type', label: 'Type' },
-  { key: 'modifiedAt', label: 'Modifié le' },
-];
-
-/** Menu contextuel (clic droit) de l'Explorateur, dépendant de la cible. */
-export const ExplorerContextMenu: React.FC = () => {
+/** Élément de la Corbeille : on le restaure, on ne l'ouvre pas. */
+const TrashItemMenu: React.FC<{ item: ExplorerItem }> = ({ item }) => {
+  const { t } = useTranslation('Explorer');
   const { t: tTrash } = useTranslation('common', { keyPrefix: 'explorer.recycleBin' });
-  const explorer = useExplorer();
-  const {
-    contextMenu,
-    closeContextMenu,
-    open,
-    cut,
-    copy,
-    paste,
-    canPaste,
-    deleteSelection,
-    beginRename,
-    createFolder,
-    createTextFile,
-    refresh,
-    setView,
-    setSort,
-    openDialog,
-    state,
-    currentFolderPath,
-    trashCount,
-    restoreFromTrash,
-    emptyTrash,
-  } = explorer;
+  const { restoreFromTrash, deleteSelection, setDialog } = useExplorer();
+  return (
+    <>
+      <MenuItem label={tTrash('restore')} primary onClick={() => restoreFromTrash('selection')} />
+      <MenuSeparator />
+      <MenuItem label={t('menu.edit.cut')} disabled />
+      <MenuSeparator />
+      <MenuItem label={t('menu.file.delete')} onClick={() => deleteSelection()} />
+      <MenuSeparator />
+      <MenuItem label={t('menu.file.properties')} onClick={() => setDialog({ kind: 'properties', item })} />
+    </>
+  );
+};
 
-  if (!contextMenu) return null;
-  const target = contextMenu.target;
-  const inTrash = state.location.kind === 'trash';
-
-  let content: React.ReactNode;
-
-  if (target && inTrash) {
-    // Menu d'un élément de la Corbeille : on le restaure, on ne l'ouvre pas.
-    // (Le clic droit a déjà sélectionné l'élément ciblé.)
-    content = (
-      <>
-        <MenuItem label={tTrash('restore')} primary onClick={() => restoreFromTrash('selection')} />
-        <MenuSeparator />
-        <MenuItem label="Couper" disabled />
-        <MenuSeparator />
-        <MenuItem label="Supprimer" disabled />
-        <MenuSeparator />
-        <MenuItem label="Propriétés" onClick={() => openDialog({ kind: 'properties', item: target })} />
-      </>
-    );
-  } else if (target) {
-    // Menu d'un élément (fichier / dossier / lecteur)
-    const editable = target.editable;
-    const isDrive = target.kind === 'drive';
-    const copyable = !isDrive && target.path !== null;
-    content = (
-      <>
-        <MenuItem label="Ouvrir" primary onClick={() => open(target)} />
-        {target.kind !== 'file' && <MenuItem label="Explorer" onClick={() => open(target)} />}
-        {target.kind !== 'file' && <MenuItem label="Rechercher..." disabled />}
-        {target.kind === 'file' && <MenuItem label="Imprimer" disabled />}
-        <MenuSeparator />
-        {!isDrive && (
-          <>
-            <MenuItem label="Envoyer vers">
-              <FloatingMenu>
-                <MenuItem label="Bureau (créer un raccourci)" disabled />
-                <MenuItem label="Destinataire" disabled />
-                <MenuItem label="Dossier compressé" disabled />
-              </FloatingMenu>
-            </MenuItem>
-            <MenuSeparator />
-          </>
-        )}
-        <MenuItem label="Couper" disabled={!editable} onClick={cut} />
-        <MenuItem label="Copier" disabled={!copyable} onClick={copy} />
-        <MenuSeparator />
-        <MenuItem label="Créer un raccourci" disabled />
-        <MenuItem label="Supprimer" disabled={!editable} onClick={deleteSelection} />
-        <MenuItem label="Renommer" disabled={!editable} onClick={() => beginRename(target.key)} />
-        <MenuSeparator />
-        <MenuItem label="Propriétés" onClick={() => openDialog({ kind: 'properties', item: target })} />
-      </>
-    );
-  } else {
-    // Menu d'une zone vide
-    const inFolder = currentFolderPath !== null;
-    content = (
-      <>
-        <MenuItem label="Affichage">
-          <FloatingMenu>
-            {VIEW_MODES.map((v) => (
-              <MenuItem
-                key={v.mode}
-                label={v.label}
-                mark={state.viewMode === v.mode && 'bullet'}
-                onClick={() => setView(v.mode)}
-              />
-            ))}
-          </FloatingMenu>
-        </MenuItem>
-        <MenuItem label="Réorganiser les icônes par">
-          <FloatingMenu>
-            {SORTS.map((s) => (
-              <MenuItem
-                key={s.key}
-                label={s.label}
-                mark={state.sortKey === s.key && 'bullet'}
-                onClick={() => setSort(s.key)}
-              />
-            ))}
-          </FloatingMenu>
-        </MenuItem>
-        <MenuItem label="Actualiser" onClick={refresh} />
-        <MenuSeparator />
-        <MenuItem label="Coller" disabled={!canPaste} onClick={paste} />
-        <MenuItem label="Coller le raccourci" disabled />
-        <MenuSeparator />
-        <MenuItem label="Nouveau" disabled={!inFolder}>
-          <FloatingMenu>
-            <MenuItem label="Dossier" onClick={createFolder} />
-            <MenuItem label="Document texte" onClick={createTextFile} />
-          </FloatingMenu>
-        </MenuItem>
-        <MenuSeparator />
-        {inTrash && (
-          <>
-            <MenuItem label={tTrash('empty')} disabled={trashCount === 0} onClick={emptyTrash} />
-            <MenuSeparator />
-          </>
-        )}
-        <MenuItem label="Propriétés" onClick={() => openDialog({ kind: 'properties', item: null })} />
-      </>
-    );
-  }
+const ItemMenu: React.FC<{ item: ExplorerItem }> = ({ item }) => {
+  const { t } = useTranslation('Explorer');
+  const { openSelection, navigate, setClipboard, sendTo, deleteSelection, beginRename, setDialog, currentFolderPath } =
+    useExplorer();
+  const { navigateTo } = item;
+  const isDrive = item.kind === 'drive';
+  const args: ExplorerLaunchArgs = { location: navigateTo ?? undefined, showTree: true };
 
   return (
-    <ContextMenu x={contextMenu.x} y={contextMenu.y} onClose={closeContextMenu}>
-      {content}
+    <>
+      <MenuItem label={t('menu.file.open')} primary onClick={navigateTo ? () => navigate(navigateTo) : openSelection} />
+      {item.kind !== 'file' && (
+        <>
+          <MenuItem
+            label={t('menu.file.explore')}
+            disabled={!navigateTo}
+            onClick={() => void useAppsStore.getState().launchApp('explorer.exe', args)}
+          />
+          <MenuItem label={t('menu.file.search')} disabled />
+        </>
+      )}
+      <MenuSeparator />
+      {!isDrive && (
+        <>
+          <SendToMenu />
+          <MenuSeparator />
+        </>
+      )}
+      <MenuItem label={t('menu.edit.cut')} disabled={!item.editable} onClick={() => setClipboard('cut')} />
+      <MenuItem label={t('menu.edit.copy')} disabled={isDrive} onClick={() => setClipboard('copy')} />
+      <MenuSeparator />
+      <MenuItem
+        label={t('menu.file.shortcut')}
+        disabled={item.path === null || currentFolderPath === null}
+        onClick={() => sendTo('here')}
+      />
+      <MenuItem label={t('menu.file.delete')} disabled={!item.editable} onClick={() => deleteSelection()} />
+      <MenuItem label={t('menu.file.rename')} disabled={!item.editable} onClick={() => beginRename(item.key)} />
+      <MenuSeparator />
+      <MenuItem label={t('menu.file.properties')} onClick={() => setDialog({ kind: 'properties', item })} />
+    </>
+  );
+};
+
+const BackgroundMenu: React.FC = () => {
+  const { t } = useTranslation('Explorer');
+  const { t: tTrash } = useTranslation('common', { keyPrefix: 'explorer.recycleBin' });
+  const { state, clipboard, currentFolderPath, refresh, paste, pasteShortcut, undoKind, undo, trashCount, emptyTrash, setDialog } =
+    useExplorer();
+  const canPaste = clipboard !== null && currentFolderPath !== null;
+  return (
+    <>
+      <MenuItem label={t('menu.view.label')}>
+        <FloatingMenu>
+          <ViewModeItems />
+        </FloatingMenu>
+      </MenuItem>
+      <MenuSeparator />
+      <ArrangeMenu />
+      <MenuItem label={t('menu.view.refresh')} onClick={refresh} />
+      <MenuSeparator />
+      {state.location.kind === 'trash' ? (
+        <MenuItem label={tTrash('empty')} disabled={trashCount === 0} onClick={emptyTrash} />
+      ) : (
+        <>
+          <MenuItem label={t('menu.edit.paste')} disabled={!canPaste} onClick={paste} />
+          <MenuItem label={t('menu.edit.pasteShortcut')} disabled={!canPaste} onClick={pasteShortcut} />
+          {undoKind && <MenuItem label={t(`menu.edit.undoKind.${undoKind}`)} info="Ctrl+Z" onClick={undo} />}
+          <MenuSeparator />
+          <NewMenu />
+        </>
+      )}
+      <MenuSeparator />
+      <MenuItem label={t('menu.file.properties')} onClick={() => setDialog({ kind: 'properties', item: null })} />
+    </>
+  );
+};
+
+/** Menu contextuel (clic droit) de l'Explorateur, selon la cible. */
+export const ExplorerContextMenu: React.FC = () => {
+  const { contextMenu, setContextMenu, state } = useExplorer();
+  if (!contextMenu) return null;
+  const { x, y, target } = contextMenu;
+  return (
+    <ContextMenu x={x} y={y} onClose={() => setContextMenu(null)}>
+      {!target && <BackgroundMenu />}
+      {target && (state.location.kind === 'trash' ? <TrashItemMenu item={target} /> : <ItemMenu item={target} />)}
     </ContextMenu>
   );
 };

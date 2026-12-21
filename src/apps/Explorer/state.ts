@@ -4,152 +4,107 @@
  * Chaque fenêtre d'Explorateur possède SON état (l'app est multi-instances) :
  * on utilise donc un `useReducer` local (via un Context), et surtout PAS un
  * store Zustand global qui serait partagé entre toutes les fenêtres.
- *
- * Ce module est pur : il ne touche ni au FS, ni aux stores de fenêtres. Les
- * effets (lecture FS, ouverture de fichiers, mise à jour du titre de fenêtre)
- * sont déclenchés par les composants à partir de cet état.
  */
-import { COMPUTER, Location, SortDir, SortKey, ViewMode, sameLocation } from './model';
+import type { SortDir, SortKey } from './items';
+import { defaultViewMode, Location, sameLocation, ViewMode } from './model';
 
 export interface ExplorerState {
   /** Emplacement courant. */
   location: Location;
   /** Pile « Précédente » (le plus récent en fin). */
   back: Location[];
-  /** Pile « Suivante ». */
+  /** Pile « Suivante » (le plus proche en tête). */
   forward: Location[];
-  /** Mode d'affichage courant. */
   viewMode: ViewMode;
-  /** Volet gauche : arborescence (`true`) vs volet des tâches (`false`). */
+  /** Volet gauche : arborescence (`true`) ou volet des tâches (`false`). */
   showTree: boolean;
-  /** Barre d'état visible. */
   showStatusBar: boolean;
-  /** Clés des éléments sélectionnés (chemin FS, ou `drive:<id>`). */
+  showGroups: boolean;
+  /** Clés des éléments sélectionnés. */
   selection: string[];
   /** Ancre de sélection pour Maj+clic (sélection par plage). */
   selectionAnchor: string | null;
-  /** Colonne de tri (mode Détails). */
   sortKey: SortKey;
   sortDir: SortDir;
-  /** Clé de l'élément en cours de renommage inline, ou null. */
+  /** Clé de l'élément en cours de renommage, ou null. */
   renaming: string | null;
-  /** Compteur d'actualisation forcée (relit le FS même sans changement d'état). */
-  refreshToken: number;
 }
 
-export const initialExplorerState = (location: Location, viewMode: ViewMode): ExplorerState => ({
+export const initialExplorerState = (location: Location, showTree: boolean): ExplorerState => ({
   location,
   back: [],
   forward: [],
-  viewMode,
-  showTree: false,
+  viewMode: defaultViewMode(location),
+  showTree,
   showStatusBar: true,
+  showGroups: false,
   selection: [],
   selectionAnchor: null,
   sortKey: 'name',
   sortDir: 'asc',
   renaming: null,
-  refreshToken: 0,
 });
 
 export type ExplorerAction =
   | { type: 'navigate'; location: Location }
-  | { type: 'back' }
-  | { type: 'forward' }
+  /** Change d'emplacement sans historique : le dossier affiché n'existe plus. */
+  | { type: 'replace'; location: Location }
+  /** Avance (positif) ou recule (négatif) dans l'historique. */
+  | { type: 'travel'; steps: number }
   | { type: 'setView'; mode: ViewMode }
-  | { type: 'toggleTree' }
-  | { type: 'setTree'; value: boolean }
-  | { type: 'toggleStatusBar' }
+  | { type: 'toggle'; option: 'showTree' | 'showStatusBar' | 'showGroups' }
   | { type: 'select'; keys: string[]; anchor?: string | null }
-  | { type: 'selectAll'; keys: string[] }
-  | { type: 'clearSelection' }
   | { type: 'setSort'; key: SortKey }
   | { type: 'beginRename'; key: string }
-  | { type: 'endRename' }
-  | { type: 'refresh' };
+  | { type: 'endRename' };
 
-/** Empile l'emplacement courant dans l'historique si différent de la cible. */
+/** État commun à toute arrivée dans un emplacement. */
+const arriveAt = (state: ExplorerState, location: Location): ExplorerState => ({
+  ...state,
+  location,
+  // La vue choisie suit l'utilisateur, sauf en entrant dans un dossier d'images ou en en sortant.
+  viewMode:
+    defaultViewMode(location) === defaultViewMode(state.location) ? state.viewMode : defaultViewMode(location),
+  sortKey: location.kind === state.location.kind ? state.sortKey : 'name',
+  selection: [],
+  selectionAnchor: null,
+  renaming: null,
+});
+
 export const explorerReducer = (state: ExplorerState, action: ExplorerAction): ExplorerState => {
   switch (action.type) {
-    case 'navigate': {
-      if (sameLocation(state.location, action.location)) {
-        // Même emplacement : simple ré-actualisation, on garde l'historique.
-        return { ...state, selection: [], renaming: null, refreshToken: state.refreshToken + 1 };
-      }
+    case 'navigate':
+      if (sameLocation(state.location, action.location)) return { ...state, selection: [], renaming: null };
+      return { ...arriveAt(state, action.location), back: [...state.back, state.location], forward: [] };
+    case 'replace':
+      return arriveAt(state, action.location);
+    case 'travel': {
+      const history = [...state.back, state.location, ...state.forward];
+      const index = state.back.length + action.steps;
+      if (index < 0 || index >= history.length) return state;
       return {
-        ...state,
-        location: action.location,
-        back: [...state.back, state.location],
-        forward: [],
-        selection: [],
-        selectionAnchor: null,
-        renaming: null,
-      };
-    }
-    case 'back': {
-      if (state.back.length === 0) return state;
-      const prev = state.back[state.back.length - 1];
-      return {
-        ...state,
-        location: prev,
-        back: state.back.slice(0, -1),
-        forward: [state.location, ...state.forward],
-        selection: [],
-        selectionAnchor: null,
-        renaming: null,
-      };
-    }
-    case 'forward': {
-      if (state.forward.length === 0) return state;
-      const next = state.forward[0];
-      return {
-        ...state,
-        location: next,
-        forward: state.forward.slice(1),
-        back: [...state.back, state.location],
-        selection: [],
-        selectionAnchor: null,
-        renaming: null,
+        ...arriveAt(state, history[index]),
+        back: history.slice(0, index),
+        forward: history.slice(index + 1),
       };
     }
     case 'setView':
       return { ...state, viewMode: action.mode };
-    case 'toggleTree':
-      return { ...state, showTree: !state.showTree };
-    case 'setTree':
-      return { ...state, showTree: action.value };
-    case 'toggleStatusBar':
-      return { ...state, showStatusBar: !state.showStatusBar };
+    case 'toggle':
+      return { ...state, [action.option]: !state[action.option] };
     case 'select':
       return {
         ...state,
         selection: action.keys,
         selectionAnchor: action.anchor !== undefined ? action.anchor : action.keys[action.keys.length - 1] ?? null,
       };
-    case 'selectAll':
-      return { ...state, selection: action.keys, selectionAnchor: state.selectionAnchor };
-    case 'clearSelection':
-      return { ...state, selection: [], selectionAnchor: null };
-    case 'setSort': {
+    case 'setSort':
       // Même colonne → inverse la direction ; sinon tri ascendant sur la nouvelle.
-      if (state.sortKey === action.key) {
-        return { ...state, sortDir: state.sortDir === 'asc' ? 'desc' : 'asc' };
-      }
+      if (state.sortKey === action.key) return { ...state, sortDir: state.sortDir === 'asc' ? 'desc' : 'asc' };
       return { ...state, sortKey: action.key, sortDir: 'asc' };
-    }
     case 'beginRename':
       return { ...state, renaming: action.key, selection: [action.key] };
     case 'endRename':
       return { ...state, renaming: null };
-    case 'refresh':
-      return { ...state, refreshToken: state.refreshToken + 1 };
-    default:
-      return state;
   }
 };
-
-export const canGoBack = (s: ExplorerState): boolean => s.back.length > 0;
-export const canGoForward = (s: ExplorerState): boolean => s.forward.length > 0;
-export const canGoUp = (s: ExplorerState): boolean => s.location.kind !== 'computer';
-
-export { COMPUTER };

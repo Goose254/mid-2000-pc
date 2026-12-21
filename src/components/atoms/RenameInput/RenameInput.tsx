@@ -36,6 +36,9 @@ export const RenameInput: React.FC<RenameInputProps> = ({ itemKey, name, onCommi
     onCommit(itemKey, ref.current?.value ?? name);
   };
 
+  /** Rend le clavier à la liste : le champ va disparaître. */
+  const returnFocus = () => ref.current?.closest<HTMLElement>('[role=listbox]')?.focus({ preventScroll: true });
+
   return (
     <input
       ref={ref}
@@ -51,9 +54,11 @@ export const RenameInput: React.FC<RenameInputProps> = ({ itemKey, name, onCommi
         if (e.key === 'Enter') {
           e.preventDefault();
           commit();
+          returnFocus();
         } else if (e.key === 'Escape') {
           e.preventDefault();
           committed.current = true;
+          returnFocus();
           onCancel();
         }
       }}

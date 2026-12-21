@@ -1,0 +1,41 @@
+.ghost {
+  position: fixed;
+  z-index: 10050;
+  width: 32px;
+  height: 32px;
+  transform: translate(-16px, -16px);
+  opacity: 0.65;
+  // Le relâchement cherche la cible SOUS l'icône.
+  pointer-events: none;
+
+  img {
+    display: block;
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.count,
+.copy {
+  position: absolute;
+  min-width: 13px;
+  height: 13px;
+  font: bold 9px/13px Tahoma, 'Segoe UI', Verdana, sans-serif;
+  text-align: center;
+}
+
+.count {
+  right: -6px;
+  bottom: -4px;
+  border-radius: 7px;
+  background: #316ac5;
+  color: #fff;
+}
+
+.copy {
+  left: 26px;
+  top: 26px;
+  border: 1px solid #000;
+  background: #fff;
+  color: #000;
+}

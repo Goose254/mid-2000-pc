@@ -3,7 +3,8 @@ import styles from './WindowToolbarButton.module.scss';
 import { MenuButton } from '@/components/molecules/PopupMenu/MenuButton';
 
 interface WindowToolbarButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  icon: string;
+  /** Absente, le bouton n'est qu'une flèche de menu. */
+  icon?: string;
   label?: string;
   /** Un `FloatingMenu` : le bouton l'ouvre au lieu d'agir. */
   children?: React.ReactNode;
@@ -19,9 +20,11 @@ export const WindowToolbarButton: React.FC<WindowToolbarButtonProps> = ({
 }) => {
   const face = (
     <>
-      <span className={styles.xpWindowToolbarButtonIcon}>
-        <img src={icon} alt="" />
-      </span>
+      {icon && (
+        <span className={styles.xpWindowToolbarButtonIcon}>
+          <img src={icon} alt="" />
+        </span>
+      )}
       {label && <span className={styles.xpWindowToolbarButtonLabel}>{label}</span>}
       {children && <span className={styles.xpWindowToolbarButtonDropdownAddon}>▼</span>}
     </>

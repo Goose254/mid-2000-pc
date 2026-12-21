@@ -15,6 +15,7 @@ $sel: #316ac5;
   box-sizing: border-box;
   min-height: 100%;
   outline: none;
+  user-select: none;
   font-size: 11px;
   color: #000;
 }
@@ -48,15 +49,46 @@ $sel: #316ac5;
   -webkit-mask-position: center;
   mask-position: center;
   pointer-events: none;
+  visibility: hidden;
+}
+
+.shortcutArrow {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 11px !important;
+  height: 11px !important;
+}
+
+/* Élément coupé, ou fichier caché. */
+.dimmed .iconWrap > img {
+  opacity: 0.5;
 }
 
 /* Libellé sélectionné : fond bleu plein, texte blanc (Icônes/Mosaïques/Liste). */
 .itemSelected {
-  .iconLabel,
-  .tileName,
-  .listLabel {
+  .iconSelOverlay {
+    visibility: visible;
+  }
+
+  .name {
     background: $sel;
     color: #fff;
+  }
+}
+
+/* Fenêtre sans le clavier : la sélection devient grise. */
+.contentInner:not(:focus-within) .itemSelected .name {
+  background: #ece9d8;
+  color: #000;
+}
+
+/* « Ouvrir par simple clic » : les noms se comportent comme des liens. */
+.singleClick [data-itemkey] {
+  cursor: pointer;
+
+  &:hover .name {
+    text-decoration: underline;
   }
 }
 
@@ -127,13 +159,16 @@ $sel: #316ac5;
     cursor: default;
   }
 
-  .colName .iconWrap {
+  .iconWrap {
     margin-right: 5px;
   }
 }
 
 .colName {
   width: 45%;
+}
+td.colSize {
+  text-align: right;
 }
 .colSize {
   width: 15%;
@@ -144,22 +179,18 @@ $sel: #316ac5;
 .colDate {
   width: 23%;
 }
-.sizeCell {
-  text-align: right;
-}
 .detailsName {
   display: inline-block;
   vertical-align: middle;
-  line-height: 16px;
+  line-height: 15px;
+  padding: 0 2px;
 }
-.rowSelected td {
-  background: $sel;
-  color: #fff;
+.colOrigin {
+  width: 30%;
 }
-.emptyCell {
-  color: #444;
-  padding: 10px 8px !important;
-  text-align: left;
+.groupCell {
+  padding: 0 !important;
+  height: auto !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -180,6 +211,7 @@ $sel: #316ac5;
   align-items: center;
   gap: 4px;
   width: 170px;
+  flex-shrink: 0;
   height: 17px;
   padding: 0 2px;
   cursor: default;
@@ -215,13 +247,7 @@ $sel: #316ac5;
   gap: 3px;
 }
 
-.iconLabelWrap {
-  max-width: 100%;
-  text-align: center;
-}
-
 .iconLabel {
-  display: inline-block;
   max-width: 72px;
   padding: 0 2px;
   line-height: 14px;
@@ -232,6 +258,7 @@ $sel: #316ac5;
   -webkit-box-orient: vertical;
   white-space: normal;
   word-break: break-word;
+  text-align: center;
 }
 
 /* --------------------------------------------------------------------------
@@ -257,8 +284,15 @@ $sel: #316ac5;
 .tileText {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   min-width: 0;
   line-height: 14px;
+}
+
+.tileName,
+.tileSecondary {
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .tileName {
@@ -270,14 +304,11 @@ $sel: #316ac5;
 
 .tileSecondary {
   padding: 0 2px;
-  color: #4d4d4d;
+  // Sous le nom sélectionné, le reste ne change pas : il est hors du fond bleu.
+  color: #808080;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.itemSelected .tileSecondary {
-  color: #dbe6fb;
 }
 
 /* --------------------------------------------------------------------------

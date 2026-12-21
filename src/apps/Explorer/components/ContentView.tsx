@@ -1,477 +1,475 @@
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { OverlayScrollbarsComponent } from 'overlayscrollbars-react';
 import styles from './content.module.scss';
 
-import { useExplorer } from '../useExplorer';
-import { ExplorerItem } from '../items';
-import { IconSize, SortKey, pickIcon } from '../model';
+import { isCutPath } from '@/common/stores/fileClipboardStore';
+import { useWindowsStore } from '@/common/stores/windowsStore';
 import { RenameInput } from '@/components/atoms/RenameInput/RenameInput';
+import { startFileDrag } from '@/components/organisms/FileDrag/startFileDrag';
+import ShortcutArrow from '@/assets/ui/shortcut-overlay-xp.png';
+
+import { findByPrefix, isArrowKey, ItemBox, neighbourBox } from '../contentNavigation';
+import { columnLabelKey, columnsFor, columnText, ExplorerItem, SortKey } from '../items';
+import { IconSize, pickIcon, ViewMode } from '../model';
+import { useExplorer } from '../useExplorer';
+
+/** Délai de survol qui sélectionne, quand un simple clic ouvre (ms). */
+const HOVER_SELECT_MS = 350;
+/** Pause qui sépare deux recherches au clavier (ms). */
+const TYPE_AHEAD_MS = 1000;
 
 // ---------------------------------------------------------------------------
-// Icône d'un élément, avec teinte bleue de sélection (technique du Bureau XP :
-// un calque masqué par l'icône, rempli de bleu #316ac5 à 50 %).
+// Un élément
 // ---------------------------------------------------------------------------
-const ItemIcon: React.FC<{ item: ExplorerItem; size: IconSize; selected: boolean }> = ({ item, size, selected }) => {
+
+/** Icône, teintée de bleu quand l'élément est sélectionné (calque masqué par l'icône). */
+const ItemIcon: React.FC<{ item: ExplorerItem; size: IconSize }> = ({ item, size }) => {
   const src = pickIcon(item.icons, size);
   return (
     <span className={styles.iconWrap} style={{ width: size, height: size }}>
-      <img src={src} width={size} height={size} alt="" />
-      {selected && (
-        <span
-          className={styles.iconSelOverlay}
-          style={{ ['--m' as string]: `url(${src})` } as React.CSSProperties}
-        />
-      )}
+      <img src={src} width={size} height={size} alt="" draggable={false} />
+      <span className={styles.iconSelOverlay} style={{ '--m': `url(${src})` } as React.CSSProperties} />
+      {item.shortcut && <img src={ShortcutArrow} className={styles.shortcutArrow} alt="" draggable={false} />}
     </span>
   );
 };
 
 /** Libellé d'un élément : bascule en champ d'édition pendant le renommage. */
-const ItemLabel: React.FC<{ item: ExplorerItem; className?: string }> = ({ item, className }) => {
+const ItemLabel: React.FC<{ item: ExplorerItem; className: string }> = ({ item, className }) => {
   const { state, commitRename, cancelRename } = useExplorer();
   if (state.renaming === item.key) {
-    return <RenameInput itemKey={item.key} name={item.name} onCommit={commitRename} onCancel={cancelRename} />;
+    return <RenameInput itemKey={item.key} name={item.label} onCommit={commitRename} onCancel={cancelRename} />;
   }
-  return <span className={className}>{item.name}</span>;
+  return <span className={`${styles.name} ${className}`}>{item.label}</span>;
+};
+
+/** Attributs communs à un élément, quelle que soit la vue. */
+const useItemProps = () => {
+  const { isSelected, clipboard } = useExplorer();
+  return (item: ExplorerItem, className: string) => ({
+    'data-itemkey': item.key,
+    'data-drop-path': item.navigateTo?.kind === 'folder' ? item.navigateTo.path : undefined,
+    role: 'option',
+    'aria-selected': isSelected(item.key),
+    className: [
+      className,
+      isSelected(item.key) ? styles.itemSelected : '',
+      item.hidden || isCutPath(clipboard, item.path) ? styles.dimmed : '',
+    ].join(' '),
+  });
 };
 
 // ---------------------------------------------------------------------------
-// Vue Détails (tableau trié)
+// Vues
 // ---------------------------------------------------------------------------
-const COLUMNS: { key: SortKey; label: string; className: string }[] = [
-  { key: 'name', label: 'Nom', className: styles.colName },
-  { key: 'size', label: 'Taille', className: styles.colSize },
-  { key: 'type', label: 'Type', className: styles.colType },
-  { key: 'modifiedAt', label: 'Date de modification', className: styles.colDate },
-];
+
+const COLUMN_CLASSES: Record<SortKey, string> = {
+  name: styles.colName,
+  origin: styles.colOrigin,
+  type: styles.colType,
+  modifiedAt: styles.colDate,
+  size: styles.colSize,
+  totalBytes: styles.colSize,
+  freeBytes: styles.colSize,
+};
 
 const DetailsView: React.FC = () => {
-  const { items, isSelected, sortKey, sortDir, setSort, handleItemMouse, handleItemDouble, handleItemContext } =
-    useExplorerView();
+  const { t } = useTranslation('Explorer');
+  const { items, groups, state, dispatch } = useExplorer();
+  const itemProps = useItemProps();
+  const columns = columnsFor(state.location);
 
   return (
     <table className={styles.detailsTable}>
       <thead>
         <tr>
-          {COLUMNS.map((col) => (
+          {columns.map((column) => (
             <th
-              key={col.key}
-              className={`${styles.th} ${col.className} ${sortKey === col.key ? styles.sortActive : ''}`}
-              onClick={() => setSort(col.key)}
+              key={column}
+              className={`${styles.th} ${COLUMN_CLASSES[column]}`}
+              aria-sort={state.sortKey === column ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : undefined}
+              onClick={() => dispatch({ type: 'setSort', key: column })}
             >
-              <span className={styles.thLabel}>{col.label}</span>
-              {sortKey === col.key && <span className={styles.sortArrow}>{sortDir === 'asc' ? '▲' : '▼'}</span>}
+              <span className={styles.thLabel}>{t(columnLabelKey(column, state.location))}</span>
+              {state.sortKey === column && (
+                <span className={styles.sortArrow}>{state.sortDir === 'asc' ? '▲' : '▼'}</span>
+              )}
             </th>
           ))}
         </tr>
       </thead>
-      <tbody>
-        {items.map((item) => (
-          <tr
-            key={item.key}
-            data-itemkey={item.key}
-            className={isSelected(item.key) ? styles.rowSelected : ''}
-            onMouseDown={(e) => handleItemMouse(e, item)}
-            onDoubleClick={() => handleItemDouble(item)}
-            onContextMenu={(e) => handleItemContext(e, item)}
-          >
-            <td className={styles.colName}>
-              <ItemIcon item={item} size={16} selected={isSelected(item.key)} />
-              <ItemLabel item={item} className={styles.detailsName} />
-            </td>
-            <td className={`${styles.colSize} ${styles.sizeCell}`}>{item.sizeText}</td>
-            <td className={styles.colType}>{item.typeLabel}</td>
-            <td className={styles.colDate}>{item.modifiedText}</td>
-          </tr>
-        ))}
-      </tbody>
-      {items.length === 0 && (
-        <tbody>
-          <tr>
-            <td className={styles.emptyCell} colSpan={4}>
-              Ce dossier est vide.
-            </td>
-          </tr>
+      {(groups ?? [{ title: '', items }]).map((group) => (
+        <tbody key={group.title}>
+          {group.title && group.items.length > 0 && (
+            <tr>
+              <td colSpan={columns.length} className={styles.groupCell}>
+                <div className={styles.groupTitle}>{group.title}</div>
+              </td>
+            </tr>
+          )}
+          {group.items.map((item) => (
+            <tr key={item.key} {...itemProps(item, '')}>
+              {columns.map((column) => (
+                <td key={column} className={COLUMN_CLASSES[column]}>
+                  {column === 'name' ? (
+                    <>
+                      <ItemIcon item={item} size={16} />
+                      <ItemLabel item={item} className={styles.detailsName} />
+                    </>
+                  ) : (
+                    columnText(item, column)
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
         </tbody>
-      )}
+      ))}
     </table>
   );
 };
 
-// ---------------------------------------------------------------------------
-// Vue Liste
-// ---------------------------------------------------------------------------
-const ListView: React.FC = () => {
-  const { items, isSelected, handleItemMouse, handleItemDouble, handleItemContext } = useExplorerView();
-  return (
-    <div className={styles.listView}>
-      {items.map((item) => (
-        <div
-          key={item.key}
-          data-itemkey={item.key}
-          className={`${styles.listItem} ${isSelected(item.key) ? styles.itemSelected : ''}`}
-          onMouseDown={(e) => handleItemMouse(e, item)}
-          onDoubleClick={() => handleItemDouble(item)}
-          onContextMenu={(e) => handleItemContext(e, item)}
-        >
-          <ItemIcon item={item} size={16} selected={isSelected(item.key)} />
-          <ItemLabel item={item} className={styles.listLabel} />
+/** Éléments côte à côte, dans la présentation d'une vue. */
+const ItemCells: React.FC<{ items: ExplorerItem[]; mode: Exclude<ViewMode, 'details'> }> = ({ items, mode }) => {
+  const itemProps = useItemProps();
+  switch (mode) {
+    case 'list':
+      return (
+        <div className={styles.listView}>
+          {items.map((item) => (
+            <div key={item.key} {...itemProps(item, styles.listItem)}>
+              <ItemIcon item={item} size={16} />
+              <ItemLabel item={item} className={styles.listLabel} />
+            </div>
+          ))}
         </div>
-      ))}
-    </div>
-  );
+      );
+    case 'icons':
+      return (
+        <div className={styles.iconGrid}>
+          {items.map((item) => (
+            <div key={item.key} {...itemProps(item, styles.iconItem)}>
+              <ItemIcon item={item} size={32} />
+              <ItemLabel item={item} className={styles.iconLabel} />
+            </div>
+          ))}
+        </div>
+      );
+    case 'thumbnails':
+      return (
+        <div className={styles.thumbGrid}>
+          {items.map((item) => (
+            <div key={item.key} {...itemProps(item, styles.thumbItem)}>
+              <div className={styles.thumbFrame}>
+                <ItemIcon item={item} size={48} />
+              </div>
+              <ItemLabel item={item} className={styles.iconLabel} />
+            </div>
+          ))}
+        </div>
+      );
+    case 'tiles':
+      return (
+        <div className={styles.tileGrid}>
+          {items.map((item) => (
+            <div key={item.key} {...itemProps(item, styles.tileItem)}>
+              <ItemIcon item={item} size={48} />
+              <div className={styles.tileText}>
+                <ItemLabel item={item} className={styles.tileName} />
+                {(item.secondary ?? item.typeLabel) && (
+                  <span className={styles.tileSecondary}>{item.secondary ?? item.typeLabel}</span>
+                )}
+                {item.kind === 'file' && <span className={styles.tileSecondary}>{columnText(item, 'size')}</span>}
+              </div>
+            </div>
+          ))}
+        </div>
+      );
+  }
 };
 
-// ---------------------------------------------------------------------------
-// Cellules à grille (Icônes / Mosaïques / Miniatures)
-// ---------------------------------------------------------------------------
-const IconCell: React.FC<{ item: ExplorerItem }> = ({ item }) => {
-  const { isSelected, handleItemMouse, handleItemDouble, handleItemContext } = useExplorerView();
+const Items: React.FC = () => {
+  const { items, groups, state } = useExplorer();
+  const mode = state.viewMode;
+  if (mode === 'details') return <DetailsView />;
+  // La vue Liste n'a pas de groupes sous XP.
+  if (!groups || mode === 'list') return <ItemCells items={items} mode={mode} />;
   return (
-    <div
-      data-itemkey={item.key}
-      className={`${styles.iconItem} ${isSelected(item.key) ? styles.itemSelected : ''}`}
-      onMouseDown={(e) => handleItemMouse(e, item)}
-      onDoubleClick={() => handleItemDouble(item)}
-      onContextMenu={(e) => handleItemContext(e, item)}
-    >
-      <ItemIcon item={item} size={32} selected={isSelected(item.key)} />
-      <div className={styles.iconLabelWrap}>
-        <ItemLabel item={item} className={styles.iconLabel} />
-      </div>
-    </div>
-  );
-};
-
-const TileCell: React.FC<{ item: ExplorerItem }> = ({ item }) => {
-  const { isSelected, handleItemMouse, handleItemDouble, handleItemContext } = useExplorerView();
-  return (
-    <div
-      data-itemkey={item.key}
-      className={`${styles.tileItem} ${isSelected(item.key) ? styles.itemSelected : ''}`}
-      onMouseDown={(e) => handleItemMouse(e, item)}
-      onDoubleClick={() => handleItemDouble(item)}
-      onContextMenu={(e) => handleItemContext(e, item)}
-    >
-      <ItemIcon item={item} size={48} selected={isSelected(item.key)} />
-      <div className={styles.tileText}>
-        <ItemLabel item={item} className={styles.tileName} />
-        <span className={styles.tileSecondary}>{item.secondary ?? item.typeLabel}</span>
-      </div>
-    </div>
-  );
-};
-
-const ThumbCell: React.FC<{ item: ExplorerItem }> = ({ item }) => {
-  const { isSelected, handleItemMouse, handleItemDouble, handleItemContext } = useExplorerView();
-  return (
-    <div
-      data-itemkey={item.key}
-      className={`${styles.thumbItem} ${isSelected(item.key) ? styles.itemSelected : ''}`}
-      onMouseDown={(e) => handleItemMouse(e, item)}
-      onDoubleClick={() => handleItemDouble(item)}
-      onContextMenu={(e) => handleItemContext(e, item)}
-    >
-      <div className={styles.thumbFrame}>
-        <ItemIcon item={item} size={48} selected={isSelected(item.key)} />
-      </div>
-      <div className={styles.iconLabelWrap}>
-        <ItemLabel item={item} className={styles.iconLabel} />
-      </div>
-    </div>
-  );
-};
-
-const GridView: React.FC<{ mode: 'icons' | 'tiles' | 'thumbnails' }> = ({ mode }) => {
-  const { items, groups } = useExplorerView();
-  const Cell = mode === 'tiles' ? TileCell : mode === 'thumbnails' ? ThumbCell : IconCell;
-  const gridClass = mode === 'tiles' ? styles.tileGrid : mode === 'thumbnails' ? styles.thumbGrid : styles.iconGrid;
-
-  const renderItems = (list: ExplorerItem[]) => (
-    <div className={gridClass}>
-      {list.map((item) => (
-        <Cell key={item.key} item={item} />
-      ))}
-    </div>
-  );
-
-  if (groups) {
-    return (
-      <div className={styles.groupsWrap}>
-        {groups.map((group) => (
+    <div className={styles.groupsWrap}>
+      {groups
+        .filter((group) => group.items.length > 0)
+        .map((group) => (
           <section key={group.title} className={styles.group}>
             <h3 className={styles.groupTitle}>{group.title}</h3>
-            {renderItems(group.items)}
+            <ItemCells items={group.items} mode={mode} />
           </section>
         ))}
-      </div>
-    );
-  }
-  return renderItems(items);
+    </div>
+  );
 };
 
 // ---------------------------------------------------------------------------
-// Contexte de vue (mutualise les gestionnaires souris)
+// Zone de contenu : souris, doigt et clavier
 // ---------------------------------------------------------------------------
-interface ViewHelpers {
-  items: ExplorerItem[];
-  groups: ReturnType<typeof useExplorer>['groups'];
-  isSelected: (k: string) => boolean;
-  sortKey: ReturnType<typeof useExplorer>['sortKey'];
-  sortDir: ReturnType<typeof useExplorer>['sortDir'];
-  setSort: (k: SortKey) => void;
-  state: ReturnType<typeof useExplorer>['state'];
-  handleItemMouse: (e: React.MouseEvent, item: ExplorerItem) => void;
-  handleItemDouble: (item: ExplorerItem) => void;
-  handleItemContext: (e: React.MouseEvent, item: ExplorerItem) => void;
-}
 
-const ViewCtx = React.createContext<ViewHelpers | null>(null);
-const useExplorerView = (): ViewHelpers => {
-  const ctx = React.useContext(ViewCtx);
-  if (!ctx) throw new Error('View helpers indisponibles');
-  return ctx;
-};
-
-// ---------------------------------------------------------------------------
-// Zone de contenu principale
-// ---------------------------------------------------------------------------
-interface Rect {
+interface Marquee {
   left: number;
   top: number;
   width: number;
   height: number;
 }
 
+const itemElements = (root: HTMLElement): HTMLElement[] => [...root.querySelectorAll<HTMLElement>('[data-itemkey]')];
+
+const keyAt = (target: EventTarget): string | null =>
+  (target as Element).closest<HTMLElement>('[data-itemkey]')?.dataset.itemkey ?? null;
+
 export const ContentView: React.FC = () => {
+  const { t } = useTranslation('Explorer');
   const explorer = useExplorer();
-  const {
-    items,
-    groups,
-    state,
-    isSelected,
-    sortKey,
-    sortDir,
-    setSort,
-    clickSelect,
-    open,
-    clearSelection,
-    selectAll,
-    beginRename,
-    deleteSelection,
-    cut,
-    copy,
-    paste,
-    goUp,
-    openContextMenu,
-    selectKeys,
-  } = explorer;
-
+  const { windowId, items, state, dispatch, options, isSelected, clickSelect, select, open } = explorer;
   const innerRef = useRef<HTMLDivElement>(null);
-  const [marquee, setMarquee] = useState<Rect | null>(null);
-  const marqueeStart = useRef<{ x: number; y: number } | null>(null);
+  const [marquee, setMarquee] = useState<Marquee | null>(null);
+  /** Élément atteint par le clavier : l'extrémité mobile d'une plage. */
+  const focusedKey = useRef<string | null>(null);
+  const typeAhead = useRef({ text: '', time: 0 });
+  const hoverTimer = useRef<ReturnType<typeof setTimeout>>();
 
-  const handleItemMouse = useCallback(
-    (e: React.MouseEvent, item: ExplorerItem) => {
-      if (e.button === 2) {
-        if (!isSelected(item.key)) clickSelect(item.key, { ctrlKey: false, shiftKey: false, metaKey: false });
-        return;
-      }
-      e.stopPropagation();
-      if (state.renaming) return;
-      clickSelect(item.key, e);
-    },
-    [isSelected, clickSelect, state.renaming],
-  );
+  // Une fenêtre qui s'ouvre, ou change de dossier, répond tout de suite au clavier.
+  useEffect(() => {
+    focusedKey.current = null;
+    const isActive = useWindowsStore.getState().windows.find((window) => window.id === windowId)?.isActive;
+    const isTyping = document.activeElement?.closest('[data-popup]');
+    if (isActive && !isTyping) innerRef.current?.focus({ preventScroll: true });
+  }, [windowId, state.location]);
+  useEffect(() => () => clearTimeout(hoverTimer.current), []);
 
-  const handleItemDouble = useCallback((item: ExplorerItem) => open(item), [open]);
+  const itemOf = (key: string | null): ExplorerItem | undefined => items.find((item) => item.key === key);
 
-  const handleItemContext = useCallback(
-    (e: React.MouseEvent, item: ExplorerItem) => {
-      e.preventDefault();
-      e.stopPropagation();
-      if (!isSelected(item.key)) selectKeys([item.key]);
-      openContextMenu(e.clientX, e.clientY, item);
-    },
-    [isSelected, selectKeys, openContextMenu],
-  );
+  const startMarquee = (event: React.PointerEvent) => {
+    const inner = innerRef.current;
+    if (!inner) return;
+    const kept = event.ctrlKey ? state.selection : [];
+    if (!event.ctrlKey) select([]);
+    const box = inner.getBoundingClientRect();
+    const start = { x: event.clientX - box.left, y: event.clientY - box.top };
 
-  // --- Sélection au lasso (rubber-band) ----------------------------------
-  const runMarquee = useCallback(
-    (clientX: number, clientY: number) => {
-      const start = marqueeStart.current;
-      const inner = innerRef.current;
-      if (!start || !inner) return;
-      const clientRect = {
-        left: Math.min(start.x, clientX),
-        top: Math.min(start.y, clientY),
-        right: Math.max(start.x, clientX),
-        bottom: Math.max(start.y, clientY),
+    const handleMove = (move: PointerEvent) => {
+      // Relatif au contenu : la zone peut défiler pendant le geste.
+      const now = inner.getBoundingClientRect();
+      const x = Math.max(0, Math.min(now.width, move.clientX - now.left));
+      const y = Math.max(0, Math.min(now.height, move.clientY - now.top));
+      const area = {
+        left: Math.min(start.x, x),
+        top: Math.min(start.y, y),
+        width: Math.abs(x - start.x),
+        height: Math.abs(y - start.y),
       };
-      // Rectangle affiché (coordonnées relatives au contenu, défilement inclus).
-      const box = inner.getBoundingClientRect();
-      setMarquee({
-        left: clientRect.left - box.left,
-        top: clientRect.top - box.top,
-        width: clientRect.right - clientRect.left,
-        height: clientRect.bottom - clientRect.top,
+      setMarquee(area);
+      const touched = itemElements(inner).filter((element) => {
+        const rect = element.getBoundingClientRect();
+        const left = rect.left - now.left;
+        const top = rect.top - now.top;
+        return (
+          left < area.left + area.width &&
+          left + rect.width > area.left &&
+          top < area.top + area.height &&
+          top + rect.height > area.top
+        );
       });
-      // Test d'intersection avec chaque élément.
-      const hits: string[] = [];
-      inner.querySelectorAll<HTMLElement>('[data-itemkey]').forEach((el) => {
-        const r = el.getBoundingClientRect();
-        const intersect = !(r.right < clientRect.left || r.left > clientRect.right || r.bottom < clientRect.top || r.top > clientRect.bottom);
-        if (intersect) hits.push(el.dataset.itemkey as string);
-      });
-      selectKeys(hits);
-    },
-    [selectKeys],
-  );
-
-  const handleBackgroundMouseDown = useCallback(
-    (e: React.MouseEvent) => {
-      if (e.button !== 0) return;
-      const onItem = (e.target as HTMLElement).closest('[data-itemkey]');
-      if (onItem) return; // clic sur un élément : géré par l'élément
-      if (state.renaming) return;
-      if (!e.ctrlKey) clearSelection();
-      marqueeStart.current = { x: e.clientX, y: e.clientY };
-      const onMove = (ev: MouseEvent) => runMarquee(ev.clientX, ev.clientY);
-      const onUp = () => {
-        marqueeStart.current = null;
-        setMarquee(null);
-        window.removeEventListener('mousemove', onMove);
-        window.removeEventListener('mouseup', onUp);
-      };
-      window.addEventListener('mousemove', onMove);
-      window.addEventListener('mouseup', onUp);
-    },
-    [clearSelection, runMarquee, state.renaming],
-  );
-
-  const handleBackgroundContext = useCallback(
-    (e: React.MouseEvent) => {
-      if ((e.target as HTMLElement).closest('[data-itemkey]')) return;
-      e.preventDefault();
-      openContextMenu(e.clientX, e.clientY, null);
-    },
-    [openContextMenu],
-  );
-
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (state.renaming) return;
-      const keys = items.map((it) => it.key);
-      const selected = state.selection;
-      const currentIndex = selected.length ? keys.indexOf(selected[selected.length - 1]) : -1;
-
-      if ((e.ctrlKey || e.metaKey) && (e.key === 'a' || e.key === 'A')) {
-        e.preventDefault();
-        selectAll();
-        return;
-      }
-      if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'C')) {
-        e.preventDefault();
-        copy();
-        return;
-      }
-      if ((e.ctrlKey || e.metaKey) && (e.key === 'x' || e.key === 'X')) {
-        e.preventDefault();
-        cut();
-        return;
-      }
-      if ((e.ctrlKey || e.metaKey) && (e.key === 'v' || e.key === 'V')) {
-        e.preventDefault();
-        paste();
-        return;
-      }
-      switch (e.key) {
-        case 'Enter':
-          if (selected.length === 1) {
-            const item = items.find((it) => it.key === selected[0]);
-            if (item) open(item);
-          }
-          break;
-        case 'F2':
-          if (selected.length === 1) beginRename(selected[0]);
-          break;
-        case 'Delete':
-          deleteSelection();
-          break;
-        case 'Backspace':
-          e.preventDefault();
-          goUp();
-          break;
-        case 'ArrowUp':
-        case 'ArrowLeft': {
-          e.preventDefault();
-          if (keys.length === 0) break;
-          selectKeys([keys[currentIndex <= 0 ? 0 : currentIndex - 1]]);
-          break;
-        }
-        case 'ArrowDown':
-        case 'ArrowRight': {
-          e.preventDefault();
-          if (keys.length === 0) break;
-          selectKeys([keys[currentIndex < 0 ? 0 : Math.min(keys.length - 1, currentIndex + 1)]]);
-          break;
-        }
-        case 'Home':
-          if (keys.length) selectKeys([keys[0]]);
-          break;
-        case 'End':
-          if (keys.length) selectKeys([keys[keys.length - 1]]);
-          break;
-        default:
-          break;
-      }
-    },
-    [state.renaming, state.selection, items, selectAll, copy, cut, paste, open, beginRename, deleteSelection, goUp, selectKeys],
-  );
-
-  const helpers: ViewHelpers = {
-    items,
-    groups,
-    isSelected,
-    sortKey,
-    sortDir,
-    setSort,
-    state,
-    handleItemMouse,
-    handleItemDouble,
-    handleItemContext,
+      select([...new Set([...kept, ...touched.map((element) => element.dataset.itemkey ?? '')])]);
+    };
+    const stop = () => {
+      setMarquee(null);
+      window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('pointerup', stop);
+      window.removeEventListener('pointercancel', stop);
+    };
+    window.addEventListener('pointermove', handleMove);
+    window.addEventListener('pointerup', stop);
+    window.addEventListener('pointercancel', stop);
   };
 
-  const mode = state.viewMode;
+  const handlePointerDown = (event: React.PointerEvent) => {
+    if (state.renaming || (event.target as Element).closest('thead')) return;
+    clearTimeout(hoverTimer.current);
+    innerRef.current?.focus({ preventScroll: true });
+    const item = itemOf(keyAt(event.target));
 
+    // Au doigt, on fait défiler ; un simple appui ouvre (voir `handleClick`).
+    if (event.pointerType === 'touch') return;
+    if (!item) {
+      if (event.button === 0) startMarquee(event);
+      else select([]);
+      return;
+    }
+
+    focusedKey.current = item.key;
+    const hasModifier = event.ctrlKey || event.shiftKey || event.metaKey;
+    const wasSelected = isSelected(item.key);
+    if (event.button !== 0) {
+      if (!wasSelected) select([item.key]);
+      return;
+    }
+    if (hasModifier || !wasSelected) clickSelect(item.key, event);
+    if (hasModifier) return;
+
+    const dragged = wasSelected ? explorer.selectedItems : [item];
+    const paths = dragged.flatMap((candidate) => (candidate.kind !== 'drive' && candidate.path) || []);
+    const onClick = () => select([item.key]);
+    if (paths.length === 0) {
+      if (wasSelected) onClick();
+      return;
+    }
+    startFileDrag({
+      event,
+      icon: item.icon,
+      count: paths.length,
+      onClick,
+      onDrop: (target, isCopy) => explorer.dropFiles(paths, target, isCopy),
+    });
+  };
+
+  const handleClick = (event: React.MouseEvent) => {
+    const item = itemOf(keyAt(event.target));
+    if (!item || state.renaming || event.ctrlKey || event.shiftKey || event.metaKey) return;
+    const isTouch = (event.nativeEvent as PointerEvent).pointerType === 'touch';
+    if (isTouch) select([item.key]);
+    if (isTouch || options.singleClick) open(item);
+  };
+
+  const handleDoubleClick = (event: React.MouseEvent) => {
+    const item = itemOf(keyAt(event.target));
+    if (item && !state.renaming && !options.singleClick) open(item);
+  };
+
+  const handlePointerOver = (event: React.PointerEvent) => {
+    if (!options.singleClick || event.pointerType !== 'mouse' || event.buttons !== 0) return;
+    const key = keyAt(event.target);
+    clearTimeout(hoverTimer.current);
+    if (key && !isSelected(key)) hoverTimer.current = setTimeout(() => select([key]), HOVER_SELECT_MS);
+  };
+
+  const handleContextMenu = (event: React.MouseEvent) => {
+    event.preventDefault();
+    if (state.renaming || (event.target as Element).closest('thead')) return;
+    const target = itemOf(keyAt(event.target)) ?? null;
+    if (target && !isSelected(target.key)) select([target.key]);
+    explorer.setContextMenu({ x: event.clientX, y: event.clientY, target });
+  };
+
+  /** Va à un élément au clavier ; Maj étend la sélection depuis son point de départ. */
+  const moveTo = (key: string | null | undefined, isExtending: boolean) => {
+    if (!key) return;
+    focusedKey.current = key;
+    clickSelect(key, { shiftKey: isExtending, ctrlKey: false, metaKey: false });
+    const element = innerRef.current && itemElements(innerRef.current).find((item) => item.dataset.itemkey === key);
+    element?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  };
+
+  const handleShortcut = (event: React.KeyboardEvent): boolean => {
+    const letter = event.key.toLowerCase();
+    if (event.altKey) {
+      if (event.key === 'ArrowLeft') dispatch({ type: 'travel', steps: -1 });
+      else if (event.key === 'ArrowRight') dispatch({ type: 'travel', steps: 1 });
+      else if (event.key === 'Enter') explorer.setDialog({ kind: 'properties', item: explorer.selectedItems[0] ?? null });
+      else return false;
+      return true;
+    }
+    if (event.ctrlKey || event.metaKey) {
+      const actions: Record<string, () => void> = {
+        a: () => select(items.map((item) => item.key)),
+        c: () => explorer.setClipboard('copy'),
+        x: () => explorer.setClipboard('cut'),
+        v: explorer.paste,
+        z: explorer.undo,
+      };
+      actions[letter]?.();
+      return letter in actions;
+    }
+    switch (event.key) {
+      case 'Enter':
+        explorer.openSelection();
+        return true;
+      case 'F2':
+        if (state.selection.length === 1) explorer.beginRename(state.selection[0]);
+        return true;
+      case 'F5':
+        explorer.refresh();
+        return true;
+      case 'Delete':
+        explorer.deleteSelection(event.shiftKey);
+        return true;
+      case 'Backspace':
+        if (explorer.parent) explorer.navigate(explorer.parent);
+        return true;
+      case 'Escape':
+        select([]);
+        return true;
+      default:
+        return false;
+    }
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    const inner = innerRef.current;
+    if (state.renaming || !inner) return;
+    if (handleShortcut(event)) {
+      event.preventDefault();
+      return;
+    }
+    if (items.length === 0 || event.ctrlKey || event.altKey || event.metaKey) return;
+
+    const current = items.findIndex((item) => item.key === (focusedKey.current ?? state.selection[0]));
+    if (isArrowKey(event.key)) {
+      event.preventDefault();
+      const boxes: ItemBox[] = itemElements(inner).map((element) => {
+        const { left, top, width, height } = element.getBoundingClientRect();
+        return { key: element.dataset.itemkey ?? '', left, top, width, height };
+      });
+      const next = current === -1 ? items[0].key : neighbourBox(boxes, items[current].key, event.key);
+      moveTo(next, event.shiftKey);
+    } else if (event.key === 'Home' || event.key === 'End') {
+      event.preventDefault();
+      moveTo(items[event.key === 'Home' ? 0 : items.length - 1].key, event.shiftKey);
+    } else if (event.key.length === 1 && event.key !== ' ') {
+      const isContinuing = event.timeStamp - typeAhead.current.time < TYPE_AHEAD_MS;
+      typeAhead.current = {
+        text: (isContinuing ? typeAhead.current.text : '') + event.key,
+        time: event.timeStamp,
+      };
+      const match = findByPrefix(items.map((item) => item.label), typeAhead.current.text, current);
+      moveTo(items[match]?.key, false);
+    }
+  };
+
+  const { location } = state;
   return (
-    <ViewCtx.Provider value={helpers}>
-      <OverlayScrollbarsComponent
-        className={`overlayscrollbars-react ${styles.contentScroll}`}
-        options={{ scrollbars: { autoHide: 'never', clickScroll: true } }}
-        defer
+    <OverlayScrollbarsComponent
+      className={`overlayscrollbars-react ${styles.contentScroll}`}
+      options={{ scrollbars: { autoHide: 'never', clickScroll: true } }}
+      defer
+    >
+      <div
+        ref={innerRef}
+        role="listbox"
+        aria-multiselectable="true"
+        aria-label={t('content')}
+        tabIndex={0}
+        className={`${styles.contentInner} ${options.singleClick ? styles.singleClick : ''}`}
+        data-drop-path={location.kind === 'folder' ? location.path : undefined}
+        data-drop-trash={location.kind === 'trash' ? '' : undefined}
+        onPointerDown={handlePointerDown}
+        onPointerOver={handlePointerOver}
+        onClick={handleClick}
+        onDoubleClick={handleDoubleClick}
+        onContextMenu={handleContextMenu}
+        onKeyDown={handleKeyDown}
       >
-        <div
-          ref={innerRef}
-          className={styles.contentInner}
-          tabIndex={0}
-          onMouseDown={handleBackgroundMouseDown}
-          onContextMenu={handleBackgroundContext}
-          onKeyDown={handleKeyDown}
-        >
-          {mode === 'details' && <DetailsView />}
-          {mode === 'list' && <ListView />}
-          {mode === 'icons' && <GridView mode="icons" />}
-          {mode === 'tiles' && <GridView mode="tiles" />}
-          {mode === 'thumbnails' && <GridView mode="thumbnails" />}
-          {marquee && (
-            <div
-              className={styles.marquee}
-              style={{ left: marquee.left, top: marquee.top, width: marquee.width, height: marquee.height }}
-            />
-          )}
-        </div>
-      </OverlayScrollbarsComponent>
-    </ViewCtx.Provider>
+        {!explorer.isRefreshing && <Items />}
+        {marquee && <div className={styles.marquee} style={marquee} />}
+      </div>
+    </OverlayScrollbarsComponent>
   );
 };
