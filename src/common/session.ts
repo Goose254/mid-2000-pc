@@ -1,6 +1,7 @@
 import { useAppsStore } from './stores/appsStore';
 import { useOverlaysStore } from './stores/overlaysStore';
 import { useStartMenuStore } from './stores/startMenuStore';
+import { useSystemStore } from './stores/systemStore';
 import { useTaskbarStore } from './stores/taskbarStore';
 import { useWindowsStore } from './stores/windowsStore';
 
@@ -25,6 +26,7 @@ export const resetSession = (): void => {
   useAppsStore.getState().resetInstances();
   useTaskbarStore.setState({ toolIcons: [] });
   useStartMenuStore.setState({ isStartMenuVisible: false });
-  useOverlaysStore.setState({ isShutdownOverlayVisible: false });
+  useOverlaysStore.setState({ powerDialog: null, showsTaskbarProperties: false });
+  useSystemStore.setState({ isLocked: false, isStandby: false, screensaverPreview: null });
   resetListeners.forEach((listener) => listener());
 };

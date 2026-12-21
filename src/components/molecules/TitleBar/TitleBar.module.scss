@@ -1,22 +1,22 @@
 // Variables pour les images actives
-$active-left: url(../../../assets/window-borders/window-top-border-active-left.png);
-$active-right: url(../../../assets/window-borders/window-top-border-active-right.png);
-$active-center: url(../../../assets/window-borders/window-top-border-active-center.png);
+$active-left: var(--chrome-window-top-border-active-left, url(../../../assets/window-borders/window-top-border-active-left.png));
+$active-right: var(--chrome-window-top-border-active-right, url(../../../assets/window-borders/window-top-border-active-right.png));
+$active-center: var(--chrome-window-top-border-active-center, url(../../../assets/window-borders/window-top-border-active-center.png));
 
 // Variables pour les images actives en maximisé
-$active-maximized-left: url(../../../assets/window-borders/window-top-border-active-left-maximized.png);
-$active-maximized-right: url(../../../assets/window-borders/window-top-border-active-right-maximized.png);
-$active-maximized-center: url(../../../assets/window-borders/window-top-border-active-center-maximized.png);
+$active-maximized-left: var(--chrome-window-top-border-active-left-maximized, url(../../../assets/window-borders/window-top-border-active-left-maximized.png));
+$active-maximized-right: var(--chrome-window-top-border-active-right-maximized, url(../../../assets/window-borders/window-top-border-active-right-maximized.png));
+$active-maximized-center: var(--chrome-window-top-border-active-center-maximized, url(../../../assets/window-borders/window-top-border-active-center-maximized.png));
 
 // Variables pour les images inactives
-$inactive-left: url(../../../assets/window-borders/window-top-border-inactive-left.png);
-$inactive-right: url(../../../assets/window-borders/window-top-border-inactive-right.png);
-$inactive-center: url(../../../assets/window-borders/window-top-border-inactive-center.png);
+$inactive-left: var(--chrome-window-top-border-inactive-left, url(../../../assets/window-borders/window-top-border-inactive-left.png));
+$inactive-right: var(--chrome-window-top-border-inactive-right, url(../../../assets/window-borders/window-top-border-inactive-right.png));
+$inactive-center: var(--chrome-window-top-border-inactive-center, url(../../../assets/window-borders/window-top-border-inactive-center.png));
 
 // Variables pour les images inactives en maximisé
-$inactive-maximized-left: url(../../../assets/window-borders/window-top-border-inactive-left-maximized.png);
-$inactive-maximized-right: url(../../../assets/window-borders/window-top-border-inactive-right-maximized.png);
-$inactive-maximized-center: url(../../../assets/window-borders/window-top-border-inactive-center-maximized.png);
+$inactive-maximized-left: var(--chrome-window-top-border-inactive-left-maximized, url(../../../assets/window-borders/window-top-border-inactive-left-maximized.png));
+$inactive-maximized-right: var(--chrome-window-top-border-inactive-right-maximized, url(../../../assets/window-borders/window-top-border-inactive-right-maximized.png));
+$inactive-maximized-center: var(--chrome-window-top-border-inactive-center-maximized, url(../../../assets/window-borders/window-top-border-inactive-center-maximized.png));
 
 .titleBarContainer {
   display: flex;
@@ -54,7 +54,7 @@ $inactive-maximized-center: url(../../../assets/window-borders/window-top-border
     }
     
     .titleBarTitleLabel {
-      color: #d8e4f4;
+      color: var(--title-color-inactive, #d8e4f4);
       text-shadow: none;
     }
   }
@@ -78,11 +78,11 @@ $inactive-maximized-center: url(../../../assets/window-borders/window-top-border
 
 .titleBarTitleLabel {
   display: flex;
-  color: white;
+  color: var(--title-color, white);
   font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
   font-size: 13px;
   font-weight: bold;
-  text-shadow: 1px 1px #0f1089;
+  text-shadow: var(--title-shadow, 1px 1px #0f1089);
   margin-top: 8px;
 
   &.titleBarTitleLabelWithoutIcon {

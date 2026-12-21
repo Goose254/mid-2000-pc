@@ -1,5 +1,5 @@
 // Variables pour les assets
-$start-menu-bg: url(../../../assets/start-menu-background.png);
+$start-menu-bg: var(--chrome-start-menu-background, url(../../../assets/start-menu-background.png));
 
 .startMenu {
   position: fixed;
@@ -88,7 +88,7 @@ $start-menu-bg: url(../../../assets/start-menu-background.png);
     line-height: 22px;
 
     &:hover {
-      background: #316ac5;
+      background: var(--selection, #316ac5);
     }
 
     &:active {

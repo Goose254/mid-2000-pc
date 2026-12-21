@@ -8,27 +8,27 @@ $font-size: 11px;
 
 // Groupes d'images d'arrière-plan par état
 $inactive-default: (
-  left: url(#{$taskbar-button-path}/taskbar-button-inactive-default-left.png),
-  right: url(#{$taskbar-button-path}/taskbar-button-inactive-default-right.png),
-  center: url(#{$taskbar-button-path}/taskbar-button-inactive-default-center.png)
+  left: var(--chrome-taskbar-button-inactive-default-left, url(#{$taskbar-button-path}/taskbar-button-inactive-default-left.png)),
+  right: var(--chrome-taskbar-button-inactive-default-right, url(#{$taskbar-button-path}/taskbar-button-inactive-default-right.png)),
+  center: var(--chrome-taskbar-button-inactive-default-center, url(#{$taskbar-button-path}/taskbar-button-inactive-default-center.png))
 );
 
 $inactive-hover: (
-  left: url(#{$taskbar-button-path}/taskbar-button-inactive-hover-left.png),
-  right: url(#{$taskbar-button-path}/taskbar-button-inactive-hover-right.png),
-  center: url(#{$taskbar-button-path}/taskbar-button-inactive-hover-center.png)
+  left: var(--chrome-taskbar-button-inactive-hover-left, url(#{$taskbar-button-path}/taskbar-button-inactive-hover-left.png)),
+  right: var(--chrome-taskbar-button-inactive-hover-right, url(#{$taskbar-button-path}/taskbar-button-inactive-hover-right.png)),
+  center: var(--chrome-taskbar-button-inactive-hover-center, url(#{$taskbar-button-path}/taskbar-button-inactive-hover-center.png))
 );
 
 $active-default: (
-  left: url(#{$taskbar-button-path}/taskbar-button-active-default-left.png),
-  right: url(#{$taskbar-button-path}/taskbar-button-active-default-right.png),
-  center: url(#{$taskbar-button-path}/taskbar-button-active-default-center.png)
+  left: var(--chrome-taskbar-button-active-default-left, url(#{$taskbar-button-path}/taskbar-button-active-default-left.png)),
+  right: var(--chrome-taskbar-button-active-default-right, url(#{$taskbar-button-path}/taskbar-button-active-default-right.png)),
+  center: var(--chrome-taskbar-button-active-default-center, url(#{$taskbar-button-path}/taskbar-button-active-default-center.png))
 );
 
 $active-hover: (
-  left: url(#{$taskbar-button-path}/taskbar-button-active-hover-left.png),
-  right: url(#{$taskbar-button-path}/taskbar-button-active-hover-right.png),
-  center: url(#{$taskbar-button-path}/taskbar-button-active-hover-center.png)
+  left: var(--chrome-taskbar-button-active-hover-left, url(#{$taskbar-button-path}/taskbar-button-active-hover-left.png)),
+  right: var(--chrome-taskbar-button-active-hover-right, url(#{$taskbar-button-path}/taskbar-button-active-hover-right.png)),
+  center: var(--chrome-taskbar-button-active-hover-center, url(#{$taskbar-button-path}/taskbar-button-active-hover-center.png))
 );
 
 // Mixin pour générer la propriété background-image à partir d'une map
@@ -48,7 +48,7 @@ $active-hover: (
   background-position: $taskbar-bg-position;
   background-repeat: $taskbar-bg-repeat;
   background-size: $taskbar-bg-size;
-  color: white;
+  color: var(--taskbar-color, white);
   font-family: $font-family;
   font-size: $font-size;
   
@@ -85,6 +85,23 @@ $active-hover: (
     }
   }
   
+  .taskbarButtonCount {
+    margin-right: 4px;
+  }
+
+  .taskbarButtonArrow {
+    margin-left: auto;
+    padding-left: 4px;
+
+    &::before {
+      content: '';
+      display: block;
+      border: solid transparent;
+      border-width: 4px 4px 0;
+      border-top-color: currentColor;
+    }
+  }
+
   .taskbarButtonContentLabel {
     overflow: hidden;
     text-wrap: nowrap;

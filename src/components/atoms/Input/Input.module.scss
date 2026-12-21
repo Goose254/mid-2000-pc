@@ -108,6 +108,6 @@
 .dropdownOption:hover,
 .dropdownOption:focus-visible {
   color: #fff;
-  background: #316ac5;
+  background: var(--selection, #316ac5);
   outline: none;
 }

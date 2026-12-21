@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, useCallback, useMemo } from 'react';
 import { TitleBar } from '../../molecules/TitleBar/TitleBar';
 import styles from './Window.module.scss';
+import { useTaskbarSettingsStore } from '@/common/stores/taskbarSettingsStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { WindowInfo } from '@/common/types/window';
 import { ResizePole, resizeGeometry } from '@/common/utils/windowGeometry';
@@ -64,6 +65,9 @@ export const Window: React.FC<WindowProps> = ({
     preMaximizePosition,
     preMaximizeSize,
   } = useWindowsStore((state) => state.windows.find((w) => id === w.id) || {} as WindowInfo)
+
+  // Une fenêtre agrandie suit la barre des tâches quand elle se masque.
+  useTaskbarSettingsStore((state) => state.settings.autoHide);
 
   // État pour le déplacement / redimensionnement
   const [isDragging, setIsDragging] = useState(false);

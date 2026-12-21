@@ -1,6 +1,6 @@
 // Variables de configuration
 $icon-dim: 32px;
-$desktop-icon-active-bg: #316ac5;
+$desktop-icon-active-bg: var(--selection, #316ac5);
 $desktop-icon-label-width: 84px;
 $desktop-icon-label-line-height: 12px;
 $desktop-icon-label-margin-top: 4px;

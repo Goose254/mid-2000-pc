@@ -12,8 +12,10 @@ import { WindowsXPLogoffScreen } from './components/templates/WindowsXPLogoffScr
 import { WindowsXPShutdownScreen } from './components/templates/WindowsXPShutdownScreen/WindowsXPShutdownScreen';
 import { WindowsBSODCanvas } from './components/templates/WindowsBSOD/WindowsBSODCanvas';
 import { useSystemStore } from './common/stores/systemStore';
+import { useDisplayStore } from './common/stores/displayStore';
 import { useUsersStore } from './common/stores/usersStore';
 import { resetSession } from './common/session';
+import { applyColorScheme } from './styles/colorScheme';
 import 'overlayscrollbars/overlayscrollbars.css'
 import { ClickScrollPlugin, OverlayScrollbars } from 'overlayscrollbars';
 import { WindowsXpArrowsPlugin } from '@/plugins/OverlayScrollbars/WindowsXpArrowsPlugin';
@@ -39,9 +41,16 @@ function App() {
 
   const sessionRequest = useSystemStore((state) => state.sessionRequest);
   const clearSessionRequest = useSystemStore((state) => state.clearSessionRequest);
+  const requestShutdown = useSystemStore((state) => state.requestShutdown);
   const bsodProcessName = useSystemStore((state) => state.bsodProcessName);
   const clearBsod = useSystemStore((state) => state.clearBsod);
+  const isLocked = useSystemStore((state) => state.isLocked);
+  const unlock = useSystemStore((state) => state.unlock);
+  const login = useUsersStore((state) => state.login);
   const logout = useUsersStore((state) => state.logout);
+  const scheme = useDisplayStore((state) => state.settings.scheme);
+
+  useEffect(() => void applyColorScheme(scheme), [scheme]);
 
   /** Fin de session : l'utilisateur est déconnecté et son bureau vidé. */
   const endSession = () => {
@@ -70,6 +79,18 @@ function App() {
     }
   }, [bsodProcessName]);
 
+  /** Un compte est choisi : sa session s'ouvre, ou reprend là où elle était. */
+  const openSession = (userId: string) => {
+    const isResuming = isLocked && userId === useUsersStore.getState().currentUserId;
+    if (isResuming) {
+      unlock();
+      return;
+    }
+    if (isLocked) endSession();
+    login(userId);
+    setBootStage('windows-splash-screen');
+  };
+
   const renderStage = () => {
     switch (bootStage) {
       case 'bios':
@@ -83,14 +104,19 @@ function App() {
       case 'logon':
         return (
           <WindowsXPLogonScreen
-            onLogin={() => setBootStage('windows-splash-screen')}
+            onLogin={openSession}
             onPowerOff={() => setBootStage('poweroff')}
           />
         );
       case 'windows-splash-screen':
         return <WindowsXPSplashScreen onComplete={(bootStage = 'bios') => setBootStage(bootStage)} />;
       case 'desktop':
-        return <Desktop />;
+        return (
+          <>
+            <Desktop />
+            {isLocked && <WindowsXPLogonScreen onLogin={openSession} onPowerOff={requestShutdown} />}
+          </>
+        );
       case 'logoff':
         // « Fermer la session » : fermeture puis retour au logon.
         return (

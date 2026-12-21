@@ -2,21 +2,21 @@
 $border-width: 4px;
 $corner-size: 6px;
 $resizer-height: 4px;
-$inactive-left-border-top: url(../../../assets/window-borders/window-left-border-inactive-top.png);
-$inactive-left-border-bottom: url(../../../assets/window-borders/window-left-border-inactive-bottom.png);
-$inactive-left-border-center: url(../../../assets/window-borders/window-left-border-inactive-center.png);
+$inactive-left-border-top: var(--chrome-window-left-border-inactive-top, url(../../../assets/window-borders/window-left-border-inactive-top.png));
+$inactive-left-border-bottom: var(--chrome-window-left-border-inactive-bottom, url(../../../assets/window-borders/window-left-border-inactive-bottom.png));
+$inactive-left-border-center: var(--chrome-window-left-border-inactive-center, url(../../../assets/window-borders/window-left-border-inactive-center.png));
 
-$active-left-border-top: url(../../../assets/window-borders/window-left-border-active-top.png);
-$active-left-border-bottom: url(../../../assets/window-borders/window-left-border-active-bottom.png);
-$active-left-border-center: url(../../../assets/window-borders/window-left-border-active-center.png);
+$active-left-border-top: var(--chrome-window-left-border-active-top, url(../../../assets/window-borders/window-left-border-active-top.png));
+$active-left-border-bottom: var(--chrome-window-left-border-active-bottom, url(../../../assets/window-borders/window-left-border-active-bottom.png));
+$active-left-border-center: var(--chrome-window-left-border-active-center, url(../../../assets/window-borders/window-left-border-active-center.png));
 
-$active-right-border-top: url(../../../assets/window-borders/window-right-border-active-top.png);
-$active-right-border-bottom: url(../../../assets/window-borders/window-right-border-active-bottom.png);
-$active-right-border-center: url(../../../assets/window-borders/window-right-border-active-center.png);
+$active-right-border-top: var(--chrome-window-right-border-active-top, url(../../../assets/window-borders/window-right-border-active-top.png));
+$active-right-border-bottom: var(--chrome-window-right-border-active-bottom, url(../../../assets/window-borders/window-right-border-active-bottom.png));
+$active-right-border-center: var(--chrome-window-right-border-active-center, url(../../../assets/window-borders/window-right-border-active-center.png));
 
-$active-bottom-border-left: url(../../../assets/window-borders/window-bottom-border-active-left.png);
-$active-bottom-border-right: url(../../../assets/window-borders/window-bottom-border-active-right.png);
-$active-bottom-border-center: url(../../../assets/window-borders/window-bottom-border-active-center.png);
+$active-bottom-border-left: var(--chrome-window-bottom-border-active-left, url(../../../assets/window-borders/window-bottom-border-active-left.png));
+$active-bottom-border-right: var(--chrome-window-bottom-border-active-right, url(../../../assets/window-borders/window-bottom-border-active-right.png));
+$active-bottom-border-center: var(--chrome-window-bottom-border-active-center, url(../../../assets/window-borders/window-bottom-border-active-center.png));
 
 // Style de la fenêtre
 .window {
@@ -37,21 +37,21 @@ $active-bottom-border-center: url(../../../assets/window-borders/window-bottom-b
     // Lorsqu'une fenêtre est inactive, on remplace les images de bord active
     .window-left-border {
       background-image:
-        url(../../../assets/window-borders/window-left-border-inactive-top.png),
-        url(../../../assets/window-borders/window-left-border-inactive-bottom.png),
-        url(../../../assets/window-borders/window-left-border-inactive-center.png);
+        var(--chrome-window-left-border-inactive-top, url(../../../assets/window-borders/window-left-border-inactive-top.png)),
+        var(--chrome-window-left-border-inactive-bottom, url(../../../assets/window-borders/window-left-border-inactive-bottom.png)),
+        var(--chrome-window-left-border-inactive-center, url(../../../assets/window-borders/window-left-border-inactive-center.png));
     }
     .window-right-border {
       background-image:
-        url(../../../assets/window-borders/window-right-border-inactive-top.png),
-        url(../../../assets/window-borders/window-right-border-inactive-bottom.png),
-        url(../../../assets/window-borders/window-right-border-inactive-center.png);
+        var(--chrome-window-right-border-inactive-top, url(../../../assets/window-borders/window-right-border-inactive-top.png)),
+        var(--chrome-window-right-border-inactive-bottom, url(../../../assets/window-borders/window-right-border-inactive-bottom.png)),
+        var(--chrome-window-right-border-inactive-center, url(../../../assets/window-borders/window-right-border-inactive-center.png));
     }
     .window-bottom-border {
       background-image:
-        url(../../../assets/window-borders/window-bottom-border-inactive-left.png),
-        url(../../../assets/window-borders/window-bottom-border-inactive-right.png),
-        url(../../../assets/window-borders/window-bottom-border-inactive-center.png);
+        var(--chrome-window-bottom-border-inactive-left, url(../../../assets/window-borders/window-bottom-border-inactive-left.png)),
+        var(--chrome-window-bottom-border-inactive-right, url(../../../assets/window-borders/window-bottom-border-inactive-right.png)),
+        var(--chrome-window-bottom-border-inactive-center, url(../../../assets/window-borders/window-bottom-border-inactive-center.png));
     }
   }
 

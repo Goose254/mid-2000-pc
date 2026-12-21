@@ -73,7 +73,7 @@
 
   &:focus-within {
     color: white;
-    background-color: #316ac5;
+    background-color: var(--selection, #316ac5);
 
     > div {
       visibility: visible;
@@ -200,7 +200,7 @@
   }
 
   &:focus-within {
-    background-color: #316ac5;
+    background-color: var(--selection, #316ac5);
 
     & > .label, & > .info {
       color: white;
@@ -242,7 +242,7 @@
   align-items: center;
 
   &:focus-within {
-    background-color: #316ac5;
+    background-color: var(--selection, #316ac5);
 
     .label, .info {
       color: white;

@@ -4,13 +4,13 @@ $window-buttons-path: '../../../assets/window-buttons';
 // Mixin qui définit la propriété background-image en fonction du type et de l'état
 @mixin set-bg($type, $state) {
   @if $state == 'default' {
-    background-image: url(#{$window-buttons-path}/active-#{$type}-button-default.png);
+    background-image: var(--chrome-active-#{$type}-button-default, url(#{$window-buttons-path}/active-#{$type}-button-default.png));
   } @else if $state == 'hover' {
-    background-image: url(#{$window-buttons-path}/active-#{$type}-button-hover.png);
+    background-image: var(--chrome-active-#{$type}-button-hover, url(#{$window-buttons-path}/active-#{$type}-button-hover.png));
   } @else if $state == 'active' {
-    background-image: url(#{$window-buttons-path}/active-#{$type}-button-active.png);
+    background-image: var(--chrome-active-#{$type}-button-active, url(#{$window-buttons-path}/active-#{$type}-button-active.png));
   } @else if $state == 'inactive' {
-    background-image: url(#{$window-buttons-path}/inactive-#{$type}-button.png);
+    background-image: var(--chrome-inactive-#{$type}-button, url(#{$window-buttons-path}/inactive-#{$type}-button.png));
   }
 }
 

@@ -3,20 +3,26 @@ import styles from './Desktop.module.scss';
 
 import { TASKBAR_HEIGHT, TASKBAR_HEIGHT_CSS_VAR } from '@/common/constants/layout';
 import { useAppsStore } from '@/common/stores/appsStore';
+import { useDisplayStore } from '@/common/stores/displayStore';
 import { useOverlaysStore } from '@/common/stores/overlaysStore';
+import { useSystemStore } from '@/common/stores/systemStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { wallpaperImage } from '@/common/wallpapers';
 import { WindowErrorBoundary } from '@/components/organisms/ErrorBoundary/WindowErrorBoundary';
 import { FileDragLayer } from '@/components/organisms/FileDrag/FileDragLayer';
 import { Taskbar } from '@/components/organisms/Taskbar/Taskbar';
 import { Window } from '@/components/organisms/Window/Window';
+import { Screensaver } from '@/components/templates/Screensaver/Screensaver';
+import { Standby } from '@/components/templates/Screensaver/Standby';
 import { WindowsShutdownOverlay } from '@/components/templates/WindowsShutdownOverlay/WindowsShutdownOverlay';
 import { DesktopIcons } from './DesktopIcons';
 
-import XPWallpaper from '@/assets/xp-wallpaper.jpg';
-
 export const Desktop: React.FC = () => {
   const windows = useWindowsStore((state) => state.windows);
-  const isShutdownOverlayVisible = useOverlaysStore((state) => state.isShutdownOverlayVisible);
+  const powerDialog = useOverlaysStore((state) => state.powerDialog);
+  const isStandby = useSystemStore((state) => state.isStandby);
+  const { wallpaper, position, color } = useDisplayStore((state) => state.settings);
+  const image = wallpaperImage(wallpaper);
   // Une application est en cours de chargement : curseur « flèche + sablier ».
   const isLaunchingApp = useAppsStore((state) => state.pendingLaunches > 0);
 
@@ -29,10 +35,11 @@ export const Desktop: React.FC = () => {
 
   return (
     <div
-      className={`${styles.desktop} ${isLaunchingApp ? styles.launching : ''}`}
+      className={`${styles.desktop} ${styles[position]} ${isLaunchingApp ? styles.launching : ''}`}
       style={
         {
-          backgroundImage: `url(${XPWallpaper})`,
+          backgroundColor: color,
+          backgroundImage: image ? `url("${image}")` : undefined,
           // Hauteur de la barre des tâches, pour les feuilles SCSS du bureau
           // (barre des tâches, menu Démarrer).
           [TASKBAR_HEIGHT_CSS_VAR]: `${TASKBAR_HEIGHT}px`,
@@ -53,7 +60,9 @@ export const Desktop: React.FC = () => {
       <Taskbar />
       <FileDragLayer />
 
-      {isShutdownOverlayVisible && <WindowsShutdownOverlay />}
+      {powerDialog && <WindowsShutdownOverlay dialog={powerDialog} />}
+      <Screensaver />
+      {isStandby && <Standby />}
     </div>
   );
 };

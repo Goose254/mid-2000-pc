@@ -10,7 +10,7 @@
 
   &.selected {
     color: white;
-    background-color: #316ac5;
+    background-color: var(--selection, #316ac5);
   }
 }
 

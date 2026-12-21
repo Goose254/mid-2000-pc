@@ -1,5 +1,5 @@
 $inactive-color: #aca899;
-$hover-background: #316ac5;
+$hover-background: var(--selection, #316ac5);
 
 .xpWindowToolbarMenuButton {
   flex-shrink: 0;

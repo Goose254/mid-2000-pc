@@ -2,9 +2,9 @@ import React, { useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './StartMenu.module.scss';
 
+import { isInstalled } from '@/common/stores/componentsStore';
 import { useOverlaysStore } from '@/common/stores/overlaysStore';
 import { useStartMenuStore } from '@/common/stores/startMenuStore';
-import { useSystemStore } from '@/common/stores/systemStore';
 import { useCurrentUser } from '@/common/stores/usersStore';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { getAppById, getProgramShortcuts, getStartMenuShortcut, ProgramFolder, StartMenuSlot } from '@/apps/registry';
@@ -97,7 +97,7 @@ export const StartMenu: React.FC<StartMenuProps> = ({ triggerRef }) => {
   const renderProgramFolder = (folder: ProgramFolder) => (
     <MenuItem label={t(`startMenu.${folder}`)} icon={ProgramFolderSmallIcon}>
       <FloatingMenu variant="startMenu">
-        {getProgramShortcuts(folder).map((shortcut) => (
+        {getProgramShortcuts(folder).filter(({ appId }) => isInstalled(appId)).map((shortcut) => (
           <MenuItem
             key={shortcut.id}
             label={t(shortcut.labelKey)}
@@ -123,7 +123,7 @@ export const StartMenu: React.FC<StartMenuProps> = ({ triggerRef }) => {
             <MenuItem variant="startPrimary" label="Internet" info="Internet Explorer" icon={IEIcon} primary disabled />
             <MenuItem variant="startPrimary" label={t('startMenu.email')} info="Outlook Express" icon={OEIcon} primary disabled />
             <MenuSeparator variant="startPrimary" />
-            {FREQUENT_APPS.map(getAppById).map(
+            {FREQUENT_APPS.filter(isInstalled).map(getAppById).map(
               (app) =>
                 app && (
                   <MenuItem
@@ -173,10 +173,10 @@ export const StartMenu: React.FC<StartMenuProps> = ({ triggerRef }) => {
           </div>
         </div>
         <div className={styles.startMenuActions}>
-          <button type="button" onClick={run(useSystemStore.getState().requestLogoff)}>
+          <button type="button" onClick={run(() => useOverlaysStore.getState().setPowerDialog('logoff'))}>
             <img src={CloseSessionIcon} alt="" /> {t('startMenu.logOff')}
           </button>
-          <button type="button" onClick={run(useOverlaysStore.getState().toggleShutdownOverlay)}>
+          <button type="button" onClick={run(() => useOverlaysStore.getState().setPowerDialog('shutdown'))}>
             <img src={ShutdownComputerIcon} alt="" /> {t('startMenu.turnOff')}
           </button>
         </div>
