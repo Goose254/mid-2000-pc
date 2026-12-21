@@ -13,8 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { FsError, childPath, getBaseName, getParentPath, isValidName, useFsStore } from '@/common/fs';
 import type { FsFolderNode, TrashItem } from '@/common/fs';
 import { useWindowsStore } from '@/common/stores/windowsStore';
-import { useAppsStore } from '@/common/stores/appsStore';
-import type { NotepadLaunchArgs } from '@/apps/Notepad/main';
+import { openPath } from '@/apps/openPath';
 
 import {
   COMPUTER,
@@ -50,11 +49,6 @@ import {
   ExplorerGroup,
   MessageState,
 } from './useExplorer';
-
-/** Ouvre un fichier texte dans le Bloc-notes, lancé par le registre des applications. */
-const openInNotepad = (path: string, name: string): void => {
-  useAppsStore.getState().launchApp('notepad.exe', { path, name } satisfies NotepadLaunchArgs);
-};
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -215,7 +209,7 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({ windowId, in
         return;
       }
       if (item.kind === 'file' && item.path) {
-        openInNotepad(item.path, item.name);
+        openPath(item.path);
       }
     },
     [navigate, showMessage],
@@ -243,7 +237,7 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({ windowId, in
           return;
         }
         if (stat?.type === 'file') {
-          openInNotepad(stat.path, stat.name);
+          openPath(stat.path);
           return;
         }
       }

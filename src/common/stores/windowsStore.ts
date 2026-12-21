@@ -73,7 +73,11 @@ const focusTopWindow = (windows: WindowInfo[], leavingId?: string): WindowInfo[]
  * celui d'ouverture, indépendant de l'empilement.
  */
 export const selectTaskbarWindows = (windows: WindowInfo[]): WindowInfo[] =>
-  windows.filter((window) => Boolean(window.buttons?.minimize?.visible && window.buttons.minimize.enabled));
+  windows.filter(
+    (window) =>
+      Boolean(window.buttons?.minimize?.visible && window.buttons.minimize.enabled) &&
+      !(window.isMinimized && window.hideWhenMinimized)
+  );
 
 export interface WindowsState {
   windows: WindowInfo[];

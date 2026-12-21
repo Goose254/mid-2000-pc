@@ -6,13 +6,17 @@
     height: 100vh;
     z-index: 100000;
     transition: backdrop-filter 6s;
+
+    &.faded {
+      backdrop-filter: grayscale(100%) brightness(90%);
+    }
   }
   
   .shutdown-overlay-window {
     position: absolute;
     top: calc(40% - 100px);
-    left: calc(50% - 193px);
-    width: 386px;
+    left: max(0px, calc(50% - 193px));
+    width: min(386px, 100vw);
     height: 200px;
     background-size: 100% 100%;
     background-position: 0px 0px, 0px 0px;
@@ -57,32 +61,41 @@
     height: 111px;
     margin-top: 10px;
   
-    &[aria-disabled="true"] {
+    outline: none;
+
+    &:disabled {
       opacity: 0.4;
       filter: grayscale(100%) brightness(75%);
     }
-  
-    &:not([aria-disabled="true"]) {
-      .shutdown-overlay-icon {
-        cursor: url(../../../assets/cursors/pointer.cur), pointer;
-  
-        &:hover {
-          filter: contrast(120%);
-        }
-  
-        &:active {
-          filter: brightness(80%);
-        }
+
+    // Tout l'élément est cliquable, libellé compris.
+    &:not(:disabled) {
+      cursor: url(../../../assets/cursors/pointer.cur), pointer;
+
+      &:hover .shutdown-overlay-icon,
+      &:focus-visible .shutdown-overlay-icon {
+        filter: contrast(120%);
+      }
+
+      &:active .shutdown-overlay-icon {
+        filter: brightness(80%);
+      }
+
+      &:focus-visible .shutdown-overlay-icon-label {
+        outline: 1px dotted white;
+        outline-offset: 2px;
       }
     }
   }
-  
+
   .shutdown-overlay-icon {
+    display: block;
     width: 32px;
     height: 32px;
   }
   
   .shutdown-overlay-icon-overlay {
+    display: block;
     width: 32px;
     height: 32px;
     position: relative;
@@ -93,12 +106,12 @@
     background-size: 32px 32px;
   }
   
-  .shutdown-overlay-element:not([aria-disabled="true"]) .shutdown-overlay-icon:hover .shutdown-overlay-icon-overlay {
+  .shutdown-overlay-element:not(:disabled):hover .shutdown-overlay-icon-overlay {
     background-image: radial-gradient(32px 32px at 16px 16px, #ffffff50 0%, #ffffff00 100%);
     opacity: 1;
   }
   
-  .shutdown-overlay-element:not([aria-disabled="true"]) .shutdown-overlay-icon:active .shutdown-overlay-icon-overlay {
+  .shutdown-overlay-element:not(:disabled):active .shutdown-overlay-icon-overlay {
     width: 30px;
     height: 30px;
     background-image: none;

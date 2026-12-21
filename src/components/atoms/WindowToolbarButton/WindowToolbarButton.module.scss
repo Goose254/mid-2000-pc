@@ -4,8 +4,6 @@ $border-hover: 1px solid #d8d2bd;
 $border-active: 1px solid #9d9d92;
 $border-radius: 3px;
 $button-height: 38px;
-$transition-out: 0.05s;
-$transition-in: 0.15s;
 
 // Styles de base du bouton
 .xpWindowToolbarButton {
@@ -13,6 +11,13 @@ $transition-in: 0.15s;
   border: $border-initial;
   border-radius: $border-radius;
   height: $button-height;
+
+  flex-shrink: 0;
+
+  &:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
 
   // Tous les span enfants
   > span {
@@ -34,28 +39,12 @@ $transition-in: 0.15s;
     }
   }
 
-  // États : actif ou focus quand le bouton contient un enfant .xp-floating-menu
-  &.hasChildren:focus,
+  // Enfoncé, ou menu ouvert
+  &.open,
   &:active {
     border: $border-active;
     background: linear-gradient(180deg, #e1e1d8 0%, #e7e5e0 100%);
     box-shadow: inset 0 0 1px 0 rgba(255, 255, 255, 0.8), inset 0px 1px 1px 0 rgba(0, 0, 0, 0.2);
-  }
-
-  // Contenu supplémentaire (ex : dropdown) : masqué par défaut
-  > div {
-    visibility: hidden;
-    opacity: 0;
-    margin-top: $button-height;
-    transition: 0s all $transition-out;
-  }
-  
-  // Affichage du contenu supplémentaire en focus
-  &:focus > div {
-    visibility: visible;
-    opacity: 1;
-    z-index: 1;
-    transition: $transition-in;
   }
 }
 

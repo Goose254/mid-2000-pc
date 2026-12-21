@@ -5,7 +5,7 @@ import styles from './content.module.scss';
 import { useExplorer } from '../useExplorer';
 import { ExplorerItem } from '../items';
 import { IconSize, SortKey, pickIcon } from '../model';
-import { RenameInput } from './RenameInput';
+import { RenameInput } from '@/components/atoms/RenameInput/RenameInput';
 
 // ---------------------------------------------------------------------------
 // Icône d'un élément, avec teinte bleue de sélection (technique du Bureau XP :

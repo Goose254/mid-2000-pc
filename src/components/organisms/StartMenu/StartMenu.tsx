@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useCallback, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import styles from './StartMenu.module.scss';
 
 import { useOverlaysStore } from '@/common/stores/overlaysStore';
@@ -6,10 +7,14 @@ import { useStartMenuStore } from '@/common/stores/startMenuStore';
 import { useSystemStore } from '@/common/stores/systemStore';
 import { useCurrentUser } from '@/common/stores/usersStore';
 import { useAppsStore } from '@/common/stores/appsStore';
-import { getStartMenuShortcut, StartMenuSlot } from '@/apps/registry';
+import { getAppById, getProgramShortcuts, getStartMenuShortcut, ProgramFolder, StartMenuSlot } from '@/apps/registry';
 import { Avatar } from '@/components/atoms/Avatar/Avatar';
-
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
+import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
+import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
+import { MenuCloseContext } from '@/components/molecules/PopupMenu/menuContext';
+import { useMenuBehavior } from '@/components/molecules/PopupMenu/useMenuBehavior';
+import { openRunDialog } from '@/components/organisms/RunDialog/openRunDialog';
 
 import CloseSessionIcon from '@/assets/windows-icons/shell32.dll_14_45-10.png';
 import ShutdownComputerIcon from '@/assets/windows-icons/shell32.dll_14_28-10.png';
@@ -17,10 +22,6 @@ import IEIcon from '@/assets/program-icons/IEXPLORE.EXE_14_32528-7.png';
 import OEIcon from '@/assets/program-icons/msoeres.dll_14_52-7.png';
 import WMPIcon from '@/assets/program-icons/setup_wm.exe_14_71-7.png';
 import TourIcon from '@/assets/windows-icons/tourstrt.exe_14_100-7.png';
-import MSNIcon from '@/assets/windows-icons/shell32.dll_14_239-7.png';
-import WMMIcon from '@/assets/program-icons/WMM2RES.dll_14_128-7.png';
-import CalcIcon from '@/assets/windows-icons/calc.exe_14_SC-6.png';
-import WABIcon from '@/assets/program-icons/wab32res.dll_14_1911-6.png';
 
 import MyRecentDocumentsIcon from '@/assets/windows-icons/shell32.dll_14_21-9.png';
 import DefaultProgramsIcon from '@/assets/windows-icons/moricons.dll_14_114-10.png';
@@ -41,132 +42,145 @@ import OESmallIcon from '@/assets/windows-icons/msoeres.dll_14_52-8.png';
 import MSNSmallIcon from '@/assets/windows-icons/shell32.dll_14_239-8.png';
 import WMMSmallIcon from '@/assets/windows-icons/wmm2res.dll_14_128-8.png';
 
-import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
-import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
-import { openRunDialog } from '@/components/organisms/RunDialog/openRunDialog';
+/** Programmes de la colonne de gauche, sous Internet et le courrier. */
+const FREQUENT_APPS = ['notepad.exe', 'calc.exe', 'winmine.exe', 'taskmgr.exe'];
 
-interface StartMenuProps extends React.HTMLAttributes<HTMLDivElement> {
-  isVisible: boolean;
+interface StartMenuProps {
+  /** Bouton Démarrer, qui ouvre et referme lui-même le menu. */
+  triggerRef: React.RefObject<HTMLButtonElement | null>;
 }
 
-export const StartMenu = React.forwardRef<HTMLDivElement, StartMenuProps>(
-  ({ isVisible, ...divProps }, ref) => {
-    const toggleStartMenu = useStartMenuStore((state) => state.toggleStartMenu);
-    const toggleShutdownOverlay = useOverlaysStore((state) => state.toggleShutdownOverlay);
-    const requestLogoff = useSystemStore((state) => state.requestLogoff);
-    const launchApp = useAppsStore((state) => state.launchApp);
-    const currentUser = useCurrentUser();
+/**
+ * Menu Démarrer. Les entrées grisées sont celles de Windows XP que la
+ * simulation ne propose pas (encore).
+ */
+export const StartMenu: React.FC<StartMenuProps> = ({ triggerRef }) => {
+  const { t } = useTranslation();
+  const menuRef = useRef<HTMLDivElement>(null);
+  const launchApp = useAppsStore((state) => state.launchApp);
+  const currentUser = useCurrentUser();
+  const userName = currentUser?.name ?? t('startMenu.defaultUser');
 
-    const handleShutdownOverlayShow = () => {
-      toggleShutdownOverlay();
-      toggleStartMenu();
-    };
+  const close = useCallback(() => useStartMenuStore.setState({ isStartMenuVisible: false }), []);
 
-    const handleLogoff = () => {
-      requestLogoff();
-      toggleStartMenu();
-    };
+  // ← et → passent d'une colonne à l'autre.
+  const switchColumn = () => {
+    const lists = [...(menuRef.current?.querySelectorAll<HTMLElement>('[data-column]') ?? [])];
+    const other = lists.find((list) => !list.contains(document.activeElement));
+    other?.querySelector<HTMLElement>('[role="menuitem"]')?.focus();
+  };
 
-    const openUserAccounts = () => {
-      launchApp('nusrmgr.cpl');
-      toggleStartMenu();
-    };
+  useMenuBehavior(menuRef, { close, triggerRef, onSideways: switchColumn });
 
-    const openRun = () => {
-      openRunDialog();
-      toggleStartMenu();
-    };
+  const run = (action: () => void) => () => {
+    close();
+    action();
+  };
 
-    // Entrée de la colonne de droite tenue par une application : le libellé,
-    // l'icône et l'application à lancer viennent du registre.
-    const renderAppEntry = (slot: StartMenuSlot, primary = false) => {
-      const shortcut = getStartMenuShortcut(slot);
-      if (!shortcut) return null;
-
-      return (
-        <MenuItem
-          variant="startSecondary"
-          label={shortcut.label}
-          icon={shortcut.icon}
-          primary={primary}
-          onClick={() => {
-            launchApp(shortcut.appId, shortcut.args);
-            toggleStartMenu();
-          }}
-        />
-      );
-    };
+  // Entrée de la colonne de droite tenue par une application : le libellé,
+  // l'icône et l'application à lancer viennent du registre.
+  const renderAppEntry = (slot: StartMenuSlot, primary = false) => {
+    const shortcut = getStartMenuShortcut(slot);
+    if (!shortcut) return null;
 
     return (
-      <>
-        {isVisible && (
-          <div className={styles.startMenu} ref={ref} {...divProps}>
-            <button type="button" className={styles.startMenuAccount} onClick={openUserAccounts}>
-              <div className={styles.startMenuAvatar}>
-                <Avatar
-                  avatar={currentUser?.avatar ?? 'chess'}
-                  name={currentUser?.name ?? 'Utilisateur'}
-                />
-              </div>
-              <div className={styles.startMenuAccountName}>{currentUser?.name ?? 'Utilisateur'}</div>
-            </button>
-            <div className={styles.startMenuLists}>
-              <div className={styles.startMenuLeftList}>
-                <MenuItem variant="startPrimary" label="Internet" info="Internet Explorer" icon={IEIcon} primary={true} />
-                <MenuItem variant="startPrimary" label="Courrier électronique" info="Outlook Express" icon={OEIcon} primary={true} />
-                <MenuSeparator variant="startPrimary" />
-                <MenuItem variant="startPrimary" label="Lecteur Windows Media" icon={WMPIcon} />
-                <MenuItem variant="startPrimary" label="Visite guidée de Windows XP" icon={TourIcon} />
-                <MenuItem variant="startPrimary" label="MSN" icon={MSNIcon} />
-                <MenuItem variant="startPrimary" label="Windows Movie Maker" icon={WMMIcon} />
-                <MenuItem variant="startPrimary" label="Calculatrice" icon={CalcIcon} />
-                <MenuItem variant="startPrimary" label="Carnet d'adresses" icon={WABIcon} />
-                <MenuSeparator variant="startPrimary" />
-                <MenuItem variant="startPrimary" label="Tous les programmes">
-                  <FloatingMenu variant="startMenu">
-                    <MenuItem label="Activation de Windows" icon={WindowsActivationSmallIcon}></MenuItem>
-                    <MenuItem label="Catalogue Windows" icon={WindowsCatalogSmallIcon}></MenuItem>
-                    <MenuItem label="Configurer les programmes par défaut" icon={DefaultProgramsSmallIcon}></MenuItem>
-                    <MenuItem label="Windows Update" icon={WindowsUpdateSmallIcon}></MenuItem>
-                    <MenuSeparator variant="startPrimaryContextual"/>
-                    <MenuItem label="Accessoires" icon={ProgramFolderSmallIcon}></MenuItem>
-                    <MenuItem label="Démarrage" icon={ProgramFolderSmallIcon}></MenuItem>
-                    <MenuItem label="Jeux" icon={ProgramFolderSmallIcon}></MenuItem>
-                    <MenuItem label="Internet Explorer" icon={IESmallIcon}></MenuItem>
-                    <MenuItem label="Lecteur Windows Media" icon={WMPSmallIcon}></MenuItem>
-                    <MenuItem label="Outlook Express" icon={OESmallIcon}></MenuItem>
-                    <MenuItem label="MSN" icon={MSNSmallIcon}></MenuItem>
-                    <MenuItem label="Windows Movie Maker" icon={WMMSmallIcon}></MenuItem>
-                  </FloatingMenu>
-                </MenuItem>
-              </div>
-              <div className={styles.startMenuRightList}>
-                {renderAppEntry('my-documents', true)}
-                <MenuItem variant="startSecondary" label="Mes documents récents" icon={MyRecentDocumentsIcon} primary={true} />
-                {renderAppEntry('my-pictures', true)}
-                {renderAppEntry('my-music', true)}
-                {renderAppEntry('my-computer', true)}
-                <MenuSeparator variant="startSecondary" />
-                {renderAppEntry('control-panel')}
-                <MenuItem variant="startSecondary" label="Configurer les programmes par défaut" icon={DefaultProgramsIcon} />
-                <MenuItem variant="startSecondary" label="Imprimantes et télécopieurs" icon={PrintersIcon} />
-                <MenuSeparator variant="startSecondary" />
-                <MenuItem variant="startSecondary" label="Aide et support" icon={HelpAndSupportIcon} />
-                <MenuItem variant="startSecondary" label="Rechercher" icon={SearchIcon} />
-                <MenuItem variant="startSecondary" label="Exécuter..." icon={RunIcon} onClick={() => openRun()} />
-              </div>
-            </div>
-            <div className={styles.startMenuActions}>
-              <button onClick={handleLogoff}>
-                <img src={CloseSessionIcon} alt="Close session" /> Fermer la session
-              </button>
-              <button onClick={handleShutdownOverlayShow}>
-                <img src={ShutdownComputerIcon} alt="Shutdown computer" /> Arrêter l'ordinateur
-              </button>
-            </div>
-          </div>
-        )}
-      </>
+      <MenuItem
+        variant="startSecondary"
+        label={t(shortcut.labelKey)}
+        icon={shortcut.icon}
+        primary={primary}
+        onClick={() => launchApp(shortcut.appId, shortcut.args)}
+      />
     );
-  }
-);
+  };
+
+  const renderProgramFolder = (folder: ProgramFolder) => (
+    <MenuItem label={t(`startMenu.${folder}`)} icon={ProgramFolderSmallIcon}>
+      <FloatingMenu variant="startMenu">
+        {getProgramShortcuts(folder).map((shortcut) => (
+          <MenuItem
+            key={shortcut.id}
+            label={t(shortcut.labelKey)}
+            icon={shortcut.icon}
+            onClick={() => launchApp(shortcut.appId)}
+          />
+        ))}
+      </FloatingMenu>
+    </MenuItem>
+  );
+
+  return (
+    <MenuCloseContext.Provider value={close}>
+      <div className={styles.startMenu} ref={menuRef} data-popup="" role="menu" tabIndex={-1}>
+        <button type="button" className={styles.startMenuAccount} onClick={run(() => launchApp('nusrmgr.cpl'))}>
+          <div className={styles.startMenuAvatar}>
+            <Avatar avatar={currentUser?.avatar ?? 'chess'} name={userName} />
+          </div>
+          <div className={styles.startMenuAccountName}>{userName}</div>
+        </button>
+        <div className={styles.startMenuLists}>
+          <div className={styles.startMenuLeftList} data-column="">
+            <MenuItem variant="startPrimary" label="Internet" info="Internet Explorer" icon={IEIcon} primary disabled />
+            <MenuItem variant="startPrimary" label={t('startMenu.email')} info="Outlook Express" icon={OEIcon} primary disabled />
+            <MenuSeparator variant="startPrimary" />
+            {FREQUENT_APPS.map(getAppById).map(
+              (app) =>
+                app && (
+                  <MenuItem
+                    key={app.id}
+                    variant="startPrimary"
+                    label={t(app.id === 'taskmgr.exe' ? 'apps.taskManagerShort' : app.nameKey)}
+                    icon={app.icons.medium}
+                    onClick={() => launchApp(app.id)}
+                  />
+                )
+            )}
+            <MenuItem variant="startPrimary" label={t('startMenu.mediaPlayer')} icon={WMPIcon} disabled />
+            <MenuItem variant="startPrimary" label={t('startMenu.tour')} icon={TourIcon} disabled />
+            <MenuSeparator variant="startPrimary" />
+            <MenuItem variant="startPrimary" label={t('startMenu.allPrograms')}>
+              <FloatingMenu variant="startMenu">
+                <MenuItem label={t('startMenu.activation')} icon={WindowsActivationSmallIcon} disabled />
+                <MenuItem label={t('startMenu.catalog')} icon={WindowsCatalogSmallIcon} disabled />
+                <MenuItem label={t('startMenu.defaultPrograms')} icon={DefaultProgramsSmallIcon} disabled />
+                <MenuItem label="Windows Update" icon={WindowsUpdateSmallIcon} disabled />
+                <MenuSeparator variant="startPrimaryContextual" />
+                {renderProgramFolder('accessories')}
+                {renderProgramFolder('games')}
+                <MenuItem label={t('startMenu.startup')} icon={ProgramFolderSmallIcon} disabled />
+                <MenuItem label="Internet Explorer" icon={IESmallIcon} disabled />
+                <MenuItem label={t('startMenu.mediaPlayer')} icon={WMPSmallIcon} disabled />
+                <MenuItem label="Outlook Express" icon={OESmallIcon} disabled />
+                <MenuItem label="MSN" icon={MSNSmallIcon} disabled />
+                <MenuItem label="Windows Movie Maker" icon={WMMSmallIcon} disabled />
+              </FloatingMenu>
+            </MenuItem>
+          </div>
+          <div className={styles.startMenuRightList} data-column="">
+            {renderAppEntry('my-documents', true)}
+            <MenuItem variant="startSecondary" label={t('startMenu.recentDocuments')} icon={MyRecentDocumentsIcon} primary disabled />
+            {renderAppEntry('my-pictures', true)}
+            {renderAppEntry('my-music', true)}
+            {renderAppEntry('my-computer', true)}
+            <MenuSeparator variant="startSecondary" />
+            {renderAppEntry('control-panel')}
+            <MenuItem variant="startSecondary" label={t('startMenu.defaultPrograms')} icon={DefaultProgramsIcon} disabled />
+            <MenuItem variant="startSecondary" label={t('startMenu.printers')} icon={PrintersIcon} disabled />
+            <MenuSeparator variant="startSecondary" />
+            <MenuItem variant="startSecondary" label={t('startMenu.help')} icon={HelpAndSupportIcon} disabled />
+            <MenuItem variant="startSecondary" label={t('startMenu.search')} icon={SearchIcon} disabled />
+            <MenuItem variant="startSecondary" label={t('startMenu.run')} icon={RunIcon} onClick={openRunDialog} />
+          </div>
+        </div>
+        <div className={styles.startMenuActions}>
+          <button type="button" onClick={run(useSystemStore.getState().requestLogoff)}>
+            <img src={CloseSessionIcon} alt="" /> {t('startMenu.logOff')}
+          </button>
+          <button type="button" onClick={run(useOverlaysStore.getState().toggleShutdownOverlay)}>
+            <img src={ShutdownComputerIcon} alt="" /> {t('startMenu.turnOff')}
+          </button>
+        </div>
+      </div>
+    </MenuCloseContext.Provider>
+  );
+};

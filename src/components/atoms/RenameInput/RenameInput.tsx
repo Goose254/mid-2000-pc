@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import styles from './content.module.scss';
+import styles from './RenameInput.module.scss';
 
 interface RenameInputProps {
   /** Clé (= chemin) de l'élément renommé. */

@@ -1,25 +1,25 @@
 import React from 'react';
 import styles from './WindowToolbarMenuButton.module.scss';
+import { MenuButton } from '@/components/molecules/PopupMenu/MenuButton';
 
-interface WindowToolbarMenuButtonProps extends React.HTMLAttributes<HTMLButtonElement> {
+interface WindowToolbarMenuButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   label: string;
+  /** Le `FloatingMenu` ouvert par le bouton. */
   children: React.ReactNode;
-  className?: string;
 }
 
+/** Entrée d'une barre de menus (« Fichier », « Edition »...). */
 export const WindowToolbarMenuButton: React.FC<WindowToolbarMenuButtonProps> = ({
   label,
   children,
-  className,
+  className = '',
   ...props
-}) => {
-  const baseClass = styles.xpWindowToolbarMenuButton;
-  const combinedClasses = [baseClass, className].filter(Boolean).join(" ");
-
-  return (
-    <button className={combinedClasses} {...props}>
-      {label}
-      {children}
-    </button>
-  );
-};
+}) => (
+  <MenuButton
+    face={label}
+    menu={children}
+    className={`${styles.xpWindowToolbarMenuButton} ${className}`}
+    openClassName={styles.open}
+    {...props}
+  />
+);

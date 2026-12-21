@@ -10,48 +10,33 @@ import { useTaskbarStore } from '@/common/stores/taskbarStore';
 import { useTranslation } from 'react-i18next';
 
 export const Taskbar: React.FC = () => {
-  const { t, i18n } = useTranslation('common', { keyPrefix: 'taskbar' })
+  const { t, i18n } = useTranslation('common', { keyPrefix: 'taskbar' });
   const [date, setDate] = useState<Date>(new Date());
-  const startMenuRef = useRef<HTMLDivElement | null>(null);
   const startButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const toggleStartMenu = useStartMenuStore((state) => state.toggleStartMenu);
   const isStartMenuVisible = useStartMenuStore((state) => state.isStartMenuVisible);
-  
   const windows = useWindowsStore((state) => state.windows);
-
-  const toolIcons = useTaskbarStore((state) => state.toolIcons)
+  const toolIcons = useTaskbarStore((state) => state.toolIcons);
 
   useEffect(() => {
     const dateTimer = setInterval(() => setDate(new Date()), 1000);
-
-    const handleClickOutsideStartMenu = (e: MouseEvent) => {
-      if (
-        startMenuRef.current && !startMenuRef.current.contains(e.target as Node) &&
-        startButtonRef.current && !startButtonRef.current.contains(e.target as Node)
-      ) {
-        toggleStartMenu();
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutsideStartMenu);
-
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutsideStartMenu);
-      clearInterval(dateTimer);
-    };
-  }, [startMenuRef, startButtonRef, toggleStartMenu]);
+    return () => clearInterval(dateTimer);
+  }, []);
 
   return (
     <div className={styles.taskbar}>
-      <StartMenu ref={startMenuRef} isVisible={isStartMenuVisible} />
+      {isStartMenuVisible && <StartMenu triggerRef={startButtonRef} />}
 
       <button
         ref={startButtonRef}
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={isStartMenuVisible}
         className={`${styles.startButton} ${isStartMenuVisible ? styles.active : ''}`}
-        onClick={() => toggleStartMenu()}
+        onClick={toggleStartMenu}
       >
-        <img src={StartButtonLogo} />
+        <img src={StartButtonLogo} alt="" />
         {t('start')}
       </button>
 
@@ -65,7 +50,9 @@ export const Taskbar: React.FC = () => {
         {toolIcons.map(({ appPid, icon }) => (
           <ErrorBoundary key={appPid}>{icon}</ErrorBoundary>
         ))}
-        {new Intl.DateTimeFormat(i18n.language, { hour: '2-digit', minute: '2-digit' }).format(date)}
+        <span title={new Intl.DateTimeFormat(i18n.language, { dateStyle: 'full' }).format(date)}>
+          {new Intl.DateTimeFormat(i18n.language, { hour: '2-digit', minute: '2-digit' }).format(date)}
+        </span>
       </div>
     </div>
   );

@@ -30,10 +30,6 @@ $xp-arrow-svg: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3
 .menuToolbar,
 .navToolbar {
   align-items: stretch;
-  // Contexte d'empilement au-dessus de la barre d'adresse : les menus déroulants
-  // doivent passer PAR-DESSUS l'icône de la barre d'adresse (et non l'inverse).
-  position: relative;
-  z-index: 30;
 }
 
 .windowsBrand {
@@ -46,29 +42,6 @@ $xp-arrow-svg: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3
 .toolbarActive {
   background: rgba(0, 0, 0, 0.08);
   box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.25);
-}
-
-.toolbarDisabled {
-  opacity: 0.4;
-  pointer-events: none;
-}
-
-.menuBullet,
-.menuCheck {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  font-size: 10px;
-  line-height: 1;
-  color: #000;
-}
-.menuBullet {
-  font-size: 9px;
-}
-.menuBlank {
-  display: inline-block;
-  width: 16px;
 }
 
 /* --------------------------------------------------------------------------

@@ -10,6 +10,7 @@ $start-menu-bg: url(../../../assets/start-menu-background.png);
   height: 478px;
   background: $start-menu-bg no-repeat;
   filter: drop-shadow(3px 3px 1px rgba(0, 0, 0, 0.4));
+  outline: none;
 
   // Tous les img à l'intérieur du start-menu
   img {
@@ -63,6 +64,11 @@ $start-menu-bg: url(../../../assets/start-menu-background.png);
   width: 50%;
   height: 100%;
   padding: 4px 6px;
+}
+
+// « Tous les programmes » et son trait restent en bas de la colonne.
+.startMenuLeftList > :nth-last-child(2) {
+  margin-top: auto;
 }
 
 .startMenuRightList {

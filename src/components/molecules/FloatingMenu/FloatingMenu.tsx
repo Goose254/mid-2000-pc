@@ -13,12 +13,11 @@ export const FloatingMenu: React.FC<FloatingMenuProps> = ({
   className,
   ...props
 }) => {
-  // Pour l'instant, seule la variante 'xp' est gérée
   const baseClass = styles[variant];
   const combinedClasses = [baseClass, className].filter(Boolean).join(" ");
 
   return (
-    <div className={combinedClasses} {...props}>
+    <div role="menu" tabIndex={-1} className={combinedClasses} {...props}>
       {children}
     </div>
   );

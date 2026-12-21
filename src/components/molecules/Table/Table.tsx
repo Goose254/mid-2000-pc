@@ -1,39 +1,48 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import styles from './Table.module.scss';
-import { flexRender, Table as TableType } from '@tanstack/react-table';
+import { flexRender, Row, Table as TableType } from '@tanstack/react-table';
 
 interface TableProps<TData> extends React.HTMLAttributes<HTMLDivElement> {
   table: TableType<TData>
   columnSizeVars: {
     [key: string]: number
   }
-  onClickOutside?: () => void
+  onRowDoubleClick?: (row: TData) => void
+  /** Le clic droit sélectionne d'abord la ligne. */
+  onRowContextMenu?: (event: React.MouseEvent, row: TData) => void
 }
 
 export const Table = <TData,>({
   table,
   columnSizeVars,
-  onClickOutside,
+  onRowDoubleClick,
+  onRowContextMenu,
   ...props
 }: TableProps<TData>): React.ReactElement => {
   const tableRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
-    const handleClickOutsideTable = (event: MouseEvent) => {
-      if (onClickOutside && tableRef.current && !tableRef.current.contains(event.target as Node)) {
-        onClickOutside();
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutsideTable);
+  const rows = table.getRowModel().rows;
 
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutsideTable);
-    }
-  }, [onClickOutside]);
+  const select = (row: Row<TData>) => {
+    if (row.getCanSelect() && !row.getIsSelected()) row.toggleSelected(true);
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    const current = rows.findIndex((row) => row.getIsSelected());
+    const target = { ArrowDown: current + 1, ArrowUp: current - 1, Home: 0, End: rows.length - 1 }[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    const row = rows[Math.max(0, Math.min(rows.length - 1, target))];
+    if (!row) return;
+    select(row);
+    tableRef.current?.querySelector(`[data-row-id="${CSS.escape(row.id)}"]`)?.scrollIntoView({ block: 'nearest' });
+  };
 
   return (
     <div
         ref={tableRef}
+        tabIndex={0}
+        onKeyDown={handleKeyDown}
         className={styles.divTable}
         style={{
         ...columnSizeVars,
@@ -70,8 +79,20 @@ export const Table = <TData,>({
         ))}
       </div>
       <div className={styles.tbody}>
-        {table.getRowModel().rows.map(row => (
-          <div key={row.id} className={`${styles.tr} ${row.getIsSelected() ? styles.selected : ''}`} onClick={!row.getIsSelected() ? row.getToggleSelectedHandler() : undefined}>
+        {rows.map(row => (
+          <div
+            key={row.id}
+            data-row-id={row.id}
+            className={`${styles.tr} ${row.getIsSelected() ? styles.selected : ''}`}
+            onClick={() => select(row)}
+            onDoubleClick={() => onRowDoubleClick?.(row.original)}
+            onContextMenu={(event) => {
+              if (!onRowContextMenu) return;
+              event.preventDefault();
+              select(row);
+              onRowContextMenu(event, row.original);
+            }}
+          >
           {row.getVisibleCells().map(cell => (
             <div
               key={cell.id}

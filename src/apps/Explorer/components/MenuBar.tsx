@@ -13,43 +13,6 @@ import WindowsBrand from '@/assets/explorer-toolbar-windows-icon.png';
 import { useExplorer } from '../useExplorer';
 import { SortKey, VIEW_MODES } from '../model';
 
-const closeMenu = () => (document.activeElement as HTMLElement | null)?.blur();
-
-const Bullet = () => <span className={styles.menuBullet}>●</span>;
-const Check = () => <span className={styles.menuCheck}>✓</span>;
-const Blank = () => <span className={styles.menuBlank} />;
-
-interface ItemProps {
-  label: string;
-  info?: string;
-  icon?: string;
-  iconElement?: React.ReactNode;
-  disabled?: boolean;
-  onClick?: () => void;
-  children?: React.ReactNode;
-}
-
-/** MenuItem avec gestion du désactivé + fermeture du menu au clic (feuilles). */
-const Item: React.FC<ItemProps> = ({ label, info, icon, iconElement, disabled, onClick, children }) => (
-  <MenuItem
-    label={label}
-    info={info}
-    icon={icon}
-    iconElement={iconElement}
-    aria-disabled={disabled || undefined}
-    onClick={
-      disabled
-        ? undefined
-        : () => {
-            onClick?.();
-            if (!children) closeMenu();
-          }
-    }
-  >
-    {children}
-  </MenuItem>
-);
-
 const SORTS: { key: SortKey; label: string }[] = [
   { key: 'name', label: 'Nom' },
   { key: 'size', label: 'Taille' },
@@ -96,103 +59,103 @@ export const MenuBar: React.FC = () => {
       {/* Fichier */}
       <WindowToolbarMenuButton label="Fichier">
         <FloatingMenu>
-          {single && <Item label="Ouvrir" onClick={() => open(single)} />}
-          <Item label="Nouveau" disabled={!inFolder}>
+          {single && <MenuItem label="Ouvrir" onClick={() => open(single)} />}
+          <MenuItem label="Nouveau" disabled={!inFolder}>
             <FloatingMenu>
-              <Item label="Dossier" onClick={createFolder} />
-              <Item label="Document texte" onClick={createTextFile} />
+              <MenuItem label="Dossier" onClick={createFolder} />
+              <MenuItem label="Document texte" onClick={createTextFile} />
             </FloatingMenu>
-          </Item>
+          </MenuItem>
           <MenuSeparator />
-          <Item label="Supprimer" disabled={!hasEditableSel} onClick={deleteSelection} />
-          <Item
+          <MenuItem label="Supprimer" disabled={!hasEditableSel} onClick={deleteSelection} />
+          <MenuItem
             label="Renommer"
             disabled={!single || !single.editable}
             onClick={() => single && beginRename(single.key)}
           />
-          <Item label="Propriétés" onClick={() => openDialog({ kind: 'properties', item: single })} />
+          <MenuItem label="Propriétés" onClick={() => openDialog({ kind: 'properties', item: single })} />
           <MenuSeparator />
-          <Item label="Fermer" onClick={closeSelf} />
+          <MenuItem label="Fermer" onClick={closeSelf} />
         </FloatingMenu>
       </WindowToolbarMenuButton>
 
       {/* Édition */}
       <WindowToolbarMenuButton label="Édition">
         <FloatingMenu>
-          <Item label="Annuler" info="Ctrl+Z" disabled />
+          <MenuItem label="Annuler" info="Ctrl+Z" disabled />
           <MenuSeparator />
-          <Item label="Couper" info="Ctrl+X" disabled={!hasEditableSel} onClick={cut} />
-          <Item label="Copier" info="Ctrl+C" disabled={!hasCopyableSel} onClick={copy} />
-          <Item label="Coller" info="Ctrl+V" disabled={!canPaste} onClick={paste} />
+          <MenuItem label="Couper" info="Ctrl+X" disabled={!hasEditableSel} onClick={cut} />
+          <MenuItem label="Copier" info="Ctrl+C" disabled={!hasCopyableSel} onClick={copy} />
+          <MenuItem label="Coller" info="Ctrl+V" disabled={!canPaste} onClick={paste} />
           <MenuSeparator />
-          <Item label="Sélectionner tout" info="Ctrl+A" onClick={selectAll} />
+          <MenuItem label="Sélectionner tout" info="Ctrl+A" onClick={selectAll} />
         </FloatingMenu>
       </WindowToolbarMenuButton>
 
       {/* Affichage */}
       <WindowToolbarMenuButton label="Affichage">
         <FloatingMenu>
-          <Item
+          <MenuItem
             label="Barre d'état"
-            iconElement={state.showStatusBar ? <Check /> : <Blank />}
+            mark={state.showStatusBar && 'check'}
             onClick={toggleStatusBar}
           />
-          <Item label="Volet d'exploration">
+          <MenuItem label="Volet d'exploration">
             <FloatingMenu>
-              <Item label="Dossiers" iconElement={state.showTree ? <Check /> : <Blank />} onClick={toggleTree} />
+              <MenuItem label="Dossiers" mark={state.showTree && 'check'} onClick={toggleTree} />
             </FloatingMenu>
-          </Item>
+          </MenuItem>
           <MenuSeparator />
           {VIEW_MODES.map((v) => (
-            <Item
+            <MenuItem
               key={v.mode}
               label={v.label}
-              iconElement={state.viewMode === v.mode ? <Bullet /> : <Blank />}
+              mark={state.viewMode === v.mode && 'bullet'}
               onClick={() => setView(v.mode)}
             />
           ))}
           <MenuSeparator />
-          <Item label="Réorganiser les icônes par">
+          <MenuItem label="Réorganiser les icônes par">
             <FloatingMenu>
               {SORTS.map((s) => (
-                <Item
+                <MenuItem
                   key={s.key}
                   label={s.label}
-                  iconElement={state.sortKey === s.key ? <Bullet /> : <Blank />}
+                  mark={state.sortKey === s.key && 'bullet'}
                   onClick={() => setSort(s.key)}
                 />
               ))}
             </FloatingMenu>
-          </Item>
+          </MenuItem>
           <MenuSeparator />
-          <Item label="Actualiser" onClick={refresh} />
+          <MenuItem label="Actualiser" onClick={refresh} />
         </FloatingMenu>
       </WindowToolbarMenuButton>
 
       {/* Favoris */}
       <WindowToolbarMenuButton label="Favoris">
         <FloatingMenu>
-          <Item label="Ajouter aux Favoris..." disabled />
-          <Item label="Organiser les Favoris..." disabled />
+          <MenuItem label="Ajouter aux Favoris..." disabled />
+          <MenuItem label="Organiser les Favoris..." disabled />
         </FloatingMenu>
       </WindowToolbarMenuButton>
 
       {/* Outils */}
       <WindowToolbarMenuButton label="Outils">
         <FloatingMenu>
-          <Item label="Connecter un lecteur réseau..." disabled />
-          <Item label="Déconnecter un lecteur réseau..." disabled />
+          <MenuItem label="Connecter un lecteur réseau..." disabled />
+          <MenuItem label="Déconnecter un lecteur réseau..." disabled />
           <MenuSeparator />
-          <Item label="Options des dossiers..." onClick={() => openDialog({ kind: 'folderOptions' })} />
+          <MenuItem label="Options des dossiers..." onClick={() => openDialog({ kind: 'folderOptions' })} />
         </FloatingMenu>
       </WindowToolbarMenuButton>
 
       {/* ? */}
       <WindowToolbarMenuButton label="?">
         <FloatingMenu>
-          <Item label="Centre d'aide et de support" disabled />
+          <MenuItem label="Centre d'aide et de support" disabled />
           <MenuSeparator />
-          <Item label="À propos de Windows" onClick={() => openDialog({ kind: 'about' })} />
+          <MenuItem label="À propos de Windows" onClick={() => openDialog({ kind: 'about' })} />
         </FloatingMenu>
       </WindowToolbarMenuButton>
 

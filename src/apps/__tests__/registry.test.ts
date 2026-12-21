@@ -20,7 +20,7 @@ describe('contenu du registre', () => {
 
   it('donne à chaque application un nom, quatre icônes et un exécutable', () => {
     for (const app of APP_REGISTRY) {
-      expect(app.name).not.toBe('');
+      expect(app.nameKey).toMatch(/^apps\./);
       expect(Object.keys(app.icons).sort()).toEqual(['large', 'medium', 'small', 'xsmall']);
       for (const icon of Object.values(app.icons)) expect(icon).toEqual(expect.any(String));
       expect(app.executables.length).toBeGreaterThan(0);
@@ -44,7 +44,7 @@ describe('contenu du registre', () => {
   });
 
   it('retrouve une application par son identifiant', () => {
-    expect(getAppById('taskmgr.exe')?.name).toBe('Gestionnaire des tâches de Windows');
+    expect(getAppById('taskmgr.exe')?.nameKey).toBe('apps.taskManager');
     expect(getAppById('inconnu.exe')).toBeUndefined();
   });
 });
@@ -112,12 +112,12 @@ describe('recherche par nom d\'exécutable (Exécuter)', () => {
 
 describe('raccourcis', () => {
   it('fournit les icônes du bureau dans l\'ordre du registre', () => {
-    expect(getDesktopShortcuts().map((shortcut) => [shortcut.id, shortcut.appId, shortcut.label])).toEqual([
-      ['my-computer', 'explorer.exe', 'Poste de travail'],
-      ['my-documents', 'explorer.exe', 'Mes Documents'],
-      ['recycle-bin', 'explorer.exe', 'Corbeille'],
-      ['task-manager', 'taskmgr.exe', 'Gestionnaire des tâches'],
-      ['minesweeper', 'winmine.exe', 'Démineur'],
+    expect(getDesktopShortcuts().map((shortcut) => [shortcut.id, shortcut.appId, shortcut.labelKey])).toEqual([
+      ['my-computer', 'explorer.exe', 'places.myComputer'],
+      ['my-documents', 'explorer.exe', 'places.myDocuments'],
+      ['recycle-bin', 'explorer.exe', 'places.recycleBin'],
+      ['task-manager', 'taskmgr.exe', 'apps.taskManagerShort'],
+      ['minesweeper', 'winmine.exe', 'apps.minesweeper'],
     ]);
   });
 
@@ -129,7 +129,7 @@ describe('raccourcis', () => {
   it('retombe sur le nom et l\'icône 32×32 de l\'application', () => {
     const minesweeper = getDesktopShortcuts().find((shortcut) => shortcut.id === 'minesweeper');
     const app = getAppById('winmine.exe');
-    expect(minesweeper?.label).toBe(app?.name);
+    expect(minesweeper?.labelKey).toBe(app?.nameKey);
     expect(minesweeper?.icon).toBe(app?.icons.medium);
   });
 
@@ -150,7 +150,7 @@ describe('raccourcis', () => {
   it('ouvre les Comptes d\'utilisateurs depuis « Panneau de configuration »', () => {
     const controlPanel = getStartMenuShortcut('control-panel');
     expect(controlPanel?.appId).toBe('nusrmgr.cpl');
-    expect(controlPanel?.label).toBe('Panneau de configuration');
+    expect(controlPanel?.labelKey).toBe('apps.controlPanel');
     expect(getStartMenuShortcut('my-pictures')?.args).toEqual({
       location: { kind: 'folder', path: 'C:\\Mes documents\\Mes images' },
     });

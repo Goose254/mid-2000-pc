@@ -1,4 +1,5 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import styles from './WindowsShutdownOverlay.module.scss';
 import StandbyComputerIcon from '../../../assets/windows-icons/shell32.dll_14_26-9.png';
 import ShutdownComputerIcon from '../../../assets/windows-icons/shell32.dll_14_28-9.png';
@@ -7,75 +8,81 @@ import { Button } from '../../atoms/Button/Button';
 import { useOverlaysStore } from '@/common/stores/overlaysStore';
 import { useSystemStore } from '@/common/stores/systemStore';
 
+interface ActionProps {
+  icon: string;
+  label: string;
+  disabled?: boolean;
+  autoFocus?: boolean;
+  onClick?: () => void;
+}
+
+const Action: React.FC<ActionProps> = ({ icon, label, ...button }) => (
+  <button type="button" className={styles['shutdown-overlay-element']} {...button}>
+    <span className={styles['shutdown-overlay-icon']}>
+      <img src={icon} alt="" />
+      <span
+        className={styles['shutdown-overlay-icon-overlay']}
+        style={{ '--icon-image': `url(${icon})` } as React.CSSProperties}
+      />
+    </span>
+    <span className={styles['shutdown-overlay-icon-label']}>{label}</span>
+  </button>
+);
+
+/** « Arrêter l'ordinateur » : le bureau se grise derrière la boîte. */
 export const WindowsShutdownOverlay: React.FC = () => {
-  const toggleShutdownOverlay = useOverlaysStore(
-    (state) => state.toggleShutdownOverlay
-  );
-  const requestShutdown = useSystemStore((state) => state.requestShutdown);
-  const requestRestart = useSystemStore((state) => state.requestRestart);
+  const { t } = useTranslation();
+  const [isFaded, setIsFaded] = useState(false);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const close = useOverlaysStore((state) => state.toggleShutdownOverlay);
+  const { requestShutdown, requestRestart } = useSystemStore.getState();
 
-  const handleShutdown = () => {
-    toggleShutdownOverlay();
-    requestShutdown();
-  };
-
-  const handleRestart = () => {
-    toggleShutdownOverlay();
-    requestRestart();
+  const choose = (request: () => void) => () => {
+    close();
+    request();
   };
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      const overlayContainer = document.getElementById("shutdown-overlay-container");
-      if (overlayContainer) {
-        overlayContainer.style.backdropFilter = 'grayscale(100%) brightness(90%)';
-      }
-    }, 500);
-
+    const timer = setTimeout(() => setIsFaded(true), 500);
     return () => clearTimeout(timer);
   }, []);
 
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    event.stopPropagation();
+    if (event.key === 'Escape') close();
+
+    // Tab et les flèches tournent entre les boutons de la boîte.
+    const step = { Tab: event.shiftKey ? -1 : 1, ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+    if (step === undefined) return;
+    event.preventDefault();
+    const buttons = [...(boxRef.current?.querySelectorAll<HTMLButtonElement>('button:not(:disabled)') ?? [])];
+    const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
+    buttons[(index + step + buttons.length) % buttons.length]?.focus();
+  };
+
   return (
-    <div id="shutdown-overlay-container" className={styles["shutdown-overlay-container"]}>
-      <div className={styles["shutdown-overlay-window"]}>
-        <div className={styles["shutdown-overlay-window-title"]}>
-          Arrêter l'ordinateur
+    <div
+      className={`${styles['shutdown-overlay-container']} ${isFaded ? styles.faded : ''}`}
+      data-popup=""
+      onKeyDown={handleKeyDown}
+      onContextMenu={(event) => event.preventDefault()}
+    >
+      <div
+        ref={boxRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={t('shutdown.title')}
+        className={styles['shutdown-overlay-window']}
+      >
+        <div className={styles['shutdown-overlay-window-title']}>{t('shutdown.title')}</div>
+        <div className={styles['shutdown-overlay-window-content']}>
+          <div className={styles['shutdown-overlay-top-separator']}></div>
+          <Action icon={StandbyComputerIcon} label={t('shutdown.standby')} disabled />
+          <Action icon={ShutdownComputerIcon} label={t('shutdown.turnOff')} autoFocus onClick={choose(requestShutdown)} />
+          <Action icon={RestartComputerIcon} label={t('shutdown.restart')} onClick={choose(requestRestart)} />
         </div>
-        <div className={styles["shutdown-overlay-window-content"]}>
-          <div className={styles["shutdown-overlay-top-separator"]}></div>
-          <div className={styles["shutdown-overlay-element"]} aria-disabled="true">
-            <div className={styles["shutdown-overlay-icon"]}>
-              <img src={StandbyComputerIcon} alt="Mettre en veille" />
-              <div
-                className={styles["shutdown-overlay-icon-overlay"]}
-                style={{ "--icon-image": `url(${ShutdownComputerIcon})` } as React.CSSProperties}
-              />
-            </div>
-            <div className={styles["shutdown-overlay-icon-label"]}>Mettre en veille</div>
-          </div>
-          <div className={styles["shutdown-overlay-element"]}>
-            <div className={styles["shutdown-overlay-icon"]} onClick={handleShutdown}>
-              <img src={ShutdownComputerIcon} alt="Arrêter" />
-              <div
-                className={styles["shutdown-overlay-icon-overlay"]}
-                style={{ "--icon-image": `url(${ShutdownComputerIcon})` } as React.CSSProperties}
-              />
-            </div>
-            <div className={styles["shutdown-overlay-icon-label"]}>Arrêter</div>
-          </div>
-          <div className={styles["shutdown-overlay-element"]}>
-            <div className={styles["shutdown-overlay-icon"]} onClick={handleRestart}>
-              <img src={RestartComputerIcon} alt="Redémarrer" />
-              <div
-                className={styles["shutdown-overlay-icon-overlay"]}
-                style={{ "--icon-image": `url(${RestartComputerIcon})` } as React.CSSProperties}
-              />
-            </div>
-            <div className={styles["shutdown-overlay-icon-label"]}>Redémarrer</div>
-          </div>
-        </div>
-        <Button className={styles["shutdown-overlay-cancel-button"]} size="small" onClick={toggleShutdownOverlay}>
-          Annuler
+        <Button className={styles['shutdown-overlay-cancel-button']} size="small" onClick={close}>
+          {t('dialog.cancel')}
         </Button>
       </div>
     </div>

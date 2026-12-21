@@ -17,8 +17,6 @@ import ViewsIcon from '@/assets/explorer-icons/views.png';
 import { useExplorer } from '../useExplorer';
 import { VIEW_MODES } from '../model';
 
-const closeMenu = () => (document.activeElement as HTMLElement | null)?.blur();
-
 /** Barre d'outils standard : navigation, Rechercher, Dossiers, Affichages. */
 export const Toolbar: React.FC = () => {
   const { canBack, canForward, canUp, goBack, goForward, goUp, state, setView, toggleTree } = useExplorer();
@@ -28,25 +26,22 @@ export const Toolbar: React.FC = () => {
       <WindowToolbarButton
         icon={BackIcon}
         label="Précédente"
-        aria-disabled={!canBack}
-        className={canBack ? undefined : styles.toolbarDisabled}
-        onClick={canBack ? goBack : undefined}
+        disabled={!canBack}
+        onClick={goBack}
       />
       <WindowToolbarButton
         icon={ForwardIcon}
-        aria-disabled={!canForward}
-        className={canForward ? undefined : styles.toolbarDisabled}
-        onClick={canForward ? goForward : undefined}
+        disabled={!canForward}
+        onClick={goForward}
       />
       <WindowToolbarButton
         icon={UpIcon}
         title="Dossier parent"
-        aria-disabled={!canUp}
-        className={canUp ? undefined : styles.toolbarDisabled}
-        onClick={canUp ? goUp : undefined}
+        disabled={!canUp}
+        onClick={goUp}
       />
       <MenuSeparator direction="vertical" />
-      <WindowToolbarButton icon={SearchIcon} label="Rechercher" />
+      <WindowToolbarButton icon={SearchIcon} label="Rechercher" disabled />
       <WindowToolbarButton
         icon={FoldersIcon}
         label="Dossiers"
@@ -61,13 +56,8 @@ export const Toolbar: React.FC = () => {
             <MenuItem
               key={v.mode}
               label={v.label}
-              iconElement={
-                state.viewMode === v.mode ? <span className={styles.menuBullet}>●</span> : <span />
-              }
-              onClick={() => {
-                setView(v.mode);
-                closeMenu();
-              }}
+              mark={state.viewMode === v.mode && 'bullet'}
+              onClick={() => setView(v.mode)}
             />
           ))}
         </FloatingMenu>

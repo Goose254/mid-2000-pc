@@ -32,6 +32,7 @@ $menu-box-shadow: 2px 2px 1px rgba(0, 0, 0, 0.4);
   border: 1px solid #aca899;
   box-shadow: $menu-box-shadow;
   z-index: 1;
+  outline: none;
 }
 
 .startMenu {
@@ -46,6 +47,7 @@ $menu-box-shadow: 2px 2px 1px rgba(0, 0, 0, 0.4);
   padding-left: 1px;
   box-shadow: $menu-box-shadow;
   z-index: 1;
+  outline: none;
 
   &::after {
     content: " ";

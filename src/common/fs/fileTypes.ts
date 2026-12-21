@@ -1,0 +1,23 @@
+/** Catégories de fichiers, d'après l'extension du nom. */
+
+/** Extension en minuscules SANS le point, ou '' si aucune. */
+export const extensionOf = (name: string): string => {
+  const dot = name.lastIndexOf('.');
+  if (dot <= 0 || dot === name.length - 1) return '';
+  return name.slice(dot + 1).toLowerCase();
+};
+
+export type FileKind = 'text' | 'image' | 'audio' | 'program' | 'other';
+
+const EXTENSIONS: Record<Exclude<FileKind, 'other'>, readonly string[]> = {
+  text: ['', 'txt', 'text', 'log', 'ini', 'inf', 'nfo', 'me', '1st', 'csv', 'bat', 'cmd', 'reg', 'htm', 'html', 'xml'],
+  image: ['bmp', 'jpg', 'jpeg', 'gif', 'png', 'tif', 'tiff', 'ico'],
+  audio: ['mp3', 'wav', 'wma', 'mid', 'midi'],
+  program: ['exe', 'com', 'cpl', 'dll', 'msc'],
+};
+
+export const fileKind = (name: string): FileKind => {
+  const extension = extensionOf(name);
+  const kinds = Object.keys(EXTENSIONS) as Exclude<FileKind, 'other'>[];
+  return kinds.find((kind) => EXTENSIONS[kind].includes(extension)) ?? 'other';
+};

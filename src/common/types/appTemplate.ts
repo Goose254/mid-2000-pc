@@ -36,8 +36,8 @@ export interface AppWindowSize {
 export interface AppManifest {
   /** Identifiant unique de l’app (ex: taskmgr.exe) */
   id: string;
-  /** Nom affiché de l’application */
-  name: string;
+  /** Clé du nom affiché, dans le catalogue `common` (voir `getAppName`) */
+  nameKey: string;
   /** Icônes aux différentes résolutions */
   icons: AppIcons;
   /** True si l’app peut être lancée plusieurs fois */

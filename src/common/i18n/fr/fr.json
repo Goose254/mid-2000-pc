@@ -108,6 +108,14 @@
             "waveSound": "Son Wave",
             "compressedFolder": "Dossier compressé",
             "properties": "Propriétés"
+        },
+        "menu": {
+            "open": "Ouvrir",
+            "cut": "Couper",
+            "copy": "Copier",
+            "delete": "Supprimer",
+            "rename": "Renommer",
+            "emptyRecycleBin": "Vider la Corbeille"
         }
     },
     "explorer": {
@@ -130,7 +138,8 @@
                 "nameTaken": "Impossible de restaurer « {{name}} » : un élément du même nom existe déjà à son emplacement d'origine.",
                 "folderMissing": "Impossible de restaurer « {{name}} » : son dossier d'origine n'existe plus.",
                 "unknown": "Impossible de restaurer « {{name}} »."
-            }
+            },
+            "confirmEmpty": "Voulez-vous vraiment supprimer définitivement tous les éléments de la Corbeille ?"
         }
     },
     "taskbar": {
@@ -148,5 +157,98 @@
         "title": "{{program}} a rencontré un problème et doit fermer.",
         "message": "Nous vous prions de nous excuser pour le désagrément encouru. Les autres programmes ne sont pas concernés.",
         "close": "Fermer"
+    },
+    "apps": {
+        "explorer": "Explorateur Windows",
+        "notepad": "Bloc-notes",
+        "taskManager": "Gestionnaire des tâches de Windows",
+        "taskManagerShort": "Gestionnaire des tâches",
+        "userAccounts": "Comptes d'utilisateurs",
+        "minesweeper": "Démineur",
+        "calculator": "Calculatrice",
+        "controlPanel": "Panneau de configuration"
+    },
+    "places": {
+        "myComputer": "Poste de travail",
+        "myDocuments": "Mes documents",
+        "myPictures": "Mes images",
+        "myMusic": "Ma musique",
+        "recycleBin": "Corbeille",
+        "favorites": "Favoris",
+        "desktop": "Bureau",
+        "sharedDocuments": "Documents partagés",
+        "localDisk": "Disque local (C:)"
+    },
+    "files": {
+        "newFolder": "Nouveau dossier",
+        "newTextDocument": "Nouveau document texte",
+        "copyOf": "Copie de {{name}}",
+        "copyNumberOf": "Copie ({{number}}) de {{name}}",
+        "renameErrorTitle": "Erreur lors du changement de nom du fichier ou du dossier",
+        "pasteErrorTitle": "Erreur lors de la copie du fichier ou du dossier",
+        "createErrorTitle": "Impossible de créer l'élément",
+        "error": {
+            "EEXIST": "un fichier ou un dossier portant ce nom existe déjà.",
+            "EINVAL": "un nom de fichier ne peut pas contenir les caractères suivants : \\ / : * ? \" < > |",
+            "EPERM": "cette opération n'est pas autorisée sur cet élément.",
+            "ENOENT": "l'élément n'existe plus à cet emplacement.",
+            "unknown": "l'opération a échoué."
+        },
+        "noProgram": "Windows ne peut pas ouvrir « {{name}} » : aucun programme n'est associé à ce type de fichier.",
+        "trashTitle": "Confirmation de la suppression du fichier",
+        "trashManyTitle": "Confirmation de la suppression de plusieurs fichiers",
+        "trashOne": "Voulez-vous vraiment envoyer « {{name}} » dans la Corbeille ?",
+        "trashMany": "Voulez-vous vraiment envoyer ces {{total}} éléments dans la Corbeille ?"
+    },
+    "dialog": {
+        "ok": "OK",
+        "cancel": "Annuler",
+        "apply": "Appliquer",
+        "yes": "Oui",
+        "no": "Non",
+        "close": "Fermer"
+    },
+    "startMenu": {
+        "defaultUser": "Utilisateur",
+        "email": "Courrier électronique",
+        "mediaPlayer": "Lecteur Windows Media",
+        "tour": "Visite guidée de Windows XP",
+        "allPrograms": "Tous les programmes",
+        "activation": "Activation de Windows",
+        "catalog": "Catalogue Windows",
+        "defaultPrograms": "Configurer les programmes par défaut",
+        "accessories": "Accessoires",
+        "startup": "Démarrage",
+        "games": "Jeux",
+        "recentDocuments": "Mes documents récents",
+        "printers": "Imprimantes et télécopieurs",
+        "help": "Aide et support",
+        "search": "Rechercher",
+        "run": "Exécuter...",
+        "logOff": "Fermer la session",
+        "turnOff": "Arrêter l'ordinateur"
+    },
+    "shutdown": {
+        "title": "Arrêter l'ordinateur",
+        "standby": "Mettre en veille",
+        "turnOff": "Arrêter",
+        "restart": "Redémarrer"
+    },
+    "fileDialog": {
+        "openTitle": "Ouvrir",
+        "saveTitle": "Enregistrer sous",
+        "lookIn": "Regarder dans :",
+        "saveIn": "Enregistrer dans :",
+        "up": "Dossier parent",
+        "newFolder": "Créer un nouveau dossier",
+        "fileName": "Nom du fichier :",
+        "filesOfType": "Fichiers de type :",
+        "saveAsType": "Type :",
+        "open": "Ouvrir",
+        "save": "Enregistrer",
+        "notFound": "{{name}}\nFichier introuvable.\nVérifiez que le nom de fichier est correct.",
+        "invalidName": "{{name}}\nCe nom de fichier n'est pas valide.",
+        "missingFolder": "{{name}}\nLe chemin d'accès n'existe pas.\nVérifiez que le chemin d'accès est correct.",
+        "overwrite": "{{path}} existe déjà.\nVoulez-vous le remplacer ?"
     }
 }

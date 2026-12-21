@@ -18,6 +18,8 @@ export interface WindowInfo {
   fixedSize?: boolean;
   /** « Toujours visible » : reste au-dessus des fenêtres ordinaires. */
   alwaysOnTop?: boolean;
+  /** Réduite, la fenêtre n'a pas de bouton dans la barre des tâches. */
+  hideWhenMinimized?: boolean;
   /**
    * Demande l'accord de l'application avant la fermeture. Retourne `true` si la
    * fenêtre peut se fermer tout de suite ; sinon l'application affiche sa

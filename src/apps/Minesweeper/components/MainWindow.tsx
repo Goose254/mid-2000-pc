@@ -60,11 +60,6 @@ const cellIcons = {
       mistake: iconMistake,
 }
 
-/* The toolbar menus stay open while their button has the focus, so an item click blurs it to close them */
-const closeMenu = () => {
-      (document.activeElement as HTMLElement | null)?.blur()
-}
-
 /* The grid uses event delegation: one set of handlers on the container instead of one per cell,
    the targeted cell is found back through the data attributes of the memoized cells */
 const getCellFromEvent = (event: React.MouseEvent): { row: number; col: number } | null => {
@@ -155,11 +150,6 @@ export const MinesweeperMainWindow: React.FC<MinesweeperMainWindowProps> = ({ wi
             return () => window.removeEventListener('keydown', handleKeyDown)
       }, [isWindowActive, activeDialog, resetGame])
 
-      /* The active difficulty and the enabled options display a checkmark in the menu */
-      const getMenuCheck = (checked: boolean) => {
-            return checked ? <span className={styles.menuCheck}>✓</span> : undefined
-      }
-
       const getCellIcon = (
             cell: Cell,
             gameOver: boolean,
@@ -203,29 +193,29 @@ export const MinesweeperMainWindow: React.FC<MinesweeperMainWindowProps> = ({ wi
                         <WindowToolbar>
                               <WindowToolbarMenuButton label="Partie">
                                     <FloatingMenu>
-                                          <MenuItem label="Nouvelle partie" info="F2" onClick={() => {closeMenu(); resetGame()}} />
+                                          <MenuItem label="Nouvelle partie" info="F2" onClick={() => resetGame()} />
                                           <MenuSeparator />
-                                          <MenuItem label="Débutant" iconElement={getMenuCheck(difficulty === 'beginner')} onClick={() => {closeMenu(); resetGame('beginner')}} />
-                                          <MenuItem label="Intermédiaire" iconElement={getMenuCheck(difficulty === 'intermediate')} onClick={() => {closeMenu(); resetGame('intermediate')}} />
-                                          <MenuItem label="Expert" iconElement={getMenuCheck(difficulty === 'expert')} onClick={() => {closeMenu(); resetGame('expert')}} />
-                                          <MenuItem label="Personnalisé..." iconElement={getMenuCheck(difficulty === 'custom')} onClick={() => {closeMenu(); openDialog('custom')}} />
+                                          <MenuItem label="Débutant" mark={difficulty === 'beginner' && 'check'} onClick={() => resetGame('beginner')} />
+                                          <MenuItem label="Intermédiaire" mark={difficulty === 'intermediate' && 'check'} onClick={() => resetGame('intermediate')} />
+                                          <MenuItem label="Expert" mark={difficulty === 'expert' && 'check'} onClick={() => resetGame('expert')} />
+                                          <MenuItem label="Personnalisé..." mark={difficulty === 'custom' && 'check'} onClick={() => openDialog('custom')} />
                                           <MenuSeparator />
-                                          <MenuItem label="Marques (?)" iconElement={getMenuCheck(marksEnabled)} onClick={() => {closeMenu(); toggleMarks()}} />
-                                          <MenuItem label="Couleur" />
-                                          <MenuItem label="Son" iconElement={getMenuCheck(soundEnabled)} onClick={() => {closeMenu(); toggleSound()}} />
+                                          <MenuItem label="Marques (?)" mark={marksEnabled && 'check'} onClick={() => toggleMarks()} />
+                                          <MenuItem label="Couleur" disabled />
+                                          <MenuItem label="Son" mark={soundEnabled && 'check'} onClick={() => toggleSound()} />
                                           <MenuSeparator />
-                                          <MenuItem label="Meilleurs temps..." onClick={() => {closeMenu(); openDialog('bestTimes')}} />
+                                          <MenuItem label="Meilleurs temps..." onClick={() => openDialog('bestTimes')} />
                                           <MenuSeparator />
-                                          <MenuItem label="Quitter" onClick={() => {closeMenu(); useWindowsStore.getState().closeWindow(windowId)}} />
+                                          <MenuItem label="Quitter" onClick={() => useWindowsStore.getState().closeWindow(windowId)} />
                                     </FloatingMenu>
                               </WindowToolbarMenuButton>
                               <WindowToolbarMenuButton label="?">
                                     <FloatingMenu>
-                                          <MenuItem label="Sommaire"/>
-                                          <MenuItem label="Aide sur..."/>
-                                          <MenuItem label="Utiliser l'aide"/>
+                                          <MenuItem label="Sommaire" disabled />
+                                          <MenuItem label="Aide sur..." disabled />
+                                          <MenuItem label="Utiliser l'aide" disabled />
                                           <MenuSeparator />
-                                          <MenuItem label="À propos du Démineur..." onClick={() => {closeMenu(); openDialog('about')}} />
+                                          <MenuItem label="À propos du Démineur..." onClick={() => openDialog('about')} />
                                     </FloatingMenu>
                               </WindowToolbarMenuButton>
                         </WindowToolbar>

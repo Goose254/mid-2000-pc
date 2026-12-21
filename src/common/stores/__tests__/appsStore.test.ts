@@ -24,7 +24,7 @@ const icons = { large: 'l.png', medium: 'm.png', small: 's.png', xsmall: 'xs.png
 const fakeImplementation: AppImplementation<never, unknown> = {
   MainWindow: () => null,
   init: function (pid, args) {
-    initCalls.push({ appName: this.name, pid, args });
+    initCalls.push({ appName: this.nameKey, pid, args });
     return { killInstance: () => {} };
   },
 };
@@ -32,7 +32,7 @@ const fakeImplementation: AppImplementation<never, unknown> = {
 const fakeApp = (id: string, multiInstance: boolean): AppDefinition => ({
   id,
   executables: [id],
-  name: `Application ${id}`,
+  nameKey: `Application ${id}`,
   icons,
   multiInstance,
   load: () => {

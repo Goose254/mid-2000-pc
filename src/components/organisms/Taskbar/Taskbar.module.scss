@@ -31,6 +31,7 @@ $start-button-bg-repeat: no-repeat, no-repeat;
 $start-button-bg-size: contain, contain, calc(100% - 8px) 100%;
 
 .startButton {
+  flex-shrink: 0;
   height: $start-button-height;
   padding: $start-button-padding;
   color: $start-button-color;
@@ -89,10 +90,11 @@ $taskbar-window-buttons-margin-left: 8px;
 
 .taskbarTools {
   display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
   height: $taskbar-tools-height;
-  position: fixed;
-  bottom: 0;
-  right: 0;
+  margin-left: auto;
   padding: $taskbar-tools-padding;
   color: $taskbar-tools-color;
   font-family: $taskbar-tools-font-family;
@@ -104,18 +106,20 @@ $taskbar-window-buttons-margin-left: 8px;
   background-size: contain, 100% 100%;
   line-height: 17px;
 
-  &:has(> img) {
-    padding-left: 8px;
-  }
+  white-space: nowrap;
 
   & > img {
-    margin-top: 1px;
-    margin-right: 6px;
+    width: 16px;
+    height: 16px;
   }
 }
 
-// Boutons des fenêtres de la Taskbar
+// Boutons des fenêtres de la Taskbar : ils rétrécissent pour tenir entre le
+// bouton Démarrer et la zone de notification.
 .taskbarWindowButtons {
   display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
   margin-left: $taskbar-window-buttons-margin-left;
 }

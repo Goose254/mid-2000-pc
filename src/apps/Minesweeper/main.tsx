@@ -4,6 +4,7 @@ import { getWindowSize } from './components/useMinesweeper';
 
 // Importe tes stores correspondants
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { getAppName } from '@/apps/registry';
 import { getWindowIdForInstance } from '@/common/utils/windowId';
 
 // La fiche du Démineur (identifiant, nom, icônes, icône du bureau) est dans le
@@ -11,7 +12,8 @@ import { getWindowIdForInstance } from '@/common/utils/windowId';
 export const MinesweeperApp: AppImplementation<{ windowId: string }> = {
   MainWindow: MinesweeperMainWindow,
   init: function (pid: string): AppInstanceControl {
-    const { name, icons, MainWindow } = this
+    const { icons, MainWindow } = this;
+    const name = getAppName(this);
 
     // Génère un ID de fenêtre stable pour cette instance
     const windowId = getWindowIdForInstance(pid, 'main');

@@ -29,6 +29,8 @@ export {
   isSameOrDescendant,
   isValidName,
 } from './paths';
+export { extensionOf, fileKind } from './fileTypes';
+export type { FileKind } from './fileTypes';
 export { FS_STORAGE_KEY } from './persistence';
 export { useFsStore } from './fsStore';
 export type { FsState } from './fsStore';

@@ -10,7 +10,7 @@
  * Ces fonctions sont directement testables et réutilisables par tous les
  * sous-composants (volet des tâches, arborescence, vues, barre d'état…).
  */
-import { DRIVE, ROOT_PATH, SEPARATOR, getBaseName, getParentPath, normalizePath } from '@/common/fs';
+import { DRIVE, ROOT_PATH, SEPARATOR, extensionOf, fileKind, getBaseName, getParentPath, normalizePath } from '@/common/fs';
 import type { FsDirEntry, FsNodeType } from '@/common/fs';
 import { COMPUTER, SPECIAL_PATHS, TRASH } from './locations';
 import type { Location } from './locations';
@@ -126,7 +126,6 @@ const SYSTEM_FOLDERS = [
   ...Object.values(SPECIAL_PATHS),
   'C:\\Documents and Settings',
   'C:\\Documents and Settings\\Utilisateur',
-  'C:\\Documents and Settings\\Utilisateur\\Bureau',
   'C:\\Program Files',
   'C:\\WINDOWS',
   'C:\\WINDOWS\\system32',
@@ -227,17 +226,6 @@ export const isDriveRoot = (path: string): boolean => normalizePath(path) === RO
 // Résolution d'icône / type / nom affiché
 // ---------------------------------------------------------------------------
 
-/** Extension en minuscules SANS le point, ou '' si aucune. */
-export const extensionOf = (name: string): string => {
-  const dot = name.lastIndexOf('.');
-  if (dot <= 0 || dot === name.length - 1) return '';
-  return name.slice(dot + 1).toLowerCase();
-};
-
-const IMAGE_EXTS = new Set(['bmp', 'jpg', 'jpeg', 'gif', 'png', 'tif', 'tiff', 'ico']);
-const AUDIO_EXTS = new Set(['mp3', 'wav', 'wma', 'mid', 'midi']);
-const TEXT_EXTS = new Set(['txt', 'log', 'nfo', 'me', '1st', 'text']);
-
 /** Libellé de type d'un fichier d'après son extension (colonne Type). */
 export const fileTypeLabel = (name: string): string => {
   const ext = extensionOf(name);
@@ -292,11 +280,14 @@ export const folderTypeLabel = (path: string): string => {
 
 /** Jeu d'icônes d'un fichier selon son extension. */
 export const fileIconSet = (name: string): IconSet => {
-  const ext = extensionOf(name);
-  if (IMAGE_EXTS.has(ext)) return FILE_GENERIC_ICONS;
-  if (AUDIO_EXTS.has(ext)) return MUSIC_ICONS;
-  if (TEXT_EXTS.has(ext) || ext === 'ini' || ext === 'inf' || ext === '') return FILE_TEXT_ICONS;
-  return FILE_TEXT_ICONS;
+  switch (fileKind(name)) {
+    case 'text':
+      return FILE_TEXT_ICONS;
+    case 'audio':
+      return MUSIC_ICONS;
+    default:
+      return FILE_GENERIC_ICONS;
+  }
 };
 
 /** Jeu d'icônes d'un dossier selon son chemin (dossiers spéciaux reconnus). */

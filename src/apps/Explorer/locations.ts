@@ -22,6 +22,7 @@ export const SPECIAL_PATHS = {
   myDocuments: 'C:\\Mes documents',
   myPictures: 'C:\\Mes documents\\Mes images',
   myMusic: 'C:\\Mes documents\\Ma musique',
+  desktop: 'C:\\Documents and Settings\\Utilisateur\\Bureau',
   favoris: 'C:\\Documents and Settings\\Utilisateur\\Favoris',
   sharedDocuments: 'C:\\Documents and Settings\\All Users',
 } as const;

@@ -14,6 +14,7 @@
  * Il reste ainsi testable sans DOM. Le lancement passe par
  * `useAppsStore.getState().launchApp(id, args)`.
  */
+import i18n from 'i18next';
 import type { AppImplementation, AppManifest } from '@/common/types/appTemplate';
 import { COMPUTER, SPECIAL_PATHS, TRASH } from './Explorer/locations';
 import type { ExplorerLaunchArgs } from './Explorer/locations';
@@ -61,8 +62,8 @@ export interface AppShortcut<Args = unknown> {
    * la position de l'icône est conservée dans le `localStorage`.
    */
   id: string;
-  /** Libellé affiché ; le nom de l'application par défaut. */
-  label?: string;
+  /** Clé du libellé dans le catalogue `common` ; le nom de l'application par défaut. */
+  labelKey?: string;
   /** Icône affichée ; l'icône 32×32 de l'application par défaut. */
   icon?: string;
   /** Arguments transmis à l'application au lancement. */
@@ -85,6 +86,9 @@ export interface StartMenuShortcut<Args = unknown> extends AppShortcut<Args> {
   id: StartMenuSlot;
 }
 
+/** Dossiers de « Tous les programmes ». */
+export type ProgramFolder = 'accessories' | 'games';
+
 /** Entrée du registre : la fiche d'une application et là où elle apparaît. */
 export interface AppDefinition<Args = unknown> extends AppManifest {
   /**
@@ -94,6 +98,8 @@ export interface AppDefinition<Args = unknown> extends AppManifest {
   executables: readonly [string, ...string[]];
   /** Icônes du bureau qui lancent l'application. */
   desktop?: readonly AppShortcut<Args>[];
+  /** Dossier de « Tous les programmes » où l'application est rangée. */
+  programFolder?: ProgramFolder;
   /** Entrées du menu Démarrer qui lancent l'application. */
   startMenu?: readonly StartMenuShortcut<Args>[];
   /**
@@ -108,7 +114,8 @@ export interface AppDefinition<Args = unknown> extends AppManifest {
 export interface ResolvedShortcut {
   id: string;
   appId: string;
-  label: string;
+  /** Clé du libellé dans le catalogue `common`. */
+  labelKey: string;
   icon: string;
   args?: unknown;
 }
@@ -130,7 +137,8 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
   defineApp<ExplorerLaunchArgs>({
     id: 'explorer.exe',
     executables: ['explorer.exe'],
-    name: 'Poste de travail',
+    programFolder: 'accessories',
+    nameKey: 'apps.explorer',
     icons: {
       large: ExplorerIcon48,
       medium: ExplorerIcon32,
@@ -140,42 +148,43 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     multiInstance: true,
     defaultWindowSize: { width: 760, height: 540 },
     desktop: [
-      { id: 'my-computer', label: 'Poste de travail', icon: DesktopMyComputerIcon, args: { location: COMPUTER } },
+      { id: 'my-computer', labelKey: 'places.myComputer', icon: DesktopMyComputerIcon, args: { location: COMPUTER } },
       {
         id: 'my-documents',
-        label: 'Mes Documents',
+        labelKey: 'places.myDocuments',
         icon: DesktopMyDocumentsIcon,
         args: { location: { kind: 'folder', path: SPECIAL_PATHS.myDocuments } },
       },
-      { id: 'recycle-bin', label: 'Corbeille', icon: DesktopRecycleBinIcon, args: { location: TRASH } },
+      { id: 'recycle-bin', labelKey: 'places.recycleBin', icon: DesktopRecycleBinIcon, args: { location: TRASH } },
     ],
     startMenu: [
       {
         id: 'my-documents',
-        label: 'Mes documents',
+        labelKey: 'places.myDocuments',
         icon: StartMyDocumentsIcon,
         args: { location: { kind: 'folder', path: SPECIAL_PATHS.myDocuments } },
       },
       {
         id: 'my-pictures',
-        label: 'Mes images',
+        labelKey: 'places.myPictures',
         icon: StartMyPicturesIcon,
         args: { location: { kind: 'folder', path: SPECIAL_PATHS.myPictures } },
       },
       {
         id: 'my-music',
-        label: 'Ma musique',
+        labelKey: 'places.myMusic',
         icon: StartMyMusicIcon,
         args: { location: { kind: 'folder', path: SPECIAL_PATHS.myMusic } },
       },
-      { id: 'my-computer', label: 'Poste de travail', icon: StartMyComputerIcon, args: { location: COMPUTER } },
+      { id: 'my-computer', labelKey: 'places.myComputer', icon: StartMyComputerIcon, args: { location: COMPUTER } },
     ],
     load: () => import('./Explorer/main').then((module) => module.ExplorerApp),
   }),
   defineApp<NotepadLaunchArgs>({
     id: 'notepad.exe',
     executables: ['notepad.exe'],
-    name: 'Bloc-notes',
+    programFolder: 'accessories',
+    nameKey: 'apps.notepad',
     icons: {
       large: NotepadIcon32,
       medium: NotepadIcon32,
@@ -189,7 +198,8 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
   defineApp({
     id: 'taskmgr.exe',
     executables: ['taskmgr.exe'],
-    name: 'Gestionnaire des tâches de Windows',
+    programFolder: 'accessories',
+    nameKey: 'apps.taskManager',
     icons: {
       large: TaskManagerIcon32,
       medium: TaskManagerIcon32,
@@ -198,7 +208,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     },
     multiInstance: false,
     defaultWindowSize: { width: 503, height: 493 },
-    desktop: [{ id: 'task-manager', label: 'Gestionnaire des tâches' }],
+    desktop: [{ id: 'task-manager', labelKey: 'apps.taskManagerShort' }],
     load: () => import('./TaskManager/main').then((module) => module.TaskManagerApp),
   }),
   defineApp({
@@ -208,7 +218,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     // Démarrer).
     id: 'nusrmgr.cpl',
     executables: ['nusrmgr.cpl', 'control.exe'],
-    name: "Comptes d'utilisateurs",
+    nameKey: 'apps.userAccounts',
     icons: {
       large: UserAccountsIcon48,
       medium: UserAccountsIcon32,
@@ -217,7 +227,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     },
     multiInstance: false,
     defaultWindowSize: { width: 640, height: 480 },
-    startMenu: [{ id: 'control-panel', label: 'Panneau de configuration', icon: StartControlPanelIcon }],
+    startMenu: [{ id: 'control-panel', labelKey: 'apps.controlPanel', icon: StartControlPanelIcon }],
     load: () => import('./UserAccounts/main').then((module) => module.UserAccountsApp),
   }),
   defineApp({
@@ -225,7 +235,8 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     // de la géométrie de sa grille.
     id: 'winmine.exe',
     executables: ['winmine.exe'],
-    name: 'Démineur',
+    programFolder: 'games',
+    nameKey: 'apps.minesweeper',
     icons: {
       large: MinesweeperIcon32,
       medium: MinesweeperIcon32,
@@ -241,6 +252,9 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
 // ---------------------------------------------------------------------------
 // Recherche
 // ---------------------------------------------------------------------------
+
+/** Nom d'une application dans la langue de l'utilisateur. */
+export const getAppName = (app: Pick<AppManifest, 'nameKey'>): string => i18n.t(app.nameKey);
 
 /** Retrouve une application par son identifiant (ex: `taskmgr.exe`). */
 export const getAppById = (id: string): AppDefinition | undefined =>
@@ -290,7 +304,7 @@ export const findAppByCommand = (command: string): AppDefinition | undefined => 
 const resolveShortcut = (app: AppDefinition, shortcut: AppShortcut): ResolvedShortcut => ({
   id: shortcut.id,
   appId: app.id,
-  label: shortcut.label ?? app.name,
+  labelKey: shortcut.labelKey ?? app.nameKey,
   icon: shortcut.icon ?? app.icons.medium,
   args: shortcut.args,
 });
@@ -306,3 +320,9 @@ export const getStartMenuShortcuts = (): ResolvedShortcut[] =>
 /** L'application qui occupe un emplacement du menu Démarrer. */
 export const getStartMenuShortcut = (slot: StartMenuSlot): ResolvedShortcut | undefined =>
   getStartMenuShortcuts().find((shortcut) => shortcut.id === slot);
+
+/** Les applications d'un dossier de « Tous les programmes ». */
+export const getProgramShortcuts = (folder: ProgramFolder): ResolvedShortcut[] =>
+  APP_REGISTRY.filter((app) => app.programFolder === folder).map((app) =>
+    resolveShortcut(app, { id: app.id, icon: app.icons.xsmall })
+  );

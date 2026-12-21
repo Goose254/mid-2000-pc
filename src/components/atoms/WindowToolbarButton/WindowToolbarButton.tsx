@@ -1,38 +1,39 @@
 import React from 'react';
 import styles from './WindowToolbarButton.module.scss';
+import { MenuButton } from '@/components/molecules/PopupMenu/MenuButton';
 
-interface WindowToolbarButtonProps extends React.HTMLAttributes<HTMLButtonElement> {
+interface WindowToolbarButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   icon: string;
   label?: string;
+  /** Un `FloatingMenu` : le bouton l'ouvre au lieu d'agir. */
   children?: React.ReactNode;
-  className?: string;
 }
 
+/** Bouton d'une barre d'outils : icône, libellé facultatif, menu facultatif. */
 export const WindowToolbarButton: React.FC<WindowToolbarButtonProps> = ({
   icon,
   label,
   children,
-  className,
+  className = '',
   ...props
 }) => {
-  // Récupération de la classe de base depuis le module SCSS
-  const baseClass = styles.xpWindowToolbarButton;
-  const combinedClasses = [baseClass, children ? styles.hasChildren : null, className].filter(Boolean).join(" ");
-
-  return (
-    <button className={combinedClasses} {...props}>
+  const face = (
+    <>
       <span className={styles.xpWindowToolbarButtonIcon}>
-        <img src={icon} alt="Toolbar icon" />
+        <img src={icon} alt="" />
       </span>
-      {label && (
-        <span className={styles.xpWindowToolbarButtonLabel}>
-          {label}
-        </span>
-      )}
-      {children && (
-        <span className={styles.xpWindowToolbarButtonDropdownAddon}>▼</span>
-      )}
-      {children}
+      {label && <span className={styles.xpWindowToolbarButtonLabel}>{label}</span>}
+      {children && <span className={styles.xpWindowToolbarButtonDropdownAddon}>▼</span>}
+    </>
+  );
+  const classes = `${styles.xpWindowToolbarButton} ${className}`;
+
+  if (children) {
+    return <MenuButton face={face} menu={children} className={classes} openClassName={styles.open} {...props} />;
+  }
+  return (
+    <button type="button" className={classes} {...props}>
+      {face}
     </button>
   );
 };

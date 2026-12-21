@@ -6,6 +6,7 @@ import type { ExplorerLaunchArgs } from './locations';
 
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { useTaskbarStore } from '@/common/stores/taskbarStore';
+import { getAppName } from '@/apps/registry';
 import { getWindowIdForInstance } from '@/common/utils/windowId';
 
 /**
@@ -18,7 +19,8 @@ import { getWindowIdForInstance } from '@/common/utils/windowId';
 export const ExplorerApp: AppImplementation<ComponentProps<typeof ExplorerMainWindow>, ExplorerLaunchArgs> = {
   MainWindow: ExplorerMainWindow,
   init: function (pid: string, args?: ExplorerLaunchArgs): AppInstanceControl {
-    const { name, defaultWindowSize } = this;
+    const { defaultWindowSize } = this;
+    const name = getAppName(this);
     const windowId = getWindowIdForInstance(pid, 'main');
 
     // Les chemins de dossier sont normalisés ici : les raccourcis du registre

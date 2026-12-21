@@ -2,6 +2,7 @@ import { AppImplementation, AppInstanceControl } from '../../common/types/appTem
 import { UserAccountsMainWindow } from './components/MainWindow';
 
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { getAppName } from '@/apps/registry';
 import { getWindowIdForInstance } from '@/common/utils/windowId';
 
 /**
@@ -13,7 +14,8 @@ import { getWindowIdForInstance } from '@/common/utils/windowId';
 export const UserAccountsApp: AppImplementation<object> = {
   MainWindow: UserAccountsMainWindow,
   init: function (pid: string): AppInstanceControl {
-    const { name, icons, defaultWindowSize, MainWindow } = this;
+    const { icons, defaultWindowSize, MainWindow } = this;
+    const name = getAppName(this);
 
     const windowId = getWindowIdForInstance(pid, 'main');
 

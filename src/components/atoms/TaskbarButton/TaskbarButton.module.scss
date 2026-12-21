@@ -38,7 +38,10 @@ $active-hover: (
 
 .taskbarButton {
   display: flex;
-  width: 160px;
+  flex: 0 1 160px;
+  min-width: 0;
+  text-align: left;
+  cursor: inherit;
   height: 25px;
   margin-top: 3px;
   @include bg-images($inactive-default);
@@ -68,10 +71,18 @@ $active-hover: (
   align-items: center;
   pointer-events: none;
   width: 100%;
+  min-width: 0;
 
   .taskbarButtonIcon {
-    min-width: 16px;
+    flex-shrink: 0;
     margin-right: 4px;
+
+    // Certaines icônes n'existent qu'en 32 ou 48 pixels.
+    img {
+      display: block;
+      width: 16px;
+      height: 16px;
+    }
   }
   
   .taskbarButtonContentLabel {
