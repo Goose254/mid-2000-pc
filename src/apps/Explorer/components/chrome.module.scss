@@ -18,6 +18,7 @@ $xp-arrow-svg: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3
 }
 
 .body {
+  container: explorer-body / inline-size;
   display: flex;
   flex: 1 1 auto;
   min-height: 0;
@@ -127,6 +128,13 @@ $xp-arrow-svg: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3
   width: 200px;
   flex-shrink: 0;
   box-sizing: border-box;
+}
+
+// Comme sous XP, une fenêtre trop étroite se passe du volet des tâches.
+@container explorer-body (max-width: 430px) {
+  .taskScroll {
+    display: none;
+  }
 }
 
 .taskPane {

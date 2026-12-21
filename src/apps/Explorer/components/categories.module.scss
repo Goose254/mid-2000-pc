@@ -72,6 +72,12 @@
   }
 }
 
+@container explorer-body (max-width: 330px) {
+  .categories {
+    display: block;
+  }
+}
+
 .tasks {
   margin: 0;
   padding: 0;

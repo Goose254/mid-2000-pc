@@ -1,5 +1,6 @@
 import type { AppImplementation, AppInstanceControl } from '@/common/types/appTemplate';
 import type { WindowInfo } from '@/common/types/window';
+import { getWorkArea } from '@/common/utils/workArea';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { getWindowIdForInstance } from '@/common/utils/windowId';
 import { getAppName } from './registry';
@@ -33,13 +34,19 @@ export const singleWindowApp = <Args = undefined,>(
   MainWindow,
   init: function (pid: string, args?: Args): AppInstanceControl {
     const windowId = getWindowIdForInstance(pid, 'main');
+    const { defaultWindowSize } = this;
+    // Une feuille de propriétés tient sur un téléphone : son contenu se replie.
+    const size = defaultWindowSize && {
+      ...defaultWindowSize,
+      width: Math.min(defaultWindowSize.width, getWorkArea().width),
+    };
     useWindowsStore.getState().openWindow(
       windowId,
       pid,
       getAppName(this),
       <MainWindow windowId={windowId} args={args} />,
       <img src={this.icons.xsmall} alt="" />,
-      { size: this.defaultWindowSize, ...options }
+      { size, ...options }
     );
     return { killInstance: () => {} };
   },
