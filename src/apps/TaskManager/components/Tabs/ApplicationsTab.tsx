@@ -83,13 +83,12 @@ export const TaskManagerApplicationsTab: React.FC<TaskManagerApplicationsTabProp
 
   const goToApp = useCallback((appId?: string) => {
     if (appId) {
-      useWindowsStore.getState().toggleMinimizeWindow(taskManagerWindowId);
-      useWindowsStore.getState().bringToFront(appId);
+      useWindowsStore.getState().restoreWindow(appId);
     }
-  }, [taskManagerWindowId])
+  }, [])
 
   const killApp = (appId?: string) => {
-    if (appId) useWindowsStore.getState().closeWindow(appId);
+    if (appId) useWindowsStore.getState().requestCloseWindow(appId);
   }
 
   // Clic droit sur une ligne : sélectionne l'application puis ouvre le menu.
@@ -151,7 +150,7 @@ export const TaskManagerApplicationsTab: React.FC<TaskManagerApplicationsTabProp
           />
           <MenuItem
             label="Amener au premier plan"
-            onClick={() => { closeContextMenu(); useWindowsStore.getState().bringToFront(contextMenu.appId); }}
+            onClick={() => { closeContextMenu(); useWindowsStore.getState().restoreWindow(contextMenu.appId); }}
           />
           <MenuItem
             label="Réduire"

@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { selectDesktopWindows, selectTaskbarWindows, useWindowsStore } from '../windowsStore';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { selectTaskbarWindows, useWindowsStore } from '../windowsStore';
 import { useAppsStore } from '../appsStore';
 import type { WindowInfo } from '../../types/window';
 
@@ -540,22 +540,128 @@ describe('sélecteurs de la barre des tâches et du bureau', () => {
     expect(ids(selectTaskbarWindows(store().windows))).toEqual(['a', 'b']);
   });
 
-  it('garde le bouton d\'une fenêtre réduite, mais la retire du bureau', () => {
+  it('garde le bouton d\'une fenêtre réduite', () => {
     minimize('a');
 
     expect(ids(selectTaskbarWindows(store().windows))).toEqual(['a', 'b']);
-    expect(ids(selectDesktopWindows(store().windows))).toEqual(['dialog', 'b']);
-  });
-
-  it('affiche encore sur le bureau une fenêtre en cours de réduction (animation)', () => {
-    store().toggleMinimizeWindow('b');
-
-    expect(ids(selectDesktopWindows(store().windows))).toEqual(['a', 'dialog', 'b']);
   });
 
   it('signale la fenêtre active au bouton correspondant', () => {
     const active = selectTaskbarWindows(store().windows).filter((w) => w.isActive);
 
     expect(ids(active)).toEqual(['b']);
+  });
+});
+
+describe('restauration', () => {
+  it('rend visible et active une fenêtre réduite', () => {
+    open('a');
+    open('b');
+    minimize('a');
+
+    store().restoreWindow('a');
+
+    expect(store().windows.find((w) => w.id === 'a')).toMatchObject({
+      isMinimized: false,
+      isActive: true,
+      animationState: 'restoring',
+    });
+  });
+
+  it('n\'agrandit jamais une fenêtre de taille fixe', () => {
+    open('fixe', { fixedSize: true });
+
+    store().toggleMaximizeWindow('fixe');
+
+    expect(store().windows[0].animationState).toBe('none');
+  });
+});
+
+describe('fermeture avec accord de l\'application', () => {
+  it('ferme tout de suite une fenêtre qui n\'a rien à demander', () => {
+    open('a');
+    const onClosed = vi.fn();
+
+    store().requestCloseWindow('a', onClosed);
+
+    expect(ids(store().windows)).toEqual([]);
+    expect(onClosed).toHaveBeenCalledOnce();
+  });
+
+  it('attend la réponse de l\'application', () => {
+    open('a');
+    let answerYes = () => {};
+    store().updateWindow('a', {
+      beforeClose: (proceed) => {
+        answerYes = proceed;
+        return false;
+      },
+    });
+
+    store().requestCloseWindow('a');
+    expect(ids(store().windows)).toEqual(['a']);
+
+    answerYes();
+    expect(ids(store().windows)).toEqual([]);
+  });
+
+  it('demande leur accord aux fenêtres une par une avant de terminer la session', () => {
+    open('a');
+    open('b');
+    open('c');
+    const answers: Record<string, () => void> = {};
+    const ask = (id: string) => (proceed: () => void) => {
+      answers[id] = proceed;
+      return false;
+    };
+    store().updateWindow('a', { beforeClose: ask('a') });
+    store().updateWindow('c', { beforeClose: ask('c') });
+    const onReady = vi.fn();
+
+    store().confirmCloseAll(onReady);
+    expect(Object.keys(answers)).toEqual(['a']);
+
+    answers.a();
+    expect(Object.keys(answers)).toEqual(['a', 'c']);
+    expect(onReady).not.toHaveBeenCalled();
+
+    answers.c();
+    expect(onReady).toHaveBeenCalledOnce();
+    expect(ids(store().windows)).toEqual(['b']);
+  });
+});
+
+describe('fenêtres et bords de l\'écran', () => {
+  beforeEach(() => vi.stubGlobal('window', { innerWidth: 1000, innerHeight: 730 }));
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('garde la barre de titre accessible pendant un déplacement', () => {
+    open('a', { position: { x: 0, y: 0 }, size: { width: 400, height: 300 } });
+
+    store().setWindowPosition('a', { x: 50, y: -40 });
+    expect(store().windows[0].position).toEqual({ x: 50, y: 0 });
+
+    store().setWindowPosition('a', { x: 2000, y: 2000 });
+    expect(store().windows[0].position).toEqual({ x: 900, y: 670 });
+  });
+
+  it('réduit à l\'ouverture une fenêtre plus grande que l\'écran', () => {
+    open('a', { position: { x: 100, y: 100 }, size: { width: 1600, height: 400 } });
+
+    expect(store().windows[0]).toMatchObject({
+      position: { x: 0, y: 100 },
+      size: { width: 1000, height: 400 },
+    });
+  });
+
+  it('fait repartir la cascade au lieu de sortir de l\'écran', () => {
+    for (let i = 0; i < 40; i += 1) {
+      open(`w${i}`, { position: { x: 100, y: 100 }, size: { width: 600, height: 400 } });
+    }
+
+    for (const { position, size } of store().windows) {
+      expect(position.x + size.width).toBeLessThanOrEqual(1000);
+      expect(position.y + size.height).toBeLessThanOrEqual(700);
+    }
   });
 });

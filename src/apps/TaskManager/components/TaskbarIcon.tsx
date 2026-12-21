@@ -85,7 +85,7 @@ export const TaskManagerTaskbarIcon: React.FC<TaskManagerTaskbarIconProps> = ({ 
 
   return (
     <>
-      <img src={icon} onContextMenu={handleContextMenu} onDoubleClick={() => useWindowsStore.getState().bringToFront(taskManagerWindowId)} />
+      <img src={icon} onContextMenu={handleContextMenu} onDoubleClick={() => useWindowsStore.getState().restoreWindow(taskManagerWindowId)} />
       {contextMenu.visible && (
         <div ref={contextMenuRef}>
           <FloatingMenu

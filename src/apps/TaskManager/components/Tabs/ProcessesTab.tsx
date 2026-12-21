@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import styles from './ApplicationsTab.module.scss';
 
-import { useWindowsStore } from '@/common/stores/windowsStore';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useSystemStore } from '@/common/stores/systemStore';
 import { Button } from '@/components/atoms/Button/Button';
@@ -196,15 +195,9 @@ export const TaskManagerProcessesTab: React.FC<ProcessesTabProps> = ({ taskManag
   /** Termine réellement un processus « normal ». */
   const performTerminate = useCallback(
     (proc: ProcessRow) => {
-      // On ferme les vraies fenêtres associées à l'instance par leur id de
-      // fenêtre : `closeWindow` déclenche en cascade `killInstance` une fois la
-      // dernière fenêtre fermée (même logique que l'onglet Applications).
-      const relatedWindows = useWindowsStore.getState().windows.filter((window) => window.appPid === proc.pid);
-
-      if (relatedWindows.length > 0) {
-        relatedWindows.forEach((window) => useWindowsStore.getState().closeWindow(window.id));
-      } else if (useAppsStore.getState().instances.some((instance) => instance.pid === proc.pid)) {
-        // Instance sans fenêtre encore référencée : on la retire directement.
+      // Contrairement à « Fin de tâche », l'application n'a pas son mot à dire :
+      // `killInstance` ferme ses fenêtres sans passer par `beforeClose`.
+      if (useAppsStore.getState().instances.some((instance) => instance.pid === proc.pid)) {
         useAppsStore.getState().killInstance(proc.pid);
       } else {
         // Processus système synthétique (svchost, spoolsv, ...) : on le retire

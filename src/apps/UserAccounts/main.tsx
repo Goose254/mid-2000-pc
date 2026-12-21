@@ -27,15 +27,7 @@ export const UserAccountsApp: AppImplementation<object> = {
     );
 
     return {
-      // On ferme via le pid (et non le windowId) : `closeWindow` est déjà en train
-      // de retirer la fenêtre quand il déclenche `killInstance`, donc rappeler
-      // `closeWindow(windowId)` ici ré-entrerait sur la même fenêtre et bouclerait
-      // à l'infini (le X restait alors sans effet). Passer le pid — qui ne
-      // correspond à aucun id de fenêtre (suffixe `_main`) — est un no-op sûr,
-      // exactement comme les autres apps (Minesweeper, Explorer, TaskManager).
-      killInstance: () => {
-        useWindowsStore.getState().closeWindow(pid);
-      },
+      killInstance: () => {},
     };
   },
 };

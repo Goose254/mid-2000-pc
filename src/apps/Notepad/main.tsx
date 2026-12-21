@@ -39,7 +39,6 @@ export const NotepadApp: AppImplementation<ComponentProps<typeof NotepadMainWind
 
     return {
       killInstance: () => {
-        useWindowsStore.getState().closeWindow(pid);
         useTaskbarStore.getState().removeToolIcon(pid);
       },
     };

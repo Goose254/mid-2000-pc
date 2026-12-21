@@ -1,5 +1,5 @@
 import React, { CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { selectDesktopWindows, useWindowsStore } from '@/common/stores/windowsStore';
+import { useWindowsStore } from '@/common/stores/windowsStore';
 import { useOverlaysStore } from '@/common/stores/overlaysStore';
 
 import { WindowsShutdownOverlay } from '@/components/templates/WindowsShutdownOverlay/WindowsShutdownOverlay';
@@ -302,6 +302,13 @@ export const Desktop: React.FC = () => {
     };
   }, []);
 
+  // L'écran rétrécit : aucune fenêtre ne doit rester hors de portée.
+  useEffect(() => {
+    const { keepWindowsInWorkArea } = useWindowsStore.getState();
+    window.addEventListener('resize', keepWindowsInWorkArea);
+    return () => window.removeEventListener('resize', keepWindowsInWorkArea);
+  }, []);
+
   useEffect(() => {
     const desktopArea = desktopAreaRef.current;
     if (!desktopArea) {
@@ -563,8 +570,8 @@ export const Desktop: React.FC = () => {
         })}
       </div>
 
-      {/* Fenêtres (non minimisées) */}
-      {selectDesktopWindows(windows).map((window) => (
+      {/* Fenêtres : les réduites restent montées, `Window` les masque. */}
+      {windows.map((window) => (
         <Window key={window.id} id={window.id}>
           {window.content}
         </Window>

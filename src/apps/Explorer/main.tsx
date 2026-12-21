@@ -37,12 +37,6 @@ export const ExplorerApp: AppImplementation<ComponentProps<typeof ExplorerMainWi
 
     return {
       killInstance: () => {
-        // IMPORTANT : fermer par `pid` (et non `windowId`). `closeWindow` appelle
-        // `killInstance` en cascade DANS son `set()` ; refermer par `windowId`
-        // relancerait la cascade (récursion infinie). La fenêtre est déjà retirée
-        // par le `closeWindow(windowId)` du bouton de fermeture ; ici on ne fait
-        // que le nettoyage (même patron que le Gestionnaire des tâches).
-        useWindowsStore.getState().closeWindow(pid);
         useTaskbarStore.getState().removeToolIcon(pid);
       },
     };

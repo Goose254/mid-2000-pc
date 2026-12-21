@@ -38,13 +38,9 @@ export const TaskManagerApp: AppImplementation<{ taskManagerWindowId: string }> 
     // On retourne l'objet de contrôle pour cette instance
     return {
       killInstance: () => {
-        // Ferme la fenêtre via le store windows
-        useWindowsStore.getState().closeWindow(pid);
         // Retire l'icône de la taskbar via le store dédié
         useTaskbarStore.getState().removeToolIcon(pid);
-        // Ici, d'autres actions de nettoyage spécifiques peuvent être effectuées.
       }
-      // D'autres fonctions de contrôle (bringToFront, minimize, etc.) peuvent être ajoutées ici.
     };
   }
 };

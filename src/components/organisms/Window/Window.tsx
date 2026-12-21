@@ -1,10 +1,10 @@
-import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useCallback, useMemo } from 'react';
 import { TitleBar } from '../../molecules/TitleBar/TitleBar';
 import styles from './Window.module.scss';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { WindowInfo } from '@/common/types/window';
 import { ResizePole, resizeGeometry } from '@/common/utils/windowGeometry';
-import { TASKBAR_HEIGHT } from '@/common/constants/layout';
+import { getWindowRect, getWindowZIndex, getWorkArea } from '@/common/utils/workArea';
 
 export interface TitleBarButtonOptions {
   visible: boolean;
@@ -19,6 +19,13 @@ interface WindowProps {
 
 /** Redimensionnement en cours : le bord ou le coin tiré, ou `none`. */
 type ResizeState = ResizePole | 'none';
+
+/**
+ * Délai après lequel une animation est considérée comme finie même sans
+ * `transitionend` (géométrie identique avant et après, onglet masqué...).
+ * Volontairement plus long que la plus longue transition de la feuille SCSS.
+ */
+const ANIMATION_TIMEOUT_MS = 400;
 
 /**
  * Complète un bouton de barre de titre par son action par défaut.
@@ -44,6 +51,7 @@ export const Window: React.FC<WindowProps> = ({
     title,
     icon,
     zIndex,
+    alwaysOnTop,
     fixedSize,
     size,
     position,
@@ -94,15 +102,17 @@ export const Window: React.FC<WindowProps> = ({
         useWindowsStore.getState().toggleMaximizeWindow(id);
       }),
       close: withDefaultAction(buttons.close, () => {
-        useWindowsStore.getState().closeWindow(id);
+        useWindowsStore.getState().requestCloseWindow(id);
       }),
     };
   }, [buttons, fixedSize, id]);
 
   // Gestion du déplacement
-  const handleDragging = (e: React.MouseEvent) => {
-    // Si la fenêtre est maximisée ou fixe, on ne bouge pas
-    if (isMaximized) return;
+  const handleDragging = (e: React.PointerEvent) => {
+    // Une fenêtre agrandie ne se déplace pas ; seul le bouton principal (ou le
+    // doigt) déplace, et jamais depuis un bouton de la barre de titre.
+    if (isMaximized || e.button !== 0) return;
+    if ((e.target as HTMLElement).closest('button')) return;
 
     setIsDragging(true);
     dragStart.current = {
@@ -112,9 +122,9 @@ export const Window: React.FC<WindowProps> = ({
   };
 
   // Gestion du redimensionnement
-  const handleResizing = (e: React.MouseEvent, pole: ResizePole) => {
+  const handleResizing = (e: React.PointerEvent, pole: ResizePole) => {
     // Empêche le redimensionnement si la fenêtre est fixe ou déjà maximisée
-    if (fixedSize || isMaximized) return;
+    if (fixedSize || isMaximized || e.button !== 0) return;
 
     e.stopPropagation();
     setWindowActive();
@@ -135,7 +145,7 @@ export const Window: React.FC<WindowProps> = ({
   // Le redimensionnement est calculé à partir de la géométrie capturée au début
   // du geste (resizeStartGeometry) : le handler reste ainsi stable pendant tout
   // le drag/resize et peut être une vraie dépendance du useEffect ci-dessous.
-  const handleMouseMove = useCallback((e: MouseEvent) => {
+  const handlePointerMove = useCallback((e: PointerEvent) => {
     if (isDragging) {
       setWindowPosition(id, {
         x: e.clientX - dragStart.current.x,
@@ -158,7 +168,7 @@ export const Window: React.FC<WindowProps> = ({
   }, [id, isDragging, isResizing, setWindowPosition, setWindowSize]);
 
   // Libération du clic souris (fin déplacement/redimensionnement)
-  const handleMouseUp = useCallback(() => {
+  const handlePointerUp = useCallback(() => {
     setIsDragging(false);
     setIsResizing('none');
   }, []);
@@ -166,14 +176,16 @@ export const Window: React.FC<WindowProps> = ({
   // Attache/détache les events globaux pour suivre le déplacement/redimensionnement
   useEffect(() => {
     if (isDragging || isResizing !== 'none') {
-      window.addEventListener('mousemove', handleMouseMove);
-      window.addEventListener('mouseup', handleMouseUp);
+      window.addEventListener('pointermove', handlePointerMove);
+      window.addEventListener('pointerup', handlePointerUp);
+      window.addEventListener('pointercancel', handlePointerUp);
       return () => {
-        window.removeEventListener('mousemove', handleMouseMove);
-        window.removeEventListener('mouseup', handleMouseUp);
+        window.removeEventListener('pointermove', handlePointerMove);
+        window.removeEventListener('pointerup', handlePointerUp);
+        window.removeEventListener('pointercancel', handlePointerUp);
       };
     }
-  }, [isDragging, isResizing, handleMouseMove, handleMouseUp]);
+  }, [isDragging, isResizing, handlePointerMove, handlePointerUp]);
 
   // Gestion du clic en dehors de la fenêtre pour la rendre inactive
   useEffect(() => {
@@ -208,17 +220,21 @@ export const Window: React.FC<WindowProps> = ({
   // State to track if we need to start restore from taskbar position
   const [startRestoreFromTaskbar, setStartRestoreFromTaskbar] = useState(false);
 
-  // Effect to handle animation start from taskbar button for restore
-  useEffect(() => {
-    if (animationState === 'restoring' && taskbarButtonRect) {
-      // Set flag to start from taskbar position
-      setStartRestoreFromTaskbar(true);
+  // Restauration : la fenêtre part du bouton de la barre des tâches. L'effet
+  // est synchrone (avant l'affichage), sans quoi elle apparaîtrait d'abord un
+  // instant à sa place finale. Deux images sont nécessaires pour que le
+  // navigateur ait dessiné le point de départ avant l'arrivée.
+  useLayoutEffect(() => {
+    if (animationState !== 'restoring' || !taskbarButtonRect) return;
 
-      // Use requestAnimationFrame to ensure React has time to render the initial state
-      requestAnimationFrame(() => {
-        setStartRestoreFromTaskbar(false);
-      });
-    }
+    setStartRestoreFromTaskbar(true);
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => setStartRestoreFromTaskbar(false));
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      setStartRestoreFromTaskbar(false);
+    };
   }, [animationState, taskbarButtonRect]);
 
   // Handle transitionend events to complete animations
@@ -226,21 +242,14 @@ export const Window: React.FC<WindowProps> = ({
     const windowElement = windowRef.current;
     if (!windowElement || !animationState || animationState === 'none') return;
 
-    let transitionCompleted = false;
+    let completed = false;
 
-    const handleTransitionEnd = (e: TransitionEvent) => {
-      // Only handle transitions on the window element itself, not children
-      if (e.target !== windowElement) return;
-
-      // Only handle opacity, width, height, top, or left transitions
-      if (!['opacity', 'width', 'height', 'top', 'left'].includes(e.propertyName)) return;
-
-      // Prevent multiple calls (transitionend fires for each CSS property)
-      if (transitionCompleted) return;
-      transitionCompleted = true;
+    const complete = () => {
+      // `transitionend` est émis pour chaque propriété CSS : une seule suffit.
+      if (completed) return;
+      completed = true;
 
       const store = useWindowsStore.getState();
-
       switch (animationState) {
         case 'minimizing':
           store.completeMinimizeAnimation(id);
@@ -257,27 +266,28 @@ export const Window: React.FC<WindowProps> = ({
       }
     };
 
+    const handleTransitionEnd = (e: TransitionEvent) => {
+      // Seules comptent les transitions de la fenêtre, pas celles de son contenu.
+      if (e.target !== windowElement) return;
+      if (['opacity', 'width', 'height', 'top', 'left'].includes(e.propertyName)) complete();
+    };
+
     windowElement.addEventListener('transitionend', handleTransitionEnd);
+    const timeout = setTimeout(complete, ANIMATION_TIMEOUT_MS);
 
     return () => {
       windowElement.removeEventListener('transitionend', handleTransitionEnd);
+      clearTimeout(timeout);
     };
   }, [id, animationState]);
 
   // Calculate position and size for animations
   const getAnimatedPositionAndSize = () => {
-    let animatedPosition = { ...position };
-    let animatedSize = { ...size };
+    // Une fenêtre agrandie occupe tout l'écran au-dessus de la barre des tâches.
+    const rect = getWindowRect({ isMaximized, position, size });
+    let animatedPosition = { x: rect.x, y: rect.y };
+    let animatedSize = { width: rect.width, height: rect.height };
     let animatedOpacity = 1;
-
-    // For maximized windows when not animating, use the whole screen above the taskbar
-    if (isMaximized && animationState === 'none') {
-      animatedPosition = { x: 0, y: 0 };
-      animatedSize = {
-        width: window.innerWidth,
-        height: window.innerHeight - TASKBAR_HEIGHT,
-      };
-    }
 
     if (animationState === 'minimizing' && taskbarButtonRect) {
       // Animate to taskbar button position
@@ -309,10 +319,7 @@ export const Window: React.FC<WindowProps> = ({
     } else if (animationState === 'maximizing') {
       // Will animate to maximized state
       animatedPosition = { x: 0, y: 0 };
-      animatedSize = {
-        width: window.innerWidth,
-        height: window.innerHeight - TASKBAR_HEIGHT,
-      };
+      animatedSize = getWorkArea();
     } else if (animationState === 'unmaximizing' && preMaximizePosition && preMaximizeSize) {
       // Will animate to previous position and size
       animatedPosition = preMaximizePosition;
@@ -349,9 +356,10 @@ export const Window: React.FC<WindowProps> = ({
     left: `${animatedPosition.x}px`,
     width: `${animatedSize.width}px`,
     height: `${animatedSize.height}px`,
-    zIndex: zIndex,
+    zIndex: getWindowZIndex({ zIndex, alwaysOnTop }),
     opacity: animatedOpacity,
-    // Hide completely if minimized and not animating (instead of return null)
+    // Réduite, la fenêtre reste montée mais masquée : son contenu (texte non
+    // enregistré, partie en cours, dossier affiché) est retrouvé tel quel.
     display: (isMinimized && animationState !== 'restoring' && animationState !== 'minimizing') ? 'none' : 'flex',
   };
 
@@ -374,14 +382,14 @@ export const Window: React.FC<WindowProps> = ({
     >
       {showResizeHandles && (
         <>
-          <div className={styles["window-top-resize"]} onMouseDown={(e) => handleResizing(e, 'n')} />
-          <div className={`${styles["window-corner-resize"]} ${styles.nw}`} onMouseDown={(e) => handleResizing(e, 'nw')} />
-          <div className={`${styles["window-corner-resize"]} ${styles.ne}`} onMouseDown={(e) => handleResizing(e, 'ne')} />
+          <div className={styles["window-top-resize"]} onPointerDown={(e) => handleResizing(e, 'n')} />
+          <div className={`${styles["window-corner-resize"]} ${styles.nw}`} onPointerDown={(e) => handleResizing(e, 'nw')} />
+          <div className={`${styles["window-corner-resize"]} ${styles.ne}`} onPointerDown={(e) => handleResizing(e, 'ne')} />
         </>
       )}
 
       {/* Barre de titre */}
-      <div onMouseDown={handleDragging}>
+      <div className={styles["window-title-bar"]} onPointerDown={handleDragging}>
         <TitleBar
           // On passe toutes les informations nécessaires via un objet `options`
           options={{
@@ -399,7 +407,7 @@ export const Window: React.FC<WindowProps> = ({
         {!isMaximized && (
           <div
             className={`${styles["window-left-border"]} ${!showResizeHandles ? styles["no-resize-cursor"] : ""}`}
-            onMouseDown={(e) => handleResizing(e, 'w')}
+            onPointerDown={(e) => handleResizing(e, 'w')}
           ></div>
         )}
 
@@ -410,7 +418,7 @@ export const Window: React.FC<WindowProps> = ({
         {!isMaximized && (
           <div
             className={`${styles["window-right-border"]} ${!showResizeHandles ? styles["no-resize-cursor"] : ""}`}
-            onMouseDown={(e) => handleResizing(e, 'e')}
+            onPointerDown={(e) => handleResizing(e, 'e')}
           ></div>
         )}
       </div>
@@ -418,7 +426,7 @@ export const Window: React.FC<WindowProps> = ({
       {!isMaximized && (
         <div
           className={`${styles["window-bottom-border"]} ${!showResizeHandles ? styles["no-resize-cursor"] : ""}`}
-          onMouseDown={(e) => handleResizing(e, 's')}
+          onPointerDown={(e) => handleResizing(e, 's')}
         />
       )}
 
@@ -426,11 +434,11 @@ export const Window: React.FC<WindowProps> = ({
         <>
           <div
             className={`${styles["window-corner-resize"]} ${styles.sw}`}
-            onMouseDown={(e) => handleResizing(e, 'sw')}
+            onPointerDown={(e) => handleResizing(e, 'sw')}
           />
           <div
             className={`${styles["window-corner-resize"]} ${styles.se}`}
-            onMouseDown={(e) => handleResizing(e, 'se')}
+            onPointerDown={(e) => handleResizing(e, 'se')}
           />
         </>
       )}

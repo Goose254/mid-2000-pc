@@ -111,7 +111,7 @@ export const TaskbarButton: React.FC<TaskbarButtonProps> = ({ linkedWindow }) =>
             label={t('close')}
             info="Alt+F4"
             onClick={() => {
-              useWindowsStore.getState().closeWindow(linkedWindow.id)
+              useWindowsStore.getState().requestCloseWindow(linkedWindow.id)
               setContextMenu((prev) => ({ ...prev, visible: false }));
             }}
             iconElement={<WindowControlIcon type="close" />}

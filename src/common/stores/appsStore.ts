@@ -44,6 +44,8 @@ interface AppsState {
   startApp: <Args = never>(app: AppTemplate<never, Args>, args?: Args) => void;
   /** Ferme l’instance de l’app correspondant au pid */
   killInstance: (pid: string) => void;
+  /** Termine toutes les applications (fin de session). */
+  resetInstances: () => void;
   /** Récupère les instances d’une app à partir de son id */
   getInstancesByAppId: (appId: string) => AppInstance[];
 }
@@ -78,9 +80,8 @@ export const useAppsStore = create<AppsState>((set, get) => ({
     // Si l’app est en instance unique et qu’une instance existe déjà, on peut la ramener au premier plan
     const existing = get().instances.find((inst) => inst.appId === app.id);
     if (existing && !app.multiInstance) {
-      const windowId = getWindowIdForInstance(existing.pid, 'main');
-
-      useWindowsStore.getState().bringToFront(windowId);
+      // `restoreWindow` et non `bringToFront` : la fenêtre peut être réduite.
+      useWindowsStore.getState().restoreWindow(getWindowIdForInstance(existing.pid, 'main'));
       return;
     }
     const pid = generatePid(app.id);
@@ -96,14 +97,22 @@ export const useAppsStore = create<AppsState>((set, get) => ({
     }));
   },
   killInstance: (pid: string) => {
-    // Appelle la fonction de contrôle pour fermer proprement l'instance
-    const instance = get().instances.find(inst => inst.pid === pid);
-    if (instance) {
-      instance.control.killInstance();
-    }
+    const instance = get().instances.find((inst) => inst.pid === pid);
+    if (!instance) return;
+
+    // Retirée AVANT de fermer ses fenêtres : fermer la dernière rappelle
+    // `killInstance`, qui ne trouve alors plus rien et s'arrête là.
     set((state) => ({
       instances: state.instances.filter((inst) => inst.pid !== pid)
     }));
+
+    const { windows, closeWindow } = useWindowsStore.getState();
+    windows.filter((w) => w.appPid === pid).forEach((w) => closeWindow(w.id));
+    instance.control.killInstance();
+  },
+  resetInstances: () => {
+    get().instances.forEach((instance) => instance.control.killInstance());
+    set({ instances: [...defaultInstances] });
   },
   getInstancesByAppId: (appId: string) =>
     get().instances.filter((inst) => inst.appId === appId)

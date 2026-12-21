@@ -50,3 +50,48 @@ export const resizeGeometry = (
     height,
   };
 };
+
+/** Hauteur de la barre de titre : elle doit toujours rester accessible. */
+export const TITLE_BAR_HEIGHT = 30;
+/** Largeur minimale de barre de titre qui reste visible au bord de l'écran. */
+export const MIN_VISIBLE_WIDTH = 100;
+
+const clamp = (value: number, min: number, max: number): number =>
+  Math.max(min, Math.min(max, value));
+
+/**
+ * Borne la position d'une fenêtre pour que sa barre de titre reste saisissable :
+ * jamais au-dessus de l'écran ni sous la barre des tâches, et toujours un bout
+ * visible à gauche comme à droite (déborder reste permis, comme sous XP).
+ */
+export const clampWindowPosition = (
+  position: { x: number; y: number },
+  size: { width: number; height: number },
+  area: { width: number; height: number }
+): { x: number; y: number } => {
+  const visible = Math.min(MIN_VISIBLE_WIDTH, size.width);
+  return {
+    x: clamp(position.x, visible - size.width, Math.max(0, area.width - visible)),
+    y: clamp(position.y, 0, Math.max(0, area.height - TITLE_BAR_HEIGHT)),
+  };
+};
+
+/**
+ * Géométrie d'ouverture d'une fenêtre : entière dans la zone de travail quand
+ * elle y tient. Une fenêtre redimensionnable plus grande que l'écran est
+ * réduite ; une fenêtre de taille fixe garde sa taille.
+ */
+export const fitWindow = (
+  geometry: WindowGeometry,
+  area: { width: number; height: number },
+  fixedSize = false
+): WindowGeometry => {
+  const width = fixedSize ? geometry.width : Math.min(geometry.width, area.width);
+  const height = fixedSize ? geometry.height : Math.min(geometry.height, area.height);
+  return {
+    x: clamp(geometry.x, 0, Math.max(0, area.width - width)),
+    y: clamp(geometry.y, 0, Math.max(0, area.height - height)),
+    width,
+    height,
+  };
+};

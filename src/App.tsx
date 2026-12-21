@@ -13,6 +13,7 @@ import { WindowsXPShutdownScreen } from './components/templates/WindowsXPShutdow
 import { WindowsBSODCanvas } from './components/templates/WindowsBSOD/WindowsBSODCanvas';
 import { useSystemStore } from './common/stores/systemStore';
 import { useUsersStore } from './common/stores/usersStore';
+import { resetSession } from './common/session';
 import 'overlayscrollbars/overlayscrollbars.css'
 import { ClickScrollPlugin, OverlayScrollbars } from 'overlayscrollbars';
 import { WindowsXpArrowsPlugin } from '@/plugins/OverlayScrollbars/WindowsXpArrowsPlugin';
@@ -41,6 +42,12 @@ function App() {
   const bsodProcessName = useSystemStore((state) => state.bsodProcessName);
   const clearBsod = useSystemStore((state) => state.clearBsod);
   const logout = useUsersStore((state) => state.logout);
+
+  /** Fin de session : l'utilisateur est déconnecté et son bureau vidé. */
+  const endSession = () => {
+    resetSession();
+    logout();
+  };
 
   // Pont store -> machine à états : l'overlay d'arrêt et le menu Démarrer
   // publient une demande de session ; on la traduit ici en transition d'écran.
@@ -90,7 +97,7 @@ function App() {
           <WindowsXPLogoffScreen
             variant="logoff"
             onComplete={() => {
-              logout();
+              endSession();
               clearSessionRequest();
               setBootStage('logon');
             }}
@@ -104,7 +111,7 @@ function App() {
           <WindowsXPLogoffScreen
             variant="shutdown"
             onComplete={() => {
-              logout();
+              endSession();
               clearSessionRequest();
               setBootStage(isRestart ? 'bios' : 'poweroff');
             }}
@@ -120,7 +127,7 @@ function App() {
             <WindowsBSODCanvas
               processName={bsodProcessName ?? 'csrss.exe'}
               onComplete={() => {
-                logout();
+                endSession();
                 clearBsod();
                 clearSessionRequest();
                 setBootStage('bios');

@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { useWindowsStore } from './windowsStore';
 
 /**
  * Store du cycle de session / alimentation.
@@ -33,12 +34,19 @@ export interface SystemState {
   clearBsod: () => void;
 }
 
+/**
+ * Une fin de session demandée par l'utilisateur attend l'accord des applications
+ * qui ont un document non enregistré ; une seule annulation l'abandonne.
+ */
+const afterConfirmation = (request: () => void): void =>
+  useWindowsStore.getState().confirmCloseAll(request);
+
 export const useSystemStore = create<SystemState>((set) => ({
   sessionRequest: null,
   bsodProcessName: null,
-  requestLogoff: () => set({ sessionRequest: 'logoff' }),
-  requestShutdown: () => set({ sessionRequest: 'shutdown' }),
-  requestRestart: () => set({ sessionRequest: 'restart' }),
+  requestLogoff: () => afterConfirmation(() => set({ sessionRequest: 'logoff' })),
+  requestShutdown: () => afterConfirmation(() => set({ sessionRequest: 'shutdown' })),
+  requestRestart: () => afterConfirmation(() => set({ sessionRequest: 'restart' })),
   clearSessionRequest: () => set({ sessionRequest: null }),
   triggerBsod: (processName) => set({ bsodProcessName: processName }),
   clearBsod: () => set({ bsodProcessName: null }),

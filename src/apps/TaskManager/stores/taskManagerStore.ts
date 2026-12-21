@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 
+import { onSessionReset } from '@/common/session';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useUsersStore } from '@/common/stores/usersStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
@@ -68,8 +69,8 @@ interface TaskManagerState {
   clearProcessToSelect: () => void;
   /** Termine un processus système synthétique (le retire de la liste). */
   terminateProcess: (pid: string) => void;
-  /** Réinitialise les processus terminés (après un redémarrage). */
-  resetTerminatedProcesses: () => void;
+  /** Repart de zéro (fin de session) : processus terminés, priorités, courbes. */
+  resetSession: () => void;
   /** Mémorise la priorité (cosmétique) d'un processus. */
   setPriority: (pid: string, priority: string) => void;
   /** Avance d'un pas la simulation et rafraîchit métriques + historiques. */
@@ -130,7 +131,17 @@ export const useTaskManagerStore = create<TaskManagerState>((set, get) => ({
     get().tick();
   },
 
-  resetTerminatedProcesses: () => set({ terminatedPids: new Set<string>() }),
+  resetSession: () =>
+    set({
+      terminatedPids: new Set<string>(),
+      priorities: {},
+      cpuHistory: [],
+      pfHistory: [],
+      netHistory: [],
+      commitPeakKo: 0,
+      activeTabIndex: 0,
+      processToSelect: null,
+    }),
 
   setPriority: (pid, priority) =>
     set((state) => ({ priorities: { ...state.priorities, [pid]: priority } })),
@@ -158,3 +169,5 @@ export const useTaskManagerStore = create<TaskManagerState>((set, get) => ({
     });
   },
 }));
+
+onSessionReset(() => useTaskManagerStore.getState().resetSession());

@@ -1,6 +1,8 @@
 import { create } from 'zustand';
 import { WindowInfo, WindowAnimationState } from '../types/window';
 import { bringToFrontPreservingZOrder } from '../utils/bringWindowToFront';
+import { clampWindowPosition, fitWindow } from '../utils/windowGeometry';
+import { getWorkArea } from '../utils/workArea';
 import { useAppsStore } from './appsStore';
 
 const DEFAULT_WINDOW_POSITION: WindowInfo['position'] = { x: 100, y: 100 };
@@ -20,13 +22,26 @@ const hasPositionCollision = (windows: WindowInfo[], position: WindowInfo['posit
       window.position.y === position.y
   );
 
-const getCascadedPosition = (windows: WindowInfo[], initialPosition: WindowInfo['position']): WindowInfo['position'] => {
-  let nextPosition = { ...initialPosition };
+/**
+ * Décale la fenêtre tant qu'une autre occupe exactement la même position. Quand
+ * la cascade atteint le bord de l'écran, elle repart de l'autre bord au lieu
+ * d'en sortir.
+ */
+const getCascadedPosition = (
+  windows: WindowInfo[],
+  initialPosition: WindowInfo['position'],
+  size: WindowInfo['size']
+): WindowInfo['position'] => {
+  const area = getWorkArea();
+  const wrap = (value: number, limit: number) =>
+    Number.isFinite(limit) && value > limit ? value % (Math.max(0, limit) + 1) : value;
 
-  while (hasPositionCollision(windows, nextPosition)) {
+  let nextPosition = { ...initialPosition };
+  // Autant d'essais que de fenêtres suffisent, sauf écran minuscule.
+  for (let attempt = 0; attempt <= windows.length && hasPositionCollision(windows, nextPosition); attempt += 1) {
     nextPosition = {
-      x: nextPosition.x + WINDOW_CASCADE_OFFSET,
-      y: nextPosition.y + WINDOW_CASCADE_OFFSET,
+      x: wrap(nextPosition.x + WINDOW_CASCADE_OFFSET, area.width - size.width),
+      y: wrap(nextPosition.y + WINDOW_CASCADE_OFFSET, area.height - size.height),
     };
   }
 
@@ -61,10 +76,6 @@ const focusTopWindow = (windows: WindowInfo[], leavingId?: string): WindowInfo[]
 export const selectTaskbarWindows = (windows: WindowInfo[]): WindowInfo[] =>
   windows.filter((window) => Boolean(window.buttons?.minimize?.visible && window.buttons.minimize.enabled));
 
-/** Fenêtres affichées sur le bureau : toutes sauf celles qui sont réduites. */
-export const selectDesktopWindows = (windows: WindowInfo[]): WindowInfo[] =>
-  windows.filter((window) => !window.isMinimized);
-
 export interface WindowsState {
   windows: WindowInfo[];
 
@@ -82,12 +93,28 @@ export interface WindowsState {
       | 'buttons'
     >>
   ) => void;
+  /** Ferme la fenêtre sans rien demander à l'application. */
   closeWindow: (id: string) => void;
+  /**
+   * Ferme la fenêtre comme le ferait l'utilisateur : l'application peut d'abord
+   * poser une question (voir `WindowInfo.beforeClose`). `onClosed` est appelé
+   * une fois la fenêtre fermée, jamais si l'utilisateur annule.
+   */
+  requestCloseWindow: (id: string, onClosed?: () => void) => void;
+  /**
+   * Demande leur accord, une par une, aux fenêtres qui ont une question à poser
+   * (fin de session, arrêt), puis appelle `onReady`. Une annulation arrête tout.
+   */
+  confirmCloseAll: (onReady: () => void) => void;
+  /** Oublie toutes les fenêtres (fin de session). */
+  resetWindows: () => void;
   bringToFront: (id: string) => void;
   setWindowInactive: (id: string) => void;
   setWindowPosition: (id: string, position: WindowInfo["position"]) => void;
   setWindowSize: (id: string, size: WindowInfo["size"]) => void;
   toggleMinimizeWindow: (id: string, force?: boolean) => void;
+  /** Rend la fenêtre visible (même réduite) et la met au premier plan. */
+  restoreWindow: (id: string) => void;
   toggleMaximizeWindow: (id: string) => void;
 
   // Animation completion methods (called from Window component after transitionend)
@@ -97,6 +124,8 @@ export interface WindowsState {
   completeUnmaximizeAnimation: (id: string) => void;
 
   updateWindow: (id: string, newConfig: Partial<WindowInfo>) => void;
+  /** Ramène les fenêtres dans l'écran quand celui-ci change de taille. */
+  keepWindowsInWorkArea: () => void;
 }
 
 export const useWindowsStore = create<WindowsState>((set, get) => ({
@@ -145,7 +174,9 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
 
         const basePosition = rememberedPlacement?.position ?? options.position ?? DEFAULT_WINDOW_POSITION;
         const baseSize = rememberedPlacement?.size ?? options.size ?? DEFAULT_WINDOW_SIZE;
-        const cascadedPosition = getCascadedPosition(prev.windows, basePosition);
+        const fixedSize = options.fixedSize ?? false;
+        const { x, y, width, height } = fitWindow({ ...basePosition, ...baseSize }, getWorkArea(), fixedSize);
+        const cascadedPosition = getCascadedPosition(prev.windows, { x, y }, { width, height });
   
         const newWindow: WindowInfo = {
           id,
@@ -154,14 +185,14 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
           icon,
           content,
           position: cascadedPosition,
-          size: { ...baseSize },
+          size: { width, height },
           isMinimized: false,
           isMaximized: false,
           isActive: true,
           zIndex: currentMaxZ + 1,
 
           // Les nouvelles options, avec une valeur par défaut si non fourni
-          fixedSize: options.fixedSize ?? false,
+          fixedSize,
           buttons: {
             help: {
               visible: options.buttons?.help?.visible ?? false,
@@ -206,6 +237,8 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
   // Fermer une fenêtre
   // --------------------------------------
   closeWindow: (id) => {
+    const closing = get().windows.find((w) => w.id === id);
+
     set((prev) => {
       // Récupérer la fenêtre à fermer
       const windowToClose = prev.windows.find((w) => w.id === id);
@@ -230,24 +263,49 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
       // Filtrer la liste pour exclure la fenêtre fermée
       const updatedWindows = prev.windows.filter((w) => w.id !== id);
 
-      // Si la fenêtre fermée est liée à un appPid, vérifier si d'autres fenêtres existent pour cette instance
-      if (windowToClose && windowToClose.appPid) {
-        const remainingWindows = updatedWindows.filter(
-          (w) => w.appPid === windowToClose.appPid
-        );
-        if (remainingWindows.length === 0) {
-          // Aucune fenêtre restante pour cette instance : on appelle killInstance du store appsStore
-          useAppsStore.getState().killInstance(windowToClose.appPid);
-        }
-      }
-
       return {
         ...prev,
         // La fenêtre active vient de disparaître : le focus passe à celle du dessus.
         windows: windowToClose?.isActive ? focusTopWindow(updatedWindows) : updatedWindows,
       };
     });
+
+    // Dernière fenêtre de l'instance : l'application se termine avec elle.
+    if (closing && !get().windows.some((w) => w.appPid === closing.appPid)) {
+      useAppsStore.getState().killInstance(closing.appPid);
+    }
   },
+
+  requestCloseWindow: (id, onClosed) => {
+    const target = get().windows.find((w) => w.id === id);
+    if (!target) {
+      onClosed?.();
+      return;
+    }
+
+    const proceed = () => {
+      get().closeWindow(id);
+      onClosed?.();
+    };
+
+    if (target.beforeClose && !target.beforeClose(proceed)) {
+      // L'application pose sa question : il faut voir la fenêtre pour répondre.
+      get().restoreWindow(id);
+      return;
+    }
+    proceed();
+  },
+
+  confirmCloseAll: (onReady) => {
+    const next = () => {
+      const guarded = get().windows.find((w) => w.beforeClose);
+      if (guarded) get().requestCloseWindow(guarded.id, next);
+      else onReady();
+    };
+    next();
+  },
+
+  resetWindows: () => set({ windows: [] }),
 
   // --------------------------------------
   // Mettre la fenêtre en avant
@@ -278,7 +336,7 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
     set((prev) => ({
       ...prev,
       windows: prev.windows.map((w) =>
-        w.id === id ? { ...w, position } : w
+        w.id === id ? { ...w, position: clampWindowPosition(position, w.size, getWorkArea()) } : w
       ),
     }));
   },
@@ -351,6 +409,20 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
     });
   },
 
+  restoreWindow: (id) => {
+    set((prev) => ({
+      ...prev,
+      windows: bringToFrontPreservingZOrder(
+        prev.windows.map((w) =>
+          w.id === id && (w.isMinimized || w.animationState === 'minimizing')
+            ? { ...w, isMinimized: false, animationState: 'restoring' as WindowAnimationState }
+            : w
+        ),
+        id
+      ),
+    }));
+  },
+
   // Complete minimize animation (called from Window component after transitionend)
   completeMinimizeAnimation: (id: string) => {
     set((prev) => ({
@@ -381,7 +453,8 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
   toggleMaximizeWindow: (id) => {
     set((prev) => {
       const target = prev.windows.find((w) => w.id === id);
-      if (!target) return prev;
+      // Une fenêtre de taille fixe ne s'agrandit jamais, d'où que vienne l'ordre.
+      if (!target || target.fixedSize) return prev;
 
       const willMaximize = !target.isMaximized;
 
@@ -440,6 +513,14 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
       windows: prev.windows.map((w) =>
         w.id === id ? { ...w, ...newConfig } : w
       ),
+    }));
+  },
+
+  keepWindowsInWorkArea: () => {
+    const area = getWorkArea();
+    set((prev) => ({
+      ...prev,
+      windows: prev.windows.map((w) => ({ ...w, position: clampWindowPosition(w.position, w.size, area) })),
     }));
   },
 }));

@@ -38,12 +38,7 @@ export const MinesweeperApp: AppImplementation<{ windowId: string }> = {
 
     // On retourne l'objet de contrôle pour cette instance
     return {
-      killInstance: () => {
-        // Ferme la fenêtre via le store windows
-        useWindowsStore.getState().closeWindow(pid);
-        // Ici, d'autres actions de nettoyage spécifiques peuvent être effectuées.
-      }
-      // D'autres fonctions de contrôle (bringToFront, minimize, etc.) peuvent être ajoutées ici.
+      killInstance: () => {},
     };
   }
 };
