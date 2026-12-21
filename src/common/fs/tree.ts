@@ -53,12 +53,19 @@ export const createFolderNode = (name: string, now: number): FsFolderNode => ({
 });
 
 /** Fabrique un nouveau nœud fichier (la taille est dérivée du contenu). */
-export const createFileNode = (name: string, content: string, now: number): FsFileNode => ({
+/** Octets d'une data URL en base64 : trois pour quatre caractères. */
+const dataLength = (dataUrl: string): number => {
+  const data = dataUrl.slice(dataUrl.indexOf(',') + 1).replace(/=+$/, '');
+  return Math.floor((data.length * 3) / 4);
+};
+
+export const createFileNode = (name: string, content: string, now: number, dataUrl?: string): FsFileNode => ({
   id: generateNodeId(),
   name,
   type: 'file',
   content,
-  size: byteLength(content),
+  ...(dataUrl !== undefined && { dataUrl }),
+  size: dataUrl === undefined ? byteLength(content) : dataLength(dataUrl),
   createdAt: now,
   modifiedAt: now,
 });

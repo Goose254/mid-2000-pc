@@ -101,4 +101,6 @@ export interface TrashItem {
 export interface PersistedFs {
   root: FsFolderNode;
   trash: TrashItem[];
+  /** Version du contenu fourni (voir `upgradeFs`) ; absente avant la 2. */
+  version?: number;
 }

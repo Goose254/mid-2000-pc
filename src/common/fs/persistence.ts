@@ -7,6 +7,7 @@
  * `deserializeFs` sont pures et directement testables.
  */
 import { createInitialRoot } from './initialTree';
+import { addSamplePictures, restoreSystemFiles } from './systemFiles';
 import { FsFolderNode, FsNode, PersistedFs, TrashItem } from './types';
 
 /** Clé de stockage versionnée (convention kebab-case du projet). */
@@ -66,11 +67,25 @@ export const deserializeFs = (raw: string): PersistedFs | null => {
   }
 };
 
+/** Version du contenu fourni ; à augmenter quand de nouveaux exemples s'ajoutent. */
+const CONTENT_VERSION = 2;
+
 /** Construit un état de FS neuf (arborescence initiale + corbeille vide). */
-export const createInitialFs = (): PersistedFs => ({
-  root: createInitialRoot(Date.now()),
-  trash: [],
-});
+export const createInitialFs = (): PersistedFs => {
+  const now = Date.now();
+  const root = createInitialRoot(now);
+  restoreSystemFiles(root, now);
+  addSamplePictures(root, now);
+  return { root, trash: [], version: CONTENT_VERSION };
+};
+
+/** Complète un disque enregistré par une version précédente du site. */
+export const upgradeFs = (fs: PersistedFs): PersistedFs => {
+  const now = Date.now();
+  restoreSystemFiles(fs.root, now);
+  if ((fs.version ?? 1) < 2) addSamplePictures(fs.root, now);
+  return { ...fs, version: CONTENT_VERSION };
+};
 
 /** Charge le FS depuis le localStorage, avec repli tolérant sur le seed. */
 export const loadFs = (): PersistedFs => {
@@ -83,7 +98,7 @@ export const loadFs = (): PersistedFs => {
       return createInitialFs();
     }
     const parsed = deserializeFs(raw);
-    return parsed ?? createInitialFs();
+    return parsed ? upgradeFs(parsed) : createInitialFs();
   } catch {
     // Mode privé / accès localStorage refusé : on repart d'un FS neuf.
     return createInitialFs();

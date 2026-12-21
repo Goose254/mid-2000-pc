@@ -20,7 +20,6 @@ import {
   splitPath,
 } from './paths';
 import {
-  byteLength,
   cloneNode,
   createFileNode,
   createFolderNode,
@@ -68,10 +67,15 @@ export interface FsState {
   readDir: (path: string) => FsDirEntry[];
   /** Contenu texte d'un fichier. Lève ENOENT / EISDIR. */
   readFile: (path: string) => string;
+  /** Image d'un fichier (data URL, ou `builtin:<nom>` pour une image fournie) ; `null` s'il n'en contient pas. */
+  readImage: (path: string) => string | null;
 
   // --- Écriture / structure ---
-  /** Crée ou écrase un fichier ; met à jour taille et date de modification. */
-  writeFile: (path: string, content: string) => void;
+  /**
+   * Crée ou écrase un fichier ; met à jour taille et date de modification.
+   * `dataUrl` porte le contenu d'une image ou d'un son.
+   */
+  writeFile: (path: string, content: string, dataUrl?: string) => void;
   /** Crée un dossier (récursif optionnel). */
   mkdir: (path: string, options?: { recursive?: boolean }) => void;
   /** Renomme un nœud (dans son dossier courant). */
@@ -159,10 +163,16 @@ export const useFsStore = create<FsState>((set, get) => {
       return node.content;
     },
 
+    readImage: (path) => {
+      const node = resolveByPath(get().root, path);
+      if (node?.type !== 'file') return null;
+      return node.dataUrl ?? (node.content.startsWith('builtin:') ? node.content : null);
+    },
+
     // ------------------------------------------------------------------
     // Écriture / structure
     // ------------------------------------------------------------------
-    writeFile: (path, content) =>
+    writeFile: (path, content, dataUrl) =>
       applyMutation((root, trash) => {
         const { segments } = splitPath(path);
         if (segments.length === 0) {
@@ -175,15 +185,17 @@ export const useFsStore = create<FsState>((set, get) => {
         if (parent.type !== 'folder') throw new FsError('ENOTDIR', `N'est pas un dossier : ${path}`, path);
 
         const now = systemNow();
+        const file = createFileNode(name, content, now, dataUrl);
         const existing = findChild(parent, name);
         if (existing) {
           if (existing.type !== 'file') throw new FsError('EISDIR', `N'est pas un fichier : ${path}`, path);
           if (existing.readOnly) throw new FsError('EREADONLY', `Fichier en lecture seule : ${path}`, path);
           existing.content = content;
-          existing.size = byteLength(content);
+          existing.dataUrl = file.dataUrl;
+          existing.size = file.size;
           existing.modifiedAt = now;
         } else {
-          parent.children.push(createFileNode(name, content, now));
+          parent.children.push(file);
         }
         parent.modifiedAt = now;
         return { root, trash };
