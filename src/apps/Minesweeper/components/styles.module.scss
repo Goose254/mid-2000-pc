@@ -16,6 +16,14 @@ $counter-black: #000;
       background-color: $surface-grey;
 }
 
+.monochrome {
+      background-color: #bfbfbf;
+
+      img {
+            filter: grayscale(1);
+      }
+}
+
 .gameArea {
       display: flex;
       flex-direction: column;
@@ -80,6 +88,8 @@ $counter-black: #000;
 }
 
 .cell {
+      touch-action: manipulation;
+      -webkit-touch-callout: none;
       width: 16px;
       height: 16px;
       cursor: pointer;

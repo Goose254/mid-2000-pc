@@ -1,0 +1,65 @@
+{
+    "ok": "OK",
+    "cancel": "Annuler",
+    "anonymous": "Anonyme",
+    "minesLeft": "Mines restantes",
+    "time": "Temps",
+    "menu": {
+        "game": "Partie",
+        "newGame": "Nouvelle partie",
+        "beginner": "Débutant",
+        "intermediate": "Intermédiaire",
+        "expert": "Expert",
+        "custom": "Personnalisé...",
+        "marks": "Marques (?)",
+        "color": "Couleur",
+        "sound": "Son",
+        "bestTimes": "Meilleurs temps...",
+        "exit": "Quitter",
+        "help": "?",
+        "helpContents": "Sommaire",
+        "helpSearch": "Rechercher de l'aide sur...",
+        "helpUse": "Utiliser l'aide",
+        "about": "À propos du Démineur..."
+    },
+    "about": {
+        "title": "À propos du Démineur",
+        "name": "Démineur",
+        "description": "Reproduction du Démineur de Windows XP",
+        "notice": "mid-2000-pc — hommage, sans code original"
+    },
+    "bestTimes": {
+        "title": "Les champions du Démineur",
+        "beginner": "Débutant :",
+        "intermediate": "Intermédiaire :",
+        "expert": "Expert :",
+        "seconds": "{{time}} secondes",
+        "reset": "Réinitialiser les scores"
+    },
+    "custom": {
+        "title": "Plateau de jeu personnalisé",
+        "height": "Hauteur :",
+        "width": "Largeur :",
+        "mines": "Mines :"
+    },
+    "nameEntry": {
+        "beginner": "Vous avez le meilleur temps pour le niveau débutant.",
+        "intermediate": "Vous avez le meilleur temps pour le niveau intermédiaire.",
+        "expert": "Vous avez le meilleur temps pour le niveau expert.",
+        "prompt": "Entrez votre nom :"
+    },
+    "help": {
+        "title": "Aide du Démineur",
+        "goalTitle": "But du jeu",
+        "goal": "Trouvez toutes les cases vides le plus vite possible, sans découvrir une seule mine.",
+        "rulesTitle": "Comment jouer",
+        "rules": [
+            "Cliquez sur une case pour la découvrir. Une mine met fin à la partie.",
+            "Un chiffre indique le nombre de mines dans les huit cases qui l'entourent.",
+            "Cliquez avec le bouton droit pour marquer une mine d'un drapeau, une deuxième fois pour un point d'interrogation. Sur un écran tactile, gardez le doigt appuyé.",
+            "Quand un chiffre est entouré d'autant de drapeaux, cliquez dessus avec les deux boutons à la fois pour découvrir les cases restantes.",
+            "Le compteur de gauche indique les mines qu'il reste à marquer, celui de droite le temps écoulé.",
+            "Cliquez sur le visage, ou appuyez sur F2, pour commencer une nouvelle partie."
+        ]
+    }
+}

@@ -1,4 +1,5 @@
 import React from 'react'
+import { useTranslation } from 'react-i18next'
 import styles from './styles.module.scss'
 
 import { Button } from '@/components/atoms/Button/Button'
@@ -12,18 +13,19 @@ interface AboutDialogProps {
 }
 
 export const AboutDialog: React.FC<AboutDialogProps> = ({ windowId, onClose }) => {
+      const { t } = useTranslation('Minesweeper')
       return (
-            <Dialog windowId={windowId} title="À propos du Démineur" onClose={onClose} onEnter={onClose}>
+            <Dialog windowId={windowId} title={t('about.title')} onClose={onClose} onEnter={onClose}>
                   <div className={styles.aboutContent}>
-                        <img src={minesweeperIcon} alt="Icône du Démineur" className={styles.aboutIcon} />
+                        <img src={minesweeperIcon} alt="" className={styles.aboutIcon} />
                         <div className={styles.aboutText}>
-                              <span className={styles.aboutName}>Démineur</span>
-                              <span>Reproduction du Démineur de Windows XP</span>
-                              <span>mid-2000-pc — hommage, sans code original</span>
+                              <span className={styles.aboutName}>{t('about.name')}</span>
+                              <span>{t('about.description')}</span>
+                              <span>{t('about.notice')}</span>
                         </div>
                   </div>
                   <div className={styles.aboutButtons}>
-                        <Button onClick={onClose}>OK</Button>
+                        <Button onClick={onClose}>{t('ok')}</Button>
                   </div>
             </Dialog>
       )

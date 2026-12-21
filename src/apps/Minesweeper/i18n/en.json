@@ -1,0 +1,65 @@
+{
+    "ok": "OK",
+    "cancel": "Cancel",
+    "anonymous": "Anonymous",
+    "minesLeft": "Mines left",
+    "time": "Time",
+    "menu": {
+        "game": "Game",
+        "newGame": "New",
+        "beginner": "Beginner",
+        "intermediate": "Intermediate",
+        "expert": "Expert",
+        "custom": "Custom...",
+        "marks": "Marks (?)",
+        "color": "Color",
+        "sound": "Sound",
+        "bestTimes": "Best Times...",
+        "exit": "Exit",
+        "help": "Help",
+        "helpContents": "Contents",
+        "helpSearch": "Search for Help on...",
+        "helpUse": "Using Help",
+        "about": "About Minesweeper..."
+    },
+    "about": {
+        "title": "About Minesweeper",
+        "name": "Minesweeper",
+        "description": "A recreation of the Windows XP Minesweeper",
+        "notice": "mid-2000-pc — a tribute, without original code"
+    },
+    "bestTimes": {
+        "title": "Fastest Mine Sweepers",
+        "beginner": "Beginner:",
+        "intermediate": "Intermediate:",
+        "expert": "Expert:",
+        "seconds": "{{time}} seconds",
+        "reset": "Reset Scores"
+    },
+    "custom": {
+        "title": "Custom Field",
+        "height": "Height:",
+        "width": "Width:",
+        "mines": "Mines:"
+    },
+    "nameEntry": {
+        "beginner": "You have the fastest time for beginner level.",
+        "intermediate": "You have the fastest time for intermediate level.",
+        "expert": "You have the fastest time for expert level.",
+        "prompt": "Please enter your name:"
+    },
+    "help": {
+        "title": "Minesweeper Help",
+        "goalTitle": "The object of the game",
+        "goal": "Find the empty squares as quickly as possible while avoiding the mines.",
+        "rulesTitle": "How to play",
+        "rules": [
+            "Click a square to uncover it. If you uncover a mine, you lose the game.",
+            "A number tells you how many mines are in the eight squares that surround it.",
+            "Right-click a square to mark a mine with a flag, and again for a question mark. On a touch screen, press and hold.",
+            "When a number is surrounded by as many flags, click it with both mouse buttons to uncover the remaining squares.",
+            "The counter on the left shows the mines left to mark, the one on the right the elapsed time.",
+            "Click the smiley face, or press F2, to start a new game."
+        ]
+    }
+}

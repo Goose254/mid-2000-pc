@@ -14,7 +14,7 @@ export const MinesweeperCell = React.memo<MinesweeperCellProps>(({ icon, row, co
       return (
             <div className={styles.cell} data-row={row} data-col={col}>
                   <div className={styles.cellCover}></div>
-                  <img src={icon} alt="cell" />
+                  <img src={icon} alt="" draggable={false} />
             </div>
       )
 })

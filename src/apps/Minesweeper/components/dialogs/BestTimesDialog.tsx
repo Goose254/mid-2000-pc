@@ -1,4 +1,5 @@
 import React from 'react'
+import { useTranslation } from 'react-i18next'
 import styles from './styles.module.scss'
 
 import { Button } from '@/components/atoms/Button/Button'
@@ -21,22 +22,23 @@ interface BestTimesDialogProps {
 }
 
 export const BestTimesDialog: React.FC<BestTimesDialogProps> = ({ windowId, bestTimes, onReset, onClose }) => {
+      const { t } = useTranslation('Minesweeper')
       return (
-            <Dialog windowId={windowId} title="Meilleurs temps" onClose={onClose} onEnter={onClose}>
+            <Dialog windowId={windowId} title={t('bestTimes.title')} onClose={onClose} onEnter={onClose}>
                   <div className={styles.bestTimesTable}>
-                        <span>Débutant :</span>
-                        <span>{bestTimes.beginner.time} secondes</span>
-                        <span>{bestTimes.beginner.name}</span>
-                        <span>Intermédiaire :</span>
-                        <span>{bestTimes.intermediate.time} secondes</span>
-                        <span>{bestTimes.intermediate.name}</span>
-                        <span>Expert :</span>
-                        <span>{bestTimes.expert.time} secondes</span>
-                        <span>{bestTimes.expert.name}</span>
+                        <span>{t('bestTimes.beginner')}</span>
+                        <span>{t('bestTimes.seconds', { time: bestTimes.beginner.time })}</span>
+                        <span>{bestTimes.beginner.name || t('anonymous')}</span>
+                        <span>{t('bestTimes.intermediate')}</span>
+                        <span>{t('bestTimes.seconds', { time: bestTimes.intermediate.time })}</span>
+                        <span>{bestTimes.intermediate.name || t('anonymous')}</span>
+                        <span>{t('bestTimes.expert')}</span>
+                        <span>{t('bestTimes.seconds', { time: bestTimes.expert.time })}</span>
+                        <span>{bestTimes.expert.name || t('anonymous')}</span>
                   </div>
                   <div className={styles.bestTimesButtons}>
-                        <Button onClick={onReset}>Réinitialiser les scores</Button>
-                        <Button onClick={onClose}>OK</Button>
+                        <Button onClick={onReset}>{t('bestTimes.reset')}</Button>
+                        <Button onClick={onClose}>{t('ok')}</Button>
                   </div>
             </Dialog>
       )

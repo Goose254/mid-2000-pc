@@ -78,3 +78,23 @@
       display: flex;
       justify-content: flex-end;
 }
+
+.helpContent {
+      width: 380px;
+      max-width: 80vw;
+      margin-bottom: 14px;
+      line-height: 15px;
+
+      p {
+            margin: 4px 0 12px;
+      }
+
+      ul {
+            margin: 4px 0 0;
+            padding-left: 18px;
+      }
+
+      li {
+            margin-bottom: 5px;
+      }
+}

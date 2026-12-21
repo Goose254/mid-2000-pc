@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import styles from './styles.module.scss'
 
 import { Button } from '@/components/atoms/Button/Button'
@@ -19,6 +20,7 @@ const parseField = (value: string, fallback: number): number => {
 }
 
 export const CustomGameDialog: React.FC<CustomGameDialogProps> = ({ windowId, initialParams, onSubmit, onClose }) => {
+      const { t } = useTranslation('Minesweeper')
       const [height, setHeight] = useState(String(initialParams.rows))
       const [width, setWidth] = useState(String(initialParams.cols))
       const [mines, setMines] = useState(String(initialParams.mines))
@@ -32,25 +34,25 @@ export const CustomGameDialog: React.FC<CustomGameDialogProps> = ({ windowId, in
       }
 
       return (
-            <Dialog windowId={windowId} title="Plateau de jeu personnalisé" onClose={onClose} onEnter={submit}>
+            <Dialog windowId={windowId} title={t('custom.title')} onClose={onClose} onEnter={submit}>
                   <div className={styles.customLayout}>
                         <div className={styles.customFields}>
-                              <label htmlFor="minesweeper-custom-height">Hauteur :</label>
+                              <label htmlFor="minesweeper-custom-height">{t('custom.height')}</label>
                               <div className={styles.customInput}>
                                     <Input id="minesweeper-custom-height" value={height} autoFocus onChange={(e) => setHeight(e.target.value)} />
                               </div>
-                              <label htmlFor="minesweeper-custom-width">Largeur :</label>
+                              <label htmlFor="minesweeper-custom-width">{t('custom.width')}</label>
                               <div className={styles.customInput}>
                                     <Input id="minesweeper-custom-width" value={width} onChange={(e) => setWidth(e.target.value)} />
                               </div>
-                              <label htmlFor="minesweeper-custom-mines">Mines :</label>
+                              <label htmlFor="minesweeper-custom-mines">{t('custom.mines')}</label>
                               <div className={styles.customInput}>
                                     <Input id="minesweeper-custom-mines" value={mines} onChange={(e) => setMines(e.target.value)} />
                               </div>
                         </div>
                         <div className={styles.customButtons}>
-                              <Button onClick={submit}>OK</Button>
-                              <Button onClick={onClose}>Annuler</Button>
+                              <Button onClick={submit}>{t('ok')}</Button>
+                              <Button onClick={onClose}>{t('cancel')}</Button>
                         </div>
                   </div>
             </Dialog>

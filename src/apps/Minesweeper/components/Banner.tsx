@@ -1,4 +1,5 @@
 import React from 'react'
+import { useTranslation } from 'react-i18next'
 import styles from './styles.module.scss'
 
 import digit0 from '../assets/icons/digits/0.png'
@@ -65,6 +66,7 @@ export const MinesweeperBanner: React.FC<MinesweeperBannerProps> = ({
       onSmileyMouseUp,
       onSmileyMouseLeave,
 }) => {
+      const { t } = useTranslation('Minesweeper')
       const getSmileyIcon = () => {
             if (isSmileyPressed) return smileyIcons.pressed
             if (gameWon) return smileyIcons.victory
@@ -75,22 +77,23 @@ export const MinesweeperBanner: React.FC<MinesweeperBannerProps> = ({
 
       return (
             <div className={styles.banner}>
-                  <div className={styles.counter}>
+                  <div className={styles.counter} role="img" aria-label={`${t('minesLeft')} : ${minesLeft}`}>
                         {getCounterIcons(minesLeft).map((icon, index) => (
-                              <img key={index} src={icon} alt="digit" />
+                              <img key={index} src={icon} alt="" />
                         ))}
                   </div>
                   <button
                         className={styles.smiley}
+                        aria-label={t('menu.newGame')}
                         onMouseDown={(e) => {if (e.button === 0) {onSmileyMouseDown()}}}
                         onMouseUp={(e) => {if (e.button === 0) {onSmileyMouseUp()}}}
                         onMouseLeave={() => onSmileyMouseLeave()}
                   >
-                        <img src={getSmileyIcon()} alt="smiley" />
+                        <img src={getSmileyIcon()} alt="" />
                   </button>
-                  <div className={styles.counter}>
+                  <div className={styles.counter} role="img" aria-label={`${t('time')} : ${time}`}>
                         {getCounterIcons(time).map((icon, index) => (
-                              <img key={index} src={icon} alt="digit" />
+                              <img key={index} src={icon} alt="" />
                         ))}
                   </div>
             </div>

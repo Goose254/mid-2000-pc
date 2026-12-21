@@ -1,5 +1,6 @@
 import { AppImplementation, AppInstanceControl } from '../../common/types/appTemplate';
 import { MinesweeperMainWindow } from './components/MainWindow';
+import { loadOptions, paramsOf } from './components/options';
 import { getWindowSize } from './components/useMinesweeper';
 
 // Importe tes stores correspondants
@@ -15,6 +16,8 @@ export const MinesweeperApp: AppImplementation<{ windowId: string }> = {
     const { icons, MainWindow } = this;
     const name = getAppName(this);
 
+    const { rows, cols } = paramsOf(loadOptions());
+
     // Génère un ID de fenêtre stable pour cette instance
     const windowId = getWindowIdForInstance(pid, 'main');
 
@@ -24,7 +27,7 @@ export const MinesweeperApp: AppImplementation<{ windowId: string }> = {
       pid,
       name,
       <MainWindow windowId={windowId} />,
-      <img src={icons.xsmall} />,
+      <img src={icons.xsmall} alt="" />,
       {
         buttons: {
           maximize: {
@@ -33,8 +36,8 @@ export const MinesweeperApp: AppImplementation<{ windowId: string }> = {
           }
         },
         fixedSize: true,
-        // Taille dérivée de la géométrie de la grille débutant (9 × 9)
-        size: getWindowSize(9, 9),
+        // Taille dérivée de la grille de la dernière partie.
+        size: getWindowSize(rows, cols),
       },
     );
 

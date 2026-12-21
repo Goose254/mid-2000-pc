@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 
+import { clampCustomParams, Difficulty, loadOptions, paramsOf, saveOptions, StandardDifficulty } from './options'
+
 import tickSound from '../assets/sounds/winmine.exe_432.wav'
 import victorySound from '../assets/sounds/winmine.exe_433.wav'
 import defeatSound from '../assets/sounds/winmine.exe_434.wav'
@@ -18,18 +20,12 @@ type Parameters = {
       mines: number;
 }
 
-type StandardDifficulty = 'beginner' | 'intermediate' | 'expert'
-
-type Difficulty = StandardDifficulty | 'custom'
-
-type DiffParams = Record<StandardDifficulty, Parameters>
-
 type Sizes = {
       width: number;
       height: number;
 }
 
-type DialogType = 'custom' | 'bestTimes' | 'nameEntry' | 'about'
+type DialogType = 'custom' | 'bestTimes' | 'nameEntry' | 'help' | 'about'
 
 type BestScore = {
       time: number;
@@ -37,20 +33,6 @@ type BestScore = {
 }
 
 type BestTimes = Record<StandardDifficulty, BestScore>
-
-/* These constants don't depend on any component state, so they live at module level and the grid state can be initialized from them */
-const difficultiesParams: DiffParams = {
-      beginner: { rows: 9, cols: 9, mines: 10 },
-      intermediate: { rows: 16, cols: 16, mines: 40 },
-      expert: { rows: 16, cols: 30, mines: 99 },
-}
-
-/* The bounds of the custom game dialog, matching the original: out of range values are clamped, never rejected */
-const customBounds = {
-      rows: { min: 9, max: 24 },
-      cols: { min: 9, max: 30 },
-      mines: { min: 10, max: 668 },
-}
 
 /* Playfield geometry, used to estimate the window size before the rendered play area can be measured */
 const CELL_SIZE = 16
@@ -82,13 +64,13 @@ export const getWindowSize = (rows: number, cols: number, toolbarHeight: number 
       )
 }
 
-/* The best times are persisted in the browser storage, with 999 seconds for "Anonyme" as the original defaults */
+/* The best times are persisted in the browser storage, with 999 seconds for an anonymous player (empty name) as the original defaults */
 const BEST_TIMES_STORAGE_KEY = 'minesweeper-best-times-v1'
 
 const defaultBestTimes: BestTimes = {
-      beginner: { time: 999, name: 'Anonyme' },
-      intermediate: { time: 999, name: 'Anonyme' },
-      expert: { time: 999, name: 'Anonyme' },
+      beginner: { time: 999, name: '' },
+      intermediate: { time: 999, name: '' },
+      expert: { time: 999, name: '' },
 }
 
 const loadBestTimes = (): BestTimes => {
@@ -212,28 +194,35 @@ const flagAllMines = (grid: Cell[][]) => {
       }))
 }
 
-const useMinesweeper = (initialDifficulty: StandardDifficulty = 'beginner') => {
+/* The timer stops while the window is minimized (isPaused), like in the original */
+const useMinesweeper = (isPaused: boolean) => {
+      const [initialOptions] = useState(loadOptions)
       /* The full grid of unclicked cells is displayed as soon as the window opens, mines only get placed on the first click */
       const [grid, setGrid] = useState<Cell[][]>(() =>
-            createEmptyGrid(difficultiesParams[initialDifficulty].rows, difficultiesParams[initialDifficulty].cols)
+            createEmptyGrid(paramsOf(initialOptions).rows, paramsOf(initialOptions).cols)
       )
       const [gameInitialized, setGameInitialized] = useState(false)
       const [gameOver, setGameOver] = useState(false)
       const [gameWon, setGameWon] = useState(false)
-      const [difficulty, setDifficulty] = useState<Difficulty>(initialDifficulty)
-      const [customParams, setCustomParams] = useState<Parameters>(difficultiesParams[initialDifficulty])
+      const [difficulty, setDifficulty] = useState<Difficulty>(initialOptions.difficulty)
+      const [customParams, setCustomParams] = useState<Parameters>(initialOptions.customParams)
       const [isMouseDown, setIsMouseDown] = useState(false)
       const [hoveredCell, setHoveredCell] = useState<{ row: number; col: number } | null>(null);
       const [chordCell, setChordCell] = useState<{ row: number; col: number } | null>(null)
       const [time, setTime] = useState(0)
       const [isSmileyPressed, setIsSmileyPressed] = useState(false)
-      const [marksEnabled, setMarksEnabled] = useState(true)
-      const [soundEnabled, setSoundEnabled] = useState(false)
+      const [marksEnabled, setMarksEnabled] = useState(initialOptions.marksEnabled)
+      const [colorEnabled, setColorEnabled] = useState(initialOptions.colorEnabled)
+      const [soundEnabled, setSoundEnabled] = useState(initialOptions.soundEnabled)
       const [activeDialog, setActiveDialog] = useState<DialogType | null>(null)
       const [bestTimes, setBestTimes] = useState<BestTimes>(loadBestTimes)
 
       /* The three standard difficulties come from the table, a custom game uses the player's parameters */
-      const gameParams = difficulty === 'custom' ? customParams : difficultiesParams[difficulty]
+      const gameParams = paramsOf({ difficulty, customParams })
+
+      useEffect(() => {
+            saveOptions({ difficulty, customParams, marksEnabled, colorEnabled, soundEnabled })
+      }, [difficulty, customParams, marksEnabled, colorEnabled, soundEnabled])
 
       /* The mine counter displays the total mines minus the flags the player has placed, so it can go below zero */
       const flagCount = grid.reduce((count, row) => count + row.filter((cell) => cell.isFlagged).length, 0)
@@ -248,7 +237,7 @@ const useMinesweeper = (initialDifficulty: StandardDifficulty = 'beginner') => {
 
       /* The timer ticks every second once the game is running, stops when it ends and caps at 999 */
       useEffect(() => {
-            if (!gameInitialized || gameOver || gameWon) return
+            if (!gameInitialized || gameOver || gameWon || isPaused) return
 
             const timerInterval = setInterval(() => {
                   setTime((prevTime) => Math.min(prevTime + 1, 999))
@@ -258,7 +247,7 @@ const useMinesweeper = (initialDifficulty: StandardDifficulty = 'beginner') => {
             }, 1000)
 
             return () => clearInterval(timerInterval)
-      }, [gameInitialized, gameOver, gameWon, soundEnabled])
+      }, [gameInitialized, gameOver, gameWon, isPaused, soundEnabled])
 
       /* The grid initializer generates a random grid with each cell's information, keeping the flags placed before the first click */
       const initializeGrid = (rows: number, cols: number, mines: number, clickedRow: number, clickedCol: number): Cell[][] => {
@@ -314,7 +303,8 @@ const useMinesweeper = (initialDifficulty: StandardDifficulty = 'beginner') => {
       }
 
       const handleCellClick = (row: number, col: number) => {
-            if (gameOver || gameWon) return;
+            /* The press may end on another cell than it started on: a flagged one stays protected */
+            if (gameOver || gameWon || grid[row][col].isRevealed || grid[row][col].isFlagged) return;
             if (gameInitialized) {
                   const newGrid = grid.map((row) => row.map((cell) => ({ ...cell })))
                   const cell = newGrid[row][col]
@@ -472,6 +462,10 @@ const useMinesweeper = (initialDifficulty: StandardDifficulty = 'beginner') => {
             setMarksEnabled(!marksEnabled)
       }
 
+      const toggleColor = () => {
+            setColorEnabled(!colorEnabled)
+      }
+
       const toggleSound = () => {
             setSoundEnabled(!soundEnabled)
       }
@@ -490,7 +484,7 @@ const useMinesweeper = (initialDifficulty: StandardDifficulty = 'beginner') => {
 
       const resetGame = (newDifficulty?: Difficulty) => {
             const targetDifficulty = newDifficulty ?? difficulty
-            const targetParams = targetDifficulty === 'custom' ? customParams : difficultiesParams[targetDifficulty]
+            const targetParams = paramsOf({ difficulty: targetDifficulty, customParams })
 
             setDifficulty(targetDifficulty)
             startNewGame(targetParams)
@@ -498,13 +492,11 @@ const useMinesweeper = (initialDifficulty: StandardDifficulty = 'beginner') => {
 
       /* A custom game clamps out of range values instead of rejecting them, and caps the mines to the board capacity */
       const startCustomGame = (height: number, width: number, mines: number) => {
-            const rows = Math.max(customBounds.rows.min, Math.min(height, customBounds.rows.max))
-            const cols = Math.max(customBounds.cols.min, Math.min(width, customBounds.cols.max))
-            const clampedMines = Math.max(customBounds.mines.min, Math.min(mines, customBounds.mines.max, (rows - 1) * (cols - 1)))
+            const params = clampCustomParams({ rows: height, cols: width, mines })
 
-            setCustomParams({ rows, cols, mines: clampedMines })
+            setCustomParams(params)
             setDifficulty('custom')
-            startNewGame({ rows, cols, mines: clampedMines })
+            startNewGame(params)
             setActiveDialog(null)
       }
 
@@ -519,7 +511,7 @@ const useMinesweeper = (initialDifficulty: StandardDifficulty = 'beginner') => {
       /* A record saves the player's name for the current difficulty, then shows the leaderboard like the original */
       const submitBestTime = (name: string) => {
             if (difficulty !== 'custom') {
-                  const newBestTimes = { ...bestTimes, [difficulty]: { time, name: name.trim() || 'Anonyme' } }
+                  const newBestTimes = { ...bestTimes, [difficulty]: { time, name: name.trim() } }
                   setBestTimes(newBestTimes)
                   saveBestTimes(newBestTimes)
             }
@@ -561,6 +553,7 @@ const useMinesweeper = (initialDifficulty: StandardDifficulty = 'beginner') => {
             time,
             isSmileyPressed,
             marksEnabled,
+            colorEnabled,
             soundEnabled,
             activeDialog,
             bestTimes,
@@ -576,6 +569,7 @@ const useMinesweeper = (initialDifficulty: StandardDifficulty = 'beginner') => {
             handleSmileyMouseUp,
             handleSmileyMouseLeave,
             toggleMarks,
+            toggleColor,
             toggleSound,
             resetGame,
             startCustomGame,

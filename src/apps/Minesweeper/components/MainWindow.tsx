@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import styles from './styles.module.scss'
 
 import { WindowToolbar } from '@/components/atoms/WindowToolbar/WindowToolbar'
@@ -11,6 +12,7 @@ import { MinesweeperCell } from './Cell'
 import { CustomGameDialog } from './dialogs/CustomGameDialog'
 import { BestTimesDialog } from './dialogs/BestTimesDialog'
 import { NameEntryDialog } from './dialogs/NameEntryDialog'
+import { HelpDialog } from './dialogs/HelpDialog'
 import { AboutDialog } from './dialogs/AboutDialog'
 import { useWindowsStore } from '@/common/stores/windowsStore'
 
@@ -70,6 +72,8 @@ const getCellFromEvent = (event: React.MouseEvent): { row: number; col: number }
 }
 
 export const MinesweeperMainWindow: React.FC<MinesweeperMainWindowProps> = ({ windowId }) => {
+      const { t } = useTranslation('Minesweeper')
+      const isMinimized = useWindowsStore((state) => state.windows.find((window) => window.id === windowId)?.isMinimized ?? false)
       const {     grid,
                   gameOver,
                   gameWon,
@@ -82,6 +86,7 @@ export const MinesweeperMainWindow: React.FC<MinesweeperMainWindowProps> = ({ wi
                   time,
                   isSmileyPressed,
                   marksEnabled,
+                  colorEnabled,
                   soundEnabled,
                   activeDialog,
                   bestTimes,
@@ -96,6 +101,7 @@ export const MinesweeperMainWindow: React.FC<MinesweeperMainWindowProps> = ({ wi
                   handleSmileyMouseUp,
                   handleSmileyMouseLeave,
                   toggleMarks,
+                  toggleColor,
                   toggleSound,
                   resetGame,
                   startCustomGame,
@@ -103,7 +109,7 @@ export const MinesweeperMainWindow: React.FC<MinesweeperMainWindowProps> = ({ wi
                   closeDialog,
                   submitBestTime,
                   resetBestTimes,
-      } = useMinesweeper('beginner');
+      } = useMinesweeper(isMinimized);
 
       const isWindowActive = useWindowsStore((state) => state.windows.find((window) => window.id === windowId)?.isActive ?? false)
 
@@ -135,7 +141,7 @@ export const MinesweeperMainWindow: React.FC<MinesweeperMainWindowProps> = ({ wi
             useWindowsStore.getState().setWindowSize(windowId, windowSize)
       }, [windowId, gameParams.rows, gameParams.cols])
 
-      /* F2 starts a new game while the window is active and no dialog is open, like in the original */
+      /* F2 starts a new game and F1 opens the help while the window is active and no dialog is open, like in the original */
       useEffect(() => {
             if (!isWindowActive || activeDialog) return
 
@@ -143,12 +149,31 @@ export const MinesweeperMainWindow: React.FC<MinesweeperMainWindowProps> = ({ wi
                   if (event.key === 'F2') {
                         event.preventDefault()
                         resetGame()
+                  } else if (event.key === 'F1') {
+                        event.preventDefault()
+                        openDialog('help')
                   }
             }
 
             window.addEventListener('keydown', handleKeyDown)
             return () => window.removeEventListener('keydown', handleKeyDown)
-      }, [isWindowActive, activeDialog, resetGame])
+      }, [isWindowActive, activeDialog, resetGame, openDialog])
+
+      /* On a touch screen, a long press flags the cell: the click that follows is then ignored */
+      const longPressTimer = useRef<ReturnType<typeof setTimeout>>()
+      const isLongPress = useRef(false)
+      const cancelLongPress = () => clearTimeout(longPressTimer.current)
+      const startLongPress = (event: React.PointerEvent) => {
+            isLongPress.current = false
+            cancelLongPress()
+            const cell = getCellFromEvent(event)
+            if (event.pointerType === 'mouse' || !cell) return
+
+            longPressTimer.current = setTimeout(() => {
+                  isLongPress.current = true
+                  handleRightClick(cell.row, cell.col)
+            }, 400)
+      }
 
       const getCellIcon = (
             cell: Cell,
@@ -191,37 +216,37 @@ export const MinesweeperMainWindow: React.FC<MinesweeperMainWindowProps> = ({ wi
             <div className={styles.appContent} ref={appContentRef}>
                   <div ref={toolbarRef}>
                         <WindowToolbar>
-                              <WindowToolbarMenuButton label="Partie">
+                              <WindowToolbarMenuButton label={t('menu.game')}>
                                     <FloatingMenu>
-                                          <MenuItem label="Nouvelle partie" info="F2" onClick={() => resetGame()} />
+                                          <MenuItem label={t('menu.newGame')} info="F2" onClick={() => resetGame()} />
                                           <MenuSeparator />
-                                          <MenuItem label="Débutant" mark={difficulty === 'beginner' && 'check'} onClick={() => resetGame('beginner')} />
-                                          <MenuItem label="Intermédiaire" mark={difficulty === 'intermediate' && 'check'} onClick={() => resetGame('intermediate')} />
-                                          <MenuItem label="Expert" mark={difficulty === 'expert' && 'check'} onClick={() => resetGame('expert')} />
-                                          <MenuItem label="Personnalisé..." mark={difficulty === 'custom' && 'check'} onClick={() => openDialog('custom')} />
+                                          <MenuItem label={t('menu.beginner')} mark={difficulty === 'beginner' && 'check'} onClick={() => resetGame('beginner')} />
+                                          <MenuItem label={t('menu.intermediate')} mark={difficulty === 'intermediate' && 'check'} onClick={() => resetGame('intermediate')} />
+                                          <MenuItem label={t('menu.expert')} mark={difficulty === 'expert' && 'check'} onClick={() => resetGame('expert')} />
+                                          <MenuItem label={t('menu.custom')} mark={difficulty === 'custom' && 'check'} onClick={() => openDialog('custom')} />
                                           <MenuSeparator />
-                                          <MenuItem label="Marques (?)" mark={marksEnabled && 'check'} onClick={() => toggleMarks()} />
-                                          <MenuItem label="Couleur" disabled />
-                                          <MenuItem label="Son" mark={soundEnabled && 'check'} onClick={() => toggleSound()} />
+                                          <MenuItem label={t('menu.marks')} mark={marksEnabled && 'check'} onClick={() => toggleMarks()} />
+                                          <MenuItem label={t('menu.color')} mark={colorEnabled && 'check'} onClick={() => toggleColor()} />
+                                          <MenuItem label={t('menu.sound')} mark={soundEnabled && 'check'} onClick={() => toggleSound()} />
                                           <MenuSeparator />
-                                          <MenuItem label="Meilleurs temps..." onClick={() => openDialog('bestTimes')} />
+                                          <MenuItem label={t('menu.bestTimes')} onClick={() => openDialog('bestTimes')} />
                                           <MenuSeparator />
-                                          <MenuItem label="Quitter" onClick={() => useWindowsStore.getState().closeWindow(windowId)} />
+                                          <MenuItem label={t('menu.exit')} onClick={() => useWindowsStore.getState().closeWindow(windowId)} />
                                     </FloatingMenu>
                               </WindowToolbarMenuButton>
-                              <WindowToolbarMenuButton label="?">
+                              <WindowToolbarMenuButton label={t('menu.help')}>
                                     <FloatingMenu>
-                                          <MenuItem label="Sommaire" disabled />
-                                          <MenuItem label="Aide sur..." disabled />
-                                          <MenuItem label="Utiliser l'aide" disabled />
+                                          <MenuItem label={t('menu.helpContents')} info="F1" onClick={() => openDialog('help')} />
+                                          <MenuItem label={t('menu.helpSearch')} disabled />
+                                          <MenuItem label={t('menu.helpUse')} disabled />
                                           <MenuSeparator />
-                                          <MenuItem label="À propos du Démineur..." onClick={() => openDialog('about')} />
+                                          <MenuItem label={t('menu.about')} onClick={() => openDialog('about')} />
                                     </FloatingMenu>
                               </WindowToolbarMenuButton>
                         </WindowToolbar>
                   </div>
 
-                  <div className={styles.playSurface}>
+                  <div className={`${styles.playSurface} ${colorEnabled ? '' : styles.monochrome}`}>
                         <div className={styles.gameArea} ref={gameAreaRef}>
                               <MinesweeperBanner
                                     minesLeft={minesLeft}
@@ -237,9 +262,12 @@ export const MinesweeperMainWindow: React.FC<MinesweeperMainWindowProps> = ({ wi
 
                               <div
                                     className={styles.gameGrid}
+                                    onPointerDown={startLongPress}
+                                    onPointerUp={cancelLongPress}
+                                    onPointerCancel={cancelLongPress}
                                     onMouseDown={(e) => {
                                           const cell = getCellFromEvent(e)
-                                          if (!cell) return
+                                          if (!cell || isLongPress.current) return
 
                                           if (e.button === 1) {
                                                 e.preventDefault()
@@ -309,6 +337,9 @@ export const MinesweeperMainWindow: React.FC<MinesweeperMainWindowProps> = ({ wi
                               difficulty={difficulty}
                               onSubmit={submitBestTime}
                         />
+                  )}
+                  {activeDialog === 'help' && (
+                        <HelpDialog windowId={windowId} onClose={closeDialog} />
                   )}
                   {activeDialog === 'about' && (
                         <AboutDialog windowId={windowId} onClose={closeDialog} />
