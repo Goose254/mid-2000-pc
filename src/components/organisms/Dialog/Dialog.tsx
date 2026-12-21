@@ -10,10 +10,15 @@ import { useDialogStack } from './useDialogStack';
 
 const FOCUSABLE = 'button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]';
 
+/** Boîte ouverte depuis le bureau : au-dessus des fenêtres, sous la barre des tâches. */
+const DESKTOP_DIALOG_Z_INDEX = 9990;
+
 interface DialogProps {
-  /** Fenêtre parente, bloquée tant que la boîte est ouverte. */
-  windowId: string;
+  /** Fenêtre parente, bloquée tant que la boîte est ouverte ; aucune pour le bureau. */
+  windowId?: string;
   title: string;
+  /** On peut continuer à utiliser la fenêtre parente (« Rechercher »). */
+  modeless?: boolean;
   onClose: () => void;
   /** Action de la touche Entrée (validation). */
   onEnter?: () => void;
@@ -29,7 +34,7 @@ interface DialogProps {
  * Tab) ne l'atteint que si sa fenêtre est active et qu'aucune autre boîte
  * n'est ouverte par-dessus.
  */
-export const Dialog: React.FC<DialogProps> = ({ windowId, title, onClose, onEnter, children }) => {
+export const Dialog: React.FC<DialogProps> = ({ windowId, title, modeless = false, onClose, onEnter, children }) => {
   const parentWindow = useWindowsStore((state) => state.windows.find((window) => window.id === windowId));
   const [flashesLeft, setFlashesLeft] = useState(0);
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
@@ -37,7 +42,7 @@ export const Dialog: React.FC<DialogProps> = ({ windowId, title, onClose, onEnte
   const dialogRef = useRef<HTMLDivElement>(null);
   const isTopDialog = useDialogStack();
 
-  const isParentActive = parentWindow?.isActive ?? false;
+  const isParentActive = windowId === undefined || (parentWindow?.isActive ?? false);
 
   useEffect(() => {
     if (flashesLeft === 0) return;
@@ -46,11 +51,11 @@ export const Dialog: React.FC<DialogProps> = ({ windowId, title, onClose, onEnte
   }, [flashesLeft]);
 
   // À l'ouverture : centrée sur le parent mais jamais hors de l'écran (parent
-  // plus petit que la boîte, ou près d'un bord), et le focus sur son premier
-  // champ, à défaut son premier bouton.
+  // plus petit que la boîte, ou près d'un bord).
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
+    const previous = document.activeElement as HTMLElement | null;
 
     const rect = dialog.getBoundingClientRect();
     const area = getWorkArea();
@@ -58,6 +63,16 @@ export const Dialog: React.FC<DialogProps> = ({ windowId, title, onClose, onEnte
       Math.max(0, Math.min(start, limit - length)) - start;
     setDragOffset({ x: inside(rect.left, rect.width, area.width), y: inside(rect.top, rect.height, area.height) });
 
+    // À la fermeture, le focus revient où il était (zone de texte...).
+    return () => {
+      if (dialog.contains(document.activeElement)) previous?.focus({ preventScroll: true });
+    };
+  }, []);
+
+  // Active, elle prend le clavier : son premier champ, à défaut son premier bouton.
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    if (!isParentActive || !dialog || !isTopDialog()) return;
     const body = dialog.querySelector(`.${styles.dialogBody}`);
     const target =
       body?.querySelector<HTMLElement>('[autofocus], [data-autofocus]') ??
@@ -65,36 +80,43 @@ export const Dialog: React.FC<DialogProps> = ({ windowId, title, onClose, onEnte
       body?.querySelector<HTMLElement>('button:not(:disabled)');
     // Le contenu a pu prendre le focus lui-même (`autoFocus`).
     if (!dialog.contains(document.activeElement)) (target ?? dialog).focus();
-  }, []);
+  }, [isParentActive, isTopDialog]);
 
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (!isParentActive || !isTopDialog() || event.defaultPrevented) return;
-      const focused = document.activeElement as HTMLElement | null;
+  const handleKeyDown = (event: KeyboardEvent) => {
+    if (!isParentActive || !isTopDialog() || event.defaultPrevented) return;
+    const focused = document.activeElement as HTMLElement | null;
+    if (modeless && !dialogRef.current?.contains(focused)) return;
 
-      if (event.key === 'Escape') {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      onClose();
+    } else if (event.key === 'Enter' && onEnter) {
+      // Entrée active le bouton qui a le focus (« Non », « Annuler »...) ;
+      // ailleurs dans la boîte, elle vaut pour le bouton par défaut.
+      if (dialogRef.current?.contains(focused) && focused?.matches('button, textarea')) return;
+      event.preventDefault();
+      onEnter();
+    } else if (event.key === 'Tab') {
+      // Boîte modale : Tab tourne dans la boîte.
+      const items = [...(dialogRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [])];
+      if (items.length === 0) return;
+      const edge = event.shiftKey ? items[0] : items[items.length - 1];
+      if (focused === edge || !dialogRef.current?.contains(focused)) {
         event.preventDefault();
-        onClose();
-      } else if (event.key === 'Enter' && onEnter) {
-        // Entrée active le bouton qui a le focus (« Non », « Annuler »...) ;
-        // ailleurs dans la boîte, elle vaut pour le bouton par défaut.
-        if (dialogRef.current?.contains(focused) && focused?.matches('button, textarea')) return;
-        event.preventDefault();
-        onEnter();
-      } else if (event.key === 'Tab') {
-        // Boîte modale : Tab tourne dans la boîte.
-        const items = [...(dialogRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [])];
-        if (items.length === 0) return;
-        const edge = event.shiftKey ? items[0] : items[items.length - 1];
-        if (focused === edge || !dialogRef.current?.contains(focused)) {
-          event.preventDefault();
-          (event.shiftKey ? items[items.length - 1] : items[0]).focus();
-        }
+        (event.shiftKey ? items[items.length - 1] : items[0]).focus();
       }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose, onEnter, isParentActive, isTopDialog]);
+    }
+  };
+  const latestKeyDown = useRef(handleKeyDown);
+  latestKeyDown.current = handleKeyDown;
+
+  // Touches tapées hors de la boîte ; celles tapées dedans arrivent par
+  // `onKeyDown`, qui les empêche de remonter à l'application.
+  useEffect(() => {
+    const listener = (event: KeyboardEvent) => latestKeyDown.current(event);
+    window.addEventListener('keydown', listener);
+    return () => window.removeEventListener('keydown', listener);
+  }, []);
 
   useEffect(() => {
     const handlePointerMove = (event: PointerEvent) => {
@@ -125,10 +147,13 @@ export const Dialog: React.FC<DialogProps> = ({ windowId, title, onClose, onEnte
     };
   }, []);
 
-  if (!parentWindow) return null;
+  if (windowId !== undefined && !parentWindow) return null;
 
   const isDialogActive = isParentActive && flashesLeft % 2 === 0;
-  const parentRect = getWindowRect(parentWindow);
+  const parentRect = parentWindow ? getWindowRect(parentWindow) : { x: 0, y: 0, ...getWorkArea() };
+  const activateParent = () => {
+    if (windowId !== undefined) useWindowsStore.getState().bringToFront(windowId);
+  };
 
   const handleDragStart = (event: React.PointerEvent) => {
     if (event.button !== 0 || (event.target as HTMLElement).closest('button')) return;
@@ -142,19 +167,19 @@ export const Dialog: React.FC<DialogProps> = ({ windowId, title, onClose, onEnte
   return createPortal(
     <div
       data-popup=""
-      className={styles.backdrop}
+      className={`${styles.backdrop} ${modeless ? styles.modeless : ''}`}
       style={{
         left: parentRect.x,
         top: parentRect.y,
         width: parentRect.width,
         height: parentRect.height,
-        zIndex: getWindowZIndex(parentWindow, 1),
+        zIndex: parentWindow ? getWindowZIndex(parentWindow, 1) : DESKTOP_DIALOG_Z_INDEX,
         // Masquée avec sa fenêtre, mais toujours montée : la saisie est gardée.
-        display: parentWindow.isMinimized || parentWindow.animationState === 'minimizing' ? 'none' : undefined,
+        display: parentWindow?.isMinimized || parentWindow?.animationState === 'minimizing' ? 'none' : undefined,
       }}
       onMouseDown={(event) => {
         event.stopPropagation();
-        useWindowsStore.getState().bringToFront(windowId);
+        activateParent();
         if (event.target === event.currentTarget) setFlashesLeft(5);
       }}
       onPointerDown={stop}
@@ -164,7 +189,10 @@ export const Dialog: React.FC<DialogProps> = ({ windowId, title, onClose, onEnte
         event.preventDefault();
         event.stopPropagation();
       }}
-      onKeyDown={stop}
+      onKeyDown={(event) => {
+        handleKeyDown(event.nativeEvent);
+        event.stopPropagation();
+      }}
     >
       <div
         ref={dialogRef}

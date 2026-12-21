@@ -23,6 +23,14 @@ $active-bottom-border-center: url(../../../assets/window-borders/window-bottom-b
     justify-content: center;
 }
 
+.modeless {
+    pointer-events: none;
+
+    > .dialog {
+        pointer-events: auto;
+    }
+}
+
 .dialog {
     display: flex;
     flex-direction: column;
@@ -116,6 +124,7 @@ $active-bottom-border-center: url(../../../assets/window-borders/window-bottom-b
     max-width: 380px;
     line-height: 15px;
     padding-top: 2px;
+    white-space: pre-line;
 }
 
 .buttonsRow {

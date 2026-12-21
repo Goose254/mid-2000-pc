@@ -36,7 +36,7 @@ export const DialogIcon: React.FC<{ kind: 'warning' | 'error' | 'info' }> = ({ k
 };
 
 interface MessageBoxProps {
-  windowId: string;
+  windowId?: string;
   title: string;
   icon: 'warning' | 'error' | 'info';
   message: React.ReactNode;

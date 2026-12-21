@@ -20,6 +20,7 @@ $active-bottom-border-center: url(../../../assets/window-borders/window-bottom-b
 
 // Style de la fenêtre
 .window {
+  outline: none;
   position: fixed;
   display: flex;
   flex-direction: column;

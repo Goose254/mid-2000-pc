@@ -79,6 +79,8 @@ export const Window: React.FC<WindowProps> = ({
   // toujours partir de la taille/position initiales et non des valeurs courantes.
   const resizeStartGeometry = useRef({ x: 0, y: 0, width: 0, height: 0 });
   const windowRef = useRef<HTMLDivElement>(null);
+  /** Dernier élément de la fenêtre à avoir eu le focus. */
+  const lastFocused = useRef<HTMLElement | null>(null);
 
   const setWindowActive = () => {
     useWindowsStore.getState().bringToFront(id);
@@ -186,6 +188,18 @@ export const Window: React.FC<WindowProps> = ({
       };
     }
   }, [isDragging, isResizing, handlePointerMove, handlePointerUp]);
+
+  // La fenêtre qui devient active reçoit le clavier, là où il était. La liste
+  // des fenêtres étant modifiée pendant un clic, celui-ci garde le dernier mot.
+  useEffect(() => {
+    const element = windowRef.current;
+    const focused = document.activeElement;
+    if (!isActive || isMinimized || !element) return;
+    if (element.contains(focused) || focused?.closest('[data-popup]')) return;
+
+    const target = lastFocused.current && element.contains(lastFocused.current) ? lastFocused.current : element;
+    target.focus({ preventScroll: true });
+  }, [isActive, isMinimized]);
 
   // Gestion du clic en dehors de la fenêtre pour la rendre inactive
   useEffect(() => {
@@ -380,7 +394,14 @@ export const Window: React.FC<WindowProps> = ({
         ${(isDragging || isResizing !== 'none' || startRestoreFromTaskbar) ? styles['no-transition'] : ''}
       `}
       style={style}
+      tabIndex={-1}
       onMouseDown={setWindowActive}
+      onFocus={(event) => {
+        // Les boîtes de dialogue sont des enfants React, mais hors de l'élément.
+        if (event.target !== event.currentTarget && event.currentTarget.contains(event.target)) {
+          lastFocused.current = event.target as HTMLElement;
+        }
+      }}
       data-window-id={id} // pour distinguer le clic "outside"
     >
       {showResizeHandles && (
@@ -392,7 +413,12 @@ export const Window: React.FC<WindowProps> = ({
       )}
 
       {/* Barre de titre */}
-      <div className={styles["window-title-bar"]} onPointerDown={handleDragging}>
+      <div
+        className={styles["window-title-bar"]}
+        onPointerDown={handleDragging}
+        // Le texte en cours de saisie garde le curseur.
+        onMouseDown={(event) => event.preventDefault()}
+      >
         <TitleBar
           // On passe toutes les informations nécessaires via un objet `options`
           options={{

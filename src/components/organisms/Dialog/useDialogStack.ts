@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useLayoutEffect, useRef } from 'react';
 
 /** Boîtes de dialogue ouvertes, de la plus ancienne à la plus récente. */
 const stack: symbol[] = [];
@@ -11,7 +11,7 @@ const stack: symbol[] = [];
 export const useDialogStack = (): (() => boolean) => {
   const id = useRef(Symbol('dialog'));
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const key = id.current;
     stack.push(key);
     return () => {
@@ -19,5 +19,5 @@ export const useDialogStack = (): (() => boolean) => {
     };
   }, []);
 
-  return () => stack[stack.length - 1] === id.current;
+  return useCallback(() => stack[stack.length - 1] === id.current, []);
 };
