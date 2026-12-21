@@ -32,7 +32,7 @@ test('le Setup garde les réglages et le mot de passe, qu’il redemande', async
   await press(page, 'ArrowDown', 'Enter', 'ArrowDown', 'ArrowDown', 'ArrowDown', 'ArrowDown');
   await press(page, 'Enter', 'ArrowDown', 'ArrowDown', 'Enter', 'Escape');
   // Set Supervisor Password.
-  await press(page, 'ArrowRight', 'ArrowDown', 'ArrowDown', 'ArrowDown', 'Enter');
+  await press(page, 'ArrowRight', 'ArrowDown', 'ArrowDown', 'Enter');
   await page.keyboard.type('abc');
   await press(page, 'Enter');
   await page.keyboard.type('abc');
