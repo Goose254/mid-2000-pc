@@ -2,11 +2,17 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './chrome.module.scss';
 
+import type { MediaPlayerLaunchArgs } from '@/apps/MediaPlayer/main';
+import type { PictureViewerLaunchArgs } from '@/apps/PictureViewer/main';
 import { getAppById } from '@/apps/registry';
+import { fileKind } from '@/common/fs';
 import { useFolderOptionsStore } from '@/common/stores/folderOptionsStore';
 import { useAppsStore } from '@/common/stores/appsStore';
 import AddRemoveIcon from '@/assets/windows-icons/appwiz.cpl_14_1503.png';
 import ChangeSettingsIcon from '@/assets/windows-icons/desk.cpl_14_40-6.png';
+import PictureTaskIcon from '@/assets/icons/image-file.svg';
+import PrinterIcon from '@/assets/icons/printer.svg';
+import MediaPlayerIcon from '@/assets/program-icons/wmplayer.exe_14_IDR_MAINFRAME-8.png';
 import SystemInfoIcon from '@/assets/windows-icons/sysdm.cpl_14_9-9.png';
 
 import {
@@ -131,8 +137,7 @@ export const TaskPane: React.FC = () => {
       };
     }
 
-    const isPictures = isPictureFolder(location.path);
-    const title = t(isPictures ? 'task.pictures' : isMusicFolder(location.path) ? 'task.music' : 'task.files');
+    const title = t('task.files');
     if (selectedItems.length > 0) {
       const target = isMultiple ? 'items' : single?.kind === 'folder' ? 'folder' : 'file';
       const isEditable = selectedItems.every((item) => item.editable);
@@ -167,6 +172,38 @@ export const TaskPane: React.FC = () => {
     };
   };
 
+  /** Images et musique ont leur propre section, avant celle des fichiers. */
+  const mediaTasks = (): { title: string; list: Task[] } | null => {
+    if (location.kind !== 'folder') return null;
+    const isPictures = isPictureFolder(location.path);
+    if (!isPictures && !isMusicFolder(location.path)) return null;
+    const { launchApp } = useAppsStore.getState();
+    const isMedia = (path: string) => fileKind(path) === (isPictures ? 'image' : 'audio');
+    const selected = selectedItems.flatMap(({ path }) => (path && isMedia(path) ? [path] : []));
+    const paths = selected.length > 0 ? selected : explorer.items.flatMap(({ path }) => (path && isMedia(path) ? [path] : []));
+    const hasMedia = paths.length > 0;
+    if (isPictures) {
+      const slideshow = () => void launchApp('shimgvw.dll', { path: paths[0], slideshow: true } satisfies PictureViewerLaunchArgs);
+      return {
+        title: t('task.pictures'),
+        list: [
+          { label: t('task.slideshow'), icon: PictureTaskIcon, onClick: hasMedia ? slideshow : undefined },
+          { label: t('task.orderPrints'), icon: NetworkPlacesIcon },
+          { label: t('task.printPictures'), icon: PrinterIcon },
+        ],
+      };
+    }
+    const playAll = () => void launchApp('wmplayer.exe', { paths } satisfies MediaPlayerLaunchArgs);
+    return {
+      title: t('task.music'),
+      list: [
+        { label: t(selected.length > 0 ? 'task.playSelection' : 'task.playAll'), icon: MediaPlayerIcon, onClick: hasMedia ? playAll : undefined },
+        { label: t('task.buyMusic'), icon: NetworkPlacesIcon },
+      ],
+    };
+  };
+  const media = mediaTasks();
+
   // Le dossier parent, puis les emplacements habituels, sans celui où on est.
   const places: Location[] = [];
   const addPlace = (place: Location | null) => {
@@ -190,6 +227,11 @@ export const TaskPane: React.FC = () => {
   const { title, list } = tasks();
   return (
     <div className={styles.taskPane}>
+      {media && (
+        <Section title={media.title}>
+          <TaskList tasks={media.list} />
+        </Section>
+      )}
       <Section title={title}>
         <TaskList tasks={list} />
       </Section>

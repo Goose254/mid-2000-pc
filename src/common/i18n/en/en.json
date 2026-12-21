@@ -244,7 +244,8 @@
         "paint": "Paint",
         "pictureViewer": "Windows Picture and Fax Viewer",
         "commandPrompt": "Command Prompt",
-        "solitaire": "Solitaire"
+        "solitaire": "Solitaire",
+        "mediaPlayer": "Windows Media Player"
     },
     "places": {
         "myComputer": "My Computer",
@@ -295,7 +296,6 @@
     "startMenu": {
         "defaultUser": "User",
         "email": "E-mail",
-        "mediaPlayer": "Windows Media Player",
         "tour": "Tour Windows XP",
         "allPrograms": "All Programs",
         "activation": "Activate Windows",

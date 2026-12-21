@@ -10,7 +10,8 @@ export interface AppIcons {
 export interface AppInstanceControl {
   /** Ferme l’instance (ferme la fenêtre, retire l’icône, etc.) */
   killInstance: () => void;
-  // D'autres fonctions spécifiques à l'instance pourront être ajoutées ici
+  /** Application à fenêtre unique relancée avec d'autres arguments (un autre morceau à lire...). */
+  reopen?: (args: unknown) => void;
 }
 
 /**

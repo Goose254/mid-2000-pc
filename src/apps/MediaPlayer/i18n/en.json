@@ -1,0 +1,64 @@
+{
+    "menu": {
+        "file": "File",
+        "open": "Open...",
+        "openHost": "Open from your real computer...",
+        "openUrl": "Open URL...",
+        "exit": "Exit",
+        "view": "View",
+        "visualizations": "Visualizations",
+        "play": "Play",
+        "about": "About Windows Media Player"
+    },
+    "feature": {
+        "nowPlaying": "Now Playing",
+        "guide": "Media Guide",
+        "rip": "Copy from CD",
+        "library": "Media Library",
+        "radio": "Radio Tuner",
+        "burn": "Copy to CD or Device",
+        "skins": "Skin Chooser"
+    },
+    "control": {
+        "play": "Play",
+        "pause": "Pause",
+        "stop": "Stop",
+        "previous": "Previous",
+        "next": "Next",
+        "shuffle": "Shuffle",
+        "repeat": "Repeat",
+        "mute": "Mute",
+        "volume": "Volume",
+        "seek": "Seek"
+    },
+    "visualization": {
+        "alchemy": "Alchemy: Random",
+        "bars": "Bars and Waves: Bars",
+        "scope": "Bars and Waves: Scope",
+        "ambience": "Ambience: Swirl",
+        "previous": "Previous visualization",
+        "next": "Next visualization"
+    },
+    "status": {
+        "ready": "Ready",
+        "loading": "Opening media: {{track}}",
+        "playing": "Playing: {{track}}",
+        "paused": "Paused: {{track}}",
+        "failed": "Windows Media Player cannot play {{track}}."
+    },
+    "playlist": "Playlist",
+    "total": "Total Time: {{time}}",
+    "unknown": "Unknown",
+    "emptyLibrary": "There is no music on this disk.",
+    "column": {
+        "title": "Title",
+        "artist": "Artist",
+        "album": "Album",
+        "type": "Type",
+        "length": "Length"
+    },
+    "filter": {
+        "audio": "Audio files",
+        "all": "All Files"
+    }
+}

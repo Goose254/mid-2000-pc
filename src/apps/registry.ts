@@ -17,10 +17,15 @@
 import i18n from 'i18next';
 import type { AppImplementation, AppManifest } from '@/common/types/appTemplate';
 import CommandPromptIcon from '@/assets/icons/cmd.svg';
+import MediaPlayerIcon48 from '@/assets/program-icons/wmplayer.exe_14_IDR_MAINFRAME-6.png';
+import MediaPlayerIcon32 from '@/assets/program-icons/wmplayer.exe_14_IDR_MAINFRAME-7.png';
+import MediaPlayerIcon16 from '@/assets/program-icons/wmplayer.exe_14_IDR_MAINFRAME-8.png';
 import ImageFileIcon from '@/assets/icons/image-file.svg';
 import SolitaireIcon from '@/assets/icons/solitaire.svg';
 import PaintIcon from '@/assets/icons/paint.svg';
-import { extensionOf, IMAGE_EXTENSIONS, TEXT_EXTENSIONS } from '@/common/fs';
+import type { PictureViewerLaunchArgs } from './PictureViewer/main';
+import type { MediaPlayerLaunchArgs } from './MediaPlayer/main';
+import { AUDIO_EXTENSIONS, extensionOf, IMAGE_EXTENSIONS, TEXT_EXTENSIONS } from '@/common/fs';
 import { COMPUTER, CONTROL_PANEL, SPECIAL_PATHS, TRASH } from './Explorer/locations';
 import type { ExplorerLaunchArgs } from './Explorer/locations';
 import type { DocumentLaunchArgs } from '@/components/organisms/FileDialog/useFileDocument';
@@ -269,7 +274,17 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     defaultWindowSize: { width: 676, height: 342 },
     load: () => import('./CommandPrompt/main').then((module) => module.CommandPromptApp),
   }),
-  defineApp<DocumentLaunchArgs>({
+  defineApp<MediaPlayerLaunchArgs>({
+    id: 'wmplayer.exe',
+    executables: ['wmplayer.exe', 'mplayer2.exe'],
+    nameKey: 'apps.mediaPlayer',
+    icons: { large: MediaPlayerIcon48, medium: MediaPlayerIcon32, small: MediaPlayerIcon32, xsmall: MediaPlayerIcon16 },
+    opens: AUDIO_EXTENSIONS,
+    multiInstance: false,
+    defaultWindowSize: { width: 660, height: 480 },
+    load: () => import('./MediaPlayer/main').then((module) => module.MediaPlayerApp),
+  }),
+  defineApp<PictureViewerLaunchArgs>({
     id: 'shimgvw.dll',
     executables: ['shimgvw.dll'],
     nameKey: 'apps.pictureViewer',

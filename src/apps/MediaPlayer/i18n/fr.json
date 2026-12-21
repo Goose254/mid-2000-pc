@@ -1,0 +1,64 @@
+{
+    "menu": {
+        "file": "Fichier",
+        "open": "Ouvrir...",
+        "openHost": "Ouvrir depuis votre vrai ordinateur...",
+        "openUrl": "Ouvrir une URL...",
+        "exit": "Quitter",
+        "view": "Affichage",
+        "visualizations": "Visualisations",
+        "play": "Lecture",
+        "about": "À propos du Lecteur Windows Media"
+    },
+    "feature": {
+        "nowPlaying": "Lecture en cours",
+        "guide": "Guide multimédia",
+        "rip": "Copier à partir d'un CD",
+        "library": "Bibliothèque multimédia",
+        "radio": "Tuner radio",
+        "burn": "Copier vers un CD ou un périphérique",
+        "skins": "Sélecteur d'apparence"
+    },
+    "control": {
+        "play": "Lire",
+        "pause": "Pause",
+        "stop": "Arrêter",
+        "previous": "Précédent",
+        "next": "Suivant",
+        "shuffle": "Lecture aléatoire",
+        "repeat": "Répéter",
+        "mute": "Muet",
+        "volume": "Volume",
+        "seek": "Position"
+    },
+    "visualization": {
+        "alchemy": "Alchimie : Aléatoire",
+        "bars": "Barres et ondes : Barres",
+        "scope": "Barres et ondes : Oscilloscope",
+        "ambience": "Ambiance : Tourbillon",
+        "previous": "Visualisation précédente",
+        "next": "Visualisation suivante"
+    },
+    "status": {
+        "ready": "Prêt",
+        "loading": "Ouverture du média : {{track}}",
+        "playing": "Lecture : {{track}}",
+        "paused": "En pause : {{track}}",
+        "failed": "Le Lecteur Windows Media ne peut pas lire {{track}}."
+    },
+    "playlist": "Liste de lecture",
+    "total": "Durée totale : {{time}}",
+    "unknown": "Inconnu",
+    "emptyLibrary": "Aucun morceau sur ce disque.",
+    "column": {
+        "title": "Titre",
+        "artist": "Artiste",
+        "album": "Album",
+        "type": "Type",
+        "length": "Longueur"
+    },
+    "filter": {
+        "audio": "Fichiers audio",
+        "all": "Tous les fichiers"
+    }
+}

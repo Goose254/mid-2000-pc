@@ -244,7 +244,8 @@
         "paint": "Paint",
         "pictureViewer": "Aperçu des images et des télécopies Windows",
         "commandPrompt": "Invite de commandes",
-        "solitaire": "Solitaire"
+        "solitaire": "Solitaire",
+        "mediaPlayer": "Lecteur Windows Media"
     },
     "places": {
         "myComputer": "Poste de travail",
@@ -295,7 +296,6 @@
     "startMenu": {
         "defaultUser": "Utilisateur",
         "email": "Courrier électronique",
-        "mediaPlayer": "Lecteur Windows Media",
         "tour": "Visite guidée de Windows XP",
         "allPrograms": "Tous les programmes",
         "activation": "Activation de Windows",

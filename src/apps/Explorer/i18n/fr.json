@@ -193,7 +193,13 @@
         },
         "otherPlaces": "Autres emplacements",
         "network": "Favoris réseau",
-        "details": "Détails"
+        "details": "Détails",
+        "slideshow": "Voir en diaporama",
+        "orderPrints": "Commander des photos sur Internet",
+        "printPictures": "Imprimer les images",
+        "playAll": "Lire tout",
+        "playSelection": "Lire la sélection",
+        "buyMusic": "Acheter de la musique en ligne"
     },
     "details": {
         "fileSystem": "Système de fichiers : {{value}}",

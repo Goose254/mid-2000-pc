@@ -67,14 +67,7 @@ export const playFile = (source: string): HTMLAudioElement => {
   return audio;
 };
 
-const playNotes = (notes: Note[]): void => {
-  const audio = getAudioContext();
-  if (!audio) return;
-  const start = audio.currentTime;
-  const master = audio.createGain();
-  master.gain.value = masterVolume() * 0.5;
-  master.connect(audio.destination);
-
+const scheduleNotes = (audio: BaseAudioContext, output: AudioNode, notes: Note[], start: number): void => {
   for (const { frequency, at, length, gain, wave = 'sine' } of notes) {
     const oscillator = audio.createOscillator();
     const envelope = audio.createGain();
@@ -84,12 +77,32 @@ const playNotes = (notes: Note[]): void => {
     envelope.gain.setValueAtTime(0, start + at);
     envelope.gain.linearRampToValueAtTime(gain, start + at + 0.005);
     envelope.gain.exponentialRampToValueAtTime(0.0001, start + at + length);
-    oscillator.connect(envelope).connect(master);
+    oscillator.connect(envelope).connect(output);
     oscillator.start(start + at);
     oscillator.stop(start + at + length);
   }
-  const end = Math.max(...notes.map(({ at, length }) => at + length));
-  setTimeout(() => master.disconnect(), (end + 0.2) * 1000);
+};
+
+const notesLength = (notes: Note[]): number => Math.max(...notes.map(({ at, length }) => at + length));
+
+const playNotes = (notes: Note[]): void => {
+  const audio = getAudioContext();
+  if (!audio) return;
+  const master = audio.createGain();
+  master.gain.value = masterVolume() * 0.5;
+  master.connect(audio.destination);
+  scheduleNotes(audio, master, notes, audio.currentTime);
+  setTimeout(() => master.disconnect(), (notesLength(notes) + 0.2) * 1000);
+};
+
+export const STARTUP_SOUND = StartupSound;
+
+/** Un son du système dans un tampon, pour le Lecteur Windows Media. */
+export const renderNotes = (name: Exclude<SoundName, 'startup'>): Promise<AudioBuffer> => {
+  const notes = SOUNDS[name];
+  const audio = new OfflineAudioContext(1, Math.ceil((notesLength(notes) + 0.1) * 44100), 44100);
+  scheduleNotes(audio, audio.destination, notes, 0);
+  return audio.startRendering();
 };
 
 /** Joue un son du système, sauf si l'utilisateur a choisi « Aucun son ». */

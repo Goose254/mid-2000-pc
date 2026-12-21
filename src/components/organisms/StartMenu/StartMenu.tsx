@@ -94,6 +94,19 @@ export const StartMenu: React.FC<StartMenuProps> = ({ triggerRef }) => {
     );
   };
 
+  /** Entrée d'un programme de Windows, grisée s'il est désinstallé ou absent de la simulation. */
+  const renderProgram = (appId: string, icon: string) => {
+    const app = getAppById(appId);
+    return (
+      <MenuItem
+        label={app ? t(app.nameKey) : appId}
+        icon={icon}
+        disabled={!app || !isInstalled(appId)}
+        onClick={() => launchApp(appId)}
+      />
+    );
+  };
+
   const renderProgramFolder = (folder: ProgramFolder) => (
     <MenuItem label={t(`startMenu.${folder}`)} icon={ProgramFolderSmallIcon}>
       <FloatingMenu variant="startMenu">
@@ -135,7 +148,12 @@ export const StartMenu: React.FC<StartMenuProps> = ({ triggerRef }) => {
                   />
                 )
             )}
-            <MenuItem variant="startPrimary" label={t('startMenu.mediaPlayer')} icon={WMPIcon} disabled />
+            <MenuItem
+              variant="startPrimary"
+              label={t('apps.mediaPlayer')}
+              icon={WMPIcon}
+              onClick={() => launchApp('wmplayer.exe')}
+            />
             <MenuItem variant="startPrimary" label={t('startMenu.tour')} icon={TourIcon} disabled />
             <MenuSeparator variant="startPrimary" />
             <MenuItem variant="startPrimary" label={t('startMenu.allPrograms')}>
@@ -149,7 +167,7 @@ export const StartMenu: React.FC<StartMenuProps> = ({ triggerRef }) => {
                 {renderProgramFolder('games')}
                 <MenuItem label={t('startMenu.startup')} icon={ProgramFolderSmallIcon} disabled />
                 <MenuItem label="Internet Explorer" icon={IESmallIcon} disabled />
-                <MenuItem label={t('startMenu.mediaPlayer')} icon={WMPSmallIcon} disabled />
+                {renderProgram('wmplayer.exe', WMPSmallIcon)}
                 <MenuItem label="Outlook Express" icon={OESmallIcon} disabled />
                 <MenuItem label="MSN" icon={MSNSmallIcon} disabled />
                 <MenuItem label="Windows Movie Maker" icon={WMMSmallIcon} disabled />

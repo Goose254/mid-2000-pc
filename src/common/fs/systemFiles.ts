@@ -34,6 +34,19 @@ const SYSTEM32 = {
 
 const DRIVER_FILES = { hosts: 734, services: 7116 };
 
+/** Sons de `C:\WINDOWS\Media` et leur nom dans `playSound`. */
+const SYSTEM_SOUNDS = {
+  'Arrêt critique de Windows XP.wav': 'error',
+  'Corbeille de Windows XP.wav': 'recycle',
+  'Démarrage de Windows XP.wav': 'startup',
+  'ding.wav': 'ding',
+  'Exclamation de Windows XP.wav': 'exclamation',
+  'Fermeture de session Windows XP.wav': 'logoff',
+  'Info-bulle de Windows XP.wav': 'balloon',
+  'Navigation dans Windows.wav': 'navigate',
+};
+const MEDIA_FILES = Object.fromEntries(Object.keys(SYSTEM_SOUNDS).map((name, index) => [name, 25600 + index * 21170]));
+
 const HOSTS = [
   '# Copyright (c) 1993-1999 Microsoft Corp.',
   '#',
@@ -67,7 +80,7 @@ const SYSTEM_TREE: FolderSpec = {
     WINDOWS: {
       folders: {
         Fonts: { files: { 'arial.ttf': 367112, 'comic.ttf': 126364, 'tahoma.ttf': 383140, 'times.ttf': 409280 } },
-        Media: {},
+        Media: { files: MEDIA_FILES },
         system32: { folders: { drivers: { folders: { etc: { files: DRIVER_FILES } } } }, files: SYSTEM32 },
       },
       files: { 'explorer.exe': 1036288, 'regedit.exe': 153600 },
@@ -75,11 +88,14 @@ const SYSTEM_TREE: FolderSpec = {
   },
 };
 
-const CONTENTS: Record<string, string> = { hosts: HOSTS };
+const CONTENTS: Record<string, string> = {
+  hosts: HOSTS,
+  ...Object.fromEntries(Object.entries(SYSTEM_SOUNDS).map(([name, sound]) => [name, `builtin:${sound}`])),
+};
 
 const systemFile = (name: string, size: number, now: number): FsNode => {
   const file = createFileNode(name, CONTENTS[name] ?? '', now);
-  return CONTENTS[name] ? file : { ...file, size };
+  return name === 'hosts' ? file : { ...file, size };
 };
 
 const complete = (folder: FsFolderNode, spec: FolderSpec, now: number): void => {
@@ -105,14 +121,26 @@ export const restoreSystemFiles = (root: FsFolderNode, now: number): void => {
 /** Images de « Échantillons d'images », le nom de leur papier peint pour contenu. */
 const SAMPLE_PICTURES = { 'Crépuscule.jpg': 'dusk', 'Lagon.jpg': 'lagoon', 'Nuit étoilée.jpg': 'night' };
 
-/** Ajoute une seule fois les exemples de Mes images : supprimés, ils ne reviennent pas. */
-export const addSamplePictures = (root: FsFolderNode, now: number): void => {
+/** « Échantillons de musique », la partition pour contenu (voir `sound/score.ts`). */
+const SAMPLE_MUSIC = {
+  'Autoroute 2001.mid': 'highway',
+  'Colline verte.mid': 'hill',
+  'Gymnopédie n° 1 (Satie).mid': 'gymnopedie',
+  'Lettre à Élise (Beethoven).mid': 'elise',
+};
+
+const addSamples = (root: FsFolderNode, folderName: string, samples: Record<string, string>, size: number, now: number): void => {
   const documents = findChild(root, 'Mes documents');
-  const pictures = documents?.type === 'folder' ? findChild(documents, 'Mes images') : undefined;
-  if (pictures?.type !== 'folder') return;
-  for (const [name, wallpaper] of Object.entries(SAMPLE_PICTURES)) {
-    if (!findChild(pictures, name)) {
-      pictures.children.push({ ...createFileNode(name, `builtin:${wallpaper}`, now), size: 71189 });
-    }
+  const folder = documents?.type === 'folder' ? findChild(documents, folderName) : undefined;
+  if (folder?.type !== 'folder') return;
+  for (const [name, content] of Object.entries(samples)) {
+    if (!findChild(folder, name)) folder.children.push({ ...createFileNode(name, `builtin:${content}`, now), size });
   }
 };
+
+/** Ajoutés une seule fois : supprimés, les exemples ne reviennent pas. */
+export const addSampleMusic = (root: FsFolderNode, now: number): void =>
+  addSamples(root, 'Ma musique', SAMPLE_MUSIC, 18432, now);
+
+export const addSamplePictures = (root: FsFolderNode, now: number): void =>
+  addSamples(root, 'Mes images', SAMPLE_PICTURES, 71189, now);

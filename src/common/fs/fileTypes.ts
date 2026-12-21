@@ -11,11 +11,12 @@ export type FileKind = 'text' | 'image' | 'audio' | 'program' | 'shortcut' | 'ot
 
 export const TEXT_EXTENSIONS: readonly string[] = ['', 'txt', 'text', 'log', 'ini', 'inf', 'nfo', 'me', '1st', 'csv', 'bat', 'cmd', 'reg', 'htm', 'html', 'xml'];
 export const IMAGE_EXTENSIONS: readonly string[] = ['bmp', 'jpg', 'jpeg', 'gif', 'png', 'tif', 'tiff', 'ico'];
+export const AUDIO_EXTENSIONS: readonly string[] = ['mp3', 'wav', 'wma', 'mid', 'midi'];
 
 const EXTENSIONS: Record<Exclude<FileKind, 'other'>, readonly string[]> = {
   text: TEXT_EXTENSIONS,
   image: IMAGE_EXTENSIONS,
-  audio: ['mp3', 'wav', 'wma', 'mid', 'midi'],
+  audio: AUDIO_EXTENSIONS,
   program: ['exe', 'com', 'cpl', 'dll', 'msc'],
   shortcut: ['lnk'],
 };

@@ -193,7 +193,13 @@
         },
         "otherPlaces": "Other Places",
         "network": "My Network Places",
-        "details": "Details"
+        "details": "Details",
+        "slideshow": "View as a slide show",
+        "orderPrints": "Order prints online",
+        "printPictures": "Print pictures",
+        "playAll": "Play all",
+        "playSelection": "Play selection",
+        "buyMusic": "Shop for music online"
     },
     "details": {
         "fileSystem": "File System: {{value}}",

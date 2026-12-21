@@ -13,6 +13,7 @@ import { imageSource } from '@/common/wallpapers';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
 import type { DocumentLaunchArgs } from '@/components/organisms/FileDialog/useFileDocument';
+import type { PictureViewerLaunchArgs } from '../main';
 import { ViewerIcon, ViewerIconName } from './ViewerIcon';
 
 const SLIDE_DELAY = 5000;
@@ -29,7 +30,7 @@ const picturesBeside = (path: string | null): string[] => {
 };
 
 /** Aperçu des images : une image de son dossier à la fois. */
-export const PictureViewerMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = ({ windowId, args }) => {
+export const PictureViewerMainWindow: React.FC<SingleWindowProps<PictureViewerLaunchArgs>> = ({ windowId, args }) => {
   const { t } = useTranslation('PictureViewer');
   const { t: tCommon } = useTranslation();
   const root = useFsStore((state) => state.root);
@@ -43,7 +44,7 @@ export const PictureViewerMainWindow: React.FC<SingleWindowProps<DocumentLaunchA
   const [area, setArea] = useState({ width: 0, height: 0 });
   const [question, setQuestion] = useState<FileQuestion | null>(null);
   const [isCopying, setIsCopying] = useState(false);
-  const [isSlideshow, setIsSlideshow] = useState(false);
+  const [isSlideshow, setIsSlideshow] = useState(args?.slideshow ?? false);
 
   const pictures = useMemo(() => {
     void root; // relit le dossier quand le disque change
