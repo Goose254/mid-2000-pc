@@ -73,7 +73,7 @@ function App() {
   const renderStage = () => {
     switch (bootStage) {
       case 'bios':
-        return <Display width={800} height={600}><BiosScreenCanvas onComplete={(bootStage = 'bios') => setBootStage(bootStage)} /></Display>;
+        return <Display width={800} height={600}><BiosScreenCanvas onComplete={setBootStage} /></Display>;
       case 'bios-setup':
         return <Display width={640} height={400}><BiosSetupCanvas onExit={() => setBootStage('bios')} /></Display>;
       case 'windows-boot':

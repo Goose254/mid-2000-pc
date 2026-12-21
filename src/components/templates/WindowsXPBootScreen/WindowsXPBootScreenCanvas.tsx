@@ -1,9 +1,8 @@
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import XPBootLogo from "../../../assets/xp-boot-logo.png";
 import XPBootBar from "../../../assets/xp-boot-bar.png";
 import XPBootCopyrightText from "../../../assets/xp-boot-copyright-text.png";
 import XPBootMicrosoftLogo from "../../../assets/xp-boot-microsoft-logo.png";
-import { BootStage } from "../../../App";
 import styles from "./WindowsXPBootScreenCanvas.module.scss";
 
 // Constantes de module : dimensions du canvas et paramètres de la barre de
@@ -13,6 +12,7 @@ import styles from "./WindowsXPBootScreenCanvas.module.scss";
 // Largeur/hauteur du canvas (vous pouvez adapter les dimensions voulues)
 const WIDTH = 640;
 const HEIGHT = 480;
+const DURATION_MS = 7000;
 
 // Paramètres pour la barre de progression
 const PROGRESS_BAR_WIDTH = 118;
@@ -26,7 +26,7 @@ const PROGRESS_BAR_Y = HEIGHT * 0.75; // environ 80% vers le bas
  * - logo Windows XP centré
  * - barre de progression animée
  */
-const WindowsXPBootScreenCanvas: React.FC<{ onComplete: (bootStage?: BootStage) => void }> = ({ onComplete }) => {
+const WindowsXPBootScreenCanvas: React.FC<{ onComplete: () => void }> = ({ onComplete }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -204,23 +204,36 @@ const WindowsXPBootScreenCanvas: React.FC<{ onComplete: (bootStage?: BootStage) 
     };
   }, []);
 
+  // L'image apparaît d'un coup, après un instant de noir.
+  const [isVisible, setIsVisible] = useState(false);
   useEffect(() => {
-    const timer = setTimeout(() => {
-      const windowsBootCanvas = document.getElementById("windows-boot-canvas");
-      if (windowsBootCanvas) {
-        windowsBootCanvas.style.opacity = '1';
-      }
-    }, 500);
-
+    const timer = setTimeout(() => setIsVisible(true), 500);
     return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
-    const timer = setTimeout(() => onComplete('windows-splash-screen'), 8000);
-    return () => clearTimeout(timer);
+    const timer = setTimeout(onComplete, DURATION_MS);
+    // Entrée, Espace, Échap ou un clic passent l'écran.
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (!event.repeat && ['Enter', ' ', 'Escape'].includes(event.key)) onComplete();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [onComplete]);
 
-  return <canvas id="windows-boot-canvas" ref={canvasRef} width={WIDTH} height={HEIGHT} className={styles.windowsBootCanvas} />;
+  return (
+    <canvas
+      ref={canvasRef}
+      width={WIDTH}
+      height={HEIGHT}
+      className={styles.windowsBootCanvas}
+      style={{ opacity: isVisible ? 1 : 0 }}
+      onClick={onComplete}
+    />
+  );
 };
 
 export default WindowsXPBootScreenCanvas;

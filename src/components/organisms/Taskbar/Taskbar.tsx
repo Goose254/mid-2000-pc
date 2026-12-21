@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import StartButtonLogo from '../../../assets/start-button-logo.png';
 import styles from './Taskbar.module.scss';
+import { systemDate } from '@/common/utils/systemClock';
 import { StartMenu } from '../StartMenu/StartMenu';
 import { ErrorBoundary } from '../ErrorBoundary/ErrorBoundary';
 import { TaskbarButton } from '../../atoms/TaskbarButton/TaskbarButton';
@@ -11,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 
 export const Taskbar: React.FC = () => {
   const { t, i18n } = useTranslation('common', { keyPrefix: 'taskbar' });
-  const [date, setDate] = useState<Date>(new Date());
+  const [date, setDate] = useState(systemDate);
   const startButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const toggleStartMenu = useStartMenuStore((state) => state.toggleStartMenu);
@@ -20,7 +21,7 @@ export const Taskbar: React.FC = () => {
   const toolIcons = useTaskbarStore((state) => state.toolIcons);
 
   useEffect(() => {
-    const dateTimer = setInterval(() => setDate(new Date()), 1000);
+    const dateTimer = setInterval(() => setDate(systemDate()), 1000);
     return () => clearInterval(dateTimer);
   }, []);
 

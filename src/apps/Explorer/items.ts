@@ -5,6 +5,7 @@
  * consomment ce type unique `ExplorerItem`.
  */
 import i18n from 'i18next';
+import { systemDate } from '@/common/utils/systemClock';
 import { fileKind, useFsStore } from '@/common/fs';
 import type { FsDirEntry, TrashItem } from '@/common/fs';
 import {
@@ -229,7 +230,7 @@ const groupTitle = (item: ExplorerItem, key: SortKey): string => {
       if (item.size < 32 * 1024) return title('tiny');
       return title(item.size < 100 * 1024 ? 'small' : item.size < 1024 * 1024 ? 'medium' : 'large');
     case 'modifiedAt': {
-      const midnight = new Date().setHours(0, 0, 0, 0);
+      const midnight = systemDate().setHours(0, 0, 0, 0);
       if (item.modifiedAt >= midnight) return title('today');
       if (item.modifiedAt >= midnight - DAY) return title('yesterday');
       return title(item.modifiedAt >= midnight - 7 * DAY ? 'lastWeek' : 'older');

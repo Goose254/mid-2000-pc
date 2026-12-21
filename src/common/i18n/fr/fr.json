@@ -301,5 +301,9 @@
         "programs": "Programmes",
         "allFiles": "Tous les fichiers",
         "notFound": "Windows ne trouve pas « {{name}} ». Vérifiez que vous avez entré le nom correctement, puis réessayez. Pour rechercher un fichier, cliquez sur le bouton Démarrer, puis sur Rechercher."
+    },
+    "boot": {
+        "enterSetup": "Entrer dans le Setup du BIOS",
+        "skip": "Passer cet écran"
     }
 }

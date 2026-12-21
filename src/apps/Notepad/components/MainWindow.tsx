@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import styles from './notepad.module.scss';
 
 import { getBaseName, getParentPath, useFsStore } from '@/common/fs';
+import { systemDate } from '@/common/utils/systemClock';
 import { fsErrorMessage } from '@/common/fs/operations';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { readStored, writeStored } from '@/common/utils/storage';
@@ -237,9 +238,9 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
   const insertDateTime = () =>
     edit(
       'insertText',
-      new Intl.DateTimeFormat(i18n.language, { timeStyle: 'short' }).format(new Date()) +
+      new Intl.DateTimeFormat(i18n.language, { timeStyle: 'short' }).format(systemDate()) +
         ' ' +
-        new Intl.DateTimeFormat(i18n.language, { dateStyle: 'short' }).format(new Date())
+        new Intl.DateTimeFormat(i18n.language, { dateStyle: 'short' }).format(systemDate())
     );
 
   const openSearch = (kind: 'find' | 'replace') => {

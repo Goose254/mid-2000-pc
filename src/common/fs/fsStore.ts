@@ -7,6 +7,7 @@
  * puis remplacent l'état (immutabilité à la frontière du store), ce qui rend les
  * mutations d'un arbre profondément imbriqué à la fois simples et sûres.
  */
+import { systemNow } from '../utils/systemClock';
 import { create } from 'zustand';
 import { FsError } from './errors';
 import { createInitialFs, loadFs, saveFs } from './persistence';
@@ -173,7 +174,7 @@ export const useFsStore = create<FsState>((set, get) => {
         if (!parent) throw new FsError('ENOENT', `Dossier parent introuvable : ${path}`, path);
         if (parent.type !== 'folder') throw new FsError('ENOTDIR', `N'est pas un dossier : ${path}`, path);
 
-        const now = Date.now();
+        const now = systemNow();
         const existing = findChild(parent, name);
         if (existing) {
           if (existing.type !== 'file') throw new FsError('EISDIR', `N'est pas un fichier : ${path}`, path);
@@ -194,7 +195,7 @@ export const useFsStore = create<FsState>((set, get) => {
         if (segments.length === 0) {
           throw new FsError('EEXIST', 'La racine existe déjà', path);
         }
-        const now = Date.now();
+        const now = systemNow();
 
         if (options?.recursive) {
           let current: FsFolderNode = root;
@@ -244,7 +245,7 @@ export const useFsStore = create<FsState>((set, get) => {
         );
         if (collision) throw new FsError('EEXIST', `Le nom existe déjà : ${newName}`, path);
 
-        const now = Date.now();
+        const now = systemNow();
         node.name = newName;
         node.modifiedAt = now;
         parent.modifiedAt = now;
@@ -284,7 +285,7 @@ export const useFsStore = create<FsState>((set, get) => {
           throw new FsError('EEXIST', `Le nom existe déjà dans la destination : ${node.name}`, destDir);
         }
 
-        const now = Date.now();
+        const now = systemNow();
         srcParent.children = srcParent.children.filter((child) => child !== node);
         srcParent.modifiedAt = now;
         dest.children.push(node);
@@ -319,7 +320,7 @@ export const useFsStore = create<FsState>((set, get) => {
           throw new FsError('EEXIST', `Le nom existe déjà dans la destination : ${targetName}`, destDir);
         }
 
-        const now = Date.now();
+        const now = systemNow();
         const copyNode = cloneNode(node);
         reassignIds(copyNode, now);
         copyNode.name = targetName;
@@ -342,7 +343,7 @@ export const useFsStore = create<FsState>((set, get) => {
         const node = findChild(parent, segments[segments.length - 1]);
         if (!node) throw new FsError('ENOENT', `Élément introuvable : ${path}`, path);
 
-        const now = Date.now();
+        const now = systemNow();
         parent.children = parent.children.filter((child) => child !== node);
         parent.modifiedAt = now;
 
@@ -372,7 +373,7 @@ export const useFsStore = create<FsState>((set, get) => {
           throw new FsError('EEXIST', `Un élément du même nom existe déjà : ${item.node.name}`, item.originalPath);
         }
 
-        const now = Date.now();
+        const now = systemNow();
         parent.children.push(item.node);
         parent.modifiedAt = now;
         return { root, trash: trash.filter((entry) => entry.id !== trashItemId) };
@@ -400,7 +401,7 @@ export const useFsStore = create<FsState>((set, get) => {
         const node = findChild(parent, segments[segments.length - 1]);
         if (!node) throw new FsError('ENOENT', `Élément introuvable : ${path}`, path);
 
-        const now = Date.now();
+        const now = systemNow();
         parent.children = parent.children.filter((child) => child !== node);
         parent.modifiedAt = now;
         return { root, trash };
