@@ -1,0 +1,61 @@
+{
+    "card": {
+        "rank": {
+            "1": "As",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "6": "6",
+            "7": "7",
+            "8": "8",
+            "9": "9",
+            "10": "10",
+            "11": "Valet",
+            "12": "Dame",
+            "13": "Roi"
+        },
+        "suit": {
+            "0": "trèfle",
+            "1": "carreau",
+            "2": "cœur",
+            "3": "pique"
+        },
+        "name": "{{rank}} de {{suit}}",
+        "faceDown": "Carte retournée"
+    },
+    "letters": "VDR",
+    "currency": "EUR",
+    "stock": "Talon",
+    "menu": {
+        "game": "Jeu",
+        "deal": "Distribuer",
+        "undo": "Annuler",
+        "deck": "Jeu de cartes...",
+        "options": "Options...",
+        "exit": "Quitter",
+        "about": "À propos de Solitaire"
+    },
+    "score": "Score : {{score}}",
+    "time": "Temps : {{seconds}}",
+    "bonus": "Prime de rapidité : {{points}}",
+    "dealAgain": "Voulez-vous jouer une autre partie ?",
+    "deck": {
+        "title": "Choix du dos des cartes",
+        "back": "Dos n° {{number}}"
+    },
+    "options": {
+        "title": "Options",
+        "draw": "Tirage",
+        "draw1": "Une carte",
+        "draw3": "Trois cartes",
+        "scoring": "Score",
+        "standard": "Standard",
+        "vegas": "Las Vegas",
+        "none": "Aucun",
+        "isTimed": "Partie chronométrée",
+        "showStatusBar": "Barre d'état",
+        "outlineDragging": "Déplacement en contour",
+        "keepScore": "Score cumulé"
+    }
+}

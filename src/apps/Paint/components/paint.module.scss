@@ -318,47 +318,11 @@
   }
 }
 
-.dialog {
-  display: flex;
-  gap: 12px;
-
-  fieldset {
-    margin: 0 0 8px;
-    padding: 6px 10px 8px;
-    border: 1px solid #d0d0bf;
-    border-radius: 4px;
-  }
-
-  legend {
-    color: #0046d5;
-  }
-
-  p {
-    margin: 0 0 8px;
-  }
-}
-
-.dialogFields {
-  min-width: 190px;
-
-  > fieldset > label,
-  > label {
-    display: flex;
-    margin: 5px 0;
-  }
-}
-
-.dialogButtons {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
 .angles {
   margin-left: 22px;
 }
 
-.dialogFields .numberField {
+.numberField.numberField {
   display: grid;
   grid-template-columns: 80px 60px 1fr;
   align-items: center;

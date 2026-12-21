@@ -1,0 +1,35 @@
+.form {
+  display: flex;
+  gap: 12px;
+
+  fieldset {
+    margin: 0 0 8px;
+    padding: 6px 10px 8px;
+    border: 1px solid #d0d0bf;
+    border-radius: 4px;
+  }
+
+  legend {
+    color: #0046d5;
+  }
+
+  p {
+    margin: 0 0 8px;
+  }
+}
+
+.fields {
+  min-width: 190px;
+
+  > fieldset > label,
+  > label {
+    display: flex;
+    margin: 5px 0;
+  }
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

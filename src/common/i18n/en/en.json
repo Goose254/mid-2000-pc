@@ -243,7 +243,8 @@
         "addRemove": "Add or Remove Programs",
         "paint": "Paint",
         "pictureViewer": "Windows Picture and Fax Viewer",
-        "commandPrompt": "Command Prompt"
+        "commandPrompt": "Command Prompt",
+        "solitaire": "Solitaire"
     },
     "places": {
         "myComputer": "My Computer",

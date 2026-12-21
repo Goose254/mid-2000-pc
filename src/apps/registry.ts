@@ -18,6 +18,7 @@ import i18n from 'i18next';
 import type { AppImplementation, AppManifest } from '@/common/types/appTemplate';
 import CommandPromptIcon from '@/assets/icons/cmd.svg';
 import ImageFileIcon from '@/assets/icons/image-file.svg';
+import SolitaireIcon from '@/assets/icons/solitaire.svg';
 import PaintIcon from '@/assets/icons/paint.svg';
 import { extensionOf, IMAGE_EXTENSIONS, TEXT_EXTENSIONS } from '@/common/fs';
 import { COMPUTER, CONTROL_PANEL, SPECIAL_PATHS, TRASH } from './Explorer/locations';
@@ -344,6 +345,17 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     multiInstance: false,
     defaultWindowSize: { width: 620, height: 440 },
     load: () => import('./AddRemovePrograms/main').then((module) => module.AddRemoveApp),
+  }),
+  defineApp({
+    id: 'sol.exe',
+    executables: ['sol.exe'],
+    programFolder: 'games',
+    installedSize: 0.06,
+    nameKey: 'apps.solitaire',
+    icons: sameIcon(SolitaireIcon),
+    multiInstance: true,
+    defaultWindowSize: { width: 585, height: 396 },
+    load: () => import('./Solitaire/main').then((module) => module.SolitaireApp),
   }),
   defineApp({
     // Pas de `defaultWindowSize` : le Démineur déduit la taille de sa fenêtre

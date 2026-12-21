@@ -243,7 +243,8 @@
         "addRemove": "Ajouter ou supprimer des programmes",
         "paint": "Paint",
         "pictureViewer": "Aperçu des images et des télécopies Windows",
-        "commandPrompt": "Invite de commandes"
+        "commandPrompt": "Invite de commandes",
+        "solitaire": "Solitaire"
     },
     "places": {
         "myComputer": "Poste de travail",

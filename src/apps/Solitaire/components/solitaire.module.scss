@@ -1,0 +1,118 @@
+.solitaire {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.table {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #008000;
+  touch-action: none;
+  user-select: none;
+}
+
+.scaled {
+  transform-origin: 0 0;
+}
+
+.slot {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 71px;
+  height: 96px;
+  padding: 0;
+  border: 1px solid #004000;
+  border-radius: 3px;
+  outline: none;
+  background: repeating-conic-gradient(#008000 0 25%, #006c00 0 50%) 0 0 / 2px 2px;
+
+  &.empty {
+    border-color: transparent;
+    background: none;
+  }
+
+  button#{&}:focus-visible {
+    outline: 1px dotted #fff;
+  }
+}
+
+.card {
+  position: absolute;
+  width: 71px;
+  height: 96px;
+  -webkit-touch-callout: none;
+}
+
+.outline {
+  position: absolute;
+  z-index: 200;
+  border: 1px solid #fff;
+  border-radius: 3px;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+.cascade {
+  position: absolute;
+  inset: 0;
+}
+
+.statusBar {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 1px 6px;
+  border-top: 1px solid #000;
+  background: #fff;
+  font-size: 12px;
+}
+
+.bonus {
+  margin-right: auto;
+}
+
+.debt {
+  color: #f00;
+}
+
+.optionGroups {
+  display: flex;
+  gap: 8px;
+
+  fieldset {
+    flex: 1;
+    white-space: nowrap;
+  }
+
+  label {
+    display: flex;
+    margin: 5px 0;
+  }
+}
+
+.backs {
+  display: grid;
+  grid-template-columns: repeat(6, auto);
+  gap: 4px;
+
+  button {
+    padding: 2px;
+    border: 2px solid transparent;
+    background: none;
+    line-height: 0;
+
+    &[aria-pressed='true'] {
+      border-color: #0a246a;
+    }
+  }
+
+  img {
+    width: 47px;
+  }
+}

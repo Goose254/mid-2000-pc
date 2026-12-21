@@ -1,0 +1,61 @@
+{
+    "card": {
+        "rank": {
+            "1": "Ace",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "6": "6",
+            "7": "7",
+            "8": "8",
+            "9": "9",
+            "10": "10",
+            "11": "Jack",
+            "12": "Queen",
+            "13": "King"
+        },
+        "suit": {
+            "0": "clubs",
+            "1": "diamonds",
+            "2": "hearts",
+            "3": "spades"
+        },
+        "name": "{{rank}} of {{suit}}",
+        "faceDown": "Face-down card"
+    },
+    "letters": "JQK",
+    "currency": "USD",
+    "stock": "Deck",
+    "menu": {
+        "game": "Game",
+        "deal": "Deal",
+        "undo": "Undo",
+        "deck": "Deck...",
+        "options": "Options...",
+        "exit": "Exit",
+        "about": "About Solitaire"
+    },
+    "score": "Score: {{score}}",
+    "time": "Time: {{seconds}}",
+    "bonus": "Bonus: {{points}}",
+    "dealAgain": "Do you want to deal again?",
+    "deck": {
+        "title": "Select Card Back",
+        "back": "Card back {{number}}"
+    },
+    "options": {
+        "title": "Options",
+        "draw": "Draw",
+        "draw1": "Draw One",
+        "draw3": "Draw Three",
+        "scoring": "Scoring",
+        "standard": "Standard",
+        "vegas": "Vegas",
+        "none": "None",
+        "isTimed": "Timed game",
+        "showStatusBar": "Status bar",
+        "outlineDragging": "Outline dragging",
+        "keepScore": "Cumulative Score"
+    }
+}

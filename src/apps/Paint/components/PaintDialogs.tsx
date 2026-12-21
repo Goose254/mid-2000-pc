@@ -2,42 +2,10 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './paint.module.scss';
 
-import { Button } from '@/components/atoms/Button/Button';
 import { Input } from '@/components/atoms/Input/Input';
 import { Radio } from '@/components/atoms/Radio/Radio';
-import { Dialog } from '@/components/organisms/Dialog/Dialog';
+import { FormDialog } from '@/components/organisms/Dialog/FormDialog';
 import type { Transform } from '../bitmap';
-
-interface PaintDialogProps {
-  windowId: string;
-  title: string;
-  isValid?: boolean;
-  onSubmit: () => void;
-  onClose: () => void;
-  children: React.ReactNode;
-}
-
-const PaintDialog: React.FC<PaintDialogProps> = ({ windowId, title, isValid = true, onSubmit, onClose, children }) => {
-  const { t } = useTranslation('common', { keyPrefix: 'dialog' });
-  const submit = () => {
-    if (!isValid) return;
-    onSubmit();
-    onClose();
-  };
-  return (
-    <Dialog windowId={windowId} title={title} onClose={onClose} onEnter={submit}>
-      <div className={styles.dialog}>
-        <div className={styles.dialogFields}>{children}</div>
-        <div className={styles.dialogButtons}>
-          <Button disabled={!isValid} onClick={submit}>
-            {t('ok')}
-          </Button>
-          <Button onClick={onClose}>{t('cancel')}</Button>
-        </div>
-      </div>
-    </Dialog>
-  );
-};
 
 const NumberField: React.FC<{ label: string; unit: string; value: string; onChange: (value: string) => void }> = ({
   label,
@@ -71,7 +39,7 @@ export const AttributesDialog: React.FC<
   const { t } = useTranslation('Paint');
   const [size, setSize] = useState({ width: String(width), height: String(height) });
   return (
-    <PaintDialog
+    <FormDialog
       {...dialog}
       title={t('attributes.title')}
       isValid={isBetween(size.width, 1, 1600) && isBetween(size.height, 1, 1600)}
@@ -79,7 +47,7 @@ export const AttributesDialog: React.FC<
     >
       <NumberField label={t('attributes.width')} unit={t('attributes.unit')} value={size.width} onChange={(value) => setSize({ ...size, width: value })} />
       <NumberField label={t('attributes.height')} unit={t('attributes.unit')} value={size.height} onChange={(value) => setSize({ ...size, height: value })} />
-    </PaintDialog>
+    </FormDialog>
   );
 };
 
@@ -92,7 +60,7 @@ export const FlipDialog: React.FC<BaseProps & { onSubmit: (transform: Transform)
   const [angle, setAngle] = useState<Transform>('rotate90');
   const isRotation = ROTATIONS.includes(choice);
   return (
-    <PaintDialog {...dialog} title={t('flip.title')} onSubmit={() => onSubmit(choice)}>
+    <FormDialog {...dialog} title={t('flip.title')} onSubmit={() => onSubmit(choice)}>
       <fieldset>
         <legend>{t('flip.legend')}</legend>
         {(['flipHorizontal', 'flipVertical'] as const).map((value) => (
@@ -115,7 +83,7 @@ export const FlipDialog: React.FC<BaseProps & { onSubmit: (transform: Transform)
           ))}
         </div>
       </fieldset>
-    </PaintDialog>
+    </FormDialog>
   );
 };
 
@@ -135,7 +103,7 @@ export const StretchDialog: React.FC<BaseProps & { onSubmit: (values: StretchVal
   );
   const { stretchX, stretchY, skewX, skewY } = values;
   return (
-    <PaintDialog
+    <FormDialog
       {...dialog}
       title={t('stretch.title')}
       isValid={[stretchX, stretchY].every((value) => isBetween(value, 1, 500)) && [skewX, skewY].every((value) => isBetween(value, -89, 89))}
@@ -153,7 +121,7 @@ export const StretchDialog: React.FC<BaseProps & { onSubmit: (values: StretchVal
         {field('skewX', t('stretch.horizontal'), t('stretch.degrees'))}
         {field('skewY', t('stretch.vertical'), t('stretch.degrees'))}
       </fieldset>
-    </PaintDialog>
+    </FormDialog>
   );
 };
 
@@ -164,7 +132,7 @@ export const ZoomDialog: React.FC<BaseProps & { zoom: number; onSubmit: (zoom: n
   const { t } = useTranslation('Paint');
   const [value, setValue] = useState(zoom);
   return (
-    <PaintDialog {...dialog} title={t('zoom.title')} onSubmit={() => onSubmit(value)}>
+    <FormDialog {...dialog} title={t('zoom.title')} onSubmit={() => onSubmit(value)}>
       <p>{t('zoom.current', { value: zoom * 100 })}</p>
       <fieldset>
         <legend>{t('zoom.legend')}</legend>
@@ -172,6 +140,6 @@ export const ZoomDialog: React.FC<BaseProps & { zoom: number; onSubmit: (zoom: n
           <Radio key={entry} name="zoom" label={`${entry * 100} %`} checked={value === entry} onChange={() => setValue(entry)} />
         ))}
       </fieldset>
-    </PaintDialog>
+    </FormDialog>
   );
 };

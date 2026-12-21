@@ -5,8 +5,10 @@ import { playSound } from '@/common/sound/playSound';
 import { Button } from '@/components/atoms/Button/Button';
 import { Dialog } from './Dialog';
 
+export type MessageIcon = 'warning' | 'error' | 'info' | 'question';
+
 /** Icônes système des boîtes de message, dessinées en SVG (aucune ressource externe). */
-export const DialogIcon: React.FC<{ kind: 'warning' | 'error' | 'info' }> = ({ kind }) => {
+export const DialogIcon: React.FC<{ kind: MessageIcon }> = ({ kind }) => {
   if (kind === 'warning') {
     // Triangle jaune avec point d'exclamation (avertissement XP).
     return (
@@ -26,6 +28,16 @@ export const DialogIcon: React.FC<{ kind: 'warning' | 'error' | 'info' }> = ({ k
       </svg>
     );
   }
+  if (kind === 'question') {
+    // Bulle blanche au point d'interrogation bleu (question).
+    return (
+      <svg className={styles.msgIcon} viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 2a13 13 0 0 1 3 25.600L21 31l-6.5-3A13 13 0 0 1 16 2z" fill="#fff" stroke="#8a94a8" strokeLinejoin="round" />
+        <path d="M11.5 11.500q0-4.5 4.7-4.5 4.6 0 4.6 4 0 2.5-2.6 4-2 1.2-2 3.2" fill="none" stroke="#1a63c4" strokeWidth="3" />
+        <circle cx="16.2" cy="22.3" r="1.9" fill="#1a63c4" />
+      </svg>
+    );
+  }
   // Cercle bleu avec « i » (information).
   return (
     <svg className={styles.msgIcon} viewBox="0 0 32 32" aria-hidden="true">
@@ -39,7 +51,7 @@ export const DialogIcon: React.FC<{ kind: 'warning' | 'error' | 'info' }> = ({ k
 interface MessageBoxProps {
   windowId?: string;
   title: string;
-  icon: 'warning' | 'error' | 'info';
+  icon: MessageIcon;
   message: React.ReactNode;
   /** Bouton principal (validé par Entrée). */
   confirmLabel: string;
@@ -67,7 +79,10 @@ export const MessageBox: React.FC<MessageBoxProps> = ({
 }) => {
   const close = onCancel ?? onConfirm;
 
-  useEffect(() => playSound(({ warning: 'exclamation', error: 'error', info: 'ding' } as const)[icon]), [icon]);
+  useEffect(() => {
+    // Sous XP, une simple question est muette.
+    if (icon !== 'question') playSound(({ warning: 'exclamation', error: 'error', info: 'ding' } as const)[icon]);
+  }, [icon]);
   return (
     <Dialog windowId={windowId} title={title} onClose={close} onEnter={onConfirm}>
       <div className={styles.msgContent}>
