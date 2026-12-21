@@ -1,3 +1,4 @@
+import i18n from 'i18next';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { TASKBAR_HEIGHT } from '@/common/constants/layout';
 import { RunDialog } from './RunDialog';
@@ -19,9 +20,9 @@ export function openRunDialog(): void {
   useWindowsStore.getState().openWindow(
     'run',
     'run.exe',
-    'Exécuter',
+    i18n.t('startMenu.run').replace('...', ''),
     <RunDialog windowId="run" />,
-    <img src={RunDialogTitleIcon} alt="Run icon" />,
+    <img src={RunDialogTitleIcon} alt="" />,
     {
       // En bas à gauche, juste au-dessus de la barre des tâches.
       position: {
