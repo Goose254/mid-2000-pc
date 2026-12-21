@@ -351,5 +351,9 @@
         "licensed": "This product is licensed to:",
         "memory": "Physical memory available to Windows:",
         "kilobytes": "KB"
-    }
+    },
+    "input": {
+        "showHistory": "Show history"
+    },
+    "defaultUser": "User"
 }

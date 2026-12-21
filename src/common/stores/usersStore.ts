@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import i18n from '@/i18n';
 import { DEFAULT_AVATAR_ID } from '../utils/avatars';
 
 /**
@@ -36,7 +37,7 @@ const generateUserId = (): string => {
 const createDefaultUsers = (): UserAccount[] => [
   {
     id: generateUserId(),
-    name: 'Utilisateur',
+    name: i18n.t('defaultUser'),
     avatar: DEFAULT_AVATAR_ID,
     isAdmin: true,
   },

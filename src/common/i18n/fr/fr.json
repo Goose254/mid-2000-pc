@@ -351,5 +351,9 @@
         "licensed": "L'utilisation de ce produit est concédée à :",
         "memory": "Mémoire physique disponible pour Windows :",
         "kilobytes": "Ko"
-    }
+    },
+    "input": {
+        "showHistory": "Afficher l'historique"
+    },
+    "defaultUser": "Utilisateur"
 }

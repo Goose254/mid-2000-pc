@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import styles from './Input.module.scss';
 
 interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
@@ -29,6 +30,7 @@ export const Input: React.FC<InputProps> = ({
   disabled,
   ...props
 }) => {
+  const { t } = useTranslation();
   const wrapperRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -116,7 +118,7 @@ export const Input: React.FC<InputProps> = ({
           type="button"
           className={styles.dropdownButton}
           disabled={disabled}
-          aria-label="Afficher l'historique"
+          aria-label={t('input.showHistory')}
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => setIsDropdownOpen((previous) => !previous)}
         />

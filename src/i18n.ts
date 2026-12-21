@@ -65,11 +65,21 @@ i18n
   .init({
     resources,
     fallbackLng: 'en',
+    supportedLngs: ['fr', 'en'],
+    nonExplicitSupportedLngs: true,
     debug: false,
     defaultNS: 'common',
     interpolation: {
       escapeValue: false,
     },
   });
+
+// La langue de la page suit celle de Windows (lecteurs d'écran, traducteurs...).
+const updatePageLanguage = () => {
+  if (typeof document === 'undefined') return;
+  document.documentElement.lang = i18n.resolvedLanguage ?? 'en';
+};
+updatePageLanguage();
+i18n.on('languageChanged', updatePageLanguage);
 
 export default i18n;
