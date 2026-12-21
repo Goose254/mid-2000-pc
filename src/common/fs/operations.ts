@@ -1,12 +1,17 @@
 /**
  * Opérations de fichiers communes au bureau, à l'Explorateur et aux boîtes
- * « Ouvrir » / « Enregistrer sous ». Les textes viennent du catalogue `common`.
+ * « Ouvrir » / « Enregistrer sous ». Les textes viennent du catalogue `common`
+ * et chaque opération peut être annulée (voir `undoStore.ts`).
  */
 import i18n from 'i18next';
 import { useFileClipboardStore } from '../stores/fileClipboardStore';
+import { useRecycleBinStore } from '../stores/recycleBinStore';
 import { FsError } from './errors';
 import { useFsStore } from './fsStore';
-import { childPath, getBaseName, getParentPath } from './paths';
+import { childPath, getBaseName, getParentPath, normalizePath } from './paths';
+import { useUndoStore } from './undoStore';
+
+const samePath = (a: string, b: string): boolean => normalizePath(a).toLowerCase() === normalizePath(b).toLowerCase();
 
 /** Premier nom libre dans `dir` parmi ceux que propose `candidate(1)`, `candidate(2)`... */
 const firstFreeName = (dir: string, candidate: (attempt: number) => string): string => {
@@ -26,56 +31,138 @@ export const createEntry = (dir: string, kind: 'folder' | 'text'): string => {
   const fs = useFsStore.getState();
   if (kind === 'folder') fs.mkdir(path);
   else fs.writeFile(path, '');
+  useUndoStore.getState().push('create', () => fs.deletePermanently(path));
   return path;
+};
+
+/**
+ * Crée dans `dir` un raccourci vers chaque élément : un fichier `.lnk` dont le
+ * contenu est le chemin visé.
+ */
+export const createShortcuts = (targets: string[], dir: string): string | null => {
+  const fs = useFsStore.getState();
+  try {
+    const created = targets.map((target) => {
+      const base = i18n.t('common:files.shortcutTo', { name: getBaseName(target).replace(/\.lnk$/i, '') });
+      const name = firstFreeName(dir, (n) => (n === 1 ? `${base}.lnk` : `${base} (${n}).lnk`));
+      const path = childPath(dir, name);
+      fs.writeFile(path, /\.lnk$/i.test(target) ? fs.readFile(target) : normalizePath(target));
+      return path;
+    });
+    useUndoStore.getState().push('create', () => created.forEach(fs.deletePermanently));
+    return null;
+  } catch (error) {
+    return fsErrorMessage(error);
+  }
 };
 
 /** Message lisible pour une erreur du système de fichiers. */
 export const fsErrorMessage = (error: unknown): string => {
-  const known = ['EEXIST', 'EINVAL', 'EPERM', 'ENOENT'];
+  const known = ['EEXIST', 'EINVAL', 'EPERM', 'ENOENT', 'EREADONLY'];
   const code = error instanceof FsError && known.includes(error.code) ? error.code : 'unknown';
   return i18n.t(`common:files.error.${code}`);
 };
 
-/** Question posée avant d'envoyer des éléments à la Corbeille. */
-export const trashQuestion = (names: string[]): { title: string; text: string } =>
-  names.length === 1
-    ? { title: i18n.t('common:files.trashTitle'), text: i18n.t('common:files.trashOne', { name: names[0] }) }
-    : { title: i18n.t('common:files.trashManyTitle'), text: i18n.t('common:files.trashMany', { total: names.length }) };
+/** Question posée avant d'envoyer des éléments à la Corbeille, ou de les détruire. */
+export const deleteQuestion = (names: string[], permanently = false): { title: string; text: string } => {
+  const many = names.length > 1;
+  const action = permanently ? 'delete' : 'trash';
+  return {
+    title: i18n.t(many ? 'common:files.deleteManyTitle' : 'common:files.deleteTitle'),
+    text: i18n.t(`common:files.${action}${many ? 'Many' : 'One'}`, { name: names[0], total: names.length }),
+  };
+};
+
+/** Une question Oui / Non à poser à l'utilisateur. */
+export interface FileQuestion {
+  title: string;
+  text: string;
+  icon: 'warning';
+  onConfirm: () => void;
+}
 
 /**
- * Colle le presse-papiers dans un dossier. Coller sur place une copie en fait
- * une « Copie de... » ; y recoller un élément coupé ne change rien. Retourne un
- * message d'erreur, ou `null` si tout a été collé.
+ * Supprime des éléments, selon les propriétés de la Corbeille : elle peut être
+ * contournée, et la confirmation désactivée.
  */
-export const pasteFiles = (dir: string): string | null => {
-  const { clipboard, setClipboard } = useFileClipboardStore.getState();
-  if (!clipboard) return null;
+export const requestDeletion = (
+  paths: string[],
+  permanently: boolean,
+  ask: (question: FileQuestion) => void,
+  onDone: () => void
+): void => {
+  if (paths.length === 0) return;
+  const { confirmDelete, bypassRecycleBin } = useRecycleBinStore.getState().options;
+  const isPermanent = permanently || bypassRecycleBin;
+  const run = () => {
+    if (isPermanent) paths.forEach(useFsStore.getState().deletePermanently);
+    else trashFiles(paths);
+    onDone();
+  };
+  if (!confirmDelete) run();
+  else ask({ ...deleteQuestion(paths.map(getBaseName), isPermanent), icon: 'warning', onConfirm: run });
+};
 
+/** Envoie des éléments à la Corbeille. */
+export const trashFiles = (paths: string[]): void => {
+  const fs = useFsStore.getState();
+  const before = new Set(fs.trash.map((item) => item.id));
+  paths.filter(fs.exists).forEach((path) => fs.remove(path));
+  const added = useFsStore.getState().trash.filter((item) => !before.has(item.id));
+  if (added.length === 0) return;
+  useUndoStore.getState().push('delete', () => added.forEach((item) => fs.restore(item.id)));
+};
+
+/**
+ * Copie ou déplace des éléments dans un dossier. Une copie sur place devient
+ * « Copie de... » ; un déplacement sur place ne change rien. Retourne un message
+ * d'erreur, ou `null` si tout est passé.
+ */
+export const transferFiles = (paths: string[], dir: string, op: 'copy' | 'move'): string | null => {
   const fs = useFsStore.getState();
   const errors: string[] = [];
-  for (const source of clipboard.paths) {
+  const undos: (() => void)[] = [];
+
+  for (const source of paths) {
     const name = getBaseName(source);
+    const parent = getParentPath(source);
     try {
-      if (clipboard.op === 'cut') {
+      if (op === 'move') {
+        if (parent === null || samePath(parent, dir)) continue;
         fs.move(source, dir);
-      } else if (fs.exists(childPath(dir, name))) {
-        const copyName = firstFreeName(dir, (n) =>
-          n === 1 ? i18n.t('common:files.copyOf', { name }) : i18n.t('common:files.copyNumberOf', { name, number: n })
-        );
-        fs.copy(source, dir, copyName);
-      } else {
-        fs.copy(source, dir);
+        undos.push(() => fs.move(childPath(dir, name), parent));
+        continue;
       }
+      const isInPlace = parent !== null && samePath(parent, dir);
+      const copyName = isInPlace
+        ? firstFreeName(dir, (n) =>
+            i18n.t(n === 1 ? 'common:files.copyOf' : 'common:files.copyNumberOf', { name, number: n })
+          )
+        : name;
+      fs.copy(source, dir, copyName);
+      undos.push(() => fs.deletePermanently(childPath(dir, copyName)));
     } catch (error) {
       errors.push(`${name} : ${fsErrorMessage(error)}`);
     }
   }
-  if (clipboard.op === 'cut') setClipboard(null);
+
+  if (undos.length > 0) useUndoStore.getState().push(op, () => undos.reverse().forEach((undo) => undo()));
   return errors.length > 0 ? errors.join('\n') : null;
+};
+
+/** Colle le presse-papiers dans un dossier ; même retour que `transferFiles`. */
+export const pasteFiles = (dir: string): string | null => {
+  const { clipboard, setClipboard } = useFileClipboardStore.getState();
+  if (!clipboard) return null;
+  if (clipboard.op === 'cut') setClipboard(null);
+  return transferFiles(clipboard.paths, dir, clipboard.op === 'cut' ? 'move' : 'copy');
 };
 
 /** Renomme un élément ; retourne son nouveau chemin. Lève une `FsError`. */
 export const renameEntry = (path: string, newName: string): string => {
-  useFsStore.getState().rename(path, newName);
-  return childPath(getParentPath(path) ?? path, newName);
+  const fs = useFsStore.getState();
+  fs.rename(path, newName);
+  const renamed = childPath(getParentPath(path) ?? path, newName);
+  useUndoStore.getState().push('rename', () => fs.rename(renamed, getBaseName(path)));
+  return renamed;
 };

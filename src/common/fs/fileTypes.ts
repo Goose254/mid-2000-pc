@@ -7,13 +7,14 @@ export const extensionOf = (name: string): string => {
   return name.slice(dot + 1).toLowerCase();
 };
 
-export type FileKind = 'text' | 'image' | 'audio' | 'program' | 'other';
+export type FileKind = 'text' | 'image' | 'audio' | 'program' | 'shortcut' | 'other';
 
 const EXTENSIONS: Record<Exclude<FileKind, 'other'>, readonly string[]> = {
   text: ['', 'txt', 'text', 'log', 'ini', 'inf', 'nfo', 'me', '1st', 'csv', 'bat', 'cmd', 'reg', 'htm', 'html', 'xml'],
   image: ['bmp', 'jpg', 'jpeg', 'gif', 'png', 'tif', 'tiff', 'ico'],
   audio: ['mp3', 'wav', 'wma', 'mid', 'midi'],
   program: ['exe', 'com', 'cpl', 'dll', 'msc'],
+  shortcut: ['lnk'],
 };
 
 export const fileKind = (name: string): FileKind => {

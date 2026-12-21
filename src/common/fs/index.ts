@@ -11,6 +11,7 @@ export type {
   FsFolderNode,
   FsDirEntry,
   FsStat,
+  FsAttributes,
   TrashItem,
   PersistedFs,
 } from './types';
@@ -29,6 +30,7 @@ export {
   isSameOrDescendant,
   isValidName,
 } from './paths';
+export { resolveNode } from './tree';
 export { extensionOf, fileKind } from './fileTypes';
 export type { FileKind } from './fileTypes';
 export { FS_STORAGE_KEY } from './persistence';

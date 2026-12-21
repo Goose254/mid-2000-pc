@@ -28,7 +28,7 @@ import {
   reassignIds,
   resolveNode,
 } from './tree';
-import { FsDirEntry, FsFolderNode, FsNode, FsStat, PersistedFs, TrashItem } from './types';
+import { FsAttributes, FsDirEntry, FsFolderNode, FsNode, FsStat, PersistedFs, TrashItem } from './types';
 
 /** Résout un nœud à partir d'un chemin (peut lever EINVAL si chemin invalide). */
 const resolveByPath = (root: FsFolderNode, path: string): FsNode | null =>
@@ -41,6 +41,8 @@ const toStat = (node: FsNode, path: string): FsStat => ({
   size: node.type === 'file' ? node.size : 0,
   createdAt: node.createdAt,
   modifiedAt: node.modifiedAt,
+  readOnly: node.readOnly ?? false,
+  hidden: node.hidden ?? false,
   path,
 });
 
@@ -73,6 +75,8 @@ export interface FsState {
   mkdir: (path: string, options?: { recursive?: boolean }) => void;
   /** Renomme un nœud (dans son dossier courant). */
   rename: (path: string, newName: string) => void;
+  /** Modifie les attributs d'un nœud. */
+  setAttributes: (path: string, attributes: FsAttributes) => void;
   /** Déplace un nœud dans un dossier destination (nom conservé). */
   move: (src: string, destDir: string) => void;
   /** Copie (profonde) un nœud dans un dossier destination (nom optionnel). */
@@ -83,6 +87,8 @@ export interface FsState {
   remove: (path: string) => void;
   /** Restaure un élément de la Corbeille à son emplacement d'origine. */
   restore: (trashItemId: string) => void;
+  /** Supprime définitivement des éléments de la Corbeille. */
+  deleteFromTrash: (trashItemIds: string[]) => void;
   /** Vide la Corbeille (suppression définitive de tout son contenu). */
   emptyTrash: () => void;
   /** Supprime définitivement un nœud, sans passer par la Corbeille. */
@@ -142,14 +148,7 @@ export const useFsStore = create<FsState>((set, get) => {
       const node = resolveByPath(get().root, path);
       if (!node) throw new FsError('ENOENT', `Dossier introuvable : ${path}`, path);
       if (node.type !== 'folder') throw new FsError('ENOTDIR', `N'est pas un dossier : ${path}`, path);
-      return [...node.children].sort(compareNodes).map((child) => ({
-        name: child.name,
-        type: child.type,
-        size: child.type === 'file' ? child.size : 0,
-        createdAt: child.createdAt,
-        modifiedAt: child.modifiedAt,
-        path: childPath(normalized, child.name),
-      }));
+      return [...node.children].sort(compareNodes).map((child) => toStat(child, childPath(normalized, child.name)));
     },
 
     readFile: (path) => {
@@ -178,6 +177,7 @@ export const useFsStore = create<FsState>((set, get) => {
         const existing = findChild(parent, name);
         if (existing) {
           if (existing.type !== 'file') throw new FsError('EISDIR', `N'est pas un fichier : ${path}`, path);
+          if (existing.readOnly) throw new FsError('EREADONLY', `Fichier en lecture seule : ${path}`, path);
           existing.content = content;
           existing.size = byteLength(content);
           existing.modifiedAt = now;
@@ -248,6 +248,14 @@ export const useFsStore = create<FsState>((set, get) => {
         node.name = newName;
         node.modifiedAt = now;
         parent.modifiedAt = now;
+        return { root, trash };
+      }),
+
+    setAttributes: (path, attributes) =>
+      applyMutation((root, trash) => {
+        const node = resolveByPath(root, path);
+        if (!node) throw new FsError('ENOENT', `Élément introuvable : ${path}`, path);
+        Object.assign(node, attributes);
         return { root, trash };
       }),
 
@@ -369,6 +377,9 @@ export const useFsStore = create<FsState>((set, get) => {
         parent.modifiedAt = now;
         return { root, trash: trash.filter((entry) => entry.id !== trashItemId) };
       }),
+
+    deleteFromTrash: (trashItemIds) =>
+      applyMutation((root, trash) => ({ root, trash: trash.filter((item) => !trashItemIds.includes(item.id)) })),
 
     emptyTrash: () => {
       set((state) => {

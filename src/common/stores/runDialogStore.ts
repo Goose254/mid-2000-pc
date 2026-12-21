@@ -1,6 +1,13 @@
 import { create } from 'zustand';
+import { readStored, writeStored } from '../utils/storage';
 
 const MAX_HISTORY_ENTRIES = 12;
+const STORAGE_KEY = 'mid-2000-pc-run-history-v1';
+
+const loadHistory = (): string[] => {
+  const stored = readStored(STORAGE_KEY);
+  return Array.isArray(stored) ? stored.filter((entry) => typeof entry === 'string') : [];
+};
 
 interface RunDialogState {
   history: string[];
@@ -8,7 +15,7 @@ interface RunDialogState {
 }
 
 export const useRunDialogStore = create<RunDialogState>((set) => ({
-  history: [],
+  history: loadHistory(),
   addHistoryEntry: (entry) =>
     set((state) => {
       const normalizedEntry = entry.trim();
@@ -18,8 +25,8 @@ export const useRunDialogStore = create<RunDialogState>((set) => ({
         (historyEntry) => historyEntry.toLowerCase() !== normalizedEntry.toLowerCase()
       );
 
-      return {
-        history: [normalizedEntry, ...uniqueHistory].slice(0, MAX_HISTORY_ENTRIES),
-      };
+      const history = [normalizedEntry, ...uniqueHistory].slice(0, MAX_HISTORY_ENTRIES);
+      writeStored(STORAGE_KEY, history);
+      return { history };
     }),
 }));

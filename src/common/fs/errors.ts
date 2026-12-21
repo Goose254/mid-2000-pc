@@ -11,7 +11,8 @@ export type FsErrorCode =
   | 'ENOTDIR' // le nœud n'est pas un dossier
   | 'EISDIR' // le nœud est un dossier (opération fichier attendue)
   | 'EINVAL' // chemin ou nom invalide
-  | 'EPERM'; // opération interdite
+  | 'EPERM' // opération interdite
+  | 'EREADONLY'; // fichier en lecture seule
 
 /** Erreur porteuse d'un code et, si pertinent, du chemin fautif. */
 export class FsError extends Error {

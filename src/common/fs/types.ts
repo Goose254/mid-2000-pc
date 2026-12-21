@@ -14,8 +14,16 @@
 /** Nature d'un nœud du système de fichiers. */
 export type FsNodeType = 'file' | 'folder';
 
+/** Attributs modifiables dans « Propriétés » ; absents, ils valent faux. */
+export interface FsAttributes {
+  /** Le contenu ne peut pas être réécrit. */
+  readOnly?: boolean;
+  /** Absent des listes, sauf si l'utilisateur affiche les fichiers cachés. */
+  hidden?: boolean;
+}
+
 /** Nœud fichier : porte le contenu et une taille dérivée (octets). */
-export interface FsFileNode {
+export interface FsFileNode extends FsAttributes {
   id: string;
   name: string;
   type: 'file';
@@ -36,7 +44,7 @@ export interface FsFileNode {
 }
 
 /** Nœud dossier : contient ses enfants. */
-export interface FsFolderNode {
+export interface FsFolderNode extends FsAttributes {
   id: string;
   name: string;
   type: 'folder';
@@ -56,6 +64,8 @@ export interface FsDirEntry {
   size: number;
   createdAt: number;
   modifiedAt: number;
+  readOnly: boolean;
+  hidden: boolean;
   /** Chemin absolu normalisé de l'entrée. */
   path: string;
 }
@@ -67,6 +77,8 @@ export interface FsStat {
   size: number;
   createdAt: number;
   modifiedAt: number;
+  readOnly: boolean;
+  hidden: boolean;
   /** Chemin absolu normalisé du nœud. */
   path: string;
 }
