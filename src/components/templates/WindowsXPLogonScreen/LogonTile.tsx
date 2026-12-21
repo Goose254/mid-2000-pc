@@ -10,12 +10,14 @@ interface LogonTileProps {
   isSelected: boolean;
   /** Un autre compte est choisi : celui-ci s'estompe. */
   isDimmed: boolean;
+  /** Ligne sous le nom : programmes de la session ouverte. */
+  status?: string;
   onSelect: () => void;
   onLogin: () => void;
 }
 
 /** Compte de l'écran d'accueil ; choisi, un compte protégé demande son mot de passe. */
-export const LogonTile: React.FC<LogonTileProps> = ({ user, isSelected, isDimmed, onSelect, onLogin }) => {
+export const LogonTile: React.FC<LogonTileProps> = ({ user, isSelected, isDimmed, status, onSelect, onLogin }) => {
   const { t } = useTranslation('common', { keyPrefix: 'session.logon' });
   const [password, setPassword] = useState('');
   const [balloon, setBalloon] = useState<'wrong' | 'hint' | null>(null);
@@ -36,7 +38,10 @@ export const LogonTile: React.FC<LogonTileProps> = ({ user, isSelected, isDimmed
     <div className={`${styles.accountTile} ${isSelected ? styles.selected : ''} ${isDimmed ? styles.dimmed : ''}`}>
       <button type="button" data-logon-account="" onClick={user.password ? onSelect : onLogin}>
         <Avatar avatar={user.avatar} name={user.name} size={48} framed />
-        <span className={styles.accountName}>{user.name}</span>
+        <span className={styles.accountName}>
+          {user.name}
+          {status && <span className={styles.accountStatus}>{status}</span>}
+        </span>
       </button>
 
       {isSelected && user.password && (

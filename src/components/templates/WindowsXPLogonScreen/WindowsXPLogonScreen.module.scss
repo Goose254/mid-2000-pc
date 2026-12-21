@@ -4,8 +4,10 @@ $mid-blue: #5a7edc;
 $font-stack: Tahoma, 'Segoe UI', Verdana, sans-serif;
 
 .logon {
-  position: relative;
-  min-height: 100vh;
+  position: fixed;
+  // Au-dessus du Bureau quand on change d'utilisateur.
+  z-index: 15000;
+  inset: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -219,6 +221,13 @@ $font-stack: Tahoma, 'Segoe UI', Verdana, sans-serif;
   font-family: $font-stack;
   font-size: 17px;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.accountStatus {
+  display: block;
+  margin-top: 2px;
+  color: #cdd8f4;
+  font-size: 11px;
 }
 
 .bottomSeparator {

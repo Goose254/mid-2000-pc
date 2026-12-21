@@ -38,6 +38,7 @@
   .shutdown-overlay-window-content {
     display: flex;
     flex-wrap: wrap;
+    justify-content: space-evenly;
     width: 100%;
     height: 113px;
     background-size: 100% 100%;

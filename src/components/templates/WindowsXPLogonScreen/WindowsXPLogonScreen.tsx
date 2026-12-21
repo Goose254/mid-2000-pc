@@ -2,13 +2,14 @@ import React, { useState } from 'react';
 import styles from './WindowsXPLogonScreen.module.scss';
 import { useTranslation } from 'react-i18next';
 import { useUsersStore } from '@/common/stores/usersStore';
+import { useWindowsStore } from '@/common/stores/windowsStore';
 import ShutdownIcon from '@/assets/windows-icons/shell32.dll_14_28-9.png';
 import XPLogo from '@/assets/xp-logon-logo.png';
 import { LogonTile } from './LogonTile';
 
 interface WindowsXPLogonScreenProps {
-  /** Appelé après qu'un compte a été sélectionné (session ouverte). */
-  onLogin: () => void;
+  /** Compte choisi, mot de passe vérifié. */
+  onLogin: (userId: string) => void;
   /** Appelé quand l'utilisateur choisit d'arrêter l'ordinateur. */
   onPowerOff: () => void;
 }
@@ -21,7 +22,9 @@ interface WindowsXPLogonScreenProps {
 export const WindowsXPLogonScreen: React.FC<WindowsXPLogonScreenProps> = ({ onLogin, onPowerOff }) => {
   const { t } = useTranslation('common', { keyPrefix: 'session' });
   const users = useUsersStore((state) => state.users);
-  const login = useUsersStore((state) => state.login);
+  // « Changer d'utilisateur » : la session du compte est ouverte derrière cet écran.
+  const currentUserId = useUsersStore((state) => state.currentUserId);
+  const programCount = useWindowsStore((state) => new Set(state.windows.map((window) => window.appPid)).size);
 
   /** Compte protégé dont on tape le mot de passe. */
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -35,13 +38,8 @@ export const WindowsXPLogonScreen: React.FC<WindowsXPLogonScreenProps> = ({ onLo
     tiles[current + (event.key === 'ArrowDown' ? 1 : -1)]?.focus();
   };
 
-  const handleSelectAccount = (id: string) => {
-    login(id);
-    onLogin();
-  };
-
   return (
-    <div className={styles.logon} onClick={(event) => {
+    <div className={styles.logon} data-popup="" onClick={(event) => {
       if (!(event.target as Element).closest('button, form')) setSelectedId(null);
     }}>
       <div className={styles.topSeparator} />
@@ -67,7 +65,8 @@ export const WindowsXPLogonScreen: React.FC<WindowsXPLogonScreenProps> = ({ onLo
               isSelected={user.id === selectedId}
               isDimmed={selectedId !== null && user.id !== selectedId}
               onSelect={() => setSelectedId(user.id)}
-              onLogin={() => handleSelectAccount(user.id)}
+              status={user.id === currentUserId && programCount > 0 ? t('logon.programs', { count: programCount }) : undefined}
+              onLogin={() => onLogin(user.id)}
             />
           ))}
         </div>

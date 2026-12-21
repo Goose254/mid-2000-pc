@@ -4,6 +4,8 @@ import styles from './WindowsShutdownOverlay.module.scss';
 import StandbyComputerIcon from '../../../assets/windows-icons/shell32.dll_14_26-9.png';
 import ShutdownComputerIcon from '../../../assets/windows-icons/shell32.dll_14_28-9.png';
 import RestartComputerIcon from '../../../assets/windows-icons/shell32.dll_14_27-9.png';
+import LogoffIcon from '../../../assets/windows-icons/shell32.dll_14_45-10.png';
+import SwitchUserIcon from '../../../assets/windows-icons/nusrmgr.cpl_14_200-7.png';
 import { Button } from '../../atoms/Button/Button';
 import { useOverlaysStore } from '@/common/stores/overlaysStore';
 import { useSystemStore } from '@/common/stores/systemStore';
@@ -29,13 +31,17 @@ const Action: React.FC<ActionProps> = ({ icon, label, ...button }) => (
   </button>
 );
 
-/** « Arrêter l'ordinateur » : le bureau se grise derrière la boîte. */
-export const WindowsShutdownOverlay: React.FC = () => {
+/**
+ * « Arrêter l'ordinateur » et « Fermer la session Windows » : le bureau se
+ * grise derrière la boîte.
+ */
+export const WindowsShutdownOverlay: React.FC<{ dialog: 'shutdown' | 'logoff' }> = ({ dialog }) => {
   const { t } = useTranslation();
   const [isFaded, setIsFaded] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
-  const close = useOverlaysStore((state) => state.toggleShutdownOverlay);
-  const { requestShutdown, requestRestart } = useSystemStore.getState();
+  const close = () => useOverlaysStore.getState().setPowerDialog(null);
+  const { requestLogoff, requestShutdown, requestRestart, setStandby, lock } = useSystemStore.getState();
+  const title = t(dialog === 'logoff' ? 'shutdown.logOffTitle' : 'shutdown.title');
 
   const choose = (request: () => void) => () => {
     close();
@@ -71,15 +77,24 @@ export const WindowsShutdownOverlay: React.FC = () => {
         ref={boxRef}
         role="dialog"
         aria-modal="true"
-        aria-label={t('shutdown.title')}
+        aria-label={title}
         className={styles['shutdown-overlay-window']}
       >
-        <div className={styles['shutdown-overlay-window-title']}>{t('shutdown.title')}</div>
+        <div className={styles['shutdown-overlay-window-title']}>{title}</div>
         <div className={styles['shutdown-overlay-window-content']}>
           <div className={styles['shutdown-overlay-top-separator']}></div>
-          <Action icon={StandbyComputerIcon} label={t('shutdown.standby')} disabled />
-          <Action icon={ShutdownComputerIcon} label={t('shutdown.turnOff')} autoFocus onClick={choose(requestShutdown)} />
-          <Action icon={RestartComputerIcon} label={t('shutdown.restart')} onClick={choose(requestRestart)} />
+          {dialog === 'logoff' ? (
+            <>
+              <Action icon={SwitchUserIcon} label={t('shutdown.switchUser')} onClick={choose(lock)} />
+              <Action icon={LogoffIcon} label={t('shutdown.logOff')} autoFocus onClick={choose(requestLogoff)} />
+            </>
+          ) : (
+            <>
+              <Action icon={StandbyComputerIcon} label={t('shutdown.standby')} onClick={choose(() => setStandby(true))} />
+              <Action icon={ShutdownComputerIcon} label={t('shutdown.turnOff')} autoFocus onClick={choose(requestShutdown)} />
+              <Action icon={RestartComputerIcon} label={t('shutdown.restart')} onClick={choose(requestRestart)} />
+            </>
+          )}
         </div>
         <Button className={styles['shutdown-overlay-cancel-button']} size="small" onClick={close}>
           {t('dialog.cancel')}
