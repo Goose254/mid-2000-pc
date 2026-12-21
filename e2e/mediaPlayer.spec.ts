@@ -15,6 +15,7 @@ test('lire tout un dossier de musique, avancer, mettre en pause', async ({ xp })
   await expect(status).toContainText('En pause');
 
   // Ouvrir un autre morceau réutilise la même fenêtre.
+  await xp.taskbarButton('Ma musique').click();
   await xp.window('Ma musique').getByText('Lettre à Élise').dblclick();
   await expect(status).toContainText(/Lecture : .*Lettre à Élise/);
   await expect(player.getByRole('listitem')).toHaveCount(1);
