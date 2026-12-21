@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import styles from './Dialog.module.scss';
 
+import { playSound } from '@/common/sound/playSound';
 import { Button } from '@/components/atoms/Button/Button';
 import { Dialog } from './Dialog';
 
@@ -65,6 +66,8 @@ export const MessageBox: React.FC<MessageBoxProps> = ({
   onCancel,
 }) => {
   const close = onCancel ?? onConfirm;
+
+  useEffect(() => playSound(({ warning: 'exclamation', error: 'error', info: 'ding' } as const)[icon]), [icon]);
   return (
     <Dialog windowId={windowId} title={title} onClose={close} onEnter={onConfirm}>
       <div className={styles.msgContent}>

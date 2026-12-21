@@ -1,6 +1,7 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect } from 'react';
 import styles from './WindowsXPLogoffScreen.module.scss';
 import { useTranslation } from 'react-i18next';
+import { playSound } from '@/common/sound/playSound';
 
 interface WindowsXPLogoffScreenProps {
   /**
@@ -25,28 +26,11 @@ export const WindowsXPLogoffScreen: React.FC<WindowsXPLogoffScreenProps> = ({
   duration = 2600,
 }) => {
   const { t } = useTranslation('common', { keyPrefix: 'session' });
-  const logoffSoundRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    // Son de fermeture de session.
-    //
-    // NOTE ASSET : le son de logoff de Windows XP appartient à Microsoft et n'est
-    // PAS livré dans le dépôt. On le charge donc à l'exécution depuis le dossier
-    // `public/sounds/`. Tant que le fichier est absent, la requête échoue et est
-    // silencieusement ignorée (`.catch`), exactement comme le son de démarrage.
-    // Pour l'activer : déposer le fichier dans
-    //   public/sounds/windows-xp-logoff.mp3
-    const logoffSoundUrl = `${import.meta.env.BASE_URL}sounds/windows-xp-logoff.mp3`;
-    logoffSoundRef.current = new Audio(logoffSoundUrl);
-    logoffSoundRef.current.play().catch(() => {
-      // Fichier absent ou autoplay bloqué : on ignore silencieusement.
-    });
-
+    playSound('logoff');
     const timer = setTimeout(onComplete, duration);
-    return () => {
-      clearTimeout(timer);
-      logoffSoundRef.current?.pause();
-    };
+    return () => clearTimeout(timer);
   }, [onComplete, duration]);
 
   const message = variant === 'shutdown' ? t('shuttingDown') : t('loggingOff');

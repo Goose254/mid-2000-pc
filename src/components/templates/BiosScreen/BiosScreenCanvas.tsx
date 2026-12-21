@@ -5,6 +5,7 @@ import styles from './BiosScreen.module.scss';
 import { canBootWindows, clearCmos, cmosOption, isPasswordValid, loadCmos, passwordRequired } from '@/common/bios/cmos';
 import BiosLogo from '@/assets/bios-logo.png';
 import BiosEnergyStarLogo from '@/assets/bios-energy-star-logo.png';
+import { playFile } from '@/common/sound/playSound';
 import PostBeep from '@/assets/sounds/post-beep.mp3';
 import type { BootStage } from '@/App';
 
@@ -99,7 +100,7 @@ const BiosScreenCanvas: React.FC<BiosScreenCanvasProps> = ({ onComplete }) => {
   // Le navigateur bloque le son tant que l'on n'a pas touché la page.
   const isBeeping = lineCount === 1;
   useEffect(() => {
-    if (isBeeping) new Audio(PostBeep).play().catch(() => undefined);
+    if (isBeeping) playFile(PostBeep);
   }, [isBeeping]);
 
   /** Quitte le POST ; `isUnlocked` une fois le mot de passe donné. */

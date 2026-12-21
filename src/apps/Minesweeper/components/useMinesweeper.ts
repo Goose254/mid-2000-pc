@@ -1,3 +1,4 @@
+import { playFile } from '@/common/sound/playSound'
 import { useEffect, useState } from 'react';
 
 import { clampCustomParams, Difficulty, loadOptions, paramsOf, saveOptions, StandardDifficulty } from './options'
@@ -232,7 +233,7 @@ const useMinesweeper = (isPaused: boolean) => {
       const playSound = (sound: string) => {
             if (!soundEnabled) return
 
-            new Audio(sound).play().catch(() => {})
+            playFile(sound)
       }
 
       /* The timer ticks every second once the game is running, stops when it ends and caps at 999 */
@@ -242,7 +243,7 @@ const useMinesweeper = (isPaused: boolean) => {
             const timerInterval = setInterval(() => {
                   setTime((prevTime) => Math.min(prevTime + 1, 999))
                   if (soundEnabled) {
-                        new Audio(tickSound).play().catch(() => {})
+                        playFile(tickSound)
                   }
             }, 1000)
 

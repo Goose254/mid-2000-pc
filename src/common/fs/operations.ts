@@ -3,6 +3,7 @@
  * « Ouvrir » / « Enregistrer sous ». Les textes viennent du catalogue `common`
  * et chaque opération peut être annulée (voir `undoStore.ts`).
  */
+import { playSound } from '../sound/playSound';
 import i18n from 'i18next';
 import { useFileClipboardStore } from '../stores/fileClipboardStore';
 import { useRecycleBinStore } from '../stores/recycleBinStore';
@@ -165,4 +166,10 @@ export const renameEntry = (path: string, newName: string): string => {
   const renamed = childPath(getParentPath(path) ?? path, newName);
   useUndoStore.getState().push('rename', () => fs.rename(renamed, getBaseName(path)));
   return renamed;
+};
+
+/** Vide la Corbeille, avec son bruit de papier froissé. */
+export const emptyRecycleBin = (): void => {
+  useFsStore.getState().emptyTrash();
+  playSound('recycle');
 };
