@@ -31,6 +31,7 @@ interface FileDialogProps {
   initialName?: string;
   initialDirectory?: string;
   filters: FileFilter[];
+  initialFilter?: number;
   /** Chemin choisi ; en mode `save`, l'écrasement est déjà confirmé. */
   onSelect: (path: string) => void;
   onClose: () => void;
@@ -46,6 +47,7 @@ export const FileDialog: React.FC<FileDialogProps> = ({
   initialName = '',
   initialDirectory = SPECIAL_PATHS.myDocuments,
   filters,
+  initialFilter = 0,
   onSelect,
   onClose,
 }) => {
@@ -56,7 +58,7 @@ export const FileDialog: React.FC<FileDialogProps> = ({
     useFsStore.getState().exists(initialDirectory) ? normalizePath(initialDirectory) : ROOT_PATH
   );
   const [name, setName] = useState(initialName);
-  const [filterIndex, setFilterIndex] = useState(0);
+  const [filterIndex, setFilterIndex] = useState(initialFilter);
   const [question, setQuestion] = useState<{ text: string; onConfirm?: () => void } | null>(null);
 
   const filter = filters[filterIndex];

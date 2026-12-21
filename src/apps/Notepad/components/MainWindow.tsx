@@ -2,9 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './notepad.module.scss';
 
-import { getBaseName, getParentPath, useFsStore } from '@/common/fs';
+import { useFsStore } from '@/common/fs';
 import { systemDate } from '@/common/utils/systemClock';
-import { fsErrorMessage } from '@/common/fs/operations';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { readStored, writeStored } from '@/common/utils/storage';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
@@ -13,8 +12,7 @@ import { WindowToolbar } from '@/components/atoms/WindowToolbar/WindowToolbar';
 import { WindowToolbarMenuButton } from '@/components/atoms/WindowToolbarMenuButton/WindowToolbarMenuButton';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
-import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
-import { FileDialog, FileFilter } from '@/components/organisms/FileDialog/FileDialog';
+import { useFileDocument } from '@/components/organisms/FileDialog/useFileDocument';
 import { DEFAULT_FONT, fontStyle, NotepadFont } from '../font';
 import { caretPosition, findNext, lineStart, replaceAll, SearchOptions } from '../textSearch';
 import { FontDialog } from './FontDialog';
@@ -34,11 +32,7 @@ interface NotepadSettings {
   font: NotepadFont;
 }
 
-/** Boîte ouverte ; `then` est la suite d'une action en attente d'enregistrement. */
-type OpenDialog =
-  | { kind: 'open' | 'find' | 'replace' | 'goTo' | 'font' | 'about' }
-  | { kind: 'saveAs'; then?: () => void }
-  | { kind: 'unsaved'; then: () => void };
+type OpenDialog = 'find' | 'replace' | 'goTo' | 'font' | 'about';
 
 const SETTINGS_KEY = 'mid-2000-pc-notepad-v1';
 
@@ -66,24 +60,40 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
   const { t: tCommon } = useTranslation();
   const textRef = useRef<HTMLTextAreaElement>(null);
 
-  const [path, setPath] = useState(initialPath);
   const [savedText, setSavedText] = useState(() => readInitialText(initialPath));
   const [text, setText] = useState(savedText);
   const [selection, setSelection] = useState({ start: 0, end: 0 });
   const [settings, setSettings] = useState(loadSettings);
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
-  const [message, setMessage] = useState<{ text: string; icon: 'error' | 'info' } | null>(null);
   const [search, setSearch] = useState<SearchOptions>({ query: '', matchCase: false, direction: 'down' });
   const [replacement, setReplacement] = useState('');
 
-  const name = path === null ? t('untitled') : getBaseName(path);
   const isModified = text !== savedText;
   const hasSelection = selection.start !== selection.end;
   const caret = caretPosition(text, selection.start);
-  const filters: FileFilter[] = [
-    { label: t('filter.text'), extensions: ['txt'] },
-    { label: t('filter.all') },
-  ];
+  const closeDialog = () => setDialog(null);
+
+  const { name, newDocument, openDocument, save, saveAs, showMessage, dialogs } = useFileDocument({
+    windowId,
+    program: tCommon('apps.notepad'),
+    untitled: t('untitled'),
+    extension: 'txt',
+    filters: [{ label: t('filter.text'), extensions: ['txt'] }, { label: t('filter.all') }],
+    initialPath,
+    isModified,
+    unsavedMessage: (name) => t('unsaved', { name }),
+    load: (path) => {
+      const next = path === null ? '' : readText(path);
+      setSavedText(next);
+      setText(next);
+      setSelection({ start: 0, end: 0 });
+      textRef.current?.focus();
+    },
+    write: (path) => {
+      useFsStore.getState().writeFile(path, text.replace(/\n/g, '\r\n'));
+      setSavedText(text);
+    },
+  });
 
   const updateSettings = (change: Partial<NotepadSettings>) => {
     const next = { ...settings, ...change };
@@ -91,77 +101,8 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
     writeStored(SETTINGS_KEY, next);
   };
 
-  useEffect(() => {
-    useWindowsStore.getState().updateWindow(windowId, { title: `${name} - ${tCommon('apps.notepad')}` });
-  }, [windowId, name, tCommon]);
-
   // On écrit dès l'ouverture, sans avoir à cliquer dans la page.
   useEffect(() => textRef.current?.focus({ preventScroll: true }), []);
-
-  // Fermer la fenêtre ou la session demande d'abord ce qu'on fait du texte.
-  useEffect(() => {
-    const beforeClose = (proceed: () => void) => {
-      if (!isModified) return true;
-      setDialog({ kind: 'unsaved', then: proceed });
-      return false;
-    };
-    useWindowsStore.getState().updateWindow(windowId, { beforeClose });
-  }, [windowId, isModified]);
-
-  // De même en fermant l'onglet du navigateur.
-  useEffect(() => {
-    if (!isModified) return;
-    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
-    window.addEventListener('beforeunload', warn);
-    return () => window.removeEventListener('beforeunload', warn);
-  }, [isModified]);
-
-  // --- Fichier ---------------------------------------------------------------
-
-  const closeDialog = () => setDialog(null);
-
-  const showText = (nextPath: string | null, nextText: string) => {
-    setPath(nextPath);
-    setSavedText(nextText);
-    setText(nextText);
-    setSelection({ start: 0, end: 0 });
-    textRef.current?.focus();
-  };
-
-  /** Exécute `action`, après avoir proposé d'enregistrer le texte modifié. */
-  const afterSaving = (action: () => void) => {
-    if (isModified) setDialog({ kind: 'unsaved', then: action });
-    else action();
-  };
-
-  const saveTo = (target: string, then?: () => void) => {
-    try {
-      useFsStore.getState().writeFile(target, text.replace(/\n/g, '\r\n'));
-    } catch (error) {
-      setMessage({ text: `${target}\n${fsErrorMessage(error)}`, icon: 'error' });
-      return;
-    }
-    setPath(target);
-    setSavedText(text);
-    then?.();
-  };
-
-  const save = (then?: () => void) => {
-    if (path === null) setDialog({ kind: 'saveAs', then });
-    else saveTo(path, then);
-  };
-
-  const openFile = (target: string) => {
-    closeDialog();
-    try {
-      showText(target, readText(target));
-    } catch (error) {
-      setMessage({ text: `${target}\n${fsErrorMessage(error)}`, icon: 'error' });
-    }
-  };
-
-  const newDocument = () => afterSaving(() => showText(null, ''));
-  const openDocument = () => afterSaving(() => setDialog({ kind: 'open' }));
 
   // --- Edition ---------------------------------------------------------------
 
@@ -177,7 +118,7 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
       edit('insertText', clipboardText.replace(/\r\n/g, '\n'));
     } catch {
       // Le navigateur refuse l'accès au presse-papiers hors de Ctrl+V.
-      setMessage({ text: t('pasteBlocked'), icon: 'info' });
+      showMessage(t('pasteBlocked'));
     }
   };
 
@@ -201,11 +142,11 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
     const area = textRef.current;
     if (!area) return;
     if (options.query === '') {
-      setDialog({ kind: 'find' });
+      setDialog('find');
       return;
     }
     const index = findNext(text, options, area.selectionStart, area.selectionEnd);
-    if (index === -1) setMessage({ text: t('search.notFound', { query: options.query }), icon: 'info' });
+    if (index === -1) showMessage(t('search.notFound', { query: options.query }));
     else selectRange(index, index + options.query.length);
   };
 
@@ -248,7 +189,7 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
   const openSearch = (kind: 'find' | 'replace') => {
     const selected = text.slice(selection.start, selection.end);
     if (selected !== '' && !selected.includes('\n')) setSearch({ ...search, query: selected });
-    setDialog({ kind });
+    setDialog(kind);
   };
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
@@ -260,7 +201,7 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
       'ctrl+s': () => save(),
       'ctrl+f': () => openSearch('find'),
       'ctrl+h': () => openSearch('replace'),
-      'ctrl+g': () => !settings.wrap && setDialog({ kind: 'goTo' }),
+      'ctrl+g': () => !settings.wrap && setDialog('goTo'),
       f3: () => goToNext(),
       f5: insertDateTime,
     }[shortcut];
@@ -277,7 +218,7 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
             <MenuItem label={t('menu.file.new')} info="Ctrl+N" onClick={newDocument} />
             <MenuItem label={t('menu.file.open')} info="Ctrl+O" onClick={openDocument} />
             <MenuItem label={t('menu.file.save')} info="Ctrl+S" onClick={() => save()} />
-            <MenuItem label={t('menu.file.saveAs')} onClick={() => setDialog({ kind: 'saveAs' })} />
+            <MenuItem label={t('menu.file.saveAs')} onClick={saveAs} />
             <MenuSeparator />
             <MenuItem label={t('menu.file.pageSetup')} disabled />
             <MenuItem label={t('menu.file.print')} info="Ctrl+P" disabled />
@@ -315,7 +256,7 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
               label={t('menu.edit.goTo')}
               info="Ctrl+G"
               disabled={settings.wrap}
-              onClick={() => setDialog({ kind: 'goTo' })}
+              onClick={() => setDialog('goTo')}
             />
             <MenuSeparator />
             <MenuItem
@@ -337,7 +278,7 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
               mark={settings.wrap && 'check'}
               onClick={() => updateSettings({ wrap: !settings.wrap })}
             />
-            <MenuItem label={t('menu.format.font')} onClick={() => setDialog({ kind: 'font' })} />
+            <MenuItem label={t('menu.format.font')} onClick={() => setDialog('font')} />
           </FloatingMenu>
         </WindowToolbarMenuButton>
 
@@ -356,7 +297,7 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
           <FloatingMenu>
             <MenuItem label={t('menu.help.topics')} disabled />
             <MenuSeparator />
-            <MenuItem label={t('menu.help.about')} onClick={() => setDialog({ kind: 'about' })} />
+            <MenuItem label={t('menu.help.about')} onClick={() => setDialog('about')} />
           </FloatingMenu>
         </WindowToolbarMenuButton>
       </WindowToolbar>
@@ -381,63 +322,29 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
         </div>
       )}
 
-      {(dialog?.kind === 'open' || dialog?.kind === 'saveAs') && (
-        <FileDialog
-          windowId={windowId}
-          mode={dialog.kind === 'open' ? 'open' : 'save'}
-          initialName={dialog.kind === 'open' ? '' : path === null ? `${name}.txt` : name}
-          initialDirectory={(path && getParentPath(path)) ?? undefined}
-          filters={filters}
-          onSelect={(target) => {
-            closeDialog();
-            if (dialog.kind === 'saveAs') saveTo(target, dialog.then);
-            else openFile(target);
-          }}
-          onClose={closeDialog}
-        />
-      )}
-      {dialog?.kind === 'unsaved' && (
-        <MessageBox
-          windowId={windowId}
-          title={tCommon('apps.notepad')}
-          icon="warning"
-          message={t('unsaved', { name })}
-          confirmLabel={tCommon('dialog.yes')}
-          onConfirm={() => {
-            closeDialog();
-            save(dialog.then);
-          }}
-          denyLabel={tCommon('dialog.no')}
-          onDeny={() => {
-            closeDialog();
-            dialog.then();
-          }}
-          cancelLabel={tCommon('dialog.cancel')}
-          onCancel={closeDialog}
-        />
-      )}
-      {(dialog?.kind === 'find' || dialog?.kind === 'replace') && (
+      {dialogs}
+      {(dialog === 'find' || dialog === 'replace') && (
         <SearchDialog
           windowId={windowId}
-          mode={dialog.kind}
+          mode={dialog}
           options={search}
           replacement={replacement}
           onChange={setSearch}
           onReplacementChange={setReplacement}
-          onFindNext={() => goToNext(dialog.kind === 'replace' ? { ...search, direction: 'down' } : search)}
+          onFindNext={() => goToNext(dialog === 'replace' ? { ...search, direction: 'down' } : search)}
           onReplace={replaceNext}
           onReplaceAll={replaceEverything}
           onClose={closeDialog}
         />
       )}
-      {dialog?.kind === 'goTo' && (
+      {dialog === 'goTo' && (
         <GoToDialog
           windowId={windowId}
           currentLine={caret.line}
           onSubmit={(line) => {
             const start = lineStart(text, line);
             if (start === null) {
-              setMessage({ text: t('goTo.outOfRange'), icon: 'info' });
+              showMessage(t('goTo.outOfRange'));
               return;
             }
             closeDialog();
@@ -446,7 +353,7 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
           onClose={closeDialog}
         />
       )}
-      {dialog?.kind === 'font' && (
+      {dialog === 'font' && (
         <FontDialog
           windowId={windowId}
           font={settings.font}
@@ -457,23 +364,13 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
           onClose={closeDialog}
         />
       )}
-      {dialog?.kind === 'about' && (
+      {dialog === 'about' && (
         <AboutDialog
           windowId={windowId}
           title={t('menu.help.about')}
           program={tCommon('apps.notepad')}
           icon={NotepadIcon}
           onClose={closeDialog}
-        />
-      )}
-      {message && (
-        <MessageBox
-          windowId={windowId}
-          title={tCommon('apps.notepad')}
-          icon={message.icon}
-          message={message.text}
-          confirmLabel={tCommon('dialog.ok')}
-          onConfirm={() => setMessage(null)}
         />
       )}
     </div>
