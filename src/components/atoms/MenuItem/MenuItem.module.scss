@@ -8,7 +8,7 @@
   grid-column: left-start / right-end;
   padding: 0 22px 1px 0;
   background-color: white;
-  font-family: Tahoma, 'Segoe UI', Verdana, sans-serif;
+  font-family: var(--font-ui);
   font-size: 11px;
   color: black;
   text-align: start;
@@ -29,11 +29,14 @@
   &.hasSubmenu {
     > .rightElement {
       &::before {
-        content: "►";
+        content: '';
         position: absolute;
         top: 50%;
-        right: 4px;
-        transform: translateY(-50%) scale(0.56, 1);
+        right: 6px;
+        border: solid transparent;
+        border-width: 4px 0 4px 4px;
+        border-left-color: currentColor;
+        transform: translateY(-50%);
       }
     }
   }
@@ -105,7 +108,7 @@
 .startPrimary {
   outline: none;
   display: grid;
-  font-family: Tahoma, 'Segoe UI', Verdana, sans-serif;
+  font-family: var(--font-ui);
   font-size: 11px;
   padding: 1px;
   margin-top: 4px;
@@ -236,7 +239,7 @@
   position: relative;
   outline: none;
   display: flex;
-  font-family: Tahoma, 'Segoe UI', Verdana, sans-serif;
+  font-family: var(--font-ui);
   font-size: 11px;
   padding: 1px;
   margin-top: 5px;
@@ -257,10 +260,12 @@
     padding-right: 4px;
 
     &::before {
-      content: '►';
-      display: inline-block;
+      content: '';
+      display: block;
+      border: solid transparent;
+      border-width: 4px 0 4px 4px;
+      border-left-color: currentColor;
       color: #0a246a;
-      transform: scale(0.56, 1);
     }
   }
 

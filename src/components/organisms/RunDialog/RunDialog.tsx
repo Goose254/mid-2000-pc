@@ -52,6 +52,7 @@ export const RunDialog: React.FC<RunDialogProps> = ({ windowId }) => {
           value={command}
           autoFocus
           wrapperClassName={styles.commandInput}
+          hasDropdown
           dropdownOptions={history}
           onFocus={(event) => event.target.select()}
           onChange={(event) => setCommand(event.target.value)}

@@ -1,6 +1,14 @@
 :root[data-color-scheme='olive'] {
   --selection: #93a070;
   --selection-inactive: #c3cbaf;
+  --scroll-light: #e4ead0;
+  --scroll-dark: #b3c493;
+  --scroll-edge: #a3b581;
+  --scroll-grip: #8b9c66;
+  --spin-buttons: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 18' preserveAspectRatio='none'%3E%3Cg fill='%23b3c493' stroke='%23a3b581'%3E%3Crect x='.5' y='.5' width='15' height='8' rx='1.500'/%3E%3Crect x='.5' y='9.500' width='15' height='8' rx='1.500'/%3E%3C/g%3E%3Cpath d='M5.500 5.700 8 3.200l2.500 2.500M5.500 12.300 8 14.800l2.500-2.500' fill='none' stroke='%234b5a2c' stroke-width='1.600'/%3E%3C/svg%3E");
+  --combo-button: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 19' preserveAspectRatio='none'%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23e4ead0'/%3E%3Cstop offset='1' stop-color='%23b3c493'/%3E%3C/linearGradient%3E%3Crect x='.5' y='.5' width='16' height='18' rx='2' fill='url(%23g)' stroke='%23a3b581'/%3E%3C/svg%3E");
+  --combo-button-hot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 19' preserveAspectRatio='none'%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23f3f6e6'/%3E%3Cstop offset='1' stop-color='%23ccd9b0'/%3E%3C/linearGradient%3E%3Crect x='.5' y='.5' width='16' height='18' rx='2' fill='url(%23g)' stroke='%238ba066'/%3E%3C/svg%3E");
+  --combo-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 6'%3E%3Cpath d='M1 1l3.500 3.500L8 1' fill='none' stroke='%234b5a2c' stroke-width='2'/%3E%3C/svg%3E");
   --explorer-pane-top: #ccd9ad;
   --explorer-pane-bottom: #a5bd84;
   --explorer-group: #f6f6ec;

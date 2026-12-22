@@ -73,7 +73,8 @@ $button-height: 38px;
 }
 
 .xpWindowToolbarButtonDropdownAddon {
-  font-size: 5pt;
-  transform: scale(1, 0.6);
-  padding-right: 3px;
+  margin: 0 4px 0 2px;
+  border: solid transparent;
+  border-width: 3px 3px 0;
+  border-top-color: currentColor;
 }

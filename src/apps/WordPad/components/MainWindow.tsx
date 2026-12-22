@@ -266,7 +266,7 @@ export const WordPadMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> 
             <MenuItem label={t('menu.format.bullets')} mark={format.bullet && 'check'} onClick={() => run('insertUnorderedList')} />
           </FloatingMenu>
         </WindowToolbarMenuButton>
-        <WindowToolbarMenuButton label="?">
+        <WindowToolbarMenuButton label={tCommon('helpMenu')}>
           <FloatingMenu>
             <MenuItem label={t('menu.help.topics')} onClick={() => openHelp('wordpad')} />
             <MenuSeparator />

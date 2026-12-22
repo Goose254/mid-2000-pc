@@ -10,7 +10,7 @@ $btn-shadow-focus: inset -1px 1px #cee7ff, inset 1px 2px #98b8ea, inset -2px 2px
   min-width: 75px;
   min-height: 21px;
   padding: 0 6px;
-  font-family: Tahoma, 'Segoe UI', Verdana, sans-serif;
+  font-family: var(--font-ui);
   font-size: 11px;
   box-sizing: border-box;
   border: $btn-border;
@@ -33,8 +33,13 @@ $btn-shadow-focus: inset -1px 1px #cee7ff, inset 1px 2px #98b8ea, inset -2px 2px
     box-shadow: $btn-shadow-focus;
   }
 
+  &:focus-visible {
+    outline: 1px dotted #000;
+    outline-offset: -4px;
+  }
+
   &:disabled {
-    color: #c9c7ba;
+    color: #a1a192;
     border-color: #c9c7ba;
     background: #f5f4ea;
   }

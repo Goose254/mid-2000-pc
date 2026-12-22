@@ -1,7 +1,7 @@
 .screen {
   height: 100%;
   overflow-y: scroll;
-  font: 12px/14px 'Lucida Console', 'Consolas', 'DejaVu Sans Mono', monospace;
+  font: 12px/14px var(--font-mono);
   cursor: default;
 
   pre,

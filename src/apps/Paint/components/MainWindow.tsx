@@ -259,7 +259,7 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
             <MenuItem label={t('menu.colors.edit')} onClick={() => colorRef.current?.click()} />
           </FloatingMenu>
         </WindowToolbarMenuButton>
-        <WindowToolbarMenuButton label="?">
+        <WindowToolbarMenuButton label={tCommon('helpMenu')}>
           <FloatingMenu>
             <MenuItem label={t('menu.help.topics')} onClick={() => openHelp('paint')} />
             <MenuSeparator />

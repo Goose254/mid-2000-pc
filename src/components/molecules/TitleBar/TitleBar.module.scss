@@ -62,7 +62,8 @@ $inactive-maximized-center: var(--chrome-window-top-border-inactive-center-maxim
 
 .titleBarTitleWrapper {
   display: flex;
-  flex-grow: 1;
+  flex: 1;
+  min-width: 0;
 }
 
 .titleBarTitleIcon {
@@ -77,9 +78,13 @@ $inactive-maximized-center: var(--chrome-window-top-border-inactive-center-maxim
 }
 
 .titleBarTitleLabel {
-  display: flex;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--title-color, white);
-  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  font-family: var(--font-title);
   font-size: 13px;
   font-weight: bold;
   text-shadow: var(--title-shadow, 1px 1px #0f1089);
@@ -92,5 +97,6 @@ $inactive-maximized-center: var(--chrome-window-top-border-inactive-center-maxim
 
 .titleBarWindowControlsWrapper {
   display: flex;
+  flex-shrink: 0;
   margin: 3px 6px 0 0;
 }

@@ -7,7 +7,7 @@ $taskbar-height: var(--taskbar-height);
 $start-button-height: $taskbar-height;
 $start-button-padding: 0 26px 0 6px;
 $start-button-color: white;
-$start-button-font-family: 'Franklin Gothic';
+$start-button-font-family: var(--font-heading);
 $start-button-font-size: 16px;
 $start-button-font-style: italic;
 $start-button-letter-spacing: 0.8px;
@@ -56,7 +56,8 @@ $start-button-bg-size: contain, contain, calc(100% - 8px) 100%;
     background-image: $start-btn-hover-left, $start-btn-hover-right, $start-btn-hover-center;
   }
 
-  &.active {
+  &.active,
+  &:active {
     background-image: $start-btn-active-left, $start-btn-active-right, $start-btn-active-center;
   }
 }
@@ -151,11 +152,11 @@ $taskbar-bg: var(--chrome-taskbar-gradient, url(../../../assets/taskbar-gradient
   color: #000;
   text-shadow: none;
 
+  // Un curseur couché, redressé : le vertical du navigateur ne s'habille pas.
   input[type='range'] {
-    width: 24px;
-    height: 100px;
-    writing-mode: vertical-lr;
-    direction: rtl;
+    width: 100px;
+    margin: 39px -39px;
+    transform: rotate(-90deg);
   }
 }
 
@@ -170,7 +171,7 @@ $taskbar-bg: var(--chrome-taskbar-gradient, url(../../../assets/taskbar-gradient
 $taskbar-tools-height: $taskbar-height;
 $taskbar-tools-padding: 6px 14px;
 $taskbar-tools-color: var(--taskbar-color, white);
-$taskbar-tools-font-family: Tahoma, 'Segoe UI', Verdana, sans-serif;
+$taskbar-tools-font-family: var(--font-ui);
 $taskbar-tools-font-size: 11px;
 $taskbar-tools-text-shadow: var(--taskbar-shadow, 0 0 2px rgba(0, 0, 0, 0.4));
 

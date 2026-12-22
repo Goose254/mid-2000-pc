@@ -159,7 +159,7 @@ export const MenuBar: React.FC = () => {
         </FloatingMenu>
       </WindowToolbarMenuButton>
 
-      <WindowToolbarMenuButton label="?">
+      <WindowToolbarMenuButton label={t('common:helpMenu')}>
         <FloatingMenu>
           <MenuItem label={t('menu.help.center')} onClick={() => openHelp()} />
           <MenuSeparator />

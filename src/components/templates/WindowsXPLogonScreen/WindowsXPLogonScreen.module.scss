@@ -1,7 +1,7 @@
 // Dégradés repris du splash / de l'overlay d'arrêt pour rester cohérent.
 $deep-blue: #00309c;
 $mid-blue: #5a7edc;
-$font-stack: Tahoma, 'Segoe UI', Verdana, sans-serif;
+$font-stack: var(--font-ui);
 
 .logon {
   position: fixed;

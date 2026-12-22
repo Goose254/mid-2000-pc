@@ -29,10 +29,10 @@
     height: 43px;
     padding: 10px 14px;
     color: white;
-    font-family: Tahoma, 'Segoe UI', Verdana, sans-serif;
+    font-family: var(--font-ui);
     font-size: 18px;
-    font-weight: 550;
-    letter-spacing: 0.4px;
+    font-family: var(--font-heading);
+    font-weight: normal;
   }
   
   .shutdown-overlay-window-content {
@@ -123,7 +123,7 @@
   
   .shutdown-overlay-icon-label {
     color: white;
-    font-family: Tahoma, 'Segoe UI', Verdana, sans-serif;
+    font-family: var(--font-ui);
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 1px;

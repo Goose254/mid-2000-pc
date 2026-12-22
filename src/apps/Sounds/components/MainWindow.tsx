@@ -10,6 +10,7 @@ import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { Select } from '@/components/atoms/Select/Select';
 import { SheetWindow } from '@/components/organisms/PropertySheet/SheetWindow';
 import SoundIcon from '@/assets/icons/sound.svg';
+import DeviceIcon from '@/assets/program-icons/WMM2RES.dll_14_411.png';
 import MutedIcon from '@/assets/icons/sound-muted.svg';
 
 /** « Propriétés de Sons et périphériques audio ». */
@@ -32,7 +33,7 @@ export const SoundsMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
           content: (
             <div className={styles.panel}>
               <div className={styles.device}>
-                <img src={draft.isMuted ? MutedIcon : SoundIcon} alt="" />
+                <img src={draft.isMuted ? MutedIcon : DeviceIcon} alt="" />
                 <strong>Realtek AC'97 Audio</strong>
               </div>
               <fieldset>

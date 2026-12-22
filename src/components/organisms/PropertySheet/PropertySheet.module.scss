@@ -31,15 +31,20 @@
     border-top: 1px solid #aca899;
   }
 
-  fieldset {
+  :where(fieldset) {
     margin: 0;
+  }
+
+  fieldset {
     padding: 4px 10px 10px;
     border: 1px solid #d0d0bf;
     border-radius: 4px;
 
-    + fieldset {
-      margin-top: 10px;
-    }
+  }
+
+  // Sans priorité : une mise en page à colonnes doit pouvoir l'annuler.
+  :where(fieldset + fieldset) {
+    margin-top: 10px;
   }
 
   legend {

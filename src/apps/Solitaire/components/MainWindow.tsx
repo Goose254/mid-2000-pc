@@ -217,7 +217,7 @@ export const SolitaireMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =
             <MenuItem label={t('menu.exit')} onClick={() => useWindowsStore.getState().requestCloseWindow(windowId)} />
           </FloatingMenu>
         </WindowToolbarMenuButton>
-        <WindowToolbarMenuButton label="?">
+        <WindowToolbarMenuButton label={tCommon('helpMenu')}>
           <FloatingMenu>
             <MenuItem label={t('menu.about')} onClick={() => setDialog('about')} />
           </FloatingMenu>

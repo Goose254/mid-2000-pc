@@ -12,6 +12,7 @@ import { wallpaperImage } from '@/common/wallpapers';
 import { WindowErrorBoundary } from '@/components/organisms/ErrorBoundary/WindowErrorBoundary';
 import { FileDragLayer } from '@/components/organisms/FileDrag/FileDragLayer';
 import { Taskbar } from '@/components/organisms/Taskbar/Taskbar';
+import { TooltipLayer } from '@/components/organisms/TooltipLayer/TooltipLayer';
 import { Window } from '@/components/organisms/Window/Window';
 import { Screensaver } from '@/components/templates/Screensaver/Screensaver';
 import { Standby } from '@/components/templates/Screensaver/Standby';
@@ -71,6 +72,7 @@ export const Desktop: React.FC = () => {
 
       <Taskbar />
       <FileDragLayer />
+      <TooltipLayer />
 
       {powerDialog && <WindowsShutdownOverlay dialog={powerDialog} />}
       <Screensaver />

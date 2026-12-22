@@ -32,6 +32,7 @@ export const AddressBar: React.FC<AddressBarProps> = ({ label, icon, address, su
             <Input
               value={text}
               aria-label={label}
+              hasDropdown
               dropdownOptions={suggestions}
               onDropdownValueSelect={onNavigate}
               onFocus={(event) => event.target.select()}

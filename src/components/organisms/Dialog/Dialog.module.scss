@@ -38,7 +38,7 @@ $active-bottom-border-center: var(--chrome-window-bottom-border-active-center, u
     flex-shrink: 0;
     max-width: 100vw;
     outline: none;
-    font-family: Tahoma, 'Segoe UI', Verdana, sans-serif;
+    font-family: var(--font-ui);
     font-size: 11px;
 
     &.inactive {

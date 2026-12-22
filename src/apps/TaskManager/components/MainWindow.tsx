@@ -123,7 +123,7 @@ export const TaskManagerMainWindow: React.FC<TaskManagerMainWindowProps> = ({ ta
             />
           </FloatingMenu>
         </WindowToolbarMenuButton>
-        <WindowToolbarMenuButton label="?">
+        <WindowToolbarMenuButton label={t('common:helpMenu')}>
           <FloatingMenu>
             <MenuItem label={t('menu.help.topics')} onClick={() => openHelp('taskmgr')} />
             <MenuSeparator />

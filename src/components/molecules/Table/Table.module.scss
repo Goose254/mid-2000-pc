@@ -14,6 +14,11 @@
   }
 }
 
+.divTable:not(:focus-within) .tr.selected {
+  color: #000;
+  background-color: #ece9d8;
+}
+
 .th,
 .td {
   overflow: hidden;
@@ -42,8 +47,12 @@
   position: relative;
   height: 20px;
 
-  &:hover {
-    background-color: white;
+  &:active:not(:has(.resizer:hover)) {
+    background-color: #dedfd8;
+  }
+
+  &:hover:not(:active) {
+    background-color: #faf8f3;
 
     > .resizer {
       opacity: 0;

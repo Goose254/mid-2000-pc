@@ -1,18 +1,38 @@
 .select {
   height: 21px;
   min-width: 0;
-  padding: 0 2px;
+  padding: 0 20px 0 3px;
   border: 1px solid #7f9db9;
   border-radius: 0;
-  background: #fff;
+  appearance: none;
+  background:
+    var(--combo-arrow) right 5px center / 9px 6px no-repeat,
+    var(--combo-button) right 1px center / 17px calc(100% - 2px) no-repeat,
+    #fff;
   color: #000;
-  font-family: Tahoma, 'Segoe UI', Verdana, sans-serif;
+  font-family: var(--font-ui);
   font-size: 11px;
   outline: none;
 
+  option {
+    background: #fff;
+    color: #000;
+  }
+
+  &:hover:not(:disabled) {
+    background-image: var(--combo-arrow), var(--combo-button-hot);
+  }
+
+  // La valeur choisie est surlignée tant que la liste a le clavier.
+  &:focus-visible {
+    background-color: var(--selection, #316ac5);
+    color: #fff;
+  }
+
   &:disabled {
     border-color: #c9c7ba;
-    background: #ece9d8;
+    background-color: #f5f4ea;
+    background-image: var(--combo-arrow-off), none;
     color: #aca899;
   }
 }

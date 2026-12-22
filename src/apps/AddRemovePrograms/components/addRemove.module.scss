@@ -27,7 +27,12 @@
     text-align: center;
 
     &:hover {
-      border-color: #aca899;
+      border-color: #c1d2ee;
+      background: #f5f7fc;
+    }
+
+    &:active {
+      background: #e1e6f0;
     }
 
     &[aria-pressed='true'] {
@@ -88,6 +93,10 @@
   align-items: center;
   gap: 8px;
   padding: 5px 8px;
+
+  &:hover:not(.selected) .programName {
+    color: var(--selection, #316ac5);
+  }
 }
 
 .programName {

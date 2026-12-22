@@ -1,6 +1,9 @@
 @import './reset.css';
+@import './styles/fonts.css';
+@import './styles/controls.css';
 
 #root {
+    font-family: var(--font-ui);
     background-color: black;
     -webkit-user-select: none;
     -ms-user-select: none;
@@ -13,26 +16,6 @@
 
 #root button {
     cursor: url(./assets/cursors/default.cur), default;
-}
-
-@font-face {
-    font-family: 'PerfectDOS';
-    src: url(./assets/fonts/perfect-dos.ttf) format('truetype');
-}
-
-/* Tahoma, Trebuchet MS and MS Reference Sans Serif are not bundled: they are
-   Microsoft-licensed fonts already shipped with Windows. Font stacks with
-   system fallbacks are used at the point of use instead. */
-
-@font-face {
-    font-family: 'Franklin Gothic';
-    src: url(./assets/fonts/franklin-gothic.otf) format('opentype');
-}
-
-@font-face {
-    font-family: 'Franklin Gothic';
-    src: url(./assets/fonts/franklin-gothic-italic.otf) format('opentype');
-    font-style: italic;
 }
 
 .react-tabs {
@@ -53,7 +36,7 @@
     position: relative;
     bottom: -3px;
     list-style: none;
-    background: linear-gradient(180deg, #fff, #ecebe5 100%);
+    background: linear-gradient(180deg, #fff, #ecebe5 85%, #e0ddcf);
     margin: 0 -1px 0 2px;
     padding: 1px 4px 0 4px;
   }
@@ -88,6 +71,11 @@
     border-radius: 3px 3px 0 0;
   }
   
+  .react-tabs__tab:focus-visible {
+    outline: 1px dotted #000;
+    outline-offset: -4px;
+  }
+
   .react-tabs__tab-panel {
     display: none;
   }

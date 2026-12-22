@@ -1,0 +1,174 @@
+/* Contrôles que le navigateur dessine lui-même : curseurs, compteurs, barres de
+   progression, ascenseurs et cadre de focus. `:where` garde une priorité nulle :
+   la feuille d'un composant l'emporte toujours. */
+
+:where(button, a, [role='tab'], [role='option'], [role='treeitem'], summary):focus-visible {
+  outline: 1px dotted currentColor;
+  outline-offset: -2px;
+}
+
+/* Curseur : rail en creux, repère à pointe. */
+:where(input[type='range']) {
+  height: 22px;
+  appearance: none;
+  background: none;
+}
+
+:where(input[type='range'])::-webkit-slider-runnable-track {
+  height: 4px;
+  border: 1px solid;
+  border-color: #9d9c99 #fff #fff #9d9c99;
+  border-radius: 2px;
+  background: #f0efe6;
+}
+
+:where(input[type='range'])::-moz-range-track {
+  height: 2px;
+  border: 1px solid;
+  border-color: #9d9c99 #fff #fff #9d9c99;
+  background: #f0efe6;
+}
+
+:where(input[type='range'])::-webkit-slider-thumb {
+  width: 11px;
+  height: 19px;
+  margin-top: -8px;
+  border: 0;
+  appearance: none;
+  background: var(--slider-thumb) center / 100% 100%;
+}
+
+:where(input[type='range'])::-moz-range-thumb {
+  width: 11px;
+  height: 19px;
+  border: 0;
+  border-radius: 0;
+  background: var(--slider-thumb) center / 100% 100%;
+}
+
+:where(input[type='range']):hover {
+  --slider-thumb: var(--slider-thumb-hot);
+}
+
+:where(input[type='range']):focus-visible {
+  outline: 1px dotted #000;
+}
+
+:where(input[type='range']):disabled {
+  opacity: 0.5;
+}
+
+/* Compteur d'un champ numérique : deux flèches dessinées par le champ, sous
+   celles du navigateur, qui restent cliquables mais ne s'habillent pas. */
+input[type='number'] {
+  background-image: var(--spin-buttons);
+  background-position: right 1px center;
+  background-size: 16px calc(100% - 2px);
+  background-repeat: no-repeat;
+}
+
+input[type='number']::-webkit-inner-spin-button {
+  width: 16px;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+}
+
+input[type='time']::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+/* Progression : blocs verts sur fond blanc. */
+:where(progress) {
+  height: 16px;
+  overflow: hidden;
+  padding: 2px;
+  box-sizing: border-box;
+  border: 1px solid #686868;
+  border-radius: 4px;
+  appearance: none;
+  background: #fff;
+}
+
+:where(progress)::-webkit-progress-bar {
+  background: none;
+}
+
+:where(progress)::-webkit-progress-value {
+  background: var(--progress-blocks);
+}
+
+:where(progress)::-moz-progress-bar {
+  background: var(--progress-blocks);
+}
+
+:root {
+  --scroll-light: #e1eafe;
+  --scroll-dark: #aec8f7;
+  --scroll-edge: #b8cbf6;
+  --scroll-grip: #8cb0f8;
+  --progress-blocks:
+    repeating-linear-gradient(90deg, transparent 0 8px, #fff 8px 10px),
+    linear-gradient(180deg, #b6ecb2, #4fd04a 45%, #2fb82b 60%, #9fe59b);
+  --slider-thumb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 19'%3E%3Cpath d='M1.5.5h8l1 1v12l-5 5-5-5v-12z' fill='%23f7f6f1' stroke='%2377859a'/%3E%3Cpath d='M1.500 2h8M1.500 13.500l4 4 4-4' fill='none' stroke='%2348b04a' stroke-width='1.500'/%3E%3C/svg%3E");
+  --slider-thumb-hot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 19'%3E%3Cpath d='M1.5.5h8l1 1v12l-5 5-5-5v-12z' fill='%23fff' stroke='%2377859a'/%3E%3Cpath d='M1.500 2h8M1.500 13.500l4 4 4-4' fill='none' stroke='%23f2a83a' stroke-width='1.500'/%3E%3C/svg%3E");
+  --spin-buttons: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 18' preserveAspectRatio='none'%3E%3Cg fill='%23c9d8fb' stroke='%23a5bbf0'%3E%3Crect x='.5' y='.5' width='15' height='8' rx='1.500'/%3E%3Crect x='.5' y='9.500' width='15' height='8' rx='1.500'/%3E%3C/g%3E%3Cpath d='M5.500 5.700 8 3.200l2.500 2.500M5.500 12.300 8 14.800l2.500-2.500' fill='none' stroke='%234d6185' stroke-width='1.600'/%3E%3C/svg%3E");
+  --combo-button: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 19' preserveAspectRatio='none'%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23e1eafe'/%3E%3Cstop offset='1' stop-color='%23aec8f7'/%3E%3C/linearGradient%3E%3Crect x='.5' y='.5' width='16' height='18' rx='2' fill='url(%23g)' stroke='%23b8cbf6'/%3E%3C/svg%3E");
+  --combo-button-hot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 19' preserveAspectRatio='none'%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23f8fbff'/%3E%3Cstop offset='1' stop-color='%23c8daff'/%3E%3C/linearGradient%3E%3Crect x='.5' y='.5' width='16' height='18' rx='2' fill='url(%23g)' stroke='%2398b1e4'/%3E%3C/svg%3E");
+  --combo-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 6'%3E%3Cpath d='M1 1l3.500 3.500L8 1' fill='none' stroke='%234d6185' stroke-width='2'/%3E%3C/svg%3E");
+  --combo-arrow-off: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 6'%3E%3Cpath d='M1 1l3.500 3.500L8 1' fill='none' stroke='%23c9c7ba' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+/* Ascenseurs des petites listes ; les grandes ont celui d'OverlayScrollbars. */
+#root ::-webkit-scrollbar {
+  width: 17px;
+  height: 17px;
+}
+
+#root ::-webkit-scrollbar-track {
+  background: #f8f7f3;
+}
+
+#root ::-webkit-scrollbar-corner {
+  background: #ece9d8;
+}
+
+#root ::-webkit-scrollbar-thumb {
+  border: 1px solid #fff;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--scroll-light), var(--scroll-dark));
+  box-shadow: inset 0 0 0 1px var(--scroll-edge);
+}
+
+#root ::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-light);
+}
+
+#root ::-webkit-scrollbar-thumb:active {
+  background: var(--scroll-edge);
+}
+
+#root ::-webkit-scrollbar-button:single-button {
+  display: block;
+  width: 17px;
+  height: 17px;
+  background: var(--combo-arrow) center / 9px 6px no-repeat, var(--combo-button) center / 100% 100%;
+}
+
+#root ::-webkit-scrollbar-button:single-button:hover {
+  background: var(--combo-arrow) center / 9px 6px no-repeat, var(--combo-button-hot) center / 100% 100%;
+}
+
+#root ::-webkit-scrollbar-button:single-button:vertical:decrement {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 6'%3E%3Cpath d='M1 5l3.500-3.500L8 5' fill='none' stroke='%234d6185' stroke-width='2'/%3E%3C/svg%3E"), var(--combo-button);
+}
+
+#root ::-webkit-scrollbar-button:single-button:horizontal:decrement {
+  background-size: 6px 9px, 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 9'%3E%3Cpath d='M5 1L1.500 4.500 5 8' fill='none' stroke='%234d6185' stroke-width='2'/%3E%3C/svg%3E"), var(--combo-button);
+}
+
+#root ::-webkit-scrollbar-button:single-button:horizontal:increment {
+  background-size: 6px 9px, 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 9'%3E%3Cpath d='M1 1l3.500 3.500L1 8' fill='none' stroke='%234d6185' stroke-width='2'/%3E%3C/svg%3E"), var(--combo-button);
+}

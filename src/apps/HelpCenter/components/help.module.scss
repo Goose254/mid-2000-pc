@@ -44,7 +44,7 @@
     align-items: center;
     gap: 8px;
     margin: 0;
-    font: 18px 'Franklin Gothic Medium', 'Trebuchet MS', Tahoma, sans-serif;
+    font: 18px var(--font-heading);
     white-space: nowrap;
   }
 
@@ -54,6 +54,10 @@
 }
 
 .go {
+  &:hover {
+    filter: brightness(1.12);
+  }
+
   width: 20px;
   height: 20px;
   border: 1px solid #fff;
@@ -86,7 +90,7 @@
     padding-bottom: 4px;
     border-bottom: 1px solid #9db4e6;
     color: #1c3f94;
-    font-size: 14px;
+    font: 15px var(--font-heading);
   }
 
   ul {

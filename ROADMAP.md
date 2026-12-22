@@ -64,6 +64,11 @@ dans un onglet de navigateur : leurs entrées restent grisées.
 attributs, annulation, conservé dans le `localStorage` et complété quand une
 nouvelle version ajoute des fichiers.
 
+**Apparence** : états de survol, d'appui, de focus et désactivés de XP sur les
+contrôles partagés (`src/styles/controls.css`), info-bulles jaunes, trois modèles de
+couleurs jusqu'aux ascenseurs. Tahoma et Trebuchet MS du système quand il les a,
+sinon des polices libres de même allure (`src/assets/fonts/README.md`).
+
 **Applications** (`src/apps/`)
 
 - Explorateur (cinq vues, arborescence, tâches, recherche, options des dossiers), Panneau

@@ -26,7 +26,7 @@ export const WindowToolbarButton: React.FC<WindowToolbarButtonProps> = ({
         </span>
       )}
       {label && <span className={styles.xpWindowToolbarButtonLabel}>{label}</span>}
-      {children && <span className={styles.xpWindowToolbarButtonDropdownAddon}>▼</span>}
+      {children && <span className={styles.xpWindowToolbarButtonDropdownAddon} />}
     </>
   );
   const classes = `${styles.xpWindowToolbarButton} ${className}`;

@@ -4,6 +4,8 @@ import styles from './Input.module.scss';
 
 interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
   dropdownOptions?: string[];
+  /** Garde la flèche de la liste même quand elle est vide. */
+  hasDropdown?: boolean;
   onDropdownValueSelect?: (value: string) => void;
   wrapperClassName?: string;
 }
@@ -21,6 +23,7 @@ const getFilteredDropdownOptions = (options: string[], searchValue: string): str
 
 export const Input: React.FC<InputProps> = ({
   dropdownOptions = [],
+  hasDropdown = dropdownOptions.length > 0,
   onDropdownValueSelect,
   wrapperClassName,
   className,
@@ -35,7 +38,6 @@ export const Input: React.FC<InputProps> = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
-  const hasDropdown = dropdownOptions.length > 0;
   const currentValue = typeof value === 'string' ? value : '';
 
   const visibleOptions = useMemo(

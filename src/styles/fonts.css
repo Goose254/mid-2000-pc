@@ -1,0 +1,56 @@
+/* Polices de l'interface. Les vraies (Tahoma, Trebuchet MS…) quand le système
+   les a, sinon des polices libres de même allure : voir assets/fonts/README.md. */
+
+@font-face {
+  font-family: 'Wine Tahoma';
+  src: url(../assets/fonts/wine-tahoma.woff2) format('woff2');
+  font-weight: 400;
+}
+
+/* Le gras de Wine n'existe qu'en points : celui-ci vient du même dessin d'origine,
+   ramené à la chasse et à la hauteur de ligne de Tahoma. */
+@font-face {
+  font-family: 'Wine Tahoma';
+  src: url(../assets/fonts/dejavu-sans-condensed-bold.woff2) format('woff2');
+  font-weight: 700;
+  size-adjust: 98%;
+  ascent-override: 102%;
+  descent-override: 21%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Fira Sans';
+  src: url(../assets/fonts/fira-sans-bold.woff2) format('woff2');
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: 'PerfectDOS';
+  src: url(../assets/fonts/perfect-dos.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Franklin Gothic';
+  src: url(../assets/fonts/franklin-gothic.otf) format('opentype');
+}
+
+/* L'espace de cette version est moitié trop étroite : celle de Tahoma la remplace. */
+@font-face {
+  font-family: 'Franklin Gothic';
+  src: url(../assets/fonts/wine-tahoma.woff2) format('woff2');
+  unicode-range: U+20;
+}
+
+@font-face {
+  font-family: 'Franklin Gothic';
+  src: url(../assets/fonts/franklin-gothic-italic.otf) format('opentype');
+  font-style: italic;
+}
+
+:root {
+  --font-ui: Tahoma, 'Wine Tahoma', Verdana, sans-serif;
+  --font-title: 'Trebuchet MS', 'Fira Sans', Tahoma, 'Wine Tahoma', sans-serif;
+  --font-heading: 'Franklin Gothic Medium', 'Franklin Gothic', Tahoma, 'Wine Tahoma', sans-serif;
+  --font-mono: 'Lucida Console', Consolas, 'DejaVu Sans Mono', monospace;
+}

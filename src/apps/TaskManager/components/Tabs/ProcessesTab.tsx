@@ -30,7 +30,7 @@ const NUMERIC_COLUMNS: Partial<
   Record<ProcessColumn, { field: NumericField; format: (value: number) => string; size: number }>
 > = {
   pid: { field: 'displayPid', format: String, size: 55 },
-  cpu: { field: 'cpu', format: formatCpu, size: 70 },
+  cpu: { field: 'cpu', format: formatCpu, size: 72 },
   cpuTime: { field: 'cpuTime', format: formatCpuTime, size: 100 },
   memoryKo: { field: 'memoryKo', format: formatKo, size: 90 },
   peakMemoryKo: { field: 'peakMemoryKo', format: formatKo, size: 115 },
@@ -67,7 +67,7 @@ export const TaskManagerProcessesTab: React.FC<ProcessesTabProps> = ({ taskManag
       columnHelper.accessor((process) => (process.pid === IDLE_PID ? t('processes.idle') : process.imageName), {
         id: 'imageName',
         header: header('imageName'),
-        size: 155,
+        size: 130,
       }),
       ...visibleColumns.map((column) => {
         const numeric = NUMERIC_COLUMNS[column];
@@ -88,7 +88,7 @@ export const TaskManagerProcessesTab: React.FC<ProcessesTabProps> = ({ taskManag
             })
           : columnHelper.accessor(
               (process) => (process.account === 'user' ? userName : t(`processes.account.${process.account}`)),
-              { id: column, header: header(column), size: 125 }
+              { id: column, header: header(column), size: 115 }
             );
       }),
     ];

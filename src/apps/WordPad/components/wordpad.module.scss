@@ -67,7 +67,7 @@
   max-width: 100%;
   margin-left: 12px;
   background: #fff;
-  font: 9px Tahoma, sans-serif;
+  font: 9px var(--font-ui);
   overflow: hidden;
 }
 
@@ -98,7 +98,7 @@
 }
 
 ::highlight(wordpad-selection) {
-  background: #316ac5;
+  background: var(--selection, #316ac5);
   color: #fff;
 }
 

@@ -221,7 +221,7 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
             <MenuItem label={t('menu.options')} onClick={() => launchApp('inetcpl.cpl')} />
           </FloatingMenu>
         </WindowToolbarMenuButton>
-        <WindowToolbarMenuButton label="?">
+        <WindowToolbarMenuButton label={tCommon('helpMenu')}>
           <FloatingMenu>
             <MenuItem label={t('menu.about')} onClick={() => setDialog('about')} />
           </FloatingMenu>

@@ -269,7 +269,7 @@ export const CalculatorMainWindow: React.FC<SingleWindowProps> = ({ windowId }) 
             <MenuItem label={t('menu.grouping')} mark={isGrouped && 'check'} onClick={() => change({ isGrouped: !isGrouped })} />
           </FloatingMenu>
         </WindowToolbarMenuButton>
-        <WindowToolbarMenuButton label="?">
+        <WindowToolbarMenuButton label={t('common:helpMenu')}>
           <FloatingMenu>
             <MenuItem label={t('menu.about')} onClick={() => setIsAboutOpen(true)} />
           </FloatingMenu>

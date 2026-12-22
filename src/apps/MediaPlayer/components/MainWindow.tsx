@@ -188,7 +188,7 @@ export const MediaPlayerMainWindow: React.FC<Pick<SingleWindowProps, 'windowId'>
             <MenuItem label={t('control.mute')} info="F7" mark={settings.isMuted && 'check'} onClick={() => player.change({ isMuted: !settings.isMuted })} />
           </FloatingMenu>
         </WindowToolbarMenuButton>
-        <WindowToolbarMenuButton label="?">
+        <WindowToolbarMenuButton label={tCommon('helpMenu')}>
           <FloatingMenu>
             <MenuItem label={t('menu.about')} onClick={() => setDialog('about')} />
           </FloatingMenu>
@@ -214,10 +214,10 @@ export const MediaPlayerMainWindow: React.FC<Pick<SingleWindowProps, 'windowId'>
               <Visualization key={visualization.id} index={VISUALIZATIONS.indexOf(visualization)} />
               <footer>
                 <button type="button" aria-label={t('visualization.previous')} onClick={() => nextVisualization(-1)}>
-                  ◄
+                  <i className={styles.previousArrow} />
                 </button>
                 <button type="button" aria-label={t('visualization.next')} onClick={() => nextVisualization(1)}>
-                  ►
+                  <i className={styles.nextArrow} />
                 </button>
                 <span>{t(`visualization.${visualization.id}`)}</span>
               </footer>

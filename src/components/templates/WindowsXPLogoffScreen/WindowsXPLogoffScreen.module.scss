@@ -1,6 +1,6 @@
 $deep-blue: #00309c;
 $mid-blue: #5a7edc;
-$font-stack: Tahoma, 'Segoe UI', Verdana, sans-serif;
+$font-stack: var(--font-ui);
 
 .logoff {
   position: relative;
@@ -42,7 +42,7 @@ $font-stack: Tahoma, 'Segoe UI', Verdana, sans-serif;
 
 .message {
   color: #ffffff;
-  font-family: 'Franklin Gothic', $font-stack;
+  font-family: var(--font-heading);
   font-style: italic;
   font-size: 30px;
   letter-spacing: 0.5px;

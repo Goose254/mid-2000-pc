@@ -10,7 +10,10 @@
   input {
     box-sizing: border-box;
     height: 21px;
+    padding: 0 1px 0 4px;
     border: 1px solid #7f9db9;
+    outline: none;
+    background-color: #fff;
     font: inherit;
   }
 }
@@ -53,6 +56,10 @@
     border: 0;
     background: none;
     font: inherit;
+
+    &:hover:not([aria-pressed='true']) {
+      color: var(--selection, #316ac5);
+    }
 
     &[aria-pressed='true'] {
       background: var(--selection, #316ac5);

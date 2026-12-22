@@ -99,6 +99,7 @@ $pointer: url(../../../assets/cursors/pointer.cur), pointer;
 
   h1 {
     margin-top: 6px;
+    font-family: var(--font-heading);
     font-size: 17px;
     font-weight: 400;
     line-height: 20px;
@@ -155,6 +156,7 @@ $pointer: url(../../../assets/cursors/pointer.cur), pointer;
 .mainHeading {
   margin-bottom: 14px !important;
   color: $link;
+  font-family: var(--font-heading);
   font-size: 17px;
   font-weight: 400;
   line-height: 21px;
@@ -240,7 +242,8 @@ $pointer: url(../../../assets/cursors/pointer.cur), pointer;
   background: none;
   text-align: left;
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     border-color: #c4d6f2;
     background: #eef3fb;
     cursor: $pointer;

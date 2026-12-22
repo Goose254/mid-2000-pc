@@ -22,9 +22,11 @@
   flex-shrink: 0;
   width: 104px;
   overflow: hidden auto;
+  scrollbar-width: none;
 
   button {
-    padding: 8px 6px 8px 10px;
+    padding: 5px 6px 5px 10px;
+    line-height: 13px;
     border: 0;
     border-radius: 0 6px 6px 0;
     background: none;
@@ -338,4 +340,18 @@
   .playlist {
     width: 140px;
   }
+}
+
+.previousArrow,
+.nextArrow {
+  display: block;
+  width: 0;
+  margin: 0 auto;
+  border: solid transparent;
+  border-width: 3px 0 3px 5px;
+  border-left-color: currentColor;
+}
+
+.previousArrow {
+  transform: rotate(180deg);
 }

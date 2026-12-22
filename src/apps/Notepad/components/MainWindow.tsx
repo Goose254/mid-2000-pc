@@ -294,7 +294,7 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
           </FloatingMenu>
         </WindowToolbarMenuButton>
 
-        <WindowToolbarMenuButton label="?">
+        <WindowToolbarMenuButton label={tCommon('helpMenu')}>
           <FloatingMenu>
             <MenuItem label={t('menu.help.topics')} onClick={() => openHelp('notepad')} />
             <MenuSeparator />
