@@ -274,7 +274,7 @@
       border: solid transparent;
       border-width: 4px 0 4px 4px;
       border-left-color: currentColor;
-      color: #0a246a;
+      color: var(--start-item, #0a246a);
     }
   }
 
@@ -309,7 +309,7 @@
   }
 
   > .label {
-    color: #0a246a;
+    color: var(--start-item, #0a246a);
     display: -webkit-box;
     padding-left: 4px;
     line-clamp: 2;
@@ -324,7 +324,7 @@
   }
 
   > .info {
-    color: #0a246a;
+    color: var(--start-item, #0a246a);
     display: none;
   }
 

@@ -21,7 +21,7 @@
   gap: 9px;
   margin-top: -5px;
 
-  select {
+  [data-select] {
     flex: 1;
     min-width: 0;
   }
@@ -79,7 +79,7 @@
     gap: 10px;
   }
 
-  select {
+  [data-select] {
     flex: 0 0 180px;
   }
 }

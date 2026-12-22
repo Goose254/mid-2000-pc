@@ -136,25 +136,10 @@
     }
   }
 
-  select {
+  [data-select] {
     width: 123px;
     height: 20px;
-    padding-left: 30px;
-  }
-}
-
-.colorSelect {
-  position: relative;
-  display: block;
-  margin-top: 2px;
-
-  i {
-    position: absolute;
-    top: 4px;
-    left: 4px;
-    width: 24px;
-    height: 12px;
-    pointer-events: none;
+    margin-top: 2px;
   }
 }
 
@@ -187,7 +172,7 @@
   left: 154px;
   width: 174px;
 
-  select {
+  [data-select] {
     display: block;
     width: 174px;
     height: 20px;

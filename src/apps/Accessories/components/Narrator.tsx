@@ -12,7 +12,7 @@ import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 /** Nom d'un élément, tel que le lirait un lecteur d'écran. */
 const nameOf = (element: HTMLElement): string => {
   const labelled = element.getAttribute('aria-label') ?? element.getAttribute('title') ?? element.closest('label')?.textContent;
-  return (labelled ?? (element.matches('input, textarea, select') ? '' : element.textContent) ?? '').trim().slice(0, 120);
+  return (labelled ?? (element.matches('input, textarea, [data-select]') ? '' : element.textContent) ?? '').trim().slice(0, 120);
 };
 
 const ROLES: [string, string][] = [

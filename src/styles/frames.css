@@ -16,10 +16,18 @@
   --frame-left: linear-gradient(90deg, #0019cf 0px 1px, #0831d9 1px 2px, #166aee 2px 3px, #0855dd 3px 4px);
   --frame-right: linear-gradient(90deg, #0048f1 0px 1px, #003ddc 1px 2px, #001da0 2px 3px, #00138c 3px 4px);
   --frame-bottom: linear-gradient(180deg, #0048f1 0px 1px, #003ddc 1px 2px, #001ea0 2px 3px, #00138c 3px 4px);
-  --frame-bottom-fixed: linear-gradient(180deg, #0048f1 0px 1px, #001ea0 1px 2px, #00138c 2px 3px);
   --frame-left-inactive: linear-gradient(90deg, #5b68cd 0px 1px, #7480dc 1px 2px, #758cdd 2px 3px, #758cdc 3px 4px);
   --frame-right-inactive: linear-gradient(90deg, #758cdc 0px 1px, #7587dd 1px 2px, #6d74cd 2px 3px, #4f53bc 3px 4px);
+  --chrome-window-top-border-active-left-fixed: url(../assets/window-borders/window-top-border-active-left-fixed.png);
+  --chrome-window-top-border-active-right-fixed: url(../assets/window-borders/window-top-border-active-right-fixed.png);
+  --chrome-window-top-border-inactive-left-fixed: url(../assets/window-borders/window-top-border-inactive-left-fixed.png);
+  --chrome-window-top-border-inactive-right-fixed: url(../assets/window-borders/window-top-border-inactive-right-fixed.png);
   --frame-bottom-inactive: linear-gradient(180deg, #758cdc 0px 1px, #7586dc 1px 2px, #6d74cd 2px 3px, #4f53bc 3px 4px);
+  --frame-left-fixed: linear-gradient(90deg, #0831d9 0px 1px, #166aee 1px 2px, #0855dd 2px 3px);
+  --frame-right-fixed: linear-gradient(90deg, #003ddc 0px 1px, #001da0 1px 2px, #00138c 2px 3px);
+  --frame-bottom-fixed: linear-gradient(180deg, #0048f1 0px 1px, #001ea0 1px 2px, #00138c 2px 3px);
+  --frame-left-fixed-inactive: linear-gradient(90deg, #7480dc 0px 1px, #758cdd 1px 2px, #758cdc 2px 3px);
+  --frame-right-fixed-inactive: linear-gradient(90deg, #7587dd 0px 1px, #6d74cd 1px 2px, #4f53bc 2px 3px);
   --frame-bottom-fixed-inactive: linear-gradient(180deg, #7586dc 0px 1px, #6d74cd 1px 2px, #4f53bc 2px 3px);
 }
 
@@ -61,4 +69,5 @@
   --title-color: initial;
   --title-color-inactive: initial;
   --title-shadow: initial;
+  --frame-joint: initial;
 }

@@ -5,14 +5,14 @@ $taskbar-height: var(--taskbar-height);
 
 // Variables pour le bouton Start
 $start-button-height: $taskbar-height;
-$start-button-padding: 0 25px 0 5px;
+$start-button-padding: 0 26px 0 5px;
 $start-button-color: white;
 $start-button-font-family: var(--font-heading);
 $start-button-font-size: 16px;
 $start-button-font-style: italic;
-$start-button-letter-spacing: 0.8px;
-$start-button-line-height: 27px;
-$start-button-text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+$start-button-letter-spacing: 0.5px;
+$start-button-line-height: 29px;
+$start-button-text-shadow: 1px 1px 1px #4b4f12;
 
 $start-btn-default-left: var(--chrome-start-button-default-background-left, url(../../../assets/start-button-default-background-left.png));
 $start-btn-default-right: var(--chrome-start-button-default-background-right, url(../../../assets/start-button-default-background-right.png));
@@ -170,10 +170,10 @@ $taskbar-bg: var(--chrome-taskbar-gradient, url(../../../assets/taskbar-gradient
 // Styles pour la zone des outils de la Taskbar
 $taskbar-tools-height: $taskbar-height;
 $taskbar-tools-padding: 6px 14px;
-$taskbar-tools-color: var(--taskbar-color, white);
+$taskbar-tools-color: var(--tray-color, var(--taskbar-color, white));
 $taskbar-tools-font-family: var(--font-ui);
 $taskbar-tools-font-size: 11px;
-$taskbar-tools-text-shadow: var(--taskbar-shadow, 0 0 2px rgba(0, 0, 0, 0.4));
+$taskbar-tools-text-shadow: var(--tray-shadow, var(--taskbar-shadow, 0 0 2px rgba(0, 0, 0, 0.4)));
 
 $taskbar-tools-bg-left: var(--chrome-taskbar-tools-background-left, url(../../../assets/taskbar-tools-background-left.png));
 $taskbar-tools-bg-center: var(--chrome-taskbar-tools-background-center, url(../../../assets/taskbar-tools-background-center.png));

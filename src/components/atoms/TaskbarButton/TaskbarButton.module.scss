@@ -59,6 +59,7 @@ $active-hover: (
   &.active,
   &:active {
     @include bg-images($active-default);
+    color: var(--taskbar-color-active, var(--taskbar-color, white));
     
     &:hover {
       @include bg-images($active-hover);

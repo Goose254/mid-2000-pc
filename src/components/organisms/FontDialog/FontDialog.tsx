@@ -118,16 +118,13 @@ export const FontDialog: React.FC<FontDialogProps> = ({ windowId, font, effects,
             <Checkbox label={t('underline')} checked={draftEffects.isUnderlined} onChange={({ target }) => setDraftEffects({ ...draftEffects, isUnderlined: target.checked })} />
             <label>
               {t('color')}
-              <span className={styles.colorSelect}>
                 <Select value={draftEffects.color} onChange={({ target }) => setDraftEffects({ ...draftEffects, color: target.value })}>
                   {draftEffects.colors.map(({ label, value }) => (
-                    <option key={value} value={value}>
+                    <option key={value} value={value} data-swatch={value}>
                       {label}
                     </option>
                   ))}
                 </Select>
-                <i style={{ background: draftEffects.color }} />
-              </span>
             </label>
           </fieldset>
         )}

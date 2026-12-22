@@ -61,23 +61,23 @@
   left: 0;
   right: 0;
   z-index: 10;
-  display: flex;
-  flex-direction: column;
-  max-height: 110px;
+  max-height: 106px;
   overflow-y: auto;
-  border: 1px solid #7f9db9;
+  border: 1px solid #000;
   background: #fff;
 }
 
 .dropdownOption {
   display: block;
   width: 100%;
-  padding: 2px 6px;
+  overflow: hidden;
+  padding: 0 2px;
   color: #000;
   font-family: var(--font-ui);
   font-size: 11px;
-  line-height: 14px;
+  line-height: 13px;
   text-align: left;
+  white-space: nowrap;
   background: transparent;
 }
 

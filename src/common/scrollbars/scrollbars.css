@@ -1,0 +1,174 @@
+/* Ascenseurs de Windows XP, posés par `scrollbars.ts`. Les images viennent du
+   modèle de couleurs (voir `tools/controls/build.py`). */
+[data-scrollable] {
+  scrollbar-width: none;
+}
+
+[data-scrollable]::-webkit-scrollbar {
+  display: none;
+}
+
+/* La place de l'ascenseur, que le navigateur réserverait lui-même. */
+[data-scroll-y][data-scroll-y] {
+  padding-right: calc(var(--scroll-pad-right, 0px) + 17px) !important;
+  scroll-padding-right: 17px;
+}
+
+[data-scroll-x][data-scroll-x] {
+  padding-bottom: calc(var(--scroll-pad-bottom, 0px) + 17px) !important;
+  scroll-padding-bottom: 17px;
+}
+
+#root xp-scrollbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex: none;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: none;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 1;
+  cursor: var(--cursor-default);
+  touch-action: none;
+  user-select: none;
+}
+
+#root xp-scrollbar[data-axis='y'] {
+  flex-direction: column;
+  width: 17px;
+  background: linear-gradient(90deg, #eeede5 1px, #f3f1ec 1px, #fefefb 16px, #eeede5 16px);
+}
+
+#root xp-scrollbar[data-axis='x'] {
+  height: 17px;
+  background: linear-gradient(180deg, #eeede5 1px, #f3f1ec 1px, #fefefb 16px, #eeede5 16px);
+}
+
+#root xp-scrollbar[data-axis='corner'] {
+  width: 17px;
+  height: 17px;
+  background: var(--size-grip) right 1px bottom 1px no-repeat var(--face);
+}
+
+#root xp-scrollbar i {
+  display: block;
+  flex: 0 1 17px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: center / 17px 17px no-repeat;
+}
+
+#root xp-scrollbar [data-part='track'] {
+  position: relative;
+  flex: 1 0 0;
+}
+
+/* Le contour vient d'une image étirée par le milieu, la face d'un dégradé, avec
+   les quatre rainures au centre. */
+#root xp-scrollbar [data-part='thumb'] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 17px;
+  height: 17px;
+  border-style: solid;
+  border-width: var(--scroll-slice-px);
+  border-image: var(--scroll-thumb) var(--scroll-slice) stretch;
+  background:
+    var(--scroll-grip-v) center / 7px 8px no-repeat padding-box,
+    linear-gradient(90deg, var(--scroll-face)) padding-box;
+}
+
+#root xp-scrollbar[data-axis='x'] [data-part='thumb'] {
+  background:
+    var(--scroll-grip-h) center / 8px 7px no-repeat padding-box,
+    linear-gradient(180deg, var(--scroll-face)) padding-box;
+}
+
+#root xp-scrollbar [data-part='thumb'][hidden] {
+  display: none;
+}
+
+#root xp-scrollbar [data-part='thumb']:hover {
+  --scroll-thumb: var(--scroll-thumb-hot);
+  --scroll-face: var(--scroll-face-hot);
+}
+
+#root xp-scrollbar [data-part='thumb'][data-held],
+#root xp-scrollbar [data-part='thumb']:active {
+  --scroll-thumb: var(--scroll-thumb-down);
+  --scroll-face: var(--scroll-face-down);
+}
+
+#root xp-scrollbar[data-axis='y'] [data-part='back'] {
+  background-image: var(--scroll-up);
+}
+
+#root xp-scrollbar[data-axis='y'] [data-part='back']:hover {
+  background-image: var(--scroll-up-hot);
+}
+
+#root xp-scrollbar[data-axis='y'] [data-part='back']:active {
+  background-image: var(--scroll-up-down);
+}
+
+#root xp-scrollbar[data-axis='y'][data-off] [data-part='back'] {
+  background-image: var(--scroll-up-off);
+}
+
+#root xp-scrollbar[data-axis='y'] [data-part='forward'] {
+  background-image: var(--scroll-down);
+}
+
+#root xp-scrollbar[data-axis='y'] [data-part='forward']:hover {
+  background-image: var(--scroll-down-hot);
+}
+
+#root xp-scrollbar[data-axis='y'] [data-part='forward']:active {
+  background-image: var(--scroll-down-down);
+}
+
+#root xp-scrollbar[data-axis='y'][data-off] [data-part='forward'] {
+  background-image: var(--scroll-down-off);
+}
+
+#root xp-scrollbar[data-axis='x'] [data-part='back'] {
+  background-image: var(--scroll-left);
+}
+
+#root xp-scrollbar[data-axis='x'] [data-part='back']:hover {
+  background-image: var(--scroll-left-hot);
+}
+
+#root xp-scrollbar[data-axis='x'] [data-part='back']:active {
+  background-image: var(--scroll-left-down);
+}
+
+#root xp-scrollbar[data-axis='x'][data-off] [data-part='back'] {
+  background-image: var(--scroll-left-off);
+}
+
+#root xp-scrollbar[data-axis='x'] [data-part='forward'] {
+  background-image: var(--scroll-right);
+}
+
+#root xp-scrollbar[data-axis='x'] [data-part='forward']:hover {
+  background-image: var(--scroll-right-hot);
+}
+
+#root xp-scrollbar[data-axis='x'] [data-part='forward']:active {
+  background-image: var(--scroll-right-down);
+}
+
+#root xp-scrollbar[data-axis='x'][data-off] [data-part='forward'] {
+  background-image: var(--scroll-right-off);
+}

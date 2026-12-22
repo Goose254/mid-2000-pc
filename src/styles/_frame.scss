@@ -1,0 +1,52 @@
+// Cadre des fenêtres et des boîtes : quatre filets, trois quand la taille est fixe.
+
+// Variables d'une fenêtre de taille fixe, plus fine d'un pixel.
+@mixin fixed {
+  --frame-width: 3px;
+  --title-height: 29px;
+  --title-label-shift: -1px;
+  --title-face: var(--title-face-fixed);
+  --title-face-inactive: var(--title-face-fixed-inactive);
+  --title-left: var(--chrome-window-top-border-active-left-fixed);
+  --title-right: var(--chrome-window-top-border-active-right-fixed);
+  --title-left-inactive: var(--chrome-window-top-border-inactive-left-fixed);
+  --title-right-inactive: var(--chrome-window-top-border-inactive-right-fixed);
+}
+
+@mixin faces($fixed: '', $inactive: '') {
+  --side-left: var(--frame-left#{$fixed}#{$inactive});
+  --side-right: var(--frame-right#{$fixed}#{$inactive});
+  --side-bottom: var(--frame-bottom#{$fixed}#{$inactive});
+}
+
+// Bord du bas. À gauche, les deux premiers filets descendent sur deux rangées ; à
+// droite, les filets se rejoignent en biais. Un modèle peut changer le raccord gauche.
+@mixin bottom {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  height: var(--frame-width, 4px);
+  background: var(--side-bottom);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: var(--frame-width, 4px);
+    height: 100%;
+    pointer-events: none;
+  }
+
+  &::before {
+    left: 0;
+    background: var(--side-left);
+    clip-path: var(--frame-joint, polygon(0 0, 2px 0, 2px calc(100% - 2px), 0 calc(100% - 2px)));
+  }
+
+  &::after {
+    right: 0;
+    background: var(--side-right);
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+  }
+}

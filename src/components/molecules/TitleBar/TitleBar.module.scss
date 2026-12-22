@@ -1,6 +1,6 @@
 // Variables pour les images actives
-$active-left: var(--chrome-window-top-border-active-left, url(../../../assets/window-borders/window-top-border-active-left.png));
-$active-right: var(--chrome-window-top-border-active-right, url(../../../assets/window-borders/window-top-border-active-right.png));
+$active-left: var(--title-left, var(--chrome-window-top-border-active-left, url(../../../assets/window-borders/window-top-border-active-left.png)));
+$active-right: var(--title-right, var(--chrome-window-top-border-active-right, url(../../../assets/window-borders/window-top-border-active-right.png)));
 $active-center: var(--title-face);
 
 // Variables pour les images actives en maximisé
@@ -9,8 +9,8 @@ $active-maximized-right: var(--chrome-window-top-border-active-right-maximized, 
 $active-maximized-center: var(--chrome-window-top-border-active-center-maximized, url(../../../assets/window-borders/window-top-border-active-center-maximized.png));
 
 // Variables pour les images inactives
-$inactive-left: var(--chrome-window-top-border-inactive-left, url(../../../assets/window-borders/window-top-border-inactive-left.png));
-$inactive-right: var(--chrome-window-top-border-inactive-right, url(../../../assets/window-borders/window-top-border-inactive-right.png));
+$inactive-left: var(--title-left-inactive, var(--chrome-window-top-border-inactive-left, url(../../../assets/window-borders/window-top-border-inactive-left.png)));
+$inactive-right: var(--title-right-inactive, var(--chrome-window-top-border-inactive-right, url(../../../assets/window-borders/window-top-border-inactive-right.png)));
 $inactive-center: var(--title-face-inactive);
 
 // Variables pour les images inactives en maximisé

@@ -73,7 +73,7 @@ $start-menu-bg: var(--chrome-start-menu-background, url(../../../assets/start-me
 
 .startMenuActions {
   height: 41px;
-  color: white;
+  color: var(--start-actions, white);
   font-family: var(--font-ui);
   font-size: 11px;
   padding-right: 3px;
@@ -86,6 +86,7 @@ $start-menu-bg: var(--chrome-start-menu-background, url(../../../assets/start-me
 
     &:hover {
       background: var(--selection, #316ac5);
+      color: var(--selection-text, #fff);
     }
 
     &:active {

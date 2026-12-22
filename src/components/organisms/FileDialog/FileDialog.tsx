@@ -221,11 +221,10 @@ export const FileDialog: React.FC<FileDialogProps> = ({
         <div className={`${styles.fileDialog} ${hasEncoding ? styles.withEncoding : ''}`}>
           <label className={styles.lookIn}>
             <span>{t(mode === 'open' ? 'lookIn' : 'saveIn')}</span>
-            <img src={placeIcon(directory)} alt="" />
             <Select value={directory} onChange={(event) => openFolder(event.target.value)}>
               {places.map(({ path, depth }) => (
-                <option key={path} value={path}>
-                  {(path === directory ? '' : '\u00a0\u00a0\u00a0'.repeat(depth)) + placeName(path)}
+                <option key={path} value={path} data-icon={placeIcon(path)} data-depth={depth}>
+                  {placeName(path)}
                 </option>
               ))}
             </Select>

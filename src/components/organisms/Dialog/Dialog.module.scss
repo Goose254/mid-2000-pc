@@ -1,3 +1,5 @@
+@use '../../../styles/frame';
+
 // Boîte de dialogue commune. Le chrome réutilise les bordures de fenêtre du
 // shell (pas d'ombre portée : XP n'en a pas).
 $dialog-face: var(--face);
@@ -30,15 +32,11 @@ $dialog-border-width: 3px;
     font-size: 11px;
 
     // Une boîte ne se redimensionne pas : cadre de trois pixels.
-    --title-height: 29px;
-    --title-label-shift: -1px;
-    --title-face: var(--title-face-fixed);
-    --title-face-inactive: var(--title-face-fixed-inactive);
+    @include frame.fixed;
+    @include frame.faces('-fixed');
 
     &.inactive {
-        --frame-left: var(--frame-left-inactive);
-        --frame-right: var(--frame-right-inactive);
-        --frame-bottom-fixed: var(--frame-bottom-fixed-inactive);
+        @include frame.faces('-fixed', '-inactive');
     }
 }
 
@@ -54,38 +52,17 @@ $dialog-border-width: 3px;
 .dialogLeftBorder {
     flex-shrink: 0;
     width: $dialog-border-width;
-    background: var(--frame-left) right / 4px 100% no-repeat;
+    background: var(--side-left);
 }
 
 .dialogRightBorder {
     flex-shrink: 0;
     width: $dialog-border-width;
-    background: var(--frame-right) right / 4px 100% no-repeat;
+    background: var(--side-right);
 }
 
 .dialogBottomBorder {
-    flex-shrink: 0;
-    width: 100%;
-    min-height: $dialog-border-width;
-    position: relative;
-    background: var(--frame-bottom-fixed);
-
-    &::before,
-    &::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 2px;
-        height: 1px;
-        background: var(--frame-left) left / 4px 100% no-repeat;
-    }
-
-    &::after {
-        right: 0;
-        left: auto;
-        background: var(--frame-right) right / 4px 100% no-repeat;
-    }
+    @include frame.bottom;
 }
 
 .dialogBody {

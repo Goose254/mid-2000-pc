@@ -1,10 +1,14 @@
+$row: 13px;
+
 .select {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  box-sizing: border-box;
   height: 21px;
   min-width: 0;
-  padding: 0 20px 0 3px;
+  padding: 2px 19px 2px 2px;
   border: 1px solid #7f9db9;
-  border-radius: 0;
-  appearance: none;
   background:
     var(--combo-arrow) right calc(var(--combo-inset) + 4px) center / 9px 6px no-repeat,
     var(--combo-button) right var(--combo-inset) center / 17px calc(100% - 2 * var(--combo-inset)) no-repeat,
@@ -12,36 +16,150 @@
   color: #000;
   font-family: var(--font-ui);
   font-size: 11px;
+  font-weight: normal;
+  line-height: $row;
+  text-align: left;
+  white-space: nowrap;
+  cursor: var(--cursor-default);
   outline: none;
 
-  option {
-    background: #fff;
-    color: #000;
-  }
-
-  &:hover:not(:disabled) {
+  &:hover:not([aria-disabled]) {
     background-image: var(--combo-arrow), var(--combo-button-hot);
   }
 
-  &:active:not(:disabled) {
+  &:active:not([aria-disabled]),
+  &[aria-expanded='true'] {
     background-image: var(--combo-arrow), var(--combo-button-down);
   }
 
-  // La valeur choisie est surlignée tant que la liste a le clavier.
-  &:focus-visible {
+  // La valeur choisie est surlignée tant que la liste fermée a le clavier.
+  &:focus[aria-expanded='false'] .value > span {
+    outline: 1px dotted var(--selection-dots, #e09b3b);
+    outline-offset: -1px;
+    background: var(--selection, #316ac5);
     color: var(--selection-text, #fff);
-    // Le bleu s'arrête à deux pixels du cadre et avant le bouton.
-    background:
-      var(--combo-arrow) right calc(var(--combo-inset) + 4px) center / 9px 6px no-repeat,
-      var(--combo-button) right var(--combo-inset) center / 17px calc(100% - 2 * var(--combo-inset)) no-repeat,
-      linear-gradient(var(--selection, #316ac5), var(--selection, #316ac5)) 2px 2px / calc(100% - 23px) calc(100% - 4px) no-repeat,
-      #fff;
   }
 
-  &:disabled {
+  &[aria-disabled] {
     border-color: #c9c7ba;
     background-color: #f5f4ea;
     background-image: var(--combo-arrow-off), var(--combo-button-off);
     color: #aca899;
+  }
+}
+
+.value {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 3px;
+  min-height: 0;
+  overflow: hidden;
+
+  > span {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    align-self: stretch;
+    min-width: 0;
+    padding: 0 1px;
+    overflow: hidden;
+  }
+
+  > img {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-left: 1px;
+  }
+
+  > i {
+    flex-shrink: 0;
+    width: 24px;
+    height: 12px;
+    margin-left: 1px;
+  }
+}
+
+.sizer {
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+
+  i {
+    display: block;
+    padding: 0 1px;
+    font-style: normal;
+
+    &::before {
+      content: attr(data-label);
+    }
+
+    &[data-wide] {
+      padding-left: 29px;
+    }
+  }
+}
+
+.list {
+  position: fixed;
+  z-index: 20000;
+  box-sizing: border-box;
+  overflow: hidden auto;
+  border: 1px solid #000;
+  background: #fff;
+  color: #000;
+  line-height: $row;
+}
+
+.box {
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden auto;
+  min-width: 0;
+  padding: 1px;
+  border: 1px solid #7f9db9;
+  background: #fff;
+  color: #000;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: normal;
+  line-height: $row;
+  outline: none;
+
+  // Sans le clavier, la rangée choisie passe au gris.
+  &:not(:focus) .option[aria-selected='true'] {
+    background: var(--selection-inactive, var(--face));
+    color: #000;
+  }
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-height: $row;
+  padding: 0 2px;
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: var(--cursor-default);
+
+  &[aria-selected='true'] {
+    background: var(--selection, #316ac5);
+    color: var(--selection-text, #fff);
+  }
+
+  > img {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+
+  > i {
+    flex-shrink: 0;
+    width: 24px;
+    height: 10px;
+    border: 1px solid #000;
+    margin: 1px 0;
   }
 }

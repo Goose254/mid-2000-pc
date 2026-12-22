@@ -1,3 +1,5 @@
+@use '../../../styles/frame';
+
 .monitor {
   position: relative;
   flex-shrink: 0;
@@ -63,8 +65,8 @@
 }
 
 .window {
-  --title-height: 29px;
-  --title-face: var(--title-face-fixed);
+  @include frame.fixed;
+  @include frame.faces('-fixed');
 
   position: absolute;
   display: flex;
@@ -72,21 +74,21 @@
 }
 
 .inactive {
-  --frame-left: var(--frame-left-inactive);
-  --frame-right: var(--frame-right-inactive);
-  --frame-bottom-fixed: var(--frame-bottom-fixed-inactive);
-  --title-face-inactive: var(--title-face-fixed-inactive);
+  @include frame.faces('-fixed', '-inactive');
 }
 
 .body {
   position: relative;
   flex: 1;
-  padding: 1px 3px 3px 4px;
+  padding: 1px 3px 3px;
   background:
-    var(--frame-left) left / 4px 100% no-repeat,
-    var(--frame-right) right / 4px 100% no-repeat,
-    var(--frame-bottom-fixed) bottom / 100% 3px no-repeat,
+    var(--side-left) left / 3px 100% no-repeat,
+    var(--side-right) right / 3px 100% no-repeat,
     #fff;
+
+  &::after {
+    @include frame.bottom;
+  }
 }
 
 .message {

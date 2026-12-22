@@ -1,12 +1,17 @@
 @import './controls-art.css';
 
 /* Contrôles que le navigateur dessine lui-même : curseurs, compteurs, barres de
-   progression, ascenseurs et cadre de focus. `:where` garde une priorité nulle :
+   progression et cadre de focus. `:where` garde une priorité nulle :
    la feuille d'un composant l'emporte toujours. */
 
 :where(button, a, [role='tab'], [role='option'], [role='treeitem'], summary):focus-visible {
   outline: 1px dotted currentColor;
   outline-offset: -2px;
+}
+
+/* Un champ, une liste ou un panneau de Windows n'a jamais de cadre lumineux. */
+:where(input, textarea, select, [contenteditable], [tabindex]:not(button, a, [role='tab'], [role='option'], [role='treeitem'])):focus {
+  outline: none;
 }
 
 /* Curseur : rail en creux, repère à pointe. */
@@ -128,120 +133,4 @@ input[type='time']::-webkit-calendar-picker-indicator {
   --progress-blocks:
     repeating-linear-gradient(90deg, transparent 0 8px, #fff 8px 10px),
     linear-gradient(180deg, #b6ecb2, #4fd04a 45%, #2fb82b 60%, #9fe59b);
-}
-
-/* Ascenseurs des petites listes ; les grandes ont celui d'OverlayScrollbars. */
-#root ::-webkit-scrollbar {
-  width: 17px;
-  height: 17px;
-}
-
-#root ::-webkit-scrollbar-track {
-  background: linear-gradient(90deg, #eeede5 1px, #f3f1ec 1px, #fefefb 16px, #eeede5 16px);
-}
-
-#root ::-webkit-scrollbar-track:horizontal {
-  background: linear-gradient(180deg, #eeede5 1px, #f3f1ec 1px, #fefefb 16px, #eeede5 16px);
-}
-
-#root ::-webkit-scrollbar-corner {
-  background: var(--size-grip) right 1px bottom 1px no-repeat var(--face);
-}
-
-/* Le contour vient d'une image étirée par le milieu, la face d'un dégradé, avec
-   les quatre rainures au centre. */
-#root ::-webkit-scrollbar-thumb {
-  border-style: solid;
-  border-width: var(--scroll-slice-px);
-  border-image: var(--scroll-thumb) var(--scroll-slice) stretch;
-  background:
-    var(--scroll-grip-v) center / 7px 8px no-repeat padding-box,
-    linear-gradient(90deg, var(--scroll-face)) padding-box;
-}
-
-#root ::-webkit-scrollbar-thumb:horizontal {
-  background:
-    var(--scroll-grip-h) center / 8px 7px no-repeat padding-box,
-    linear-gradient(180deg, var(--scroll-face)) padding-box;
-}
-
-#root ::-webkit-scrollbar-thumb:hover {
-  --scroll-thumb: var(--scroll-thumb-hot);
-  --scroll-face: var(--scroll-face-hot);
-}
-
-#root ::-webkit-scrollbar-thumb:active {
-  --scroll-thumb: var(--scroll-thumb-down);
-  --scroll-face: var(--scroll-face-down);
-}
-
-#root ::-webkit-scrollbar-button:single-button {
-  display: block;
-  width: 17px;
-  height: 17px;
-  background: var(--scroll-down) center / 17px 17px no-repeat;
-}
-
-#root ::-webkit-scrollbar-button:single-button:vertical:decrement {
-  background-image: var(--scroll-up);
-}
-
-#root ::-webkit-scrollbar-button:single-button:vertical:decrement:hover {
-  background-image: var(--scroll-up-hot);
-}
-
-#root ::-webkit-scrollbar-button:single-button:vertical:decrement:active {
-  background-image: var(--scroll-up-down);
-}
-
-#root ::-webkit-scrollbar-button:single-button:vertical:decrement:disabled {
-  background-image: var(--scroll-up-off);
-}
-
-#root ::-webkit-scrollbar-button:single-button:vertical:increment {
-  background-image: var(--scroll-down);
-}
-
-#root ::-webkit-scrollbar-button:single-button:vertical:increment:hover {
-  background-image: var(--scroll-down-hot);
-}
-
-#root ::-webkit-scrollbar-button:single-button:vertical:increment:active {
-  background-image: var(--scroll-down-down);
-}
-
-#root ::-webkit-scrollbar-button:single-button:vertical:increment:disabled {
-  background-image: var(--scroll-down-off);
-}
-
-#root ::-webkit-scrollbar-button:single-button:horizontal:decrement {
-  background-image: var(--scroll-left);
-}
-
-#root ::-webkit-scrollbar-button:single-button:horizontal:decrement:hover {
-  background-image: var(--scroll-left-hot);
-}
-
-#root ::-webkit-scrollbar-button:single-button:horizontal:decrement:active {
-  background-image: var(--scroll-left-down);
-}
-
-#root ::-webkit-scrollbar-button:single-button:horizontal:decrement:disabled {
-  background-image: var(--scroll-left-off);
-}
-
-#root ::-webkit-scrollbar-button:single-button:horizontal:increment {
-  background-image: var(--scroll-right);
-}
-
-#root ::-webkit-scrollbar-button:single-button:horizontal:increment:hover {
-  background-image: var(--scroll-right-hot);
-}
-
-#root ::-webkit-scrollbar-button:single-button:horizontal:increment:active {
-  background-image: var(--scroll-right-down);
-}
-
-#root ::-webkit-scrollbar-button:single-button:horizontal:increment:disabled {
-  background-image: var(--scroll-right-off);
 }

@@ -41,28 +41,10 @@
     text-align: right;
   }
 
-  > img {
-    position: absolute;
-    left: 106px;
-    width: 16px;
-    height: 16px;
-    pointer-events: none;
-  }
-
-  > select {
+  > [data-select] {
     flex: 1;
     height: 22px;
     margin-left: 7px;
-    padding-left: 25px;
-  }
-
-  // Le surlignage ne couvre pas l'icône.
-  > select:focus-visible {
-    background:
-      var(--combo-arrow) right calc(var(--combo-inset) + 4px) center / 9px 6px no-repeat,
-      var(--combo-button) right var(--combo-inset) center / 17px calc(100% - 2 * var(--combo-inset)) no-repeat,
-      linear-gradient(var(--selection, #316ac5), var(--selection, #316ac5)) 23px 2px / calc(100% - 44px) calc(100% - 4px) no-repeat,
-      #fff;
   }
 }
 

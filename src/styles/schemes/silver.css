@@ -4,11 +4,17 @@
   --frame-left: linear-gradient(90deg, #66667e 0px 1px, #fbfcfd 1px 2px, #fbfcfd 2px 3px, #66667e 3px 4px);
   --frame-right: linear-gradient(90deg, #66667e 0px 1px, #fbfcfd 1px 2px, #fbfcfd 2px 3px, #66667e 3px 4px);
   --frame-bottom: linear-gradient(180deg, #66667e 0px 1px, #fbfcfd 1px 2px, #fbfcfd 2px 3px, #66667e 3px 4px);
-  --frame-bottom-fixed: linear-gradient(180deg, #66667e 0px 1px, #fbfcfd 1px 2px, #66667e 2px 3px);
   --frame-left-inactive: linear-gradient(90deg, #c9c9d7 0px 1px, #fdfffc 1px 2px, #fdfffc 2px 3px, #c9c9d7 3px 4px);
   --frame-right-inactive: linear-gradient(90deg, #c9c9d7 0px 1px, #fdfffc 1px 2px, #fdfffc 2px 3px, #c9c9d7 3px 4px);
   --frame-bottom-inactive: linear-gradient(180deg, #c9c9d7 0px 1px, #fdfffc 1px 2px, #fdfffc 2px 3px, #c9c9d7 3px 4px);
+  --frame-left-fixed: linear-gradient(90deg, #66667e 0px 1px, #fbfcfd 1px 2px, #66667e 2px 3px);
+  --frame-right-fixed: linear-gradient(90deg, #66667e 0px 1px, #fbfcfd 1px 2px, #66667e 2px 3px);
+  --frame-bottom-fixed: linear-gradient(180deg, #66667e 0px 1px, #fbfcfd 1px 2px, #66667e 2px 3px);
+  --frame-left-fixed-inactive: linear-gradient(90deg, #c9c9d7 0px 1px, #fdfffc 1px 2px, #c9c9d7 2px 3px);
+  --frame-right-fixed-inactive: linear-gradient(90deg, #c9c9d7 0px 1px, #fdfffc 1px 2px, #c9c9d7 2px 3px);
   --frame-bottom-fixed-inactive: linear-gradient(180deg, #c9c9d7 0px 1px, #fdfffc 1px 2px, #c9c9d7 2px 3px);
+  /* Filets emboîtés : ils se rejoignent en biais aux deux coins du bas. */
+  --frame-joint: polygon(0 0, 100% 0, 0 100%);
   --face: #e0dfe3;
   --face-light: #f3f4fa;
   --face-edge: #c9c8d0;
@@ -34,5 +40,6 @@
   --title-color-inactive: #a2a1a1;
   --taskbar-color: #404040;
   --taskbar-shadow: none;
-  --chrome-start-menu-background: url(../../assets/schemes/silver/start-menu-background.png);
+  --size-grip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M9 1h2v2H9zM5 5h2v2H5zM9 5h2v2H9zM1 9h2v2H1zM5 9h2v2H5zM9 9h2v2H9z' fill='%23fff'/%3E%3Cpath d='M8 0h2v2H8zM4 4h2v2H4zM8 4h2v2H8zM0 8h2v2H0zM4 8h2v2H4zM8 8h2v2H8z' fill='%23a5a5ad'/%3E%3C/svg%3E");
+  --start-actions: #1c1c28;
 }

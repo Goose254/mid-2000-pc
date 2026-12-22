@@ -40,7 +40,7 @@
   gap: 10px;
   margin-bottom: 11px;
 
-  select {
+  [data-select] {
     width: 75px;
   }
 
@@ -185,7 +185,7 @@
     min-width: 0;
   }
 
-  select {
+  [data-select] {
     flex: 1;
     min-width: 0;
   }

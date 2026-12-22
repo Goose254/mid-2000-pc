@@ -1,9 +1,13 @@
+@use '../../../styles/frame';
+
 $border-width: var(--frame-width, 4px);
 $corner-size: 6px;
 $resizer-height: 4px;
 
 // Style de la fenêtre
 .window {
+  @include frame.faces;
+
   outline: none;
   position: fixed;
   display: flex;
@@ -22,15 +26,18 @@ $resizer-height: 4px;
     }
   }
 
+  &.inactive {
+    @include frame.faces('', '-inactive');
+  }
+
   // Fenêtre de taille fixe : cadre et barre de titre plus fins d'un pixel.
   &.fixed {
-    --frame-width: 3px;
-    --title-height: 29px;
-    --title-label-shift: -1px;
-    --title-face: var(--title-face-fixed);
-    --title-face-inactive: var(--title-face-fixed-inactive);
-    --frame-bottom: var(--frame-bottom-fixed);
-    --frame-bottom-inactive: var(--frame-bottom-fixed-inactive);
+    @include frame.fixed;
+    @include frame.faces('-fixed');
+
+    &.inactive {
+      @include frame.faces('-fixed', '-inactive');
+    }
   }
 
   // Le contenu dessine lui-même la fenêtre ; ce qui l'entoure laisse passer la souris.
@@ -54,12 +61,6 @@ $resizer-height: 4px;
     .window-corner-resize {
       pointer-events: auto;
     }
-  }
-
-  &.inactive {
-    --frame-left: var(--frame-left-inactive);
-    --frame-right: var(--frame-right-inactive);
-    --frame-bottom: var(--frame-bottom-inactive);
   }
 
   // Animation states - fading for minimize/restore
@@ -102,7 +103,7 @@ $resizer-height: 4px;
   flex-shrink: 0;
   width: $border-width;
   height: 100%;
-  background: var(--frame-left) right / 4px 100% no-repeat;
+  background: var(--side-left);
   cursor: var(--cursor-ew-resize);
 }
 
@@ -111,35 +112,12 @@ $resizer-height: 4px;
   flex-shrink: 0;
   width: $border-width;
   height: 100%;
-  background: var(--frame-right) right / 4px 100% no-repeat;
+  background: var(--side-right);
   cursor: var(--cursor-ew-resize);
 }
 
 .window-bottom-border {
-  display: flex;
-  flex-shrink: 0;
-  width: 100%;
-  min-height: $border-width;
-  // Les filets des côtés descendent jusqu'en bas.
-  background: var(--frame-bottom);
-
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: calc(#{$border-width} - 2px);
-    width: 2px;
-    height: 2px;
-    background: var(--frame-left) left / 4px 100% no-repeat;
-    pointer-events: none;
-  }
-
-  &::after {
-    right: 0;
-    left: auto;
-    background: var(--frame-right) right / 4px 100% no-repeat;
-  }
+  @include frame.bottom;
 
   cursor: var(--cursor-ns-resize);
 }

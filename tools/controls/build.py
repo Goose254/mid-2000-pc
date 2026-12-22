@@ -211,12 +211,12 @@ def write(path, selector, values):
 
 
 write(STYLES / 'controls-art.css', ":where(:root),\n[data-color-scheme='blue']", {**variables(BLUE), **shared()})
-write(STYLES / 'schemes' / 'olive-art.css', "[data-color-scheme='olive']", variables(OLIVE))
 
 
-# --- Habillage argenté ------------------------------------------------------
-# Barres de titre, boutons et barre des tâches du modèle « Argent », dessinés
-# d'après des captures d'écran.
+# --- Habillage argenté et olive --------------------------------------------
+# Barres de titre, boutons, barre des tâches et menu Démarrer des modèles
+# « Argent » et « Vert olive », dessinés d'après des captures d'écran. Les deux
+# partagent les mêmes formes, seules les teintes changent.
 TITLE = ('#66667e #a8a7bf #ffffff #d7d8e2 #bcbccf #a8a7bf #a4a3be #acabc4 #afaec7 #b1b3c8 #b4b6c7 #b7b8c9 #b9bccc #bec0ce #bec0ce '
          '#c1c4d1 #c4c7d5 #cbcdd9 #d0d2dc #d6d7e0 #dcdee5 #e3e5eb #eaebf0 #f0f1f5 #f7f7f9 #fcfbfc #ffffff #e4e3e3 #bcbdcd #777792').split()
 TITLE_OFF = ('#babac5 #eceef5 #ffffff #eceef5 #e4e5ed #d7d7e3 #d7d7e3 #d9d9e5 #dbdde6 #dcdde8 #dee0e6 #dedfea #e3e6e8 #e4e5ed #e5e6ed '
@@ -236,6 +236,55 @@ TASKBAR = ('#7d7e99 #dadce8 #ffffff #dadce8 #b3b6c5 #9a99b1 #9a99b1 #9e9db6 #a2a
            '#bbbdcd #c4c5ca #c6cad0 #d0d0d5 #d7d7d7 #dbdbdc #dfdfe1 #e1e0e3 #e3e2e4 #e6e4e6 #e9e8e8 #ecebec #e8e9e6 #bfc4d4 #83829d').split()
 
 
+
+
+def ramp(start, end, count):
+    """Teintes intermédiaires, bouts compris."""
+    a, b = ([int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in (start, end))
+    return ['#' + ''.join(f'{round(x + (y - x) * i / max(count - 1, 1)):02x}' for x, y in zip(a, b)) for i in range(count)]
+
+
+def blend(colors, target, amount):
+    return [ramp(c, target, 101)[round(amount * 100)] for c in colors]
+
+
+START_SILVER = ('#0a760d #89cd70 #9edb7e #b2e98f #caebb2 #ebebee #d1ecbb #c8eaa9 #bfe6a0 #b2e090 #a4d884 #92cd74 #7fbf65 #74b45d #6bab56 '
+                '#67a953 #60a64e #5ca34a #54a245 #499b39 #3c9430 #2b9028 #248f28 #258e2a #279130 #2a983c #349d4e #39a75f #42b375 #1d641d').split()
+START_OLIVE = ('#4c6b2e #8ea665 #ced89c #dce4a8 #dce4a8 #d3dda0 #c4ce92 #b1c283 #a3b979 #97af6f #87a362 #789c59 #689050 #5b8640 #4f7a35 '
+               '#497932 #477730 #477730 #487831 #487831 #487831 #487831 #477730 #4b7b34 #4f813c #538545 #588e4c #5d9554 #609858 #3a5423').split()
+OLIVE_TITLE = ['#8f9872', '#dde2ce', '#dae3c7', '#c1cdac', '#a9b992', '#9faf85', *ramp('#a2b084', '#c6d2a5', 19), '#c0cea2', '#b9c59a', '#aeba8d', '#a6b083', '#9ca27e']
+OLIVE_BUTTON = ramp('#aab58c', '#8b9768', 19)
+
+METALS = dict(
+    silver=dict(
+        title=TITLE, title_off=TITLE_OFF, outline='#66667e', outline_off='#babac5', gleam='#fbfcfd', gleam_opacity=1,
+        button=BUTTON, button_hot=BUTTON_HOT, button_frame='#6b758f', close=CLOSE, close_hot=CLOSE_HOT, close_frame='#a63944',
+        glyph=('#252536', '#6e6d8f'), cross='#461e1a',
+        task=TASK, task_top='#a6a7b0', task_line='#9495a2', task_below='#8a8b98', task_shine='#ffffff',
+        task_down=['#a9aabb', '#b1b2c2', '#b7b8c7'] + ['#babbca'] * 16 + ['#bfc0ce', '#c5c6d3', '#cbccda'],
+        task_hot=['#ffffff'] * 5 + ['#fbfbfd', '#f7f7fa', '#f2f2f7', '#eceef4', '#e8e9f1', '#e4e5ee', '#e0e1eb', '#dddee9'] + ['#dcdde8'] * 9,
+        bar=TASKBAR, tray=TRAY, tray_edge=('#58596d', '#d7d8da'),
+        start=START_SILVER, start_edge='#066009', start_side=('#ade68d', '#86c962', '#2b851e', '#308722', '#8dd47a'), start_rim='#14501c',
+        menu=dict(frame=('#737383', '#a3a3ae', '#c0c0ca'), head=ramp('#aaa9bb', '#fefdff', 59), line=('#6d6d71',), column='#e8e7ee',
+                  rule='#bbbbbf', foot=ramp('#e5e7eb', '#aba9c1', 38)),
+    ),
+    olive=dict(
+        title=OLIVE_TITLE, title_off=blend(OLIVE_TITLE, '#e9ead8', .5), outline='#737b5c', outline_off='#b3b8a0', gleam='#e6ebd6', gleam_opacity=.6,
+        button=OLIVE_BUTTON, button_hot=blend(OLIVE_BUTTON, '#e4edc4', .4), button_frame='#f3fadc',
+        close=ramp('#dd6b56', '#c23f2c', 19), close_hot=ramp('#f08a74', '#d9553f', 19), close_frame='#f7efe0',
+        glyph=None, cross=None,
+        task=['#e6ecd0', '#dde3c1', *ramp('#dce5b9', '#c9d3a4', 20)], task_top='#8b956f', task_line='#8b956f', task_below='#7d865d', task_shine='#f3fadc',
+        task_down=['#6b7453', *ramp('#737a5a', '#9ea585', 21)], task_hot=['#f3f8e2', '#ebf0d3', *ramp('#eaf1cc', '#d8e2b5', 20)],
+        bar=['#9ba77a', '#d0dab7', '#c3cda8', '#a4b085', '#95a174', *ramp('#97a275', '#c6d2a5', 21), '#beca9d', '#abb78a', '#9ba77a', '#94a073'],
+        tray=['#d0bea2', '#f0edd5', '#ebe8c2', '#e9e3b5', *['#ebe2b3'] * 19, '#e9e3b3', '#e6e0b0', '#e3ddaf', '#d8d1a6', '#cdc69d', '#c4bd94', '#beb78e'],
+        tray_edge=('#7f8a5d', '#f7f5e6'),
+        start=START_OLIVE, start_edge='#33521c', start_side=('#c3d391', '#97b56d', '#3f6e2a', '#4a7a35', '#8fb872'), start_rim='#2b4417',
+        menu=dict(frame=('#727564', '#9b9d8f', '#b2b4a8'), head=ramp('#b9c692', '#cdd8b2', 59), line=('#928046', '#c27919', '#c3771d'), column='#f3f3e5',
+                  rule='#b7a78d', foot=ramp('#d1d9b9', '#afbc8a', 38)),
+    ),
+)
+
+
 def strip(colors, x, w, y=0):
     return ''.join(rect(x, y + i, w, 1, color) for i, color in enumerate(colors))
 
@@ -245,34 +294,54 @@ def rows_css(colors):
     return 'linear-gradient(180deg, ' + ', '.join(f'{c} {i}px {i + 1}px' for i, c in enumerate(colors)) + ')'
 
 
-def title_corner(colors, frame, side, h=30, square=False):
-    """Bout de barre de titre : coin arrondi et reflet blanc le long du bord."""
-    w = 8
+def title_corner(m, colors, frame, side, square=False):
+    """Bout de barre de titre : coin arrondi et reflet clair le long du bord."""
+    w, h = 8, len(colors)
     if square:
         body = strip(colors, 0, w)
     else:
         clip = f"<clipPath id='c'><path d='M0 {h}V7Q0 0 7 0h1v{h}z'/></clipPath>"
         body = (clip + f"<g clip-path='url(#c)'>{strip(colors, 0, w)}"
-                f"<path d='M1.500 {h}V8Q1.500 2.500 8 2.500' fill='none' stroke='#fbfcfd'/></g>"
+                f"<path d='M1.500 {h}V8Q1.500 2.500 8 2.500' fill='none' stroke='{m['gleam']}' opacity='{m['gleam_opacity']}'/></g>"
                 f"<path d='M.5 {h}V7Q.5 .5 8 .5' fill='none' stroke='{frame}'/>")
     if side == 'right':
         body = f"<g transform='matrix(-1 0 0 1 {w} 0)'>{body}</g>"
     return uri(w, h, body, False)
 
 
-def window_button(kind, state):
+# Croix de fermeture, relevée point par point : trait blanc, liseré sombre.
+CROSS = ['.oo.......oo.', '.xxo.....oxx.', '.xxxo...oxxx.', '..xxxo.oxxx..', '...xxxoxxx...', '....xxxxx....', '....oxxxo....',
+         '...oxxxxxo...', '..oxxx.xxxo..', '.oxxx...xxxo.', 'oxxx.....xxxo', '.xx.......xx.']
+
+
+def window_button(m, kind, state):
     red = kind == 'close'
-    colors = {'hover': CLOSE_HOT if red else BUTTON_HOT}.get(state, CLOSE if red else BUTTON)
+    colors = m[('close' if red else 'button') + ('_hot' if state == 'hover' else '')]
     if state == 'active':
         colors = [colors[-1 - i] if i else colors[-3] for i in range(len(colors))]
-    frame = '#a63944' if red else '#6b758f'
-    dark, mid = ('#461e1a', '#ffffff') if red else ('#252536', '#6e6d8f')
-    body = (f"<rect width='21' height='21' rx='2.500' fill='{frame}'/>" + strip(colors, 1, 19, 1)
-            + "".join(rect(x, y, 1, 1, frame) for x in (1, 19) for y in (1, 19)))
+    frame = m['close_frame' if red else 'button_frame']
+    # Coins arrondis : le premier point du bord est à demi transparent.
+    body = (rect(2, 0, 17, 21, frame) + rect(0, 2, 21, 17, frame) + strip(colors, 1, 19, 1)
+            + "".join(rect(x, y, 1, 1, frame) for x in (1, 19) for y in (1, 19))
+            + "".join(rect(x, y, 1, 1, frame, " opacity='.45'") for x, y in
+                      ((1, 0), (0, 1), (19, 0), (20, 1), (0, 19), (1, 20), (20, 19), (19, 20))))
+    # Lueur des bords : plus vive sur les côtés du haut.
+    body += ("<radialGradient id='g' cx='0' cy='0' r='.7'><stop stop-color='#fff' stop-opacity='.45'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient>"
+             + rect(2, 2, 17, 17, 'url(#g)') if m['glyph'] is None else '')
+    dark, mid = m['glyph'] or ('#ffffff', '#ffffff')
     if red:
-        cross = [''.join('x' if min(abs(x - y), abs(x + y - 10)) <= 1 else '.' for x in range(11)) for y in range(11)]
-        shade = [''.join('x' if abs(x - y) == 2 and x + y < 10 and x > y or (x + y == 8 and x < y) else '.' for x in range(11)) for y in range(11)]
-        body += pixels(cross, '#fff', 5, 5) + pixels(shade, dark, 5, 4)
+        body += pixels([row.replace('o', '.') for row in CROSS], '#fff', 4, 4)
+        if m['cross']:
+            body += pixels([row.replace('x', '.').replace('o', 'x') for row in CROSS], m['cross'], 4, 4)
+    elif m['glyph'] is None:
+        if kind == 'minimize':
+            body += rect(5, 13, 7, 3, '#fff')
+        elif kind == 'maximize':
+            body += pixels(['x' * 11] * 3 + ['x.........x'] * 7 + ['x' * 11], '#fff', 5, 5)
+        elif kind == 'restore':
+            body += pixels(['...xxxxxxxx', '...xxxxxxxx', '...x......x', 'xxxxxxxx..x', 'xxxxxxxx..x', 'x......x..x', 'x......xxxx', 'x......x...', 'x......x...', 'x......x...', 'xxxxxxxx...'], '#fff', 5, 5)
+        else:
+            body += "<path d='M7.500 8.500q0-3 3-3t3 3q0 1.500-1.500 2.500t-1.500 2.500' fill='none' stroke='#fff' stroke-width='2'/>" + rect(9, 15, 3, 2, '#fff')
     elif kind == 'minimize':
         body += rect(4, 13, 8, 4, '#fff') + rect(5, 13, 7, 3, dark) + rect(5, 14, 6, 2, mid)
     elif kind in ('maximize', 'restore'):
@@ -288,51 +357,106 @@ def window_button(kind, state):
     return uri(21, 21, body)
 
 
-def task_button(side, state):
+def task_button(m, side, pressed, hover):
     """Bouton de fenêtre de la barre des tâches (25 pixels de haut)."""
-    pressed = state.startswith('active')
-    face = TASK
-    if pressed:
-        face = ['#a9aabb', '#b1b2c2', '#b7b8c7'] + ['#babbca'] * 16 + ['#bfc0ce', '#c5c6d3', '#cbccda']
-    if state.endswith('hover'):
-        face = ['#ffffff'] * 5 + ['#fbfbfd', '#f7f7fa', '#f2f2f7', '#eceef4', '#e8e9f1', '#e4e5ee', '#e0e1eb', '#dddee9'] + ['#dcdde8'] * 9
-        if pressed:
-            face = ['#b5b6c6', '#bdbecd', '#c3c4d2'] + ['#c7c8d5'] * 19
-    line, below = '#9495a2', '#8a8b98'
+    face = m['task_down'] if pressed else m['task_hot'] if hover else m['task']
+    if pressed and hover:
+        face = blend(face, '#ffffff', .2)
+    line, below = m['task_line'], m['task_below']
     if side == 'center':
-        return uri(1, 25, rect(0, 0, 1, 1, '#a6a7b0') + strip(face, 0, 1, 1) + rect(0, 23, 1, 2, below))
+        return uri(1, 25, rect(0, 0, 1, 1, m['task_top']) + strip(face, 0, 1, 1) + rect(0, 23, 1, 2, below))
     w = 16 if side == 'left' else 7
-    body = rect(1, 0, w - 1, 1, '#a6a7b0') + strip(face, 1, w - 1, 1) + rect(1, 23, w - 1, 2, below) + rect(0, 1, 1, 23, line)
+    body = rect(1, 0, w - 1, 1, m['task_top']) + strip(face, 1, w - 1, 1) + rect(1, 23, w - 1, 2, below) + rect(0, 1, 1, 23, line)
     if not pressed and side == 'left':
-        body += rect(1, 2, 1, 20, '#ffffff')
+        body += rect(1, 2, 1, 20, m['task_shine'])
     if side == 'right':
         body = f"<g transform='matrix(-1 0 0 1 {w} 0)'>{body}</g>"
     return uri(w, 25, body)
 
 
-def silver_chrome():
+def start_button(m, side, state):
+    """Bouton Démarrer : verre poli, tranche sombre et arrondie à droite."""
+    rows = m['start']
+    if state == 'hover':
+        rows = blend(rows, '#ffffff', .16)
+    elif state == 'active':
+        rows = blend(rows, '#0c3408', .34)
+    if side == 'center':
+        return uri(1, 30, strip(rows, 0, 1))
+    if side == 'left':
+        return uri(8, 30, strip(rows, 0, 8) + rect(0, 0, 1, 30, '#c8c0c0', " opacity='.3'"))
+    tint = {'hover': ('#ffffff', .16), 'active': ('#0c3408', .34)}.get(state)
+    tones = m['start_side']
+    flank = [c for a, b in zip(tones, tones[1:]) for c in ramp(a, b, 9)[:-1]][:30]
+    # Largeur du bouton à chaque rangée, d'après les captures.
+    edge = [5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 7, 7, 7, 7, 6, 6, 5, 4, 3]
+    face = m['start']
+    body = ''
+    for y, w in enumerate(edge):
+        light = 3 if y > 8 else 4 if y == 8 else w
+        body += rect(0, y, w, 1, face[y])
+        if w > light and y < 29:
+            body += rect(light, y, w - light, 1, flank[y])
+        if 1 < y < 24:
+            body += rect(0, y, min(3, w), 1, '#ffffff', " opacity='.2'")
+        if y > 20 and y < 29:
+            body += rect(max(w - 4 - (y - 21) // 3, 0), y, 2, 1, '#b6f0a4', " opacity='.5'")
+        if 0 < y < 29:
+            body += rect(w - 1, y, 1, 1, m['start_rim'])
+        if w < 8 and 0 < y < 29:
+            body += rect(w, y, 1, 1, '#ffffff', " opacity='.8'")
+        if tint:
+            body += rect(0, y, w, 1, tint[0], f" opacity='{tint[1]}'")
+    return uri(8, 30, body, False)
+
+
+def start_menu(m):
+    """Fond du menu Démarrer : bandeau, deux colonnes, bandeau du bas."""
+    c = m['menu']
+    w, h = 380, 478
+    body = f"<clipPath id='c'><path d='M0 {h}V7Q0 0 7 0H373Q380 0 380 7V{h}z'/></clipPath><g clip-path='url(#c)'>"
+    body += rect(0, 0, w, h, c['frame'][0]) + rect(1, 1, w - 2, h - 2, c['frame'][1]) + rect(2, 2, w - 4, h - 4, c['frame'][2])
+    body += (gradient('t', [(0, c['head'][0]), (1, c['head'][-1])], vertical=True) + gradient('f', [(0, c['foot'][0]), (1, c['foot'][-1])], vertical=True))
+    body += "<path d='M3 65V8Q3 3 8 3H372Q377 3 377 8V65z' fill='url(#t)'/>"
+    body += strip(c['line'], 2, w - 4, 67 - len(c['line']))
+    body += rect(2, 67, 188, 370, '#fff') + rect(190, 67, 1, 370, c['rule']) + rect(191, 67, 187, 370, c['column'])
+    body += rect(2, 437, w - 4, 1, c['frame'][0]) + rect(3, 438, w - 6, 37, 'url(#f)') + '</g>'
+    # Cadre de la photo, avec son ombre.
+    body += ("<rect x='8.500' y='9.500' width='52' height='52' rx='3' fill='#000' opacity='.3'/>"
+             "<rect x='7' y='7' width='52' height='52' rx='3' fill='#fff'/>")
+    return uri(w, h, body, False)
+
+
+def metal_chrome(m):
     out = {}
-    for name, colors, frame in (('active', TITLE, '#66667e'), ('inactive', TITLE_OFF, '#babac5')):
+    for name, colors, frame in (('active', m['title'], m['outline']), ('inactive', m['title_off'], m['outline_off'])):
         flat = colors[:5] + colors[9:]
+        fixed = colors[:13] + colors[14:]
         suffix = '' if name == 'active' else '-inactive'
         out[f'title-face{suffix}'] = rows_css(colors)
-        out[f'title-face-fixed{suffix}'] = rows_css(colors[:13] + colors[14:])
+        out[f'title-face-fixed{suffix}'] = rows_css(fixed)
         for side in ('left', 'right'):
-            out[f'chrome-window-top-border-{name}-{side}'] = title_corner(colors, frame, side)
-            out[f'chrome-window-top-border-{name}-{side}-maximized'] = title_corner(flat, frame, side, 26, True)
+            out[f'chrome-window-top-border-{name}-{side}'] = title_corner(m, colors, frame, side)
+            out[f'chrome-window-top-border-{name}-{side}-fixed'] = title_corner(m, fixed, frame, side)
+            out[f'chrome-window-top-border-{name}-{side}-maximized'] = title_corner(m, flat, frame, side, True)
         out[f'chrome-window-top-border-{name}-center-maximized'] = uri(1, 26, strip(flat, 0, 1))
     for kind in ('help', 'minimize', 'maximize', 'restore', 'close'):
         for state in ('default', 'hover', 'active'):
-            out[f'chrome-active-{kind}-button-{state}'] = window_button(kind, state)
-        out[f'chrome-inactive-{kind}-button'] = window_button(kind, 'inactive')
+            out[f'chrome-active-{kind}-button-{state}'] = window_button(m, kind, state)
+        out[f'chrome-inactive-{kind}-button'] = window_button(m, kind, 'inactive')
     for press in ('active', 'inactive'):
         for state in ('default', 'hover'):
             for side in ('left', 'center', 'right'):
-                out[f'chrome-taskbar-button-{press}-{state}-{side}'] = task_button(side, f'{press}-{state}' if press == 'active' else f'plain-{state}')
-    out['chrome-taskbar-gradient'] = uri(1, 30, strip(TASKBAR, 0, 1))
-    out['chrome-taskbar-tools-background-center'] = uri(1, 30, strip(TRAY, 0, 1))
-    out['chrome-taskbar-tools-background-left'] = uri(5, 30, rect(0, 0, 1, 30, '#58596d') + rect(1, 0, 1, 30, '#d7d8da') + strip(TRAY, 2, 3))
+                out[f'chrome-taskbar-button-{press}-{state}-{side}'] = task_button(m, side, press == 'active', state == 'hover')
+    for state in ('default', 'hover', 'active'):
+        for side in ('left', 'center', 'right'):
+            out[f'chrome-start-button-{state}-background-{side}'] = start_button(m, side, state)
+    out['chrome-start-menu-background'] = start_menu(m)
+    out['chrome-taskbar-gradient'] = uri(1, 30, strip(m['bar'], 0, 1))
+    out['chrome-taskbar-tools-background-center'] = uri(1, 30, strip(m['tray'], 0, 1))
+    out['chrome-taskbar-tools-background-left'] = uri(5, 30, rect(0, 0, 1, 30, m['tray_edge'][0]) + rect(1, 0, 1, 30, m['tray_edge'][1]) + strip(m['tray'], 2, 3))
     return out
 
 
-write(STYLES / 'schemes' / 'silver-art.css', "[data-color-scheme='silver']", {**variables(SILVER), **silver_chrome()})
+for name, controls in (('olive', OLIVE), ('silver', SILVER)):
+    write(STYLES / 'schemes' / f'{name}-art.css', f"[data-color-scheme='{name}']", {**variables(controls), **metal_chrome(METALS[name])})
