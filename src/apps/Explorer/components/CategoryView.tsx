@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import styles from './categories.module.scss';
 
 import { AppletAction, APPLETS, appletName, CATEGORIES, categoryName, getCategory } from '../controlPanel';
-import { ControlPanelIcon } from '../model';
 import { useExplorer } from '../useExplorer';
 
 /** Affichage par catégories du Panneau de configuration : l'accueil, ou l'une des catégories. */
@@ -21,11 +20,11 @@ export const CategoryView: React.FC = () => {
   if (category) {
     return (
       <div className={styles.view}>
-        <h2 className={styles.title}>
+        <h2 className={styles.name}>
           <img src={category.icon} alt="" />
           {categoryName(category.id)}
         </h2>
-        <h3>{t('controlPanel.pickTask')}</h3>
+        <h3 className={styles.title}>{t('controlPanel.pickTask')}</h3>
         <ul className={styles.tasks}>
           {category.tasks?.map((task) => (
             <li key={task.id}>
@@ -35,7 +34,7 @@ export const CategoryView: React.FC = () => {
             </li>
           ))}
         </ul>
-        <h3>{t('controlPanel.pickIcon')}</h3>
+        <h3 className={styles.title}>{t('controlPanel.pickIcon')}</h3>
         <div className={styles.applets}>
           {APPLETS.filter(({ id }) => category.applets?.includes(id)).map((applet) => (
             <button key={applet.id} type="button" onClick={run(applet.action)}>
@@ -50,10 +49,7 @@ export const CategoryView: React.FC = () => {
 
   return (
     <div className={styles.view}>
-      <h2 className={styles.title}>
-        <img src={ControlPanelIcon} alt="" />
-        {t('controlPanel.pickCategory')}
-      </h2>
+      <h2 className={styles.title}>{t('controlPanel.pickCategory')}</h2>
       <div className={styles.categories} aria-label={tCommon('apps.controlPanel')}>
         {CATEGORIES.map((entry) => (
           <button

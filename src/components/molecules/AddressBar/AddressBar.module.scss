@@ -3,7 +3,8 @@
   z-index: 1;
 
   > div {
-    min-height: 26px;
+    min-height: 22px;
+    border-bottom: 0;
   }
 }
 
@@ -11,34 +12,34 @@
   display: flex;
   align-items: center;
   width: 100%;
-  padding: 0 8px;
+  padding: 0 6px 0 5px;
   box-sizing: border-box;
 }
 
 .label {
-  color: #4f4a3f;
+  color: #7f7c73;
   min-width: 45px;
 }
 
 .fieldRow {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex: 1;
   min-width: 0;
-  height: 24px;
+  height: 22px;
 }
 
 .shell {
   position: relative;
   flex: 1;
   min-width: 0;
-  height: 24px;
+  height: 22px;
 }
 
 .icon {
   position: absolute;
-  left: 6px;
+  left: 4px;
   top: 50%;
   width: 16px;
   height: 16px;
@@ -52,9 +53,9 @@
 }
 
 .field {
-  padding-left: 27px !important;
-  min-height: 21px !important;
-  height: 24px;
+  padding: 0 20px 0 21px !important;
+  min-height: 22px !important;
+  height: 22px;
 }
 
 .goButton {
@@ -62,7 +63,7 @@
   align-items: center;
   gap: 4px;
   height: 22px;
-  padding: 0 6px 0 3px;
+  padding: 0 7px 0 1px;
   border: 1px solid transparent;
   border-radius: 3px;
   background: none;
@@ -70,8 +71,8 @@
   font: inherit;
 
   img {
-    width: 18px;
-    height: 18px;
+    width: 19px;
+    height: 19px;
   }
 
   &:hover {

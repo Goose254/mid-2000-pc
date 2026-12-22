@@ -20,28 +20,50 @@
   display: flex;
   flex: 1 1 auto;
   min-height: 0;
-  border-top: 1px solid #d6d3c6;
 }
 
 /* --------------------------------------------------------------------------
    Barres de menus / outils
    -------------------------------------------------------------------------- */
-.menuToolbar,
-.navToolbar {
-  align-items: stretch;
+.menuToolbar > div {
+  min-height: 22px;
+  align-items: center;
+  padding-left: 1px;
+
+  > button {
+    padding: 0 8px 1px;
+  }
+}
+
+.navToolbar > div {
+  padding-left: 3px;
+}
+
+.separator {
+  margin: 2px -1px 1px 1px !important;
+}
+
+.folders {
+  margin-left: -3px;
 }
 
 .windowsBrand {
   margin-left: auto;
-  align-self: center;
+  align-self: stretch;
   border-left: 1px solid #aca899;
   padding-left: 2px;
 }
 
 .historyArrow {
-  min-width: 13px;
+  min-width: 14px;
   padding: 0;
-  margin-left: -4px;
+  margin-left: -3px;
+  margin-right: 2px;
+}
+
+.splitButton + .splitButton .historyArrow {
+  margin-left: 1px;
+  margin-right: -1px;
 }
 
 .splitButton {
@@ -64,7 +86,7 @@
    -------------------------------------------------------------------------- */
 .taskScroll,
 .treePane {
-  width: 200px;
+  width: 210px;
   flex-shrink: 0;
   box-sizing: border-box;
 }
@@ -80,41 +102,39 @@
   width: 100%;
   min-height: 100%;
   box-sizing: border-box;
-  background: linear-gradient(180deg, var(--explorer-pane-top, #7a99dd) 0%, var(--explorer-pane-bottom, #637fd2) 100%);
-  padding: 10px 8px;
+  background: linear-gradient(180deg, var(--explorer-pane-top, #7ba2e7) 0%, var(--explorer-pane-bottom, #6375d6) 100%);
+  padding: 11px 12px 1px 13px;
 }
 
 .taskSection {
-  border: 1px solid #ffffff;
+  position: relative;
+  border: solid #fff;
+  border-width: 0 1px 1px;
   border-radius: 4px 4px 0 0;
-  background: linear-gradient(180deg, var(--explorer-group, #d2dff6) 0%, var(--explorer-group-end, #c4d3f0) 100%);
-  margin-bottom: 12px;
-  overflow: hidden;
+  background: var(--explorer-group, #d6dff7);
+  margin-bottom: 15px;
 }
 
 .taskSectionHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 23px;
-  padding: 0 8px;
-  width: 100%;
+  height: 25px;
+  // Le titre recouvre la bordure blanche de la section.
+  width: calc(100% + 2px);
+  margin: 0 -1px;
+  padding: 2px 5px 0 12px;
   border: 0;
-  border-bottom: 1px solid rgba(133, 157, 206, 0.8);
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(227, 237, 255, 0) 100%);
-  color: var(--explorer-link, #0b3f96);
-  font-weight: 700;
-  font-size: 11px;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(90deg, var(--explorer-header, #fff) 46%, var(--explorer-group-end, #c6d3f7) 100%);
+  color: var(--explorer-link, #215dc6);
+  font: bold 11px var(--font-ui);
   text-align: left;
   cursor: var(--cursor-pointer);
   user-select: none;
 
   &:hover {
     color: var(--explorer-link-hover, #428eff);
-
-    .collapseButton {
-      border-color: currentColor;
-    }
   }
 
   &:focus-visible {
@@ -123,65 +143,91 @@
   }
 }
 
-/* Tâches propres à l'emplacement (Poste de travail, Mes images…) : titre blanc sur fond foncé. */
-.primary .taskSectionHeader {
-  background: linear-gradient(90deg, var(--explorer-primary, #1a4fb8) 0%, var(--explorer-primary-end, #3a72dc) 100%);
-  color: #fff;
+.collapseButton {
+  flex-shrink: 0;
+  width: 21px;
+  height: 22px;
+  margin-top: -2px;
+  background: url('../../../assets/icons/pane-chevron.svg') center / 21px 22px no-repeat;
+}
 
-  &:hover {
-    color: var(--explorer-primary-hover, #b9d3ff);
+/* Le chevron pointe vers le haut quand la section est ouverte, vers le bas repliée. */
+.collapsed {
+  background-image: url('../../../assets/icons/pane-chevron-down.svg');
+}
+
+/* Tâches propres à l'emplacement (Panneau de configuration, Mes images…) : titre blanc sur fond foncé. */
+.primary {
+  background: var(--explorer-primary-group, #eff3ff);
+
+  .taskSectionHeader {
+    background: linear-gradient(90deg, var(--explorer-primary, #0049b5) 0%, var(--explorer-primary-end, #295dce) 100%);
+    color: #fff;
+
+    &:hover {
+      color: var(--explorer-primary-hover, #b9d3ff);
+    }
   }
 
   .collapseButton {
-    border-color: rgba(255, 255, 255, 0.6);
-    background: rgba(255, 255, 255, 0.18);
-    box-shadow: none;
+    background-image: url('../../../assets/icons/pane-chevron-primary.svg');
+  }
+
+  .collapsed {
+    background-image: url('../../../assets/icons/pane-chevron-primary-down.svg');
+  }
+
+  .taskList {
+    padding-top: 7px;
+    padding-bottom: 8px;
   }
 }
 
-.collapseButton {
-  position: relative;
-  flex-shrink: 0;
-  box-sizing: border-box;
-  width: 18px;
-  height: 18px;
-  border: 1px solid #b7c6e6;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 1px rgba(20, 40, 90, 0.25);
+/* Une grande icône dépasse du titre, à gauche. */
+.withPicture {
+  margin-top: 19px;
+
+  &:first-child {
+    margin-top: 7px;
+  }
+
+  .taskSectionHeader {
+    padding-left: 32px;
+  }
 }
 
-/* Double chevron : vers le haut quand la section est ouverte, vers le bas repliée. */
-.collapseButton::before {
-  content: '';
+.sectionPicture {
   position: absolute;
-  inset: 0;
-  background: currentColor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.500 7.500L8 4l3.500 3.500M4.500 11.500L8 8l3.500 3.500' fill='none' stroke='%23000' stroke-width='1.500'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
-}
-
-.collapsed::before {
-  transform: rotate(180deg);
+  top: -7px;
+  left: -2px;
+  width: 32px;
+  height: 32px;
+  pointer-events: none;
 }
 
 .taskList {
   list-style: none;
-  margin: 7px 0 9px;
-  padding: 0 8px;
+  margin: 0;
+  padding: 8px 4px 8px 12px;
 }
 
 .taskButton {
   display: flex;
   align-items: flex-start;
-  gap: 7px;
-  width: 100%;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 20px;
   border: none;
   background: transparent;
-  color: var(--explorer-link, #003ea8);
+  color: var(--explorer-link, #215dc6);
   text-align: left;
-  line-height: 1.2;
-  padding: 3px 0;
+  line-height: 13px;
+  padding: 0;
   cursor: var(--cursor-default);
+
+  span {
+    padding: 2px 0 5px;
+  }
 
   &:not(:disabled) {
     cursor: var(--cursor-pointer);
@@ -214,19 +260,23 @@
 }
 
 .detailsBlock {
-  padding: 8px 10px 10px;
+  padding: 10px 12px 10px;
+  line-height: 13px;
 }
 
 .detailsTitle {
-  color: #0d1528;
+  color: #000;
   font-weight: bold;
-  margin-bottom: 3px;
   word-break: break-word;
 }
 
 .detailsText {
-  color: #1a1a1a;
-  line-height: 1.45;
+  color: #000;
+
+  // La date et la taille sont détachées du type.
+  & + & {
+    margin-top: 13px;
+  }
 }
 
 /* --------------------------------------------------------------------------

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -2.5 49 49">
+<defs>
+<linearGradient id="pt" x1=".3" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#7b78d8"/><stop offset=".6" stop-color="#b3b2f4"/><stop offset="1" stop-color="#dedeff"/></linearGradient>
+<linearGradient id="pe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c3c4fb"/><stop offset=".4" stop-color="#8e8fe4"/><stop offset="1" stop-color="#4c4db0"/></linearGradient>
+<linearGradient id="pq" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#0c63c4"/><stop offset="1" stop-color="#62c0fa"/></linearGradient></defs>
+<ellipse cx="26" cy="27.500" rx="20.500" ry="15.500" opacity=".35"/>
+<path d="M4.500 21v5c1 8 10 14 20.500 14s20-7 20.500-15v-5z" fill="url(#pe)" stroke="#3b3c8c" stroke-width=".7"/>
+<path d="M26.500 20l.8-17C38 3.200 45.500 11 45.500 20c0 9-9.500 15.500-20.500 15.500S4.500 29.500 4.500 20z" fill="url(#pt)" stroke="#4b4ba8" stroke-width=".7"/>
+<path d="M.5 17c0-9 9-15.700 23-15.700L22 17v3H.7z" fill="#0a4c9e" stroke="#06356f" stroke-width=".6"/>
+<path d="M.5 16.500C.5 7.500 9.500 1.300 23.500 1.300L21.500 16.500z" fill="url(#pq)" stroke="#0a4b9c" stroke-width=".7"/>
+</svg>

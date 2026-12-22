@@ -13,8 +13,6 @@ import { useFolderOptionsStore } from '@/common/stores/folderOptionsStore';
 import { useAppsStore } from '@/common/stores/appsStore';
 import HelpIcon from '@/assets/windows-icons/shell32.dll_14_263-10.png';
 import WindowsUpdateIcon from '@/assets/windows-icons/shell32.dll_14_47-8.png';
-import AddRemoveIcon from '@/assets/windows-icons/appwiz.cpl_14_1503.png';
-import ChangeSettingsIcon from '@/assets/windows-icons/desk.cpl_14_40-6.png';
 import PictureTaskIcon from '@/assets/icons/image-file.svg';
 import CopyIcon from '@/assets/icons/task-copy.svg';
 import MoveIcon from '@/assets/icons/task-move.svg';
@@ -24,12 +22,16 @@ import PublishIcon from '@/assets/program-icons/icwconn1.exe_14_200-8.png';
 import DeleteIcon from '@/assets/program-icons/WMM2RES.dll_14_424.png';
 import PrinterIcon from '@/assets/windows-icons/shell32.dll_14_138-9.png';
 import MediaPlayerIcon from '@/assets/program-icons/wmplayer.exe_14_IDR_MAINFRAME-8.png';
-import SystemInfoIcon from '@/assets/program-icons/msinfo32.exe_14_128-7.png';
+import ChecklistIcon from '@/assets/icons/task-checklist.svg';
+import DocumentsIcon from '@/assets/icons/task-documents.svg';
+import NetworkIcon from '@/assets/icons/task-network.svg';
+import SoftwareIcon from '@/assets/icons/task-software.svg';
 
 import {
   COMPUTER,
   CONTROL_PANEL,
   ControlPanelIcon,
+  FolderIcon,
   folderLocation,
   folderTypeLabel,
   formatDateTime,
@@ -39,9 +41,9 @@ import {
   Location,
   locationIcon,
   locationTitle,
-  MyDocumentsIcon,
   NETWORK_PLACES,
-  NetworkPlacesIcon,
+  MUSIC_ICONS,
+  PICS_ICONS,
   RecycleIcon,
   sameLocation,
   SharedFolderIcon,
@@ -58,10 +60,15 @@ interface Task {
 }
 
 /** Section repliable du volet des tâches ; `isPrimary` : celle qui est propre à l'emplacement, au titre foncé. */
-const Section: React.FC<{ title: string; isPrimary?: boolean; children: React.ReactNode }> = ({ title, isPrimary, children }) => {
+const Section: React.FC<{ title: string; isPrimary?: boolean; picture?: string; children: React.ReactNode }> = ({
+  title,
+  isPrimary,
+  picture,
+  children,
+}) => {
   const [isOpen, setIsOpen] = useState(true);
   return (
-    <section className={`${styles.taskSection} ${isPrimary ? styles.primary : ''}`}>
+    <section className={`${styles.taskSection} ${isPrimary ? styles.primary : ''} ${picture ? styles.withPicture : ''}`}>
       <button
         type="button"
         className={styles.taskSectionHeader}
@@ -71,6 +78,7 @@ const Section: React.FC<{ title: string; isPrimary?: boolean; children: React.Re
         <span>{title}</span>
         <span className={`${styles.collapseButton} ${isOpen ? '' : styles.collapsed}`} />
       </button>
+      {picture && <img src={picture} alt="" className={styles.sectionPicture} />}
       {isOpen && children}
     </section>
   );
@@ -105,11 +113,12 @@ export const TaskPane: React.FC = () => {
   const single = selectedItems.length === 1 ? selectedItems[0] : null;
   const isMultiple = selectedItems.length > 1;
 
-  const tasks = (): { title: string; list: Task[] } => {
+  const tasks = (): { title: string; list: Task[]; picture?: string } => {
     if (location.kind === 'control') {
       const { options } = explorer;
       return {
         title: tCommon('apps.controlPanel'),
+        picture: ControlPanelIcon,
         list: [
           {
             label: t(options.classicControlPanel ? 'controlPanel.toCategories' : 'controlPanel.toClassic'),
@@ -124,7 +133,7 @@ export const TaskPane: React.FC = () => {
     }
     if (location.kind === 'system') {
       const commands = [...systemTasks(location.place), ...(single?.commands ?? [])];
-      return { title: t(`system.${location.place}.tasks`), list: commands };
+      return { title: t(`system.${location.place}.tasks`), list: commands, picture: locationIcon(location, 32) };
     }
     if (location.kind === 'trash') {
       const restore: Task = isMultiple
@@ -135,6 +144,7 @@ export const TaskPane: React.FC = () => {
       const isEmpty = explorer.trashCount === 0;
       return {
         title: tTrash('tasksTitle'),
+        picture: RecycleIcon,
         list: [
           { label: tTrash('empty'), icon: RecycleIcon, onClick: isEmpty ? undefined : explorer.emptyTrash },
           { ...restore, onClick: isEmpty ? undefined : restore.onClick },
@@ -145,9 +155,9 @@ export const TaskPane: React.FC = () => {
       return {
         title: t('task.system'),
         list: [
-          { label: t('task.systemInfo'), icon: SystemInfoIcon, onClick: launcher('sysdm.cpl') },
-          { label: t('task.addRemove'), icon: AddRemoveIcon, onClick: launcher('appwiz.cpl') },
-          { label: t('task.changeSetting'), icon: ChangeSettingsIcon, onClick: () => navigate(CONTROL_PANEL) },
+          { label: t('task.systemInfo'), icon: ChecklistIcon, onClick: launcher('sysdm.cpl') },
+          { label: t('task.addRemove'), icon: SoftwareIcon, onClick: launcher('appwiz.cpl') },
+          { label: t('task.changeSetting'), icon: ControlPanelIcon, onClick: () => navigate(CONTROL_PANEL) },
         ],
       };
     }
@@ -188,7 +198,7 @@ export const TaskPane: React.FC = () => {
   };
 
   /** Images et musique ont leur propre section, avant celle des fichiers. */
-  const mediaTasks = (): { title: string; list: Task[] } | null => {
+  const mediaTasks = (): { title: string; list: Task[]; picture: string } | null => {
     if (location.kind !== 'folder') return null;
     const isPictures = isPictureFolder(location.path);
     if (!isPictures && !isMusicFolder(location.path)) return null;
@@ -201,6 +211,7 @@ export const TaskPane: React.FC = () => {
       const slideshow = () => void launchApp('shimgvw.dll', { path: paths[0], slideshow: true } satisfies PictureViewerLaunchArgs);
       return {
         title: t('task.pictures'),
+        picture: PICS_ICONS[32],
         list: [
           { label: t('task.slideshow'), icon: PictureTaskIcon, onClick: hasMedia ? slideshow : undefined },
           { label: t('task.orderPrints'), icon: PublishIcon },
@@ -211,6 +222,7 @@ export const TaskPane: React.FC = () => {
     const playAll = () => void launchApp('wmplayer.exe', { paths } satisfies MediaPlayerLaunchArgs);
     return {
       title: t('task.music'),
+      picture: MUSIC_ICONS[32],
       list: [
         { label: t(selected.length > 0 ? 'task.playSelection' : 'task.playAll'), icon: MediaPlayerIcon, onClick: hasMedia ? playAll : undefined },
         { label: t('task.buyMusic'), icon: PublishIcon },
@@ -224,32 +236,35 @@ export const TaskPane: React.FC = () => {
   const addPlace = (place: Location | null) => {
     if (place && ![...places, location].some((known) => sameLocation(known, place))) places.push(place);
   };
-  addPlace(explorer.parent);
-  addPlace(folderLocation(SPECIAL_PATHS.desktop));
+  const network: Task = { label: t('task.network'), icon: NetworkIcon, onClick: () => navigate(NETWORK_PLACES) };
+  if (location.kind !== 'computer') {
+    addPlace(explorer.parent);
+    addPlace(folderLocation(SPECIAL_PATHS.desktop));
+  }
   addPlace(folderLocation(SPECIAL_PATHS.myDocuments));
   addPlace(folderLocation(SPECIAL_PATHS.sharedDocuments));
   addPlace(COMPUTER);
   const otherPlaces: Task[] = places.map((place) => ({
     label: locationTitle(place),
-    icon: place.kind === 'folder' && place.path === SPECIAL_PATHS.myDocuments ? MyDocumentsIcon : locationIcon(place),
+    icon: place.kind === 'folder' && place.path === SPECIAL_PATHS.myDocuments ? DocumentsIcon : location.kind === 'computer' && place.kind === 'folder' ? FolderIcon : locationIcon(place),
     onClick: () => navigate(place),
   }));
   if (location.kind === 'computer') {
+    otherPlaces.unshift(network);
     otherPlaces.push({ label: tCommon('apps.controlPanel'), icon: ControlPanelIcon, onClick: () => navigate(CONTROL_PANEL) });
-  }
-  if (!sameLocation(location, NETWORK_PLACES)) {
-    otherPlaces.push({ label: t('task.network'), icon: NetworkPlacesIcon, onClick: () => navigate(NETWORK_PLACES) });
+  } else if (!sameLocation(location, NETWORK_PLACES)) {
+    otherPlaces.push(network);
   }
 
-  const { title, list } = tasks();
+  const { title, list, picture } = tasks();
   return (
     <div className={styles.taskPane}>
       {media && (
-        <Section title={media.title} isPrimary>
+        <Section title={media.title} picture={media.picture} isPrimary>
           <TaskList tasks={media.list} />
         </Section>
       )}
-      {list.length > 0 && <Section title={title} isPrimary={location.kind !== 'folder' && location.kind !== 'control'}>
+      {list.length > 0 && <Section title={title} picture={picture} isPrimary={picture !== undefined}>
         <TaskList tasks={list} />
       </Section>}
       {location.kind === 'control' ? (

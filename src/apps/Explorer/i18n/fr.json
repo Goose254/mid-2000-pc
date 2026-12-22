@@ -114,8 +114,7 @@
         "D": "Lecteur CD (D:)",
         "localDisk": "Disque local",
         "floppy": "Disquette 3½ pouces",
-        "cd": "Lecteur CD",
-        "space": "{{free}} libres sur {{total}}"
+        "cd": "Lecteur CD"
     },
     "type": {
         "system": "Dossier système",
@@ -517,5 +516,6 @@
             "tasks": "Outils d'administration"
         },
         "shortcutType": "Raccourci"
-    }
+    },
+    "userDocuments": "Documents de {{name}}"
 }

@@ -5,16 +5,20 @@ import { useOverlaysStore } from '@/common/stores/overlaysStore';
 import type { AddRemoveLaunchArgs } from '@/apps/AddRemovePrograms/main';
 import type { DisplayLaunchArgs } from '@/apps/DisplayProperties/main';
 
-import AddRemoveIcon from '@/assets/windows-icons/appwiz.cpl_14_1503.png';
+import AddRemoveIcon from '@/assets/icons/category-add-remove.svg';
 import DisplayIcon from '@/assets/windows-icons/desk.cpl_14_40-6.png';
 import SystemIcon from '@/assets/windows-icons/mycomputer-48.png';
 import UsersIcon from '@/assets/windows-icons/nusrmgr.cpl_14_200-6.png';
 import InternetIcon from '@/assets/program-icons/IEXPLORE.EXE_14_32528-6.png';
-import AccessibilityIcon from '@/assets/icons/accessibility.svg';
+import AccessibilityIcon from '@/assets/icons/category-accessibility.svg';
+import AppearanceIcon from '@/assets/icons/category-appearance.svg';
+import HardwareIcon from '@/assets/icons/category-printers.svg';
+import NetworkIcon from '@/assets/icons/category-network.svg';
+import PerformanceIcon from '@/assets/icons/category-performance.svg';
+import RegionalIcon from '@/assets/icons/category-regional.svg';
+import SoundsIcon from '@/assets/icons/category-sounds.svg';
 import ClockIcon from '@/assets/icons/clock.svg';
 import FolderOptionsIcon from '@/assets/icons/folder-options.svg';
-import NetworkIcon from '@/assets/icons/network.svg';
-import PerformanceIcon from '@/assets/icons/performance.svg';
 import PrinterIcon from '@/assets/icons/printer.svg';
 import RegionIcon from '@/assets/icons/region.svg';
 import SecurityIcon from '@/assets/icons/security.svg';
@@ -89,11 +93,11 @@ export interface Category {
 
 const display = (tab: DisplayLaunchArgs['tab']) => launch('desk.cpl', { tab } satisfies DisplayLaunchArgs);
 
-/** Les catégories dans l'ordre de XP, colonne par colonne. */
+/** Les catégories dans l'ordre de XP, ligne par ligne. */
 export const CATEGORIES: Category[] = [
   {
     id: 'appearance',
-    icon: DisplayIcon,
+    icon: AppearanceIcon,
     tasks: [
       { id: 'theme', action: display('themes') },
       { id: 'background', action: display('desktop') },
@@ -104,7 +108,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     id: 'printers',
-    icon: PrinterIcon,
+    icon: HardwareIcon,
     tasks: [
       { id: 'viewPrinters', action: openPlace('printers') },
       { id: 'addPrinter', action: launch('prnwiz.exe') },
@@ -125,7 +129,7 @@ export const CATEGORIES: Category[] = [
   { id: 'addRemove', icon: AddRemoveIcon, opens: launch('appwiz.cpl', { pane: 'remove' } satisfies AddRemoveLaunchArgs) },
   {
     id: 'regional',
-    icon: RegionIcon,
+    icon: RegionalIcon,
     tasks: [
       { id: 'dateTime', action: launch('timedate.cpl') },
       { id: 'formats', action: launch('intl.cpl') },
@@ -134,7 +138,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     id: 'sounds',
-    icon: SoundIcon,
+    icon: SoundsIcon,
     tasks: [
       { id: 'volume', action: launch('mmsys.cpl') },
       { id: 'soundScheme', action: launch('mmsys.cpl') },

@@ -431,7 +431,7 @@ export const locationIcon = (loc: Location, size: IconSize = 16): string => pick
 export const parentLocation = (loc: Location): Location | null => {
   switch (loc.kind) {
     case 'computer':
-      return null;
+      return folderLocation(SPECIAL_PATHS.desktop);
     case 'search':
       return null;
     case 'trash':

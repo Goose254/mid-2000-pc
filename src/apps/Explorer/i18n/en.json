@@ -114,8 +114,7 @@
         "D": "CD Drive (D:)",
         "localDisk": "Local Disk",
         "floppy": "3½-Inch Floppy Disk",
-        "cd": "CD Drive",
-        "space": "{{free}} free of {{total}}"
+        "cd": "CD Drive"
     },
     "type": {
         "system": "System Folder",
@@ -517,5 +516,6 @@
             "tasks": "Administrative Tools"
         },
         "shortcutType": "Shortcut"
-    }
+    },
+    "userDocuments": "{{name}}'s Documents"
 }

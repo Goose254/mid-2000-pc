@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -2.5 49 49">
+<defs><linearGradient id="ap" x1="0" y1="0" x2="1" y2=".7"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#dcdcec"/><stop offset="1" stop-color="#8c8db4"/></linearGradient></defs>
+<ellipse cx="16.8" cy="38.3" rx="14" ry="7.6" opacity=".35"/>
+<ellipse cx="16" cy="37" rx="14" ry="7.6" fill="url(#ap)" stroke="#7577a0" stroke-width=".6"/>
+<path d="M18 29l10-3 2 12q-6 4-11 2z" fill="url(#ap)" stroke="#8a8bb2" stroke-width=".5"/><defs><linearGradient id="af" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e9f6"/><stop offset="1" stop-color="#8f90b8"/></linearGradient>
+<linearGradient id="ae" x1=".3" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#c4f2ff"/><stop offset="1" stop-color="#3fb4f8"/></linearGradient></defs>
+<path d="M1 3.500L28.500-.5l1.500 27L8 33z" fill="url(#af)" stroke="#5c5d85" stroke-width=".7" stroke-linejoin="round"/>
+<path d="M3.500 5.500L26.500 2l1.200 22.500L9.500 30z" fill="url(#ae)" stroke="#6f7299" stroke-width=".5"/>
+<defs><linearGradient id="pal" x1=".2" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#eeeef4"/><stop offset="1" stop-color="#b9b9cc"/></linearGradient></defs>
+<path d="M17 20.500C18 11 27 5.200 34 5.500c6 .3 8.500 4 7 7.500-1 2.500 0 3.500 2 4 3.500.8 4.500 3 3.500 6-2 6-12 10-19.500 8.500C20 30.200 16.500 26 17 20.500z" transform="translate(.8 1.200)" opacity=".4"/>
+<path d="M17 20.500C18 11 27 5.200 34 5.500c6 .3 8.500 4 7 7.500-1 2.500 0 3.500 2 4 3.500.8 4.500 3 3.500 6-2 6-12 10-19.500 8.500C20 30.200 16.500 26 17 20.500z" fill="url(#pal)" stroke="#7d7d93" stroke-width=".7"/>
+<ellipse cx="34" cy="16.500" rx="2.700" ry="2" fill="#6b6c86"/><path d="M31.500 17q1-2 4.500-1.500" stroke="#3b3c55" fill="none" stroke-width=".8"/>
+<g stroke-width=".4"><ellipse cx="32" cy="9.500" rx="3" ry="2.100" fill="#ffd21f" stroke="#c99700"/><ellipse cx="24.500" cy="13.500" rx="3.200" ry="2.200" fill="#ff9a2e" stroke="#c96a00"/><ellipse cx="20.800" cy="21.800" rx="3.200" ry="2.300" fill="#f03312" stroke="#a81a00"/><ellipse cx="29.500" cy="27" rx="3.200" ry="2.200" fill="#23a321" stroke="#0d6b10"/><ellipse cx="38.500" cy="23.300" rx="3.200" ry="2.200" fill="#1f73dd" stroke="#0a3f95"/></g>
+</svg>

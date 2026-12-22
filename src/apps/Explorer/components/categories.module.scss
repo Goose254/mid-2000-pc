@@ -1,18 +1,10 @@
 .view {
   flex: 1;
   min-width: 0;
-  padding: 18px 24px;
-  background: linear-gradient(180deg, var(--explorer-pane-bottom, #6375d6), var(--explorer-pane-top, #7a99dd));
+  padding: 24px 0 20px 21px;
+  background: var(--explorer-category, #6375d6) url('../../../assets/icons/control-panel-watermark.svg') right bottom / 290px no-repeat local;
   color: #fff;
   overflow-y: auto;
-
-  h3 {
-    margin: 18px 0 8px;
-    padding-bottom: 4px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-    font-family: var(--font-ui-13);
-    font-size: 13px;
-  }
 
   button {
     border: 0;
@@ -42,11 +34,19 @@
 }
 
 .title {
+  margin: 1px 0 15px 3px;
+  color: #d6dff5;
+  -webkit-text-stroke: 0.5px;
+  font: 500 27px/27px var(--font-heading);
+}
+
+// Page d'une catégorie : son nom, puis « Choisissez une tâche ».
+.name {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 0 0 18px;
-  font: bold 20px var(--font-heading);
+  gap: 8px;
+  margin: -8px 0 26px;
+  font: bold 11px var(--font-ui);
 
   img {
     width: 32px;
@@ -56,20 +56,16 @@
 
 .categories {
   display: grid;
-  // Dix catégories sur deux colonnes, remplies de haut en bas.
-  grid-template-rows: repeat(5, auto);
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: 14px 20px;
+  grid-template-columns: calc(44.4% + 10px) minmax(0, 1fr);
+  grid-auto-rows: 48px;
+  gap: 14px 0;
 
   button {
     display: flex;
     align-items: center;
-    gap: 12px;
-    min-height: 52px;
-    font-family: var(--font-ui-12);
-    font-size: 12px;
-    font-weight: bold;
+    gap: 5px;
+    padding: 0 10px 0 0;
+    font: bold 11px/13px var(--font-ui);
   }
 
   img {
@@ -86,7 +82,7 @@
 }
 
 .tasks {
-  margin: 0;
+  margin: 0 0 28px 3px;
   padding: 0;
   list-style: none;
 
@@ -102,12 +98,10 @@
 
     &::before {
       content: '';
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
-      border-radius: 2px;
-      background: linear-gradient(135deg, #8fd486, #1b701e);
-      clip-path: polygon(0 28%, 50% 28%, 50% 0, 100% 50%, 50% 100%, 50% 72%, 0 72%);
+      background: url('../../../assets/icons/address-go.svg') center / 16px no-repeat;
     }
   }
 }
@@ -115,7 +109,7 @@
 .applets {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 24px;
+  gap: 14px 24px;
 
   button {
     display: flex;

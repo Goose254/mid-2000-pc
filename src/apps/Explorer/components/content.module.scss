@@ -315,17 +315,18 @@ td.colSize {
    -------------------------------------------------------------------------- */
 .tileGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(218px, 100%), 218px));
   align-content: start;
-  padding: 8px 6px;
-  gap: 4px 10px;
+  padding: 4px 0 4px 12px;
 }
 
 .tileItem {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 3px 4px;
+  gap: 2px;
+  height: 56px;
+  padding: 0 8px 0 4px;
+  box-sizing: border-box;
   cursor: var(--cursor-default);
   min-width: 0;
 }
@@ -335,7 +336,7 @@ td.colSize {
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
-  line-height: 14px;
+  line-height: 13px;
 }
 
 .tileName,
@@ -404,27 +405,28 @@ td.colSize {
    Regroupement (vue Poste de travail)
    -------------------------------------------------------------------------- */
 .groupsWrap {
-  padding: 4px 0 8px;
+  padding: 3px 0 0;
 }
 .group {
-  margin-bottom: 8px;
+  margin-bottom: 14px;
 }
 .groupTitle {
   font-size: 11px;
   font-weight: bold;
-  margin: 6px 0 4px;
-  padding: 0 8px 2px;
+  margin: 0 0 6px;
+  padding: 0 13px 3px;
+  line-height: 13px;
   color: #000;
   position: relative;
 
   &::after {
     content: '';
     position: absolute;
-    left: 8px;
-    width: min(300px, 100% - 16px);
+    left: 0;
+    width: min(300px, 100%);
     bottom: 0;
     height: 1px;
-    background: linear-gradient(90deg, #70bfff, #ffffff);
+    background: linear-gradient(90deg, #3d95ff, #ffffff);
   }
 }
 

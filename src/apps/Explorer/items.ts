@@ -58,7 +58,7 @@ export interface ExplorerItem {
    * les éléments de la Corbeille et les dossiers dont Windows a besoin.
    */
   editable: boolean;
-  /** Deuxième ligne des Mosaïques (type de lecteur, espace libre…). */
+  /** Deuxième ligne des Mosaïques ; vide pour un dossier ou un lecteur. */
   secondary?: string;
   /** Dossier d'origine d'un élément de la Corbeille, ou qui contient un résultat de recherche. */
   origin?: string;
@@ -125,13 +125,7 @@ export const driveToItem = (drive: VirtualDrive): ExplorerItem => ({
   navigateTo: drive.location,
   path: drive.location?.kind === 'folder' ? drive.location.path : null,
   editable: false,
-  secondary:
-    drive.freeBytes === undefined || drive.totalBytes === undefined
-      ? ''
-      : i18n.t('Explorer:drive.space', {
-          free: formatDiskSize(drive.freeBytes),
-          total: formatDiskSize(drive.totalBytes),
-        }),
+  secondary: '',
   totalBytes: drive.totalBytes,
   freeBytes: drive.freeBytes,
   notReady: drive.location === null,

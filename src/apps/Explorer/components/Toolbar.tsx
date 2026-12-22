@@ -46,7 +46,9 @@ const HistoryButton: React.FC<{
 /** Barre d'outils standard : navigation, Rechercher, Dossiers, Affichages. */
 export const Toolbar: React.FC = () => {
   const { t } = useTranslation('Explorer');
-  const { state, dispatch, parent, navigate } = useExplorer();
+  const { state, options, dispatch, parent, navigate } = useExplorer();
+  // Les catégories du Panneau de configuration n'ont qu'un seul affichage.
+  const showsCategories = state.location.kind === 'control' && !options.classicControlPanel;
   const travel = (steps: number) => dispatch({ type: 'travel', steps });
 
   return (
@@ -66,7 +68,7 @@ export const Toolbar: React.FC = () => {
         disabled={!parent}
         onClick={() => parent && navigate(parent)}
       />
-      <MenuSeparator direction="vertical" />
+      <MenuSeparator direction="vertical" className={styles.separator} />
       <WindowToolbarButton
         icon={SearchIcon}
         label={t('toolbar.search')}
@@ -78,11 +80,11 @@ export const Toolbar: React.FC = () => {
         icon={FoldersIcon}
         label={t('toolbar.folders')}
         onClick={() => dispatch({ type: 'togglePane', pane: 'folders' })}
-        className={state.pane === 'folders' ? styles.toolbarActive : undefined}
+        className={`${styles.folders} ${state.pane === 'folders' ? styles.toolbarActive : ''}`}
         aria-pressed={state.pane === 'folders'}
       />
-      <MenuSeparator direction="vertical" />
-      <WindowToolbarButton icon={ViewsIcon} title={t('toolbar.views')} aria-label={t('toolbar.views')}>
+      <MenuSeparator direction="vertical" className={styles.separator} />
+      <WindowToolbarButton icon={ViewsIcon} disabled={showsCategories} title={t('toolbar.views')} aria-label={t('toolbar.views')}>
         <FloatingMenu>
           <ViewModeItems />
         </FloatingMenu>

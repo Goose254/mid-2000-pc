@@ -38,7 +38,8 @@ export const initialExplorerState = (location: Location, showTree: boolean): Exp
   forward: [],
   viewMode: defaultViewMode(location),
   pane: location.kind === 'search' ? 'search' : showTree ? 'folders' : 'tasks',
-  showStatusBar: true,
+  // Masquée d'origine, comme sous Windows XP.
+  showStatusBar: false,
   showGroups: false,
   selection: [],
   selectionAnchor: null,

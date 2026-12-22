@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -2.5 49 49">
+<g transform="translate(31 13.5) scale(1.000)">
+  <defs>
+    <radialGradient id="rs" cx=".35" cy=".2" r=".95"><stop offset="0" stop-color="#8fd8ff"/><stop offset=".35" stop-color="#2f97ee"/><stop offset=".75" stop-color="#0a5fd0"/><stop offset="1" stop-color="#06357f"/></radialGradient>
+    <linearGradient id="rl" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#9be36c"/><stop offset=".5" stop-color="#3fae2a"/><stop offset="1" stop-color="#136b16"/></linearGradient>
+    <clipPath id="rc"><circle r="14.6"/></clipPath>
+  </defs>
+  <ellipse cx="1.2" cy="1.8" rx="15" ry="14.8" opacity=".3"/>
+  <circle r="15" fill="url(#rs)" stroke="#0a3c86" stroke-width=".8"/>
+  <g clip-path="url(#rc)" fill="url(#rl)" stroke="#0f5c1c" stroke-width=".5">
+    <path d="M-12-9c3-4 7-6 11-6l3 2-2 2 1 2-3 1-1 3-3 1-1 3-2-1-1 2 2 3-2 1-4-4z"/>
+    <path d="M-5 3l4-1 4 3 3 2-1 4-3 2-1 4-3-1-1-5-3-3z"/>
+    <path d="M4-14l6 3 5 6 1 7-3 5-2-3-1-5-4-1-2-4 2-3-3-2z"/>
+  </g>
+  <path d="M-11-6C-9-12-2-14 4-13 1-9-7-8-11-6z" fill="#fff" opacity=".35"/>
+</g><defs><linearGradient id="cb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb14a"/><stop offset=".5" stop-color="#ff7a22"/><stop offset="1" stop-color="#d8430a"/></linearGradient><linearGradient id="cp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd0ff"/><stop offset=".45" stop-color="#eef7ff"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+<path d="M2 21l27-3 3 16-3 6-22 4.500z" opacity=".35" transform="translate(1.200 1.300)"/>
+<path d="M1 21.500l28-3.500 1.500 15.500 2.500 1.500-3.500 5L6 44z" fill="url(#cp)" stroke="#6a86ad" stroke-width=".7" stroke-linejoin="round"/>
+<path d="M1 20.500l28-3.300.4 3.600L1.800 25z" fill="url(#cb)" stroke="#b1420c" stroke-width=".5"/>
+<g fill="#fff" stroke="#a9a9b4" stroke-width=".35"><path d="M16.4 28.4l3-.4.4 3-3 .4z"/><path d="M20.6 27.9l3-.4.4 3-3 .4z"/><path d="M24.8 27.3l3-.4.4 3-3 .4z"/><path d="M8.5 33.9l3-.4.4 3-3 .4z"/><path d="M12.7 33.4l3-.4.4 3-3 .4z"/><path d="M16.9 32.8l3-.4.4 3-3 .4z"/><path d="M21.1 32.2l3-.4.4 3-3 .4z"/><path d="M25.3 31.7l3-.4.4 3-3 .4z"/><path d="M9.0 38.3l3-.4.4 3-3 .4z"/><path d="M13.2 37.8l3-.4.4 3-3 .4z"/><path d="M17.4 37.2l3-.4.4 3-3 .4z"/><path d="M21.6 36.6l3-.4.4 3-3 .4z"/><path d="M25.8 36.1l3-.4.4 3-3 .4z"/><path d="M9.5 42.7l3-.4.4 3-3 .4z"/><path d="M13.7 42.2l3-.4.4 3-3 .4z"/><path d="M17.9 41.6l3-.4.4 3-3 .4z"/></g><g fill="#e2561c"><path d="M17.6 28.7l1-.1.1 1.100-1 .1z"/><path d="M21.8 28.2l1-.1.1 1.100-1 .1z"/><path d="M26.0 27.6l1-.1.1 1.100-1 .1z"/><path d="M9.7 34.2l1-.1.1 1.100-1 .1z"/><path d="M13.9 33.7l1-.1.1 1.100-1 .1z"/><path d="M18.1 33.1l1-.1.1 1.100-1 .1z"/><path d="M22.3 32.6l1-.1.1 1.100-1 .1z"/><path d="M26.5 32.0l1-.1.1 1.100-1 .1z"/><path d="M10.2 38.6l1-.1.1 1.100-1 .1z"/><path d="M14.4 38.1l1-.1.1 1.100-1 .1z"/><path d="M18.6 37.5l1-.1.1 1.100-1 .1z"/><path d="M22.8 37.0l1-.1.1 1.100-1 .1z"/><path d="M27.0 36.4l1-.1.1 1.100-1 .1z"/><path d="M10.7 43.0l1-.1.1 1.100-1 .1z"/><path d="M14.9 42.5l1-.1.1 1.100-1 .1z"/><path d="M19.1 41.9l1-.1.1 1.100-1 .1z"/></g>
+<path d="M29.500 40l3.500-5-4 .8z" fill="#cfd6e4" stroke="#6a86ad" stroke-width=".5"/>
+</svg>

@@ -7,11 +7,13 @@
  * ne font que consommer ce contexte via `useExplorer()` (défini, avec les types
  * du contexte, dans `useExplorer.ts`).
  */
+import i18next from 'i18next';
 import React, { useEffect, useMemo, useReducer, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { openPath } from '@/apps/openPath';
 import { getBaseName, getParentPath, ROOT_PATH, useFsStore } from '@/common/fs';
+import type { FsDirEntry } from '@/common/fs';
 import {
   createEntry,
   createShortcuts,
@@ -29,6 +31,7 @@ import { useAppsStore } from '@/common/stores/appsStore';
 import { FileClipboard, useFileClipboardStore } from '@/common/stores/fileClipboardStore';
 import { useFolderOptionsStore } from '@/common/stores/folderOptionsStore';
 import { LanStatus, useLanStatus } from '@/common/stores/networkStore';
+import { useUsersStore } from '@/common/stores/usersStore';
 import { usePrintersStore } from '@/common/stores/printersStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 
@@ -38,6 +41,7 @@ import { appletToItem, driveToItem, entryToItem, ExplorerGroup, ExplorerItem, gr
 import {
   COMPUTER,
   CONTROL_PANEL,
+  FOLDER_ICONS,
   folderLocation,
   Location,
   locationIcon,
@@ -57,13 +61,22 @@ import { ContextMenuState, DialogState, ExplorerContext, ExplorerContextValue, M
 /** Dossiers montrés dans le Poste de travail, avant les lecteurs. */
 const COMPUTER_FOLDERS = [SPECIAL_PATHS.sharedDocuments, SPECIAL_PATHS.myDocuments];
 
+/** Dossier du Poste de travail : une icône ordinaire, et « Documents de Xavier » plutôt que « Mes documents ». */
+const computerFolderItem = (entry: FsDirEntry): ExplorerItem => {
+  const item = entryToItem(entry);
+  const { users, currentUserId } = useUsersStore.getState();
+  const owner = users.find(({ id }) => id === currentUserId)?.name;
+  const label = entry.path === SPECIAL_PATHS.myDocuments && owner ? i18next.t('Explorer:userDocuments', { name: owner }) : item.label;
+  return { ...item, label, icon: FOLDER_ICONS[32], icons: FOLDER_ICONS };
+};
+
 /** Éléments (non triés) d'un emplacement. */
 const readItems = (location: Location, showHidden: boolean, lanStatus: LanStatus): ExplorerItem[] => {
   const fs = useFsStore.getState();
   switch (location.kind) {
     case 'computer':
       return [
-        ...COMPUTER_FOLDERS.flatMap((path) => fs.stat(path) ?? []).map(entryToItem),
+        ...COMPUTER_FOLDERS.flatMap((path) => fs.stat(path) ?? []).map(computerFolderItem),
         ...VIRTUAL_DRIVES.map(driveToItem),
       ];
     case 'trash':
@@ -128,10 +141,10 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({
 
     if (location.kind === 'computer') {
       const computerGroups = [
-        { title: t('group.files'), items: all.filter((item) => item.kind === 'folder') },
+        { title: t('group.files'), items: all.filter((item) => item.kind === 'folder'), isSorted: true },
         { title: t('group.hardDisks'), items: all.filter((item) => item.totalBytes !== undefined) },
         { title: t('group.removable'), items: all.filter((item) => item.notReady) },
-      ].map((group) => ({ ...group, items: sortItems(group.items, sortKey, sortDir) }));
+      ].map(({ title, items: found, isSorted }) => ({ title, items: isSorted ? found : sortItems(found, sortKey, sortDir) }));
       return { groups: computerGroups, items: computerGroups.flatMap((group) => group.items) };
     }
     const sorted = sortItems(all, sortKey, sortDir);
