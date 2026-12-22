@@ -57,9 +57,39 @@
   height: 24px;
 }
 
-.okButton {
-  min-width: 41px !important;
-  min-height: 21px !important;
-  max-width: none !important;
-  padding: 0 7px !important;
+.goButton {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 6px 0 3px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: none;
+  color: #000;
+  font: inherit;
+
+  img {
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    border-color: #d8d2bd;
+    background: linear-gradient(180deg, #fbfaf8, #f0f0e9);
+
+    img {
+      filter: brightness(1.12);
+    }
+  }
+
+  &:active {
+    border-color: #9d9d92;
+    background: linear-gradient(180deg, #e1e1d8, #e7e5e0);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted #000;
+    outline-offset: -3px;
+  }
 }

@@ -7,7 +7,7 @@ import { FontDialog } from '@/apps/Notepad/components/FontDialog';
 import { SearchDialog } from '@/apps/Notepad/components/SearchDialog';
 import { findNext, SearchOptions } from '@/apps/Notepad/textSearch';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
-import WordPadIcon from '@/assets/icons/wordpad.svg';
+import WordPadIcon from '@/assets/program-icons/wordpad.exe_14_128-6.png';
 import { extensionOf, useFsStore } from '@/common/fs';
 import { fsErrorMessage } from '@/common/fs/operations';
 import { useWindowsStore } from '@/common/stores/windowsStore';

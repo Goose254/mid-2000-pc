@@ -77,18 +77,43 @@ $sel: var(--selection, #316ac5);
   }
 }
 
-/* Fenêtre sans le clavier : la sélection devient grise. */
-.contentInner:not(:focus-within) .itemSelected .name {
-  background: #ece9d8;
-  color: #000;
+/* Sans le clavier, ou fenêtre inactive : le nom devient gris et l'icône perd sa teinte. */
+.contentInner:not(:focus-within) .itemSelected,
+:global(.inactive) .itemSelected {
+  .iconSelOverlay {
+    visibility: hidden;
+  }
+
+  .name {
+    background: #ece9d8;
+    color: #000;
+  }
+
+  .thumbFrame {
+    border-color: #ece9d8;
+    box-shadow: 0 0 0 2px #ece9d8;
+  }
+}
+
+/* Élément atteint au clavier : cadre en pointillé, inversé sur le fond bleu. */
+.contentInner:focus-within .itemFocused .name {
+  outline: 1px dotted #000;
+  outline-offset: -1px;
+}
+.contentInner:focus-within .itemFocused.itemSelected .name {
+  outline-color: #ce953a;
 }
 
 /* « Ouvrir par simple clic » : les noms se comportent comme des liens. */
 .singleClick [data-itemkey] {
   cursor: pointer;
 
-  &:hover .name {
+  .name {
     text-decoration: underline;
+  }
+
+  &:hover:not(.itemSelected) .name {
+    color: var(--selection, #316ac5);
   }
 }
 
@@ -117,8 +142,12 @@ $sel: var(--selection, #316ac5);
     white-space: nowrap;
     overflow: hidden;
 
-    &:hover {
-      background: #ffffff;
+    &:active:not(:has(.columnEdge:hover)) {
+      background: #dedfd8;
+    }
+
+    &:hover:not(:active) {
+      background: #faf8f3;
 
       &::after {
         content: '';
@@ -151,10 +180,22 @@ $sel: var(--selection, #316ac5);
   }
 
   .sortArrow {
-    font-size: 8px;
-    margin-left: 5px;
-    color: #4a4a44;
+    display: inline-block;
+    margin-left: 8px;
+    border: solid transparent;
+    border-width: 0 4px 4px;
+    border-bottom-color: #aca899;
     vertical-align: middle;
+  }
+
+  .descending {
+    border-width: 4px 4px 0;
+    border-top-color: #aca899;
+  }
+
+  /* Colonne du tri : légèrement ombrée sur toute sa hauteur. */
+  .sortedCell {
+    background: #f7f7f7;
   }
 
   tbody td {
@@ -343,19 +384,23 @@ td.colSize {
 
 .thumbFrame {
   width: 96px;
-  height: 76px;
+  height: 96px;
   display: flex;
   align-items: center;
   justify-content: center;
   border: 1px solid #a7a7a7;
   background: #fff;
-  box-shadow: inset -1px -1px 0 #e8e8e8;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
+}
+
+.itemSelected .thumbFrame {
+  border-color: $sel;
+  box-shadow: 0 0 0 2px $sel;
 }
 
 .thumbImage {
   max-width: 90px;
-  max-height: 70px;
+  max-height: 90px;
 }
 
 /* --------------------------------------------------------------------------
@@ -372,17 +417,17 @@ td.colSize {
   font-weight: bold;
   margin: 6px 0 4px;
   padding: 0 8px 2px;
-  color: #21374d;
+  color: #000;
   position: relative;
 
   &::after {
     content: '';
     position: absolute;
     left: 8px;
-    right: 8px;
+    width: min(300px, 100% - 16px);
     bottom: 0;
     height: 1px;
-    background: linear-gradient(90deg, #a6bad6 0%, #c9d9ee 30%, #ffffff 100%);
+    background: linear-gradient(90deg, #70bfff, #ffffff);
   }
 }
 

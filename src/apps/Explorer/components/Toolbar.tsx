@@ -31,7 +31,7 @@ const HistoryButton: React.FC<{
   places: Location[];
   onTravel: (steps: number) => void;
 }> = ({ icon, title, label, places, onTravel }) => (
-  <>
+  <span className={styles.splitButton} data-split-button="">
     <WindowToolbarButton icon={icon} label={label} title={title} disabled={places.length === 0} onClick={() => onTravel(1)} />
     <WindowToolbarButton className={styles.historyArrow} aria-label={`${title} ▾`} disabled={places.length === 0}>
       <FloatingMenu>
@@ -40,7 +40,7 @@ const HistoryButton: React.FC<{
         ))}
       </FloatingMenu>
     </WindowToolbarButton>
-  </>
+  </span>
 );
 
 /** Barre d'outils standard : navigation, Rechercher, Dossiers, Affichages. */

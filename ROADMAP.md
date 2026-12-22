@@ -27,6 +27,8 @@ ferait Windows.
 ### Bureau et Explorateur
 
 - [x] Rechercher : volet de recherche dans l'Explorateur, F3, menu Démarrer.
+- [x] États de l'Explorateur : cadre de focus au clavier, sélection grise sans le focus,
+  colonne triée ombrée, titres foncés des tâches propres au lieu, icônes de chaque tâche.
 - [x] Mes documents récents dans le menu Démarrer.
 - [x] Renommer par un second clic lent sur le nom.
 - [x] Colonnes de la vue Détails redimensionnables.

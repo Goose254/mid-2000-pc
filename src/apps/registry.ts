@@ -16,7 +16,8 @@
  */
 import i18n from 'i18next';
 import type { AppImplementation, AppManifest } from '@/common/types/appTemplate';
-import WordPadIcon from '@/assets/icons/wordpad.svg';
+import WordPadIcon16 from '@/assets/program-icons/wordpad.exe_14_128-7.png';
+import WordPadIcon32 from '@/assets/program-icons/wordpad.exe_14_128-6.png';
 import CommandPromptIcon from '@/assets/icons/cmd.svg';
 import InternetExplorerIcon48 from '@/assets/program-icons/IEXPLORE.EXE_14_32528-6.png';
 import InternetExplorerIcon32 from '@/assets/program-icons/IEXPLORE.EXE_14_32528-7.png';
@@ -339,7 +340,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     executables: ['wordpad.exe', 'write.exe'],
     programFolder: 'accessories',
     nameKey: 'apps.wordPad',
-    icons: sameIcon(WordPadIcon),
+    icons: { large: WordPadIcon32, medium: WordPadIcon32, small: WordPadIcon32, xsmall: WordPadIcon16 },
     opens: ['rtf', 'doc', 'wri', ...TEXT_EXTENSIONS],
     multiInstance: true,
     defaultWindowSize: { width: 620, height: 460 },

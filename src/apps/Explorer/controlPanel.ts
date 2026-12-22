@@ -18,7 +18,7 @@ import PerformanceIcon from '@/assets/icons/performance.svg';
 import PrinterIcon from '@/assets/icons/printer.svg';
 import RegionIcon from '@/assets/icons/region.svg';
 import SecurityIcon from '@/assets/icons/security.svg';
-import SoundIcon from '@/assets/icons/sound.svg';
+import SoundIcon from '@/assets/program-icons/WMM2RES.dll_14_411.png';
 import TaskbarIcon from '@/assets/icons/taskbar.svg';
 
 /** Ce que lance une icône ; `folderOptions` s'ouvre dans la fenêtre de l'Explorateur. */

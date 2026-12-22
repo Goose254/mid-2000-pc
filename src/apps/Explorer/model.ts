@@ -30,13 +30,21 @@ const language = (): string => i18n.language ?? 'fr';
 // (16 pour Détails/Liste/arborescence, 32 pour Icônes, 48 pour Mosaïques/Miniatures).
 import { findAppByExecutable } from '@/apps/registry';
 import CommandFile from '@/assets/icons/cmd.svg';
-import AudioFile from '@/assets/icons/audio-file.svg';
 import FontsFolder from '@/assets/icons/fonts.svg';
-import HtmlFile from '@/assets/icons/html-file.svg';
+import BlankFile from '@/assets/icons/file-blank.svg';
+import OpenFolder from '@/assets/icons/folder-open.svg';
 import ImageFile from '@/assets/icons/image-file.svg';
 import ProgramFile from '@/assets/icons/program.svg';
-import RichTextFile from '@/assets/icons/rich-text-file.svg';
 import SystemFile from '@/assets/icons/system-file.svg';
+import HtmlFile16 from '@/assets/program-icons/IEXPLORE.EXE_14_32529-8.png';
+import HtmlFile32 from '@/assets/program-icons/IEXPLORE.EXE_14_32529-7.png';
+import HtmlFile48 from '@/assets/program-icons/IEXPLORE.EXE_14_32529-6.png';
+import AudioFile16 from '@/assets/program-icons/wmplayer.exe_14_120-8.png';
+import AudioFile32 from '@/assets/program-icons/wmplayer.exe_14_120-7.png';
+import AudioFile48 from '@/assets/program-icons/wmplayer.exe_14_120-6.png';
+import RichText16 from '@/assets/program-icons/wordpad.exe_14_128-7.png';
+import RichText32 from '@/assets/program-icons/wordpad.exe_14_128-6.png';
+import MyDocs24 from '@/assets/windows-icons/mydocs.dll_14_100-10.png';
 import Computer16 from '@/assets/windows-icons/mycomputer-16.png';
 import Computer24 from '@/assets/windows-icons/mycomputer-24.png';
 import Computer32 from '@/assets/windows-icons/mycomputer-32.png';
@@ -70,7 +78,6 @@ import NetworkPlaces from '@/assets/windows-icons/shell32.dll_14_47-8.png';
 import SharedFolder48 from '@/assets/windows-icons/shell32.dll_14_267-6.png';
 import FileText16 from '@/assets/windows-icons/file-text-16.png';
 import FileText32 from '@/assets/windows-icons/file-text-32.png';
-import FileGeneric16 from '@/assets/windows-icons/file-generic-16.png';
 
 /** Jeu d'icônes d'une entité, indexé par taille (px). */
 export interface IconSet {
@@ -101,9 +108,12 @@ export const PICS_ICONS = iconSet(Pics16, Pics24, Pics32, Pics48);
 export const MUSIC_ICONS = iconSet(Music16, Music24, Music32, Music48);
 export const SHARED_ICONS = uniform(SharedFolder48);
 export const FAVORIS_ICONS = iconSet(Favoris16, Favoris24, Favoris32, Favoris48);
-export const MYDOCS_ICONS = iconSet(MyDocs32, MyDocs32, MyDocs32, MyDocs48);
+export const MYDOCS_ICONS = iconSet(MyDocs24, MyDocs24, MyDocs32, MyDocs48);
 export const FILE_TEXT_ICONS = iconSet(FileText16, FileText16, FileText32, FileText32);
-export const FILE_GENERIC_ICONS = uniform(FileGeneric16);
+export const FILE_GENERIC_ICONS = uniform(BlankFile);
+export const HTML_ICONS = iconSet(HtmlFile16, HtmlFile32, HtmlFile32, HtmlFile48);
+const AUDIO_ICONS = iconSet(AudioFile16, AudioFile32, AudioFile32, AudioFile48);
+const RICH_TEXT_ICONS = iconSet(RichText16, RichText32, RichText32, RichText32);
 export const LOCALDISK_ICONS = uniform(LocalDisk48);
 export const FLOPPY_ICONS = uniform(Floppy48);
 export const CD_ICONS = uniform(Cd48);
@@ -115,7 +125,7 @@ export const CONTROL_PANEL_ICONS = uniform(ControlPanel32);
 export const MyComputerIcon = Computer16;
 export const SharedFolderIcon = SharedFolder48;
 export const FolderIcon = Folder16;
-export const OpenFolderIcon = Folder16;
+export const OpenFolderIcon = OpenFolder;
 export const MyDocumentsIcon = MyDocs32;
 export const DesktopFolderIcon = Desktop48;
 export const RecycleIcon = Recycle32;
@@ -285,11 +295,11 @@ export const fileDisplayName = (name: string): string => {
 
 /** Extensions dont l'icône n'est pas celle de leur catégorie. */
 const EXTENSION_ICONS: Record<string, IconSet> = {
-  htm: uniform(HtmlFile),
-  html: uniform(HtmlFile),
-  url: uniform(HtmlFile),
-  rtf: uniform(RichTextFile),
-  doc: uniform(RichTextFile),
+  htm: HTML_ICONS,
+  html: HTML_ICONS,
+  url: HTML_ICONS,
+  rtf: RICH_TEXT_ICONS,
+  doc: RICH_TEXT_ICONS,
   ini: uniform(SystemFile),
   inf: uniform(SystemFile),
   sys: uniform(SystemFile),
@@ -309,7 +319,7 @@ export const fileIconSet = (name: string): IconSet => {
     case 'image':
       return uniform(ImageFile);
     case 'audio':
-      return uniform(AudioFile);
+      return AUDIO_ICONS;
     case 'program': {
       const icons = findAppByExecutable(name)?.icons;
       return icons ? iconSet(icons.xsmall, icons.small, icons.medium, icons.large) : uniform(ProgramFile);

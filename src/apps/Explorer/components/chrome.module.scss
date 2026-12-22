@@ -46,9 +46,16 @@ $xp-arrow-svg: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3
   margin-left: -4px;
 }
 
-.toolbarActive {
-  background: rgba(0, 0, 0, 0.08);
-  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.25);
+.splitButton {
+  display: flex;
+}
+
+/* Volet ouvert : son bouton reste enfoncé, clair. */
+.toolbarActive,
+.toolbarActive:hover {
+  border: 1px solid #9d9d92;
+  background: #f8f7f3;
+  box-shadow: inset 1px 1px 1px rgba(0, 0, 0, 0.12);
 }
 
 /* --------------------------------------------------------------------------
@@ -81,7 +88,7 @@ $xp-arrow-svg: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3
 
 .taskSection {
   border: 1px solid #ffffff;
-  border-radius: 4px;
+  border-radius: 4px 4px 0 0;
   background: linear-gradient(180deg, var(--explorer-group, #d2dff6) 0%, var(--explorer-group-end, #c4d3f0) 100%);
   margin-bottom: 12px;
   overflow: hidden;
@@ -103,6 +110,29 @@ $xp-arrow-svg: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3
   text-align: left;
   cursor: pointer;
   user-select: none;
+
+  &:hover {
+    color: var(--explorer-link-hover, #428eff);
+
+    .collapseButton {
+      filter: brightness(1.08) saturate(1.3);
+    }
+  }
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
+    outline-offset: -3px;
+  }
+}
+
+/* Tâches propres à l'emplacement (Poste de travail, Mes images…) : titre blanc sur fond foncé. */
+.primary .taskSectionHeader {
+  background: linear-gradient(90deg, var(--explorer-primary, #1a4fb8) 0%, var(--explorer-primary-end, #3a72dc) 100%);
+  color: #fff;
+
+  &:hover {
+    color: var(--explorer-primary-hover, #b9d3ff);
+  }
 }
 
 .collapseButton {
@@ -173,7 +203,11 @@ $xp-arrow-svg: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3
 
   &:hover:not(:disabled) span {
     text-decoration: underline;
-    color: #2b6ad0;
+    color: var(--explorer-link-hover, #428eff);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted currentColor;
   }
 
   &:disabled {

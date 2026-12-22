@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { OverlayScrollbarsComponent } from 'overlayscrollbars-react';
 import styles from './content.module.scss';
@@ -49,9 +49,13 @@ const ItemLabel: React.FC<{ item: ExplorerItem; className: string }> = ({ item, 
   return <span data-item-name="" className={`${styles.name} ${className}`}>{item.label}</span>;
 };
 
+/** Élément cerné de pointillés : celui que le clavier a atteint, `null` après un clic. */
+const KeyboardFocus = createContext<string | null>(null);
+
 /** Attributs communs à un élément, quelle que soit la vue. */
 const useItemProps = () => {
   const { isSelected, clipboard } = useExplorer();
+  const keyboardFocus = useContext(KeyboardFocus);
   return (item: ExplorerItem, className: string) => ({
     'data-itemkey': item.key,
     'data-drop-path': item.navigateTo?.kind === 'folder' ? item.navigateTo.path : undefined,
@@ -60,6 +64,7 @@ const useItemProps = () => {
     className: [
       className,
       isSelected(item.key) ? styles.itemSelected : '',
+      item.key === keyboardFocus ? styles.itemFocused : '',
       item.hidden || isCutPath(clipboard, item.path) ? styles.dimmed : '',
     ].join(' '),
   });
@@ -118,7 +123,7 @@ const DetailsView: React.FC = () => {
             >
               <span className={styles.thLabel}>{t(columnLabelKey(column, state.location))}</span>
               {state.sortKey === column && (
-                <span className={styles.sortArrow}>{state.sortDir === 'asc' ? '▲' : '▼'}</span>
+                <span className={`${styles.sortArrow} ${state.sortDir === 'asc' ? '' : styles.descending}`} />
               )}
               <span
                 className={styles.columnEdge}
@@ -146,7 +151,7 @@ const DetailsView: React.FC = () => {
           {group.items.map((item) => (
             <tr key={item.key} {...itemProps(item, '')}>
               {columns.map((column) => (
-                <td key={column} className={COLUMN_CLASSES[column]}>
+                <td key={column} className={`${COLUMN_CLASSES[column]} ${state.sortKey === column ? styles.sortedCell : ''}`}>
                   {column === 'name' ? (
                     <>
                       <ItemIcon item={item} size={16} />
@@ -274,6 +279,7 @@ export const ContentView: React.FC = () => {
   const [marquee, setMarquee] = useState<Marquee | null>(null);
   /** Élément atteint par le clavier : l'extrémité mobile d'une plage. */
   const focusedKey = useRef<string | null>(null);
+  const [keyboardFocus, setKeyboardFocus] = useState<string | null>(null);
   const typeAhead = useRef({ text: '', time: 0 });
   const hoverTimer = useRef<ReturnType<typeof setTimeout>>();
   /** Second clic sur le nom d'un élément déjà sélectionné : il se renomme, sauf double-clic. */
@@ -282,6 +288,7 @@ export const ContentView: React.FC = () => {
   // Une fenêtre qui s'ouvre, ou change de dossier, répond tout de suite au clavier.
   useEffect(() => {
     focusedKey.current = null;
+    setKeyboardFocus(null);
     const isActive = useWindowsStore.getState().windows.find((window) => window.id === windowId)?.isActive;
     const isTyping = document.activeElement?.closest('[data-popup]');
     if (isActive && !isTyping) innerRef.current?.focus({ preventScroll: true });
@@ -344,6 +351,7 @@ export const ContentView: React.FC = () => {
     if (state.renaming || (event.target as Element).closest('thead')) return;
     clearTimeout(hoverTimer.current);
     clearTimeout(renameTimer.current);
+    setKeyboardFocus(null);
     const hadFocus = document.activeElement === innerRef.current;
     innerRef.current?.focus({ preventScroll: true });
     const item = itemOf(keyAt(event.target));
@@ -416,11 +424,12 @@ export const ContentView: React.FC = () => {
     explorer.setContextMenu({ x: event.clientX, y: event.clientY, target });
   };
 
-  /** Va à un élément au clavier ; Maj étend la sélection depuis son point de départ. */
-  const moveTo = (key: string | null | undefined, isExtending: boolean) => {
+  /** Va à un élément au clavier ; Maj étend la sélection depuis son point de départ, Ctrl la laisse telle quelle. */
+  const moveTo = (key: string | null | undefined, { shiftKey, ctrlKey }: { shiftKey: boolean; ctrlKey: boolean }) => {
     if (!key) return;
     focusedKey.current = key;
-    clickSelect(key, { shiftKey: isExtending, ctrlKey: false, metaKey: false });
+    setKeyboardFocus(key);
+    if (!ctrlKey) clickSelect(key, { shiftKey, ctrlKey: false, metaKey: false });
     const element = innerRef.current && itemElements(innerRef.current).find((item) => item.dataset.itemkey === key);
     element?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   };
@@ -477,7 +486,7 @@ export const ContentView: React.FC = () => {
       event.preventDefault();
       return;
     }
-    if (items.length === 0 || event.ctrlKey || event.altKey || event.metaKey) return;
+    if (items.length === 0 || event.altKey || event.metaKey) return;
 
     const current = items.findIndex((item) => item.key === (focusedKey.current ?? state.selection[0]));
     if (isArrowKey(event.key)) {
@@ -487,18 +496,25 @@ export const ContentView: React.FC = () => {
         return { key: element.dataset.itemkey ?? '', left, top, width, height };
       });
       const next = current === -1 ? items[0].key : neighbourBox(boxes, items[current].key, event.key);
-      moveTo(next, event.shiftKey);
+      moveTo(next, event);
     } else if (event.key === 'Home' || event.key === 'End') {
       event.preventDefault();
-      moveTo(items[event.key === 'Home' ? 0 : items.length - 1].key, event.shiftKey);
-    } else if (event.key.length === 1 && event.key !== ' ') {
+      moveTo(items[event.key === 'Home' ? 0 : items.length - 1].key, event);
+    } else if (event.key === ' ') {
+      // Espace choisit l'élément atteint ; avec Ctrl, il l'ajoute ou le retire.
+      event.preventDefault();
+      const key = items[current]?.key;
+      if (!key) return;
+      setKeyboardFocus(key);
+      if (event.ctrlKey || !isSelected(key)) clickSelect(key, event);
+    } else if (event.key.length === 1 && !event.ctrlKey) {
       const isContinuing = event.timeStamp - typeAhead.current.time < TYPE_AHEAD_MS;
       typeAhead.current = {
         text: (isContinuing ? typeAhead.current.text : '') + event.key,
         time: event.timeStamp,
       };
       const match = findByPrefix(items.map((item) => item.label), typeAhead.current.text, current);
-      moveTo(items[match]?.key, false);
+      moveTo(items[match]?.key, { shiftKey: false, ctrlKey: false });
     }
   };
 
@@ -525,7 +541,11 @@ export const ContentView: React.FC = () => {
         onContextMenu={handleContextMenu}
         onKeyDown={handleKeyDown}
       >
-        {!explorer.isRefreshing && <Items />}
+        {!explorer.isRefreshing && (
+          <KeyboardFocus.Provider value={keyboardFocus}>
+            <Items />
+          </KeyboardFocus.Provider>
+        )}
         {marquee && <div className={styles.marquee} style={marquee} />}
       </div>
     </OverlayScrollbarsComponent>

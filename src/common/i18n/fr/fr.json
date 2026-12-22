@@ -1,4 +1,7 @@
 {
+    "addressBar": {
+        "go": "OK"
+    },
     "splashScreen": {
         "welcome": "Bienvenue"
     },

@@ -6,6 +6,10 @@
   --explorer-group: #f6f6ec;
   --explorer-group-end: #e0e7b8;
   --explorer-link: #56662d;
+  --explorer-link-hover: #72921d;
+  --explorer-primary: #7a8c4a;
+  --explorer-primary-end: #a3b36f;
+  --explorer-primary-hover: #e9f2c4;
   --start-column: #e9efda;
   --chrome-all-programs-default: url(../../assets/schemes/olive/all-programs-default.png);
   --chrome-all-programs-hover: url(../../assets/schemes/olive/all-programs-hover.png);

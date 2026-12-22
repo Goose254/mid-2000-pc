@@ -10,7 +10,7 @@ import HistoryIcon from '@/assets/icons/browser-history.svg';
 import HomeIcon from '@/assets/icons/browser-home.svg';
 import RefreshIcon from '@/assets/icons/browser-refresh.svg';
 import StopIcon from '@/assets/icons/browser-stop.svg';
-import HtmlIcon from '@/assets/icons/html-file.svg';
+import HtmlIcon from '@/assets/program-icons/IEXPLORE.EXE_14_32529-8.png';
 import BackIcon from '@/assets/explorer-icons/back.png';
 import ForwardIcon from '@/assets/explorer-icons/forward.png';
 import SearchIcon from '@/assets/explorer-icons/search.png';

@@ -33,6 +33,16 @@
   color: #fff;
 }
 
+.tree:focus-visible .row[aria-selected='true'] .label {
+  outline: 1px dotted #ce953a;
+  outline-offset: -1px;
+}
+
+.row:hover:not([aria-selected='true']) .label {
+  color: var(--selection, #316ac5);
+  text-decoration: underline;
+}
+
 .label {
   padding: 1px 3px;
 }
@@ -51,8 +61,21 @@
   border: 1px solid #7898b5;
   border-radius: 1px;
   background: linear-gradient(135deg, #fff, #d6d2c6);
-  color: #000;
-  font: 9px/6px Tahoma, 'Segoe UI', Verdana, sans-serif;
-  text-align: center;
   cursor: default;
+
+  // Le + et le − sont dessinés : une police les poserait de travers.
+  &::before {
+    content: '';
+    display: block;
+    width: 5px;
+    height: 5px;
+    margin: 1px;
+    background:
+      linear-gradient(#000, #000) center / 5px 1px no-repeat,
+      linear-gradient(#000, #000) center / 1px 5px no-repeat;
+  }
+
+  &.open::before {
+    background: linear-gradient(#000, #000) center / 5px 1px no-repeat;
+  }
 }

@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import styles from './AddressBar.module.scss';
 
-import { Button } from '@/components/atoms/Button/Button';
 import { Input } from '@/components/atoms/Input/Input';
 import { WindowToolbar } from '@/components/atoms/WindowToolbar/WindowToolbar';
+import GoIcon from '@/assets/icons/address-go.svg';
 
 interface AddressBarProps {
   label: string;
@@ -15,8 +16,9 @@ interface AddressBarProps {
   onNavigate: (address: string) => void;
 }
 
-/** Barre d'adresse de l'Explorateur et d'Internet Explorer : icône, champ et bouton « OK ». */
+/** Barre d'adresse de l'Explorateur et d'Internet Explorer : icône, champ et bouton « OK » (« Go » en anglais). */
 export const AddressBar: React.FC<AddressBarProps> = ({ label, icon, address, suggestions, onNavigate }) => {
+  const { t } = useTranslation();
   const [text, setText] = useState(address);
   useEffect(() => setText(address), [address]);
 
@@ -42,9 +44,10 @@ export const AddressBar: React.FC<AddressBarProps> = ({ label, icon, address, su
               className={styles.field}
             />
           </div>
-          <Button type="button" size="small" className={styles.okButton} onClick={() => onNavigate(text)}>
-            OK
-          </Button>
+          <button type="button" className={styles.goButton} onClick={() => onNavigate(text)}>
+            <img src={GoIcon} alt="" />
+            {t('addressBar.go')}
+          </button>
         </div>
       </div>
     </WindowToolbar>

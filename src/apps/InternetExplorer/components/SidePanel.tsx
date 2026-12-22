@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './browser.module.scss';
 
-import HtmlIcon from '@/assets/icons/html-file.svg';
+import HtmlIcon from '@/assets/program-icons/IEXPLORE.EXE_14_32529-8.png';
 import ClockIcon from '@/assets/icons/clock.svg';
 import FolderIcon from '@/assets/windows-icons/favoris-16.png';
 import { useFsStore } from '@/common/fs';

@@ -4,7 +4,7 @@ import styles from './TreeView.module.scss';
 
 import { useFsStore } from '@/common/fs';
 import { desktopNode, findInTree, TreeNode, visibleRows } from '../folderTree';
-import { Location, sameLocation } from '../model';
+import { FolderIcon, Location, OpenFolderIcon, sameLocation } from '../model';
 
 interface TreeViewProps {
   label: string;
@@ -98,19 +98,18 @@ export const TreeView: React.FC<TreeViewProps> = ({ label, location, showHidden,
             <button
               type="button"
               tabIndex={-1}
-              className={styles.toggle}
+              className={`${styles.toggle} ${isOpen ? styles.open : ''}`}
               aria-hidden="true"
               onClick={(event) => {
                 event.stopPropagation();
                 toggle(node.id);
               }}
             >
-              {isOpen ? '−' : '+'}
-            </button>
+              </button>
           ) : (
             <span className={styles.spacer} />
           )}
-          <img src={node.icon} alt="" draggable={false} />
+          <img src={index === activeIndex && node.icon === FolderIcon ? OpenFolderIcon : node.icon} alt="" draggable={false} />
           <span className={styles.label}>{node.label}</span>
         </div>
       ))}

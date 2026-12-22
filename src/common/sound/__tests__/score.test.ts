@@ -30,7 +30,8 @@ describe('partitions', () => {
       expect(loudness(right.slice(start, start + 5 * SAMPLE_RATE))).toBeGreaterThan(0.01);
     }
     expect(loudness(left.slice(-800))).toBeLessThan(0.02);
-  });
+    // Synthétiser un morceau entier dépasse les 5 s par défaut sur une machine chargée.
+  }, 30_000);
 
   it('garde la main gauche de la Lettre à Élise en mesure', () => {
     // La dernière basse et la dernière note du chant tombent sur la même mesure.

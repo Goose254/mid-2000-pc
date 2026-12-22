@@ -11,15 +11,20 @@ import { useAppsStore } from '@/common/stores/appsStore';
 import AddRemoveIcon from '@/assets/windows-icons/appwiz.cpl_14_1503.png';
 import ChangeSettingsIcon from '@/assets/windows-icons/desk.cpl_14_40-6.png';
 import PictureTaskIcon from '@/assets/icons/image-file.svg';
-import PrinterIcon from '@/assets/icons/printer.svg';
+import CopyIcon from '@/assets/icons/task-copy.svg';
+import MoveIcon from '@/assets/icons/task-move.svg';
+import NewFolderIcon from '@/assets/icons/task-new-folder.svg';
+import RenameIcon from '@/assets/icons/task-rename.svg';
+import PublishIcon from '@/assets/program-icons/icwconn1.exe_14_200-8.png';
+import DeleteIcon from '@/assets/program-icons/WMM2RES.dll_14_424.png';
+import PrinterIcon from '@/assets/windows-icons/shell32.dll_14_138-9.png';
 import MediaPlayerIcon from '@/assets/program-icons/wmplayer.exe_14_IDR_MAINFRAME-8.png';
-import SystemInfoIcon from '@/assets/windows-icons/sysdm.cpl_14_9-9.png';
+import SystemInfoIcon from '@/assets/program-icons/msinfo32.exe_14_128-7.png';
 
 import {
   COMPUTER,
   CONTROL_PANEL,
   ControlPanelIcon,
-  FolderIcon,
   folderLocation,
   folderTypeLabel,
   formatDateTime,
@@ -31,7 +36,6 @@ import {
   locationTitle,
   MyDocumentsIcon,
   NetworkPlacesIcon,
-  OpenFolderIcon,
   RecycleIcon,
   sameLocation,
   SharedFolderIcon,
@@ -46,11 +50,11 @@ interface Task {
   onClick?: () => void;
 }
 
-/** Section repliable du volet des tâches. */
-const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => {
+/** Section repliable du volet des tâches ; `isPrimary` : celle qui est propre à l'emplacement, au titre foncé. */
+const Section: React.FC<{ title: string; isPrimary?: boolean; children: React.ReactNode }> = ({ title, isPrimary, children }) => {
   const [isOpen, setIsOpen] = useState(true);
   return (
-    <section className={styles.taskSection}>
+    <section className={`${styles.taskSection} ${isPrimary ? styles.primary : ''}`}>
       <button
         type="button"
         className={styles.taskSectionHeader}
@@ -147,26 +151,26 @@ export const TaskPane: React.FC = () => {
           ...(single
             ? [{
                 label: t(`task.rename.${target}`),
-                icon: single.icon,
+                icon: RenameIcon,
                 onClick: isEditable ? () => explorer.beginRename(single.key) : undefined,
               }]
             : []),
           {
             label: t(`task.move.${target}`),
-            icon: OpenFolderIcon,
+            icon: MoveIcon,
             onClick: isEditable ? () => setDialog({ kind: 'transfer', op: 'move' }) : undefined,
           },
-          { label: t(`task.copy.${target}`), icon: FolderIcon, onClick: () => setDialog({ kind: 'transfer', op: 'copy' }) },
-          { label: t(`task.publish.${target}`), icon: NetworkPlacesIcon },
-          { label: t(`task.delete.${target}`), icon: RecycleIcon, onClick: isEditable ? () => explorer.deleteSelection() : undefined },
+          { label: t(`task.copy.${target}`), icon: CopyIcon, onClick: () => setDialog({ kind: 'transfer', op: 'copy' }) },
+          { label: t(`task.publish.${target}`), icon: PublishIcon },
+          { label: t(`task.delete.${target}`), icon: DeleteIcon, onClick: isEditable ? () => explorer.deleteSelection() : undefined },
         ],
       };
     }
     return {
       title,
       list: [
-        { label: t('task.newFolder'), icon: FolderIcon, onClick: () => explorer.create('folder') },
-        { label: t('task.publish.folder'), icon: NetworkPlacesIcon },
+        { label: t('task.newFolder'), icon: NewFolderIcon, onClick: () => explorer.create('folder') },
+        { label: t('task.publish.folder'), icon: PublishIcon },
         { label: t('task.share'), icon: SharedFolderIcon },
       ],
     };
@@ -188,7 +192,7 @@ export const TaskPane: React.FC = () => {
         title: t('task.pictures'),
         list: [
           { label: t('task.slideshow'), icon: PictureTaskIcon, onClick: hasMedia ? slideshow : undefined },
-          { label: t('task.orderPrints'), icon: NetworkPlacesIcon },
+          { label: t('task.orderPrints'), icon: PublishIcon },
           { label: t('task.printPictures'), icon: PrinterIcon },
         ],
       };
@@ -198,7 +202,7 @@ export const TaskPane: React.FC = () => {
       title: t('task.music'),
       list: [
         { label: t(selected.length > 0 ? 'task.playSelection' : 'task.playAll'), icon: MediaPlayerIcon, onClick: hasMedia ? playAll : undefined },
-        { label: t('task.buyMusic'), icon: NetworkPlacesIcon },
+        { label: t('task.buyMusic'), icon: PublishIcon },
       ],
     };
   };
@@ -228,11 +232,11 @@ export const TaskPane: React.FC = () => {
   return (
     <div className={styles.taskPane}>
       {media && (
-        <Section title={media.title}>
+        <Section title={media.title} isPrimary>
           <TaskList tasks={media.list} />
         </Section>
       )}
-      <Section title={title}>
+      <Section title={title} isPrimary={location.kind === 'computer' || location.kind === 'trash'}>
         <TaskList tasks={list} />
       </Section>
       <Section title={t('task.otherPlaces')}>
