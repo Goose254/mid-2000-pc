@@ -1,20 +1,20 @@
 .dateTime {
   display: grid;
-  grid-template-columns: 182px 169px;
-  gap: 16px 10px;
-  margin: -1px -5px 0;
+  grid-template-columns: 180px 170px;
+  gap: 16px 11px;
+  margin: -8px -5px 0;
 
   fieldset {
-    height: 201px;
+    height: 203px;
     margin: 0;
-    padding: 5px 9px 0 10px;
+    padding: 10px 7px 0 10px;
   }
 
   input {
     box-sizing: border-box;
     height: 21px;
     padding: 0 0 0 4px;
-    border: 1px solid #7f9db9;
+    border: 1px solid var(--field-edge, #7f9db9);
     outline: none;
     background: #fff;
     font: inherit;
@@ -61,7 +61,7 @@
   width: 161px;
   height: 128px;
   border: 1px solid;
-  border-color: var(--face-shadow) #f1efe2 #f1efe2 var(--face-shadow);
+  border-color: var(--face-shadow) var(--face-glint, #f1efe2) var(--face-glint, #f1efe2) var(--face-shadow);
   box-shadow: inset 1px 1px #716f64;
   border-spacing: 0;
   background: #fff;
@@ -88,8 +88,9 @@
 
   th {
     height: 18px;
-    background: #7a96df;
-    box-shadow: -2px 0 #7a96df, 4px 0 #7a96df;
+    --head: var(--explorer-primary-end, #7a96df);
+    background: var(--head);
+    box-shadow: -2px 0 var(--head), 4px 0 var(--head);
     color: #d6dff7;
     font-weight: normal;
     line-height: 18px;

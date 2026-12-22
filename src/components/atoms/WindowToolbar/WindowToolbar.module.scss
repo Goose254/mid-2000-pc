@@ -4,8 +4,10 @@ $face: var(--face);
   font-family: var(--font-ui);
   font-size: 11px;
 
+  // Trop étroite, la fenêtre cache les derniers boutons au lieu de s'élargir.
   .innerContainer {
     display: flex;
+    overflow: hidden;
   }
 }
 
@@ -25,7 +27,7 @@ $face: var(--face);
   border-bottom: 0;
 
   .innerContainer {
-    border-bottom-color: #b9b2a0;
+    border-bottom-color: var(--grip, #b9b2a0);
   }
 }
 

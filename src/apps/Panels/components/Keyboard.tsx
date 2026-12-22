@@ -30,7 +30,7 @@ export const KeyboardMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =>
         {
           label: t('speed'),
           content: (
-            <div className={styles.panel}>
+            <div className={`${styles.panel} ${styles.typing}`}>
               <fieldset>
                 <legend>{t('repetition')}</legend>
                 <div className={styles.repetition}>

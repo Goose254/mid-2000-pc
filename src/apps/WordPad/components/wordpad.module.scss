@@ -56,14 +56,14 @@
   background: none;
 
   &:hover:not(:disabled) {
-    border-color: #ceccbf;
+    border-color: var(--tool-edge, #ceccbf);
     background: linear-gradient(#fdfdfb, #f3f2ec);
   }
 
   &:active:not(:disabled),
   &.pressed {
-    border-color: #9a988c;
-    background: #e3e2dc;
+    border-color: var(--tool-edge-down, #9a988c);
+    background: var(--tool-down, #e3e2dc);
   }
 
   &[aria-pressed='true'] {

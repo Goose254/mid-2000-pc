@@ -42,6 +42,8 @@ export const Dialog: React.FC<DialogProps> = ({ windowId, title, modeless = fals
   const [flashesLeft, setFlashesLeft] = useState(0);
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
   const dragStart = useRef<{ x: number; y: number } | null>(null);
+  /** La boîte a été placée à la main. */
+  const hasMoved = useRef(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   const isTopDialog = useDialogStack();
 
@@ -113,6 +115,32 @@ export const Dialog: React.FC<DialogProps> = ({ windowId, title, modeless = fals
   const latestKeyDown = useRef(handleKeyDown);
   latestKeyDown.current = handleKeyDown;
 
+  const isShown = windowId === undefined || parentWindow !== undefined;
+  // Centrée, la boîte peut tomber entre deux pixels : son texte serait flou.
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const align = () => {
+      dialog.style.marginRight = '';
+      dialog.style.marginBottom = '';
+      const { left, top } = dialog.getBoundingClientRect();
+      dialog.style.marginRight = `${2 * (left - Math.floor(left))}px`;
+      dialog.style.marginBottom = `${2 * (top - Math.floor(top))}px`;
+
+      // Au-dessus d'une petite fenêtre près d'un bord, la boîte reste entière à l'écran.
+      const { width, height } = dialog.getBoundingClientRect();
+      const area = getWorkArea();
+      const x = Math.round(Math.max(0, Math.min(left, area.width - width)) - left);
+      const y = Math.round(Math.max(0, Math.min(top, area.height - height)) - top);
+      if (width > 0 && !hasMoved.current && (x !== 0 || y !== 0)) setDragOffset((offset) => ({ x: offset.x + x, y: offset.y + y }));
+    };
+    align();
+    const observer = new ResizeObserver(align);
+    observer.observe(dialog);
+    observer.observe(dialog.parentElement!);
+    return () => observer.disconnect();
+  }, [isShown]);
+
   // Touches tapées hors de la boîte ; celles tapées dedans arrivent par
   // `onKeyDown`, qui les empêche de remonter à l'application.
   useEffect(() => {
@@ -160,6 +188,7 @@ export const Dialog: React.FC<DialogProps> = ({ windowId, title, modeless = fals
 
   const handleDragStart = (event: React.PointerEvent) => {
     if (event.button !== 0 || (event.target as HTMLElement).closest('button')) return;
+    hasMoved.current = true;
     dragStart.current = { x: event.clientX - dragOffset.x, y: event.clientY - dragOffset.y };
   };
 

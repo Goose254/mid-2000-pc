@@ -57,7 +57,7 @@ export const AccessibilityMainWindow: React.FC<SingleWindowProps> = ({ windowId 
         {
           label: t('keyboard'),
           content: (
-            <div className={styles.panel}>
+            <div className={`${styles.panel} ${styles.access}`}>
               {KEYBOARD.map(option)}
               <Checkbox label={t('extraHelp')} disabled />
             </div>

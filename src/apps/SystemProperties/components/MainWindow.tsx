@@ -71,6 +71,7 @@ export const SystemPropertiesMainWindow: React.FC<SingleWindowProps> = ({ window
         change({ allowsRemote: remote });
         if (restoreOff === restores) changeService('srservice', { startup: restoreOff ? 'disabled' : 'auto', isRunning: !restoreOff });
       }}
+      firstRow={4}
       tabs={[
         {
           label: t('general'),
@@ -117,17 +118,17 @@ export const SystemPropertiesMainWindow: React.FC<SingleWindowProps> = ({ window
             <div className={styles.name}>
               <p>{t('nameDescription')}</p>
               <label>
-                {t('description')}
+                <span>{t('description')}</span>
                 <Input value={description} maxLength={60} onChange={(event) => setDescription(event.target.value)} />
               </label>
               <p className={styles.example}>{t('example')}</p>
               <label>
-                {t('fullName')}
+                <span>{t('fullName')}</span>
                 <Input value={name} maxLength={15} onChange={(event) => setName(event.target.value)} />
               </label>
               <p className={styles.example}>{t('nameRules')}</p>
               <label>
-                {t('workgroup')}
+                <span>{t('workgroup')}</span>
                 <Input value="MSHOME" readOnly />
               </label>
             </div>

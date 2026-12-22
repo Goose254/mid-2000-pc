@@ -250,7 +250,7 @@
   flex: 1;
   min-height: 0;
   padding: 6px 8px;
-  border: 1px solid #7f9db9;
+  border: 1px solid var(--field-edge, #7f9db9);
   background: #fff;
   outline: none;
   overflow: auto;
@@ -315,7 +315,7 @@
   display: grid;
   grid-template-columns: repeat(5, 25px);
   padding: 3px;
-  border: 1px solid #7f9db9;
+  border: 1px solid var(--field-edge, #7f9db9);
   background: #fff;
   box-shadow: 2px 2px 3px rgb(0 0 0 / 30%);
 
@@ -342,7 +342,7 @@
     flex: 1;
     min-width: 0;
     padding: 4px 6px;
-    border: 1px solid #7f9db9;
+    border: 1px solid var(--field-edge, #7f9db9);
     background: #fff;
     outline: none;
     resize: none;

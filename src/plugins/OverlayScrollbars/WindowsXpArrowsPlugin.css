@@ -53,7 +53,7 @@
 .os-scrollbar-vertical .os-scrollbar-track:hover {
   width: 17px;
   padding: 17px 0 !important;
-  background: linear-gradient(90deg, #eeede5 1px, #f3f1ec 1px, #fefefb 16px, #eeede5 16px);
+  background: linear-gradient(90deg, var(--scroll-track));
 }
 
 .os-scrollbar-vertical .os-scrollbar-handle,
@@ -70,7 +70,7 @@
 .os-scrollbar-horizontal .os-scrollbar-track:hover {
   height: 17px;
   padding: 0 17px !important;
-  background: linear-gradient(180deg, #eeede5 1px, #f3f1ec 1px, #fefefb 16px, #eeede5 16px);
+  background: linear-gradient(180deg, var(--scroll-track));
 }
 
 .os-scrollbar-horizontal .os-scrollbar-handle,

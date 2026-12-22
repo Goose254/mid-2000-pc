@@ -19,6 +19,7 @@ import {
   ScreensaverId,
   useDisplayStore,
   WallpaperPosition,
+  withScheme,
 } from '@/common/stores/displayStore';
 import { useSystemStore } from '@/common/stores/systemStore';
 import { imageSource, WALLPAPERS } from '@/common/wallpapers';
@@ -232,7 +233,7 @@ export const DisplayMainWindow = ({ windowId, args }: SingleWindowProps<DisplayL
             </label>
             <label className={styles.field}>
               {t('appearance.scheme')}
-              <Select value={draft.scheme} onChange={(event) => edit({ scheme: event.target.value as ColorScheme })}>
+              <Select value={draft.scheme} onChange={(event) => edit(withScheme(draft, event.target.value as ColorScheme))}>
                 {SCHEMES.map((scheme) => (
                   <option key={scheme} value={scheme}>
                     {t(`scheme.${scheme}`)}

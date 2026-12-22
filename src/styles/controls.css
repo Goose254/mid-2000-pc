@@ -10,7 +10,7 @@
 }
 
 /* Un champ, une liste ou un panneau de Windows n'a jamais de cadre lumineux. */
-:where(input, textarea, select, [contenteditable], [tabindex]:not(button, a, [role='tab'], [role='option'], [role='treeitem'])):focus {
+:where(input, textarea, select, [contenteditable], [data-scrollable], [tabindex]:not(button, a, [role='tab'], [role='option'], [role='treeitem'])):focus {
   outline: none;
 }
 

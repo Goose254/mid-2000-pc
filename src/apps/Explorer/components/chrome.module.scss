@@ -56,8 +56,8 @@
 /* Volet ouvert : son bouton reste enfoncé, clair. */
 .toolbarActive,
 .toolbarActive:hover {
-  border: 1px solid #9d9d92;
-  background: #f8f7f3;
+  border: 1px solid var(--tool-edge-down, #9d9d92);
+  background: var(--tool-hot, #f8f7f3);
   box-shadow: inset 1px 1px 1px rgba(0, 0, 0, 0.12);
 }
 
@@ -176,6 +176,13 @@
 
   .taskSectionHeader {
     padding-left: 32px;
+    white-space: nowrap;
+
+    > :first-child {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   }
 }
 

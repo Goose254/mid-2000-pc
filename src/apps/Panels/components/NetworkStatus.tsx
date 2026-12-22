@@ -124,7 +124,7 @@ export const NetworkStatusMainWindow: React.FC<SingleWindowProps<NetworkStatusLa
               NVIDIA nForce Networking Controller
             </div>
             <div>{t('components')}</div>
-            <div className={`${styles.list} ${styles.short}`}>
+            <div className={`${styles.list} ${styles.checks} ${styles.short}`}>
               {['client', 'sharing', 'qos', 'tcp'].map((name) => (
                 <Checkbox key={name} label={t(`component.${name}`)} checked disabled readOnly />
               ))}

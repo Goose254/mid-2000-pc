@@ -29,7 +29,7 @@
   box-sizing: border-box;
   padding: 3px 5px;
   overflow: hidden;
-  border: 1px solid #7f9db9;
+  border: 1px solid var(--field-edge, #7f9db9);
   background: #fff;
   font-family: var(--font-ui);
   font-size: 11px;
@@ -138,9 +138,9 @@
   min-width: 0;
   min-height: 25px;
   padding: 0;
-  border: 1px solid #003c74;
+  border: 1px solid var(--button-edge, #003c74);
   border-radius: 3px;
-  background: linear-gradient(180deg, #fff 1px, #fcfcfb 2px, #f6f6f3 6px, #f0f0ea calc(100% - 3px), #ebebe5 calc(100% - 3px) calc(100% - 2px), #e2dfd6 calc(100% - 2px) calc(100% - 1px), #d6d0c5 calc(100% - 1px));
+  background: var(--button-face);
   box-shadow: 0 -1px 0 rgb(0 0 0 / 5%), 0 1px 0 rgb(255 255 255 / 60%);
   font-family: inherit;
   font-size: 11px;
@@ -150,7 +150,7 @@
   }
 
   &:active:not(:disabled) {
-    background: linear-gradient(180deg, #cdcac3, #e3e3db 8%, #e5e5de 94%, #f2f2f1);
+    background: var(--button-face-down);
     box-shadow: none;
   }
 
@@ -167,8 +167,8 @@
   }
 
   &:disabled {
-    border-color: #c9c7ba;
-    background: #f5f4ea;
+    border-color: var(--off-edge, #c9c7ba);
+    background: var(--off-face, #f5f4ea);
     color: #a1a192;
   }
 }

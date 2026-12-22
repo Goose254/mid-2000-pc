@@ -14,16 +14,11 @@
 }
 
 .toolButton {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  flex-shrink: 0;
-  gap: 1px;
   position: relative;
+  flex-shrink: 0;
   min-width: 72px;
-  max-width: 116px;
   height: 50px;
-  padding: 6px 4px 0;
+  padding: 6px 6px 0;
   border: 1px solid transparent;
   border-radius: 3px;
   background: none;
@@ -31,13 +26,14 @@
   font: inherit;
 
   img {
+    display: block;
     width: 24px;
     height: 24px;
+    margin: 0 auto 1px;
   }
 
-  // Au plus large que le bouton, un libellé reste entier.
   > span {
-    flex-shrink: 0;
+    line-height: 13px;
   }
 
   &.withArrow {
@@ -57,13 +53,13 @@
   }
 
   &:not(:disabled):hover {
-    border-color: #cecec3;
+    border-color: var(--tool-edge, #cecec3);
     background: linear-gradient(180deg, #fff, #eeede3);
   }
 
   &:not(:disabled):active {
-    border-color: #9d9d92;
-    background: #dedfd8;
+    border-color: var(--tool-edge-down, #9d9d92);
+    background: var(--tool-down, #dedfd8);
   }
 
   &:disabled {
@@ -280,9 +276,9 @@
     z-index: 1;
     height: 18px;
     padding: 0 4px;
-    border-right: 1px solid #c7c5b2;
-    border-bottom: 2px solid #d6d2c2;
-    background: #ebeadb;
+    border-right: 1px solid var(--header-shade-dark, #c7c5b2);
+    border-bottom: 2px solid var(--header-shade, #d6d2c2);
+    background: var(--header-face, #ebeadb);
     font-weight: normal;
     text-align: left;
     white-space: nowrap;
@@ -501,7 +497,9 @@
   padding: 0 20px;
   background: #777;
   line-height: 22px;
+  overflow: hidden;
   text-align: right;
+  white-space: nowrap;
 
   button {
     color: #ccc;
@@ -604,7 +602,7 @@
   flex: 1;
   min-height: 0;
   padding: 8px;
-  border: 1px solid #7f9db9;
+  border: 1px solid var(--field-edge, #7f9db9);
   background: #fff;
   outline: none;
   resize: none;
@@ -614,7 +612,7 @@
 .contactList {
   width: 270px;
   height: 140px;
-  border: 1px solid #7f9db9;
+  border: 1px solid var(--field-edge, #7f9db9);
   background: #fff;
   overflow: auto;
 
@@ -661,7 +659,7 @@
   overflow: hidden;
 
   .toolButton {
-    min-width: 62px;
+    min-width: 58px;
     height: 41px;
     padding-top: 2px;
 
@@ -688,14 +686,14 @@
 
   .list {
     flex: 1;
-    border-color: #7f9db9;
+    border-color: var(--field-edge, #7f9db9);
   }
 }
 
 .bookFolders {
-  flex: 0 0 172px;
+  flex: 0 0 196px;
   box-sizing: border-box;
-  border: 1px solid #7f9db9;
+  border: 1px solid var(--field-edge, #7f9db9);
   background: #fff;
 
   button {
@@ -710,12 +708,11 @@
   height: 22px;
   white-space: nowrap;
 
-  input {
-    width: 202px;
-  }
-
   > :last-child {
-    margin-left: 64px;
+    flex: 0 1 202px;
+    width: auto;
+    min-width: 0;
+    margin: 0 4px 0 auto;
   }
 }
 

@@ -85,8 +85,8 @@
   }
 
   &:active {
-    border-color: #9d9d92;
-    background: linear-gradient(180deg, #e1e1d8, #e7e5e0);
+    border-color: var(--tool-edge-down, #9d9d92);
+    background: linear-gradient(180deg, var(--tool-down, #e1e1d8), #e7e5e0);
   }
 
   &:focus-visible {

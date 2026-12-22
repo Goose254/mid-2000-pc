@@ -13,6 +13,8 @@ export interface SheetTab {
 
 export interface PropertySheetProps {
   tabs: SheetTab[];
+  /** Nombre d'onglets de la première rangée, quand ils n'y tiennent pas tous. */
+  firstRow?: number;
   /** Onglet montré à l'ouverture. */
   initialTab?: number;
   /** « Appliquer » est grisé tant que rien n'a changé. */
@@ -27,17 +29,23 @@ export interface PropertySheetProps {
  * une boîte de dialogue (`SheetDialog`) ou une fenêtre à elle (`SheetWindow`).
  */
 export const PropertySheet: React.FC<PropertySheetProps> = (props) => {
-  const { tabs, initialTab = 0, hasChanges, onApply, onClose } = props;
+  const { tabs, firstRow, initialTab = 0, hasChanges, onApply, onClose } = props;
   const { t } = useTranslation('common', { keyPrefix: 'dialog' });
   const [selected, setSelected] = useState(initialTab);
+
+  const isFirstRow = firstRow === undefined ? undefined : (index: number) => index < firstRow;
 
   return (
     <div className={styles.sheet}>
       <Tabs selectedIndex={selected} onSelect={setSelected} className={`react-tabs ${styles.tabs}`}>
-        <TabList>
-          {tabs.map(({ label }) => (
-            <Tab key={label}>{label}</Tab>
+        <TabList className={`react-tabs__tab-list ${isFirstRow ? styles.tabRows : ''}`}>
+          {tabs.map(({ label }, index) => (
+            // La rangée de l'onglet choisi passe devant, contre la feuille.
+            <Tab key={label} style={isFirstRow === undefined ? undefined : { order: isFirstRow(index) === isFirstRow(selected) ? 2 : 0 }}>
+              {label}
+            </Tab>
           ))}
+          {isFirstRow && <li role="presentation" className={styles.rowBreak} />}
         </TabList>
         {tabs.map(({ label, content }) => (
           <TabPanel key={label}>

@@ -87,7 +87,10 @@ nouvelle version ajoute des fichiers.
 contrôles partagés (`src/styles/controls.css`), info-bulles jaunes, trois modèles de
 couleurs jusqu'aux ascenseurs, cadres et matière des fenêtres en variables
 (`src/styles/frames.css`, `src/styles/schemes/`), dessins refaits par
-`tools/controls/build.py`. Petites lettres en points, comme sous XP, et polices douces
+`tools/controls/build.py`. Listes déroulantes de XP
+(`src/components/atoms/Select/`) et ascenseurs de XP dans tous les navigateurs
+(`src/common/scrollbars/`) à la place de ceux du navigateur. Marges des fenêtres de
+réglages relevées au pixel sur des captures. Petites lettres en points, comme sous XP, et polices douces
 avec ClearType (`src/assets/fonts/README.md`).
 
 **Applications** (`src/apps/`)

@@ -8,7 +8,7 @@
   line-height: 1.4;
   resize: vertical;
   background: #fff;
-  border: 1px solid #7f9db9;
+  border: 1px solid var(--field-edge, #7f9db9);
   box-shadow: inset 1px 1px 0 #fff;
   outline: none;
   user-select: text;

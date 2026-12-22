@@ -14,14 +14,14 @@
   padding: 2px 3px;
   color: #000;
   background: #fff;
-  border: 1px solid #7f9db9;
+  border: 1px solid var(--field-edge, #7f9db9);
   box-shadow: inset 1px 1px 0 #fff;
   outline: none;
   user-select: text;
 }
 
 .xpInput:disabled {
-  border-color: #c9c7ba;
+  border-color: var(--off-edge, #c9c7ba);
   color: #aca899;
   background: var(--face);
 }

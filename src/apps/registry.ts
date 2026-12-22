@@ -501,7 +501,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     nameKey: 'apps.accessibility',
     icons: sameIcon(AccessibilityIcon),
     multiInstance: false,
-    defaultWindowSize: { width: 367, height: 450 },
+    defaultWindowSize: { width: 404, height: 455 },
     load: () => import('./Panels/main').then((module) => module.AccessibilityApp),
   }),
   defineApp({
@@ -651,7 +651,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     nameKey: 'apps.diskCleanup',
     icons: sameIcon(DiskCleanupIcon),
     multiInstance: false,
-    defaultWindowSize: { width: 390, height: 470 },
+    defaultWindowSize: { width: 390, height: 125 },
     load: () => import('./SystemTools/main').then((module) => module.DiskCleanupApp),
   }),
   defineApp({
@@ -699,7 +699,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     nameKey: 'apps.addressBook',
     icons: twoIcons(AddressBookIcon32, AddressBookIcon16),
     multiInstance: false,
-    defaultWindowSize: { width: 690, height: 375 },
+    defaultWindowSize: { width: 720, height: 375 },
     load: () => import('./Mail/addressBook').then((module) => module.AddressBookApp),
   }),
   defineApp({
@@ -754,7 +754,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     nameKey: 'apps.eventViewer',
     icons: sameIcon(EventViewerIcon),
     multiInstance: false,
-    defaultWindowSize: { width: 740, height: 430 },
+    defaultWindowSize: { width: 768, height: 430 },
     load: () => import('./Administration/main').then((module) => module.EventViewerApp),
   }),
   defineApp({

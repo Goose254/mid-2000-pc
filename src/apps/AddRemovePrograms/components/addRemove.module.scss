@@ -14,7 +14,7 @@
   flex-shrink: 0;
   box-sizing: border-box;
   padding: 8px 6px;
-  background: linear-gradient(180deg, var(--face), #d8d4bf);
+  background: linear-gradient(180deg, var(--face), var(--face-dark, #d8d4bf));
 
   button {
     display: flex;
@@ -27,6 +27,7 @@
     border-radius: 3px;
     background: none;
     font: inherit;
+    line-height: 13px;
     text-align: center;
 
     &:hover {
@@ -69,7 +70,7 @@
   justify-content: space-between;
   min-height: 34px;
   padding: 0 10px;
-  background: #7a96df;
+  background: var(--explorer-primary-end, #7a96df);
   color: #fff;
   font-weight: bold;
 
@@ -78,6 +79,11 @@
     align-items: center;
     gap: 6px;
     font-weight: normal;
+
+    [data-select] {
+      flex: 0 0 auto;
+      min-width: 60px;
+    }
   }
 }
 
@@ -85,7 +91,7 @@
   flex: 1;
   min-height: 0;
   margin: 8px;
-  border: 1px solid #7f9db9;
+  border: 1px solid var(--field-edge, #7f9db9);
   overflow-y: auto;
 
   img {
@@ -162,7 +168,7 @@
 
   p {
     margin: 0 0 10px;
-    line-height: 1.45;
+    line-height: 13px;
   }
 }
 

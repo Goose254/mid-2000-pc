@@ -21,6 +21,26 @@
   --face-shadow: #9d9da1;
   --face-status: linear-gradient(180deg, #b0afb5 1px, #c9c8ce 1px 2px, #dbdade 2px 3px, #e3e2e6 3px 4px, #e0dfe3 4px, #dedde1 11px, #d9d8dd 13px, #d0cfd5 15px, #cccbd1 16px, #d3d2d7 17px);
   --face-sheet: linear-gradient(180deg, #fff, #f4f4ef);
+  --face-glint: #f1f1f6;
+  --face-dark: #cac9d1;
+  --sheet-shadow: #e3e3df;
+  /* Boutons, onglets, champs et pistes : relevés sur une capture du thème argent. */
+  --button-face: linear-gradient(180deg, #fff 2px, #fdfdfd 5px, #f8fcfd 5px, #f4f5fd 8px, #e9ebf5 10px, #dedfec calc(100% - 7px), #d9dae7 calc(100% - 5px), #d2d1e4 calc(100% - 3px), #cdccdf calc(100% - 2px), #c6c5d7 calc(100% - 2px));
+  --button-face-down: linear-gradient(180deg, #b4b3c6, #c6c5d7 3px, #d6d7e7 calc(100% - 2px), #f0f1fc);
+  --tab-face: linear-gradient(180deg, #fff 5px, #f5f4fd 7px, #eaeaf8 10px, #dbdded 14px, #c6c8dd 17px, #bebfd8);
+  --scroll-track: #e5e6ee 1px, #eceef3 1px, #fbfbfe 16px, #e5e6ee 16px;
+  --off-face: #f1f1ed;
+  --off-edge: #c4c3bf;
+  --field-edge: #a5acb2;
+  --header-face: #eff0f5;
+  --header-shade: #cfd0dc;
+  --header-shade-dark: #b9bacb;
+  --header-hot: #fafafd;
+  --tool-edge: #c8c8d2;
+  --tool-edge-down: #98989f;
+  --tool-down: #dcdce3;
+  --tool-hot: #eeeef4;
+  --grip: #a5a5ad;
   --selection: #b2b4bf;
   --selection-text: #000;
   --selection-inactive: #c9cad6;

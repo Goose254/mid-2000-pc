@@ -27,7 +27,8 @@ test("changer de papier peint et de couleurs, et les garder d'une session à l'a
   await display.getByRole('tab', { name: 'Bureau' }).click();
   await display.getByText('Lagon').click();
   await display.getByRole('tab', { name: 'Apparence' }).click();
-  await display.getByLabel('Modèle de couleurs').selectOption('olive');
+  await display.getByLabel('Modèle de couleurs').click();
+  await page.getByRole('option', { name: 'Vert olive' }).click();
   await display.getByRole('button', { name: 'OK' }).click();
   await expect(display).toHaveCount(0);
 

@@ -38,7 +38,7 @@
 
 .thead {
   width: 100%;
-  background-color: #ebeadb;
+  background-color: var(--header-face, #ebeadb);
   box-shadow: inset 0 -2px 2px 0 lightgray;
 }
 
@@ -48,11 +48,11 @@
   height: 20px;
 
   &:active:not(:has(.resizer:hover)) {
-    background-color: #dedfd8;
+    background-color: var(--tool-down, #dedfd8);
   }
 
   &:hover:not(:active) {
-    background-color: #faf8f3;
+    background-color: var(--header-hot, #faf8f3);
 
     > .resizer {
       opacity: 0;
@@ -83,7 +83,7 @@
   right: 0;
   width: 5px;
   border-right: 1px solid white;
-  box-shadow: inset -1px 0 0 0 #c7c5b2;
+  box-shadow: inset -1px 0 0 0 var(--header-shade-dark, #c7c5b2);
   cursor: col-resize;
   user-select: none;
   touch-action: none;

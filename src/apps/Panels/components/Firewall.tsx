@@ -57,7 +57,7 @@ export const FirewallMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =>
             <div className={styles.panel}>
               <p>{t(draft.blocksAll ? 'exceptionsBlocked' : 'exceptionsNote')}</p>
               <div>{t('programs')}</div>
-              <div className={styles.list}>
+              <div className={`${styles.list} ${styles.checks}`}>
                 {(Object.keys(draft.exceptions) as FirewallProgram[]).map((name) => (
                   <Checkbox
                     key={name}

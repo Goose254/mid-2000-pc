@@ -238,7 +238,7 @@
 
       & > .label,
       & > .info {
-        color: #9b9b93;
+        color: var(--tool-edge-down, #9b9b93);
       }
     }
   }

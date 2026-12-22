@@ -246,7 +246,7 @@
   height: 32px;
   border: 1px solid;
   border-color: #716f64 #fff #fff #716f64;
-  background: #f5f4ea;
+  background: var(--off-face, #f5f4ea);
   box-sizing: border-box;
 
   span {
@@ -283,6 +283,8 @@
 }
 
 .angles {
+  display: flex;
+  gap: 8px;
   margin-left: 22px;
 }
 

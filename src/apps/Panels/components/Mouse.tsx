@@ -54,7 +54,7 @@ export const MouseMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
         {
           label: t('buttons'),
           content: (
-            <div className={styles.panel}>
+            <div className={`${styles.panel} ${styles.mouse}`}>
               <fieldset className={styles.buttons} title={t('swapNote')}>
                 <legend>{t('configuration')}</legend>
                 <div>
@@ -164,7 +164,7 @@ export const MouseMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
               <fieldset>
                 <legend>{t('scrolling')}</legend>
                 <p>{t('scrollNote')}</p>
-                <label className={styles.row} style={{ justifyContent: 'flex-start' }}>
+                <label className={styles.wheelLines}>
                   <Input
                     type="number"
                     min={1}

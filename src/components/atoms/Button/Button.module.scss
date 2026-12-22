@@ -1,8 +1,8 @@
-// Relevés sur Windows XP, une rangée de pixels après l'autre.
-$face: linear-gradient(180deg, #fff 1px, #fcfcfb 2px, #f6f6f3 6px, #f0f0ea calc(100% - 3px), #ebebe5 calc(100% - 3px) calc(100% - 2px), #e2dfd6 calc(100% - 2px) calc(100% - 1px), #d6d0c5 calc(100% - 1px));
-$face-pressed: linear-gradient(180deg, #cdcac3, #e3e3db 3px, #e5e5de calc(100% - 2px), #f2f2f1);
-$ring: linear-gradient(180deg, #cee7ff 1px, #bcd4f6 1px 3px, #89ade4 calc(100% - 3px) calc(100% - 1px), #6982ee calc(100% - 1px));
-$ring-hot: linear-gradient(180deg, #fff0cf 1px, #fdd889 1px 3px, #f8b330 calc(100% - 3px) calc(100% - 1px), #e59700 calc(100% - 1px));
+// Les dégradés, relevés sur Windows XP, viennent du modèle de couleurs.
+$face: var(--button-face);
+$face-pressed: var(--button-face-down);
+$ring: var(--button-ring);
+$ring-hot: var(--button-ring-hot);
 
 // Liseré de deux pixels (bouton par défaut ou survolé) autour de la face.
 @mixin ring($colors) {
@@ -20,7 +20,7 @@ $ring-hot: linear-gradient(180deg, #fff0cf 1px, #fdd889 1px 3px, #f8b330 calc(10
   line-height: 13px;
   box-sizing: border-box;
   text-align: left;
-  border: 1px solid #003c74;
+  border: 1px solid var(--button-edge, #003c74);
   border-radius: 3px;
   background: $face padding-box;
   // Léger relief autour du bouton : creux au-dessus, reflet dessous.
@@ -46,8 +46,8 @@ $ring-hot: linear-gradient(180deg, #fff0cf 1px, #fdd889 1px 3px, #f8b330 calc(10
 
   &:disabled {
     color: #a1a192;
-    border-color: #c9c7ba;
-    background: #f5f4ea;
+    border-color: var(--off-edge, #c9c7ba);
+    background: var(--off-face, #f5f4ea);
     box-shadow: none;
   }
   

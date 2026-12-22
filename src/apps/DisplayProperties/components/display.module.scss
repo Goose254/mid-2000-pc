@@ -1,11 +1,11 @@
 .themes {
   display: flex;
   flex-direction: column;
-  gap: 13px;
-  margin-top: -3px;
+  gap: 15px;
+  margin: -5px 2px 0 0;
 
   .field:last-child {
-    margin-top: -4px;
+    margin-top: -6px;
   }
 
   .field > :last-child:not([data-select]) {
@@ -39,7 +39,7 @@
 .wallpaperRow {
   display: flex;
   gap: 11px;
-  margin-top: 10px;
+  margin-top: 5px;
 }
 
 .listLabel {
@@ -48,9 +48,9 @@
 }
 
 .list {
-  height: 114px;
+  height: 122px;
   margin-top: 3px;
-  border: 1px solid #7f9db9;
+  border: 1px solid var(--field-edge, #7f9db9);
   background: #fff;
   overflow-y: auto;
 
@@ -111,14 +111,26 @@
 
 // Bouton de couleur : la teinte, puis une flèche derrière un trait.
 .screenTab fieldset {
-  padding: 4px 10px 10px 8px;
+  padding: 4px 10px 8px 8px;
 }
 
 .screenTab > fieldset {
-  margin-top: 7px;
+  margin-top: 0;
 
   & + fieldset {
     margin-top: 0;
+  }
+}
+
+// L'anglais tient sur moins de lignes : les groupes y ont leur vraie hauteur.
+:global(html[lang='en']) .screenTab > fieldset {
+  box-sizing: border-box;
+  min-height: 78px;
+  margin-top: 5px;
+
+  & + fieldset {
+    min-height: 85px;
+    margin-top: 3px;
   }
 }
 
@@ -151,7 +163,7 @@
     height: 20px;
     box-sizing: border-box;
     padding: 0 1px 0 4px;
-    border: 1px solid #7f9db9;
+    border: 1px solid var(--field-edge, #7f9db9);
     outline: none;
     background-color: #fff;
     font: inherit;
@@ -174,7 +186,7 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 11px;
+    gap: 5px;
   }
 
   button {
@@ -186,7 +198,7 @@
   display: flex;
   flex-direction: column;
   gap: 15px;
-  margin: -2px -1px 0;
+  margin: -2px 1px 0 0;
 }
 
 .appearanceRow {
@@ -215,19 +227,20 @@
 }
 
 .monitorName {
-  margin-top: 25px;
+  margin-top: 23px;
   line-height: 16px;
 }
 
 .settingsRow {
-  display: flex;
+  display: grid;
+  grid-template-columns: 173px 1fr;
   gap: 10px;
-  margin-top: 11px;
+  margin-top: 12px;
 
   fieldset {
-    flex: 1;
     min-width: 0;
     margin: 0 !important;
+    padding-block: 1px 5px;
   }
 
   [data-select] {
@@ -259,7 +272,7 @@
   display: flex;
   justify-content: flex-end;
   gap: 8px;
-  margin-top: 9px;
+  margin-top: 1px;
 
   button {
     min-width: 82px;
@@ -328,7 +341,7 @@
   height: 84px;
   padding: 10px 4px;
   box-sizing: border-box;
-  border: 1px solid #7f9db9;
+  border: 1px solid var(--field-edge, #7f9db9);
   background: #fff;
 
   figure {

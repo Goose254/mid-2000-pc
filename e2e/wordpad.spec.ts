@@ -6,7 +6,8 @@ test('mettre en forme, enregistrer en RTF et rouvrir', async ({ xp, page }) => {
   const text = wordpad.getByRole('textbox', { name: 'Document' });
   await wordpad.getByRole('button', { name: 'Centrer' }).click();
   await wordpad.getByRole('button', { name: 'Gras' }).click();
-  await wordpad.getByRole('combobox', { name: 'Taille de la police' }).selectOption('24');
+  await wordpad.getByRole('combobox', { name: 'Taille de la police' }).click();
+  await page.getByRole('option', { name: '24', exact: true }).click();
   await page.keyboard.type('Titre');
   await page.keyboard.press('Enter');
   await wordpad.getByRole('button', { name: 'Gras' }).click();

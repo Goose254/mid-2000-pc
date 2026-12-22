@@ -21,6 +21,7 @@
   white-space: nowrap;
 
   p {
+    line-height: 13px;
     white-space: normal;
   }
 
@@ -46,7 +47,7 @@
   display: grid;
   grid-template-columns: repeat(20, 1fr);
   height: 232px;
-  border: 1px solid #7f9db9;
+  border: 1px solid var(--field-edge, #7f9db9);
   background: #fff;
   overflow-y: scroll;
   align-content: start;
@@ -55,8 +56,8 @@
     height: 23px;
     padding: 0;
     border: 0;
-    border-right: 1px solid #c8c5b2;
-    border-bottom: 1px solid #c8c5b2;
+    border-right: 1px solid var(--header-shade-dark, #c8c5b2);
+    border-bottom: 1px solid var(--header-shade-dark, #c8c5b2);
     background: none;
     color: #000;
     font-family: var(--font-smooth);
@@ -66,8 +67,8 @@
     &[aria-selected='true'] {
       outline: 1px dotted #000;
       outline-offset: -2px;
-      background: #316ac5;
-      color: #fff;
+      background: var(--selection, #316ac5);
+      color: var(--selection-text, #fff);
     }
   }
 }
@@ -91,7 +92,7 @@
 .table {
   flex: 1;
   min-height: 0;
-  border: 1px solid #7f9db9;
+  border: 1px solid var(--field-edge, #7f9db9);
   background: #fff;
   overflow: auto;
 
@@ -105,9 +106,9 @@
     top: 0;
     height: 17px;
     padding: 0 6px;
-    border-right: 1px solid #c7c5b2;
-    border-bottom: 2px solid #d6d2c2;
-    background: #ebeadb;
+    border-right: 1px solid var(--header-shade-dark, #c7c5b2);
+    border-bottom: 2px solid var(--header-shade, #d6d2c2);
+    background: var(--header-face, #ebeadb);
     font-weight: normal;
     text-align: left;
     white-space: nowrap;
@@ -128,8 +129,8 @@
   }
 
   tr[aria-selected='true'] td {
-    background: #316ac5;
-    color: #fff;
+    background: var(--selection, #316ac5);
+    color: var(--selection-text, #fff);
   }
 }
 
@@ -142,7 +143,7 @@
 .map {
   display: flex;
   height: 44px;
-  border: 1px solid #7f9db9;
+  border: 1px solid var(--field-edge, #7f9db9);
   background: #fff;
 
   span {
@@ -215,7 +216,7 @@
     min-width: 150px;
     margin: 0;
     padding: 3px;
-    border: 1px solid #7f9db9;
+    border: 1px solid var(--field-edge, #7f9db9);
     background: #fff;
     overflow: auto;
   }
@@ -254,8 +255,8 @@
     &[data-selected='true'] {
       outline: 1px dotted #ce953a;
       outline-offset: -1px;
-      background: #316ac5;
-      color: #fff;
+      background: var(--selection, #316ac5);
+      color: var(--selection-text, #fff);
     }
   }
 }

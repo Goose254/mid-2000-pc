@@ -27,10 +27,19 @@ export interface DisplaySettings {
   desktopIcons: OptionalDesktopIcon[];
 }
 
+/** Couleur du Bureau que chaque modèle de couleurs apporte avec lui. */
+export const SCHEME_COLORS: Record<ColorScheme, string> = { blue: '#004e98', olive: '#8ba169', silver: '#585768' };
+
+/** Changer de modèle change aussi la couleur du Bureau, sauf si elle a été choisie. */
+export const withScheme = ({ scheme, color }: Pick<DisplaySettings, 'scheme' | 'color'>, next: ColorScheme): Pick<DisplaySettings, 'scheme' | 'color'> => ({
+  scheme: next,
+  color: color === SCHEME_COLORS[scheme] ? SCHEME_COLORS[next] : color,
+});
+
 export const DEFAULT_DISPLAY: DisplaySettings = {
   wallpaper: 'bliss',
   position: 'stretch',
-  color: '#004e98',
+  color: SCHEME_COLORS.blue,
   scheme: 'blue',
   screensaver: 'logo',
   screensaverDelay: 10,

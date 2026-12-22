@@ -24,7 +24,7 @@
 
   > span {
     flex: 1;
-    line-height: 1.5;
+    line-height: 13px;
   }
 
   img {
@@ -52,7 +52,7 @@
 
 .events {
   height: 150px;
-  border: 1px solid #7f9db9;
+  border: 1px solid var(--field-edge, #7f9db9);
   background: #fff;
   overflow-y: auto;
 

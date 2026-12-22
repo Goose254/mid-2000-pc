@@ -52,12 +52,12 @@
 }
 
 .radioInput:disabled + .radioIndicator {
-  border-color: #cac8bb;
+  border-color: var(--off-edge, #cac8bb);
   background: #fff;
 }
 
 .radioInput:disabled + .radioIndicator::after {
-  background: #cac8bb;
+  background: var(--off-edge, #cac8bb);
 }
 
 .radioInput:disabled ~ .radioLabel {

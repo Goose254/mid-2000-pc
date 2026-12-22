@@ -42,12 +42,12 @@
 #root xp-scrollbar[data-axis='y'] {
   flex-direction: column;
   width: 17px;
-  background: linear-gradient(90deg, #eeede5 1px, #f3f1ec 1px, #fefefb 16px, #eeede5 16px);
+  background: linear-gradient(90deg, var(--scroll-track));
 }
 
 #root xp-scrollbar[data-axis='x'] {
   height: 17px;
-  background: linear-gradient(180deg, #eeede5 1px, #f3f1ec 1px, #fefefb 16px, #eeede5 16px);
+  background: linear-gradient(180deg, var(--scroll-track));
 }
 
 #root xp-scrollbar[data-axis='corner'] {

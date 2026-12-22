@@ -39,7 +39,7 @@
     border: 1px solid;
     border-color: var(--face-shadow) #fff #fff var(--face-shadow);
     background: var(--color);
-    box-shadow: inset 1px 1px #716f64, inset -1px -1px #f1efe2;
+    box-shadow: inset 1px 1px #716f64, inset -1px -1px var(--face-glint, #f1efe2);
 
     // La case choisie, cerclée de noir puis de pointillés.
     &[aria-pressed='true']::after {
@@ -196,14 +196,14 @@
   display: block;
   width: 100%;
   height: 20px;
-  border: 1px solid #003c74;
+  border: 1px solid var(--button-edge, #003c74);
   border-radius: 3px;
   background:
     linear-gradient(#000, #000) right 4px top 9px / 5px 1px no-repeat,
     linear-gradient(#000, #000) right 5px top 10px / 3px 1px no-repeat,
     linear-gradient(#000, #000) right 6px top 11px / 1px 1px no-repeat,
     linear-gradient(var(--face-shadow), var(--face-shadow)) right 13px top 3px / 1px 13px no-repeat,
-    linear-gradient(180deg, #fff, #ecebe5 85%, #d6d0c5);
+    var(--button-face);
 
   &::before {
     content: '';

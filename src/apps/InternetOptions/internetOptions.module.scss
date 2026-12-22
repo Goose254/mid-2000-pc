@@ -10,7 +10,7 @@
   }
 
   p {
-    line-height: 1.4;
+    line-height: 13px;
   }
 }
 
@@ -42,7 +42,7 @@
   align-items: center;
   gap: 12px;
   padding: 8px;
-  border: 1px solid #7f9db9;
+  border: 1px solid var(--field-edge, #7f9db9);
   background: #fff;
 
   img {
@@ -65,7 +65,7 @@
 
   p {
     margin-top: 6px;
-    line-height: 1.5;
+    line-height: 13px;
   }
 }
 
@@ -79,7 +79,7 @@
   dd {
     margin: 0;
     padding: 3px 6px;
-    border: 1px solid #7f9db9;
+    border: 1px solid var(--field-edge, #7f9db9);
     background: #fff;
   }
 }
@@ -91,7 +91,7 @@
   gap: 6px;
   height: 190px;
   padding: 8px;
-  border: 1px solid #7f9db9;
+  border: 1px solid var(--field-edge, #7f9db9);
   background: #fff;
   overflow: auto;
 

@@ -123,8 +123,7 @@ export const useEditor = (pageRef: RefObject<HTMLElement>): Editor => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const setSize = (size: number) => {
-    focus();
+  const applySize = (size: number) => {
     sizeRef.current = size;
     document.execCommand('styleWithCSS', false, 'false');
     document.execCommand('fontSize', false, '7');
@@ -132,18 +131,37 @@ export const useEditor = (pageRef: RefObject<HTMLElement>): Editor => {
     setFormat((current) => ({ ...current, size }));
   };
 
-  const run = (command: string, value?: string) => {
+  /** Redonne au point d'insertion le style choisi pour la suite du texte, que le navigateur oublie. */
+  const restoreStyle = () => {
+    if (!rangeRef.current?.collapsed) return;
+    document.execCommand('styleWithCSS', false, 'true');
+    for (const toggle of ['bold', 'italic', 'underline'] as const) {
+      if (isOn(toggle) !== format[toggle]) document.execCommand(toggle);
+    }
+    document.execCommand('fontName', false, format.font);
+    document.execCommand('foreColor', false, format.color);
+    if (format.size !== DEFAULT_STYLE.size) applySize(format.size);
+  };
+
+  /** Revient au document ; une liste déroulante lui avait pris le clavier. */
+  const resume = () => {
+    const isAway = !pageRef.current?.contains(document.activeElement);
     focus();
+    if (isAway) restoreStyle();
+  };
+
+  const setSize = (size: number) => {
+    resume();
+    applySize(size);
+  };
+
+  const run = (command: string, value?: string) => {
+    resume();
     document.execCommand('styleWithCSS', false, 'true');
     document.execCommand(command, false, value);
-    // Changer le paragraphe fait oublier au navigateur le style choisi pour la suite du texte.
+    // Changer le paragraphe fait oublier le style au navigateur.
     if (PARAGRAPH_COMMANDS.includes(command) && rangeRef.current?.collapsed) {
-      for (const toggle of ['bold', 'italic', 'underline'] as const) {
-        if (isOn(toggle) !== format[toggle]) document.execCommand(toggle);
-      }
-      document.execCommand('fontName', false, format.font);
-      document.execCommand('foreColor', false, format.color);
-      if (format.size !== DEFAULT_STYLE.size) setSize(format.size);
+      restoreStyle();
       setFormat((current) => ({ ...current, ...paragraphFormat() }));
       return;
     }

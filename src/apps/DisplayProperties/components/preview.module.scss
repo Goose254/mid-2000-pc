@@ -42,7 +42,7 @@
 .theme {
   @extend %sample;
 
-  height: 222px;
+  height: 223px;
 
   > * {
     width: 100%;
@@ -87,7 +87,13 @@
     #fff;
 
   &::after {
+    content: '';
+
     @include frame.bottom;
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
   }
 }
 
@@ -96,6 +102,11 @@
   align-items: center;
   justify-content: center;
   background-color: var(--dialog-face, var(--face));
+
+  button {
+    min-width: 78px;
+    min-height: 28px;
+  }
 }
 
 .scrollBar {
@@ -106,7 +117,7 @@
   display: flex;
   flex-direction: column;
   width: 17px;
-  background: #fefefb;
+  background: linear-gradient(90deg, var(--scroll-track));
 
   span {
     height: 17px;

@@ -144,7 +144,7 @@ $sel: var(--selection, #316ac5);
     font-weight: normal;
     padding: 1px 8px;
     height: 20px;
-    background: #ebeadb;
+    background: var(--header-face, #ebeadb);
     box-shadow: inset 0 -2px 2px 0 lightgray;
     border-right: 1px solid #ffffff;
     color: #10100c;
@@ -154,11 +154,11 @@ $sel: var(--selection, #316ac5);
     overflow: hidden;
 
     &:active:not(:has(.columnEdge:hover)) {
-      background: #dedfd8;
+      background: var(--tool-down, #dedfd8);
     }
 
     &:hover:not(:active) {
-      background: #faf8f3;
+      background: var(--header-hot, #faf8f3);
 
       &::after {
         content: '';

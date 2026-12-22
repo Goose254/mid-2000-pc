@@ -65,7 +65,7 @@ export const RegionalMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =>
             label: t('regionalOptions'),
             content: (
               <div className={styles.sheet}>
-                <fieldset>
+                <fieldset className={styles.formats}>
                   <legend>{t('standards')}</legend>
                   <p>{t('description')}</p>
                   <p>{t('choose')}</p>

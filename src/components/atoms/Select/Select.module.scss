@@ -8,7 +8,7 @@ $row: 13px;
   height: 21px;
   min-width: 0;
   padding: 2px 19px 2px 2px;
-  border: 1px solid #7f9db9;
+  border: 1px solid var(--combo-edge, #7f9db9);
   background:
     var(--combo-arrow) right calc(var(--combo-inset) + 4px) center / 9px 6px no-repeat,
     var(--combo-button) right var(--combo-inset) center / 17px calc(100% - 2 * var(--combo-inset)) no-repeat,
@@ -41,8 +41,8 @@ $row: 13px;
   }
 
   &[aria-disabled] {
-    border-color: #c9c7ba;
-    background-color: #f5f4ea;
+    border-color: var(--off-edge, #c9c7ba);
+    background-color: var(--off-face, #f5f4ea);
     background-image: var(--combo-arrow-off), var(--combo-button-off);
     color: #aca899;
   }
@@ -118,7 +118,7 @@ $row: 13px;
   overflow: hidden auto;
   min-width: 0;
   padding: 1px;
-  border: 1px solid #7f9db9;
+  border: 1px solid var(--field-edge, #7f9db9);
   background: #fff;
   color: #000;
   font-family: var(--font-ui);

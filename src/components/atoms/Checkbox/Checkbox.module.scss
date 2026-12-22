@@ -48,7 +48,7 @@
 }
 
 .checkboxInput:disabled + .checkboxIndicator {
-  border-color: #cac8bb;
+  border-color: var(--off-edge, #cac8bb);
   background: #fff;
 }
 

@@ -8,7 +8,15 @@
   --face-edge: #d8d2bd;
   --face-shadow: #aca899;
   --face-status: linear-gradient(180deg, #bfbdb0 1px, #d7d4c5 1px 2px, #e8e5d4 2px 3px, #eeebd9 3px 4px, #ece9d8 4px, #ebe8d4 11px, #e7e4d1 13px, #dddbc7 15px, #d9d6c0 16px, #dfdcca 17px);
-  --face-sheet: linear-gradient(180deg, #fcfcfe, #f4f3ee);
+  --face-sheet: linear-gradient(180deg, #fcfcfe, #f4f3ee 80%);
+  --face-glint: #f1efe2;
+  --sheet-shadow: #e3e0d0;
+  --button-face: linear-gradient(180deg, #fff 1px, #fcfcfb 2px, #f6f6f3 6px, #f0f0ea calc(100% - 3px), #ebebe5 calc(100% - 3px) calc(100% - 2px), #e2dfd6 calc(100% - 2px) calc(100% - 1px), #d6d0c5 calc(100% - 1px));
+  --button-face-down: linear-gradient(180deg, #cdcac3, #e3e3db 3px, #e5e5de calc(100% - 2px), #f2f2f1);
+  --button-ring: linear-gradient(180deg, #cee7ff 1px, #bcd4f6 1px 3px, #89ade4 calc(100% - 3px) calc(100% - 1px), #6982ee calc(100% - 1px));
+  --button-ring-hot: linear-gradient(180deg, #fff0cf 1px, #fdd889 1px 3px, #f8b330 calc(100% - 3px) calc(100% - 1px), #e59700 calc(100% - 1px));
+  --tab-face: linear-gradient(180deg, #fff, #f6f6f3 5px, #f0f0ea calc(100% - 2px), #ebebe5);
+  --scroll-track: #eeede5 1px, #f3f1ec 1px, #fefefb 16px, #eeede5 16px;
   --title-face: linear-gradient(180deg, #0058ee 0px 1px, #3f97ff 1px 2px, #2b90ff 2px 3px, #0372ff 3px 4px, #0365f1 4px 5px, #005ce9 5px 6px, #0058e6 6px 7px, #0054e3 7px 8px, #0054e3 8px 9px, #0054e3 9px 10px, #0055e5 10px 11px, #0055e5 11px 12px, #0055e5 12px 13px, #0055e5 13px 14px, #0055e5 14px 15px, #0055ea 15px 16px, #0055ea 16px 17px, #0058ee 17px 18px, #005bf2 18px 19px, #005af5 19px 20px, #0060f9 20px 21px, #0164f9 21px 22px, #026afe 22px 23px, #026afe 23px 24px, #026afe 24px 25px, #026afe 25px 26px, #0065fd 26px 27px, #0060fc 27px 28px, #004de3 28px 29px, #0043cf 29px 30px);
   --title-face-fixed: linear-gradient(180deg, #0058ee 0px 1px, #3f97ff 1px 2px, #2b90ff 2px 3px, #0372ff 3px 4px, #0365f1 4px 5px, #005ce9 5px 6px, #0058e6 6px 7px, #0054e3 7px 8px, #0054e3 8px 9px, #0054e3 9px 10px, #0055e5 10px 11px, #0055e5 11px 12px, #0055e5 12px 13px, #0055e5 13px 14px, #0055ea 14px 15px, #0055ea 15px 16px, #0058ee 16px 17px, #005bf2 17px 18px, #005af5 18px 19px, #0060f9 19px 20px, #0164f9 20px 21px, #026afe 21px 22px, #026afe 22px 23px, #026afe 23px 24px, #026afe 24px 25px, #0065fd 25px 26px, #0060fc 26px 27px, #004de3 27px 28px, #0043cf 28px 29px);
   --title-face-inactive: linear-gradient(180deg, #688de0 0px 1px, #98b2e8 1px 2px, #9db9eb 2px 3px, #8aace7 3px 4px, #7ea2e4 4px 5px, #7b9de1 5px 6px, #7a99e0 6px 7px, #7996de 7px 8px, #7996de 8px 9px, #7996de 9px 10px, #7996de 10px 11px, #7a96df 11px 12px, #7a96df 12px 13px, #7a96df 13px 14px, #7a96e0 14px 15px, #7b97e0 15px 16px, #7b99e1 16px 17px, #7b99e1 17px 18px, #7d9be3 18px 19px, #7d9be3 19px 20px, #7f9fe6 20px 21px, #7fa2e6 21px 22px, #80a5e7 22px 23px, #81a7e8 23px 24px, #82a9e9 24px 25px, #82a9e9 25px 26px, #81a7e8 26px 27px, #80a5e7 27px 28px, #7e9de5 28px 29px, #7a93df 29px 30px);

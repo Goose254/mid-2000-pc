@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './tools.module.scss';
 
@@ -55,6 +55,11 @@ export const DiskCleanupMainWindow: React.FC<SingleWindowProps> = ({ windowId })
   };
   const icons: Record<Category, string> = { internet: InternetIcon, recycleBin: RECYCLE_ICONS[16], temporary: FileIcon };
   const freed = checked.reduce((sum, category) => sum + sizes[category], 0);
+
+  // Le calcul tient dans une petite boîte, le choix des fichiers dans une grande.
+  useLayoutEffect(() => {
+    useWindowsStore.getState().setWindowSize(windowId, { width: 390, height: isWorking ? 125 : 470 });
+  }, [windowId, isWorking]);
 
   useEffect(() => {
     if (!isWorking) return;

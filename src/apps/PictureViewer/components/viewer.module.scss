@@ -52,12 +52,12 @@
     background: none;
 
     &:hover:not(:disabled) {
-      border-color: #c1c0b6;
+      border-color: var(--tool-edge, #c1c0b6);
       background: #fff;
     }
 
     &:active:not(:disabled) {
-      background: #e0dfd4;
+      background: var(--tool-down, #e0dfd4);
     }
 
     &:disabled {

@@ -46,7 +46,7 @@
 .tableContainer {
     background: white;
     padding: 1px;
-    border: 1px solid #7f9db9;
+    border: 1px solid var(--field-edge, #7f9db9);
     flex: 0 0 auto;
     height: 84px;
     min-width: 0;

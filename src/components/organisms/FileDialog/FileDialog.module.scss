@@ -65,14 +65,14 @@
     background: none;
 
     &:hover:not(:disabled) {
-      border-color: #cecec3;
+      border-color: var(--tool-edge, #cecec3);
       background: linear-gradient(#fff, #f0f0e9);
     }
 
     &.open,
     &:active:not(:disabled) {
-      border-color: #9d9d92;
-      background: #e3e2da;
+      border-color: var(--tool-edge-down, #9d9d92);
+      background: var(--tool-down, #e3e2da);
     }
 
     &:disabled {
@@ -102,7 +102,7 @@
   width: 87px;
   padding: 1px 1px 0;
   border: 1px solid;
-  border-color: #e6e4d3 #cbc8ba #cbc8ba #e6e4d3;
+  border-color: #e6e4d3 var(--header-shade-dark, #cbc8ba) var(--header-shade-dark, #cbc8ba) #e6e4d3;
   background: #f9f8f3;
   box-shadow: inset 1px 1px #fff, inset -1px 0 #fff;
   overflow: hidden;
@@ -123,7 +123,7 @@
     text-align: center;
 
     &:hover {
-      border-color: #cecec3;
+      border-color: var(--tool-edge, #cecec3);
       background: linear-gradient(#fff, #f3f2eb);
     }
 
@@ -149,7 +149,7 @@
   flex-flow: column wrap;
   align-content: flex-start;
   padding: 1px 0 0 1px;
-  border: 1px solid #7f9db9;
+  border: 1px solid var(--field-edge, #7f9db9);
   background: #fff;
   overflow: auto hidden;
 

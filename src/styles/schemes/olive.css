@@ -22,6 +22,12 @@
   --taskbar-shadow: none;
   --start-item: #3f4a1c;
   --start-actions: #1c1f10;
+  --button-edge: #376206;
+  --button-face: linear-gradient(180deg, #fffff6 1px, #fefdf3, #f6f3e0 calc(100% - 3px), #efead6 calc(100% - 2px), #e2d8b8);
+  --button-ring: linear-gradient(180deg, #c2d18f 1px, #b1cb80 1px 3px, #90c154 calc(100% - 3px) calc(100% - 1px), #a8a766 calc(100% - 1px));
+  --button-ring-hot: linear-gradient(180deg, #fcc595 1px, #edbd96 1px 3px, #e3914f calc(100% - 3px) calc(100% - 1px), #cf7225 calc(100% - 1px));
+  --field-edge: #a4b97f;
+  --combo-edge: #a4b97f;
   --selection: #93a070;
   --selection-inactive: #c3cbaf;
   --explorer-pane-top: #ccd9ad;

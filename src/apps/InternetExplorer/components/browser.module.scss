@@ -224,7 +224,7 @@
   progress {
     width: 100%;
     height: 14px;
-    border: 1px solid #7f9db9;
+    border: 1px solid var(--field-edge, #7f9db9);
     appearance: none;
     background: #fff;
 

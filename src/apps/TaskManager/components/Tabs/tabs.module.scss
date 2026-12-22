@@ -7,15 +7,17 @@
     flex-direction: column;
     justify-content: space-between;
     min-width: 0;
+    min-height: 0;
 }
 
 .tableContainer {
     background: white;
     padding: 1px;
-    border: 1px solid #7f9db9;
-    flex-grow: 1;
+    border: 1px solid var(--field-edge, #7f9db9);
+    flex: 1 1 0;
     margin-bottom: 8px;
     min-width: 0;
+    min-height: 0;
 }
 
 .buttons {

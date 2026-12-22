@@ -229,7 +229,7 @@ $pointer: var(--cursor-pointer);
 /* Comptes */
 .accountGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr));
   gap: 8px;
 }
 
@@ -340,7 +340,7 @@ $pointer: var(--cursor-pointer);
   gap: 6px;
   max-height: 200px;
   padding: 6px;
-  border: 1px solid #7f9db9;
+  border: 1px solid var(--field-edge, #7f9db9);
   overflow-y: auto;
 }
 
