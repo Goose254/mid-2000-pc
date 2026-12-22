@@ -105,8 +105,8 @@ import StartMyPicturesIcon from '@/assets/windows-icons/mydocs.dll_14_101-10.png
 import StartMyMusicIcon from '@/assets/windows-icons/shell32.dll_14_237-10.png';
 import StartMyComputerIcon from '@/assets/windows-icons/explorer.exe_14_100-10.png';
 
-import NotepadIcon32 from '@/assets/windows-icons/file-text-32.png';
-import NotepadIcon16 from '@/assets/windows-icons/file-text-16.png';
+import NotepadIcon32 from '@/assets/icons/notepad.svg';
+import NotepadIcon16 from '@/assets/icons/notepad-16.svg';
 
 import TaskManagerIcon32 from '@/assets/windows-icons/taskmgr-icon-32.png';
 import TaskManagerIcon16 from '@/assets/windows-icons/taskmgr-icon-16.png';

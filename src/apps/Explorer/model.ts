@@ -51,6 +51,7 @@ import AudioFile32 from '@/assets/program-icons/wmplayer.exe_14_120-7.png';
 import AudioFile48 from '@/assets/program-icons/wmplayer.exe_14_120-6.png';
 import RichText16 from '@/assets/program-icons/wordpad.exe_14_128-7.png';
 import RichText32 from '@/assets/program-icons/wordpad.exe_14_128-6.png';
+import MyDocs16 from '@/assets/icons/my-documents-16.svg';
 import MyDocs24 from '@/assets/windows-icons/mydocs.dll_14_100-10.png';
 import Computer16 from '@/assets/windows-icons/mycomputer-16.png';
 import Computer24 from '@/assets/windows-icons/mycomputer-24.png';
@@ -75,14 +76,14 @@ import MyDocs48 from '@/assets/windows-icons/shell32.dll_14_235-8.png';
 import LocalDisk48 from '@/assets/windows-icons/shell32.dll_14_9-6.png';
 import Floppy48 from '@/assets/windows-icons/shell32.dll_14_7-6.png';
 import Cd48 from '@/assets/windows-icons/shell32.dll_14_12-6.png';
-import Desktop48 from '@/assets/windows-icons/desk.cpl_14_40-6.png';
+import DesktopPlace from '@/assets/icons/desktop-place.svg';
 import Recycle32 from '@/assets/windows-icons/shell32.dll_14_254-7.png';
 import ControlPanel32 from '@/assets/windows-icons/shell32.dll_14_137-8.png';
 import NetworkPlaces from '@/assets/icons/network-places.svg';
 import SearchResults from '@/assets/icons/search-results.svg';
 import SharedFolder48 from '@/assets/windows-icons/shell32.dll_14_267-6.png';
-import FileText16 from '@/assets/windows-icons/file-text-16.png';
-import FileText32 from '@/assets/windows-icons/file-text-32.png';
+import FileText16 from '@/assets/icons/text-document-16.svg';
+import FileText32 from '@/assets/icons/text-document.svg';
 
 /** Jeu d'icônes d'une entité, indexé par taille (px). */
 export interface IconSet {
@@ -113,7 +114,7 @@ export const PICS_ICONS = iconSet(MyPictures16, MyPictures, MyPictures, MyPictur
 export const MUSIC_ICONS = iconSet(Music16, Music24, Music32, Music48);
 export const SHARED_ICONS = uniform(SharedFolder48);
 export const FAVORIS_ICONS = iconSet(Favoris16, Favoris24, Favoris32, Favoris48);
-export const MYDOCS_ICONS = iconSet(MyDocs24, MyDocs24, MyDocs32, MyDocs48);
+export const MYDOCS_ICONS = iconSet(MyDocs16, MyDocs24, MyDocs32, MyDocs48);
 export const FILE_TEXT_ICONS = iconSet(FileText16, FileText16, FileText32, FileText32);
 export const FILE_GENERIC_ICONS = uniform(BlankFile);
 export const HTML_ICONS = iconSet(HtmlFile16, HtmlFile32, HtmlFile32, HtmlFile48);
@@ -132,7 +133,7 @@ export const SharedFolderIcon = SharedFolder48;
 export const FolderIcon = Folder16;
 export const OpenFolderIcon = OpenFolder;
 export const MyDocumentsIcon = MyDocs32;
-export const DesktopFolderIcon = Desktop48;
+export const DesktopFolderIcon = DesktopPlace;
 export const RecycleIcon = Recycle32;
 export const ControlPanelIcon = ControlPanel32;
 export const NetworkPlacesIcon = NetworkPlaces;
@@ -344,6 +345,7 @@ export const folderIconSet = (path: string): IconSet => {
   const p = normalizePath(path).toLowerCase();
   if (p === SPECIAL_PATHS.myDocuments.toLowerCase()) return MYDOCS_ICONS;
   if (p === SPECIAL_PATHS.myPictures.toLowerCase()) return PICS_ICONS;
+  if (p === SPECIAL_PATHS.desktop.toLowerCase()) return uniform(DesktopPlace);
   if (p === SPECIAL_PATHS.myMusic.toLowerCase()) return MUSIC_ICONS;
   if (p === SPECIAL_PATHS.favoris.toLowerCase()) return FAVORIS_ICONS;
   if (p === SPECIAL_PATHS.sharedDocuments.toLowerCase()) return SHARED_ICONS;

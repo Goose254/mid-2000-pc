@@ -21,7 +21,7 @@ import { caretPosition, findNext, lineStart, replaceAll, SearchOptions } from '.
 import { FontDialog } from '@/components/organisms/FontDialog/FontDialog';
 import { GoToDialog } from './GoToDialog';
 import { SearchDialog } from './SearchDialog';
-import NotepadIcon from '@/assets/windows-icons/file-text-32.png';
+import NotepadIcon from '@/assets/icons/notepad.svg';
 
 interface NotepadProps {
   windowId: string;

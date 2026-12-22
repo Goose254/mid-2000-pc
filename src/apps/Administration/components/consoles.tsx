@@ -13,7 +13,7 @@ import EventsIcon from '@/assets/icons/event-viewer.svg';
 import ManagementIcon from '@/assets/icons/computer-management.svg';
 import ServicesIcon from '@/assets/icons/services.svg';
 import ToolsIcon from '@/assets/icons/admin-tools.svg';
-import LogIcon from '@/assets/windows-icons/file-text-16.png';
+import LogIcon from '@/assets/icons/text-document-16.svg';
 import { ConsoleFrame } from './ConsoleFrame';
 import { DeviceManager } from './DeviceManager';
 import { DiskManagement } from './DiskManagement';

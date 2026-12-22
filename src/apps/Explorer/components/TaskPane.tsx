@@ -141,13 +141,14 @@ export const TaskPane: React.FC = () => {
         : single
           ? { label: tTrash('restoreThis'), icon: RecycleIcon, onClick: () => explorer.restoreFromTrash('selection') }
           : { label: tTrash('restoreAll'), icon: RecycleIcon, onClick: () => explorer.restoreFromTrash('all') };
-      const isEmpty = explorer.trashCount === 0;
+      // Vide, la Corbeille n'a rien à proposer.
+      if (explorer.trashCount === 0) return { title: '', list: [] };
       return {
         title: tTrash('tasksTitle'),
         picture: RecycleIcon,
         list: [
-          { label: tTrash('empty'), icon: RecycleIcon, onClick: isEmpty ? undefined : explorer.emptyTrash },
-          { ...restore, onClick: isEmpty ? undefined : restore.onClick },
+          { label: tTrash('empty'), icon: RecycleIcon, onClick: explorer.emptyTrash },
+          restore,
         ],
       };
     }
@@ -238,11 +239,11 @@ export const TaskPane: React.FC = () => {
   };
   const network: Task = { label: t('task.network'), icon: NetworkIcon, onClick: () => navigate(NETWORK_PLACES) };
   if (location.kind !== 'computer') {
-    addPlace(explorer.parent);
+    if (location.kind !== 'trash') addPlace(explorer.parent);
     addPlace(folderLocation(SPECIAL_PATHS.desktop));
   }
   addPlace(folderLocation(SPECIAL_PATHS.myDocuments));
-  addPlace(folderLocation(SPECIAL_PATHS.sharedDocuments));
+  if (location.kind !== 'trash') addPlace(folderLocation(SPECIAL_PATHS.sharedDocuments));
   addPlace(COMPUTER);
   const otherPlaces: Task[] = places.map((place) => ({
     label: locationTitle(place),
