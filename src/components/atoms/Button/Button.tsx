@@ -19,7 +19,7 @@ export const Button: React.FC<ButtonProps> = ({
 
   return (
     <button className={buttonClasses} {...props}>
-      {children}
+      {typeof children === 'string' ? <span className="pixel-center">{children}</span> : children}
     </button>
   );
 };

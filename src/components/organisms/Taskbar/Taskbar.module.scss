@@ -5,7 +5,7 @@ $taskbar-height: var(--taskbar-height);
 
 // Variables pour le bouton Start
 $start-button-height: $taskbar-height;
-$start-button-padding: 0 26px 0 6px;
+$start-button-padding: 0 25px 0 5px;
 $start-button-color: white;
 $start-button-font-family: var(--font-heading);
 $start-button-font-size: 16px;
@@ -184,7 +184,12 @@ $taskbar-window-buttons-margin-left: 8px;
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
+
+  > :last-child {
+    margin-left: 6px;
+  }
+
   height: $taskbar-tools-height;
   margin-left: auto;
   padding: $taskbar-tools-padding;

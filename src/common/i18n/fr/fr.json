@@ -478,5 +478,11 @@
         "sophie": "Sophie",
         "julien": "Julien (Bidouille PC)"
     },
-    "safeMode": "Mode sans échec"
+    "safeMode": "Mode sans échec",
+    "whatsThis": {
+        "none": "Aucune rubrique d'aide n'est associée à cet élément.",
+        "ok": "Ferme la boîte de dialogue et enregistre toutes les modifications effectuées.",
+        "cancel": "Ferme la boîte de dialogue sans enregistrer les modifications effectuées.",
+        "apply": "Enregistre toutes les modifications effectuées sans fermer la boîte de dialogue."
+    }
 }

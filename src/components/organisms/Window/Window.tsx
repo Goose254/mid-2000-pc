@@ -55,6 +55,7 @@ export const Window: React.FC<WindowProps> = ({
     zIndex,
     alwaysOnTop,
     fixedSize,
+    hideTitleIcon,
     size,
     position,
     buttons,
@@ -399,6 +400,7 @@ export const Window: React.FC<WindowProps> = ({
       className={`
         ${styles.window}
         ${isMaximized ? styles.maximized : ''}
+        ${fixedSize ? styles.fixed : ''}
         ${!isActive ? styles.inactive + " inactive" : ''}
         ${getAnimationClass()}
         ${(isDragging || isResizing !== 'none' || startRestoreFromTaskbar) ? styles['no-transition'] : ''}
@@ -435,7 +437,7 @@ export const Window: React.FC<WindowProps> = ({
           // On passe toutes les informations nécessaires via un objet `options`
           options={{
             title,
-            icon,
+            icon: hideTitleIcon ? undefined : icon,
             isMaximized,
             isActive,
             buttons: titleBarButtons,

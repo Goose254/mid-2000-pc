@@ -1,7 +1,4 @@
 .sheet {
-  // Les feuilles de propriétés s'écrivent en MS Sans Serif, le reste du système en Tahoma.
-  --font-ui: var(--font-dialog);
-
   font-family: var(--font-ui);
   display: flex;
   flex-direction: column;
@@ -21,7 +18,7 @@
 }
 
 .dialog {
-  margin: -6px -4px -2px;
+  margin: -7px -6px -4px;
 }
 
 .panel {
@@ -30,7 +27,9 @@
   min-width: 0;
   box-sizing: border-box;
   padding: 14px 12px;
-  background: linear-gradient(180deg, #fcfcfe, #f4f3ee);
+  border: 1px solid #fcfcfe;
+  border-top-width: 2px;
+  background: linear-gradient(180deg, #fcfcfe, #f4f3ee) padding-box;
 
   hr {
     height: 0;
@@ -47,7 +46,6 @@
     padding: 4px 10px 10px;
     border: 1px solid #d0d0bf;
     border-radius: 4px;
-
   }
 
   // Sans priorité : une mise en page à colonnes doit pouvoir l'annuler.
@@ -70,14 +68,14 @@
   display: flex;
   flex-shrink: 0;
   justify-content: flex-end;
-  gap: 6px;
-  margin-top: 10px;
+  gap: 8px;
+  margin-top: 9px;
 }
 
 .window {
   display: flex;
   flex: 1;
   min-height: 0;
-  padding: 8px 7px 10px;
+  padding: 7px 8px 8px 6px;
   outline: none;
 }

@@ -96,6 +96,7 @@ export interface WindowsState {
       | 'size'
       | 'fixedSize'
       | 'taskbarButton'
+      | 'hideTitleIcon'
       | 'buttons'
     >>
   ) => void;
@@ -206,6 +207,7 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
           // Les nouvelles options, avec une valeur par défaut si non fourni
           fixedSize,
           taskbarButton: options.taskbarButton,
+          hideTitleIcon: options.hideTitleIcon,
           buttons: {
             help: {
               visible: options.buttons?.help?.visible ?? false,

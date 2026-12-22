@@ -15,7 +15,7 @@ type SheetDialogProps = PropertySheetProps & {
 
 /** Feuille de propriétés dans une boîte de dialogue. */
 export const SheetDialog: React.FC<SheetDialogProps> = ({ windowId, title, width = 340, panelHeight = 320, ...sheet }) => (
-  <Dialog windowId={windowId} title={title} onClose={sheet.onClose} onEnter={() => acceptSheet(sheet)}>
+  <Dialog hasHelp windowId={windowId} title={title} onClose={sheet.onClose} onEnter={() => acceptSheet(sheet)}>
     <div className={styles.dialog} style={{ width, '--panel-height': `${panelHeight}px` } as React.CSSProperties}>
       <PropertySheet {...sheet} />
     </div>

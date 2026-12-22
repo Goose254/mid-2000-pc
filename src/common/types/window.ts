@@ -20,6 +20,8 @@ export interface WindowInfo {
   alwaysOnTop?: boolean;
   /** Bouton dans la barre des tâches même sans pouvoir être réduite (feuille de propriétés). */
   taskbarButton?: boolean;
+  /** Sans icône dans la barre de titre (feuille de propriétés) ; celle de la barre des tâches reste. */
+  hideTitleIcon?: boolean;
   /** Réduite, la fenêtre n'a pas de bouton dans la barre des tâches. */
   hideWhenMinimized?: boolean;
   /**

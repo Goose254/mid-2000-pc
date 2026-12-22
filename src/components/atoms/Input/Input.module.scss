@@ -11,7 +11,7 @@
 .xpInput {
   width: 100%;
   min-height: 21px;
-  padding: 2px 4px;
+  padding: 2px 3px;
   color: #000;
   background: #fff;
   border: 1px solid #7f9db9;
@@ -32,9 +32,9 @@
 
 .dropdownButton {
   position: absolute;
-  top: 1px;
-  right: 1px;
-  bottom: 1px;
+  top: calc(var(--combo-inset) + 1px);
+  right: calc(var(--combo-inset) + 1px);
+  bottom: calc(var(--combo-inset) + 1px);
   width: 17px;
   padding: 0;
   border: 0;
@@ -47,11 +47,11 @@
   }
 
   &:active {
-    filter: brightness(0.9);
+    background-image: var(--combo-arrow), var(--combo-button-down);
   }
 
   &:disabled {
-    background-image: var(--combo-arrow-off);
+    background-image: var(--combo-arrow-off), var(--combo-button-off);
   }
 }
 

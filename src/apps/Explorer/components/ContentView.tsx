@@ -7,6 +7,7 @@ import { fileKind } from '@/common/fs';
 import { imageSource } from '@/common/wallpapers';
 import { isCutPath } from '@/common/stores/fileClipboardStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { IconLabel } from '@/components/atoms/IconLabel/IconLabel';
 import { RenameInput } from '@/components/atoms/RenameInput/RenameInput';
 import { startFileDrag } from '@/components/organisms/FileDrag/startFileDrag';
 import ShortcutArrow from '@/assets/ui/shortcut-overlay-xp.png';
@@ -42,10 +43,17 @@ const ItemIcon: React.FC<{ item: ExplorerItem; size: IconSize }> = ({ item, size
 };
 
 /** Libellé d'un élément : bascule en champ d'édition pendant le renommage. */
-const ItemLabel: React.FC<{ item: ExplorerItem; className: string }> = ({ item, className }) => {
-  const { state, commitRename, cancelRename } = useExplorer();
+const ItemLabel: React.FC<{ item: ExplorerItem; className?: string; isBelow?: boolean }> = ({ item, className = '', isBelow = false }) => {
+  const { state, isSelected, commitRename, cancelRename } = useExplorer();
   if (state.renaming === item.key) {
     return <RenameInput itemKey={item.key} name={item.label} onCommit={commitRename} onCancel={cancelRename} />;
+  }
+  if (isBelow) {
+    return (
+      <IconLabel width={72} isExpanded={isSelected(item.key)} className={styles.name}>
+        {item.label}
+      </IconLabel>
+    );
   }
   return <span data-item-name="" className={`${styles.name} ${className}`}>{item.label}</span>;
 };
@@ -198,7 +206,7 @@ const ItemCells: React.FC<{ items: ExplorerItem[]; mode: Exclude<ViewMode, 'deta
           {items.map((item) => (
             <div key={item.key} {...itemProps(item, styles.iconItem)}>
               <ItemIcon item={item} size={32} />
-              <ItemLabel item={item} className={styles.iconLabel} />
+              <ItemLabel item={item} isBelow />
             </div>
           ))}
         </div>
@@ -211,7 +219,7 @@ const ItemCells: React.FC<{ items: ExplorerItem[]; mode: Exclude<ViewMode, 'deta
               <div className={styles.thumbFrame}>
                 <Thumbnail item={item} />
               </div>
-              <ItemLabel item={item} className={styles.iconLabel} />
+              <ItemLabel item={item} isBelow />
             </div>
           ))}
         </div>

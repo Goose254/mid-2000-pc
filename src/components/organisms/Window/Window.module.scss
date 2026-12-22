@@ -1,22 +1,6 @@
-// Variables éventuelles (vous pouvez les adapter si besoin)
-$border-width: 4px;
+$border-width: var(--frame-width, 4px);
 $corner-size: 6px;
 $resizer-height: 4px;
-$inactive-left-border-top: var(--chrome-window-left-border-inactive-top, url(../../../assets/window-borders/window-left-border-inactive-top.png));
-$inactive-left-border-bottom: var(--chrome-window-left-border-inactive-bottom, url(../../../assets/window-borders/window-left-border-inactive-bottom.png));
-$inactive-left-border-center: var(--chrome-window-left-border-inactive-center, url(../../../assets/window-borders/window-left-border-inactive-center.png));
-
-$active-left-border-top: var(--chrome-window-left-border-active-top, url(../../../assets/window-borders/window-left-border-active-top.png));
-$active-left-border-bottom: var(--chrome-window-left-border-active-bottom, url(../../../assets/window-borders/window-left-border-active-bottom.png));
-$active-left-border-center: var(--chrome-window-left-border-active-center, url(../../../assets/window-borders/window-left-border-active-center.png));
-
-$active-right-border-top: var(--chrome-window-right-border-active-top, url(../../../assets/window-borders/window-right-border-active-top.png));
-$active-right-border-bottom: var(--chrome-window-right-border-active-bottom, url(../../../assets/window-borders/window-right-border-active-bottom.png));
-$active-right-border-center: var(--chrome-window-right-border-active-center, url(../../../assets/window-borders/window-right-border-active-center.png));
-
-$active-bottom-border-left: var(--chrome-window-bottom-border-active-left, url(../../../assets/window-borders/window-bottom-border-active-left.png));
-$active-bottom-border-right: var(--chrome-window-bottom-border-active-right, url(../../../assets/window-borders/window-bottom-border-active-right.png));
-$active-bottom-border-center: var(--chrome-window-bottom-border-active-center, url(../../../assets/window-borders/window-bottom-border-active-center.png));
 
 // Style de la fenêtre
 .window {
@@ -33,26 +17,20 @@ $active-bottom-border-center: var(--chrome-window-bottom-border-active-center, u
     }
   }
 
+  // Fenêtre de taille fixe : cadre et barre de titre plus fins d'un pixel.
+  &.fixed {
+    --frame-width: 3px;
+    --title-height: 29px;
+    --title-face: var(--title-face-fixed);
+    --title-face-inactive: var(--title-face-fixed-inactive);
+    --frame-bottom: var(--frame-bottom-fixed);
+    --frame-bottom-inactive: var(--frame-bottom-fixed-inactive);
+  }
+
   &.inactive {
-    // Lorsqu'une fenêtre est inactive, on remplace les images de bord active
-    .window-left-border {
-      background-image:
-        var(--chrome-window-left-border-inactive-top, url(../../../assets/window-borders/window-left-border-inactive-top.png)),
-        var(--chrome-window-left-border-inactive-bottom, url(../../../assets/window-borders/window-left-border-inactive-bottom.png)),
-        var(--chrome-window-left-border-inactive-center, url(../../../assets/window-borders/window-left-border-inactive-center.png));
-    }
-    .window-right-border {
-      background-image:
-        var(--chrome-window-right-border-inactive-top, url(../../../assets/window-borders/window-right-border-inactive-top.png)),
-        var(--chrome-window-right-border-inactive-bottom, url(../../../assets/window-borders/window-right-border-inactive-bottom.png)),
-        var(--chrome-window-right-border-inactive-center, url(../../../assets/window-borders/window-right-border-inactive-center.png));
-    }
-    .window-bottom-border {
-      background-image:
-        var(--chrome-window-bottom-border-inactive-left, url(../../../assets/window-borders/window-bottom-border-inactive-left.png)),
-        var(--chrome-window-bottom-border-inactive-right, url(../../../assets/window-borders/window-bottom-border-inactive-right.png)),
-        var(--chrome-window-bottom-border-inactive-center, url(../../../assets/window-borders/window-bottom-border-inactive-center.png));
-    }
+    --frame-left: var(--frame-left-inactive);
+    --frame-right: var(--frame-right-inactive);
+    --frame-bottom: var(--frame-bottom-inactive);
   }
 
   // Animation states - fading for minimize/restore
@@ -95,13 +73,7 @@ $active-bottom-border-center: var(--chrome-window-bottom-border-active-center, u
   flex-shrink: 0;
   width: $border-width;
   height: 100%;
-  background-image: 
-    $active-left-border-top,
-    $active-left-border-bottom,
-    $active-left-border-center;
-  background-position: left top, left bottom, left center;
-  background-repeat: no-repeat, no-repeat;
-  background-size: auto, auto, $border-width calc(100% - 8px);
+  background: var(--frame-left) right / 4px 100% no-repeat;
   cursor: var(--cursor-ew-resize);
 }
 
@@ -110,13 +82,7 @@ $active-bottom-border-center: var(--chrome-window-bottom-border-active-center, u
   flex-shrink: 0;
   width: $border-width;
   height: 100%;
-  background-image: 
-    $active-right-border-top,
-    $active-right-border-bottom,
-    $active-right-border-center;
-  background-position: left top, left bottom, left center;
-  background-repeat: no-repeat, no-repeat;
-  background-size: auto, auto, $border-width calc(100% - 8px);
+  background: var(--frame-right) right / 4px 100% no-repeat;
   cursor: var(--cursor-ew-resize);
 }
 
@@ -125,13 +91,27 @@ $active-bottom-border-center: var(--chrome-window-bottom-border-active-center, u
   flex-shrink: 0;
   width: 100%;
   min-height: $border-width;
-  background-image: 
-    $active-bottom-border-left,
-    $active-bottom-border-right,
-    $active-bottom-border-center;
-  background-position: left top, right top, left top;
-  background-repeat: no-repeat, no-repeat;
-  background-size: auto, auto, 100% $border-width;
+  // Les filets des côtés descendent jusqu'en bas.
+  background: var(--frame-bottom);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: calc(#{$border-width} - 2px);
+    width: 2px;
+    height: 2px;
+    background: var(--frame-left) left / 4px 100% no-repeat;
+    pointer-events: none;
+  }
+
+  &::after {
+    right: 0;
+    left: auto;
+    background: var(--frame-right) right / 4px 100% no-repeat;
+  }
+
   cursor: var(--cursor-ns-resize);
 }
 

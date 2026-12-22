@@ -6,8 +6,8 @@
   border-radius: 0;
   appearance: none;
   background:
-    var(--combo-arrow) right 5px center / 9px 6px no-repeat,
-    var(--combo-button) right 1px center / 17px calc(100% - 2px) no-repeat,
+    var(--combo-arrow) right calc(var(--combo-inset) + 4px) center / 9px 6px no-repeat,
+    var(--combo-button) right var(--combo-inset) center / 17px calc(100% - 2 * var(--combo-inset)) no-repeat,
     #fff;
   color: #000;
   font-family: var(--font-ui);
@@ -23,16 +23,25 @@
     background-image: var(--combo-arrow), var(--combo-button-hot);
   }
 
+  &:active:not(:disabled) {
+    background-image: var(--combo-arrow), var(--combo-button-down);
+  }
+
   // La valeur choisie est surlignée tant que la liste a le clavier.
   &:focus-visible {
-    background-color: var(--selection, #316ac5);
     color: #fff;
+    // Le bleu s'arrête à deux pixels du cadre et avant le bouton.
+    background:
+      var(--combo-arrow) right calc(var(--combo-inset) + 4px) center / 9px 6px no-repeat,
+      var(--combo-button) right var(--combo-inset) center / 17px calc(100% - 2 * var(--combo-inset)) no-repeat,
+      linear-gradient(var(--selection, #316ac5), var(--selection, #316ac5)) 2px 2px / calc(100% - 23px) calc(100% - 4px) no-repeat,
+      #fff;
   }
 
   &:disabled {
     border-color: #c9c7ba;
     background-color: #f5f4ea;
-    background-image: var(--combo-arrow-off), none;
+    background-image: var(--combo-arrow-off), var(--combo-button-off);
     color: #aca899;
   }
 }

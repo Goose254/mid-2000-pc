@@ -29,7 +29,7 @@ export const FontDialog: React.FC<FontDialogProps> = ({ windowId, font, onSubmit
   const styleIndex = STYLES.findIndex((style) => style.bold === draft.bold && style.italic === draft.italic);
 
   return (
-    <Dialog windowId={windowId} title={t('title')} onClose={onClose} onEnter={() => onSubmit(draft)}>
+    <Dialog hasHelp windowId={windowId} title={t('title')} onClose={onClose} onEnter={() => onSubmit(draft)}>
       <div className={styles.fontLists}>
         <label>
           <span>{t('family')}</span>

@@ -1,36 +1,42 @@
-$btn-bg:         linear-gradient(180deg, #fff, #ecebe5 86%, #d8d0c4);
-$btn-active-bg:  linear-gradient(180deg, #cdcac3, #e3e3db 8%, #e5e5de 94%, #f2f2f1);
-$btn-border:     1px solid #003c74;
-$btn-border-radius: 3px;
-$btn-shadow-hover: inset -1px 1px #fff0cf, inset 1px 2px #fdd889, inset -2px 2px #fbc761, inset 2px -2px #e5a01a;
-$btn-shadow-focus: inset -1px 1px #cee7ff, inset 1px 2px #98b8ea, inset -2px 2px #bcd4f6, inset 1px -1px #89ade4, inset 2px -2px #89ade4;
+// Relevés sur Windows XP, une rangée de pixels après l'autre.
+$face: linear-gradient(180deg, #fff 1px, #fcfcfb 2px, #f6f6f3 6px, #f0f0ea calc(100% - 3px), #ebebe5 calc(100% - 3px) calc(100% - 2px), #e2dfd6 calc(100% - 2px) calc(100% - 1px), #d6d0c5 calc(100% - 1px));
+$face-pressed: linear-gradient(180deg, #cdcac3, #e3e3db 3px, #e5e5de calc(100% - 2px), #f2f2f1);
+$ring: linear-gradient(180deg, #cee7ff 1px, #bcd4f6 1px 3px, #89ade4 calc(100% - 3px) calc(100% - 1px), #6982ee calc(100% - 1px));
+$ring-hot: linear-gradient(180deg, #fff0cf 1px, #fdd889 1px 3px, #f8b330 calc(100% - 3px) calc(100% - 1px), #e59700 calc(100% - 1px));
+
+// Liseré de deux pixels (bouton par défaut ou survolé) autour de la face.
+@mixin ring($colors) {
+  background: $face 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat padding-box, $colors padding-box;
+}
 
 .xpButton {
   max-width: fit-content;
-  min-width: 75px;
+  min-width: 73px;
   min-height: 21px;
   padding: 0 6px;
+  color: #000;
   font-family: var(--font-ui);
   font-size: 11px;
+  line-height: 13px;
   box-sizing: border-box;
-  border: $btn-border;
-  background: $btn-bg;
-  box-shadow: none;
-  border-radius: $btn-border-radius;
-  line-height: 16px;
-  
-  &:not(:disabled) {
-    &:hover {
-      box-shadow: $btn-shadow-hover;
-    }
-    &:active {
-      box-shadow: none;
-      background: $btn-active-bg;
-    }
+  text-align: left;
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  background: $face padding-box;
+  // Léger relief autour du bouton : creux au-dessus, reflet dessous.
+  box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.05), 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  &:focus,
+  &[data-autofocus]:not(:disabled) {
+    @include ring($ring);
   }
-  
-  &:focus {
-    box-shadow: $btn-shadow-focus;
+
+  &:not(:disabled):hover {
+    @include ring($ring-hot);
+  }
+
+  &:not(:disabled):active {
+    background: $face-pressed padding-box;
   }
 
   &:focus-visible {
@@ -42,6 +48,7 @@ $btn-shadow-focus: inset -1px 1px #cee7ff, inset 1px 2px #98b8ea, inset -2px 2px
     color: #a1a192;
     border-color: #c9c7ba;
     background: #f5f4ea;
+    box-shadow: none;
   }
   
   &.small {

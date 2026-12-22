@@ -478,5 +478,11 @@
         "sophie": "Sophie",
         "julien": "Julien (Tinker PC)"
     },
-    "safeMode": "Safe Mode"
+    "safeMode": "Safe Mode",
+    "whatsThis": {
+        "none": "No Help topic is associated with this item.",
+        "ok": "Closes the dialog box and saves any changes you have made.",
+        "cancel": "Closes the dialog box without saving any changes you have made.",
+        "apply": "Saves any changes you have made without closing the dialog box."
+    }
 }

@@ -21,13 +21,13 @@ $start-menu-bg: var(--chrome-start-menu-background, url(../../../assets/start-me
 .startMenuAccount {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   width: 100%;
   // Hauteur du bandeau bleu de l'en-tête : DOIT rester à 65px pour que la somme
   // en-tête (65) + listes (372) + actions (41) = 478 corresponde à l'image de
   // fond. Toute autre valeur décale les listes sous l'en-tête.
   height: 65px;
-  padding: 0 9px;
+  padding: 1px 9px 0;
   background: transparent;
   border: none;
   text-align: left;
@@ -63,16 +63,12 @@ $start-menu-bg: var(--chrome-start-menu-background, url(../../../assets/start-me
   flex-direction: column;
   width: 50%;
   height: 100%;
-  padding: 4px 6px;
+  padding: 6px 5px 0;
 }
 
 // « Tous les programmes » et son trait restent en bas de la colonne.
 .startMenuLeftList > :nth-last-child(2) {
-  margin-top: auto;
-}
-
-.startMenuRightList {
-  padding-right: 8px;
+  margin: auto 13px 1px 17px;
 }
 
 .startMenuActions {
@@ -80,10 +76,11 @@ $start-menu-bg: var(--chrome-start-menu-background, url(../../../assets/start-me
   color: white;
   font-family: var(--font-ui);
   font-size: 11px;
+  padding-right: 3px;
   text-align: end;
 
   button {
-    margin: 4px;
+    margin: 4px 3px 4px 0;
     padding: 4px;
     line-height: 22px;
 

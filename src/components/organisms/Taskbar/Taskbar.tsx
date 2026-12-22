@@ -134,7 +134,7 @@ export const Taskbar: React.FC = () => {
             title={new Intl.DateTimeFormat(i18n.language, { dateStyle: 'full' }).format(date)}
             onDoubleClick={() => launchApp('timedate.cpl')}
           >
-            {new Intl.DateTimeFormat(i18n.language, { hour: '2-digit', minute: '2-digit' }).format(date)}
+            {new Intl.DateTimeFormat(i18n.language, { hour: i18n.language.startsWith('en') ? 'numeric' : '2-digit', minute: '2-digit' }).format(date)}
           </span>
         )}
       </div>

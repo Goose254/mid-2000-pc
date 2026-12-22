@@ -1,5 +1,6 @@
 import type { AppImplementation, AppInstanceControl } from '@/common/types/appTemplate';
 import type { WindowInfo } from '@/common/types/window';
+import { startWhatsThis } from '@/common/utils/whatsThis';
 import { getWorkArea } from '@/common/utils/workArea';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { getWindowIdForInstance } from '@/common/utils/windowId';
@@ -11,7 +12,7 @@ export interface SingleWindowProps<Args = undefined> {
   args?: Args;
 }
 
-type WindowOptions = Partial<Pick<WindowInfo, 'fixedSize' | 'buttons' | 'taskbarButton' | 'alwaysOnTop'>>;
+type WindowOptions = Partial<Pick<WindowInfo, 'fixedSize' | 'buttons' | 'taskbarButton' | 'hideTitleIcon' | 'alwaysOnTop'>>;
 
 /** Fenêtre de taille fixe : « Agrandir » est grisé. */
 export const FIXED_WINDOW: WindowOptions = {
@@ -19,11 +20,16 @@ export const FIXED_WINDOW: WindowOptions = {
   buttons: { maximize: { visible: true, enabled: false } },
 };
 
-/** Feuille de propriétés : seulement « Fermer », mais un bouton dans la barre des tâches. */
+/** Feuille de propriétés : seulement « ? » et « Fermer », sans icône, mais un bouton dans la barre des tâches. */
 export const SHEET_WINDOW: WindowOptions = {
   fixedSize: true,
   taskbarButton: true,
-  buttons: { minimize: { visible: false, enabled: false }, maximize: { visible: false, enabled: false } },
+  hideTitleIcon: true,
+  buttons: {
+    help: { visible: true, enabled: true, action: startWhatsThis },
+    minimize: { visible: false, enabled: false },
+    maximize: { visible: false, enabled: false },
+  },
 };
 
 /** Application qui n'a qu'une fenêtre, ouverte au lancement avec le nom de l'application pour titre. */

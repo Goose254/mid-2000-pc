@@ -22,23 +22,19 @@
   height: 13px;
   flex-shrink: 0;
   border: 1px solid #1c5180;
-  background: linear-gradient(135deg, #dcdcd7, #fff);
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #dcdcd7 10%, #fff 90%);
 }
 
 .checkboxInput:checked + .checkboxIndicator::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: 3px;
-  width: 4px;
-  height: 8px;
-  border: solid #21a121;
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
+  inset: 0;
+  background: var(--check-mark) 2px 2px / 7px 7px no-repeat;
 }
 
 .checkboxRoot:hover .checkboxInput:not(:disabled) + .checkboxIndicator {
-  box-shadow: inset 0 0 0 2px #fbc761;
+  box-shadow: inset 1px 1px #fff0cf, inset -1px -1px #f8b330, inset 2px 2px #fdd889, inset -2px -2px #fbc761;
 }
 
 .checkboxRoot:active .checkboxInput:not(:disabled) + .checkboxIndicator {
@@ -57,7 +53,7 @@
 }
 
 .checkboxInput:disabled + .checkboxIndicator::after {
-  border-color: #cac8bb;
+  background-image: var(--check-mark-off);
 }
 
 .checkboxInput:disabled ~ .checkboxLabel {

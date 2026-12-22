@@ -26,7 +26,7 @@ export const FormDialog: React.FC<FormDialogProps> = ({ windowId, title, isValid
     onClose();
   };
   return (
-    <Dialog windowId={windowId} title={title} onClose={onClose} onEnter={submit}>
+    <Dialog hasHelp windowId={windowId} title={title} onClose={onClose} onEnter={submit}>
       <div className={`${styles.form} ${buttonsBelow ? styles.below : ''}`}>
         <div className={styles.fields}>{children}</div>
         <div className={styles.buttons}>

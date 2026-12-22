@@ -149,7 +149,7 @@ export const FileDialog: React.FC<FileDialogProps> = ({
 
   return (
     <>
-      <Dialog windowId={windowId} title={title} onClose={onClose} onEnter={() => confirm()}>
+      <Dialog hasHelp windowId={windowId} title={title} onClose={onClose} onEnter={() => confirm()}>
         <div className={styles.fileDialog}>
           <label className={styles.lookIn}>
             <span>{t(mode === 'open' ? 'lookIn' : 'saveIn')}</span>

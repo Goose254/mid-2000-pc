@@ -1,5 +1,8 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import styles from './TooltipLayer.module.scss';
+
+import { WHATS_THIS_EVENT } from '@/common/utils/whatsThis';
 
 /** Survol nécessaire avant qu'une info-bulle s'affiche (ms). */
 const SHOW_DELAY_MS = 500;
@@ -7,6 +10,9 @@ const SHOW_DELAY_MS = 500;
 const VISIBLE_MS = 5000;
 /** Hauteur du pointeur : la bulle se place dessous (px). */
 const CURSOR_HEIGHT = 20;
+
+/** Boutons des boîtes de dialogue que l'aide « ? » sait expliquer. */
+const EXPLAINED = ['ok', 'cancel', 'apply'] as const;
 
 interface Tooltip {
   text: string;
@@ -21,6 +27,51 @@ interface Tooltip {
 export const TooltipLayer: React.FC = () => {
   const [tooltip, setTooltip] = useState<Tooltip | null>(null);
   const bubble = useRef<HTMLDivElement>(null);
+  const { t } = useTranslation('common');
+
+  // Aide « ? » d'une barre de titre : le pointeur prend un point d'interrogation
+  // et le clic suivant explique ce qu'il vise au lieu de l'actionner.
+  useEffect(() => {
+    const root = document.documentElement;
+    const isAsking = () => root.hasAttribute('data-whats-this');
+    const stop = () => root.removeAttribute('data-whats-this');
+    const start = () => root.setAttribute('data-whats-this', '');
+    const swallow = (event: Event) => {
+      if (!isAsking()) return;
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    const explain = (event: MouseEvent) => {
+      if (!isAsking()) return;
+      swallow(event);
+      stop();
+      const target = event.target as Element;
+      const label = target.closest('button')?.textContent?.trim();
+      const known = EXPLAINED.find((name) => t(`dialog.${name}`) === label);
+      const own = target.closest<HTMLElement>('[title]')?.title;
+      setTooltip({ text: known ? t(`whatsThis.${known}`) : own || t('whatsThis.none'), x: event.clientX, y: event.clientY - CURSOR_HEIGHT });
+    };
+    const handleKey = (event: KeyboardEvent) => {
+      if (isAsking() && event.key === 'Escape') {
+        swallow(event);
+        stop();
+      }
+    };
+
+    window.addEventListener(WHATS_THIS_EVENT, start);
+    window.addEventListener('pointerdown', swallow, true);
+    window.addEventListener('mousedown', swallow, true);
+    window.addEventListener('click', explain, true);
+    window.addEventListener('keydown', handleKey, true);
+    return () => {
+      stop();
+      window.removeEventListener(WHATS_THIS_EVENT, start);
+      window.removeEventListener('pointerdown', swallow, true);
+      window.removeEventListener('mousedown', swallow, true);
+      window.removeEventListener('click', explain, true);
+      window.removeEventListener('keydown', handleKey, true);
+    };
+  }, [t]);
 
   useEffect(() => {
     let owner: HTMLElement | null = null;

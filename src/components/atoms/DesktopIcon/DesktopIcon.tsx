@@ -1,5 +1,6 @@
 import React from 'react';
 import styles from './DesktopIcon.module.scss';
+import { IconLabel } from '../IconLabel/IconLabel';
 import { RenameInput } from '../RenameInput/RenameInput';
 import ShortcutOverlayIcon from '@/assets/ui/shortcut-overlay-xp.png';
 
@@ -68,7 +69,9 @@ export const DesktopIcon: React.FC<DesktopIconProps> = ({
           className={styles.renameInput}
         />
       ) : (
-        <span className={styles.desktopIconLabel} data-item-name="">{label}</span>
+        <IconLabel width={84} isExpanded={selected} className={styles.desktopIconLabel}>
+          {label}
+        </IconLabel>
       )}
     </div>
   </div>

@@ -32,7 +32,7 @@ export function openRunDialog(): void {
       size: RUN_DIALOG_SIZE,
       fixedSize: true,
       buttons: {
-        help: { visible: true, enabled: true },
+        help: { visible: false, enabled: false },
         minimize: { visible: false, enabled: false },
         maximize: { visible: false, enabled: false },
       },

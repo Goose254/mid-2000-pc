@@ -1,7 +1,7 @@
 // Variables pour les images actives
 $active-left: var(--chrome-window-top-border-active-left, url(../../../assets/window-borders/window-top-border-active-left.png));
 $active-right: var(--chrome-window-top-border-active-right, url(../../../assets/window-borders/window-top-border-active-right.png));
-$active-center: var(--chrome-window-top-border-active-center, url(../../../assets/window-borders/window-top-border-active-center.png));
+$active-center: var(--title-face);
 
 // Variables pour les images actives en maximisé
 $active-maximized-left: var(--chrome-window-top-border-active-left-maximized, url(../../../assets/window-borders/window-top-border-active-left-maximized.png));
@@ -11,7 +11,7 @@ $active-maximized-center: var(--chrome-window-top-border-active-center-maximized
 // Variables pour les images inactives
 $inactive-left: var(--chrome-window-top-border-inactive-left, url(../../../assets/window-borders/window-top-border-inactive-left.png));
 $inactive-right: var(--chrome-window-top-border-inactive-right, url(../../../assets/window-borders/window-top-border-inactive-right.png));
-$inactive-center: var(--chrome-window-top-border-inactive-center, url(../../../assets/window-borders/window-top-border-inactive-center.png));
+$inactive-center: var(--title-face-inactive);
 
 // Variables pour les images inactives en maximisé
 $inactive-maximized-left: var(--chrome-window-top-border-inactive-left-maximized, url(../../../assets/window-borders/window-top-border-inactive-left-maximized.png));
@@ -21,11 +21,11 @@ $inactive-maximized-center: var(--chrome-window-top-border-inactive-center-maxim
 .titleBarContainer {
   display: flex;
   width: 100%;
-  height: 30px;
+  height: var(--title-height, 30px);
   background-image: $active-left, $active-right, $active-center;
-  background-position: left top, right top, 10px center;
+  background-position: left top, right top, 8px top;
   background-repeat: no-repeat, no-repeat;
-  background-size: auto, auto, calc(100% - 20px) 30px;
+  background-size: auto, auto, calc(100% - 16px) 100%;
 
   &.maximized {
     height: 26px;

@@ -5,6 +5,7 @@ import styles from './Dialog.module.scss';
 import { TitleBar } from '@/components/molecules/TitleBar/TitleBar';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { getWindowRect, getWindowZIndex, getWorkArea } from '@/common/utils/workArea';
+import { startWhatsThis } from '@/common/utils/whatsThis';
 import { TITLE_BAR_HEIGHT } from '@/common/utils/windowGeometry';
 import { useDialogStack } from './useDialogStack';
 
@@ -20,6 +21,8 @@ interface DialogProps {
   /** On peut continuer à utiliser la fenêtre parente (« Rechercher »). */
   modeless?: boolean;
   onClose: () => void;
+  /** Bouton « ? » : le clic suivant explique ce qu'il vise. */
+  hasHelp?: boolean;
   /** Action de la touche Entrée (validation). */
   onEnter?: () => void;
   children: React.ReactNode;
@@ -34,7 +37,7 @@ interface DialogProps {
  * Tab) ne l'atteint que si sa fenêtre est active et qu'aucune autre boîte
  * n'est ouverte par-dessus.
  */
-export const Dialog: React.FC<DialogProps> = ({ windowId, title, modeless = false, onClose, onEnter, children }) => {
+export const Dialog: React.FC<DialogProps> = ({ windowId, title, modeless = false, hasHelp = false, onClose, onEnter, children }) => {
   const parentWindow = useWindowsStore((state) => state.windows.find((window) => window.id === windowId));
   const [flashesLeft, setFlashesLeft] = useState(0);
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
@@ -208,7 +211,10 @@ export const Dialog: React.FC<DialogProps> = ({ windowId, title, modeless = fals
             options={{
               title,
               isActive: isDialogActive,
-              buttons: { close: { visible: true, enabled: true, action: onClose } },
+              buttons: {
+                help: { visible: hasHelp, enabled: true, action: startWhatsThis },
+                close: { visible: true, enabled: true, action: onClose },
+              },
             }}
           />
         </div>

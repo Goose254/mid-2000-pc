@@ -41,12 +41,12 @@ const BANNER_TOTAL_HEIGHT = 44
 const GRID_BORDER_WIDTH = 6
 const PLAY_AREA_PADDING = 12
 
-/* Shell chrome around the app content: 30px title bar, 4px bottom border and 2 x 4px side borders.
+/* Shell chrome around the app content: fixed-size window, so 29px title bar, 3px bottom border and 2 x 3px side borders.
    The menu toolbar height depends on font rendering, so it's measured in the DOM with this fallback.
    The window also keeps a minimal width so the title bar buttons never overflow next to the title. */
-const TITLE_BAR_HEIGHT = 30
-const BOTTOM_BORDER_HEIGHT = 4
-const SIDE_BORDERS_WIDTH = 8
+const TITLE_BAR_HEIGHT = 29
+const BOTTOM_BORDER_HEIGHT = 3
+const SIDE_BORDERS_WIDTH = 6
 const MIN_WINDOW_WIDTH = 170
 export const DEFAULT_TOOLBAR_HEIGHT = 20
 
