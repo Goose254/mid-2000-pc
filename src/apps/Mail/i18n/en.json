@@ -1,0 +1,205 @@
+{
+    "from": "From:",
+    "to": "To:",
+    "cc": "Cc:",
+    "subject": "Subject:",
+    "date": "Date:",
+    "sentDate": "Sent:",
+    "attached": "Attach:",
+    "body": "Message text",
+    "newMessage": "New Message",
+    "folders": "Folders",
+    "localFolders": "Local Folders",
+    "contacts": "Contacts",
+    "allFiles": "All Files (*.*)",
+    "saveAttachment": "Save attachment...",
+    "removeAttachment": "Double-click to remove this file",
+    "folder": {
+        "inbox": "Inbox",
+        "outbox": "Outbox",
+        "sent": "Sent Items",
+        "deleted": "Deleted Items",
+        "drafts": "Drafts"
+    },
+    "column": {
+        "from": "From",
+        "to": "To",
+        "subject": "Subject",
+        "received": "Received",
+        "sent": "Sent"
+    },
+    "filtered": "(messages containing \"{{query}}\")",
+    "noItems": "There are no items in this view.",
+    "nothingSelected": "There is no message selected.",
+    "quote": {
+        "original": "Original Message"
+    },
+    "tool": {
+        "new": "Create Mail",
+        "reply": "Reply",
+        "replyAll": "Reply All",
+        "forward": "Forward",
+        "delete": "Delete",
+        "sendReceive": "Send/Recv",
+        "addresses": "Addresses",
+        "find": "Find",
+        "send": "Send",
+        "attach": "Attach",
+        "recipients": "Recipients"
+    },
+    "menu": {
+        "file": "File",
+        "edit": "Edit",
+        "view": "View",
+        "tools": "Tools",
+        "message": "Message",
+        "insert": "Insert",
+        "newMessage": "New Message",
+        "open": "Open",
+        "close": "Close",
+        "exit": "Exit",
+        "emptyDeleted": "Empty 'Deleted Items' Folder",
+        "selectAll": "Select All",
+        "find": "Find...",
+        "moveTo": "Move to Folder",
+        "delete": "Delete",
+        "markRead": "Mark as Read",
+        "markUnread": "Mark as Unread",
+        "markAllRead": "Mark All Read",
+        "flag": "Flag Message",
+        "preview": "Preview Pane",
+        "sendReceive": "Send and Receive All",
+        "addressBook": "Address Book...",
+        "addSender": "Add Sender to Address Book",
+        "reply": "Reply to Sender",
+        "replyAll": "Reply to All",
+        "forward": "Forward",
+        "help": "Contents and Index",
+        "about": "About Outlook Express",
+        "send": "Send Message",
+        "saveDraft": "Save",
+        "attachment": "File Attachment...",
+        "urgent": "High Priority",
+        "recipients": "Select Recipients..."
+    },
+    "status": {
+        "received_one": "{{count}} new message",
+        "received_other": "{{count}} new messages",
+        "none": "No new messages",
+        "working": "Sending and receiving mail...",
+        "count_one": "{{count}} message(s), {{unread}} unread",
+        "count_other": "{{count}} message(s), {{unread}} unread",
+        "online": "Working Online",
+        "offline": "Working Offline",
+        "added": "Sender added to the Address Book",
+        "alreadyAdded": "The sender is already in the Address Book"
+    },
+    "home": {
+        "mail": "E-mail",
+        "unread_one": "There is {{count}} unread Mail message in your Inbox",
+        "unread_other": "There are {{count}} unread Mail messages in your Inbox",
+        "none": "There are no unread Mail messages in your Inbox.",
+        "create": "Create a new Mail message",
+        "read": "Read Mail",
+        "addressBook": "Open the Address Book...",
+        "tip": "Tip of the day",
+        "tipText": "To write to someone, double-click their name in the Contacts list."
+    },
+    "noRecipient": "Please enter at least one recipient in the \"To\" or \"Cc\" box.",
+    "unknownRecipient": "The recipient \"{{name}}\" could not be found in the Address Book and is not a valid address.",
+    "noSubject": "This message has no subject. Are you sure you want to send it?",
+    "unsaved": "Do you want to save changes to this message in Drafts?",
+    "tooLarge": "This file is too large to be sent by mail.",
+    "selectRecipients": "Select Recipients",
+    "findTitle": "Find Message",
+    "findWhat": "Messages containing:",
+    "offlineError": "The host \"pop.toile2000.pc\" could not be found. Please verify that the network cable is plugged in and that the connection is enabled.\n\nError Number: 0x800CCC0D",
+    "confirmEmpty": "Are you sure you want to permanently delete the contents of the 'Deleted Items' folder?",
+    "seed": {
+        "welcome": {
+            "from": "Microsoft Outlook Express Team",
+            "subject": "Welcome to Outlook Express 6",
+            "body": "The solution for all your messaging needs\n\n  * E-mail\n  * Address Book\n  * Attachments, drafts and search\n  * Protection against blinking windows (almost)\n\nTo write your first message, click \"Create Mail\". Your friends usually answer within minutes: remember to click \"Send/Recv\".\n\nThank you for choosing Outlook Express!"
+        },
+        "kevin": {
+            "from": "Kevin",
+            "subject": "MY HOMEPAGE IS ONLINE!!!",
+            "body": "Hey!!\n\nits done, my page is online, I put a counter, a guestbook and a spinning star :-)\n\nhttp://membres.toile2000.pc/kevin/\n\nplz go sign the guestbook, so far its just me and my cousin...\n\ncya\nKevin\n\n--\n~*~ The truth is out there, but my site is right here ~*~"
+        },
+        "josette": {
+            "from": "Grandma Josie",
+            "subject": "holiday picture",
+            "picture": "Holidays.jpg",
+            "body": "HELLO DEAR,\n\nI DO NOT KNOW HOW TO TURN OFF THE BIG LETTERS BUT NEVER MIND.\nYOUR GRANDFATHER PLUGGED IN THE SCANNER, HERE IS A PICTURE FROM OUR HOLIDAY. THE WEATHER WAS LOVELY.\n\nEAT WELL AND DO NOT STAY UP TOO LATE AT THE COMPUTER.\n\nLOVE\nGRANDMA"
+        },
+        "newsletter": {
+            "from": "Web 2000",
+            "subject": "[Web 2000] This week's sites",
+            "body": "The Web 2000 newsletter, the portal that fits in your modem\n-----------------------------------------------------------\n\n>> Speed up Windows XP in ten steps\n   http://www.astuces-xp.pc/\n\n>> Free wallpapers and music\n   http://www.telecharge.pc/\n\n>> Blue screen? The forum knows\n   http://www.bidouille.pc/\n\nYou are receiving this letter because you did not untick the little box."
+        },
+        "chain": {
+            "from": "Sophie",
+            "subject": "Fw: Fw: Fw: READ THIS!! (do not break the chain)",
+            "body": "i know its fake but you never know lol\n\n> > > Send this message to 10 people before midnight.\n> > >\n> > > Bernard did not: his printer never had ink again.\n> > > Monica sent it to 12 people: she found the remote control.\n> > >\n> > > This message has already gone around the world 7 times, once by mistake."
+        }
+    },
+    "bounce": {
+        "subject": "Undelivered Mail Returned to Sender",
+        "body": "Hi. This is the mail delivery program at toile2000.pc.\n\nYour message \"{{subject}}\" could not be delivered to:\n\n    <{{address}}>: user unknown\n\nThis is a permanent error; I have given up. Sorry it did not work out."
+    },
+    "reply": {
+        "kevin": {
+            "question": "good question!! i have no idea lol\nask on the Tinker PC forum they know everything\n\nKevin",
+            "first": "lol excellent!!\nbtw did you sign my guestbook? im at 14 visits, 9 of them are me\n\ncya Kevin",
+            "second": "yeah totally\ngotta go my sister wants to use the phone and its gonna cut the mod",
+            "third": "awesome {{user}}!\nthis weekend im redoing the whole site in Flash, youll see\n\nKevin, webmaster"
+        },
+        "josette": {
+            "question": "DEAR,\nI WILL ASK YOUR GRANDFATHER AND ANSWER BY POST, IT IS SAFER.\nLOVE\nGRANDMA",
+            "first": "SO HAPPY TO HEAR FROM YOU, I PRINTED IT AND PUT IT ON THE FRIDGE.\nLOVE\nGRANDMA",
+            "second": "i found the key for the small letters!\nNOW I DO NOT KNOW WHERE IT IS.\nLOVE\nGRANDMA",
+            "third": "THANK YOU DEAR. THE SOLITAIRE IS VERY NICE BUT I ALWAYS LOSE.\nCOME ON SUNDAY, THERE WILL BE PIE.\nGRANDMA"
+        },
+        "sophie": {
+            "question": "dunno!! come on Messenger tonight well talk ;-)\n\nxx\nSoph",
+            "first": "heyyy\nhappy to hear from you! you did forward the chain right??\n\nxx\nSoph",
+            "second": "omg so funny :-D\ni just changed my Messenger name its full of stars\n\nxx",
+            "third": "ok works for me!\nill burn you a mix CD\n\nxx\nSoph"
+        },
+        "julien": {
+            "question": "Hello,\n\nHave you tried restarting? Otherwise empty the Temp folder and defragment. That solves 80% of problems.\n\nJulien, moderator",
+            "first": "Hello,\n\nGot it. Please use the forum search next time.\n\nJulien, moderator",
+            "second": "Hi {{user}},\n\nThanks for the info, I added it to the FAQ. By the way, I just upgraded to 512 MB of RAM: night and day.\n\nJulien",
+            "third": "Hi,\n\nTopic solved, locking.\n\nJulien"
+        }
+    },
+    "book": {
+        "title": "Address Book",
+        "file": "File",
+        "newContact": "New Contact",
+        "new": "New",
+        "properties": "Properties",
+        "delete": "Delete",
+        "write": "Write",
+        "exit": "Exit",
+        "tools": "Tools",
+        "sendMail": "Send Mail",
+        "about": "About Address Book",
+        "filter": "Type name or select from list:",
+        "column": {
+            "name": "Name",
+            "address": "E-Mail Address",
+            "workPhone": "Business Phone",
+            "homePhone": "Home Phone"
+        },
+        "name": "Name:",
+        "address": "E-Mail Address:",
+        "homePhone": "Home phone:",
+        "workPhone": "Business phone:",
+        "notes": "Notes:",
+        "count_one": "{{count}} item",
+        "count_other": "{{count}} items",
+        "propertiesTitle": "{{name}} Properties",
+        "confirmDelete": "Are you sure you want to permanently delete \"{{name}}\" from the Address Book?"
+    }
+}

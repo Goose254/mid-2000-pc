@@ -1,0 +1,151 @@
+import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import styles from './mail.module.scss';
+
+import type { SingleWindowProps } from '@/apps/singleWindowApp';
+import { useAppsStore } from '@/common/stores/appsStore';
+import { Contact, isAddress, removeContact, saveContact, useContactsStore } from '@/common/stores/contactsStore';
+import { useWindowsStore } from '@/common/stores/windowsStore';
+import { useWindowKeys } from '@/common/utils/useWindowKeys';
+import { Input } from '@/components/atoms/Input/Input';
+import { StatusBarItem } from '@/components/atoms/StatusBarItem/StatusBarItem';
+import { Textarea } from '@/components/atoms/Textarea/Textarea';
+import { WindowStatusBar } from '@/components/atoms/WindowStatusBar/WindowStatusBar';
+import { WindowToolbar } from '@/components/atoms/WindowToolbar/WindowToolbar';
+import { MenuBar } from '@/components/molecules/MenuBar/MenuBar';
+import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
+import { FormDialog } from '@/components/organisms/Dialog/FormDialog';
+import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
+import BookIcon from '@/assets/program-icons/wab.exe_14_IDI_ICON_ABOOK-6.png';
+import CardIcon from '@/assets/program-icons/wab.exe_14_IDI_ICON_VCARD.png';
+import ContactIcon from '@/assets/icons/contact.svg';
+import DeleteIcon from '@/assets/icons/mail-delete.svg';
+import MailIcon from '@/assets/icons/mail-new.svg';
+import NewIcon from '@/assets/program-icons/wab32res.dll_14_1920.png';
+import type { MailLaunchArgs } from '../main';
+import { ToolButton } from './ToolButton';
+
+const EMPTY = { name: '', address: '', homePhone: '', workPhone: '', notes: '' };
+
+/** Carnet d'adresses de Windows (`wab.exe`). */
+export const AddressBookMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
+  const { t } = useTranslation('Mail', { keyPrefix: 'book' });
+  const { t: tDialog } = useTranslation('common', { keyPrefix: 'dialog' });
+  const contacts = useContactsStore((state) => state.settings.contacts);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [filter, setFilter] = useState('');
+  const [edited, setEdited] = useState<Contact | null>(null);
+  const [dialog, setDialog] = useState<'delete' | 'about' | null>(null);
+
+  const listed = contacts.filter(({ name }) => name.toLowerCase().includes(filter.toLowerCase())).sort((a, b) => a.name.localeCompare(b.name));
+  const selected = listed.find(({ id }) => id === selectedId);
+  const create = () => setEdited({ id: `${Date.now()}`, ...EMPTY });
+  const write = () => selected && useAppsStore.getState().launchApp('msimn.exe', { to: selected.name } satisfies MailLaunchArgs);
+  const askDelete = () => selected && setDialog('delete');
+  useWindowKeys(windowId, { Delete: askDelete, 'Ctrl+N': create }, !edited && !dialog);
+
+  const field = (key: keyof typeof EMPTY, isFocused = false) =>
+    edited && (
+      <label className={styles.contactField}>
+        {t(key)}
+        <Input value={edited[key] ?? ''} autoFocus={isFocused} onChange={({ target }) => setEdited({ ...edited, [key]: target.value })} />
+      </label>
+    );
+
+  return (
+    <div className={styles.window}>
+      <MenuBar
+        menus={[
+          {
+            label: t('file'),
+            items: [
+              { label: t('newContact'), info: 'Ctrl+N', onClick: create },
+              { label: t('properties'), disabled: !selected, onClick: () => selected && setEdited(selected) },
+              { label: t('delete'), disabled: !selected, onClick: askDelete },
+              null,
+              { label: t('exit'), onClick: () => useWindowsStore.getState().closeWindow(windowId) },
+            ],
+          },
+          { label: t('tools'), items: [{ label: t('sendMail'), disabled: !selected, onClick: write }] },
+          { label: '?', items: [{ label: t('about'), onClick: () => setDialog('about') }] },
+        ]}
+      />
+      <WindowToolbar variant="gradient" className={styles.toolbar}>
+        <ToolButton icon={NewIcon} label={t('new')} onClick={create} />
+        <ToolButton icon={CardIcon} label={t('properties')} disabled={!selected} onClick={() => selected && setEdited(selected)} />
+        <ToolButton icon={DeleteIcon} label={t('delete')} disabled={!selected} onClick={askDelete} />
+        <ToolButton icon={MailIcon} label={t('write')} disabled={!selected} onClick={write} />
+      </WindowToolbar>
+      <label className={styles.filter}>
+        {t('filter')}
+        <Input value={filter} onChange={({ target }) => setFilter(target.value)} />
+      </label>
+      <div className={styles.list} tabIndex={0}>
+        <table>
+          <thead>
+            <tr>
+              <th>{t('column.name')}</th>
+              <th>{t('column.address')}</th>
+              <th>{t('column.workPhone')}</th>
+              <th>{t('column.homePhone')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {listed.map((contact) => (
+              <tr key={contact.id} aria-selected={contact.id === selectedId} onMouseDown={() => setSelectedId(contact.id)} onDoubleClick={() => setEdited(contact)}>
+                <td>
+                  <img src={ContactIcon} alt="" />
+                  {contact.name}
+                </td>
+                <td>{contact.address}</td>
+                <td>{contact.workPhone}</td>
+                <td>{contact.homePhone}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <WindowStatusBar>
+        <StatusBarItem>{t('count', { count: listed.length })}</StatusBarItem>
+      </WindowStatusBar>
+
+      {edited && (
+        <FormDialog
+          windowId={windowId}
+          title={t('propertiesTitle', { name: edited.name || t('newContact') })}
+          isValid={edited.name.trim() !== '' && (edited.address === '' || isAddress(edited.address))}
+          onSubmit={() => {
+            saveContact({ ...edited, name: edited.name.trim(), address: edited.address.trim() });
+            setSelectedId(edited.id);
+          }}
+          onClose={() => setEdited(null)}
+        >
+          {field('name', true)}
+          {field('address')}
+          {field('homePhone')}
+          {field('workPhone')}
+          <label className={styles.contactField}>
+            {t('notes')}
+            <Textarea rows={3} value={edited.notes ?? ''} onChange={({ target }) => setEdited({ ...edited, notes: target.value })} />
+          </label>
+        </FormDialog>
+      )}
+      {dialog === 'delete' && selected && (
+        <MessageBox
+          windowId={windowId}
+          title={t('title')}
+          icon="warning"
+          message={t('confirmDelete', { name: selected.name })}
+          confirmLabel={tDialog('yes')}
+          onConfirm={() => {
+            removeContact(selected.id);
+            setDialog(null);
+          }}
+          cancelLabel={tDialog('no')}
+          onCancel={() => setDialog(null)}
+        />
+      )}
+      {dialog === 'about' && <AboutDialog windowId={windowId} title={t('about')} program={t('title')} icon={BookIcon} onClose={() => setDialog(null)} />}
+    </div>
+  );
+};

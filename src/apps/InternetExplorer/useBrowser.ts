@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 
+import type { MailLaunchArgs } from '@/apps/Mail/main';
 import { openPath } from '@/apps/openPath';
+import { useAppsStore } from '@/common/stores/appsStore';
 import { BLANK_URL, urlOfInput } from './address';
 import { preparePage, PreparedPage } from './sanitize';
 import { DownloadFile, fetchPage, inspectAddress } from './sites';
@@ -81,6 +83,11 @@ export const useBrowser = (initialUrl: string): Browser => {
 
   /** Un fichier à télécharger ou un dossier du disque ne remplacent pas la page. */
   const navigate = useCallback((next: string) => {
+    if (next.startsWith('mailto:')) {
+      const to = decodeURIComponent(next.slice('mailto:'.length).replace(/\?.*$/, ''));
+      void useAppsStore.getState().launchApp('msimn.exe', { to } satisfies MailLaunchArgs);
+      return;
+    }
     void inspectAddress(next)
       .catch(() => ({ kind: 'unreachable' }) as const)
       .then((page) => {

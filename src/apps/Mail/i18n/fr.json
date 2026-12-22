@@ -1,0 +1,205 @@
+{
+    "from": "De :",
+    "to": "À :",
+    "cc": "Cc :",
+    "subject": "Objet :",
+    "date": "Date :",
+    "sentDate": "Envoyé :",
+    "attached": "Joindre :",
+    "body": "Texte du message",
+    "newMessage": "Nouveau message",
+    "folders": "Dossiers",
+    "localFolders": "Dossiers locaux",
+    "contacts": "Contacts",
+    "allFiles": "Tous les fichiers (*.*)",
+    "saveAttachment": "Enregistrer la pièce jointe...",
+    "removeAttachment": "Double-cliquez pour retirer ce fichier",
+    "folder": {
+        "inbox": "Boîte de réception",
+        "outbox": "Boîte d'envoi",
+        "sent": "Éléments envoyés",
+        "deleted": "Éléments supprimés",
+        "drafts": "Brouillons"
+    },
+    "column": {
+        "from": "De",
+        "to": "À",
+        "subject": "Objet",
+        "received": "Reçu",
+        "sent": "Envoyé"
+    },
+    "filtered": "(messages contenant « {{query}} »)",
+    "noItems": "Il n'y a aucun élément dans cet affichage.",
+    "nothingSelected": "Aucun message sélectionné.",
+    "quote": {
+        "original": "Message d'origine"
+    },
+    "tool": {
+        "new": "Créer un message",
+        "reply": "Répondre",
+        "replyAll": "Répondre à tous",
+        "forward": "Transférer",
+        "delete": "Supprimer",
+        "sendReceive": "Envoyer/Recevoir",
+        "addresses": "Adresses",
+        "find": "Rechercher",
+        "send": "Envoyer",
+        "attach": "Joindre",
+        "recipients": "Destinataires"
+    },
+    "menu": {
+        "file": "Fichier",
+        "edit": "Edition",
+        "view": "Affichage",
+        "tools": "Outils",
+        "message": "Message",
+        "insert": "Insertion",
+        "newMessage": "Nouveau message",
+        "open": "Ouvrir",
+        "close": "Fermer",
+        "exit": "Quitter",
+        "emptyDeleted": "Vider le dossier 'Éléments supprimés'",
+        "selectAll": "Sélectionner tout",
+        "find": "Rechercher...",
+        "moveTo": "Déplacer vers le dossier",
+        "delete": "Supprimer",
+        "markRead": "Marquer comme lu",
+        "markUnread": "Marquer comme non lu",
+        "markAllRead": "Marquer tout comme lu",
+        "flag": "Message avec indicateur",
+        "preview": "Volet de visualisation",
+        "sendReceive": "Envoyer et recevoir tout",
+        "addressBook": "Carnet d'adresses...",
+        "addSender": "Ajouter l'expéditeur au Carnet d'adresses",
+        "reply": "Répondre à l'expéditeur",
+        "replyAll": "Répondre à tous",
+        "forward": "Transférer",
+        "help": "Rubriques d'aide",
+        "about": "À propos d'Outlook Express",
+        "send": "Envoyer le message",
+        "saveDraft": "Enregistrer",
+        "attachment": "Pièce jointe...",
+        "urgent": "Haute importance",
+        "recipients": "Sélectionner les destinataires..."
+    },
+    "status": {
+        "received_one": "{{count}} nouveau message",
+        "received_other": "{{count}} nouveaux messages",
+        "none": "Aucun nouveau message",
+        "working": "Envoi et réception du courrier...",
+        "count_one": "{{count}} message, {{unread}} non lu(s)",
+        "count_other": "{{count}} messages, {{unread}} non lu(s)",
+        "online": "En ligne",
+        "offline": "Hors connexion",
+        "added": "Expéditeur ajouté au Carnet d'adresses",
+        "alreadyAdded": "L'expéditeur est déjà dans le Carnet d'adresses"
+    },
+    "home": {
+        "mail": "Courrier électronique",
+        "unread_one": "Il y a {{count}} message non lu dans votre Boîte de réception",
+        "unread_other": "Il y a {{count}} messages non lus dans votre Boîte de réception",
+        "none": "Votre Boîte de réception ne contient aucun message non lu.",
+        "create": "Créer un nouveau message",
+        "read": "Lire le courrier",
+        "addressBook": "Ouvrir le Carnet d'adresses...",
+        "tip": "Conseil du jour",
+        "tipText": "Pour écrire à quelqu'un, double-cliquez sur son nom dans la liste des contacts."
+    },
+    "noRecipient": "Vous devez indiquer au moins un destinataire dans la zone « À » ou « Cc ».",
+    "unknownRecipient": "Le destinataire « {{name}} » est introuvable dans le Carnet d'adresses, et ce n'est pas une adresse valide.",
+    "noSubject": "Ce message n'a pas d'objet. Voulez-vous vraiment l'envoyer ?",
+    "unsaved": "Ce message a été modifié. Voulez-vous l'enregistrer dans les Brouillons ?",
+    "tooLarge": "Ce fichier est trop volumineux pour être envoyé par courrier.",
+    "selectRecipients": "Sélectionner les destinataires",
+    "findTitle": "Rechercher un message",
+    "findWhat": "Messages contenant :",
+    "offlineError": "L'hôte « pop.toile2000.pc » est introuvable. Vérifiez que le câble réseau est branché et que la connexion est activée.\n\nNuméro d'erreur : 0x800CCC0D",
+    "confirmEmpty": "Voulez-vous vraiment supprimer définitivement le contenu du dossier « Éléments supprimés » ?",
+    "seed": {
+        "welcome": {
+            "from": "L'équipe Microsoft Outlook Express",
+            "subject": "Bienvenue dans Outlook Express 6",
+            "body": "Votre solution complète de messagerie\n\n  * Courrier électronique\n  * Carnet d'adresses\n  * Pièces jointes, brouillons et recherche\n  * Protection contre les fenêtres qui clignotent (presque)\n\nPour écrire votre premier message, cliquez sur « Créer un message ». Vos amis répondent en général en quelques minutes : pensez à cliquer sur « Envoyer/Recevoir ».\n\nMerci d'avoir choisi Outlook Express !"
+        },
+        "kevin": {
+            "from": "Kévin",
+            "subject": "MA PAGE PERSO EST EN LIGNE !!!",
+            "body": "Salut !!\n\nça y est ma page est en ligne, j'ai mis un compteur, un livre d'or et une étoile qui tourne :-)\n\nhttp://membres.toile2000.pc/kevin/\n\nva signer le livre d'or stp, pour l'instant y a que moi et mon cousin...\n\n@++\nKévin\n\n--\n~*~ La vérité est ailleurs, mais mon site est ici ~*~"
+        },
+        "josette": {
+            "from": "Mamie Josette",
+            "subject": "photo des vacances",
+            "picture": "Vacances.jpg",
+            "body": "BONJOUR MON GRAND,\n\nJE NE SAIS PAS COMMENT ENLEVER LES GRANDES LETTRES MAIS CE N'EST PAS GRAVE.\nTON GRAND-PÈRE A BRANCHÉ LE SCANNER, VOICI UNE PHOTO DES VACANCES. IL FAISAIT TRÈS BEAU.\n\nMANGE BIEN ET NE RESTE PAS TROP TARD DEVANT L'ORDINATEUR.\n\nGROS BISOUS\nMAMIE"
+        },
+        "newsletter": {
+            "from": "Toile 2000",
+            "subject": "[Toile 2000] Les sites de la semaine",
+            "body": "La lettre de Toile 2000, le portail qui tient dans votre modem\n---------------------------------------------------------------\n\n>> Accélérez Windows XP en dix étapes\n   http://www.astuces-xp.pc/\n\n>> Fonds d'écran et musiques gratuits\n   http://www.telecharge.pc/\n\n>> Écran bleu ? Le forum a la réponse\n   http://www.bidouille.pc/\n\nVous recevez cette lettre parce que vous n'avez pas décoché la petite case."
+        },
+        "chain": {
+            "from": "Sophie",
+            "subject": "Fw: Fw: Fw: A LIRE !! (ne casse pas la chaîne)",
+            "body": "je sais que c'est bidon mais on sait jamais lol\n\n> > > Envoie ce message à 10 personnes avant minuit.\n> > >\n> > > Bernard ne l'a pas fait : son imprimante n'a plus jamais eu d'encre.\n> > > Monique l'a envoyé à 12 personnes : elle a retrouvé la télécommande.\n> > >\n> > > Ce message a déjà fait 7 fois le tour du monde, dont une fois par erreur."
+        }
+    },
+    "bounce": {
+        "subject": "Undelivered Mail Returned to Sender",
+        "body": "Bonjour, je suis le programme de distribution du courrier de toile2000.pc.\n\nVotre message « {{subject}} » n'a pas pu être remis à :\n\n    <{{address}}>: boîte aux lettres inconnue\n\nC'est une erreur définitive. J'ai abandonné. Désolé que cela n'ait pas fonctionné."
+    },
+    "reply": {
+        "kevin": {
+            "question": "bonne question !! je sais pas du tout lol\ndemande sur le forum de Bidouille PC ils savent tout\n\nKévin",
+            "first": "mdr excellent !!\nau fait t'as signé mon livre d'or ? j'en suis à 14 visites dont 9 c'est moi\n\n@++ Kévin",
+            "second": "ouais carrément\nje te laisse ma soeur veut téléphoner et ça va couper le mod",
+            "third": "trop bien {{user}} !\nce week-end je refais tout le site en Flash, tu vas voir\n\nKévin, webmaster"
+        },
+        "josette": {
+            "question": "MON GRAND,\nJE DEMANDE À TON GRAND-PÈRE ET JE TE RÉPONDS PAR LA POSTE, C'EST PLUS SÛR.\nBISOUS\nMAMIE",
+            "first": "QUELLE JOIE D'AVOIR DE TES NOUVELLES, JE L'AI IMPRIMÉ POUR LE METTRE SUR LE FRIGO.\nGROS BISOUS\nMAMIE",
+            "second": "j'ai trouvé la touche pour les petites lettres !\nMAINTENANT JE NE SAIS PLUS OÙ ELLE EST.\nBISOUS\nMAMIE",
+            "third": "MERCI MON GRAND. LE SOLITAIRE EST TRÈS BIEN MAIS JE PERDS TOUJOURS.\nVIENS DIMANCHE, IL Y AURA UNE TARTE.\nMAMIE"
+        },
+        "sophie": {
+            "question": "jsp !! viens sur Messenger ce soir on en parle ;-)\n\nbiz\nSoph",
+            "first": "coucouuu\ncontente d'avoir de tes nouvelles ! t'as fait suivre la chaîne au moins ??\n\nbiz\nSoph",
+            "second": "oh trop drôle :-D\nje viens de changer mon pseudo sur Messenger y a plein d'étoiles dedans\n\nbiz",
+            "third": "ok ça marche pour moi !\njte ferai une compil sur CD\n\nbiz\nSoph"
+        },
+        "julien": {
+            "question": "Bonjour,\n\nAs-tu essayé de redémarrer ? Sinon, vide le dossier Temp et défragmente. Ça règle 80 % des problèmes.\n\nJulien, modérateur",
+            "first": "Bonjour,\n\nBien reçu. Pense à utiliser la fonction Recherche du forum la prochaine fois.\n\nJulien, modérateur",
+            "second": "Salut {{user}},\n\nMerci pour l'info, je l'ai ajoutée à la FAQ. Au fait, je viens de passer à 512 Mo de RAM : c'est le jour et la nuit.\n\nJulien",
+            "third": "Salut,\n\nSujet résolu, je verrouille.\n\nJulien"
+        }
+    },
+    "book": {
+        "title": "Carnet d'adresses",
+        "file": "Fichier",
+        "newContact": "Nouveau contact",
+        "new": "Nouveau",
+        "properties": "Propriétés",
+        "delete": "Supprimer",
+        "write": "Écrire",
+        "exit": "Quitter",
+        "tools": "Outils",
+        "sendMail": "Envoyer un message",
+        "about": "À propos du Carnet d'adresses",
+        "filter": "Tapez un nom ou sélectionnez-le dans la liste :",
+        "column": {
+            "name": "Nom",
+            "address": "Adresse de messagerie",
+            "workPhone": "Téléphone (bureau)",
+            "homePhone": "Téléphone (domicile)"
+        },
+        "name": "Nom :",
+        "address": "Adresse de messagerie :",
+        "homePhone": "Téléphone (domicile) :",
+        "workPhone": "Téléphone (bureau) :",
+        "notes": "Notes :",
+        "count_one": "{{count}} élément",
+        "count_other": "{{count}} éléments",
+        "propertiesTitle": "Propriétés de {{name}}",
+        "confirmDelete": "Voulez-vous vraiment supprimer « {{name}} » du Carnet d'adresses ?"
+    }
+}

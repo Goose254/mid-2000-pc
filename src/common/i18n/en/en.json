@@ -282,7 +282,9 @@
         "systemInformation": "System Information",
         "volumeControl": "Volume Control",
         "registryEditor": "Registry Editor",
-        "soundRecorder": "Sound Recorder"
+        "soundRecorder": "Sound Recorder",
+        "outlookExpress": "Outlook Express",
+        "addressBook": "Address Book"
     },
     "places": {
         "myComputer": "My Computer",
@@ -458,5 +460,11 @@
     "tree": {
         "expand": "Expand",
         "collapse": "Collapse"
+    },
+    "contacts": {
+        "kevin": "Kevin",
+        "josette": "Grandma Josie",
+        "sophie": "Sophie",
+        "julien": "Julien (Tinker PC)"
     }
 }

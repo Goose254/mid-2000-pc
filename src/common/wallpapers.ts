@@ -16,7 +16,8 @@ export const WALLPAPERS: { id: string; image: string }[] = [
   { id: 'tiles', image: Tiles },
 ];
 
-const builtInImage = (id: string): string | null => WALLPAPERS.find((wallpaper) => wallpaper.id === id)?.image ?? null;
+/** Image fournie avec le site, par son nom (contenu `builtin:<nom>` d’un fichier). */
+export const builtInImage = (id: string): string | null => WALLPAPERS.find((wallpaper) => wallpaper.id === id)?.image ?? null;
 
 /** Adresse de l'image d'un fichier du disque ; `null` si le fichier n'en est pas une. */
 export const imageSource = (path: string): string | null => {

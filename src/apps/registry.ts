@@ -55,6 +55,12 @@ import SystemInformationSmallIcon from '@/assets/program-icons/msinfo32.exe_14_1
 import VolumeMixerIcon from '@/assets/icons/mixer.svg';
 import RegistryEditorIcon from '@/assets/icons/regedit.svg';
 import SoundRecorderIcon from '@/assets/icons/recorder.svg';
+import OutlookIcon48 from '@/assets/program-icons/msoeres.dll_14_52-6.png';
+import OutlookIcon32 from '@/assets/program-icons/msoeres.dll_14_52-7.png';
+import OutlookIcon16 from '@/assets/program-icons/msoeres.dll_14_52-8.png';
+import AddressBookIcon32 from '@/assets/program-icons/wab.exe_14_IDI_ICON_ABOOK-6.png';
+import AddressBookIcon16 from '@/assets/program-icons/wab.exe_14_IDI_ICON_ABOOK-7.png';
+import type { MailLaunchArgs } from './Mail/main';
 import PaintIcon from '@/assets/icons/paint.svg';
 import type { PictureViewerLaunchArgs } from './PictureViewer/main';
 import type { CommandPromptLaunchArgs } from './CommandPrompt/main';
@@ -658,6 +664,25 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     multiInstance: false,
     defaultWindowSize: { width: 660, height: 430 },
     load: () => import('./SystemTools/main').then((module) => module.RegistryEditorApp),
+  }),
+  defineApp<MailLaunchArgs>({
+    id: 'msimn.exe',
+    executables: ['msimn.exe'],
+    nameKey: 'apps.outlookExpress',
+    icons: { large: OutlookIcon48, medium: OutlookIcon32, small: OutlookIcon32, xsmall: OutlookIcon16 },
+    multiInstance: false,
+    defaultWindowSize: { width: 780, height: 540 },
+    load: () => import('./Mail/main').then((module) => module.OutlookExpressApp),
+  }),
+  defineApp({
+    id: 'wab.exe',
+    executables: ['wab.exe'],
+    programFolder: 'accessories',
+    nameKey: 'apps.addressBook',
+    icons: twoIcons(AddressBookIcon32, AddressBookIcon16),
+    multiInstance: false,
+    defaultWindowSize: { width: 600, height: 380 },
+    load: () => import('./Mail/main').then((module) => module.AddressBookApp),
   }),
   defineApp({
     id: 'sol.exe',

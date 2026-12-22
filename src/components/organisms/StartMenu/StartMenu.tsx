@@ -161,7 +161,7 @@ export const StartMenu: React.FC<StartMenuProps> = ({ triggerRef }) => {
         <div className={styles.startMenuLists}>
           <div className={styles.startMenuLeftList} data-column="">
             <MenuItem variant="startPrimary" label="Internet" info="Internet Explorer" icon={IEIcon} primary onClick={() => launchApp('iexplore.exe')} />
-            <MenuItem variant="startPrimary" label={t('startMenu.email')} info="Outlook Express" icon={OEIcon} primary disabled />
+            <MenuItem variant="startPrimary" label={t('startMenu.email')} info="Outlook Express" icon={OEIcon} primary onClick={() => launchApp('msimn.exe')} />
             <MenuSeparator variant="startPrimary" />
             {FREQUENT_APPS.filter(isInstalled).map(getAppById).map(
               (app) =>
@@ -195,7 +195,7 @@ export const StartMenu: React.FC<StartMenuProps> = ({ triggerRef }) => {
                 <MenuItem label={t('startMenu.startup')} icon={ProgramFolderSmallIcon} disabled />
                 {renderProgram('iexplore.exe', IESmallIcon)}
                 {renderProgram('wmplayer.exe', WMPSmallIcon)}
-                <MenuItem label="Outlook Express" icon={OESmallIcon} disabled />
+                {renderProgram('msimn.exe', OESmallIcon)}
                 <MenuItem label="MSN" icon={MSNSmallIcon} disabled />
                 <MenuItem label="Windows Movie Maker" icon={WMMSmallIcon} disabled />
               </FloatingMenu>

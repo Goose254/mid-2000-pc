@@ -282,7 +282,9 @@
         "systemInformation": "Informations système",
         "volumeControl": "Contrôle du volume",
         "registryEditor": "Éditeur du Registre",
-        "soundRecorder": "Magnétophone"
+        "soundRecorder": "Magnétophone",
+        "outlookExpress": "Outlook Express",
+        "addressBook": "Carnet d'adresses"
     },
     "places": {
         "myComputer": "Poste de travail",
@@ -458,5 +460,11 @@
     "tree": {
         "expand": "Développer",
         "collapse": "Réduire"
+    },
+    "contacts": {
+        "kevin": "Kévin",
+        "josette": "Mamie Josette",
+        "sophie": "Sophie",
+        "julien": "Julien (Bidouille PC)"
     }
 }
