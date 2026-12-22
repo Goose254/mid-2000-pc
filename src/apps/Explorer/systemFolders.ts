@@ -66,7 +66,7 @@ const connectionItem = (status: LanStatus): ExplorerItem => {
   const setEnabled = (isLanEnabled: boolean) => () => useNetworkStore.getState().change({ isLanEnabled });
   return makeItem('lan', text('lan'), status === 'connected' ? ConnectionIcon : ConnectionOffIcon, {
     typeLabel: text('lanType'),
-    secondary: `${text(`lanStatus.${status}`)}\nRealtek RTL8139/810x Family Fast Ethernet NIC`,
+    secondary: `${text(`lanStatus.${status}`)}\nNVIDIA nForce Networking Controller`,
     comment: text(`lanStatus.${status}`),
     action: isEnabled ? launch('ncstatus.exe') : setEnabled(true),
     commands: [

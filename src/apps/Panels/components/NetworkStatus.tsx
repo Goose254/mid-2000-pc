@@ -121,7 +121,7 @@ export const NetworkStatusMainWindow: React.FC<SingleWindowProps<NetworkStatusLa
             <div>{t('using')}</div>
             <div className={styles.intro}>
               <img src={NetworkIcon} alt="" />
-              Realtek RTL8139/810x Family Fast Ethernet NIC
+              NVIDIA nForce Networking Controller
             </div>
             <div>{t('components')}</div>
             <div className={`${styles.list} ${styles.short}`}>

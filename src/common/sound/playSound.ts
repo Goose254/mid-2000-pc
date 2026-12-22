@@ -4,7 +4,7 @@
  * avec la Web Audio API.
  */
 import StartupSound from '@/assets/sounds/windows-xp-startup.mp3';
-import { masterVolume, useSoundStore } from './soundStore';
+import { masterBalance, masterVolume, useSoundStore } from './soundStore';
 
 /** Note : fréquence (Hz), début et durée (s), force (0 à 1), forme d'onde. */
 interface Note {
@@ -90,9 +90,11 @@ const playNotes = (notes: Note[]): void => {
   if (!audio) return;
   const master = audio.createGain();
   master.gain.value = masterVolume() * 0.5;
-  master.connect(audio.destination);
+  const panner = audio.createStereoPanner();
+  panner.pan.value = masterBalance();
+  master.connect(panner).connect(audio.destination);
   scheduleNotes(audio, master, notes, audio.currentTime);
-  setTimeout(() => master.disconnect(), (notesLength(notes) + 0.2) * 1000);
+  setTimeout(() => panner.disconnect(), (notesLength(notes) + 0.2) * 1000);
 };
 
 export const STARTUP_SOUND = StartupSound;

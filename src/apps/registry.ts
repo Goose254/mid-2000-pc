@@ -47,6 +47,14 @@ import FontFileIcon from '@/assets/icons/font-file.svg';
 import SpeechIcon from '@/assets/program-icons/sapi.cpl_14_138-6.png';
 import WindowsUpdateIcon from '@/assets/windows-icons/shell32.dll_14_47-8.png';
 import type { FontViewerLaunchArgs, NetworkStatusLaunchArgs, PrintQueueLaunchArgs } from './Panels/main';
+import CharacterMapIcon from '@/assets/icons/charmap.svg';
+import DefragmenterIcon from '@/assets/icons/defrag.svg';
+import DiskCleanupIcon from '@/assets/icons/cleanup.svg';
+import SystemInformationIcon from '@/assets/program-icons/msinfo32.exe_14_128-6.png';
+import SystemInformationSmallIcon from '@/assets/program-icons/msinfo32.exe_14_128-7.png';
+import VolumeMixerIcon from '@/assets/icons/mixer.svg';
+import RegistryEditorIcon from '@/assets/icons/regedit.svg';
+import SoundRecorderIcon from '@/assets/icons/recorder.svg';
 import PaintIcon from '@/assets/icons/paint.svg';
 import type { PictureViewerLaunchArgs } from './PictureViewer/main';
 import type { CommandPromptLaunchArgs } from './CommandPrompt/main';
@@ -581,6 +589,75 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     multiInstance: false,
     defaultWindowSize: { width: 560, height: 212 },
     load: () => import('./Accessories/main').then((module) => module.OnScreenKeyboardApp),
+  }),
+  defineApp({
+    id: 'charmap.exe',
+    executables: ['charmap.exe'],
+    programFolder: 'systemTools',
+    nameKey: 'apps.characterMap',
+    icons: sameIcon(CharacterMapIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 500, height: 370 },
+    load: () => import('./SystemTools/main').then((module) => module.CharacterMapApp),
+  }),
+  defineApp({
+    id: 'dfrg.msc',
+    executables: ['dfrg.msc'],
+    programFolder: 'systemTools',
+    nameKey: 'apps.defragmenter',
+    icons: sameIcon(DefragmenterIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 600, height: 420 },
+    load: () => import('./SystemTools/main').then((module) => module.DefragmenterApp),
+  }),
+  defineApp({
+    id: 'msinfo32.exe',
+    executables: ['msinfo32.exe'],
+    programFolder: 'systemTools',
+    nameKey: 'apps.systemInformation',
+    icons: twoIcons(SystemInformationIcon, SystemInformationSmallIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 680, height: 440 },
+    load: () => import('./SystemTools/main').then((module) => module.SystemInformationApp),
+  }),
+  defineApp({
+    id: 'cleanmgr.exe',
+    executables: ['cleanmgr.exe'],
+    programFolder: 'systemTools',
+    nameKey: 'apps.diskCleanup',
+    icons: sameIcon(DiskCleanupIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 390, height: 470 },
+    load: () => import('./SystemTools/main').then((module) => module.DiskCleanupApp),
+  }),
+  defineApp({
+    id: 'sndvol32.exe',
+    executables: ['sndvol32.exe'],
+    programFolder: 'entertainment',
+    nameKey: 'apps.volumeControl',
+    icons: sameIcon(VolumeMixerIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 560, height: 322 },
+    load: () => import('./SystemTools/main').then((module) => module.VolumeMixerApp),
+  }),
+  defineApp<DocumentLaunchArgs>({
+    id: 'sndrec32.exe',
+    executables: ['sndrec32.exe'],
+    programFolder: 'entertainment',
+    nameKey: 'apps.soundRecorder',
+    icons: sameIcon(SoundRecorderIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 330, height: 190 },
+    load: () => import('./SystemTools/main').then((module) => module.SoundRecorderApp),
+  }),
+  defineApp({
+    id: 'regedit.exe',
+    executables: ['regedit.exe', 'regedt32.exe'],
+    nameKey: 'apps.registryEditor',
+    icons: sameIcon(RegistryEditorIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 660, height: 430 },
+    load: () => import('./SystemTools/main').then((module) => module.RegistryEditorApp),
   }),
   defineApp({
     id: 'sol.exe',

@@ -1,0 +1,361 @@
+.window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 10px 12px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+
+  p {
+    white-space: normal;
+  }
+
+  > input {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+// Libellé au-dessus de son champ.
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 230px;
+  margin-bottom: 8px;
+}
+
+// --- Table des caractères ------------------------------------------------------
+
+.characters {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  height: 232px;
+  border: 1px solid #7f9db9;
+  background: #fff;
+  overflow-y: scroll;
+  align-content: start;
+
+  button {
+    height: 23px;
+    padding: 0;
+    border: 0;
+    border-right: 1px solid #c8c5b2;
+    border-bottom: 1px solid #c8c5b2;
+    background: none;
+    color: #000;
+    font-size: 15px;
+    line-height: 22px;
+
+    &[aria-selected='true'] {
+      outline: 1px dotted #000;
+      outline-offset: -2px;
+      background: #316ac5;
+      color: #fff;
+    }
+  }
+}
+
+.magnified {
+  position: absolute;
+  z-index: 1;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #000;
+  box-shadow: 3px 3px 3px rgb(0 0 0 / 35%);
+  background: #fff;
+  font-size: 32px;
+  line-height: 44px;
+  text-align: center;
+  pointer-events: none;
+}
+
+// --- Tableaux ----------------------------------------------------------------
+
+.table {
+  flex: 1;
+  min-height: 0;
+  border: 1px solid #7f9db9;
+  background: #fff;
+  overflow: auto;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    position: sticky;
+    top: 0;
+    height: 17px;
+    padding: 0 6px;
+    border-right: 1px solid #c7c5b2;
+    border-bottom: 2px solid #d6d2c2;
+    background: #ebeadb;
+    font-weight: normal;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  td {
+    height: 16px;
+    padding: 0 6px;
+    white-space: nowrap;
+
+    img {
+      display: inline;
+      width: 16px;
+      height: 16px;
+      margin-right: 4px;
+      vertical-align: -4px;
+    }
+  }
+
+  tr[aria-selected='true'] td {
+    background: #316ac5;
+    color: #fff;
+  }
+}
+
+// --- Défragmenteur ----------------------------------------------------------------
+
+.volumes {
+  flex: 0 0 82px;
+}
+
+.map {
+  display: flex;
+  height: 44px;
+  border: 1px solid #7f9db9;
+  background: #fff;
+
+  span {
+    flex: 1;
+  }
+}
+
+.free {
+  background: #fff;
+}
+
+.contiguous {
+  background: #1c45d8;
+}
+
+.fragmented {
+  background: #e0231c;
+}
+
+.system {
+  background: #1fa827;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding: 7px 8px;
+  border: 1px solid #aca899;
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  i {
+    width: 11px;
+    height: 11px;
+    border: 1px solid #000;
+  }
+}
+
+// --- Barre de progression verte ---------------------------------------------------
+
+.progress {
+  height: 15px;
+  padding: 2px;
+  border: 1px solid #686868;
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 25%);
+  background: #fff;
+
+  > div {
+    height: 100%;
+    background: repeating-linear-gradient(90deg, transparent 0 8px, #fff 8px 10px), linear-gradient(#aef2b2, #35c33f 45%, #35c33f 60%, #a5efaa);
+  }
+}
+
+// --- Arborescence et détails --------------------------------------------------------
+
+.panes {
+  display: flex;
+  flex: 1;
+  gap: 3px;
+  min-height: 0;
+
+  > ul {
+    flex: 0 0 36%;
+    min-width: 150px;
+    margin: 0;
+    padding: 3px;
+    border: 1px solid #7f9db9;
+    background: #fff;
+    overflow: auto;
+  }
+
+  > div {
+    min-width: 0;
+  }
+}
+
+.tree {
+  ul {
+    margin: 0;
+    padding: 0 0 0 17px;
+  }
+
+  li {
+    list-style: none;
+  }
+
+  li > div {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 17px;
+    white-space: nowrap;
+  }
+
+  img {
+    width: 16px;
+    height: 16px;
+  }
+
+  span {
+    padding: 1px 3px;
+
+    &[data-selected='true'] {
+      outline: 1px dotted #ce953a;
+      outline-offset: -1px;
+      background: #316ac5;
+      color: #fff;
+    }
+  }
+}
+
+// Case à déplier d'une arborescence.
+.toggle {
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  margin: 0 3px;
+  padding: 0;
+  border: 1px solid #7898b5;
+  border-radius: 1px;
+  background: linear-gradient(135deg, #fff, #d2cfc0);
+  color: #000;
+  font: 9px/6px var(--font-ui);
+
+  &:disabled {
+    visibility: hidden;
+  }
+}
+
+// --- Contrôle du volume ----------------------------------------------------------------
+
+.mixer {
+  display: flex;
+  flex: 1;
+
+  > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 8px 10px;
+    border-left: 1px solid #fff;
+    border-right: 1px solid #aca899;
+  }
+
+  strong {
+    align-self: stretch;
+    min-height: 26px;
+    font-weight: normal;
+  }
+
+  .level {
+    writing-mode: vertical-lr;
+    direction: rtl;
+    width: 24px;
+    height: 92px;
+  }
+
+  .balance {
+    width: 74px;
+  }
+}
+
+// --- Magnétophone -----------------------------------------------------------------------
+
+.recorder {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+
+  > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 4px 6px;
+    border: 1px solid;
+    border-color: #aca899 #fff #fff #aca899;
+    white-space: nowrap;
+  }
+
+  canvas {
+    width: 116px;
+    height: 46px;
+    border: 1px solid;
+    border-color: #716f64 #fff #fff #716f64;
+    background: #000;
+  }
+}
+
+.transport {
+  display: flex;
+  gap: 4px;
+
+  button {
+    display: grid;
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    height: 26px;
+    padding: 0;
+    place-items: center;
+  }
+
+  svg {
+    width: 18px;
+    height: 12px;
+  }
+}

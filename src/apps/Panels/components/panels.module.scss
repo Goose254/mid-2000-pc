@@ -83,6 +83,10 @@
     &[aria-selected='true'] {
       background: var(--selection, #316ac5);
       color: #fff;
+
+      label {
+        color: inherit;
+      }
     }
   }
 

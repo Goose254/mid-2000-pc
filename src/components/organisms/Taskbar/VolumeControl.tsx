@@ -17,6 +17,7 @@ export const VolumeControl: React.FC = () => {
   const { settings, change } = useSoundStore();
   const [isOpen, setIsOpen] = useState(false);
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
+  const openMixer = () => void useAppsStore.getState().launchApp('sndvol32.exe');
   const rootRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -39,7 +40,7 @@ export const VolumeControl: React.FC = () => {
         setMenu({ x: event.clientX, y: event.clientY });
       }}
     >
-      <button type="button" title={t('volume')} aria-label={t('volume')} aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
+      <button type="button" title={t('volume')} aria-label={t('volume')} aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)} onDoubleClick={openMixer}>
         <img src={settings.isMuted ? MutedIcon : SoundIcon} alt="" />
       </button>
       {isOpen && (
@@ -60,7 +61,7 @@ export const VolumeControl: React.FC = () => {
       )}
       {menu && (
         <ContextMenu {...menu} onClose={() => setMenu(null)}>
-          <MenuItem label={t('openVolume')} primary onClick={() => setIsOpen(true)} />
+          <MenuItem label={t('openVolume')} primary onClick={openMixer} />
           <MenuItem label={t('adjustSound')} onClick={() => useAppsStore.getState().launchApp('mmsys.cpl')} />
         </ContextMenu>
       )}

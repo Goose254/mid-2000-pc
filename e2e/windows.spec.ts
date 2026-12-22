@@ -80,5 +80,6 @@ test('fermer la session vide le bureau', async ({ xp, page }) => {
 
   await expect(xp.windows).toHaveCount(0);
   await expect(xp.taskbar.getByRole('button', { name: 'Volume' })).toBeVisible();
-  await expect(page.locator('[class*=taskbarTools] img')).toHaveCount(1);
+  // Sécurité, réseau et volume : plus celle du Gestionnaire des tâches.
+  await expect(page.locator('[class*=taskbarTools] img')).toHaveCount(3);
 });

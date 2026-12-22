@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 import { getAudioContext } from '@/common/sound/playSound';
-import { masterVolume, useSoundStore } from '@/common/sound/soundStore';
+import { masterBalance, masterVolume, useSoundStore } from '@/common/sound/soundStore';
 import { readStored, writeStored } from '@/common/utils/storage';
 import { loadTrack, Track } from './tracks';
 
@@ -40,6 +40,7 @@ interface PlayerState {
 const engine = {
   source: null as AudioBufferSourceNode | null,
   gain: null as GainNode | null,
+  panner: null as StereoPannerNode | null,
   analyser: null as AnalyserNode | null,
   buffer: null as AudioBuffer | null,
   /** Position au départ de la lecture, et heure de ce départ. */
@@ -71,6 +72,7 @@ export const usePlayerStore = create<PlayerState>((set, get) => {
   const applyVolume = () => {
     const { volume, isMuted } = get().settings;
     if (engine.gain) engine.gain.gain.value = isMuted ? 0 : volume * masterVolume();
+    if (engine.panner) engine.panner.pan.value = masterBalance();
   };
   useSoundStore.subscribe(applyVolume);
 
@@ -81,9 +83,10 @@ export const usePlayerStore = create<PlayerState>((set, get) => {
     if (!engine.gain || !engine.analyser) {
       engine.gain = context.createGain();
       engine.analyser = context.createAnalyser();
+      engine.panner = context.createStereoPanner();
       engine.analyser.fftSize = 2048;
       // Avant le volume : couper le son ne fige pas la visualisation.
-      engine.analyser.connect(engine.gain).connect(context.destination);
+      engine.analyser.connect(engine.gain).connect(engine.panner).connect(context.destination);
     }
     applyVolume();
     const source = context.createBufferSource();

@@ -223,7 +223,8 @@
         "size": "Taille",
         "minimize": "Réduire",
         "maximize": "Agrandir",
-        "close": "Fermer"
+        "close": "Fermer",
+        "help": "Aide"
     },
     "appCrash": {
         "title": "{{program}} a rencontré un problème et doit fermer.",
@@ -274,7 +275,14 @@
         "printQueue": "Imprimante",
         "fontViewer": "Aperçu de police",
         "narrator": "Narrateur",
-        "onScreenKeyboard": "Clavier visuel"
+        "onScreenKeyboard": "Clavier visuel",
+        "characterMap": "Table des caractères",
+        "defragmenter": "Défragmenteur de disque",
+        "diskCleanup": "Nettoyage de disque",
+        "systemInformation": "Informations système",
+        "volumeControl": "Contrôle du volume",
+        "registryEditor": "Éditeur du Registre",
+        "soundRecorder": "Magnétophone"
     },
     "places": {
         "myComputer": "Poste de travail",
@@ -446,5 +454,9 @@
         "back": "< Précédent",
         "next": "Suivant >",
         "finish": "Terminer"
+    },
+    "tree": {
+        "expand": "Développer",
+        "collapse": "Réduire"
     }
 }

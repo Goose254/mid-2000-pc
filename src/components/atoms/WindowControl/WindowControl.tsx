@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import styles from './WindowControl.module.scss';
 
 interface WindowControlProps {
@@ -9,6 +10,7 @@ interface WindowControlProps {
 }
 
 export const WindowControl: React.FC<WindowControlProps> = ({ type, onClick, isActive, enabled }) => {
+  const { t } = useTranslation('common', { keyPrefix: 'appContextMenu' });
   const baseClass = [
     styles.titleBarButton,
     styles[type],
@@ -16,7 +18,11 @@ export const WindowControl: React.FC<WindowControlProps> = ({ type, onClick, isA
   ].join(" ").trim();
 
   return (
-    <button 
+    <button
+      type="button"
+      aria-label={t(type)}
+      // Windows ne s'y arrête pas avec Tab.
+      tabIndex={-1}
       className={baseClass}
       onClick={() => enabled && onClick()}
       disabled={!enabled}

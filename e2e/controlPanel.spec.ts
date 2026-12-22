@@ -4,7 +4,8 @@ test('le Panneau de configuration ouvre ses catégories et ses icônes', async (
   await xp.startButton.click();
   await page.getByRole('menuitem', { name: 'Panneau de configuration' }).click();
   const panel = xp.window('Panneau de configuration');
-  await expect(panel.getByRole('button', { name: 'Centre de sécurité' })).toBeDisabled();
+  await panel.getByRole('button', { name: 'Centre de sécurité' }).click();
+  await xp.close(xp.window('Centre de sécurité'));
 
   await panel.getByRole('button', { name: 'Apparence et thèmes' }).click();
   const category = xp.window('Apparence et thèmes');

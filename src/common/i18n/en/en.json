@@ -223,7 +223,8 @@
         "size": "Size",
         "minimize": "Minimize",
         "maximize": "Maximize",
-        "close": "Close"
+        "close": "Close",
+        "help": "Help"
     },
     "appCrash": {
         "title": "{{program}} has encountered a problem and needs to close.",
@@ -274,7 +275,14 @@
         "printQueue": "Printer",
         "fontViewer": "Font Viewer",
         "narrator": "Narrator",
-        "onScreenKeyboard": "On-Screen Keyboard"
+        "onScreenKeyboard": "On-Screen Keyboard",
+        "characterMap": "Character Map",
+        "defragmenter": "Disk Defragmenter",
+        "diskCleanup": "Disk Cleanup",
+        "systemInformation": "System Information",
+        "volumeControl": "Volume Control",
+        "registryEditor": "Registry Editor",
+        "soundRecorder": "Sound Recorder"
     },
     "places": {
         "myComputer": "My Computer",
@@ -446,5 +454,9 @@
         "back": "< Back",
         "next": "Next >",
         "finish": "Finish"
+    },
+    "tree": {
+        "expand": "Expand",
+        "collapse": "Collapse"
     }
 }
