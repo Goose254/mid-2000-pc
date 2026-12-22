@@ -1,7 +1,7 @@
 # Roadmap
 
-État de **mid-2000-pc** au 21 décembre 2026, puis plan de fidélité à
-Windows XP. Ce qui est coché existe et a été vérifié dans un navigateur.
+État de **mid-2000-pc** au 22 décembre 2026, avec le plan de fidélité à
+Windows XP, réalisé. Ce qui est coché existe et a été vérifié dans un navigateur.
 
 ## Plan : au plus près de Windows XP
 
@@ -10,29 +10,29 @@ ferait Windows.
 
 ### Programmes manquants
 
-- [ ] **Paint** (`mspaint.exe`) : boîte à outils, palette, annulation, ouvrir
+- [x] **Paint** (`mspaint.exe`) : boîte à outils, palette, annulation, ouvrir
   et enregistrer des images sur le disque virtuel, papier peint.
-- [ ] **Aperçu des images et des télécopies** : double-clic sur une image,
+- [x] **Aperçu des images et des télécopies** : double-clic sur une image,
   zoom, rotation, image suivante, miniatures dans l'Explorateur.
-- [ ] **Invite de commandes** (`cmd.exe`) : `dir`, `cd`, `type`, `copy`,
+- [x] **Invite de commandes** (`cmd.exe`) : `dir`, `cd`, `type`, `copy`,
   `tree`... sur le disque virtuel, historique et complétion.
-- [ ] **Internet Explorer** (`iexplore.exe`) : pages d'époque servies
+- [x] **Internet Explorer** (`iexplore.exe`) : pages d'époque servies
   localement, historique, favoris, page « introuvable ».
-- [ ] **Lecteur Windows Media** (`wmplayer.exe`) : lecture, liste,
+- [x] **Lecteur Windows Media** (`wmplayer.exe`) : lecture, liste,
   visualisations.
-- [ ] **Solitaire** (`sol.exe`) : règles complètes, tirage par une ou trois
+- [x] **Solitaire** (`sol.exe`) : règles complètes, tirage par une ou trois
   cartes, cascade de victoire.
-- [ ] **WordPad** (`wordpad.exe`) : texte enrichi.
+- [x] **WordPad** (`wordpad.exe`) : texte enrichi.
 
 ### Bureau et Explorateur
 
-- [ ] Rechercher : volet de recherche dans l'Explorateur, F3, menu Démarrer.
-- [ ] Mes documents récents dans le menu Démarrer.
-- [ ] Renommer par un second clic lent sur le nom.
-- [ ] Colonnes de la vue Détails redimensionnables.
-- [ ] Centre d'aide et de support.
-- [ ] « À propos de Windows » (`winver`).
-- [ ] Écran bleu que l'on quitte par une touche.
+- [x] Rechercher : volet de recherche dans l'Explorateur, F3, menu Démarrer.
+- [x] Mes documents récents dans le menu Démarrer.
+- [x] Renommer par un second clic lent sur le nom.
+- [x] Colonnes de la vue Détails redimensionnables.
+- [x] Centre d'aide et de support.
+- [x] « À propos de Windows » (`winver`).
+- [x] Écran bleu que l'on quitte par une touche.
 
 ### Hors de portée
 
@@ -64,12 +64,13 @@ nouvelle version ajoute des fichiers.
 
 **Applications** (`src/apps/`)
 
-- Explorateur (cinq vues, arborescence, tâches, options des dossiers), Panneau
+- Explorateur (cinq vues, arborescence, tâches, recherche, options des dossiers), Panneau
   de configuration (catégories et classique), Affichage, Date et heure, Sons,
   Options régionales, Système, Ajout/Suppression de programmes, Comptes
   d'utilisateurs.
-- Bloc-notes, Calculatrice (standard et scientifique), Démineur, Gestionnaire
-  des tâches.
+- Bloc-notes, WordPad, Paint, Calculatrice (standard et scientifique), Aperçu
+  des images, Lecteur Windows Media, Invite de commandes, Internet Explorer.
+- Démineur, Solitaire, Gestionnaire des tâches, Centre d'aide et de support.
 
 **Outillage** : interface entièrement en français et en anglais (un test
 compare les deux), tests Vitest de la logique, tests Playwright du site

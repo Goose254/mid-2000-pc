@@ -357,8 +357,7 @@
         "notFound": "Windows cannot find '{{name}}'. Make sure you typed the name correctly, and then try again. To search for a file, click the Start button, and then click Search."
     },
     "boot": {
-        "enterSetup": "Enter the BIOS Setup",
-        "skip": "Skip this screen"
+        "enterSetup": "Enter the BIOS Setup"
     },
     "about": {
         "notice": "A tribute to the Windows of 2005, written for the browser. No Microsoft code is used.",

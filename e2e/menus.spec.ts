@@ -36,7 +36,7 @@ test("les menus restent entiers à l'écran", async ({ xp, page }) => {
 
 test('le menu Démarrer se parcourt au clavier et ses entrées grisées sont sans effet', async ({ xp, page }) => {
   await xp.startButton.click();
-  await xp.menuItem('Internet').click({ force: true });
+  await xp.menuItem('Courrier électronique').click({ force: true });
   await expect(xp.menuItem('Internet')).toBeVisible();
 
   await page.keyboard.press('b');

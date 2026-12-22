@@ -15,49 +15,44 @@ its windows, taskbar and Start menu.
 - **Full boot sequence**: BIOS screen with POST and memory test (beep
   included), Windows XP boot screen, logon screen, welcome screen with the
   startup sound.
-- **BIOS Setup**: reachable with the `Del` key during POST, keyboard-driven.
-- **Windows XP desktop**: icons, wallpaper, taskbar, Start menu, movable and
-  resizable windows (minimize / maximize / close), and a Run dialog that
-  launches every application by name (`notepad`, `taskmgr`, `winmine`,
-  `nusrmgr.cpl`...).
-- **Explorer**: My Computer, folder navigation, several view modes, create /
-  rename / delete / copy-paste, a Recycle Bin you can restore from or empty,
-  all on a virtual file system kept in the browser.
-- **Notepad**: opens and saves the text files of that file system.
-- **Minesweeper**: the classic game, faithful to the original.
-- **Task Manager**: applications, processes, performance, and an animated
-  icon in the notification area.
-- **User Accounts**: create and edit the accounts offered on the logon screen.
-- **Session and shutdown**: log off, shut down and restart (which replays the
-  boot sequence).
+- **BIOS Setup**: reachable with the `Del` key during POST, by keyboard or
+  mouse; its settings are kept.
+- **Windows XP desktop**: draggable icons, resizable windows, animated
+  minimizing, cascade and tile, a taskbar that groups and hides itself, a Start
+  menu with recent documents, blue, olive and silver themes, wallpapers and
+  screen savers.
+- **Explorer**: five views, folder tree, task pane, drag and drop, undo,
+  Recycle Bin, properties, folder options and the Search Companion, all on a
+  virtual disk kept in the browser.
+- **Accessories**: Notepad, WordPad (RTF documents), Paint, standard and
+  scientific Calculator, Picture Viewer, Windows Media Player with
+  visualizations, and a command prompt (`dir`, `copy`, `tree`, `.bat` files).
+- **Internet Explorer**: a small period Web that ships with the PC, history,
+  favorites, downloads to the virtual disk.
+- **Games**: Minesweeper and Solitaire, winning cascade included.
+- **System**: Task Manager, Control Panel (Display, Sounds, Date and Time, User
+  Accounts, Add or Remove Programs...), Help and Support Center, and a blue
+  screen if you end the wrong process.
+- **Session and shutdown**: passwords, fast user switching, stand by, log off,
+  shut down and restart.
 
 What is left to do and the known limitations are listed in
 [ROADMAP.md](ROADMAP.md) (in French).
 
 ## Internationalisation
 
-The interface is **only partly bilingual**. The i18next infrastructure is in
-place (French and English, browser language detected automatically, English as
-the fallback, no language switcher), but only 11 of the 79 `.tsx` files go
-through `useTranslation`.
-
-- **Translated (fr / en)**: the session screens (logon, welcome, log off,
-  shutting down, power off), the Start button and the taskbar clock, the
-  context menu of taskbar buttons, the desktop context menu, User Accounts,
-  the Recycle Bin actions in Explorer.
-- **French only**: the Start menu, the desktop icons, the rest of Explorer,
-  Notepad, Task Manager, Minesweeper, the Run dialog, the "Turn off computer"
-  window.
-- **English only**, as on a real machine: the BIOS, BIOS Setup and the blue
-  screen.
+The whole interface exists in French and English, and a test checks that both
+catalogues match. The browser language is detected, and Regional Options in
+Control Panel lets you change it. The BIOS, its Setup and the blue screen stay
+in English, as on a real machine.
 
 ## Architecture
 
 ```
 src/
 ├── App.tsx            boot state machine (BIOS → boot → session → desktop)
-├── apps/              one application per folder (Explorer, Notepad, TaskManager,
-│   │                  UserAccounts, Minesweeper)
+├── apps/              one application per folder (Explorer, Paint, WordPad,
+│   │                  InternetExplorer, Solitaire...)
 │   └── registry.ts    central registry: the manifest of every application
 ├── common/
 │   ├── stores/        global Zustand state (windows, applications, session, accounts...)
@@ -114,15 +109,15 @@ folders and text files, with a Recycle Bin. The `useFsStore` store exposes an
 API close to a real file system (`stat`, `readDir`, `readFile`, `writeFile`,
 `mkdir`, `rename`, `move`, `copy`, `remove`...). Every change is applied to a
 copy and then saved to `localStorage` (key `mid-2000-pc-fs-v1`); on first
-launch an initial tree is created. Explorer and Notepad are built on it.
+launch an initial tree is created. Explorer and every program that
+opens a document are built on it.
 
-**Tests.** Vitest covers the layers that have no interface: the file system,
-the window manager, the application registry and launcher, the Recycle Bin
-actions. The React components are not tested.
+**Tests.** Vitest covers the logic that has no interface: file system, windows,
+registry, commands, document formats, game rules. Playwright (`e2e/`) checks the
+built site in a real browser, on desktop and phone.
 
 **What is kept in the browser.** Everything is local, in `localStorage`: the
-file system, the user accounts, the position of the desktop icons and the
-Minesweeper best times. There is no server and no online account.
+file system, the user accounts, the settings, the history and the scores. There is no server and no online account.
 
 ## Tech stack
 
@@ -132,7 +127,7 @@ Minesweeper best times. There is no server and no online account.
 - SCSS Modules
 - [i18next](https://www.i18next.com/) / react-i18next (fr / en)
 - Canvas 2D for the BIOS and boot screens
-- [Vitest](https://vitest.dev/) for tests
+- [Vitest](https://vitest.dev/) and [Playwright](https://playwright.dev/) for tests
 
 ## Getting started
 
@@ -151,6 +146,9 @@ npm run typecheck
 
 # Run the tests
 npm run test
+
+# Run the browser tests (after npm run build)
+npm run test:e2e
 
 # Build for production
 npm run build

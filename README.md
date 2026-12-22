@@ -15,54 +15,45 @@ complet avec ses fenêtres, sa barre des tâches et son menu Démarrer.
 - **Séquence de démarrage complète** : écran BIOS avec POST et test mémoire
   (beep inclus), écran de boot Windows XP, écran d'ouverture de session, écran
   de bienvenue avec le son de démarrage.
-- **BIOS Setup** : accessible avec la touche `Suppr` pendant le POST, navigable
-  au clavier.
-- **Bureau Windows XP** : icônes, fond d'écran, barre des tâches, menu
-  Démarrer, fenêtres déplaçables et redimensionnables (réduire / agrandir /
-  fermer), boîte de dialogue Exécuter qui lance chaque application par son
-  nom (`notepad`, `taskmgr`, `winmine`, `nusrmgr.cpl`...).
-- **Explorateur** : Poste de travail, navigation dans les dossiers, plusieurs
-  modes d'affichage, création / renommage / suppression / copier-coller,
-  Corbeille que l'on peut restaurer ou vider, le tout sur un système de
-  fichiers virtuel conservé dans le navigateur.
-- **Bloc-notes** : ouverture et enregistrement des fichiers texte de ce
-  système de fichiers.
-- **Démineur** : le jeu culte, fidèle à l'original.
-- **Gestionnaire des tâches** : applications, processus, performances, et
-  icône animée dans la zone de notification.
-- **Comptes d'utilisateurs** : création et modification des comptes proposés à
-  l'ouverture de session.
-- **Session et arrêt** : fermeture de session, arrêt et redémarrage (qui
-  relance la séquence de boot).
+- **BIOS Setup** : accessible avec la touche `Suppr` pendant le POST, au
+  clavier et à la souris ; ses réglages sont conservés.
+- **Bureau Windows XP** : icônes à glisser, fenêtres redimensionnables,
+  réduction animée, cascade et mosaïque, barre des tâches qui se regroupe et se
+  masque, menu Démarrer avec les documents récents, thèmes bleu, olive et
+  argent, papiers peints et écrans de veille.
+- **Explorateur** : cinq vues, arborescence, volet des tâches, glisser-déposer,
+  annulation, Corbeille, propriétés, options des dossiers et Assistant
+  Recherche, le tout sur un disque virtuel conservé dans le navigateur.
+- **Accessoires** : Bloc-notes, WordPad (documents RTF), Paint, Calculatrice
+  standard et scientifique, Aperçu des images, Lecteur Windows Media et ses
+  visualisations, invite de commandes (`dir`, `copy`, `tree`, fichiers `.bat`).
+- **Internet Explorer** : un petit Web d'époque livré avec le PC, historique,
+  favoris, téléchargements vers le disque virtuel.
+- **Jeux** : Démineur et Solitaire, cascade de victoire comprise.
+- **Système** : Gestionnaire des tâches, Panneau de configuration (Affichage,
+  Sons, Date et heure, Comptes d'utilisateurs, Ajout/Suppression de
+  programmes...), Centre d'aide et de support, et un écran bleu si l'on termine
+  le mauvais processus.
+- **Session et arrêt** : mots de passe, changement rapide d'utilisateur, mise
+  en veille, fermeture de session, arrêt et redémarrage.
 
 Ce qui reste à faire et les limites connues sont listés dans
 [ROADMAP.md](ROADMAP.md).
 
 ## Internationalisation
 
-L'interface n'est **que partiellement bilingue**. L'infrastructure i18next est
-en place (français et anglais, langue du navigateur détectée automatiquement,
-anglais par défaut, pas de sélecteur de langue), mais seuls 11 fichiers `.tsx`
-sur 79 passent par `useTranslation`.
-
-- **Traduit (fr / en)** : les écrans de session (ouverture, bienvenue,
-  fermeture, arrêt, extinction), le bouton Démarrer et l'horloge de la barre
-  des tâches, le menu contextuel des boutons de la barre des tâches, le menu
-  contextuel du bureau, les Comptes d'utilisateurs, les actions de la
-  Corbeille dans l'Explorateur.
-- **En français uniquement** : le menu Démarrer, les icônes du bureau, le
-  reste de l'Explorateur, le Bloc-notes, le Gestionnaire des tâches, le
-  Démineur, la boîte de dialogue Exécuter, la fenêtre d'arrêt de l'ordinateur.
-- **En anglais uniquement**, comme sur une vraie machine : le BIOS, le BIOS
-  Setup et l'écran bleu.
+Toute l'interface existe en français et en anglais ; un test vérifie que les
+deux catalogues disent la même chose. La langue du navigateur est détectée, et
+les Options régionales du Panneau de configuration permettent d'en changer. Le
+BIOS, son Setup et l'écran bleu restent en anglais, comme sur une vraie machine.
 
 ## Architecture
 
 ```
 src/
 ├── App.tsx            machine à états du démarrage (BIOS → boot → session → bureau)
-├── apps/              une application par dossier (Explorer, Notepad, TaskManager,
-│   │                  UserAccounts, Minesweeper)
+├── apps/              une application par dossier (Explorer, Paint, WordPad,
+│   │                  InternetExplorer, Solitaire...)
 │   └── registry.ts    registre central : la fiche de chaque application
 ├── common/
 │   ├── stores/        état global Zustand (fenêtres, applications, session, comptes...)
@@ -116,21 +107,22 @@ n'est ouverte qu'une fois le code et ses styles arrivés ; en attendant, le
 bureau affiche le curseur « flèche + sablier » de Windows XP.
 
 **Système de fichiers virtuel.** `src/common/fs/` modélise le lecteur `C:`
-comme un arbre de dossiers et de fichiers texte, avec une Corbeille. Le store
+comme un arbre de dossiers et de fichiers, avec une Corbeille. Le store
 `useFsStore` expose une API proche d'un vrai système de fichiers (`stat`,
 `readDir`, `readFile`, `writeFile`, `mkdir`, `rename`, `move`, `copy`,
 `remove`...). Chaque modification est appliquée sur une copie puis enregistrée
 dans le `localStorage` (clé `mid-2000-pc-fs-v1`) ; au premier lancement, une
-arborescence initiale est créée. L'Explorateur et le Bloc-notes s'appuient
-dessus.
+arborescence initiale est créée. L'Explorateur et tous les programmes qui
+ouvrent un document s'appuient dessus.
 
-**Tests.** Vitest couvre les couches sans interface : le système de fichiers,
-le gestionnaire de fenêtres, le registre et le lancement des applications, les
-actions de la Corbeille. Les composants React ne sont pas testés.
+**Tests.** Vitest couvre la logique sans interface : système de fichiers,
+fenêtres, registre, commandes, formats de documents, règles des jeux.
+Playwright (`e2e/`) vérifie le site construit dans un vrai navigateur, sur
+ordinateur et sur téléphone.
 
 **Ce qui est conservé dans le navigateur.** Tout est local, dans le
-`localStorage` : le système de fichiers, les comptes d'utilisateurs, la
-position des icônes du bureau et les meilleurs temps du Démineur. Il n'y a ni
+`localStorage` : le système de fichiers, les comptes d'utilisateurs, les
+réglages, l'historique et les scores. Il n'y a ni
 serveur ni compte en ligne.
 
 ## Stack technique
@@ -141,7 +133,7 @@ serveur ni compte en ligne.
 - SCSS Modules
 - [i18next](https://www.i18next.com/) / react-i18next (fr / en)
 - Canvas 2D pour les écrans BIOS et de boot
-- [Vitest](https://vitest.dev/) pour les tests
+- [Vitest](https://vitest.dev/) et [Playwright](https://playwright.dev/) pour les tests
 
 ## Installation
 
@@ -160,6 +152,9 @@ npm run typecheck
 
 # Lancer les tests
 npm run test
+
+# Lancer les tests dans un navigateur (après npm run build)
+npm run test:e2e
 
 # Construire pour la production
 npm run build
