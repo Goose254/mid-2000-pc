@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import styles from './wordpad.module.scss';
 
 import { openHelp } from '@/apps/HelpCenter/openHelp';
-import { FontDialog } from '@/apps/Notepad/components/FontDialog';
+import { FontDialog } from '@/components/organisms/FontDialog/FontDialog';
 import { SearchDialog } from '@/apps/Notepad/components/SearchDialog';
 import { findNext, SearchOptions } from '@/apps/Notepad/textSearch';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
@@ -27,6 +27,7 @@ import { readDocument, showDocument, textOf } from '../page';
 import { fromText, toText } from '../richText';
 import { isRtf, readRtf, writeRtf } from '../rtf';
 import { useEditor } from '../useEditor';
+import { COLORS } from '../colors';
 import { FormatBar, ToolButton } from './FormatBar';
 import { Ruler } from './Ruler';
 
@@ -344,12 +345,19 @@ export const WordPadMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> 
         <FontDialog
           windowId={windowId}
           font={{ family: format.font, size: format.size, bold: format.bold, italic: format.italic }}
-          onSubmit={(font) => {
+          effects={{
+            isUnderlined: format.underline,
+            color: format.color,
+            colors: Object.entries(COLORS).map(([id, value]) => ({ label: t(`color.${id}`), value })),
+          }}
+          onSubmit={(font, effects) => {
             closeDialog();
             run('fontName', font.family);
             if (font.size !== format.size) editor.setSize(font.size);
             if (font.bold !== format.bold) run('bold');
             if (font.italic !== format.italic) run('italic');
+            if (effects && effects.isUnderlined !== format.underline) run('underline');
+            if (effects && effects.color !== format.color) run('foreColor', effects.color);
           }}
           onClose={closeDialog}
         />

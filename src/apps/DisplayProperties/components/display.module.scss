@@ -110,41 +110,6 @@
 }
 
 // Bouton de couleur : la teinte, puis une flèche derrière un trait.
-.color {
-  position: relative;
-  display: block;
-  height: 20px;
-  border: 1px solid #003c74;
-  border-radius: 3px;
-  background:
-    linear-gradient(#000, #000) right 4px top 9px / 5px 1px no-repeat,
-    linear-gradient(#000, #000) right 5px top 10px / 3px 1px no-repeat,
-    linear-gradient(#000, #000) right 6px top 11px / 1px 1px no-repeat,
-    linear-gradient(#aca899, #aca899) right 13px top 3px / 1px 13px no-repeat,
-    linear-gradient(180deg, #fff, #ecebe5 85%, #d6d0c5);
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 3px 17px 3px 3px;
-    border: 1px solid #000;
-    background: var(--color);
-  }
-
-  input {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-  }
-
-  &:focus-within {
-    outline: 1px dotted #000;
-    outline-offset: -3px;
-  }
-}
-
 .screenTab fieldset {
   padding: 4px 10px 10px 8px;
 }

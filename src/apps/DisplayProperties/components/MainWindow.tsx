@@ -27,6 +27,7 @@ import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { Select } from '@/components/atoms/Select/Select';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
+import { ColorButton } from '@/components/organisms/ColorDialog/ColorButton';
 import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
 import { SheetWindow } from '@/components/organisms/PropertySheet/SheetWindow';
 import { SCREENSAVERS } from '@/components/templates/Screensaver/savers';
@@ -139,9 +140,7 @@ export const DisplayMainWindow = ({ windowId, args }: SingleWindowProps<DisplayL
             </label>
             <label>
               {t('desktop.color')}
-              <span className={styles.color} style={{ '--color': draft.color } as React.CSSProperties}>
-                <input type="color" value={draft.color} onChange={(event) => edit({ color: event.target.value })} />
-              </span>
+              <ColorButton windowId={windowId} color={draft.color} onChange={(color) => edit({ color })} />
             </label>
           </div>
         </div>

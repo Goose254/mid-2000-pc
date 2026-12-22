@@ -1,0 +1,218 @@
+// « Couleurs » : tout est posé aux mesures de la vraie boîte (453 × 331 dépliée).
+.colorDialog {
+  --font-ui: var(--font-dialog);
+
+  display: flex;
+  margin: -7px -9px -4px -5px;
+  font-family: var(--font-ui);
+
+  &.expanded {
+    margin-right: -5px;
+  }
+}
+
+.swatches {
+  width: 208px;
+
+  > span {
+    display: block;
+    height: 19px;
+    padding-top: 1px;
+    line-height: 14px;
+  }
+}
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(8, 20px);
+  grid-auto-rows: 17px;
+  gap: 5px;
+  margin: 0 0 19px 2px;
+
+  + span + .cells {
+    margin-bottom: 15px;
+  }
+
+  button {
+    position: relative;
+    padding: 0;
+    border: 1px solid;
+    border-color: #aca899 #fff #fff #aca899;
+    background: var(--color);
+    box-shadow: inset 1px 1px #716f64, inset -1px -1px #f1efe2;
+
+    // La case choisie, cerclée de noir puis de pointillés.
+    &[aria-pressed='true']::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border: 1px solid #000;
+      outline: 1px dotted #000;
+      outline-offset: 1px;
+    }
+  }
+}
+
+.define {
+  min-width: 208px;
+  height: 21px;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 5px;
+
+  button {
+    min-width: 64px;
+    height: 21px;
+  }
+}
+
+.mixer {
+  position: relative;
+  width: 211px;
+  margin-left: 14px;
+}
+
+.spectrum {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 175px;
+  height: 187px;
+  border: 1px solid;
+  border-color: #aca899 #fff #fff #aca899;
+  background: linear-gradient(rgba(128, 128, 128, 0), #808080), linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  overflow: hidden;
+  touch-action: none;
+
+  // Croix ouverte en son centre.
+  i {
+    position: absolute;
+    width: 19px;
+    height: 19px;
+    margin: -9px;
+    background:
+      linear-gradient(#000, #000) 8px 0 / 3px 5px no-repeat,
+      linear-gradient(#000, #000) 8px 14px / 3px 5px no-repeat,
+      linear-gradient(#000, #000) 0 8px / 5px 3px no-repeat,
+      linear-gradient(#000, #000) 14px 8px / 5px 3px no-repeat;
+  }
+}
+
+.luminosity {
+  position: absolute;
+  top: -1px;
+  left: 192px;
+  width: 10px;
+  height: 187px;
+  border: 1px solid;
+  border-color: #aca899 #fff #fff #aca899;
+  background: linear-gradient(#fff, var(--color), #000);
+  touch-action: none;
+
+  i {
+    position: absolute;
+    left: 12px;
+    margin-top: -7px;
+    border: solid transparent;
+    border-width: 7px 8px 7px 0;
+    border-right-color: #000;
+  }
+}
+
+.preview {
+  position: absolute;
+  top: 194px;
+  left: 0;
+  width: 60px;
+  text-align: center;
+
+  span {
+    display: block;
+    box-sizing: border-box;
+    height: 42px;
+    margin-bottom: 2px;
+    border: 1px solid;
+    border-color: #aca899 #fff #fff #aca899;
+  }
+}
+
+.fields {
+  position: absolute;
+  top: 194px;
+  right: 8px;
+  display: grid;
+  grid-template-columns: 73px 80px;
+  gap: 3px 0;
+
+  label {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+    height: 20px;
+    white-space: nowrap;
+  }
+
+  label > :last-child {
+    width: 27px;
+    flex-shrink: 0;
+  }
+
+  input {
+    width: 27px;
+    height: 20px;
+    padding: 0 2px;
+  }
+}
+
+.add {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  min-width: 211px;
+  height: 21px;
+}
+
+@media (max-width: 460px) {
+  .colorDialog.expanded {
+    flex-direction: column;
+    gap: 12px;
+
+    .mixer {
+      height: 286px;
+      margin-left: 0;
+    }
+  }
+}
+
+// Bouton à la couleur choisie, avec sa petite flèche.
+.colorButton {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 20px;
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  background:
+    linear-gradient(#000, #000) right 4px top 9px / 5px 1px no-repeat,
+    linear-gradient(#000, #000) right 5px top 10px / 3px 1px no-repeat,
+    linear-gradient(#000, #000) right 6px top 11px / 1px 1px no-repeat,
+    linear-gradient(#aca899, #aca899) right 13px top 3px / 1px 13px no-repeat,
+    linear-gradient(180deg, #fff, #ecebe5 85%, #d6d0c5);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 3px 17px 3px 3px;
+    border: 1px solid #000;
+    background: var(--color);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted #000;
+    outline-offset: -3px;
+  }
+}

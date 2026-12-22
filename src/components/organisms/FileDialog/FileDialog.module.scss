@@ -1,99 +1,172 @@
-// « Ouvrir » / « Enregistrer sous » : lieux à gauche, fichiers au centre,
-// nom et type en bas, boutons à droite.
+// « Ouvrir » / « Enregistrer sous », aux mesures de la vraie boîte (563 pixels de
+// large) : lieux à gauche, fichiers au centre, nom et type en bas.
 .fileDialog {
   --font-ui: var(--font-dialog);
+  /** Place de la colonne des lieux. */
+  --bar: 100px;
+  /** Place des libellés des champs. */
+  --labels: 96px;
 
+  position: relative;
+  width: min(557px, calc(100vw - 6px));
+  --shift: -31px;
+
+  height: 392px;
+  margin: -14px -12px -12px;
   font-family: var(--font-ui);
-  display: grid;
-  grid-template-columns: 84px minmax(0, 1fr) 78px;
-  gap: 6px 8px;
-  width: min(500px, calc(100vw - 40px));
-  align-items: center;
+
+  &.withEncoding {
+    --shift: 0;
+
+    height: 423px;
+  }
+
+  > * {
+    position: absolute;
+    // Sans la ligne « Codage », tout le bas remonte de sa hauteur.
+    margin-bottom: var(--shift, 0);
+  }
 }
 
 .lookIn {
+  top: 7px;
+  right: 193px;
+  left: 0;
   display: flex;
-  grid-column: 1 / 3;
   align-items: center;
-  gap: 8px;
 
   > span {
-    width: 92px;
+    width: 93px;
     white-space: nowrap;
     text-align: right;
   }
 
+  > img {
+    position: absolute;
+    left: 106px;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+  }
+
   > select {
     flex: 1;
+    height: 22px;
+    margin-left: 7px;
+    padding-left: 25px;
+  }
+
+  // Le surlignage ne couvre pas l'icône.
+  > select:focus-visible {
+    background:
+      var(--combo-arrow) right calc(var(--combo-inset) + 4px) center / 9px 6px no-repeat,
+      var(--combo-button) right var(--combo-inset) center / 17px calc(100% - 2 * var(--combo-inset)) no-repeat,
+      linear-gradient(var(--selection, #316ac5), var(--selection, #316ac5)) 23px 2px / calc(100% - 44px) calc(100% - 4px) no-repeat,
+      #fff;
   }
 }
 
 .tools {
+  top: 7px;
+  right: 86px;
   display: flex;
-  gap: 4px;
 
-  button {
+  > button,
+  > :last-child {
     display: flex;
-    padding: 2px;
+    align-items: center;
+    height: 22px;
+    margin-right: 1px;
+    padding: 0 2px;
     border: 1px solid transparent;
     border-radius: 3px;
+    background: none;
 
     &:hover:not(:disabled) {
       border-color: #cecec3;
-      background: #fff;
+      background: linear-gradient(#fff, #f0f0e9);
+    }
+
+    &.open,
+    &:active:not(:disabled) {
+      border-color: #9d9d92;
+      background: #e3e2da;
     }
 
     &:disabled {
-      opacity: 0.4;
+      filter: grayscale(1);
+      opacity: 0.6;
     }
+  }
 
-    img {
-      width: 16px;
-      height: 16px;
-    }
+  img {
+    width: 16px;
+    height: 16px;
+  }
+
+  i {
+    margin-left: 3px;
+    border: solid transparent;
+    border-width: 3px 3px 0;
+    border-top-color: #000;
   }
 }
 
 .places {
-  display: flex;
-  grid-row: 2 / 5;
-  flex-direction: column;
-  align-self: stretch;
-  gap: 6px;
-  padding: 6px 2px;
-  border: 1px solid #7f9db9;
-  background: #f1efe2;
+  top: 36px;
+  bottom: 48px;
+  left: 7px;
+  box-sizing: border-box;
+  width: 87px;
+  padding: 1px 1px 0;
+  border: 1px solid;
+  border-color: #e6e4d3 #cbc8ba #cbc8ba #e6e4d3;
+  background: #f9f8f3;
+  box-shadow: inset 1px 1px #fff, inset -1px 0 #fff;
+  overflow: hidden;
 
   button {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2px;
-    padding: 4px 2px;
+    gap: 1px;
+    width: 83px;
+    height: 69px;
+    margin-bottom: 2px;
+    padding: 4px 2px 0;
     border: 1px solid transparent;
     border-radius: 3px;
+    background: none;
+    line-height: 13px;
     text-align: center;
 
-    &:hover,
+    &:hover {
+      border-color: #cecec3;
+      background: linear-gradient(#fff, #f3f2eb);
+    }
+
     &.current {
-      border-color: #c1d2ee;
-      background: #e0e8f6;
+      border-color: #98b5e2;
+      background: #fff;
     }
   }
 
   img {
     width: 32px;
     height: 32px;
+    margin-bottom: 1px;
   }
 }
 
 .list {
+  top: 37px;
+  right: 7px;
+  bottom: 103px;
+  left: var(--bar);
   display: flex;
-  grid-column: 2 / 4;
   flex-flow: column wrap;
   align-content: flex-start;
-  height: 190px;
-  padding: 3px;
+  padding: 1px 0 0 1px;
   border: 1px solid #7f9db9;
   background: #fff;
   overflow: auto hidden;
@@ -101,14 +174,15 @@
   button {
     display: flex;
     align-items: center;
-    gap: 4px;
-    width: 180px;
-    height: 18px;
-    padding: 0 2px;
+    min-width: 120px;
+    max-width: 220px;
+    height: 17px;
+    margin-right: 12px;
+    padding: 0;
     text-align: left;
 
     span {
-      padding: 1px 2px;
+      padding: 1px 2px 1px 1px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -125,20 +199,105 @@
     width: 16px;
     height: 16px;
   }
+
+  &.icons {
+    flex-flow: row wrap;
+    overflow: hidden auto;
+
+    button {
+      flex-direction: column;
+      width: 75px;
+      min-width: 0;
+      height: 66px;
+      margin: 0;
+      padding-top: 4px;
+      text-align: center;
+
+      span {
+        max-width: 73px;
+        margin-top: 3px;
+      }
+    }
+
+    img {
+      width: 32px;
+      height: 32px;
+    }
+  }
 }
 
 .field {
+  right: 115px;
+  left: calc(var(--bar) + 2px);
   display: flex;
-  grid-column: 2;
   align-items: center;
-  gap: 6px;
 
   > span {
-    flex: 0 0 92px;
+    flex: 0 0 calc(var(--labels) - 2px);
+    white-space: nowrap;
   }
 
   > :last-child {
     flex: 1;
     min-width: 0;
+  }
+}
+
+.name {
+  bottom: 72px;
+}
+
+.type {
+  bottom: 45px;
+}
+
+.encoding {
+  bottom: 16px;
+}
+
+.confirm,
+.cancel {
+  right: 8px;
+  min-width: 73px;
+  height: 21px;
+}
+
+.confirm {
+  bottom: 72px;
+}
+
+.cancel {
+  bottom: 46px;
+}
+
+// Sur un téléphone : pas de colonne des lieux, la liste déroulante y mène.
+@media (max-width: 560px) {
+  .fileDialog {
+    --bar: 8px;
+    --labels: 82px;
+  }
+
+  .places {
+    display: none;
+  }
+
+  .lookIn {
+    right: 112px;
+
+    > span {
+      width: 72px;
+    }
+
+    > img {
+      left: 84px;
+    }
+  }
+
+  .tools {
+    right: 8px;
+  }
+
+  .field {
+    right: 88px;
   }
 }

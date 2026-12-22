@@ -65,16 +65,5 @@
         "title": "Atteindre la ligne",
         "line": "Numéro de ligne :",
         "outOfRange": "Le numéro de ligne dépasse le nombre total de lignes."
-    },
-    "font": {
-        "title": "Police",
-        "family": "Police :",
-        "style": "Style :",
-        "size": "Taille :",
-        "regular": "Normal",
-        "italic": "Italique",
-        "bold": "Gras",
-        "boldItalic": "Gras italique",
-        "sample": "Exemple"
     }
 }

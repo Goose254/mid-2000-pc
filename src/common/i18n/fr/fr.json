@@ -398,7 +398,14 @@
         "notFound": "{{name}}\nFichier introuvable.\nVérifiez que le nom de fichier est correct.",
         "invalidName": "{{name}}\nCe nom de fichier n'est pas valide.",
         "missingFolder": "{{name}}\nLe chemin d'accès n'existe pas.\nVérifiez que le chemin d'accès est correct.",
-        "overwrite": "{{path}} existe déjà.\nVoulez-vous le remplacer ?"
+        "overwrite": "{{path}} existe déjà.\nVoulez-vous le remplacer ?",
+        "back": "Aller au dernier dossier visité",
+        "views": "Menu Affichage",
+        "icons": "Icônes",
+        "list": "Liste",
+        "recent": "Mes documents récents",
+        "network": "Favoris réseau",
+        "encoding": "Codage :"
     },
     "run": {
         "description": "Entrez le nom d'un programme, dossier, document ou d'une ressource Internet, et Windows l'ouvrira pour vous.",
@@ -495,5 +502,38 @@
             "title": "Touches bascules",
             "message": "Vous avez maintenu la touche VERR NUM pendant 5 secondes. Les touches bascules émettent un son quand vous appuyez sur VERR MAJ, VERR NUM ou ARRÊT DÉFIL.\n\nCliquez sur OK pour les activer, ou sur Annuler pour conserver les réglages actuels."
         }
+    },
+    "colorDialog": {
+        "title": "Couleurs",
+        "basic": "Couleurs de base :",
+        "custom": "Couleurs personnalisées :",
+        "define": "Définir les couleurs personnalisées >>",
+        "add": "Ajouter aux couleurs personnalisées",
+        "solid": "Couleur|Unie",
+        "hue": "Teinte :",
+        "saturation": "Satur. :",
+        "luminosity": "Lum. :",
+        "red": "Rouge :",
+        "green": "Vert :",
+        "blue": "Bleu :",
+        "spectrum": "Nuancier"
+    },
+    "fontDialog": {
+        "title": "Police",
+        "family": "Police :",
+        "style": "Style de police :",
+        "size": "Taille :",
+        "regular": "Normal",
+        "italic": "Italique",
+        "bold": "Gras",
+        "boldItalic": "Gras italique",
+        "sample": "Exemple",
+        "effects": "Effets",
+        "strikeout": "Barré",
+        "underline": "Souligné",
+        "color": "Couleur :",
+        "script": "Script :",
+        "western": "Occidental",
+        "openType": "Cette police est de type OpenType. La même police sera utilisée à l'impression et à l'écran."
     }
 }

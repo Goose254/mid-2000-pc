@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './wordpad.module.scss';
 
+import { COLORS } from '../colors';
 import { FONT_FAMILIES, FONT_SIZES } from '@/apps/Notepad/font';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { Select } from '@/components/atoms/Select/Select';
@@ -12,13 +13,6 @@ import type { Editor } from '../useEditor';
 import { ToolIcon, ToolName } from './ToolIcon';
 
 /** Les seize couleurs de WordPad ; leur nom est dans `color.<id>`. */
-const COLORS: Record<string, string> = {
-  black: '#000000', maroon: '#800000', green: '#008000', olive: '#808000',
-  navy: '#000080', purple: '#800080', teal: '#008080', gray: '#808080',
-  silver: '#c0c0c0', red: '#ff0000', lime: '#00ff00', yellow: '#ffff00',
-  blue: '#0000ff', fuchsia: '#ff00ff', aqua: '#00ffff', white: '#ffffff',
-};
-
 const swatch = (color: string): string =>
   `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M1.5 2.5h13v11h-13z" fill="${color}" stroke="#000"/></svg>`)}`;
 

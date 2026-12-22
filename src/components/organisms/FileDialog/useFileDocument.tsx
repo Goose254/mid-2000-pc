@@ -24,6 +24,8 @@ interface FileDocumentOptions {
   filters: FileFilter[];
   /** Filtre choisi d'abord par « Ouvrir » ; le premier par défaut. */
   openFilter?: number;
+  /** Ligne « Codage » dans « Ouvrir » et « Enregistrer sous ». */
+  hasEncoding?: boolean;
   /** Fichier affiché au départ, déjà lu par l'application. */
   initialPath: string | null;
   initialDirectory?: string;
@@ -68,6 +70,7 @@ export const useFileDocument = ({
   extension,
   filters,
   openFilter,
+  hasEncoding,
   initialPath,
   initialDirectory,
   isModified,
@@ -145,6 +148,7 @@ export const useFileDocument = ({
           initialName={dialog.kind === 'open' ? '' : path === null ? `${name}.${extension}` : name}
           initialDirectory={(path && getParentPath(path)) ?? initialDirectory}
           filters={filters}
+          hasEncoding={hasEncoding}
           initialFilter={dialog.kind === 'open' ? openFilter : undefined}
           onSelect={(target) => {
             closeDialog();

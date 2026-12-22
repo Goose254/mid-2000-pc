@@ -5,6 +5,7 @@ import styles from './display.module.scss';
 
 import type { DisplaySettings } from '@/common/stores/displayStore';
 import { Select } from '@/components/atoms/Select/Select';
+import { ColorButton } from '@/components/organisms/ColorDialog/ColorButton';
 import { FormDialog } from '@/components/organisms/Dialog/FormDialog';
 
 interface AdvancedDialogProps {
@@ -32,9 +33,7 @@ export const AdvancedDialog: React.FC<AdvancedDialogProps> = ({ windowId, settin
           </label>
           <label>
             {t('color')}
-            <span className={styles.color} style={{ '--color': color } as React.CSSProperties}>
-              <input type="color" value={color} onChange={({ target }) => setColor(target.value)} />
-            </span>
+            <ColorButton windowId={windowId} color={color} onChange={setColor} />
           </label>
         </div>
       </div>

@@ -398,7 +398,14 @@
         "notFound": "{{name}}\nFile not found.\nPlease verify the correct file name was given.",
         "invalidName": "{{name}}\nThis file name is not valid.",
         "missingFolder": "{{name}}\nPath does not exist.\nPlease verify the correct path was given.",
-        "overwrite": "{{path}} already exists.\nDo you want to replace it?"
+        "overwrite": "{{path}} already exists.\nDo you want to replace it?",
+        "back": "Go To Last Folder Visited",
+        "views": "View Menu",
+        "icons": "Icons",
+        "list": "List",
+        "recent": "My Recent Documents",
+        "network": "My Network Places",
+        "encoding": "Encoding:"
     },
     "run": {
         "description": "Type the name of a program, folder, document, or Internet resource, and Windows will open it for you.",
@@ -495,5 +502,38 @@
             "title": "ToggleKeys",
             "message": "Holding down the NUM LOCK key for 5 seconds turns on ToggleKeys. ToggleKeys causes Windows to play a tone when you press CAPS LOCK, NUM LOCK, or SCROLL LOCK.\n\nTo keep ToggleKeys on, click OK. To cancel ToggleKeys, click Cancel."
         }
+    },
+    "colorDialog": {
+        "title": "Color",
+        "basic": "Basic colors:",
+        "custom": "Custom colors:",
+        "define": "Define Custom Colors >>",
+        "add": "Add to Custom Colors",
+        "solid": "Color|Solid",
+        "hue": "Hue:",
+        "saturation": "Sat:",
+        "luminosity": "Lum:",
+        "red": "Red:",
+        "green": "Green:",
+        "blue": "Blue:",
+        "spectrum": "Color spectrum"
+    },
+    "fontDialog": {
+        "title": "Font",
+        "family": "Font:",
+        "style": "Font style:",
+        "size": "Size:",
+        "regular": "Regular",
+        "italic": "Italic",
+        "bold": "Bold",
+        "boldItalic": "Bold Italic",
+        "sample": "Sample",
+        "effects": "Effects",
+        "strikeout": "Strikeout",
+        "underline": "Underline",
+        "color": "Color:",
+        "script": "Script:",
+        "western": "Western",
+        "openType": "This is an OpenType font. This same font will be used on both your printer and your screen."
     }
 }

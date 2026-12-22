@@ -65,16 +65,5 @@
         "title": "Goto line",
         "line": "Line Number:",
         "outOfRange": "Line number out of range."
-    },
-    "font": {
-        "title": "Font",
-        "family": "Font:",
-        "style": "Font style:",
-        "size": "Size:",
-        "regular": "Regular",
-        "italic": "Italic",
-        "bold": "Bold",
-        "boldItalic": "Bold Italic",
-        "sample": "Sample"
     }
 }

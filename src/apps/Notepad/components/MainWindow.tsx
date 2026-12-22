@@ -18,7 +18,7 @@ import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { useFileDocument } from '@/components/organisms/FileDialog/useFileDocument';
 import { DEFAULT_FONT, fontStyle, NotepadFont } from '../font';
 import { caretPosition, findNext, lineStart, replaceAll, SearchOptions } from '../textSearch';
-import { FontDialog } from './FontDialog';
+import { FontDialog } from '@/components/organisms/FontDialog/FontDialog';
 import { GoToDialog } from './GoToDialog';
 import { SearchDialog } from './SearchDialog';
 import NotepadIcon from '@/assets/windows-icons/file-text-32.png';
@@ -82,6 +82,7 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
     untitled: t('untitled'),
     extension: 'txt',
     filters: [{ label: t('filter.text'), extensions: ['txt'] }, { label: t('filter.all') }],
+    hasEncoding: true,
     initialPath,
     isModified,
     unsavedMessage: (name) => t('unsaved', { name }),

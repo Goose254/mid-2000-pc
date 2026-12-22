@@ -14,6 +14,7 @@ import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { WindowToolbar } from '@/components/atoms/WindowToolbar/WindowToolbar';
 import { WindowToolbarMenuButton } from '@/components/atoms/WindowToolbarMenuButton/WindowToolbarMenuButton';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
+import { ColorDialog } from '@/components/organisms/ColorDialog/ColorDialog';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { DocumentLaunchArgs, useFileDocument } from '@/components/organisms/FileDialog/useFileDocument';
 import PaintIcon from '@/assets/icons/paint.svg';
@@ -48,7 +49,8 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
     point: null,
     size: null,
   });
-  const colorRef = useRef<HTMLInputElement>(null);
+  /** Couleur à choisir : le premier plan, ou une case de la palette. */
+  const [editedColor, setEditedColor] = useState<'foreground' | number | null>(null);
 
   const file = useFileDocument({
     windowId,
@@ -258,7 +260,7 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
         </WindowToolbarMenuButton>
         <WindowToolbarMenuButton label={t('menu.colors.label')}>
           <FloatingMenu>
-            <MenuItem label={t('menu.colors.edit')} onClick={() => colorRef.current?.click()} />
+            <MenuItem label={t('menu.colors.edit')} onClick={() => setEditedColor('foreground')} />
           </FloatingMenu>
         </WindowToolbarMenuButton>
         <WindowToolbarMenuButton label={tCommon('helpMenu')}>
@@ -309,21 +311,21 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
           background={background}
           onForeground={setForeground}
           onBackground={changeBackground}
-          onPaletteChange={(index, color) => {
-            setPalette(palette.map((entry, position) => (position === index ? color : entry)));
-            setForeground(color);
-          }}
+          onPaletteEdit={setEditedColor}
         />
       )}
-      <input
-        ref={colorRef}
-        type="color"
-        tabIndex={-1}
-        aria-hidden="true"
-        className={styles.colorPicker}
-        value={foreground}
-        onChange={(event) => setForeground(event.target.value)}
-      />
+      {editedColor !== null && (
+        <ColorDialog
+          windowId={windowId}
+          color={editedColor === 'foreground' ? foreground : palette[editedColor]}
+          onSelect={(color) => {
+            if (editedColor !== 'foreground') setPalette(palette.map((entry, position) => (position === editedColor ? color : entry)));
+            setForeground(color);
+            setEditedColor(null);
+          }}
+          onClose={() => setEditedColor(null)}
+        />
+      )}
 
       {bars.statusBar && (
         <WindowStatusBar>
