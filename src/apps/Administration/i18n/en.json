@@ -1,0 +1,287 @@
+{
+    "service": {
+        "ALG": {
+            "name": "Application Layer Gateway Service",
+            "text": "Provides support for third-party protocol plug-ins for Internet Connection Sharing and the Windows Firewall."
+        },
+        "AudioSrv": {
+            "name": "Windows Audio",
+            "text": "Manages audio devices for Windows-based programs. If this service is stopped, audio devices will not function properly."
+        },
+        "BITS": {
+            "name": "Background Intelligent Transfer Service",
+            "text": "Transfers data in the background using idle network bandwidth."
+        },
+        "Browser": {
+            "name": "Computer Browser",
+            "text": "Maintains an updated list of computers on the network."
+        },
+        "CryptSvc": {
+            "name": "Cryptographic Services",
+            "text": "Confirms the signatures of Windows files and manages the certificates of this computer."
+        },
+        "Dhcp": {
+            "name": "DHCP Client",
+            "text": "Manages network configuration by registering and updating IP addresses."
+        },
+        "Dnscache": {
+            "name": "DNS Client",
+            "text": "Resolves and caches DNS names for this computer."
+        },
+        "Eventlog": {
+            "name": "Event Log",
+            "text": "Enables event messages issued by Windows and its programs to be viewed in Event Viewer. This service cannot be stopped."
+        },
+        "helpsvc": {
+            "name": "Help and Support",
+            "text": "Enables Help and Support Center to run on this computer."
+        },
+        "lanmanworkstation": {
+            "name": "Workstation",
+            "text": "Creates and maintains network connections to remote servers."
+        },
+        "Messenger": {
+            "name": "Messenger",
+            "text": "Transmits net send messages between clients and servers. This service is not related to Windows Messenger."
+        },
+        "PlugPlay": {
+            "name": "Plug and Play",
+            "text": "Enables a computer to recognize and adapt to hardware changes. Stopping this service would result in system instability."
+        },
+        "RpcSs": {
+            "name": "Remote Procedure Call (RPC)",
+            "text": "Provides the endpoint mapper and other miscellaneous RPC services."
+        },
+        "Schedule": {
+            "name": "Task Scheduler",
+            "text": "Enables a user to configure and schedule automated tasks."
+        },
+        "SharedAccess": {
+            "name": "Windows Firewall/Internet Connection Sharing (ICS)",
+            "text": "Provides network address translation and intrusion prevention for a home network."
+        },
+        "Spooler": {
+            "name": "Print Spooler",
+            "text": "Loads files to memory for later printing."
+        },
+        "srservice": {
+            "name": "System Restore Service",
+            "text": "Performs system restore functions."
+        },
+        "TermService": {
+            "name": "Terminal Services",
+            "text": "Allows multiple users to be connected to a machine: the basis of Fast User Switching."
+        },
+        "Themes": {
+            "name": "Themes",
+            "text": "Provides user experience theme management."
+        },
+        "TlntSvr": {
+            "name": "Telnet",
+            "text": "Enables a remote user to log on and run programs on this computer."
+        },
+        "W32Time": {
+            "name": "Windows Time",
+            "text": "Maintains date and time synchronization on the network."
+        },
+        "wscsvc": {
+            "name": "Security Center",
+            "text": "Monitors system security settings and configurations."
+        },
+        "wuauserv": {
+            "name": "Automatic Updates",
+            "text": "Enables the download and installation of Windows updates."
+        },
+        "WZCSVC": {
+            "name": "Wireless Zero Configuration",
+            "text": "Provides automatic configuration for 802.11 adapters."
+        }
+    },
+    "console": {
+        "file": "File",
+        "exit": "Exit",
+        "action": "Action",
+        "noAction": "(no action)",
+        "view": "View",
+        "tree": "Console tree",
+        "help": "Help Topics",
+        "about": "About Microsoft Management Console",
+        "properties": "Properties",
+        "name": "Name",
+        "openDefrag": "Open Disk Defragmenter"
+    },
+    "tree": {
+        "management": "Computer Management (Local)",
+        "tools": "System Tools",
+        "storage": "Storage",
+        "applications": "Services and Applications",
+        "events": "Event Viewer",
+        "devices": "Device Manager",
+        "disks": "Disk Management",
+        "defrag": "Disk Defragmenter",
+        "services": "Services"
+    },
+    "services": {
+        "title": "Services (Local)",
+        "choose": "Select an item to view its description.",
+        "start": "Start",
+        "stop": "Stop",
+        "restart": "Restart",
+        "startLink": "Start",
+        "stopLink": "Stop",
+        "restartLink": "Restart",
+        "theService": "the service",
+        "description": "Description:",
+        "column": {
+            "name": "Name",
+            "description": "Description",
+            "state": "Status",
+            "startup": "Startup Type",
+            "account": "Log On As"
+        },
+        "running": "Started",
+        "stopped": "Stopped",
+        "type": {
+            "auto": "Automatic",
+            "manual": "Manual",
+            "disabled": "Disabled"
+        },
+        "account": {
+            "system": "Local System",
+            "network": "Network Service",
+            "local": "Local Service"
+        },
+        "control": "Service Control",
+        "starting": "Windows is attempting to start the following service on Local Computer...",
+        "stopping": "Windows is attempting to stop the following service on Local Computer...",
+        "close": "Close",
+        "propertiesTitle": "{{name}} Properties (Local Computer)",
+        "internalName": "Service name:",
+        "displayName": "Display name:",
+        "path": "Path to executable:",
+        "startupType": "Startup type:",
+        "status": "Service status:"
+    },
+    "devices": {
+        "class": {
+            "network": "Network adapters",
+            "display": "Display adapters",
+            "keyboards": "Keyboards",
+            "optical": "DVD/CD-ROM drives",
+            "disks": "Disk drives",
+            "monitors": "Monitors",
+            "processors": "Processors",
+            "mice": "Mice and other pointing devices",
+            "audio": "Sound, video and game controllers",
+            "usb": "Universal Serial Bus controllers"
+        },
+        "enable": "Enable",
+        "disable": "Disable",
+        "scan": "Scan for hardware changes",
+        "confirmDisable": "Disabling this device will cause it to stop functioning. Do you really want to disable it?",
+        "propertiesTitle": "{{name}} Properties",
+        "type": "Device type:",
+        "maker": "Manufacturer:",
+        "status": "Device status",
+        "works": "This device is working properly.",
+        "isDisabled": "This device is disabled. (Code 22)",
+        "usage": "Device usage:",
+        "useOn": "Use this device (enable)",
+        "useOff": "Do not use this device (disable)"
+    },
+    "events": {
+        "log": {
+            "application": "Application",
+            "security": "Security",
+            "system": "System"
+        },
+        "count_one": "{{count}} event(s)",
+        "count_other": "{{count}} event(s)",
+        "clear": "Clear all Events",
+        "none": "N/A",
+        "noCategory": "None",
+        "empty": "There are no items to show in this view.",
+        "propertiesTitle": "Event Properties",
+        "previous": "Previous event",
+        "next": "Next event",
+        "column": {
+            "type": "Type",
+            "date": "Date",
+            "time": "Time",
+            "source": "Source",
+            "category": "Category",
+            "event": "Event",
+            "user": "User",
+            "computer": "Computer"
+        },
+        "type": {
+            "info": "Information",
+            "warning": "Warning",
+            "error": "Error",
+            "success": "Success Audit"
+        }
+    },
+    "event": {
+        "started": "The Event log service was started.",
+        "version": "Microsoft (R) Windows (R) 5.01. 2600 Service Pack 3 Uniprocessor Free.",
+        "serviceStarted": "The {{service}} service entered the running state.",
+        "serviceStopped": "The {{service}} service entered the stopped state.",
+        "bsod": "The computer has rebooted from a bugcheck. The process {{process}} terminated unexpectedly. A dump was saved in: C:\\WINDOWS\\Minidump.",
+        "crash": "Faulting application {{program}}, version 5.1.2600, fault address 0x00012afb.",
+        "logon": "Successful Logon: {{user}}, on {{computer}}.",
+        "logoff": "User Logoff: {{user}}.",
+        "security": "The Windows Security Center Service has started.",
+        "updates": "Installation Successful: Windows successfully installed {{count}} update(s).",
+        "lanDown": "The system detected that network adapter NVIDIA nForce Networking Controller was disconnected from the network.",
+        "lanUp": "The system detected that network adapter NVIDIA nForce Networking Controller was connected to the network."
+    },
+    "disks": {
+        "open": "Open",
+        "volume": "Volume",
+        "layout": "Layout",
+        "type": "Type",
+        "fileSystem": "File System",
+        "state": "Status",
+        "capacity": "Capacity",
+        "free": "Free Space",
+        "percent": "% Free",
+        "partition": "Partition",
+        "basic": "Basic",
+        "healthySystem": "Healthy (System)",
+        "disk": "Disk {{number}}",
+        "cdrom": "CD-ROM {{number}}",
+        "connected": "Online",
+        "noMedia": "No Media",
+        "primary": "Primary partition"
+    },
+    "config": {
+        "title": "System Configuration Utility",
+        "general": "General",
+        "services": "Services",
+        "startup": "Startup",
+        "selection": "Startup Selection",
+        "normal": "Normal Startup - load all device drivers and services",
+        "diagnostic": "Diagnostic Startup - load basic services only",
+        "selective": "Selective Startup",
+        "loadServices": "Load System Services",
+        "loadStartup": "Load Startup Items",
+        "originalBoot": "Use Original BOOT.INI",
+        "bootOptions": "Boot Options",
+        "timeout": "Timeout:",
+        "seconds": "sec.",
+        "noBoot": "C:\\boot.ini cannot be found.",
+        "service": "Service",
+        "essential": "Essential",
+        "maker": "Manufacturer",
+        "yes": "Yes",
+        "enableAll": "Enable All",
+        "disableAll": "Disable All",
+        "item": "Startup Item",
+        "command": "Command",
+        "location": "Location",
+        "noItem": "The Startup folder is empty.",
+        "mustRestart": "You must restart your computer for some of the changes made by System Configuration to take effect.",
+        "restart": "Restart",
+        "exitOnly": "Exit Without Restart"
+    }
+}

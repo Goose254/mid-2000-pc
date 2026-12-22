@@ -106,7 +106,7 @@
   font-weight: 700;
   font-size: 11px;
   text-align: left;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   user-select: none;
 
   &:hover {
@@ -181,10 +181,10 @@
   text-align: left;
   line-height: 1.2;
   padding: 3px 0;
-  cursor: default;
+  cursor: var(--cursor-default);
 
   &:not(:disabled) {
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
   }
 
   &:hover:not(:disabled) span {

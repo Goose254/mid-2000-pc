@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import type { ScreensaverId } from './displayStore';
+import { logEvent } from './eventLogStore';
 import { useWindowsStore } from './windowsStore';
 
 /**
@@ -26,6 +27,8 @@ export interface SystemState {
   isStandby: boolean;
   /** Veille prolongée : Windows se recharge au réveil. */
   isHibernating: boolean;
+  /** Démarrage avec `/SAFEBOOT` : Bureau noir, « Mode sans échec » dans les coins. */
+  isSafeMode: boolean;
   previewScreensaver: (id: ScreensaverId | null) => void;
   lock: () => void;
   unlock: () => void;
@@ -61,6 +64,7 @@ export const useSystemStore = create<SystemState>((set) => ({
   isLocked: false,
   isStandby: false,
   isHibernating: false,
+  isSafeMode: false,
   previewScreensaver: (screensaverPreview) => set({ screensaverPreview }),
   lock: () => set({ isLocked: true }),
   unlock: () => set({ isLocked: false }),
@@ -69,6 +73,9 @@ export const useSystemStore = create<SystemState>((set) => ({
   requestShutdown: () => afterConfirmation(() => set({ sessionRequest: 'shutdown' })),
   requestRestart: () => afterConfirmation(() => set({ sessionRequest: 'restart' })),
   clearSessionRequest: () => set({ sessionRequest: null }),
-  triggerBsod: (processName) => set({ bsodProcessName: processName }),
+  triggerBsod: (processName) => {
+    logEvent('system', 'error', 'System Error', 1003, 'bsod', { process: processName });
+    set({ bsodProcessName: processName });
+  },
   clearBsod: () => set({ bsodProcessName: null }),
 }));

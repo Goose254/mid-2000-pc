@@ -5,7 +5,7 @@ import styles from './browser.module.scss';
 import type { ExplorerLaunchArgs } from '@/apps/Explorer/locations';
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
-import FavoritesIcon from '@/assets/icons/browser-favorites.svg';
+import FavoritesIcon from '@/assets/windows-icons/favoris-24.png';
 import HistoryIcon from '@/assets/icons/browser-history.svg';
 import HomeIcon from '@/assets/icons/browser-home.svg';
 import RefreshIcon from '@/assets/icons/browser-refresh.svg';

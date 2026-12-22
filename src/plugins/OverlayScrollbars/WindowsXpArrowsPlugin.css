@@ -41,7 +41,7 @@
   box-shadow: inset 0px 0px 0px 1px var(--scroll-edge), 0px 1px 0px #00000030;
   border-radius: 3px;
   border: 1px solid #fff;
-  cursor: pointer;
+  cursor: var(--cursor-default);
 }
 
 .os-scrollbar-vertical .os-scrollbar-handle::after {
@@ -72,7 +72,7 @@
   box-shadow: inset 0px 0px 0px 1px var(--scroll-edge), 0px 1px 0px #00000030, inset 2px 2px 8px 0px #0c3b8f80;
   border-radius: 3px;
   border: 1px solid #fff;
-  cursor: pointer;
+  cursor: var(--cursor-default);
 }
 
 .os-scrollbar-vertical .os-scrollbar-button {
@@ -87,7 +87,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
+  cursor: var(--cursor-default);
   box-sizing: border-box;
 }
 
@@ -166,7 +166,7 @@
   box-shadow: inset 0px 0px 0px 1px var(--scroll-edge), 0px 1px 0px #00000030;
   border-radius: 3px;
   border: 1px solid #fff;
-  cursor: pointer;
+  cursor: var(--cursor-default);
 }
 
 .os-scrollbar-horizontal .os-scrollbar-handle::after {
@@ -198,7 +198,7 @@
   box-shadow: inset 0px 0px 0px 1px var(--scroll-edge), 0px 1px 0px #00000030, inset 2px 2px 8px 0px #0c3b8f80;
   border-radius: 3px;
   border: 1px solid #fff;
-  cursor: pointer;
+  cursor: var(--cursor-default);
 }
 
 .os-scrollbar-horizontal .os-scrollbar-button {
@@ -213,7 +213,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
+  cursor: var(--cursor-default);
   box-sizing: border-box;
 }
 

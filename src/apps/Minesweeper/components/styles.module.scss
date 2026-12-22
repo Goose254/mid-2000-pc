@@ -66,7 +66,7 @@ $counter-black: #000;
       border: 1px solid;
       border-color: $border-light $border-dark $border-dark $border-light;
       background-color: $surface-grey;
-      cursor: pointer;
+      cursor: var(--cursor-default);
 
       img {
             width: 24px;
@@ -92,7 +92,7 @@ $counter-black: #000;
       -webkit-touch-callout: none;
       width: 16px;
       height: 16px;
-      cursor: pointer;
+      cursor: var(--cursor-default);
 
       img {
             width: 100%;

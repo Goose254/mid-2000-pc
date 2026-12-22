@@ -287,7 +287,12 @@
         "addressBook": "Carnet d'adresses",
         "windowsMessenger": "Windows Messenger",
         "activation": "Activation de Windows",
-        "tour": "Visite guidée de Windows XP"
+        "tour": "Visite guidée de Windows XP",
+        "computerManagement": "Gestion de l'ordinateur",
+        "deviceManager": "Gestionnaire de périphériques",
+        "eventViewer": "Observateur d'événements",
+        "services": "Services",
+        "systemConfiguration": "Utilitaire de configuration système"
     },
     "places": {
         "myComputer": "Poste de travail",
@@ -470,5 +475,6 @@
         "josette": "Mamie Josette",
         "sophie": "Sophie",
         "julien": "Julien (Bidouille PC)"
-    }
+    },
+    "safeMode": "Mode sans échec"
 }

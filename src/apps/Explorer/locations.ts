@@ -20,7 +20,7 @@ export interface SearchQuery {
   kinds?: ('pictures' | 'music' | 'documents')[];
 }
 
-export type SystemPlace = 'network' | 'networkPlaces' | 'printers' | 'fonts';
+export type SystemPlace = 'network' | 'networkPlaces' | 'printers' | 'fonts' | 'administrative';
 
 /** Un emplacement navigable de l'Explorateur. */
 export type Location =

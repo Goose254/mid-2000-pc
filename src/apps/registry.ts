@@ -64,6 +64,11 @@ import type { MailLaunchArgs } from './Mail/main';
 import MessengerIcon from '@/assets/icons/messenger.svg';
 import ActivationIcon16 from '@/assets/windows-icons/migpwd.exe_14_103-6.png';
 import TourIcon32 from '@/assets/windows-icons/tourstrt.exe_14_100-7.png';
+import ManagementIcon from '@/assets/icons/computer-management.svg';
+import DeviceManagerIcon from '@/assets/icons/device-manager.svg';
+import EventViewerIcon from '@/assets/icons/event-viewer.svg';
+import ServicesIcon from '@/assets/icons/services.svg';
+import MsconfigIcon from '@/assets/icons/msconfig.svg';
 import PaintIcon from '@/assets/icons/paint.svg';
 import type { PictureViewerLaunchArgs } from './PictureViewer/main';
 import type { CommandPromptLaunchArgs } from './CommandPrompt/main';
@@ -714,6 +719,51 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     multiInstance: false,
     defaultWindowSize: { width: 700, height: 480 },
     load: () => import('./Welcome/main').then((module) => module.TourApp),
+  }),
+  defineApp({
+    id: 'compmgmt.msc',
+    executables: ['compmgmt.msc'],
+    nameKey: 'apps.computerManagement',
+    icons: sameIcon(ManagementIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 760, height: 480 },
+    load: () => import('./Administration/main').then((module) => module.ComputerManagementApp),
+  }),
+  defineApp({
+    id: 'devmgmt.msc',
+    executables: ['devmgmt.msc'],
+    nameKey: 'apps.deviceManager',
+    icons: sameIcon(DeviceManagerIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 560, height: 440 },
+    load: () => import('./Administration/main').then((module) => module.DeviceManagerApp),
+  }),
+  defineApp({
+    id: 'eventvwr.msc',
+    executables: ['eventvwr.msc', 'eventvwr.exe'],
+    nameKey: 'apps.eventViewer',
+    icons: sameIcon(EventViewerIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 740, height: 430 },
+    load: () => import('./Administration/main').then((module) => module.EventViewerApp),
+  }),
+  defineApp({
+    id: 'services.msc',
+    executables: ['services.msc'],
+    nameKey: 'apps.services',
+    icons: sameIcon(ServicesIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 780, height: 480 },
+    load: () => import('./Administration/main').then((module) => module.ServicesApp),
+  }),
+  defineApp({
+    id: 'msconfig.exe',
+    executables: ['msconfig.exe'],
+    nameKey: 'apps.systemConfiguration',
+    icons: sameIcon(MsconfigIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 520, height: 430 },
+    load: () => import('./Administration/main').then((module) => module.SystemConfigurationApp),
   }),
   defineApp({
     id: 'sol.exe',

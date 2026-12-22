@@ -11,7 +11,7 @@
 
   button,
   a {
-    cursor: pointer;
+    cursor: var(--cursor-pointer);
   }
 }
 

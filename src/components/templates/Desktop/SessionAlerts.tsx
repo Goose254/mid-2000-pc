@@ -8,6 +8,9 @@ import { useAppsStore } from '@/common/stores/appsStore';
 import { useBalloonStore } from '@/common/stores/balloonStore';
 import { useLanStatus, useNetworkStore } from '@/common/stores/networkStore';
 import { isAtRisk, useSecurityStore } from '@/common/stores/securityStore';
+import { logEvent } from '@/common/stores/eventLogStore';
+import { useStartupStore } from '@/common/stores/startupStore';
+import { useSystemStore } from '@/common/stores/systemStore';
 import { readStored, writeStored } from '@/common/utils/storage';
 
 const TOUR_KEY = 'mid-2000-pc-tour-v1';
@@ -52,8 +55,9 @@ export const SessionAlerts: React.FC = () => {
     const timer = window.setTimeout(() => {
       window.removeEventListener('keydown', watch);
       const fs = useFsStore.getState();
-      if (isSkipped || !fs.exists(SPECIAL_PATHS.startup)) return;
-      fs.readDir(SPECIAL_PATHS.startup).forEach(({ path }) => openPath(path));
+      const { disabled } = useStartupStore.getState().settings;
+      if (isSkipped || useSystemStore.getState().isSafeMode || !fs.exists(SPECIAL_PATHS.startup)) return;
+      fs.readDir(SPECIAL_PATHS.startup).filter(({ name }) => !disabled.includes(name)).forEach(({ path }) => openPath(path));
     }, STARTUP_MS);
     return () => {
       window.clearTimeout(timer);
@@ -64,6 +68,7 @@ export const SessionAlerts: React.FC = () => {
   useEffect(() => {
     const before = previousStatus.current;
     previousStatus.current = status;
+    if (before !== status) logEvent('system', status === 'connected' ? 'info' : 'warning', 'Tcpip', status === 'connected' ? 4201 : 4202, status === 'connected' ? 'lanUp' : 'lanDown');
     if (before === status || status === 'disabled' || !useNetworkStore.getState().settings.showTrayIcon) return;
     const key = status === 'connected' ? 'connected' : 'unplugged';
     useBalloonStore.getState().show({

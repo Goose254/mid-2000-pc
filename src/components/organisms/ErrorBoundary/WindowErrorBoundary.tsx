@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './WindowErrorBoundary.module.scss';
 
+import { logEvent } from '@/common/stores/eventLogStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { getAppIdFromPid } from '@/common/utils/windowId';
 import { Button } from '@/components/atoms/Button/Button';
@@ -36,7 +37,10 @@ const CrashedApp: React.FC<{ windowId: string; program: string }> = ({ windowId,
 export const WindowErrorBoundary: React.FC<WindowErrorBoundaryProps> = ({ windowId, appPid, children }) => (
   <ErrorBoundary
     // L'application ne peut plus répondre à « Voulez-vous enregistrer ? ».
-    onError={() => useWindowsStore.getState().updateWindow(windowId, { beforeClose: undefined })}
+    onError={() => {
+      logEvent('application', 'error', 'Application Error', 1000, 'crash', { program: getAppIdFromPid(appPid) });
+      useWindowsStore.getState().updateWindow(windowId, { beforeClose: undefined });
+    }}
     fallback={<CrashedApp windowId={windowId} program={getAppIdFromPid(appPid)} />}
   >
     {children}

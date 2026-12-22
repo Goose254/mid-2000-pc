@@ -66,6 +66,7 @@ export const APPLETS: Applet[] = [
   { id: 'updates', icon: ShieldIcon, action: launch('wuaucpl.cpl') },
   { id: 'network', icon: SYSTEM_ICONS.network, action: openPlace('network') },
   { id: 'fonts', icon: FontsIcon, action: openPlace('fonts') },
+  { id: 'administrative', icon: SYSTEM_ICONS.administrative, action: openPlace('administrative') },
   { id: 'speech', icon: SpeechIcon, action: launch('sapi.cpl') },
 ];
 
@@ -157,7 +158,7 @@ export const CATEGORIES: Category[] = [
       { id: 'systemInfo', action: launch('sysdm.cpl') },
       { id: 'power', action: launch('powercfg.cpl') },
     ],
-    applets: ['power', 'system'],
+    applets: ['administrative', 'power', 'system'],
   },
   { id: 'security', icon: SecurityIcon, opens: launch('wscui.cpl') },
 ];

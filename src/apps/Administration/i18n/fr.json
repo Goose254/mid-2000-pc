@@ -1,0 +1,287 @@
+{
+    "service": {
+        "ALG": {
+            "name": "Service de la passerelle de la couche Application",
+            "text": "Fournit la prise en charge de plug-ins de protocole tiers pour le partage de connexion et le pare-feu Windows."
+        },
+        "AudioSrv": {
+            "name": "Audio Windows",
+            "text": "Gère les périphériques audio pour les programmes basés sur Windows. Si ce service est arrêté, les périphériques audio ne fonctionneront pas correctement."
+        },
+        "BITS": {
+            "name": "Service de transfert intelligent en arrière-plan",
+            "text": "Transfère des données en arrière-plan en utilisant la bande passante inactive du réseau."
+        },
+        "Browser": {
+            "name": "Explorateur d'ordinateur",
+            "text": "Tient à jour la liste des ordinateurs présents sur le réseau."
+        },
+        "CryptSvc": {
+            "name": "Services de cryptographie",
+            "text": "Confirme les signatures des fichiers Windows et gère les certificats de cet ordinateur."
+        },
+        "Dhcp": {
+            "name": "Client DHCP",
+            "text": "Gère la configuration réseau en inscrivant et en mettant à jour les adresses IP."
+        },
+        "Dnscache": {
+            "name": "Client DNS",
+            "text": "Résout et met en cache les noms DNS pour cet ordinateur."
+        },
+        "Eventlog": {
+            "name": "Journal des événements",
+            "text": "Permet d'afficher les messages d'événements émis par Windows et ses programmes dans l'Observateur d'événements. Ce service ne peut pas être arrêté."
+        },
+        "helpsvc": {
+            "name": "Aide et support",
+            "text": "Permet au Centre d'aide et de support de fonctionner sur cet ordinateur."
+        },
+        "lanmanworkstation": {
+            "name": "Station de travail",
+            "text": "Crée et maintient des connexions réseau à des serveurs distants."
+        },
+        "Messenger": {
+            "name": "Affichage des messages",
+            "text": "Transmet les messages « net send » entre clients et serveurs. Ce service n'a aucun rapport avec Windows Messenger."
+        },
+        "PlugPlay": {
+            "name": "Plug-and-Play",
+            "text": "Permet à un ordinateur de reconnaître les modifications de matériel et de s'y adapter. L'arrêt de ce service rendrait le système instable."
+        },
+        "RpcSs": {
+            "name": "Appel de procédure distante (RPC)",
+            "text": "Fournit le mappeur de point de sortie et divers services RPC."
+        },
+        "Schedule": {
+            "name": "Planificateur de tâches",
+            "text": "Permet à un utilisateur de configurer et de planifier des tâches automatisées."
+        },
+        "SharedAccess": {
+            "name": "Pare-feu Windows / Partage de connexion Internet",
+            "text": "Assure la traduction d'adresses et la protection contre les intrusions d'un réseau domestique."
+        },
+        "Spooler": {
+            "name": "Spouleur d'impression",
+            "text": "Charge des fichiers en mémoire pour une impression ultérieure."
+        },
+        "srservice": {
+            "name": "Service de restauration système",
+            "text": "Exécute les fonctions de restauration du système."
+        },
+        "TermService": {
+            "name": "Services Terminal Server",
+            "text": "Permet à plusieurs utilisateurs de se connecter à un même ordinateur : base du changement rapide d'utilisateur."
+        },
+        "Themes": {
+            "name": "Thèmes",
+            "text": "Fournit un service de gestion des thèmes de l'utilisateur."
+        },
+        "TlntSvr": {
+            "name": "Telnet",
+            "text": "Permet à un utilisateur distant de se connecter et d'exécuter des programmes sur cet ordinateur."
+        },
+        "W32Time": {
+            "name": "Horloge Windows",
+            "text": "Conserve la synchronisation de la date et de l'heure sur le réseau."
+        },
+        "wscsvc": {
+            "name": "Centre de sécurité",
+            "text": "Surveille les paramètres de sécurité et les configurations du système."
+        },
+        "wuauserv": {
+            "name": "Mises à jour automatiques",
+            "text": "Active le téléchargement et l'installation de mises à jour de Windows."
+        },
+        "WZCSVC": {
+            "name": "Configuration automatique sans fil",
+            "text": "Fournit une configuration automatique aux cartes 802.11."
+        }
+    },
+    "console": {
+        "file": "Fichier",
+        "exit": "Quitter",
+        "action": "Action",
+        "noAction": "(aucune action)",
+        "view": "Affichage",
+        "tree": "Arborescence de la console",
+        "help": "Rubriques d'aide",
+        "about": "À propos de Microsoft Management Console",
+        "properties": "Propriétés",
+        "name": "Nom",
+        "openDefrag": "Ouvrir le Défragmenteur de disque"
+    },
+    "tree": {
+        "management": "Gestion de l'ordinateur (local)",
+        "tools": "Outils système",
+        "storage": "Stockage",
+        "applications": "Services et applications",
+        "events": "Observateur d'événements",
+        "devices": "Gestionnaire de périphériques",
+        "disks": "Gestion des disques",
+        "defrag": "Défragmenteur de disque",
+        "services": "Services"
+    },
+    "services": {
+        "title": "Services (local)",
+        "choose": "Sélectionnez un élément pour afficher sa description.",
+        "start": "Démarrer",
+        "stop": "Arrêter",
+        "restart": "Redémarrer",
+        "startLink": "Démarrer",
+        "stopLink": "Arrêter",
+        "restartLink": "Redémarrer",
+        "theService": "le service",
+        "description": "Description :",
+        "column": {
+            "name": "Nom",
+            "description": "Description",
+            "state": "État",
+            "startup": "Type de démarrage",
+            "account": "Ouvrir une session en tant que"
+        },
+        "running": "Démarré",
+        "stopped": "Arrêté",
+        "type": {
+            "auto": "Automatique",
+            "manual": "Manuel",
+            "disabled": "Désactivé"
+        },
+        "account": {
+            "system": "Système local",
+            "network": "Service réseau",
+            "local": "Service local"
+        },
+        "control": "Contrôle du service",
+        "starting": "Windows tente de démarrer le service suivant sur Ordinateur local...",
+        "stopping": "Windows tente d'arrêter le service suivant sur Ordinateur local...",
+        "close": "Fermer",
+        "propertiesTitle": "Propriétés de {{name}} (Ordinateur local)",
+        "internalName": "Nom du service :",
+        "displayName": "Nom complet :",
+        "path": "Chemin d'accès :",
+        "startupType": "Type de démarrage :",
+        "status": "Statut du service :"
+    },
+    "devices": {
+        "class": {
+            "network": "Cartes réseau",
+            "display": "Cartes graphiques",
+            "keyboards": "Claviers",
+            "optical": "Lecteurs de CD-ROM/DVD-ROM",
+            "disks": "Lecteurs de disque",
+            "monitors": "Moniteurs",
+            "processors": "Processeurs",
+            "mice": "Souris et autres périphériques de pointage",
+            "audio": "Contrôleurs audio, vidéo et jeu",
+            "usb": "Contrôleurs de bus USB"
+        },
+        "enable": "Activer",
+        "disable": "Désactiver",
+        "scan": "Rechercher les modifications sur le matériel",
+        "confirmDisable": "La désactivation de ce périphérique empêchera son fonctionnement. Voulez-vous vraiment le désactiver ?",
+        "propertiesTitle": "Propriétés de {{name}}",
+        "type": "Type de périphérique :",
+        "maker": "Fabricant :",
+        "status": "Statut du périphérique",
+        "works": "Ce périphérique fonctionne correctement.",
+        "isDisabled": "Ce périphérique est désactivé. (Code 22)",
+        "usage": "Utilisation du périphérique :",
+        "useOn": "Utiliser ce périphérique (activer)",
+        "useOff": "Ne pas utiliser ce périphérique (désactiver)"
+    },
+    "events": {
+        "log": {
+            "application": "Application",
+            "security": "Sécurité",
+            "system": "Système"
+        },
+        "count_one": "{{count}} événement",
+        "count_other": "{{count}} événements",
+        "clear": "Effacer tous les événements",
+        "none": "N/A",
+        "noCategory": "Aucun",
+        "empty": "Aucun élément à afficher dans cet aperçu.",
+        "propertiesTitle": "Propriétés de l'événement",
+        "previous": "Événement précédent",
+        "next": "Événement suivant",
+        "column": {
+            "type": "Type",
+            "date": "Date",
+            "time": "Heure",
+            "source": "Source",
+            "category": "Catégorie",
+            "event": "Événement",
+            "user": "Utilisateur",
+            "computer": "Ordinateur"
+        },
+        "type": {
+            "info": "Informations",
+            "warning": "Avertissement",
+            "error": "Erreur",
+            "success": "Audit des succès"
+        }
+    },
+    "event": {
+        "started": "Le service d'Enregistrement d'événement a démarré.",
+        "version": "Microsoft (R) Windows (R) 5.01. 2600 Service Pack 3 Uniprocessor Free.",
+        "serviceStarted": "Le service {{service}} est entré dans l'état : en cours d'exécution.",
+        "serviceStopped": "Le service {{service}} est entré dans l'état : arrêté.",
+        "bsod": "L'ordinateur a redémarré après une vérification d'erreur. Le processus {{process}} s'est terminé de façon inattendue. Un cliché mémoire a été enregistré dans : C:\\WINDOWS\\Minidump.",
+        "crash": "Application défaillante {{program}}, version 5.1.2600, adresse de défaillance 0x00012afb.",
+        "logon": "Ouverture de session réseau réussie : {{user}}, sur {{computer}}.",
+        "logoff": "Fermeture de session de l'utilisateur : {{user}}.",
+        "security": "Le service Centre de sécurité Windows a démarré.",
+        "updates": "Installation réussie : Windows a correctement installé {{count}} mise(s) à jour.",
+        "lanDown": "Le système a détecté que la carte NVIDIA nForce Networking Controller était déconnectée du réseau.",
+        "lanUp": "Le système a détecté que la carte NVIDIA nForce Networking Controller était connectée au réseau."
+    },
+    "disks": {
+        "open": "Ouvrir",
+        "volume": "Volume",
+        "layout": "Disposition",
+        "type": "Type",
+        "fileSystem": "Système de fichiers",
+        "state": "Statut",
+        "capacity": "Capacité",
+        "free": "Espace libre",
+        "percent": "% libres",
+        "partition": "Partition",
+        "basic": "De base",
+        "healthySystem": "Sain (Système)",
+        "disk": "Disque {{number}}",
+        "cdrom": "CD-ROM {{number}}",
+        "connected": "Connecté",
+        "noMedia": "Aucun média",
+        "primary": "Partition principale"
+    },
+    "config": {
+        "title": "Utilitaire de configuration système",
+        "general": "Général",
+        "services": "Services",
+        "startup": "Démarrage",
+        "selection": "Sélection du mode de démarrage",
+        "normal": "Démarrage normal - charge tous les pilotes de périphériques et tous les services",
+        "diagnostic": "Démarrage en mode diagnostic - ne charge que les services de base",
+        "selective": "Démarrage sélectif",
+        "loadServices": "Charger les services système",
+        "loadStartup": "Charger les éléments de démarrage",
+        "originalBoot": "Utiliser le fichier BOOT.INI original",
+        "bootOptions": "Options de démarrage",
+        "timeout": "Délai :",
+        "seconds": "s",
+        "noBoot": "C:\\boot.ini est introuvable.",
+        "service": "Service",
+        "essential": "Essentiel",
+        "maker": "Fabricant",
+        "yes": "Oui",
+        "enableAll": "Activer tout",
+        "disableAll": "Désactiver tout",
+        "item": "Élément de démarrage",
+        "command": "Commande",
+        "location": "Emplacement",
+        "noItem": "Le dossier Démarrage est vide.",
+        "mustRestart": "Vous devez redémarrer votre ordinateur pour que certaines des modifications faites par l'Utilitaire de configuration système prennent effet.",
+        "restart": "Redémarrer",
+        "exitOnly": "Quitter sans redémarrer"
+    }
+}

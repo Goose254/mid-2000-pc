@@ -363,6 +363,10 @@
         "controllers": {
             "name": "Game Controllers",
             "comment": "Check your game controllers."
+        },
+        "administrative": {
+            "name": "Administrative Tools",
+            "comment": "Configure administrative settings for your computer."
         }
     },
     "category": {
@@ -419,7 +423,8 @@
             "internet": "Search the Internet",
             "done": "Yes, finished searching",
             "refine": "No, refine this search",
-            "restart": "Start a new search"
+            "restart": "Start a new search",
+            "preferences": "Change preferences"
         },
         "form": {
             "media": "Search for all pictures and music, or a specific name.",
@@ -447,7 +452,13 @@
         "found_other": "{{count}} files found.",
         "finished": "Search finished.",
         "satisfied": "Did you find what you wanted?",
-        "nothing": "There are no results to display. Would you like to search another way?"
+        "nothing": "There are no results to display. Would you like to search another way?",
+        "companion": "Who should help you search?",
+        "character": {
+            "dog": "The dog",
+            "wizard": "The wizard",
+            "none": "No one: no animated character"
+        }
     },
     "system": {
         "network": {
@@ -495,6 +506,11 @@
         "deletePrinter": "Delete this printer",
         "fontType": "TrueType Font file",
         "sharedDocs": "SharedDocs on Local Computer",
-        "sharedType": "Local Network"
+        "sharedType": "Local Network",
+        "administrative": {
+            "name": "Administrative Tools",
+            "tasks": "Administrative Tools"
+        },
+        "shortcutType": "Shortcut"
     }
 }

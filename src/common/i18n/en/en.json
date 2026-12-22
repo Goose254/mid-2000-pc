@@ -287,7 +287,12 @@
         "addressBook": "Address Book",
         "windowsMessenger": "Windows Messenger",
         "activation": "Activate Windows",
-        "tour": "Tour Windows XP"
+        "tour": "Tour Windows XP",
+        "computerManagement": "Computer Management",
+        "deviceManager": "Device Manager",
+        "eventViewer": "Event Viewer",
+        "services": "Services",
+        "systemConfiguration": "System Configuration Utility"
     },
     "places": {
         "myComputer": "My Computer",
@@ -470,5 +475,6 @@
         "josette": "Grandma Josie",
         "sophie": "Sophie",
         "julien": "Julien (Tinker PC)"
-    }
+    },
+    "safeMode": "Safe Mode"
 }

@@ -8,20 +8,25 @@ import { openHelp } from '@/apps/HelpCenter/openHelp';
 import { ROOT_PATH } from '@/common/fs';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { isInstalled } from '@/common/stores/componentsStore';
+import { SearchCharacterId, useSearchStore } from '@/common/stores/searchStore';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { Input } from '@/components/atoms/Input/Input';
+import { Radio } from '@/components/atoms/Radio/Radio';
 import { Select } from '@/components/atoms/Select/Select';
 import { SearchQuery } from '../locations';
 import { folderDisplayName, SPECIAL_PATHS } from '../model';
 import { useExplorer } from '../useExplorer';
-import { SearchDog } from './SearchDog';
+import { SearchCharacter } from './SearchCharacter';
 
-type Step = 'menu' | 'media' | 'documents' | 'all' | 'results';
+type FormStep = 'media' | 'documents' | 'all';
+type Step = 'menu' | 'preferences' | 'results' | FormStep;
+const isForm = (step: Step): step is FormStep => step === 'media' || step === 'documents' || step === 'all';
+const CHARACTERS: (SearchCharacterId | null)[] = ['dog', 'wizard', null];
 
 const AGES: SearchQuery['modified'][] = ['any', 'week', 'month', 'year'];
 /** Le temps que le chien fasse son travail. */
-const SEARCH_MS = 900;
+const SEARCH_MS = 1800;
 
 const Choice: React.FC<{ label: string; onClick: () => void; disabled?: boolean }> = ({ label, onClick, disabled }) => (
   <li>
@@ -38,8 +43,10 @@ export const SearchPane: React.FC = () => {
   const { location } = state;
   const shown = location.kind === 'search' ? location.query : undefined;
 
+  const { settings, change } = useSearchStore();
+  const { character } = settings;
   const [step, setStep] = useState<Step>(shown ? 'results' : 'menu');
-  const [form, setForm] = useState<Exclude<Step, 'menu' | 'results'>>('all');
+  const [form, setForm] = useState<FormStep>('all');
   const [isSearching, setIsSearching] = useState(false);
   const [name, setName] = useState('');
   const [text, setText] = useState('');
@@ -53,7 +60,7 @@ export const SearchPane: React.FC = () => {
   if (!places.includes(folder)) places.unshift(folder);
 
   const goTo = (next: Step) => {
-    if (next !== 'menu' && next !== 'results') setForm(next);
+    if (isForm(next)) setForm(next);
     setStep(next);
   };
 
@@ -140,11 +147,24 @@ export const SearchPane: React.FC = () => {
                       .launchApp('iexplore.exe', { url: `${HOME_URL}recherche?q=` } satisfies InternetExplorerLaunchArgs)
                   }
                 />
+                <Choice label={t('choice.preferences')} onClick={() => goTo('preferences')} />
               </ul>
             </>
           )}
 
-          {!isSearching && step !== 'menu' && step !== 'results' && (
+          {!isSearching && step === 'preferences' && (
+            <div className={styles.preference}>
+              <h3>{t('companion')}</h3>
+              {CHARACTERS.map((id) => (
+                <Radio key={id} name="character" label={t(`character.${id ?? 'none'}`)} checked={character === id} onChange={() => change({ character: id })} />
+              ))}
+              <div className={styles.buttons}>
+                <Button onClick={() => goTo('menu')}>{t('back')}</Button>
+              </div>
+            </div>
+          )}
+
+          {!isSearching && isForm(step) && (
             <form
               onSubmit={(event) => {
                 event.preventDefault();
@@ -200,7 +220,7 @@ export const SearchPane: React.FC = () => {
             </>
           )}
         </div>
-        <SearchDog isSearching={isSearching} />
+        {character && <SearchCharacter character={character} isSearching={isSearching} hasFound={step === 'results' && items.length > 0} />}
       </div>
     </aside>
   );

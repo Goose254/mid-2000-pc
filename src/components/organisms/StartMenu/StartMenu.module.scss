@@ -31,7 +31,7 @@ $start-menu-bg: var(--chrome-start-menu-background, url(../../../assets/start-me
   background: transparent;
   border: none;
   text-align: left;
-  cursor: var(--cursor-pointer);
+  cursor: var(--cursor-default);
 }
 
 .startMenuAvatar {

@@ -19,6 +19,7 @@ const APPLETS: Record<string, string> = {
 const PLACES: Record<string, SystemPlace> = {
   printers: 'printers',
   fonts: 'fonts',
+  admintools: 'administrative',
   netconnections: 'network',
   'ncpa.cpl': 'network',
 };

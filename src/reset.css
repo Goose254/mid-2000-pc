@@ -220,11 +220,11 @@ textarea::placeholder {
 
 button,
 [role='button'] {
-  cursor: pointer;
+  cursor: var(--cursor-default);
 }
 
 :disabled {
-  cursor: default;
+  cursor: var(--cursor-default);
 }
 
 img,

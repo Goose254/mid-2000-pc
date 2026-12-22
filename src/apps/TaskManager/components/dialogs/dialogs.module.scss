@@ -37,7 +37,7 @@
 // --- Sélection des colonnes / Affinité -----------------------------------
 .aboutText,
 .columnsIntro {
-    cursor: default;
+    cursor: var(--cursor-default);
 }
 
 .columnsIntro {

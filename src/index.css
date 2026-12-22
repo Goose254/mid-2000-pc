@@ -2,6 +2,7 @@
 @import './styles/fonts.css';
 @import './styles/controls.css';
 @import './styles/accessibility.css';
+@import './styles/effects.css';
 
 /* Pointeurs de Windows ; « Propriétés de Souris » les remplace (`styles/cursors.ts`). */
 :root {
@@ -30,7 +31,7 @@
     font-smooth: never;
 }
 
-#root button {
+:where(#root) button {
     cursor: var(--cursor-default);
 }
 

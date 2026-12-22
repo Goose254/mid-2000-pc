@@ -48,3 +48,42 @@
   background: rgba(49, 106, 197, 0.35);
   pointer-events: none;
 }
+
+.safeMode {
+  position: absolute;
+  inset: 0 0 var(--taskbar-height, 30px);
+  color: #fff;
+  font: 12px var(--font-ui);
+  pointer-events: none;
+
+  span {
+    position: absolute;
+    top: 3px;
+
+    &:nth-child(1),
+    &:nth-child(3) {
+      left: 4px;
+    }
+
+    &:nth-child(2),
+    &:nth-child(4) {
+      right: 4px;
+    }
+
+    &:nth-child(3),
+    &:nth-child(4) {
+      top: auto;
+      bottom: 3px;
+    }
+
+    &:nth-child(5) {
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+
+      @media (max-width: 700px) {
+        display: none;
+      }
+    }
+  }
+}

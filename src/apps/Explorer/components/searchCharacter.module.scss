@@ -1,0 +1,299 @@
+// Personnage de l'Assistant Recherche : une pose, puis des mouvements selon son humeur.
+
+.character {
+  align-self: flex-start;
+  flex-shrink: 0;
+  width: 118px;
+  margin: 12px 0 0 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+
+  &:focus-visible {
+    outline: 1px dotted #fff;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+
+  g,
+  path {
+    transform-box: view-box;
+  }
+}
+
+.whole {
+  transform-origin: 66px 112px;
+}
+
+.head {
+  transform-origin: 50px 62px;
+  animation: breathe 2.4s ease-in-out infinite alternate;
+}
+
+.tail {
+  transform-origin: 92px 92px;
+  animation: wag 0.9s ease-in-out infinite alternate;
+}
+
+.ear {
+  transform-origin: 66px 16px;
+}
+
+.farEar {
+  transform-origin: 26px 18px;
+}
+
+.eyes {
+  transform-origin: 43px 30px;
+  animation: blink 4.6s linear infinite;
+}
+
+.tongue {
+  transform-origin: 41px 55px;
+  animation: pant 0.42s ease-in-out infinite alternate;
+}
+
+.lids,
+.dust,
+.snore {
+  opacity: 0;
+}
+
+// --- Il cherche : truffe au ras du sol --------------------------------------------------
+
+.searching {
+  .whole {
+    animation: prowl 1.1s ease-in-out infinite alternate;
+  }
+
+  .head {
+    animation: sniff 0.28s ease-in-out infinite alternate;
+  }
+
+  .tail {
+    animation-duration: 0.16s;
+  }
+
+  .tongue {
+    opacity: 0;
+  }
+
+  .ear,
+  .farEar {
+    animation: flap 0.28s ease-in-out infinite alternate;
+  }
+
+  .dust {
+    animation: puff 0.5s ease-out infinite;
+  }
+}
+
+// --- Trouvé, ou l'envie de bouger --------------------------------------------------------
+
+.found,
+.jump {
+  .whole {
+    animation: hop 0.52s cubic-bezier(0.3, 0, 0.4, 1) 2;
+  }
+
+  .tail {
+    animation-duration: 0.15s;
+  }
+
+  .ear,
+  .farEar {
+    animation: flap 0.26s ease-in-out 4 alternate;
+  }
+}
+
+.found .whole {
+  animation-iteration-count: 4;
+}
+
+.tilt {
+  .head {
+    animation: tilt 2.6s ease-in-out;
+  }
+
+  .pupils {
+    animation: glance 2.6s ease-in-out;
+  }
+}
+
+.nap {
+  .head {
+    animation: doze 7s ease-in-out;
+  }
+
+  .tail {
+    animation: none;
+  }
+
+  .eyes,
+  .tongue {
+    animation: none;
+    opacity: 0;
+  }
+
+  .lids {
+    opacity: 1;
+  }
+
+  .snore {
+    animation: snore 2.2s ease-in-out infinite;
+  }
+}
+
+@keyframes breathe {
+  to {
+    transform: translateY(1.2px);
+  }
+}
+
+@keyframes wag {
+  from {
+    transform: rotate(-7deg);
+  }
+
+  to {
+    transform: rotate(15deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  95%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  97.5% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes pant {
+  to {
+    transform: scaleY(0.86);
+  }
+}
+
+@keyframes prowl {
+  from {
+    transform: translateX(-6px);
+  }
+
+  to {
+    transform: translateX(20px) rotate(2deg);
+  }
+}
+
+@keyframes sniff {
+  from {
+    transform: translate(-7px, 24px) rotate(-20deg);
+  }
+
+  to {
+    transform: translate(-8px, 28px) rotate(-26deg);
+  }
+}
+
+@keyframes flap {
+  to {
+    transform: rotate(-9deg);
+  }
+}
+
+@keyframes puff {
+  from {
+    opacity: 0.9;
+    transform: translate(4px, 4px);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-9px, -10px);
+  }
+}
+
+@keyframes hop {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  15% {
+    transform: scale(1.06, 0.9);
+  }
+
+  50% {
+    transform: translateY(-16px) scale(0.97, 1.04);
+  }
+
+  85% {
+    transform: scale(1.05, 0.93);
+  }
+}
+
+@keyframes tilt {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  25%,
+  75% {
+    transform: rotate(-13deg);
+  }
+}
+
+@keyframes glance {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  25%,
+  75% {
+    transform: translate(1.5px, -2px);
+  }
+}
+
+@keyframes doze {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  15%,
+  90% {
+    transform: translateY(7px) rotate(-6deg);
+  }
+
+  50% {
+    transform: translateY(9px) rotate(-7deg);
+  }
+}
+
+@keyframes snore {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(-3px, 4px);
+  }
+
+  50% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .character * {
+    animation: none !important;
+  }
+}

@@ -1,4 +1,5 @@
 import React, { CSSProperties, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import styles from './Desktop.module.scss';
 
 import { openHelpOfActiveWindow } from '@/apps/HelpCenter/openHelp';
@@ -22,12 +23,26 @@ import { InputEffects } from './InputEffects';
 import { PowerManager } from './PowerManager';
 import { SessionAlerts } from './SessionAlerts';
 
+/** Rappel aux quatre coins, sous les icônes et les fenêtres. */
+const SafeMode: React.FC = () => {
+  const { t } = useTranslation();
+  return (
+    <div className={styles.safeMode} aria-label={t('safeMode')}>
+      {[0, 1, 2, 3].map((corner) => (
+        <span key={corner}>{t('safeMode')}</span>
+      ))}
+      <span>Microsoft (R) Windows XP (R) (Build 2600.xpsp_sp3 : Service Pack 3)</span>
+    </div>
+  );
+};
+
 export const Desktop: React.FC = () => {
   const windows = useWindowsStore((state) => state.windows);
   const powerDialog = useOverlaysStore((state) => state.powerDialog);
   const isStandby = useSystemStore((state) => state.isStandby);
   const { wallpaper, position, color } = useDisplayStore((state) => state.settings);
-  const image = wallpaperImage(wallpaper);
+  const isSafeMode = useSystemStore((state) => state.isSafeMode);
+  const image = isSafeMode ? null : wallpaperImage(wallpaper);
   // Une application est en cours de chargement : curseur « flèche + sablier ».
   const isLaunchingApp = useAppsStore((state) => state.pendingLaunches > 0);
 
@@ -55,7 +70,7 @@ export const Desktop: React.FC = () => {
       className={`${styles.desktop} ${styles[position]} ${isLaunchingApp ? styles.launching : ''}`}
       style={
         {
-          backgroundColor: color,
+          backgroundColor: isSafeMode ? '#000' : color,
           backgroundImage: image ? `url("${image}")` : undefined,
           // Hauteur de la barre des tâches, pour les feuilles SCSS du bureau
           // (barre des tâches, menu Démarrer).
@@ -63,6 +78,7 @@ export const Desktop: React.FC = () => {
         } as CSSProperties
       }
     >
+      {isSafeMode && <SafeMode />}
       <DesktopIcons />
 
       {/* Fenêtres : les réduites restent montées, `Window` les masque. */}

@@ -1,4 +1,6 @@
 import { create } from 'zustand';
+import { useDevicesStore } from '../stores/devicesStore';
+import { serviceState } from '../stores/servicesStore';
 import { readStored, writeStored } from '../utils/storage';
 
 const STORAGE_KEY = 'mid-2000-pc-sound-v1';
@@ -51,10 +53,11 @@ export const useSoundStore = create<SoundState>((set, get) => ({
   },
 }));
 
-/** Volume réel : nul quand le son est coupé. */
+/** Volume réel : nul quand le son est coupé, sa carte désactivée ou son service arrêté. */
 export const masterVolume = (): number => {
   const { volume, isMuted, channels } = useSoundStore.getState().settings;
-  return isMuted || channels.wave.isMuted ? 0 : volume * channels.wave.volume;
+  const hasDevice = serviceState('AudioSrv').isRunning && !useDevicesStore.getState().settings.disabled.includes('sound-card');
+  return isMuted || channels.wave.isMuted || !hasDevice ? 0 : volume * channels.wave.volume;
 };
 
 /** Balance réelle, de -1 à 1. */

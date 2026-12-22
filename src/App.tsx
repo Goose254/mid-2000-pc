@@ -15,6 +15,9 @@ import { useSystemStore } from './common/stores/systemStore';
 import { useDisplayStore } from './common/stores/displayStore';
 import { useUsersStore } from './common/stores/usersStore';
 import { resetSession } from './common/session';
+import { applyEffects, useEffectsStore } from './common/stores/effectsStore';
+import { logEvent } from './common/stores/eventLogStore';
+import { onWindowsStarted } from './common/windowsStart';
 import { applyColorScheme } from './styles/colorScheme';
 import 'overlayscrollbars/overlayscrollbars.css'
 import { ClickScrollPlugin, OverlayScrollbars } from 'overlayscrollbars';
@@ -36,6 +39,8 @@ export type BootStage =
   | 'bsod'
   | 'poweroff';
 
+const userName = (userId: string): string => useUsersStore.getState().users.find(({ id }) => id === userId)?.name ?? '';
+
 function App() {
   const [bootStage, setBootStage] = useState<BootStage>('bios');
 
@@ -50,10 +55,15 @@ function App() {
   const logout = useUsersStore((state) => state.logout);
   const scheme = useDisplayStore((state) => state.settings.scheme);
 
+  const effectsOff = useEffectsStore((state) => state.settings.off);
+
   useEffect(() => void applyColorScheme(scheme), [scheme]);
+  useEffect(() => applyEffects(effectsOff), [effectsOff]);
 
   /** Fin de session : l'utilisateur est déconnecté et son bureau vidé. */
   const endSession = () => {
+    const { currentUserId } = useUsersStore.getState();
+    if (currentUserId) logEvent('security', 'success', 'Security', 551, 'logoff', { user: userName(currentUserId) });
     resetSession();
     logout();
   };
@@ -88,6 +98,7 @@ function App() {
     }
     if (isLocked) endSession();
     login(userId);
+    logEvent('security', 'success', 'Security', 528, 'logon', { user: userName(userId) });
     setBootStage('windows-splash-screen');
   };
 
@@ -100,7 +111,10 @@ function App() {
       case 'windows-boot':
         // Après le boot Windows, on arrive sur l'écran de logon (et non plus
         // directement sur le splash + bureau).
-        return <Display><WindowsXPBootScreenCanvas onComplete={() => setBootStage('logon')} /></Display>;
+        return <Display><WindowsXPBootScreenCanvas onComplete={() => {
+          onWindowsStarted();
+          setBootStage('logon');
+        }} /></Display>;
       case 'logon':
         return (
           <WindowsXPLogonScreen

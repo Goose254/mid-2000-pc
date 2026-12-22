@@ -83,7 +83,7 @@ export const ConversationWindow: React.FC<{ windowId: string; friend: Friend }> 
   const lastTime = last && new Intl.DateTimeFormat(i18n.language, { dateStyle: 'short', timeStyle: 'short' }).format(last.time);
 
   return (
-    <div className={styles.window}>
+    <div className={`${styles.window} ${styles.withStatus}`}>
       <MenuBar
         menus={[
           {

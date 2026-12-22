@@ -363,6 +363,10 @@
         "controllers": {
             "name": "Contrôleurs de jeu",
             "comment": "Vérifie les manettes de jeu."
+        },
+        "administrative": {
+            "name": "Outils d'administration",
+            "comment": "Configure les paramètres d'administration de l'ordinateur."
         }
     },
     "category": {
@@ -419,7 +423,8 @@
             "internet": "Rechercher sur Internet",
             "done": "Oui, terminer la recherche",
             "refine": "Non, affiner cette recherche",
-            "restart": "Commencer une nouvelle recherche"
+            "restart": "Commencer une nouvelle recherche",
+            "preferences": "Modifier les préférences"
         },
         "form": {
             "media": "Recherchez toutes les images et la musique, ou un nom précis.",
@@ -447,7 +452,13 @@
         "found_other": "{{count}} fichiers trouvés.",
         "finished": "Recherche terminée.",
         "satisfied": "Avez-vous trouvé ce que vous vouliez ?",
-        "nothing": "Il n'y a aucun résultat à afficher. Voulez-vous chercher autrement ?"
+        "nothing": "Il n'y a aucun résultat à afficher. Voulez-vous chercher autrement ?",
+        "companion": "Qui doit vous aider à chercher ?",
+        "character": {
+            "dog": "Le chien",
+            "wizard": "L'enchanteur",
+            "none": "Personne : pas de personnage animé"
+        }
     },
     "system": {
         "network": {
@@ -495,6 +506,11 @@
         "deletePrinter": "Supprimer cette imprimante",
         "fontType": "Fichier de police TrueType",
         "sharedDocs": "Documents partagés sur Ordinateur local",
-        "sharedType": "Réseau local"
+        "sharedType": "Réseau local",
+        "administrative": {
+            "name": "Outils d'administration",
+            "tasks": "Outils d'administration"
+        },
+        "shortcutType": "Raccourci"
     }
 }

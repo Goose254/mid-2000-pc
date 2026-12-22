@@ -1,5 +1,6 @@
 /** Dossiers de Windows sans fichiers : Connexions réseau, Imprimantes et télécopieurs, Polices, Favoris réseau. */
 import i18n from 'i18next';
+import { getAppById, getAppName } from '@/apps/registry';
 import { availableFonts } from '@/common/fonts';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { LanStatus, useNetworkStore } from '@/common/stores/networkStore';
@@ -12,6 +13,7 @@ import ConnectionIcon from '@/assets/icons/lan.svg';
 import ConnectionOffIcon from '@/assets/icons/lan-off.svg';
 import DeleteIcon from '@/assets/program-icons/WMM2RES.dll_14_424.png';
 import FirewallIcon from '@/assets/icons/security.svg';
+import AdministrativeIcon from '@/assets/icons/admin-tools.svg';
 import FontsIcon from '@/assets/icons/fonts.svg';
 import FontFileIcon from '@/assets/icons/font-file.svg';
 import NetworkIcon from '@/assets/icons/network.svg';
@@ -34,9 +36,13 @@ export const SYSTEM_ICONS: Record<SystemPlace, string> = {
   networkPlaces: NetworkIcon,
   printers: PrinterIcon,
   fonts: FontsIcon,
+  administrative: AdministrativeIcon,
 };
 
 export const systemPlaceName = (place: SystemPlace): string => text(`${place}.name`);
+
+/** Raccourcis des « Outils d'administration ». */
+const ADMINISTRATIVE_APPS = ['compmgmt.msc', 'devmgmt.msc', 'dfrg.msc', 'eventvwr.msc', 'msinfo32.exe', 'services.msc', 'msconfig.exe'];
 
 const makeItem = (key: string, label: string, icon: string, rest: Partial<ExplorerItem>): ExplorerItem => ({
   key: `system:${key}`,
@@ -110,6 +116,10 @@ export const systemItems = (place: SystemPlace, lanStatus: LanStatus): ExplorerI
       return availableFonts().map((family) =>
         makeItem(`font:${family}`, `${family} (TrueType)`, FontFileIcon, { typeLabel: text('fontType'), action: launch('fontview.exe', { family }) })
       );
+    case 'administrative':
+      return ADMINISTRATIVE_APPS.map(getAppById)
+        .filter((app) => app !== undefined)
+        .map((app) => makeItem(`tool:${app.id}`, getAppName(app), app.icons.large, { typeLabel: text('shortcutType'), secondary: text('shortcutType'), action: launch(app.id) }));
     case 'networkPlaces': {
       const location: Location = { kind: 'folder', path: SPECIAL_PATHS.sharedDocuments };
       return [makeItem('shared', text('sharedDocs'), SharedFolderIcon, { typeLabel: text('sharedType'), secondary: text('sharedType'), navigateTo: location })];
@@ -136,6 +146,7 @@ export const systemTasks = (place: SystemPlace): ItemCommand[] => {
         { label: text('setupFax'), icon: PrinterIcon },
       ];
     case 'fonts':
+    case 'administrative':
       return [];
   }
 };
