@@ -102,7 +102,7 @@ $active-bottom-border-center: var(--chrome-window-bottom-border-active-center, u
   background-position: left top, left bottom, left center;
   background-repeat: no-repeat, no-repeat;
   background-size: auto, auto, $border-width calc(100% - 8px);
-  cursor: url(../../../assets/cursors/ew-resize.cur), ew-resize;
+  cursor: var(--cursor-ew-resize);
 }
 
 .window-right-border {
@@ -117,7 +117,7 @@ $active-bottom-border-center: var(--chrome-window-bottom-border-active-center, u
   background-position: left top, left bottom, left center;
   background-repeat: no-repeat, no-repeat;
   background-size: auto, auto, $border-width calc(100% - 8px);
-  cursor: url(../../../assets/cursors/ew-resize.cur), ew-resize;
+  cursor: var(--cursor-ew-resize);
 }
 
 .window-bottom-border {
@@ -132,7 +132,7 @@ $active-bottom-border-center: var(--chrome-window-bottom-border-active-center, u
   background-position: left top, right top, left top;
   background-repeat: no-repeat, no-repeat;
   background-size: auto, auto, 100% $border-width;
-  cursor: url(../../../assets/cursors/ns-resize.cur), ns-resize;
+  cursor: var(--cursor-ns-resize);
 }
 
 // Contenu de la fenêtre
@@ -162,22 +162,22 @@ $active-bottom-border-center: var(--chrome-window-bottom-border-active-center, u
   &.ne {
     right: 0;
     top: 0;
-    cursor: url(../../../assets/cursors/nesw-resize.cur), ne-resize;
+    cursor: var(--cursor-nesw-resize);
   }
   &.se {
     right: 0;
     bottom: 0;
-    cursor: url(../../../assets/cursors/nwse-resize.cur), se-resize;
+    cursor: var(--cursor-nwse-resize);
   }
   &.sw {
     left: 0;
     bottom: 0;
-    cursor: url(../../../assets/cursors/nesw-resize.cur), sw-resize;
+    cursor: var(--cursor-nesw-resize);
   }
   &.nw {
     left: 0;
     top: 0;
-    cursor: url(../../../assets/cursors/nwse-resize.cur), nw-resize;
+    cursor: var(--cursor-nwse-resize);
   }
 }
 
@@ -188,9 +188,9 @@ $active-bottom-border-center: var(--chrome-window-bottom-border-active-center, u
   height: $resizer-height;
   left: 0;
   top: 0;
-  cursor: url(../../../assets/cursors/ns-resize.cur), ns-resize;
+  cursor: var(--cursor-ns-resize);
 }
 
 .no-resize-cursor {
-  cursor: url(../../../assets/cursors/default.cur), default;
+  cursor: var(--cursor-default);
 }

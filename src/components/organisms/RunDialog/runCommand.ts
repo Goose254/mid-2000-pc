@@ -1,7 +1,7 @@
 import { extensionOf, FsError, normalizePath, useFsStore } from '@/common/fs';
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import { openPath, OpenResult } from '@/apps/openPath';
-import { runControl } from '@/apps/controlCommand';
+import { isFolderApplet, runControl } from '@/apps/controlCommand';
 import { findAppByCommand, parseExecutableName } from '@/apps/registry';
 import { isInstalled } from '@/common/stores/componentsStore';
 import type { DocumentLaunchArgs } from '@/components/organisms/FileDialog/useFileDocument';
@@ -55,8 +55,9 @@ export const runCommand = (input: string): OpenResult => {
   if (wholePath) return openPath(wholePath);
   if (/^(https?:\/\/|www\.)/i.test(program)) return openPath(program);
 
-  if (['control', 'control.exe'].includes(parseExecutableName(command) ?? '')) {
-    runControl(args);
+  const executable = parseExecutableName(command) ?? '';
+  if (['control', 'control.exe'].includes(executable) || isFolderApplet(executable)) {
+    runControl(isFolderApplet(executable) ? executable : args);
     return 'opened';
   }
 

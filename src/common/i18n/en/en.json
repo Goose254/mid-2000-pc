@@ -259,7 +259,22 @@
         "spider": "Spider Solitaire",
         "hearts": "Hearts",
         "reversi": "Reversi",
-        "checkers": "Checkers"
+        "checkers": "Checkers",
+        "mouse": "Mouse Properties",
+        "keyboard": "Keyboard Properties",
+        "accessibility": "Accessibility Options",
+        "power": "Power Options Properties",
+        "speech": "Speech Properties",
+        "gameControllers": "Game Controllers",
+        "firewall": "Windows Firewall",
+        "automaticUpdates": "Automatic Updates",
+        "networkStatus": "Local Area Connection Status",
+        "securityCenter": "Windows Security Center",
+        "addPrinter": "Add Printer Wizard",
+        "printQueue": "Printer",
+        "fontViewer": "Font Viewer",
+        "narrator": "Narrator",
+        "onScreenKeyboard": "On-Screen Keyboard"
     },
     "places": {
         "myComputer": "My Computer",
@@ -342,7 +357,9 @@
         "restart": "Restart",
         "logOffTitle": "Log Off Windows",
         "switchUser": "Switch User",
-        "logOff": "Log Off"
+        "logOff": "Log Off",
+        "hibernate": "Hibernate",
+        "resuming": "Resuming Windows..."
     },
     "fileDialog": {
         "openTitle": "Open",
@@ -386,5 +403,48 @@
         "edit": "Edit",
         "setWallpaper": "Set as Desktop Background",
         "openWith": "Open With"
+    },
+    "stickyKeys": {
+        "title": "StickyKeys",
+        "message": "Pressing the SHIFT key five times turns on StickyKeys. StickyKeys lets you use the SHIFT, CTRL, and ALT keys by pressing one key at a time.\n\nTo keep StickyKeys on, click OK.\nTo cancel StickyKeys, click Cancel.\nTo deactivate the key combination for StickyKeys, click Settings.",
+        "settings": "Settings"
+    },
+    "tray": {
+        "atRisk": "Windows Security Alerts",
+        "openSecurity": "Open Security Center",
+        "stickyKeys": "StickyKeys",
+        "power": "On AC power",
+        "adjustPower": "Adjust Power Properties",
+        "networkStatus": "Status",
+        "firewall": "Change Windows Firewall settings",
+        "openConnections": "Open Network Connections",
+        "lan": {
+            "connected": "Local Area Connection\nSpeed: 100.0 Mbps\nStatus: Connected",
+            "unplugged": "Local Area Connection\nA network cable is unplugged.",
+            "disabled": "Local Area Connection\nDisabled"
+        }
+    },
+    "balloon": {
+        "tour": {
+            "title": "Take a tour of Windows XP",
+            "text": "To learn about the exciting new features in XP now, click here. To take the tour later, click All Programs on the Start menu, and then click Accessories."
+        },
+        "risk": {
+            "title": "Your computer might be at risk",
+            "text": "Antivirus software might not be installed.\nClick this balloon to fix this problem."
+        },
+        "connected": {
+            "title": "Local Area Connection is now connected",
+            "text": "Speed: 100.0 Mbps"
+        },
+        "unplugged": {
+            "title": "Local Area Connection",
+            "text": "A network cable is unplugged."
+        }
+    },
+    "wizard": {
+        "back": "< Back",
+        "next": "Next >",
+        "finish": "Finish"
     }
 }

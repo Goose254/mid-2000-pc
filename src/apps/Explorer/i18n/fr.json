@@ -315,6 +315,54 @@
         "internet": {
             "name": "Options Internet",
             "comment": "Configure votre page de démarrage et l'historique d'Internet Explorer."
+        },
+        "mouse": {
+            "name": "Souris",
+            "comment": "Personnalise la souris : vitesse du double-clic, pointeurs, roulette."
+        },
+        "keyboard": {
+            "name": "Clavier",
+            "comment": "Personnalise le clavier : répétition, clignotement du curseur."
+        },
+        "access": {
+            "name": "Options d'accessibilité",
+            "comment": "Adapte l'ordinateur à votre vision, votre audition et votre mobilité."
+        },
+        "power": {
+            "name": "Options d'alimentation",
+            "comment": "Configure les paramètres d'économie d'énergie de l'ordinateur."
+        },
+        "security": {
+            "name": "Centre de sécurité",
+            "comment": "Affiche l'état de la sécurité et ses paramètres."
+        },
+        "firewall": {
+            "name": "Pare-feu Windows",
+            "comment": "Configure le Pare-feu Windows."
+        },
+        "updates": {
+            "name": "Mises à jour automatiques",
+            "comment": "Configure Windows pour livrer les mises à jour importantes."
+        },
+        "network": {
+            "name": "Connexions réseau",
+            "comment": "Se connecte à Internet, à un réseau ou à un autre ordinateur."
+        },
+        "printers": {
+            "name": "Imprimantes et télécopieurs",
+            "comment": "Affiche les imprimantes installées et en ajoute de nouvelles."
+        },
+        "fonts": {
+            "name": "Polices",
+            "comment": "Affiche les polices de l'ordinateur."
+        },
+        "speech": {
+            "name": "Voix",
+            "comment": "Change les paramètres de la synthèse vocale."
+        },
+        "controllers": {
+            "name": "Contrôleurs de jeu",
+            "comment": "Vérifie les manettes de jeu."
         }
     },
     "category": {
@@ -339,7 +387,15 @@
         "volume": "Ajuster le volume du système",
         "soundScheme": "Modifier le modèle de sons",
         "systemInfo": "Afficher des informations de base sur l'ordinateur",
-        "homePage": "Modifier la page de démarrage d'Internet Explorer"
+        "homePage": "Modifier la page de démarrage d'Internet Explorer",
+        "viewPrinters": "Afficher les imprimantes installées",
+        "addPrinter": "Ajouter une imprimante",
+        "connections": "Afficher les connexions réseau",
+        "firewall": "Modifier les paramètres du Pare-feu Windows",
+        "contrast": "Ajuster le contraste du texte et des couleurs de l'écran",
+        "configureAccess": "Configurer Windows pour vos besoins visuels, auditifs et moteurs",
+        "voice": "Choisir la voix de l'ordinateur",
+        "power": "Régler l'extinction de l'écran et la mise en veille"
     },
     "controlPanel": {
         "pickCategory": "Choisissez une catégorie",
@@ -392,5 +448,53 @@
         "finished": "Recherche terminée.",
         "satisfied": "Avez-vous trouvé ce que vous vouliez ?",
         "nothing": "Il n'y a aucun résultat à afficher. Voulez-vous chercher autrement ?"
+    },
+    "system": {
+        "network": {
+            "name": "Connexions réseau",
+            "tasks": "Tâches du réseau"
+        },
+        "networkPlaces": {
+            "name": "Favoris réseau",
+            "tasks": "Tâches du réseau"
+        },
+        "printers": {
+            "name": "Imprimantes et télécopieurs",
+            "tasks": "Tâches d'impression"
+        },
+        "fonts": {
+            "name": "Polices",
+            "tasks": "Polices"
+        },
+        "lan": "Connexion au réseau local",
+        "lanType": "Réseau local ou Internet à haute vitesse",
+        "lanStatus": {
+            "connected": "Connecté, avec pare-feu",
+            "unplugged": "Câble réseau débranché",
+            "disabled": "Désactivée"
+        },
+        "disable": "Désactiver ce périphérique réseau",
+        "enable": "Activer ce périphérique réseau",
+        "repair": "Réparer cette connexion",
+        "status": "Afficher le statut de cette connexion",
+        "settings": "Modifier les paramètres de cette connexion",
+        "newConnection": "Créer une nouvelle connexion",
+        "firewall": "Modifier les paramètres du Pare-feu Windows",
+        "viewConnections": "Afficher les connexions réseau",
+        "addPrinter": "Ajouter une imprimante",
+        "setupFax": "Installer la télécopie",
+        "ready": "Prêt",
+        "paused": "Suspendue",
+        "printerStatus": "Documents : 0. État : {{status}}.",
+        "isDefault": "Imprimante par défaut.",
+        "queue": "Afficher la file d'attente",
+        "setDefault": "Définir comme imprimante par défaut",
+        "pause": "Suspendre l'impression",
+        "resume": "Reprendre l'impression",
+        "duplicate": "Créer une copie",
+        "deletePrinter": "Supprimer cette imprimante",
+        "fontType": "Fichier de police TrueType",
+        "sharedDocs": "Documents partagés sur Ordinateur local",
+        "sharedType": "Réseau local"
     }
 }

@@ -30,7 +30,7 @@
     }
 
     &:not(:disabled) {
-      cursor: url(../../../assets/cursors/pointer.cur), pointer;
+      cursor: var(--cursor-pointer);
     }
 
     &:disabled {

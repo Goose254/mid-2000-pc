@@ -11,15 +11,16 @@
  * de l'utilisateur ; les chemins du disque, eux, ne changent pas.
  */
 import i18n from 'i18next';
+import { SYSTEM_ICONS, systemPlaceName } from './systemFolders';
 import { DRIVE, ROOT_PATH, extensionOf, fileKind, getBaseName, getParentPath, normalizePath } from '@/common/fs';
 import type { FsDirEntry, FsNodeType } from '@/common/fs';
 import { useFolderOptionsStore } from '@/common/stores/folderOptionsStore';
-import { COMPUTER, CONTROL_PANEL, SPECIAL_PATHS, TRASH } from './locations';
+import { COMPUTER, CONTROL_PANEL, NETWORK_PLACES, SPECIAL_PATHS, TRASH } from './locations';
 import type { Location } from './locations';
 
 // Types et constantes d'emplacement : définis dans `locations.ts` (module sans
 // dépendance, utilisable par le registre des applications) et réexportés ici.
-export { COMPUTER, CONTROL_PANEL, SPECIAL_PATHS, TRASH };
+export { COMPUTER, CONTROL_PANEL, NETWORK_PLACES, SPECIAL_PATHS, TRASH };
 export type { Location };
 
 const text = (key: string, values?: Record<string, unknown>): string => i18n.t(`Explorer:${key}`, values);
@@ -147,6 +148,7 @@ export const sameLocation = (a: Location, b: Location): boolean => {
   if (a.kind !== b.kind) return false;
   if (a.kind === 'folder' && b.kind === 'folder') return a.path === b.path;
   if (a.kind === 'control' && b.kind === 'control') return a.category === b.category;
+  if (a.kind === 'system' && b.kind === 'system') return a.place === b.place;
   if (a.kind === 'search' && b.kind === 'search') return JSON.stringify(a.query) === JSON.stringify(b.query);
   return true;
 };
@@ -382,6 +384,8 @@ export const locationTitle = (loc: Location): string => {
       return i18n.t('common:places.recycleBin');
     case 'control':
       return i18n.t(loc.category ? `Explorer:category.${loc.category}` : 'common:apps.controlPanel');
+    case 'system':
+      return systemPlaceName(loc.place);
     case 'folder':
       return folderDisplayName(loc.path);
     case 'search':
@@ -400,6 +404,10 @@ export const locationIconSet = (loc: Location): IconSet => {
       return CONTROL_PANEL_ICONS;
     case 'search':
       return SEARCH_ICONS;
+    case 'system': {
+      const icon = SYSTEM_ICONS[loc.place];
+      return { 16: icon, 24: icon, 32: icon, 48: icon };
+    }
     case 'folder':
       return isDriveRoot(loc.path) ? LOCALDISK_ICONS : folderIconSet(loc.path);
   }
@@ -419,6 +427,8 @@ export const parentLocation = (loc: Location): Location | null => {
       return COMPUTER; // la Corbeille « remonte » vers le Bureau/Poste de travail
     case 'control':
       return loc.category ? CONTROL_PANEL : COMPUTER;
+    case 'system':
+      return loc.place === 'networkPlaces' ? COMPUTER : CONTROL_PANEL;
     case 'folder': {
       if (isDriveRoot(loc.path)) return COMPUTER; // C:\ remonte vers Poste de travail
       const parent = getParentPath(loc.path);
@@ -477,7 +487,7 @@ export const VIEW_MODES: ViewMode[] = ['thumbnails', 'tiles', 'icons', 'list', '
 
 /** Vue par défaut d'un emplacement (Miniatures pour les dossiers d'images). */
 export const defaultViewMode = (loc: Location): ViewMode => {
-  if (loc.kind === 'control') return 'icons';
+  if (loc.kind === 'control' || (loc.kind === 'system' && loc.place === 'fonts')) return 'icons';
   if (loc.kind === 'search') return 'details';
   return loc.kind === 'folder' && isPictureFolder(loc.path) ? 'thumbnails' : 'tiles';
 };

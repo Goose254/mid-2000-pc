@@ -1,6 +1,22 @@
 @import './reset.css';
 @import './styles/fonts.css';
 @import './styles/controls.css';
+@import './styles/accessibility.css';
+
+/* Pointeurs de Windows ; « Propriétés de Souris » les remplace (`styles/cursors.ts`). */
+:root {
+    --cursor-default: url(./assets/cursors/default.cur), default;
+    --cursor-pointer: url(./assets/cursors/pointer.cur), pointer;
+    --cursor-wait: url(./assets/cursors/wait.cur), wait;
+    --cursor-progress: url(./assets/cursors/progress.cur), progress;
+    --cursor-help: url(./assets/cursors/help.cur), help;
+    --cursor-move: url(./assets/cursors/move.cur), move;
+    --cursor-not-allowed: url(./assets/cursors/not-allowed.cur), not-allowed;
+    --cursor-ew-resize: url(./assets/cursors/ew-resize.cur), ew-resize;
+    --cursor-ns-resize: url(./assets/cursors/ns-resize.cur), ns-resize;
+    --cursor-nesw-resize: url(./assets/cursors/nesw-resize.cur), nesw-resize;
+    --cursor-nwse-resize: url(./assets/cursors/nwse-resize.cur), nwse-resize;
+}
 
 #root {
     font-family: var(--font-ui);
@@ -8,14 +24,14 @@
     -webkit-user-select: none;
     -ms-user-select: none;
     user-select: none;
-    cursor: url(./assets/cursors/default.cur), default;
+    cursor: var(--cursor-default);
     -webkit-font-smoothing: none;
     -moz-osx-font-smoothing: grayscale;
     font-smooth: never;
 }
 
 #root button {
-    cursor: url(./assets/cursors/default.cur), default;
+    cursor: var(--cursor-default);
 }
 
 .react-tabs {

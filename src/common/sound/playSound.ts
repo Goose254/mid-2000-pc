@@ -105,8 +105,12 @@ export const renderNotes = (name: Exclude<SoundName, 'startup'>): Promise<AudioB
   return audio.startRendering();
 };
 
+/** Émis à chaque son du système, même coupé : la « sentinelle sonore » le montre. */
+export const SOUND_EVENT = 'mid2000:sound';
+
 /** Joue un son du système, sauf si l'utilisateur a choisi « Aucun son ». */
 export const playSound = (name: SoundName): void => {
+  if (typeof window !== 'undefined' && name !== 'navigate') window.dispatchEvent(new Event(SOUND_EVENT));
   if (useSoundStore.getState().settings.scheme === 'none' || masterVolume() === 0) return;
   if (name === 'startup') playFile(StartupSound);
   else playNotes(SOUNDS[name]);

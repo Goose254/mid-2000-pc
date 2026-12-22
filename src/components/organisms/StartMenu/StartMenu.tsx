@@ -8,7 +8,7 @@ import { useStartMenuStore } from '@/common/stores/startMenuStore';
 import { useCurrentUser } from '@/common/stores/usersStore';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { ACCESSORY_FOLDERS, getAppById, getProgramShortcuts, getStartMenuShortcut, ProgramFolder, StartMenuSlot } from '@/apps/registry';
-import type { ExplorerLaunchArgs } from '@/apps/Explorer/locations';
+import { ExplorerLaunchArgs, PRINTERS } from '@/apps/Explorer/locations';
 import { openHelp } from '@/apps/HelpCenter/openHelp';
 import { fileIconSet, pickIcon } from '@/apps/Explorer/model';
 import { openPath } from '@/apps/openPath';
@@ -210,7 +210,7 @@ export const StartMenu: React.FC<StartMenuProps> = ({ triggerRef }) => {
             <MenuSeparator variant="startSecondary" />
             {renderAppEntry('control-panel')}
             <MenuItem variant="startSecondary" label={t('startMenu.defaultPrograms')} icon={DefaultProgramsIcon} disabled />
-            <MenuItem variant="startSecondary" label={t('startMenu.printers')} icon={PrintersIcon} disabled />
+            <MenuItem variant="startSecondary" label={t('startMenu.printers')} icon={PrintersIcon} onClick={() => launchApp('explorer.exe', { location: PRINTERS } satisfies ExplorerLaunchArgs)} />
             <MenuSeparator variant="startSecondary" />
             <MenuItem variant="startSecondary" label={t('startMenu.help')} icon={HelpAndSupportIcon} onClick={() => openHelp()} />
             <MenuItem variant="startSecondary" label={t('startMenu.search')} icon={SearchIcon} onClick={() => launchApp('explorer.exe', { location: { kind: 'search' } } satisfies ExplorerLaunchArgs)} />

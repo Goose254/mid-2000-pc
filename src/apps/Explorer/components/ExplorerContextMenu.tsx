@@ -39,7 +39,15 @@ const ItemMenu: React.FC<{ item: ExplorerItem }> = ({ item }) => {
   const { t } = useTranslation('Explorer');
   const { state, openSelection, navigate, setClipboard, sendTo, deleteSelection, beginRename, setDialog, currentFolderPath } =
     useExplorer();
-  if (item.kind === 'applet') return <MenuItem label={t('menu.file.open')} primary onClick={openSelection} />;
+  if (item.kind === 'applet') {
+    return (
+      <>
+        <MenuItem label={t('menu.file.open')} primary onClick={openSelection} />
+        {item.commands && <MenuSeparator />}
+        {item.commands?.map(({ label, onClick }) => <MenuItem key={label} label={label} disabled={!onClick} onClick={onClick} />)}
+      </>
+    );
+  }
 
   const { navigateTo } = item;
   const isResult = state.location.kind === 'search';
@@ -121,7 +129,7 @@ const BackgroundMenu: React.FC = () => {
       <MenuSeparator />
       <MenuItem
         label={t('menu.file.properties')}
-        disabled={state.location.kind === 'control'}
+        disabled={state.location.kind === 'control' || state.location.kind === 'system'}
         onClick={() => showProperties(null)}
       />
     </>

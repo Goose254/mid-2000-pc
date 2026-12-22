@@ -16,7 +16,7 @@ $font-stack: var(--font-ui);
   background-image:
     radial-gradient(60% 60% at 100px 100%, #f4953830 0%, #f4953800 100%),
     linear-gradient(0deg, #{$deep-blue} 0%, #{$deep-blue} 100%);
-  cursor: url(../../../assets/cursors/pointer.cur), auto;
+  cursor: var(--cursor-pointer);
 }
 
 .topSeparator {
@@ -106,7 +106,7 @@ $font-stack: var(--font-ui);
     border-radius: 6px;
     background: none;
     text-align: left;
-    cursor: url(../../../assets/cursors/pointer.cur), pointer;
+    cursor: var(--cursor-pointer);
   }
 
   &:hover,
@@ -161,7 +161,7 @@ $font-stack: var(--font-ui);
   color: #fff;
   font-size: 15px;
   font-weight: 700;
-  cursor: url(../../../assets/cursors/pointer.cur), pointer;
+  cursor: var(--cursor-pointer);
 }
 
 .goButton {
@@ -254,7 +254,7 @@ $font-stack: var(--font-ui);
   color: #ffffff;
   font-family: $font-stack;
   font-size: 13px;
-  cursor: url(../../../assets/cursors/pointer.cur), pointer;
+  cursor: var(--cursor-pointer);
 
   img {
     width: 28px;

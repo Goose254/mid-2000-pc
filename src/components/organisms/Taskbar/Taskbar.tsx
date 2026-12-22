@@ -18,6 +18,8 @@ import { TaskbarButton } from '@/components/atoms/TaskbarButton/TaskbarButton';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
 import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
 import { ErrorBoundary } from '../ErrorBoundary/ErrorBoundary';
+import { BalloonTip } from './BalloonTip';
+import { NotificationArea } from './NotificationArea';
 import { StartMenu } from '../StartMenu/StartMenu';
 import { TaskbarGroup } from './TaskbarGroup';
 import { groupTaskbarWindows } from './taskbarGroups';
@@ -123,10 +125,12 @@ export const Taskbar: React.FC = () => {
         {toolIcons.map(({ appPid, icon }) => (
           <ErrorBoundary key={appPid}>{icon}</ErrorBoundary>
         ))}
+        <NotificationArea />
         {showsVolume && <VolumeControl />}
         {settings.showClock && (
           <span
             data-clock=""
+            data-tray="clock"
             title={new Intl.DateTimeFormat(i18n.language, { dateStyle: 'full' }).format(date)}
             onDoubleClick={() => launchApp('timedate.cpl')}
           >
@@ -134,6 +138,8 @@ export const Taskbar: React.FC = () => {
           </span>
         )}
       </div>
+
+      <BalloonTip />
 
       {menu && (
         <ContextMenu x={menu.x} y={menu.y} onClose={() => setMenu(null)}>

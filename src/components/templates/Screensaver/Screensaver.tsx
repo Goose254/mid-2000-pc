@@ -3,9 +3,9 @@ import styles from './Screensaver.module.scss';
 
 import { useDisplayStore } from '@/common/stores/displayStore';
 import { useSystemStore } from '@/common/stores/systemStore';
+import { ACTIVITY, useIdle } from '@/common/utils/useIdle';
 import { ScreensaverCanvas } from './ScreensaverCanvas';
 
-const ACTIVITY = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart'] as const;
 /** Mouvement de souris, en pixels, en deçà duquel l'écran de veille reste. */
 const WAKE_DISTANCE = 8;
 
@@ -22,21 +22,7 @@ export const Screensaver: React.FC = () => {
   const saver = preview ?? (isIdle ? screensaver : null);
   const isRunning = saver !== null;
 
-  // Attente : toute activité remet le compteur à zéro.
-  useEffect(() => {
-    if (screensaver === null || isRunning) return;
-    let timer = 0;
-    const restart = () => {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => setIsIdle(true), screensaverDelay * 60_000);
-    };
-    restart();
-    ACTIVITY.forEach((type) => window.addEventListener(type, restart, true));
-    return () => {
-      window.clearTimeout(timer);
-      ACTIVITY.forEach((type) => window.removeEventListener(type, restart, true));
-    };
-  }, [screensaver, screensaverDelay, isRunning]);
+  useIdle(isRunning || screensaver === null ? null : screensaverDelay, () => setIsIdle(true));
 
   // Réveil. L'évènement s'arrête là : le clic ne traverse pas jusqu'au Bureau.
   useEffect(() => {

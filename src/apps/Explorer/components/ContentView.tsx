@@ -36,6 +36,7 @@ const ItemIcon: React.FC<{ item: ExplorerItem; size: IconSize }> = ({ item, size
       <img src={src} width={size} height={size} alt="" draggable={false} />
       <span className={styles.iconSelOverlay} style={{ '--m': `url(${src})` } as React.CSSProperties} />
       {item.shortcut && <img src={ShortcutArrow} className={styles.shortcutArrow} alt="" draggable={false} />}
+      {item.isDefault && <span className={styles.defaultMark} />}
     </span>
   );
 };
@@ -223,9 +224,14 @@ const ItemCells: React.FC<{ items: ExplorerItem[]; mode: Exclude<ViewMode, 'deta
               <ItemIcon item={item} size={48} />
               <div className={styles.tileText}>
                 <ItemLabel item={item} className={styles.tileName} />
-                {(item.secondary ?? item.typeLabel) && (
-                  <span className={styles.tileSecondary}>{item.secondary ?? item.typeLabel}</span>
-                )}
+                {(item.secondary ?? item.typeLabel)
+                  .split('\n')
+                  .filter(Boolean)
+                  .map((line) => (
+                    <span key={line} className={styles.tileSecondary}>
+                      {line}
+                    </span>
+                  ))}
                 {item.kind === 'file' && <span className={styles.tileSecondary}>{columnText(item, 'size')}</span>}
               </div>
             </div>

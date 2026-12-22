@@ -1,0 +1,101 @@
+.balloon {
+  position: fixed;
+  z-index: 10001;
+  width: max-content;
+  max-width: min(300px, calc(100vw - 16px));
+  padding: 7px 10px 9px;
+  box-sizing: border-box;
+  border: 1px solid #000;
+  border-radius: 7px;
+  background: #ffffe1;
+  box-shadow: 2px 2px 3px rgb(0 0 0 / 35%);
+  color: #000;
+  font: 11px/14px var(--font-ui);
+  text-shadow: none;
+  white-space: normal;
+  animation: appear 0.25s;
+
+  // La pointe : un triangle noir, puis un triangle jaune par-dessus.
+  &::before,
+  &::after {
+    position: absolute;
+    right: var(--tip);
+    bottom: -19px;
+    border: solid transparent;
+    border-width: 19px 0 0 19px;
+    border-top-color: #000;
+    content: '';
+  }
+
+  &::after {
+    right: calc(var(--tip) + 1px);
+    bottom: -16px;
+    border-width: 17px 0 0 17px;
+    border-top-color: #ffffe1;
+  }
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-right: 18px;
+  font-weight: bold;
+
+  svg {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.text {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.close {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: none;
+
+  &::before,
+  &::after {
+    position: absolute;
+    top: 6px;
+    left: 2px;
+    width: 9px;
+    height: 1.5px;
+    background: #6b6b5a;
+    content: '';
+    transform: rotate(45deg);
+  }
+
+  &::after {
+    transform: rotate(-45deg);
+  }
+
+  &:hover {
+    border-color: #9a9a80;
+    background: #e4e4b4;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

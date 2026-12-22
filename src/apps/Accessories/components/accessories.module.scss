@@ -1,0 +1,58 @@
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px;
+}
+
+.keys {
+  display: flex;
+  gap: 2px;
+  height: 25px;
+
+  &:first-child {
+    margin-bottom: 4px;
+  }
+
+  button {
+    flex-basis: 0;
+    min-width: 0;
+    padding: 0;
+    border: 1px solid;
+    border-color: #fff #716f64 #716f64 #fff;
+    box-shadow: 0 0 0 0.5px #aca899;
+    background: #f4f2e8;
+    color: #000;
+    font: 11px var(--font-ui);
+
+    &:active,
+    &[aria-pressed='true'] {
+      border-color: #716f64 #fff #fff #716f64;
+      background: #316ac5;
+      color: #fff;
+    }
+  }
+}
+
+.narrator {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  height: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+
+  > div:last-child {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+  }
+}
+
+.spoken {
+  min-height: 42px;
+  padding: 4px 6px;
+  border: 1px solid #7f9db9;
+  background: #fff;
+  overflow: hidden;
+}

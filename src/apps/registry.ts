@@ -35,6 +35,18 @@ import ReversiIcon32 from '@/assets/program-icons/Rvsezm.exe_14_IDI_ICON-6.png';
 import ReversiIcon16 from '@/assets/program-icons/Rvsezm.exe_14_IDI_ICON-7.png';
 import CheckersIcon32 from '@/assets/program-icons/chkrzm.exe_14_IDI_ICON-6.png';
 import CheckersIcon16 from '@/assets/program-icons/chkrzm.exe_14_IDI_ICON-7.png';
+import KeyboardIcon from '@/assets/icons/keyboard.svg';
+import MouseIcon from '@/assets/icons/mouse.svg';
+import AccessibilityIcon from '@/assets/icons/accessibility.svg';
+import PowerIcon from '@/assets/icons/power.svg';
+import GamepadIcon from '@/assets/icons/gamepad.svg';
+import SecurityIcon from '@/assets/icons/security.svg';
+import LanIcon from '@/assets/icons/lan.svg';
+import PrinterIcon from '@/assets/icons/printer.svg';
+import FontFileIcon from '@/assets/icons/font-file.svg';
+import SpeechIcon from '@/assets/program-icons/sapi.cpl_14_138-6.png';
+import WindowsUpdateIcon from '@/assets/windows-icons/shell32.dll_14_47-8.png';
+import type { FontViewerLaunchArgs, NetworkStatusLaunchArgs, PrintQueueLaunchArgs } from './Panels/main';
 import PaintIcon from '@/assets/icons/paint.svg';
 import type { PictureViewerLaunchArgs } from './PictureViewer/main';
 import type { CommandPromptLaunchArgs } from './CommandPrompt/main';
@@ -432,6 +444,143 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     multiInstance: false,
     defaultWindowSize: { width: 620, height: 440 },
     load: () => import('./AddRemovePrograms/main').then((module) => module.AddRemoveApp),
+  }),
+  defineApp({
+    id: 'main.cpl',
+    executables: ['main.cpl'],
+    nameKey: 'apps.mouse',
+    icons: sameIcon(MouseIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 410, height: 430 },
+    load: () => import('./Panels/main').then((module) => module.MouseApp),
+  }),
+  defineApp({
+    id: 'keyboard.cpl',
+    executables: ['keyboard.cpl'],
+    nameKey: 'apps.keyboard',
+    icons: sameIcon(KeyboardIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 410, height: 430 },
+    load: () => import('./Panels/main').then((module) => module.KeyboardApp),
+  }),
+  defineApp({
+    id: 'access.cpl',
+    executables: ['access.cpl'],
+    nameKey: 'apps.accessibility',
+    icons: sameIcon(AccessibilityIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 420, height: 470 },
+    load: () => import('./Panels/main').then((module) => module.AccessibilityApp),
+  }),
+  defineApp({
+    id: 'powercfg.cpl',
+    executables: ['powercfg.cpl'],
+    nameKey: 'apps.power',
+    icons: sameIcon(PowerIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 420, height: 430 },
+    load: () => import('./Panels/main').then((module) => module.PowerApp),
+  }),
+  defineApp({
+    id: 'sapi.cpl',
+    executables: ['sapi.cpl'],
+    nameKey: 'apps.speech',
+    icons: sameIcon(SpeechIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 410, height: 410 },
+    load: () => import('./Panels/main').then((module) => module.SpeechApp),
+  }),
+  defineApp({
+    id: 'joy.cpl',
+    executables: ['joy.cpl'],
+    nameKey: 'apps.gameControllers',
+    icons: sameIcon(GamepadIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 400, height: 380 },
+    load: () => import('./Panels/main').then((module) => module.GameControllersApp),
+  }),
+  defineApp({
+    id: 'firewall.cpl',
+    executables: ['firewall.cpl'],
+    nameKey: 'apps.firewall',
+    icons: sameIcon(SecurityIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 420, height: 460 },
+    load: () => import('./Panels/main').then((module) => module.FirewallApp),
+  }),
+  defineApp({
+    id: 'wuaucpl.cpl',
+    executables: ['wuaucpl.cpl'],
+    nameKey: 'apps.automaticUpdates',
+    icons: sameIcon(WindowsUpdateIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 430, height: 430 },
+    load: () => import('./Panels/main').then((module) => module.UpdatesApp),
+  }),
+  defineApp({
+    id: 'wscui.cpl',
+    executables: ['wscui.cpl'],
+    nameKey: 'apps.securityCenter',
+    icons: sameIcon(SecurityIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 640, height: 566 },
+    load: () => import('./Panels/main').then((module) => module.SecurityCenterApp),
+  }),
+  defineApp<NetworkStatusLaunchArgs>({
+    id: 'ncstatus.exe',
+    executables: ['ncstatus.exe'],
+    nameKey: 'apps.networkStatus',
+    icons: sameIcon(LanIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 370, height: 430 },
+    load: () => import('./Panels/main').then((module) => module.NetworkStatusApp),
+  }),
+  defineApp({
+    id: 'prnwiz.exe',
+    executables: ['prnwiz.exe'],
+    nameKey: 'apps.addPrinter',
+    icons: sameIcon(PrinterIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 505, height: 400 },
+    load: () => import('./Panels/main').then((module) => module.AddPrinterApp),
+  }),
+  defineApp<PrintQueueLaunchArgs>({
+    id: 'prnqueue.exe',
+    executables: ['prnqueue.exe'],
+    nameKey: 'apps.printQueue',
+    icons: sameIcon(PrinterIcon),
+    multiInstance: true,
+    defaultWindowSize: { width: 560, height: 300 },
+    load: () => import('./Panels/main').then((module) => module.PrintQueueApp),
+  }),
+  defineApp<FontViewerLaunchArgs>({
+    id: 'fontview.exe',
+    executables: ['fontview.exe'],
+    nameKey: 'apps.fontViewer',
+    icons: sameIcon(FontFileIcon),
+    multiInstance: true,
+    defaultWindowSize: { width: 620, height: 480 },
+    load: () => import('./Panels/main').then((module) => module.FontViewerApp),
+  }),
+  defineApp({
+    id: 'narrator.exe',
+    executables: ['narrator.exe'],
+    programFolder: 'accessibility',
+    nameKey: 'apps.narrator',
+    icons: sameIcon(SpeechIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 330, height: 220 },
+    load: () => import('./Accessories/main').then((module) => module.NarratorApp),
+  }),
+  defineApp({
+    id: 'osk.exe',
+    executables: ['osk.exe'],
+    programFolder: 'accessibility',
+    nameKey: 'apps.onScreenKeyboard',
+    icons: sameIcon(KeyboardIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 560, height: 212 },
+    load: () => import('./Accessories/main').then((module) => module.OnScreenKeyboardApp),
   }),
   defineApp({
     id: 'sol.exe',

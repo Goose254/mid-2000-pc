@@ -1,0 +1,20 @@
+{
+    "narrator": {
+        "hello": "Narrateur en cours d'exécution",
+        "announce": "Annoncer les événements à l'écran",
+        "typing": "Lire les caractères tapés",
+        "spoken": "Lecture en cours :",
+        "voice": "Voix...",
+        "exit": "Quitter",
+        "role": {
+            "field": "zone de texte",
+            "checkbox": "case à cocher",
+            "radio": "bouton d'option",
+            "list": "liste déroulante",
+            "slider": "curseur",
+            "menuItem": "élément de menu",
+            "tab": "onglet",
+            "button": "bouton"
+        }
+    }
+}

@@ -8,6 +8,7 @@ import LogoffIcon from '../../../assets/windows-icons/shell32.dll_14_45-10.png';
 import SwitchUserIcon from '../../../assets/windows-icons/nusrmgr.cpl_14_200-7.png';
 import { Button } from '../../atoms/Button/Button';
 import { useOverlaysStore } from '@/common/stores/overlaysStore';
+import { usePowerStore } from '@/common/stores/powerStore';
 import { useSystemStore } from '@/common/stores/systemStore';
 
 interface ActionProps {
@@ -38,6 +39,9 @@ const Action: React.FC<ActionProps> = ({ icon, label, ...button }) => (
 export const WindowsShutdownOverlay: React.FC<{ dialog: 'shutdown' | 'logoff' }> = ({ dialog }) => {
   const { t } = useTranslation();
   const [isFaded, setIsFaded] = useState(false);
+  /** MAJ enfoncée : « Mettre en veille » devient « Mettre en veille prolongée ». */
+  const [isShift, setIsShift] = useState(false);
+  const canHibernate = usePowerStore((state) => state.settings.hibernation) && isShift;
   const boxRef = useRef<HTMLDivElement>(null);
   const close = () => useOverlaysStore.getState().setPowerDialog(null);
   const { requestLogoff, requestShutdown, requestRestart, setStandby, lock } = useSystemStore.getState();
@@ -51,6 +55,16 @@ export const WindowsShutdownOverlay: React.FC<{ dialog: 'shutdown' | 'logoff' }>
   useEffect(() => {
     const timer = setTimeout(() => setIsFaded(true), 500);
     return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const update = ({ shiftKey }: KeyboardEvent) => setIsShift(shiftKey);
+    window.addEventListener('keydown', update, true);
+    window.addEventListener('keyup', update, true);
+    return () => {
+      window.removeEventListener('keydown', update, true);
+      window.removeEventListener('keyup', update, true);
+    };
   }, []);
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
@@ -90,7 +104,7 @@ export const WindowsShutdownOverlay: React.FC<{ dialog: 'shutdown' | 'logoff' }>
             </>
           ) : (
             <>
-              <Action icon={StandbyComputerIcon} label={t('shutdown.standby')} onClick={choose(() => setStandby(true))} />
+              <Action icon={StandbyComputerIcon} label={t(canHibernate ? 'shutdown.hibernate' : 'shutdown.standby')} onClick={choose(() => setStandby(true, canHibernate))} />
               <Action icon={ShutdownComputerIcon} label={t('shutdown.turnOff')} autoFocus onClick={choose(requestShutdown)} />
               <Action icon={RestartComputerIcon} label={t('shutdown.restart')} onClick={choose(requestRestart)} />
             </>

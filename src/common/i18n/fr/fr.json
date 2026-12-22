@@ -259,7 +259,22 @@
         "spider": "Spider Solitaire",
         "hearts": "Dame de Pique",
         "reversi": "Reversi",
-        "checkers": "Dames"
+        "checkers": "Dames",
+        "mouse": "Propriétés de Souris",
+        "keyboard": "Propriétés de Clavier",
+        "accessibility": "Options d'accessibilité",
+        "power": "Propriétés de Options d'alimentation",
+        "speech": "Propriétés de Voix",
+        "gameControllers": "Contrôleurs de jeu",
+        "firewall": "Pare-feu Windows",
+        "automaticUpdates": "Mises à jour automatiques",
+        "networkStatus": "Statut de Connexion au réseau local",
+        "securityCenter": "Centre de sécurité Windows",
+        "addPrinter": "Assistant Ajout d'imprimante",
+        "printQueue": "Imprimante",
+        "fontViewer": "Aperçu de police",
+        "narrator": "Narrateur",
+        "onScreenKeyboard": "Clavier visuel"
     },
     "places": {
         "myComputer": "Poste de travail",
@@ -342,7 +357,9 @@
         "restart": "Redémarrer",
         "logOffTitle": "Fermer la session Windows",
         "switchUser": "Changer d'utilisateur",
-        "logOff": "Fermer la session"
+        "logOff": "Fermer la session",
+        "hibernate": "Mettre en veille prolongée",
+        "resuming": "Reprise de Windows..."
     },
     "fileDialog": {
         "openTitle": "Ouvrir",
@@ -386,5 +403,48 @@
         "edit": "Modifier",
         "setWallpaper": "Établir en tant qu'élément d'arrière-plan du Bureau",
         "openWith": "Ouvrir avec"
+    },
+    "stickyKeys": {
+        "title": "Touches rémanentes",
+        "message": "Le fait d'appuyer cinq fois sur la touche MAJ active les touches rémanentes. Elles permettent d'utiliser les touches MAJ, CTRL et ALT en appuyant sur une touche à la fois.\n\nPour garder les touches rémanentes activées, cliquez sur OK.\nPour annuler, cliquez sur Annuler.\nPour désactiver le raccourci clavier, cliquez sur Paramètres.",
+        "settings": "Paramètres"
+    },
+    "tray": {
+        "atRisk": "Alertes de sécurité Windows",
+        "openSecurity": "Ouvrir le Centre de sécurité",
+        "stickyKeys": "Touches rémanentes",
+        "power": "Secteur",
+        "adjustPower": "Régler les propriétés de l'alimentation",
+        "networkStatus": "Statut",
+        "firewall": "Modifier les paramètres du Pare-feu Windows",
+        "openConnections": "Ouvrir les Connexions réseau",
+        "lan": {
+            "connected": "Connexion au réseau local\nVitesse : 100,0 Mbits/s\nStatut : Connecté",
+            "unplugged": "Connexion au réseau local\nUn câble réseau est débranché.",
+            "disabled": "Connexion au réseau local\nDésactivée"
+        }
+    },
+    "balloon": {
+        "tour": {
+            "title": "Visite guidée de Windows XP",
+            "text": "Pour découvrir les nouvelles fonctionnalités de Windows XP, cliquez ici. Pour suivre la visite plus tard, cliquez sur Tous les programmes dans le menu Démarrer, puis sur Accessoires."
+        },
+        "risk": {
+            "title": "Votre ordinateur est peut-être en danger",
+            "text": "Aucun antivirus n'est peut-être installé.\nCliquez sur cette bulle pour corriger le problème."
+        },
+        "connected": {
+            "title": "Connexion au réseau local est maintenant connecté",
+            "text": "Vitesse : 100,0 Mbits/s"
+        },
+        "unplugged": {
+            "title": "Connexion au réseau local",
+            "text": "Un câble réseau est débranché."
+        }
+    },
+    "wizard": {
+        "back": "< Précédent",
+        "next": "Suivant >",
+        "finish": "Terminer"
     }
 }

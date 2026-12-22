@@ -71,7 +71,7 @@
 
     // Tout l'élément est cliquable, libellé compris.
     &:not(:disabled) {
-      cursor: url(../../../assets/cursors/pointer.cur), pointer;
+      cursor: var(--cursor-pointer);
 
       &:hover .shutdown-overlay-icon,
       &:focus-visible .shutdown-overlay-icon {

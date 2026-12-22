@@ -10,7 +10,7 @@ $font-stack: var(--font-ui);
   justify-content: center;
   gap: 40px;
   background: #000000;
-  cursor: url(../../../assets/cursors/pointer.cur), auto;
+  cursor: var(--cursor-pointer);
 }
 
 .message {
@@ -34,7 +34,7 @@ $font-stack: var(--font-ui);
   color: #7d8aa0;
   font-family: $font-stack;
   font-size: 12px;
-  cursor: url(../../../assets/cursors/pointer.cur), pointer;
+  cursor: var(--cursor-pointer);
   transition: color 0.15s, border-color 0.15s, background 0.15s;
 
   &:hover {

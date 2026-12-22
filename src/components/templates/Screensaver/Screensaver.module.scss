@@ -5,3 +5,30 @@
   background: #000;
   cursor: none;
 }
+
+// « Reprise de Windows », au sortir de la veille prolongée.
+.resuming {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  width: 60%;
+  transform: translateX(-50%);
+  color: #c0c0c0;
+  font: 16px var(--font-mono);
+  text-align: center;
+
+  span {
+    display: block;
+    height: 14px;
+    margin-top: 12px;
+    border: 1px solid #808080;
+    background: repeating-linear-gradient(90deg, #c0c0c0 0 8px, transparent 8px 10px) no-repeat 0 0 / 0 100%;
+    animation: resume linear forwards;
+  }
+}
+
+@keyframes resume {
+  to {
+    background-size: 100% 100%;
+  }
+}

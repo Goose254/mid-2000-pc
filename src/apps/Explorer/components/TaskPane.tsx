@@ -35,12 +35,14 @@ import {
   locationIcon,
   locationTitle,
   MyDocumentsIcon,
+  NETWORK_PLACES,
   NetworkPlacesIcon,
   RecycleIcon,
   sameLocation,
   SharedFolderIcon,
   SPECIAL_PATHS,
 } from '../model';
+import { systemTasks } from '../systemFolders';
 import { useExplorer } from '../useExplorer';
 
 interface Task {
@@ -114,6 +116,10 @@ export const TaskPane: React.FC = () => {
           },
         ],
       };
+    }
+    if (location.kind === 'system') {
+      const commands = [...systemTasks(location.place), ...(single?.commands ?? [])];
+      return { title: t(`system.${location.place}.tasks`), list: commands };
     }
     if (location.kind === 'trash') {
       const restore: Task = isMultiple
@@ -226,7 +232,9 @@ export const TaskPane: React.FC = () => {
   if (location.kind === 'computer') {
     otherPlaces.push({ label: tCommon('apps.controlPanel'), icon: ControlPanelIcon, onClick: () => navigate(CONTROL_PANEL) });
   }
-  otherPlaces.push({ label: t('task.network'), icon: NetworkPlacesIcon });
+  if (!sameLocation(location, NETWORK_PLACES)) {
+    otherPlaces.push({ label: t('task.network'), icon: NetworkPlacesIcon, onClick: () => navigate(NETWORK_PLACES) });
+  }
 
   const { title, list } = tasks();
   return (
@@ -236,9 +244,9 @@ export const TaskPane: React.FC = () => {
           <TaskList tasks={media.list} />
         </Section>
       )}
-      <Section title={title} isPrimary={location.kind === 'computer' || location.kind === 'trash'}>
+      {list.length > 0 && <Section title={title} isPrimary={location.kind !== 'folder' && location.kind !== 'control'}>
         <TaskList tasks={list} />
-      </Section>
+      </Section>}
       <Section title={t('task.otherPlaces')}>
         <TaskList tasks={otherPlaces} />
       </Section>

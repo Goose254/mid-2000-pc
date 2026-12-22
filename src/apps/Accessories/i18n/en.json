@@ -1,0 +1,20 @@
+{
+    "narrator": {
+        "hello": "Narrator is running",
+        "announce": "Announce events on screen",
+        "typing": "Read typed characters",
+        "spoken": "Now reading:",
+        "voice": "Voice...",
+        "exit": "Exit",
+        "role": {
+            "field": "edit box",
+            "checkbox": "check box",
+            "radio": "radio button",
+            "list": "combo box",
+            "slider": "slider",
+            "menuItem": "menu item",
+            "tab": "tab",
+            "button": "button"
+        }
+    }
+}

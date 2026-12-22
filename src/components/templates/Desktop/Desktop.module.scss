@@ -29,7 +29,7 @@
 // fenêtre.
 .launching,
 .launching * {
-  cursor: url(../../../assets/cursors/progress.cur), progress !important;
+  cursor: var(--cursor-progress) !important;
 }
 
 // Zone des icônes : toute la hauteur, moins la barre des tâches.

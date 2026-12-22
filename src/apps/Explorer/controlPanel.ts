@@ -20,6 +20,15 @@ import RegionIcon from '@/assets/icons/region.svg';
 import SecurityIcon from '@/assets/icons/security.svg';
 import SoundIcon from '@/assets/program-icons/WMM2RES.dll_14_411.png';
 import TaskbarIcon from '@/assets/icons/taskbar.svg';
+import FontsIcon from '@/assets/icons/fonts.svg';
+import GamepadIcon from '@/assets/icons/gamepad.svg';
+import KeyboardIcon from '@/assets/icons/keyboard.svg';
+import MouseIcon from '@/assets/icons/mouse.svg';
+import PowerIcon from '@/assets/icons/power.svg';
+import ShieldIcon from '@/assets/icons/shield-green.svg';
+import SpeechIcon from '@/assets/program-icons/sapi.cpl_14_138-6.png';
+import { SYSTEM_ICONS } from './systemFolders';
+import type { ExplorerLaunchArgs, SystemPlace } from './locations';
 
 /** Ce que lance une icône ; `folderOptions` s'ouvre dans la fenêtre de l'Explorateur. */
 export type AppletAction = 'folderOptions' | (() => void);
@@ -31,6 +40,8 @@ export interface Applet {
 }
 
 const launch = (appId: string, args?: unknown) => () => void useAppsStore.getState().launchApp(appId, args);
+
+const openPlace = (place: SystemPlace) => launch('explorer.exe', { location: { kind: 'system', place } } satisfies ExplorerLaunchArgs);
 
 /** Icônes de l'affichage classique ; leur nom et leur description sont dans `applet.<id>`. */
 export const APPLETS: Applet[] = [
@@ -44,6 +55,18 @@ export const APPLETS: Applet[] = [
   { id: 'internet', icon: InternetIcon, action: launch('inetcpl.cpl') },
   { id: 'sounds', icon: SoundIcon, action: launch('mmsys.cpl') },
   { id: 'system', icon: SystemIcon, action: launch('sysdm.cpl') },
+  { id: 'mouse', icon: MouseIcon, action: launch('main.cpl') },
+  { id: 'keyboard', icon: KeyboardIcon, action: launch('keyboard.cpl') },
+  { id: 'controllers', icon: GamepadIcon, action: launch('joy.cpl') },
+  { id: 'printers', icon: PrinterIcon, action: openPlace('printers') },
+  { id: 'access', icon: AccessibilityIcon, action: launch('access.cpl') },
+  { id: 'power', icon: PowerIcon, action: launch('powercfg.cpl') },
+  { id: 'security', icon: SecurityIcon, action: launch('wscui.cpl') },
+  { id: 'firewall', icon: SecurityIcon, action: launch('firewall.cpl') },
+  { id: 'updates', icon: ShieldIcon, action: launch('wuaucpl.cpl') },
+  { id: 'network', icon: SYSTEM_ICONS.network, action: openPlace('network') },
+  { id: 'fonts', icon: FontsIcon, action: openPlace('fonts') },
+  { id: 'speech', icon: SpeechIcon, action: launch('sapi.cpl') },
 ];
 
 export const appletName = (id: string): string => i18n.t(`Explorer:applet.${id}.name`);
@@ -65,7 +88,7 @@ export interface Category {
 
 const display = (tab: DisplayLaunchArgs['tab']) => launch('desk.cpl', { tab } satisfies DisplayLaunchArgs);
 
-/** Les catégories dans l'ordre de XP, colonne par colonne. Sans tâche ni icône, une catégorie est grisée. */
+/** Les catégories dans l'ordre de XP, colonne par colonne. */
 export const CATEGORIES: Category[] = [
   {
     id: 'appearance',
@@ -76,14 +99,26 @@ export const CATEGORIES: Category[] = [
       { id: 'screensaver', action: display('screensaver') },
       { id: 'resolution', action: display('settings') },
     ],
-    applets: ['display', 'folderOptions', 'taskbar'],
+    applets: ['display', 'folderOptions', 'fonts', 'taskbar'],
   },
-  { id: 'printers', icon: PrinterIcon },
+  {
+    id: 'printers',
+    icon: PrinterIcon,
+    tasks: [
+      { id: 'viewPrinters', action: openPlace('printers') },
+      { id: 'addPrinter', action: launch('prnwiz.exe') },
+    ],
+    applets: ['controllers', 'keyboard', 'mouse', 'printers'],
+  },
   {
     id: 'network',
     icon: NetworkIcon,
-    tasks: [{ id: 'homePage', action: launch('inetcpl.cpl') }],
-    applets: ['internet'],
+    tasks: [
+      { id: 'homePage', action: launch('inetcpl.cpl') },
+      { id: 'connections', action: openPlace('network') },
+      { id: 'firewall', action: launch('firewall.cpl') },
+    ],
+    applets: ['internet', 'network', 'firewall'],
   },
   { id: 'users', icon: UsersIcon, opens: launch('nusrmgr.cpl') },
   { id: 'addRemove', icon: AddRemoveIcon, opens: launch('appwiz.cpl', { pane: 'remove' } satisfies AddRemoveLaunchArgs) },
@@ -102,22 +137,32 @@ export const CATEGORIES: Category[] = [
     tasks: [
       { id: 'volume', action: launch('mmsys.cpl') },
       { id: 'soundScheme', action: launch('mmsys.cpl') },
+      { id: 'voice', action: launch('sapi.cpl') },
     ],
-    applets: ['sounds'],
+    applets: ['sounds', 'speech'],
   },
-  { id: 'accessibility', icon: AccessibilityIcon },
+  {
+    id: 'accessibility',
+    icon: AccessibilityIcon,
+    tasks: [
+      { id: 'contrast', action: launch('access.cpl') },
+      { id: 'configureAccess', action: launch('access.cpl') },
+    ],
+    applets: ['access'],
+  },
   {
     id: 'performance',
     icon: PerformanceIcon,
-    tasks: [{ id: 'systemInfo', action: launch('sysdm.cpl') }],
-    applets: ['system'],
+    tasks: [
+      { id: 'systemInfo', action: launch('sysdm.cpl') },
+      { id: 'power', action: launch('powercfg.cpl') },
+    ],
+    applets: ['power', 'system'],
   },
-  { id: 'security', icon: SecurityIcon },
+  { id: 'security', icon: SecurityIcon, opens: launch('wscui.cpl') },
 ];
 
 export const categoryName = (id: string): string => i18n.t(`Explorer:category.${id}`);
-
-export const isAvailable = (category: Category): boolean => Boolean(category.opens ?? category.tasks);
 
 export const getCategory = (id: string | undefined): Category | undefined =>
   CATEGORIES.find((category) => category.id === id);

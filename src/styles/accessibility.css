@@ -1,0 +1,38 @@
+/* Réglages d'« Options d'accessibilité » et de « Propriétés de Clavier ». */
+
+/* Contraste élevé : tout s'inverse, sauf les images. */
+html[data-high-contrast] [data-desktop] {
+  background-color: #fff !important;
+  background-image: none !important;
+}
+
+html[data-high-contrast] body {
+  filter: invert(1) hue-rotate(180deg) contrast(1.35);
+}
+
+html[data-high-contrast] body :is(img, canvas, video, iframe) {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* Clignotement du curseur : le navigateur le règle seul si rien n'est demandé. */
+@supports (caret-animation: manual) {
+  html[data-caret-blink] :is(input, textarea, [contenteditable]) {
+    caret-animation: manual;
+    animation: caret-blink var(--caret-blink) step-end infinite;
+  }
+
+  html[data-caret-blink='none'] :is(input, textarea, [contenteditable]) {
+    animation: none;
+  }
+}
+
+@keyframes caret-blink {
+  50% {
+    caret-color: transparent;
+  }
+}
+
+/* Pointeur masqué pendant la frappe. */
+html[data-typing] * {
+  cursor: none !important;
+}

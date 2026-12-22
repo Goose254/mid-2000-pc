@@ -1,0 +1,32 @@
+.ghost {
+  position: fixed;
+  z-index: 100001;
+  width: 14px;
+  height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 22'%3E%3Cpath d='M.5.5v16l3.700-3.600 2.600 6.200 2.700-1.100-2.600-6.100h5.300z' fill='%23fff' stroke='%23000'/%3E%3C/svg%3E") no-repeat;
+  pointer-events: none;
+}
+
+.locator {
+  position: fixed;
+  z-index: 100001;
+  width: 100px;
+  height: 100px;
+  margin: -50px 0 0 -50px;
+  border: 2px solid #808080;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #fff, inset 0 0 0 1px #fff;
+  pointer-events: none;
+  animation: locate 0.7s ease-in forwards;
+
+  + .locator {
+    animation-delay: 0.12s;
+  }
+}
+
+@keyframes locate {
+  to {
+    transform: scale(0.05);
+    opacity: 0.2;
+  }
+}

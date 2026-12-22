@@ -11,7 +11,7 @@ export interface SingleWindowProps<Args = undefined> {
   args?: Args;
 }
 
-type WindowOptions = Partial<Pick<WindowInfo, 'fixedSize' | 'buttons' | 'taskbarButton'>>;
+type WindowOptions = Partial<Pick<WindowInfo, 'fixedSize' | 'buttons' | 'taskbarButton' | 'alwaysOnTop'>>;
 
 /** Fenêtre de taille fixe : « Agrandir » est grisé. */
 export const FIXED_WINDOW: WindowOptions = {

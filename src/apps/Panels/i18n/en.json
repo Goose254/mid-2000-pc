@@ -1,0 +1,329 @@
+{
+    "hardware": {
+        "devices": "Devices:",
+        "properties": "Device Properties",
+        "maker": "Manufacturer: (Standard devices)",
+        "place": "Location: plugged into the computer",
+        "state": "Device Status: This device is working properly."
+    },
+    "mouse": {
+        "buttons": "Buttons",
+        "configuration": "Button configuration",
+        "swap": "Switch primary and secondary buttons",
+        "swapNote": "Your mouse buttons are set in your real system.",
+        "doubleClick": "Double-click speed",
+        "doubleClickNote": "Double-click the folder to test your setting. If the folder does not open or close, try using a slower setting.",
+        "slow": "Slow",
+        "fast": "Fast",
+        "test": "Test area",
+        "pointers": "Pointers",
+        "scheme": "Scheme",
+        "customize": "Customize:",
+        "schemes": {
+            "windows": "Windows Default (system scheme)",
+            "black": "Windows Black (system scheme)",
+            "large": "Windows Standard (extra large)",
+            "largeBlack": "Windows Black (extra large)"
+        },
+        "pointer": {
+            "default": "Normal Select",
+            "pointer": "Link Select",
+            "wait": "Busy",
+            "progress": "Working In Background",
+            "help": "Help Select",
+            "move": "Move",
+            "not-allowed": "Unavailable",
+            "ew-resize": "Horizontal Resize",
+            "ns-resize": "Vertical Resize",
+            "nwse-resize": "Diagonal Resize 1",
+            "nesw-resize": "Diagonal Resize 2"
+        },
+        "options": "Pointer Options",
+        "visibility": "Visibility",
+        "trails": "Display pointer trails",
+        "short": "Short",
+        "long": "Long",
+        "hide": "Hide pointer while typing",
+        "locate": "Show location of pointer when I press the CTRL key",
+        "wheel": "Wheel",
+        "scrolling": "Scrolling",
+        "scrollNote": "Roll the wheel one notch to scroll:",
+        "lines": "lines at a time",
+        "hardware": "Hardware",
+        "device": "PS/2 Compatible Mouse",
+        "deviceKind": "Mice and other pointing devices"
+    },
+    "keyboard": {
+        "speed": "Speed",
+        "repetition": "Character repeat",
+        "delay": "Repeat delay:",
+        "rate": "Repeat rate:",
+        "long": "Long",
+        "short": "Short",
+        "slow": "Slow",
+        "fast": "Fast",
+        "test": "Click here and hold down a key to test repeat rate:",
+        "caret": "Cursor blink rate",
+        "none": "None",
+        "hardware": "Hardware",
+        "device": "Standard 101/102-Key Keyboard",
+        "deviceKind": "Keyboards"
+    },
+    "access": {
+        "keyboard": "Keyboard",
+        "sound": "Sound",
+        "display": "Display",
+        "mouse": "Mouse",
+        "shortcut": "Use shortcut: press SHIFT five times",
+        "stickyKeys": {
+            "title": "StickyKeys",
+            "note": "Use StickyKeys if you want to use SHIFT, CTRL, or ALT key by pressing one key at a time.",
+            "use": "Use StickyKeys"
+        },
+        "filterKeys": {
+            "title": "FilterKeys",
+            "note": "Use FilterKeys if you want Windows to ignore repeated keystrokes.",
+            "use": "Use FilterKeys"
+        },
+        "toggleKeys": {
+            "title": "ToggleKeys",
+            "note": "Use ToggleKeys if you want to hear tones when pressing CAPS LOCK, NUM LOCK, and SCROLL LOCK.",
+            "use": "Use ToggleKeys"
+        },
+        "soundSentry": {
+            "title": "SoundSentry",
+            "note": "Use SoundSentry if you want Windows to generate visual warnings when your system makes a sound.",
+            "use": "Use SoundSentry"
+        },
+        "highContrast": {
+            "title": "High Contrast",
+            "note": "Use this option if you want Windows to use colors and fonts designed for easy reading.",
+            "use": "Use High Contrast"
+        },
+        "showLocation": {
+            "title": "Pointer location",
+            "note": "Circles close in on the pointer when you press the CTRL key.",
+            "use": "Show location of pointer"
+        },
+        "caret": "Cursor Options",
+        "caretNote": "You can change the speed that the cursor blinks."
+    },
+    "power": {
+        "schemes": "Power Schemes",
+        "note": "Select the power scheme with the most appropriate settings for this computer. Note that changing the settings below will modify the selected scheme.",
+        "scheme": "Power schemes",
+        "settings": "Settings for {{scheme}} power scheme",
+        "name": {
+            "desktop": "Home/Office Desk",
+            "laptop": "Portable/Laptop",
+            "presentation": "Presentation",
+            "alwaysOn": "Always On",
+            "minimal": "Minimal Power Management"
+        },
+        "monitorOff": "Turn off monitor:",
+        "disksOff": "Turn off hard disks:",
+        "standby": "System standby:",
+        "never": "Never",
+        "minutes_one": "After {{count}} min",
+        "minutes_other": "After {{count}} mins",
+        "hours_one": "After {{count}} hour",
+        "hours_other": "After {{count}} hours",
+        "advanced": "Advanced",
+        "advancedNote": "Select the power-saving settings you want to use.",
+        "options": "Options",
+        "trayIcon": "Always show icon on the taskbar",
+        "askPassword": "Prompt for password when computer resumes from standby",
+        "hibernate": "Hibernate",
+        "hibernateNote": "When your computer hibernates, it stores whatever it has in memory on your hard disk and then shuts down. When your computer comes out of hibernation, it returns to its previous state.",
+        "hibernateOn": "Enable hibernation",
+        "hibernateHow": "To use it, hold down SHIFT in \"Turn off computer\"."
+    },
+    "speech": {
+        "tab": "Text To Speech",
+        "note": "You can control the voice properties, speed, and other options for text-to-speech translation",
+        "voice": "Voice selection",
+        "noVoice": "No voice on this computer",
+        "defaultVoice": "Default voice",
+        "preview": "Use the following text to preview the voice:",
+        "sample": "You have selected this voice as the computer's default voice.",
+        "play": "Preview Voice",
+        "stop": "Stop",
+        "rate": "Voice speed",
+        "slow": "Slow",
+        "fast": "Fast"
+    },
+    "controllers": {
+        "tab": "Game Controllers",
+        "note": "These settings help you check the game controllers installed on your computer. Press a button to wake a controller up.",
+        "none": "No game controller detected",
+        "test": "Controller {{number}}",
+        "pressed": "Pressed buttons: {{list}}",
+        "axes": "Axes: {{list}}"
+    },
+    "firewall": {
+        "general": "General",
+        "note": "Windows Firewall helps protect your computer by preventing unauthorized users from gaining access to your computer through the Internet or a network.",
+        "on": "On (recommended)",
+        "onNote": "This setting blocks all outside sources from connecting to this computer, with the exception of those selected on the Exceptions tab.",
+        "blockAll": "Don't allow exceptions",
+        "blockAllNote": "Select this when you connect to public networks in less secure locations, such as airports.",
+        "off": "Off (not recommended)",
+        "offNote": "Avoid using this setting. Turning off Windows Firewall may make this computer more vulnerable to viruses and intruders.",
+        "exceptions": "Exceptions",
+        "exceptionsNote": "Windows Firewall is blocking incoming network connections, except for the programs and services selected below.",
+        "exceptionsBlocked": "Windows Firewall is not allowing exceptions. The programs below are blocked.",
+        "programs": "Programs and Services:",
+        "program": {
+            "remoteAssistance": "Remote Assistance",
+            "remoteDesktop": "Remote Desktop",
+            "upnp": "UPnP Framework",
+            "fileSharing": "File and Printer Sharing",
+            "messenger": "Windows Messenger"
+        }
+    },
+    "updates": {
+        "tab": "Automatic Updates",
+        "note": "Help protect your PC. Windows can regularly check for important updates and install them for you.",
+        "automatic": {
+            "name": "Automatic (recommended)",
+            "note": "Automatically download recommended updates for my computer and install them."
+        },
+        "download": {
+            "name": "Download updates for me, but let me choose when to install them.",
+            "note": ""
+        },
+        "notify": {
+            "name": "Notify me but don't automatically download or install them.",
+            "note": ""
+        },
+        "off": {
+            "name": "Turn off Automatic Updates.",
+            "note": "Your computer will be more vulnerable unless you install updates regularly."
+        }
+    },
+    "security": {
+        "title": "Security Center",
+        "resources": "Resources",
+        "latest": "Get the latest security and virus information from Microsoft",
+        "checkUpdates": "Check for the latest updates from Windows Update",
+        "help": "Get help about Security Center",
+        "changeAlerts": "Change the way Security Center alerts me",
+        "intro": "Security Center helps you manage your Windows security settings. To help protect your computer, make sure the three security essentials are marked ON.",
+        "firewall": "Firewall",
+        "firewallName": "Windows Firewall",
+        "updates": "Automatic Updates",
+        "virus": "Virus Protection",
+        "on": "ON",
+        "off": "OFF",
+        "check": "CHECK SETTINGS",
+        "notFound": "NOT FOUND",
+        "notMonitored": "NOT MONITORED",
+        "firewallOn": "Windows Firewall is on. A firewall helps protect your computer against viruses and other security threats.",
+        "firewallOff": "Windows Firewall is off. Your computer is vulnerable to attacks and intruders.",
+        "enableNow": "Enable Now",
+        "updatesNote": {
+            "automatic": "Automatic Updates is on. Windows keeps itself up to date.",
+            "download": "Updates are downloaded, but wait for you to install them.",
+            "notify": "You are told about updates, but nothing is downloaded.",
+            "off": "Automatic Updates is turned off. Your computer is more vulnerable."
+        },
+        "turnOnUpdates": "Turn on Automatic Updates",
+        "virusNone": "Windows did not find antivirus software on this computer. Antivirus software helps protect your computer against viruses and other security threats.",
+        "virusOwn": "You have told us you are using antivirus software that you will monitor yourself.",
+        "recommendations": "Recommendations...",
+        "manage": "Manage security settings for:",
+        "internet": "Internet Options",
+        "alertsTitle": "Alert Settings",
+        "alertsNote": "Alert me if my computer might be at risk because of my:",
+        "warnsFirewall": "Firewall settings",
+        "warnsUpdates": "Automatic Updates settings",
+        "warnsVirus": "Virus protection settings",
+        "recommendation": "Recommendation",
+        "recommendationNote": "Get an antivirus program and keep it up to date. If you already have one, Security Center can stop alerting you.",
+        "ownAntivirus": "I have an antivirus program that I'll monitor myself"
+    },
+    "network": {
+        "general": "General",
+        "support": "Support",
+        "connection": "Connection",
+        "status": "Status:",
+        "state": {
+            "connected": "Connected",
+            "unplugged": "Network cable unplugged",
+            "disabled": "Disabled"
+        },
+        "duration": "Duration:",
+        "speed": "Speed:",
+        "speedValue": "100.0 Mbps",
+        "activity": "Activity",
+        "sent": "Sent",
+        "received": "Received",
+        "packets": "Packets:",
+        "properties": "Properties",
+        "disable": "Disable",
+        "enable": "Enable",
+        "addressType": "Address Type:",
+        "dhcp": "Assigned by DHCP",
+        "address": "IP Address:",
+        "mask": "Subnet Mask:",
+        "gateway": "Default Gateway:",
+        "propertiesTitle": "Local Area Connection Properties",
+        "using": "Connect using:",
+        "components": "This connection uses the following items:",
+        "component": {
+            "client": "Client for Microsoft Networks",
+            "sharing": "File and Printer Sharing for Microsoft Networks",
+            "qos": "QoS Packet Scheduler",
+            "tcp": "Internet Protocol (TCP/IP)"
+        },
+        "showIcon": "Show icon in notification area when connected"
+    },
+    "printer": {
+        "welcome": "Welcome to the Add Printer Wizard",
+        "intro": "This wizard helps you install a printer or make printer connections.",
+        "continue": "To continue, click Next.",
+        "kind": "Local or Network Printer",
+        "kindNote": "The wizard needs to know which type of printer to set up.",
+        "kindQuestion": "Select the option that describes the printer you want to use:",
+        "local": "Local printer attached to this computer",
+        "remote": "A network printer, or a printer attached to another computer",
+        "noRemote": "No printer was found on the network.",
+        "port": "Select a Printer Port",
+        "portNote": "Computers communicate with printers through ports.",
+        "portQuestion": "Use the following port:",
+        "software": "Install Printer Software",
+        "softwareNote": "The manufacturer and model determine which printer software to use.",
+        "maker": "Manufacturer",
+        "models": "Printers",
+        "name": "Name Your Printer",
+        "nameNote": "You must assign a name to this printer.",
+        "nameLabel": "Printer name:",
+        "defaultQuestion": "Do you want to use this printer as the default printer?",
+        "done": "Completing the Add Printer Wizard",
+        "summary": "You specified the following printer settings:",
+        "portLabel": "Port:",
+        "modelLabel": "Model:",
+        "defaultLabel": "Default:",
+        "finish": "To close this wizard, click Finish."
+    },
+    "queue": {
+        "printer": "Printer",
+        "setDefault": "Set As Default Printer",
+        "pause": "Pause Printing",
+        "paused": "Paused",
+        "cancelAll": "Cancel All Documents",
+        "close": "Close",
+        "document": "Document Name",
+        "status": "Status",
+        "owner": "Owner",
+        "pages": "Pages",
+        "size": "Size",
+        "submitted": "Submitted",
+        "documents": "0 document(s) in queue"
+    },
+    "font": {
+        "done": "Done",
+        "typeface": "Typeface name: {{family}}",
+        "pangram": "The quick brown fox jumps over the lazy dog. 1234567890"
+    }
+}

@@ -20,17 +20,22 @@ export interface SearchQuery {
   kinds?: ('pictures' | 'music' | 'documents')[];
 }
 
+export type SystemPlace = 'network' | 'networkPlaces' | 'printers' | 'fonts';
+
 /** Un emplacement navigable de l'Explorateur. */
 export type Location =
   | { kind: 'computer' } // « Poste de travail » (racine virtuelle : les lecteurs)
   | { kind: 'folder'; path: string } // un dossier réel du lecteur C:
   | { kind: 'trash' } // la Corbeille (liste `trash` du store FS)
   | { kind: 'control'; category?: string } // le Panneau de configuration, ou l'une de ses catégories
+  | { kind: 'system'; place: SystemPlace } // un dossier de Windows sans fichiers (Connexions réseau, Polices...)
   | { kind: 'search'; query?: SearchQuery; folder?: string }; // une recherche faite, ou à faire (dans `folder`)
 
 export const COMPUTER: Location = { kind: 'computer' };
 export const TRASH: Location = { kind: 'trash' };
 export const CONTROL_PANEL: Location = { kind: 'control' };
+export const NETWORK_PLACES: Location = { kind: 'system', place: 'networkPlaces' };
+export const PRINTERS: Location = { kind: 'system', place: 'printers' };
 
 /** Chemins spéciaux reconnus (icônes + libellés dédiés). */
 export const SPECIAL_PATHS = {

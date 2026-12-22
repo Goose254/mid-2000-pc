@@ -9,6 +9,7 @@ import { systemDate } from '@/common/utils/systemClock';
 import { fileKind, useFsStore } from '@/common/fs';
 import type { FsDirEntry, TrashItem } from '@/common/fs';
 import { Applet, AppletAction, appletName } from './controlPanel';
+import type { ItemCommand } from './systemFolders';
 import {
   driveLabel,
   driveTypeLabel,
@@ -71,6 +72,10 @@ export interface ExplorerItem {
   /** Icône du Panneau de configuration : son action et sa description. */
   action?: AppletAction;
   comment?: string;
+  /** Autres actions proposées par un élément d'un dossier de Windows. */
+  commands?: ItemCommand[];
+  /** Imprimante par défaut : son icône porte une coche. */
+  isDefault?: boolean;
   /** Lecteur non prêt (disquette/CD vide) → message d'erreur au double-clic. */
   notReady?: boolean;
 }
@@ -189,6 +194,8 @@ export const columnsFor = (location: Location): SortKey[] => {
       return ['name', 'origin', 'modifiedAt', 'size', 'type'];
     case 'control':
       return ['name', 'comment'];
+    case 'system':
+      return ['name', 'type', 'comment'];
     case 'search':
       return ['name', 'origin', 'size', 'type', 'modifiedAt'];
     case 'folder':

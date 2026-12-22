@@ -24,10 +24,12 @@ export interface SystemState {
   isLocked: boolean;
   /** L'ordinateur est en veille : écran noir jusqu'à la première action. */
   isStandby: boolean;
+  /** Veille prolongée : Windows se recharge au réveil. */
+  isHibernating: boolean;
   previewScreensaver: (id: ScreensaverId | null) => void;
   lock: () => void;
   unlock: () => void;
-  setStandby: (isStandby: boolean) => void;
+  setStandby: (isStandby: boolean, isHibernating?: boolean) => void;
   /** Ferme la session courante et revient à l'écran de logon. */
   requestLogoff: () => void;
   /** Éteint l'ordinateur (écran d'extinction). */
@@ -58,10 +60,11 @@ export const useSystemStore = create<SystemState>((set) => ({
   screensaverPreview: null,
   isLocked: false,
   isStandby: false,
+  isHibernating: false,
   previewScreensaver: (screensaverPreview) => set({ screensaverPreview }),
   lock: () => set({ isLocked: true }),
   unlock: () => set({ isLocked: false }),
-  setStandby: (isStandby) => set({ isStandby }),
+  setStandby: (isStandby, isHibernating = false) => set({ isStandby, isHibernating }),
   requestLogoff: () => afterConfirmation(() => set({ sessionRequest: 'logoff' })),
   requestShutdown: () => afterConfirmation(() => set({ sessionRequest: 'shutdown' })),
   requestRestart: () => afterConfirmation(() => set({ sessionRequest: 'restart' })),

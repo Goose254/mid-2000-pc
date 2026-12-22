@@ -1,4 +1,5 @@
 /** Le Web de la simulation : quelques sites d'époque, rangés dans `pages/<langue>`. */
+import { isOnline } from '@/common/stores/networkStore';
 import i18n from 'i18next';
 
 import { getBaseName, useFsStore } from '@/common/fs';
@@ -157,6 +158,8 @@ const findTarget = (url: string): Target => {
     return { kind: /\.html?$/i.test(path) ? 'local' : 'document', path };
   }
   if (!/^https?:/.test(url)) return { kind: 'unreachable' };
+  // Ni câble ni connexion : seules les pages du disque s'affichent.
+  if (!isOnline()) return { kind: 'unreachable' };
   const { hostname, pathname } = new URL(url);
   const host = /^[\w-]+\.pc$/.test(hostname) ? `www.${hostname}` : hostname;
   const download = host === 'www.telecharge.pc' && DOWNLOADS[pathname.replace('/fichiers/', '')];

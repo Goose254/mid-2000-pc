@@ -18,6 +18,9 @@ import { Screensaver } from '@/components/templates/Screensaver/Screensaver';
 import { Standby } from '@/components/templates/Screensaver/Standby';
 import { WindowsShutdownOverlay } from '@/components/templates/WindowsShutdownOverlay/WindowsShutdownOverlay';
 import { DesktopIcons } from './DesktopIcons';
+import { InputEffects } from './InputEffects';
+import { PowerManager } from './PowerManager';
+import { SessionAlerts } from './SessionAlerts';
 
 export const Desktop: React.FC = () => {
   const windows = useWindowsStore((state) => state.windows);
@@ -48,6 +51,7 @@ export const Desktop: React.FC = () => {
 
   return (
     <div
+      data-desktop=""
       className={`${styles.desktop} ${styles[position]} ${isLaunchingApp ? styles.launching : ''}`}
       style={
         {
@@ -73,6 +77,9 @@ export const Desktop: React.FC = () => {
       <Taskbar />
       <FileDragLayer />
       <TooltipLayer />
+      <InputEffects />
+      <PowerManager />
+      <SessionAlerts />
 
       {powerDialog && <WindowsShutdownOverlay dialog={powerDialog} />}
       <Screensaver />

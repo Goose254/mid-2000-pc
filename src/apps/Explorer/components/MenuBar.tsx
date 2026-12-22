@@ -65,7 +65,7 @@ export const MenuBar: React.FC = () => {
           <MenuItem label={t('menu.file.rename')} disabled={!single?.editable} onClick={() => single && explorer.beginRename(single.key)} />
           <MenuItem
             label={t('menu.file.properties')}
-            disabled={state.location.kind === 'control'}
+            disabled={state.location.kind === 'control' || state.location.kind === 'system'}
             onClick={() => explorer.showProperties(single)}
           />
           <MenuSeparator />

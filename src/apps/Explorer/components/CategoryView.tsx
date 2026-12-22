@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './categories.module.scss';
 
-import { AppletAction, APPLETS, appletName, CATEGORIES, categoryName, getCategory, isAvailable } from '../controlPanel';
+import { AppletAction, APPLETS, appletName, CATEGORIES, categoryName, getCategory } from '../controlPanel';
 import { ControlPanelIcon } from '../model';
 import { useExplorer } from '../useExplorer';
 
@@ -59,7 +59,6 @@ export const CategoryView: React.FC = () => {
           <button
             key={entry.id}
             type="button"
-            disabled={!isAvailable(entry)}
             onClick={entry.opens ? run(entry.opens) : () => navigate({ kind: 'control', category: entry.id })}
           >
             <img src={entry.icon} alt="" />

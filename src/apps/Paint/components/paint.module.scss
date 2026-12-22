@@ -173,7 +173,7 @@
   border: 1px dashed #000;
   outline: 1px dashed #fff;
   outline-offset: -1px;
-  cursor: url(../../../assets/cursors/move.cur), move;
+  cursor: var(--cursor-move);
 }
 
 .textBox {
@@ -214,19 +214,19 @@
   &.right {
     top: calc(50% - 2px);
     left: calc(100% + 1px);
-    cursor: url(../../../assets/cursors/ew-resize.cur), ew-resize;
+    cursor: var(--cursor-ew-resize);
   }
 
   &.bottom {
     top: calc(100% + 1px);
     left: calc(50% - 2px);
-    cursor: url(../../../assets/cursors/ns-resize.cur), ns-resize;
+    cursor: var(--cursor-ns-resize);
   }
 
   &.corner {
     top: calc(100% + 1px);
     left: calc(100% + 1px);
-    cursor: url(../../../assets/cursors/nwse-resize.cur), nwse-resize;
+    cursor: var(--cursor-nwse-resize);
   }
 }
 

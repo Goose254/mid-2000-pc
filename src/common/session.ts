@@ -27,6 +27,6 @@ export const resetSession = (): void => {
   useTaskbarStore.setState({ toolIcons: [] });
   useStartMenuStore.setState({ isStartMenuVisible: false });
   useOverlaysStore.setState({ powerDialog: null, showsTaskbarProperties: false });
-  useSystemStore.setState({ isLocked: false, isStandby: false, screensaverPreview: null });
+  useSystemStore.setState({ isLocked: false, isStandby: false, isHibernating: false, screensaverPreview: null });
   resetListeners.forEach((listener) => listener());
 };

@@ -315,6 +315,54 @@
         "internet": {
             "name": "Internet Options",
             "comment": "Configure your home page and Internet Explorer history."
+        },
+        "mouse": {
+            "name": "Mouse",
+            "comment": "Customize your mouse: double-click speed, pointers, wheel."
+        },
+        "keyboard": {
+            "name": "Keyboard",
+            "comment": "Customize your keyboard: repeat rate, cursor blink rate."
+        },
+        "access": {
+            "name": "Accessibility Options",
+            "comment": "Adjust your computer for vision, hearing, and mobility."
+        },
+        "power": {
+            "name": "Power Options",
+            "comment": "Configure energy-saving settings for your computer."
+        },
+        "security": {
+            "name": "Security Center",
+            "comment": "View your current security status and access important settings."
+        },
+        "firewall": {
+            "name": "Windows Firewall",
+            "comment": "Configure the Windows Firewall."
+        },
+        "updates": {
+            "name": "Automatic Updates",
+            "comment": "Set up Windows to automatically deliver important updates."
+        },
+        "network": {
+            "name": "Network Connections",
+            "comment": "Connects to other computers, networks, and the Internet."
+        },
+        "printers": {
+            "name": "Printers and Faxes",
+            "comment": "Shows installed printers and helps you add new ones."
+        },
+        "fonts": {
+            "name": "Fonts",
+            "comment": "View the fonts on your computer."
+        },
+        "speech": {
+            "name": "Speech",
+            "comment": "Change settings for text-to-speech."
+        },
+        "controllers": {
+            "name": "Game Controllers",
+            "comment": "Check your game controllers."
         }
     },
     "category": {
@@ -339,7 +387,15 @@
         "volume": "Adjust the system volume",
         "soundScheme": "Change the sound scheme",
         "systemInfo": "See basic information about your computer",
-        "homePage": "Change the Internet Explorer home page"
+        "homePage": "Change the Internet Explorer home page",
+        "viewPrinters": "View installed printers or fax printers",
+        "addPrinter": "Add a printer",
+        "connections": "View network connections",
+        "firewall": "Change Windows Firewall settings",
+        "contrast": "Adjust the contrast for text and colors on your screen",
+        "configureAccess": "Configure Windows to work for your vision, hearing, and mobility needs",
+        "voice": "Choose the computer's voice",
+        "power": "Set when the screen turns off and the computer stands by"
     },
     "controlPanel": {
         "pickCategory": "Pick a category",
@@ -392,5 +448,53 @@
         "finished": "Search finished.",
         "satisfied": "Did you find what you wanted?",
         "nothing": "There are no results to display. Would you like to search another way?"
+    },
+    "system": {
+        "network": {
+            "name": "Network Connections",
+            "tasks": "Network Tasks"
+        },
+        "networkPlaces": {
+            "name": "My Network Places",
+            "tasks": "Network Tasks"
+        },
+        "printers": {
+            "name": "Printers and Faxes",
+            "tasks": "Printer Tasks"
+        },
+        "fonts": {
+            "name": "Fonts",
+            "tasks": "Fonts"
+        },
+        "lan": "Local Area Connection",
+        "lanType": "LAN or High-Speed Internet",
+        "lanStatus": {
+            "connected": "Connected, Firewalled",
+            "unplugged": "Network cable unplugged",
+            "disabled": "Disabled"
+        },
+        "disable": "Disable this network device",
+        "enable": "Enable this network device",
+        "repair": "Repair this connection",
+        "status": "View status of this connection",
+        "settings": "Change settings of this connection",
+        "newConnection": "Create a new connection",
+        "firewall": "Change Windows Firewall settings",
+        "viewConnections": "View network connections",
+        "addPrinter": "Add a printer",
+        "setupFax": "Set up faxing",
+        "ready": "Ready",
+        "paused": "Paused",
+        "printerStatus": "Documents: 0. Status: {{status}}.",
+        "isDefault": "Default printer.",
+        "queue": "See what's printing",
+        "setDefault": "Set as default printer",
+        "pause": "Pause printing",
+        "resume": "Resume printing",
+        "duplicate": "Create a copy",
+        "deletePrinter": "Delete this printer",
+        "fontType": "TrueType Font file",
+        "sharedDocs": "SharedDocs on Local Computer",
+        "sharedType": "Local Network"
     }
 }

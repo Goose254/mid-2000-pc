@@ -1,0 +1,329 @@
+{
+    "hardware": {
+        "devices": "Périphériques :",
+        "properties": "Propriétés du périphérique",
+        "maker": "Fabricant : (Périphériques standard)",
+        "place": "Emplacement : branché sur l'ordinateur",
+        "state": "État : ce périphérique fonctionne correctement."
+    },
+    "mouse": {
+        "buttons": "Boutons",
+        "configuration": "Configuration des boutons",
+        "swap": "Permuter les boutons principal et secondaire",
+        "swapNote": "Les boutons de votre souris se règlent dans votre vrai système.",
+        "doubleClick": "Vitesse du double-clic",
+        "doubleClickNote": "Double-cliquez sur le dossier pour essayer votre réglage. Si le dossier ne s'ouvre ou ne se ferme pas, essayez un réglage plus lent.",
+        "slow": "Lente",
+        "fast": "Rapide",
+        "test": "Zone de test",
+        "pointers": "Pointeurs",
+        "scheme": "Modèle",
+        "customize": "Personnaliser :",
+        "schemes": {
+            "windows": "Windows par défaut (modèle système)",
+            "black": "Windows noir (modèle système)",
+            "large": "Windows standard (extra grand)",
+            "largeBlack": "Windows noir (extra grand)"
+        },
+        "pointer": {
+            "default": "Sélection normale",
+            "pointer": "Sélection de lien",
+            "wait": "Occupé",
+            "progress": "Travail en arrière-plan",
+            "help": "Sélection d'aide",
+            "move": "Déplacer",
+            "not-allowed": "Non disponible",
+            "ew-resize": "Redimensionnement horizontal",
+            "ns-resize": "Redimensionnement vertical",
+            "nwse-resize": "Redimensionnement diagonal 1",
+            "nesw-resize": "Redimensionnement diagonal 2"
+        },
+        "options": "Options du pointeur",
+        "visibility": "Visibilité",
+        "trails": "Afficher les traces de la souris",
+        "short": "Courte",
+        "long": "Longue",
+        "hide": "Masquer le pointeur pendant la frappe",
+        "locate": "Afficher l'emplacement du pointeur lorsque j'appuie sur la touche CTRL",
+        "wheel": "Roulette",
+        "scrolling": "Défilement",
+        "scrollNote": "Tourner la roulette d'un cran pour faire défiler :",
+        "lines": "lignes à la fois",
+        "hardware": "Matériel",
+        "device": "Souris compatible PS/2",
+        "deviceKind": "Souris et autres périphériques"
+    },
+    "keyboard": {
+        "speed": "Vitesse",
+        "repetition": "Répétition des caractères",
+        "delay": "Délai avant répétition :",
+        "rate": "Fréquence de répétition :",
+        "long": "Long",
+        "short": "Court",
+        "slow": "Lente",
+        "fast": "Rapide",
+        "test": "Cliquez ici et maintenez une touche enfoncée pour essayer la fréquence de répétition :",
+        "caret": "Fréquence de clignotement du curseur",
+        "none": "Aucune",
+        "hardware": "Matériel",
+        "device": "Clavier standard 101/102 touches",
+        "deviceKind": "Claviers"
+    },
+    "access": {
+        "keyboard": "Clavier",
+        "sound": "Son",
+        "display": "Affichage",
+        "mouse": "Souris",
+        "shortcut": "Utiliser le raccourci : cinq appuis sur MAJ",
+        "stickyKeys": {
+            "title": "Touches rémanentes",
+            "note": "Utilisez les touches rémanentes si vous voulez utiliser les touches MAJ, CTRL ou ALT en appuyant sur une touche à la fois.",
+            "use": "Utiliser les touches rémanentes"
+        },
+        "filterKeys": {
+            "title": "Touches filtres",
+            "note": "Utilisez les touches filtres si vous voulez que Windows ignore les frappes répétées.",
+            "use": "Utiliser les touches filtres"
+        },
+        "toggleKeys": {
+            "title": "Touches bascules",
+            "note": "Utilisez les touches bascules si vous voulez entendre un son lorsque vous appuyez sur VERR. MAJ, VERR. NUM ou ARRÊT DÉFIL.",
+            "use": "Utiliser les touches bascules"
+        },
+        "soundSentry": {
+            "title": "Sentinelle sonore",
+            "note": "Utilisez la sentinelle sonore si vous voulez que Windows génère un avertissement visuel lorsque l'ordinateur émet un son.",
+            "use": "Utiliser la sentinelle sonore"
+        },
+        "highContrast": {
+            "title": "Contraste élevé",
+            "note": "Utilisez cette option si vous voulez que Windows utilise des couleurs et des polices qui facilitent la lecture.",
+            "use": "Utiliser un contraste élevé"
+        },
+        "showLocation": {
+            "title": "Emplacement du pointeur",
+            "note": "Des cercles se resserrent autour du pointeur lorsque vous appuyez sur la touche CTRL.",
+            "use": "Afficher l'emplacement du pointeur"
+        },
+        "caret": "Options du curseur",
+        "caretNote": "Vous pouvez modifier la vitesse de clignotement du curseur."
+    },
+    "power": {
+        "schemes": "Modes d'alimentation",
+        "note": "Sélectionnez le mode de gestion de l'alimentation le plus adapté à cet ordinateur. Modifier les paramètres ci-dessous change le mode sélectionné.",
+        "scheme": "Modes de gestion de l'alimentation",
+        "settings": "Paramètres pour le mode {{scheme}}",
+        "name": {
+            "desktop": "PC de bureau/familial",
+            "laptop": "Portable",
+            "presentation": "Présentation",
+            "alwaysOn": "Toujours actif",
+            "minimal": "Gestion minimale"
+        },
+        "monitorOff": "Extinction du moniteur :",
+        "disksOff": "Arrêt des disques durs :",
+        "standby": "Mise en veille :",
+        "never": "Jamais",
+        "minutes_one": "Après {{count}} minute",
+        "minutes_other": "Après {{count}} minutes",
+        "hours_one": "Après {{count}} heure",
+        "hours_other": "Après {{count}} heures",
+        "advanced": "Avancé",
+        "advancedNote": "Sélectionnez les paramètres d'économie d'énergie que vous voulez utiliser.",
+        "options": "Options",
+        "trayIcon": "Toujours afficher l'icône sur la Barre des tâches",
+        "askPassword": "Demander un mot de passe lorsque l'ordinateur quitte la mise en veille",
+        "hibernate": "Mise en veille prolongée",
+        "hibernateNote": "Quand l'ordinateur passe en veille prolongée, il enregistre tout ce qui est en mémoire sur le disque dur, puis s'éteint. Au redémarrage, il revient dans son état précédent.",
+        "hibernateOn": "Activer la mise en veille prolongée",
+        "hibernateHow": "Pour l'utiliser, maintenez MAJ enfoncée dans « Arrêter l'ordinateur »."
+    },
+    "speech": {
+        "tab": "Synthèse vocale",
+        "note": "Vous pouvez choisir la voix, la vitesse et les autres options de la synthèse vocale.",
+        "voice": "Sélection de la voix",
+        "noVoice": "Aucune voix sur cet ordinateur",
+        "defaultVoice": "Voix par défaut",
+        "preview": "Utilisez le texte suivant pour essayer la voix :",
+        "sample": "Vous avez sélectionné cette voix comme voix par défaut de l'ordinateur.",
+        "play": "Écouter la voix",
+        "stop": "Arrêter",
+        "rate": "Vitesse de la voix",
+        "slow": "Lente",
+        "fast": "Rapide"
+    },
+    "controllers": {
+        "tab": "Contrôleurs de jeu",
+        "note": "Ces paramètres permettent de vérifier les contrôleurs de jeu installés sur votre ordinateur. Appuyez sur un bouton pour réveiller une manette.",
+        "none": "Aucun contrôleur de jeu détecté",
+        "test": "Contrôleur {{number}}",
+        "pressed": "Boutons enfoncés : {{list}}",
+        "axes": "Axes : {{list}}"
+    },
+    "firewall": {
+        "general": "Général",
+        "note": "Le Pare-feu Windows vous aide à protéger votre ordinateur en empêchant les utilisateurs non autorisés d'y accéder via Internet ou un réseau.",
+        "on": "Activé (recommandé)",
+        "onNote": "Ce paramètre empêche toutes les sources extérieures de se connecter à cet ordinateur, sauf celles de l'onglet Exceptions.",
+        "blockAll": "Ne pas autoriser d'exceptions",
+        "blockAllNote": "À utiliser dans les endroits moins sûrs, comme un aéroport.",
+        "off": "Désactivé (non recommandé)",
+        "offNote": "Évitez ce paramètre : l'ordinateur devient plus vulnérable aux virus et aux intrus.",
+        "exceptions": "Exceptions",
+        "exceptionsNote": "Le Pare-feu Windows bloque les connexions réseau entrantes, sauf celles des programmes et services sélectionnés ci-dessous.",
+        "exceptionsBlocked": "Le Pare-feu Windows n'autorise aucune exception : les programmes ci-dessous sont bloqués.",
+        "programs": "Programmes et services :",
+        "program": {
+            "remoteAssistance": "Assistance à distance",
+            "remoteDesktop": "Bureau à distance",
+            "upnp": "Infrastructure UPnP",
+            "fileSharing": "Partage de fichiers et d'imprimantes",
+            "messenger": "Windows Messenger"
+        }
+    },
+    "updates": {
+        "tab": "Mises à jour automatiques",
+        "note": "Protégez votre PC. Windows peut rechercher régulièrement les mises à jour importantes et les installer pour vous.",
+        "automatic": {
+            "name": "Installation automatique (recommandé)",
+            "note": "Télécharger automatiquement les mises à jour recommandées et les installer."
+        },
+        "download": {
+            "name": "Télécharger les mises à jour, mais me laisser choisir quand les installer.",
+            "note": ""
+        },
+        "notify": {
+            "name": "M'avertir, mais ne pas les télécharger ni les installer automatiquement.",
+            "note": ""
+        },
+        "off": {
+            "name": "Désactiver les mises à jour automatiques.",
+            "note": "Votre ordinateur sera plus vulnérable si vous n'installez pas régulièrement les mises à jour."
+        }
+    },
+    "security": {
+        "title": "Centre de sécurité",
+        "resources": "Ressources",
+        "latest": "Obtenir les dernières informations sur la sécurité et les virus",
+        "checkUpdates": "Rechercher les dernières mises à jour sur Windows Update",
+        "help": "Obtenir de l'aide sur le Centre de sécurité",
+        "changeAlerts": "Modifier la manière dont le Centre de sécurité me prévient",
+        "intro": "Le Centre de sécurité vous aide à gérer vos paramètres de sécurité Windows. Pour protéger votre ordinateur, assurez-vous que les trois éléments essentiels sont marqués ACTIF.",
+        "firewall": "Pare-feu",
+        "firewallName": "Pare-feu Windows",
+        "updates": "Mises à jour automatiques",
+        "virus": "Protection antivirus",
+        "on": "ACTIF",
+        "off": "INACTIF",
+        "check": "VÉRIFIER",
+        "notFound": "INTROUVABLE",
+        "notMonitored": "NON SURVEILLÉ",
+        "firewallOn": "Le Pare-feu Windows est activé. Il aide à protéger l'ordinateur contre les virus et autres menaces.",
+        "firewallOff": "Le Pare-feu Windows est désactivé. Votre ordinateur est vulnérable aux attaques et aux intrus.",
+        "enableNow": "Activer maintenant",
+        "updatesNote": {
+            "automatic": "Les mises à jour automatiques sont activées : Windows reste à jour tout seul.",
+            "download": "Les mises à jour sont téléchargées, mais attendent votre accord pour s'installer.",
+            "notify": "Vous êtes prévenu des mises à jour, sans téléchargement.",
+            "off": "Les mises à jour automatiques sont désactivées. Votre ordinateur est plus vulnérable."
+        },
+        "turnOnUpdates": "Activer les mises à jour automatiques",
+        "virusNone": "Windows n'a pas trouvé de logiciel antivirus sur cet ordinateur. Un antivirus aide à protéger votre ordinateur contre les virus et autres menaces.",
+        "virusOwn": "Vous avez indiqué que vous utilisez un antivirus que vous surveillez vous-même.",
+        "recommendations": "Recommandations...",
+        "manage": "Gérer les paramètres de sécurité pour :",
+        "internet": "Options Internet",
+        "alertsTitle": "Paramètres d'alerte",
+        "alertsNote": "Me prévenir si l'un de ces éléments met mon ordinateur en danger :",
+        "warnsFirewall": "Paramètres du pare-feu",
+        "warnsUpdates": "Paramètres des mises à jour automatiques",
+        "warnsVirus": "Paramètres de l'antivirus",
+        "recommendation": "Recommandation",
+        "recommendationNote": "Installez un antivirus et tenez-le à jour. Si vous en avez déjà un, le Centre de sécurité peut cesser de vous prévenir.",
+        "ownAntivirus": "J'ai un antivirus que je surveille moi-même"
+    },
+    "network": {
+        "general": "Général",
+        "support": "Support",
+        "connection": "Connexion",
+        "status": "Statut :",
+        "state": {
+            "connected": "Connecté",
+            "unplugged": "Câble réseau débranché",
+            "disabled": "Désactivée"
+        },
+        "duration": "Durée :",
+        "speed": "Vitesse :",
+        "speedValue": "100,0 Mbits/s",
+        "activity": "Activité",
+        "sent": "Envoyés",
+        "received": "Reçus",
+        "packets": "Paquets :",
+        "properties": "Propriétés",
+        "disable": "Désactiver",
+        "enable": "Activer",
+        "addressType": "Type d'adresse :",
+        "dhcp": "Attribuée par DHCP",
+        "address": "Adresse IP :",
+        "mask": "Masque de sous-réseau :",
+        "gateway": "Passerelle par défaut :",
+        "propertiesTitle": "Propriétés de Connexion au réseau local",
+        "using": "Se connecter en utilisant :",
+        "components": "Cette connexion utilise les éléments suivants :",
+        "component": {
+            "client": "Client pour les réseaux Microsoft",
+            "sharing": "Partage de fichiers et d'imprimantes pour les réseaux Microsoft",
+            "qos": "Planificateur de paquets QoS",
+            "tcp": "Protocole Internet (TCP/IP)"
+        },
+        "showIcon": "Afficher une icône dans la zone de notification une fois la connexion établie"
+    },
+    "printer": {
+        "welcome": "Bienvenue dans l'Assistant Ajout d'imprimante",
+        "intro": "Cet Assistant vous aide à installer une imprimante ou à établir des connexions d'imprimantes.",
+        "continue": "Pour continuer, cliquez sur Suivant.",
+        "kind": "Imprimante locale ou réseau",
+        "kindNote": "L'Assistant a besoin de savoir quel type d'imprimante installer.",
+        "kindQuestion": "Sélectionnez l'option qui décrit l'imprimante que vous voulez utiliser :",
+        "local": "Une imprimante locale connectée à cet ordinateur",
+        "remote": "Une imprimante réseau ou connectée à un autre ordinateur",
+        "noRemote": "Aucune imprimante n'a été trouvée sur le réseau.",
+        "port": "Sélectionnez un port d'imprimante",
+        "portNote": "Les ordinateurs communiquent avec les imprimantes par des ports.",
+        "portQuestion": "Utiliser le port suivant :",
+        "software": "Installer le logiciel d'imprimante",
+        "softwareNote": "Le fabricant et le modèle déterminent le logiciel d'imprimante à utiliser.",
+        "maker": "Fabricant",
+        "models": "Imprimantes",
+        "name": "Nommer votre imprimante",
+        "nameNote": "Vous devez attribuer un nom à cette imprimante.",
+        "nameLabel": "Nom de l'imprimante :",
+        "defaultQuestion": "Voulez-vous utiliser cette imprimante par défaut ?",
+        "done": "Fin de l'Assistant Ajout d'imprimante",
+        "summary": "Vous avez spécifié les paramètres d'imprimante suivants :",
+        "portLabel": "Port :",
+        "modelLabel": "Modèle :",
+        "defaultLabel": "Par défaut :",
+        "finish": "Pour fermer l'Assistant, cliquez sur Terminer."
+    },
+    "queue": {
+        "printer": "Imprimante",
+        "setDefault": "Définir comme imprimante par défaut",
+        "pause": "Suspendre l'impression",
+        "paused": "Suspendue",
+        "cancelAll": "Annuler tous les documents",
+        "close": "Fermer",
+        "document": "Nom du document",
+        "status": "État",
+        "owner": "Propriétaire",
+        "pages": "Pages",
+        "size": "Taille",
+        "submitted": "Soumis",
+        "documents": "0 document(s) dans la file d'attente"
+    },
+    "font": {
+        "done": "Terminé",
+        "typeface": "Nom de la police : {{family}}",
+        "pangram": "Voix ambiguë d'un cœur qui au zéphyr préfère les jattes de kiwis. 1234567890"
+    }
+}

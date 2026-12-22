@@ -1,5 +1,5 @@
 $link: #003399;
-$pointer: url(../../../assets/cursors/pointer.cur), pointer;
+$pointer: var(--cursor-pointer);
 
 .applet {
   display: flex;

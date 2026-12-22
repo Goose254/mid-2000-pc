@@ -28,6 +28,8 @@ import { useUndoStore } from '@/common/fs/undoStore';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { FileClipboard, useFileClipboardStore } from '@/common/stores/fileClipboardStore';
 import { useFolderOptionsStore } from '@/common/stores/folderOptionsStore';
+import { LanStatus, useLanStatus } from '@/common/stores/networkStore';
+import { usePrintersStore } from '@/common/stores/printersStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 
 import { playSound } from '@/common/sound/playSound';
@@ -47,6 +49,7 @@ import {
 } from './model';
 import type { ExplorerLaunchArgs } from './locations';
 import { searchFiles } from './search';
+import { systemItems } from './systemFolders';
 import { explorerReducer, initialExplorerState } from './state';
 import { isTrashItem, restoreTrashItems, trashItemId } from './trash';
 import { ContextMenuState, DialogState, ExplorerContext, ExplorerContextValue, MessageState } from './useExplorer';
@@ -55,7 +58,7 @@ import { ContextMenuState, DialogState, ExplorerContext, ExplorerContextValue, M
 const COMPUTER_FOLDERS = [SPECIAL_PATHS.sharedDocuments, SPECIAL_PATHS.myDocuments];
 
 /** Éléments (non triés) d'un emplacement. */
-const readItems = (location: Location, showHidden: boolean): ExplorerItem[] => {
+const readItems = (location: Location, showHidden: boolean, lanStatus: LanStatus): ExplorerItem[] => {
   const fs = useFsStore.getState();
   switch (location.kind) {
     case 'computer':
@@ -68,6 +71,8 @@ const readItems = (location: Location, showHidden: boolean): ExplorerItem[] => {
     case 'control':
       // Les catégories ont leur propre vue (`CategoryView`).
       return useFolderOptionsStore.getState().options.classicControlPanel ? APPLETS.map(appletToItem) : [];
+    case 'system':
+      return systemItems(location.place, lanStatus);
     case 'search':
       return location.query
         ? searchFiles(location.query, showHidden).map((entry) => ({ ...entryToItem(entry), origin: getParentPath(entry.path) ?? '' }))
@@ -107,6 +112,9 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({
   const clipboard = useFileClipboardStore((store) => store.clipboard);
   const undoKind = useUndoStore((store) => store.entries[store.entries.length - 1]?.kind ?? null);
 
+  const lanStatus = useLanStatus();
+  const printers = usePrintersStore((store) => store.settings);
+
   const [dialog, setDialog] = useState<DialogState | null>(null);
   const [message, setMessage] = useState<MessageState | null>(null);
   const [contextMenu, setContextMenu] = useState<ContextMenuState | null>(null);
@@ -115,8 +123,8 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({
   const { groups, items } = useMemo<{ groups: ExplorerGroup[] | null; items: ExplorerItem[] }>(() => {
     // Dépendances de réactivité : `readItems` lit le store lui-même, et les
     // libellés suivent la langue et les options des dossiers.
-    void [root, trash, i18n.language];
-    const all = readItems(location, options.showHidden);
+    void [root, trash, printers, i18n.language];
+    const all = readItems(location, options.showHidden, lanStatus);
 
     if (location.kind === 'computer') {
       const computerGroups = [
@@ -130,7 +138,7 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({
     if (!state.showGroups) return { groups: null, items: sorted };
     const grouped = groupItems(sorted, sortKey);
     return { groups: grouped, items: grouped.flatMap((group) => group.items) };
-  }, [location, root, trash, options, sortKey, sortDir, state.showGroups, t, i18n.language]);
+  }, [location, root, trash, printers, lanStatus, options, sortKey, sortDir, state.showGroups, t, i18n.language]);
 
   const currentFolderPath = location.kind === 'folder' ? location.path : null;
   const selectedItems = useMemo(() => items.filter((item) => selection.includes(item.key)), [items, selection]);
