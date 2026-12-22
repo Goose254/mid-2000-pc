@@ -3,8 +3,8 @@
 .character {
   align-self: flex-start;
   flex-shrink: 0;
-  width: 118px;
-  margin: 12px 0 0 6px;
+  width: 61px;
+  margin: 11px 0 8px 47px;
   padding: 0;
   border: 0;
   background: none;
@@ -26,41 +26,64 @@
 }
 
 .whole {
-  transform-origin: 66px 112px;
+  transform-origin: 56px 134px;
 }
 
 .head {
-  transform-origin: 50px 62px;
+  transform-origin: 48px 52px;
   animation: breathe 2.4s ease-in-out infinite alternate;
 }
 
 .tail {
-  transform-origin: 92px 92px;
+  transform-origin: 92px 112px;
   animation: wag 0.9s ease-in-out infinite alternate;
 }
 
 .ear {
-  transform-origin: 66px 16px;
+  transform-origin: 66px 9px;
 }
 
 .farEar {
-  transform-origin: 26px 18px;
+  transform-origin: 24px 8px;
 }
 
 .eyes {
-  transform-origin: 43px 30px;
+  transform-origin: 41px 18px;
   animation: blink 4.6s linear infinite;
 }
 
 .tongue {
-  transform-origin: 41px 55px;
+  transform-origin: 38px 43px;
   animation: pant 0.42s ease-in-out infinite alternate;
 }
 
+.tongue,
 .lids,
 .dust,
 .snore {
   opacity: 0;
+}
+
+// L'enchanteur a ses propres attaches.
+[data-character='wizard'] {
+  width: 84px;
+  margin-left: 34px;
+
+  .whole {
+    transform-origin: 66px 112px;
+  }
+
+  .head {
+    transform-origin: 64px 62px;
+  }
+
+  .tail {
+    transform-origin: 88px 74px;
+  }
+
+  .eyes {
+    transform-origin: 64px 42px;
+  }
 }
 
 // --- Il cherche : truffe au ras du sol --------------------------------------------------
@@ -108,6 +131,11 @@
   .farEar {
     animation: flap 0.26s ease-in-out 4 alternate;
   }
+}
+
+.found .tongue,
+.jump .tongue {
+  opacity: 1;
 }
 
 .found .whole {
@@ -160,7 +188,7 @@
   }
 
   to {
-    transform: rotate(15deg);
+    transform: rotate(-24deg);
   }
 }
 

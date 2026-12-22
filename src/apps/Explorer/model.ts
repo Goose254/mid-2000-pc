@@ -80,8 +80,8 @@ import Cd48 from '@/assets/windows-icons/shell32.dll_14_12-6.png';
 import Desktop48 from '@/assets/windows-icons/desk.cpl_14_40-6.png';
 import Recycle32 from '@/assets/windows-icons/shell32.dll_14_254-7.png';
 import ControlPanel32 from '@/assets/windows-icons/shell32.dll_14_137-8.png';
-import Search32 from '@/assets/windows-icons/shell32.dll_14_23-10.png';
 import NetworkPlaces from '@/assets/windows-icons/shell32.dll_14_47-8.png';
+import SearchResults from '@/assets/icons/search-results.svg';
 import SharedFolder48 from '@/assets/windows-icons/shell32.dll_14_267-6.png';
 import FileText16 from '@/assets/windows-icons/file-text-16.png';
 import FileText32 from '@/assets/windows-icons/file-text-32.png';
@@ -125,7 +125,7 @@ export const LOCALDISK_ICONS = uniform(LocalDisk48);
 export const FLOPPY_ICONS = uniform(Floppy48);
 export const CD_ICONS = uniform(Cd48);
 export const RECYCLE_ICONS = uniform(Recycle32);
-export const SEARCH_ICONS = uniform(Search32);
+const SEARCH_RESULTS_ICONS = uniform(SearchResults);
 export const CONTROL_PANEL_ICONS = uniform(ControlPanel32);
 
 // Icônes uniques (16px) pour le volet des tâches / l'arborescence / les dialogues.
@@ -414,7 +414,7 @@ export const locationIconSet = (loc: Location): IconSet => {
     case 'control':
       return CONTROL_PANEL_ICONS;
     case 'search':
-      return SEARCH_ICONS;
+      return SEARCH_RESULTS_ICONS;
     case 'system': {
       const icon = SYSTEM_ICONS[loc.place];
       return { 16: icon, 24: icon, 32: icon, 48: icon };

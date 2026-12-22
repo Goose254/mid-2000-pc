@@ -284,43 +284,16 @@
    -------------------------------------------------------------------------- */
 .treePane {
   background: #ffffff;
-  border-right: 1px solid #8ea5d6;
+  border-right: 4px solid #ece9d8;
   padding: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 
-.treeHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 22px;
-  padding: 0 6px;
-  background: linear-gradient(180deg, #f7f6f0 0%, #e6e3d5 100%);
-  border-bottom: 1px solid #aca899;
-  font-weight: bold;
-  color: #333;
-  flex-shrink: 0;
-}
-
 .treeBody {
   flex: 1 1 auto;
   min-height: 0;
-}
-
-.treeClose {
-  padding: 0 3px;
-  border: 1px solid transparent;
-  background: none;
-  font-family: var(--font-smooth);
-  font-size: 14px;
-  line-height: 14px;
-
-  &:hover {
-    border-color: #aca899;
-    background: #fff;
-  }
 }
 
 /* --------------------------------------------------------------------------

@@ -419,8 +419,8 @@
         "question": "What do you want to search for?",
         "also": "You may also want to...",
         "choice": {
-            "media": "Pictures or music",
-            "documents": "Documents (text, Web page, etc.)",
+            "media": "Pictures, music, or video",
+            "documents": "Documents (word processing, spreadsheet, etc.)",
             "all": "All files and folders",
             "computers": "Computers or people",
             "help": "Information in Help and Support Center",
@@ -428,7 +428,9 @@
             "done": "Yes, finished searching",
             "refine": "No, refine this search",
             "restart": "Start a new search",
-            "preferences": "Change preferences"
+            "preferences": "Change preferences",
+            "hideCharacter": "Turn off animated character",
+            "showCharacter": "Turn on animated character"
         },
         "form": {
             "media": "Search for all pictures and music, or a specific name.",
@@ -462,7 +464,8 @@
             "dog": "The dog",
             "wizard": "The wizard",
             "none": "No one: no animated character"
-        }
+        },
+        "hint": "To start your search, follow the instructions in the left pane."
     },
     "system": {
         "network": {

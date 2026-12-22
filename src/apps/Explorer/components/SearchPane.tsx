@@ -11,9 +11,15 @@ import { isInstalled } from '@/common/stores/componentsStore';
 import { SearchCharacterId, useSearchStore } from '@/common/stores/searchStore';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
+import { PaneHeader } from '@/components/atoms/PaneHeader/PaneHeader';
 import { Input } from '@/components/atoms/Input/Input';
 import { Radio } from '@/components/atoms/Radio/Radio';
 import { Select } from '@/components/atoms/Select/Select';
+import GoIcon from '@/assets/icons/address-go.svg';
+import PreferencesIcon from '@/assets/icons/task-checklist.svg';
+import CharacterIcon from '@/assets/icons/task-network.svg';
+import InternetSearchIcon from '@/assets/icons/task-web-search.svg';
+import HelpIcon from '@/assets/windows-icons/shell32.dll_14_263-10.png';
 import { SearchQuery } from '../locations';
 import { folderDisplayName, SPECIAL_PATHS } from '../model';
 import { useExplorer } from '../useExplorer';
@@ -28,10 +34,11 @@ const AGES: SearchQuery['modified'][] = ['any', 'week', 'month', 'year'];
 /** Le temps que le chien fasse son travail. */
 const SEARCH_MS = 1800;
 
-const Choice: React.FC<{ label: string; onClick: () => void; disabled?: boolean }> = ({ label, onClick, disabled }) => (
+const Choice: React.FC<{ label: string; onClick: () => void; disabled?: boolean; icon?: string }> = ({ label, onClick, disabled, icon = GoIcon }) => (
   <li>
     <button type="button" className={styles.choice} disabled={disabled} onClick={onClick}>
-      {label}
+      <img src={icon} alt="" />
+      <span>{label}</span>
     </button>
   </li>
 );
@@ -108,14 +115,9 @@ export const SearchPane: React.FC = () => {
 
   return (
     <aside className={styles.pane} aria-label={t('title')}>
-      <header>
-        <span>{t('title')}</span>
-        <button type="button" aria-label={t('close')} title={t('close')} onClick={close}>
-          ×
-        </button>
-      </header>
+      <PaneHeader title={t('title')} closeLabel={t('close')} onClose={close} />
       <div className={styles.body}>
-        <div className={styles.bubble}>
+        <div className={`${styles.bubble} ${character ? styles.speaks : ''}`}>
           {isSearching && (
             <>
               <h3>{t('searching')}</h3>
@@ -134,12 +136,13 @@ export const SearchPane: React.FC = () => {
                 <Choice label={t('choice.documents')} onClick={() => goTo('documents')} />
                 <Choice label={t('choice.all')} onClick={() => goTo('all')} />
                 <Choice label={t('choice.computers')} disabled onClick={() => undefined} />
-                <Choice label={t('choice.help')} onClick={() => openHelp()} />
+                <Choice label={t('choice.help')} icon={HelpIcon} onClick={() => openHelp()} />
               </ul>
               <p>{t('also')}</p>
               <ul>
                 <Choice
                   label={t('choice.internet')}
+                  icon={InternetSearchIcon}
                   disabled={!isInstalled('iexplore.exe')}
                   onClick={() =>
                     void useAppsStore
@@ -147,7 +150,12 @@ export const SearchPane: React.FC = () => {
                       .launchApp('iexplore.exe', { url: `${HOME_URL}recherche?q=` } satisfies InternetExplorerLaunchArgs)
                   }
                 />
-                <Choice label={t('choice.preferences')} onClick={() => goTo('preferences')} />
+                <Choice label={t('choice.preferences')} icon={PreferencesIcon} onClick={() => goTo('preferences')} />
+                <Choice
+                  label={t(character ? 'choice.hideCharacter' : 'choice.showCharacter')}
+                  icon={CharacterIcon}
+                  onClick={() => change({ character: character ? null : 'dog' })}
+                />
               </ul>
             </>
           )}

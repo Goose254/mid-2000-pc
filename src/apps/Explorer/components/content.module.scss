@@ -433,6 +433,15 @@ td.colSize {
 /* --------------------------------------------------------------------------
    Sélection au lasso
    -------------------------------------------------------------------------- */
+.searchHint {
+  margin: 2px 4px;
+  line-height: 13px;
+}
+
+.searchWatermark {
+  background: #fff url('../../../assets/icons/search-watermark.svg') right 4px bottom 2px / 146px no-repeat;
+}
+
 .marquee {
   position: absolute;
   border: 1px solid #3b6ea5;

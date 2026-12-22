@@ -533,9 +533,10 @@ export const ContentView: React.FC = () => {
   };
 
   const { location } = state;
+  const isAwaitingSearch = location.kind === 'search' && !location.query;
   return (
     <OverlayScrollbarsComponent
-      className={`overlayscrollbars-react ${styles.contentScroll}`}
+      className={`overlayscrollbars-react ${styles.contentScroll} ${isAwaitingSearch ? styles.searchWatermark : ''}`}
       options={{ scrollbars: { autoHide: 'never', clickScroll: true } }}
       defer
     >
@@ -560,6 +561,7 @@ export const ContentView: React.FC = () => {
             <Items />
           </KeyboardFocus.Provider>
         )}
+        {isAwaitingSearch && <p className={styles.searchHint}>{t('search.hint')}</p>}
         {marquee && <div className={styles.marquee} style={marquee} />}
       </div>
     </OverlayScrollbarsComponent>

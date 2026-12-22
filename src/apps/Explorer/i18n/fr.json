@@ -419,8 +419,8 @@
         "question": "Que voulez-vous rechercher ?",
         "also": "Vous pouvez aussi...",
         "choice": {
-            "media": "Des images ou de la musique",
-            "documents": "Des documents (texte, page Web, etc.)",
+            "media": "Images, musique ou vidéo",
+            "documents": "Documents (traitement de texte, tableur, etc.)",
             "all": "Tous les fichiers et tous les dossiers",
             "computers": "Des ordinateurs ou des personnes",
             "help": "Des informations dans le Centre d'aide et de support",
@@ -428,7 +428,9 @@
             "done": "Oui, terminer la recherche",
             "refine": "Non, affiner cette recherche",
             "restart": "Commencer une nouvelle recherche",
-            "preferences": "Modifier les préférences"
+            "preferences": "Modifier les préférences",
+            "hideCharacter": "Désactiver le personnage animé",
+            "showCharacter": "Afficher un personnage animé"
         },
         "form": {
             "media": "Recherchez toutes les images et la musique, ou un nom précis.",
@@ -462,7 +464,8 @@
             "dog": "Le chien",
             "wizard": "L'enchanteur",
             "none": "Personne : pas de personnage animé"
-        }
+        },
+        "hint": "Pour commencer votre recherche, suivez les instructions dans le volet gauche."
     },
     "system": {
         "network": {
