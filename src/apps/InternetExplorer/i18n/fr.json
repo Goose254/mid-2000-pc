@@ -116,5 +116,48 @@
         "historyHint_one": "L'historique contient un lien vers {{count}} page visitée.",
         "historyHint_other": "L'historique contient des liens vers {{count}} pages visitées.",
         "clearHistory": "Effacer l'historique"
+    },
+    "update": {
+        "kb": "Ko",
+        "mb": "Mo",
+        "sizeLine": "Taille du téléchargement : {{size}}, moins de 1 minute",
+        "none": "Aucune mise à jour prioritaire",
+        "noneExpress": "Votre ordinateur est à jour. Pour voir les mises à jour facultatives, revenez à l'accueil et choisissez « Personnalisée ».",
+        "noneCustom": "Votre ordinateur est à jour : il n'y a plus rien à installer.",
+        "home": "Retour à l'accueil",
+        "install": "Installer les mises à jour",
+        "total_one": "{{count}} mise à jour trouvée ({{size}} prioritaires)",
+        "total_other": "{{count}} mises à jour trouvées ({{size}} prioritaires)",
+        "kind": {
+            "critical": "Mises à jour prioritaires",
+            "optional": "Logiciels, facultatif",
+            "hardware": "Matériel, facultatif"
+        },
+        "nothing": "Aucune mise à jour sélectionnée",
+        "installing": "Téléchargement et installation en cours...",
+        "done": "Installation terminée",
+        "doneText_one": "La mise à jour a été installée correctement.",
+        "doneText_other": "Les {{count}} mises à jour ont été installées correctement.",
+        "seeHistory": "Consulter l'historique des mises à jour",
+        "noHistory": "Aucune mise à jour installée sur cet ordinateur.",
+        "success": "Réussite",
+        "name": {
+            "KB835935": "Windows XP Service Pack 2 (KB835935)",
+            "KB823980": "Mise à jour de sécurité pour Windows XP (KB823980)",
+            "KB828741": "Mise à jour de sécurité pour Windows XP (KB828741)",
+            "KB890830": "Outil de suppression de logiciels malveillants (KB890830)",
+            "KB811113": "Ensemble de correctifs recommandés pour Windows XP (KB811113)",
+            "KB904942": "Mise à jour pour Windows XP (KB904942)",
+            "nForce": "NVIDIA nForce - Contrôleur réseau"
+        },
+        "about": {
+            "KB835935": "Un Centre de sécurité, un pare-feu activé par défaut et un bloqueur de fenêtres publicitaires. Prévoyez un café.",
+            "KB823980": "Un problème de sécurité pourrait permettre à un attaquant de redémarrer votre ordinateur en 60 secondes.",
+            "KB828741": "Corrige plusieurs failles des services RPC/DCOM.",
+            "KB890830": "Recherche les logiciels malveillants les plus répandus et aide à les supprimer.",
+            "KB811113": "Regroupe des correctifs publiés depuis la sortie de Windows XP.",
+            "KB904942": "Améliore le basculement entre utilisateurs quand le son est en cours de lecture.",
+            "nForce": "Pilote réseau publié par NVIDIA."
+        }
     }
 }

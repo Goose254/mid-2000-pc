@@ -3,12 +3,14 @@
     "pane": {
         "remove": "Modifier ou supprimer des programmes",
         "add": "Ajouter de nouveaux programmes",
-        "components": "Ajouter ou supprimer des composants Windows"
+        "components": "Ajouter ou supprimer des composants Windows",
+        "defaults": "Configurer les programmes par défaut"
     },
     "title": {
         "remove": "Programmes actuellement installés :",
         "add": "Ajouter des programmes à partir du CD de Windows :",
-        "components": "Composants de Windows :"
+        "components": "Composants de Windows :",
+        "defaults": "Choisissez une configuration :"
     },
     "sortBy": "Trier par :",
     "name": "Nom",
@@ -26,5 +28,23 @@
         "add": "Tous les programmes sont déjà installés."
     },
     "confirmRemove": "Voulez-vous vraiment supprimer {{name}} de votre ordinateur ?",
-    "running": "{{name}} est en cours d'exécution. Fermez le programme et recommencez."
+    "running": "{{name}} est en cours d'exécution. Fermez le programme et recommencez.",
+    "showUpdates": "Afficher les mises à jour",
+    "installedOn": "Installé le",
+    "defaults": {
+        "intro": "Une configuration de programmes spécifie les programmes par défaut pour certaines activités, comme la navigation sur le Web et l'envoi de courrier, et ceux qui sont accessibles depuis le menu Démarrer et le Bureau.",
+        "microsoft": "Microsoft Windows",
+        "microsoftText": "Active tous les programmes Microsoft inclus dans Windows et en fait les programmes par défaut.",
+        "other": "Non-Microsoft",
+        "otherText": "Supprime l'accès aux programmes Microsoft ci-dessous. Aucun autre navigateur ni client de messagerie n'est installé sur cet ordinateur.",
+        "custom": "Personnalisée",
+        "customText": "Choisissez les programmes auxquels vous voulez avoir accès.",
+        "access": "Activer l'accès à ce programme",
+        "use": {
+            "iexplore": "Choisissez un navigateur Web par défaut :",
+            "msimn": "Choisissez un programme de messagerie électronique par défaut :",
+            "wmplayer": "Choisissez un lecteur multimédia par défaut :",
+            "msmsgs": "Choisissez un programme de messagerie instantanée par défaut :"
+        }
+    }
 }

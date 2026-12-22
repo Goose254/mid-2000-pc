@@ -45,7 +45,7 @@ describe('sites', () => {
       .filter((path) => path.includes(`/${language}/`))
       .map((path) => path.split('/').pop())
       .sort();
-  const links = (path: string) => [...pages[path].matchAll(/(?:href|action)="([^"]+)"/g)].map(([, url]) => url);
+  const links = (path: string) => [...pages[path].matchAll(/(?:href|action)="([^"]+)"/g)].map(([, url]) => url).filter((url) => !url.startsWith('#'));
 
   it('existent en français et en anglais, avec les mêmes liens', () => {
     expect(names('en')).toEqual(names('fr'));

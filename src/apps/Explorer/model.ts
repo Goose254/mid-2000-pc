@@ -364,6 +364,7 @@ const SPECIAL_NAMES: Record<string, string> = {
   [SPECIAL_PATHS.myMusic]: 'myMusic',
   [SPECIAL_PATHS.desktop]: 'desktop',
   [SPECIAL_PATHS.favoris]: 'favorites',
+  [SPECIAL_PATHS.startup]: 'startup',
   [SPECIAL_PATHS.sharedDocuments]: 'sharedDocuments',
 };
 

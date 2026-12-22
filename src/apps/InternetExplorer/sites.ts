@@ -8,6 +8,7 @@ import { useUsersStore } from '@/common/stores/usersStore';
 import { readStored, writeStored } from '@/common/utils/storage';
 import { systemDate, systemNow } from '@/common/utils/systemClock';
 import { BLANK_URL, pathOfUrl } from './address';
+import { updateHtml } from './windowsUpdate';
 
 const sources = import.meta.glob<string>('./pages/*/*.html', { query: '?raw', import: 'default' });
 
@@ -21,6 +22,12 @@ const PAGES: Record<string, string> = {
   'www.bidouille.pc/sujet/2': 'topic-blue',
   'www.telecharge.pc/': 'downloads',
   'www.astuces-xp.pc/': 'tips',
+  'www.windowsupdate.pc/': 'update-home',
+  'www.windowsupdate.pc/analyse': 'update-scan',
+  'www.windowsupdate.pc/installer': 'update-install',
+  'www.windowsupdate.pc/historique': 'update-history',
+  'www.catalogue-windows.pc/': 'catalog',
+  'www.msn.pc/': 'msn',
 };
 
 export interface DownloadFile {
@@ -87,7 +94,7 @@ export const searchPages = async (query: string): Promise<{ url: string; title: 
   if (words.length === 0) return [];
   const pages = await Promise.all(
     Object.entries(PAGES)
-      .filter(([, name]) => name !== 'search')
+      .filter(([, name]) => !['search', 'update-scan', 'update-install'].includes(name))
       .map(async ([address, name]) => ({ url: `http://${address}`, html: await load(name) }))
   );
   return pages
@@ -137,6 +144,7 @@ const fill = async (name: string, html: string, parameters: URLSearchParams): Pr
     results: name === 'search' ? await resultsHtml(query) : '',
     guestbook: name === 'kevin' ? guestbookHtml() : '',
     visits: html.includes('{{visits}}') ? countVisit(name) : '',
+    update: updateHtml(name, parameters),
     user: escapeHtml(users.find(({ id }) => id === currentUserId)?.name ?? ''),
     computer: escapeHtml(useComputerStore.getState().name),
     date: new Intl.DateTimeFormat(i18n.language, { dateStyle: 'full' }).format(date),

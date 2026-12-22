@@ -62,6 +62,8 @@ import AddressBookIcon32 from '@/assets/program-icons/wab.exe_14_IDI_ICON_ABOOK-
 import AddressBookIcon16 from '@/assets/program-icons/wab.exe_14_IDI_ICON_ABOOK-7.png';
 import type { MailLaunchArgs } from './Mail/main';
 import MessengerIcon from '@/assets/icons/messenger.svg';
+import ActivationIcon16 from '@/assets/windows-icons/migpwd.exe_14_103-6.png';
+import TourIcon32 from '@/assets/windows-icons/tourstrt.exe_14_100-7.png';
 import PaintIcon from '@/assets/icons/paint.svg';
 import type { PictureViewerLaunchArgs } from './PictureViewer/main';
 import type { CommandPromptLaunchArgs } from './CommandPrompt/main';
@@ -457,7 +459,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     nameKey: 'apps.addRemove',
     icons: sameIcon(AddRemoveIcon),
     multiInstance: false,
-    defaultWindowSize: { width: 620, height: 440 },
+    defaultWindowSize: { width: 680, height: 500 },
     load: () => import('./AddRemovePrograms/main').then((module) => module.AddRemoveApp),
   }),
   defineApp({
@@ -693,6 +695,25 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     multiInstance: false,
     defaultWindowSize: { width: 250, height: 430 },
     load: () => import('./Messenger/main').then((module) => module.MessengerApp),
+  }),
+  defineApp({
+    id: 'msoobe.exe',
+    executables: ['msoobe.exe'],
+    nameKey: 'apps.activation',
+    icons: sameIcon(ActivationIcon16),
+    multiInstance: false,
+    defaultWindowSize: { width: 500, height: 360 },
+    load: () => import('./Welcome/main').then((module) => module.ActivationApp),
+  }),
+  defineApp({
+    id: 'tourstart.exe',
+    executables: ['tourstart.exe'],
+    programFolder: 'accessories',
+    nameKey: 'apps.tour',
+    icons: sameIcon(TourIcon32),
+    multiInstance: false,
+    defaultWindowSize: { width: 700, height: 480 },
+    load: () => import('./Welcome/main').then((module) => module.TourApp),
   }),
   defineApp({
     id: 'sol.exe',

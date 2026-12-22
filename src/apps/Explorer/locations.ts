@@ -44,6 +44,7 @@ export const SPECIAL_PATHS = {
   myMusic: 'C:\\Mes documents\\Ma musique',
   desktop: 'C:\\Documents and Settings\\Utilisateur\\Bureau',
   favoris: 'C:\\Documents and Settings\\Utilisateur\\Favoris',
+  startup: 'C:\\Documents and Settings\\Utilisateur\\Menu Démarrer\\Programmes\\Démarrage',
   sharedDocuments: 'C:\\Documents and Settings\\All Users',
 } as const;
 

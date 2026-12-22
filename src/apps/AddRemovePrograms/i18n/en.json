@@ -3,12 +3,14 @@
     "pane": {
         "remove": "Change or Remove Programs",
         "add": "Add New Programs",
-        "components": "Add/Remove Windows Components"
+        "components": "Add/Remove Windows Components",
+        "defaults": "Set Program Access and Defaults"
     },
     "title": {
         "remove": "Currently installed programs:",
         "add": "Add programs from the Windows CD:",
-        "components": "Windows components:"
+        "components": "Windows components:",
+        "defaults": "Choose a configuration:"
     },
     "sortBy": "Sort by:",
     "name": "Name",
@@ -26,5 +28,23 @@
         "add": "All programs are already installed."
     },
     "confirmRemove": "Are you sure you want to remove {{name}} from your computer?",
-    "running": "{{name}} is running. Close the program and try again."
+    "running": "{{name}} is running. Close the program and try again.",
+    "showUpdates": "Show updates",
+    "installedOn": "Installed On",
+    "defaults": {
+        "intro": "A program configuration specifies default programs for certain activities, such as Web browsing and sending e-mail, and which programs are accessible from the Start menu and the desktop.",
+        "microsoft": "Microsoft Windows",
+        "microsoftText": "Enables all the Microsoft programs included with Windows and makes them the defaults.",
+        "other": "Non-Microsoft",
+        "otherText": "Removes access to the Microsoft programs below. No other Web browser or e-mail program is installed on this computer.",
+        "custom": "Custom",
+        "customText": "Choose which programs you want to have access to.",
+        "access": "Enable access to this program",
+        "use": {
+            "iexplore": "Choose a default Web browser:",
+            "msimn": "Choose a default e-mail program:",
+            "wmplayer": "Choose a default media player:",
+            "msmsgs": "Choose a default instant messaging program:"
+        }
+    }
 }

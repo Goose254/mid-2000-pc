@@ -1,0 +1,64 @@
+{
+    "activation": {
+        "title": "Activate Windows",
+        "product": "Windows Product Activation",
+        "activated": "Windows is already activated.",
+        "exit": "Click OK to exit."
+    },
+    "tour": {
+        "topics": "Tour topics",
+        "title": "Welcome to the Windows XP tour",
+        "intro": "Five topics, a few minutes: discover the desktop, music, the Internet, security and games. Pick a topic or let the tour guide you.",
+        "exit": "Exit",
+        "back": "Back",
+        "next": "Next",
+        "start": "Start",
+        "finish": "Finish",
+        "position": "{{index}} of {{count}}",
+        "basics": {
+            "tab": "Windows XP Basics",
+            "title": "Find your way around",
+            "one": "The Start button leads to all your programs, documents and settings.",
+            "two": "Double-click a desktop icon to open it; drag it to tidy it up.",
+            "three": "Each open window has a button on the taskbar. Right-click the bar to tile them.",
+            "four": "Deleted files go to the Recycle Bin: nothing is lost until you empty it.",
+            "try": "Open My Computer"
+        },
+        "media": {
+            "tab": "Digital Media",
+            "title": "The world of digital media",
+            "one": "Listen to your music in Windows Media Player and watch the visualizations.",
+            "two": "Play your photos as a slide show from the My Pictures folder.",
+            "three": "Draw in Paint, then turn your work of art into the desktop background.",
+            "four": "Record your voice with Sound Recorder and add an echo.",
+            "try": "Open Windows Media Player"
+        },
+        "internet": {
+            "tab": "The Connected Home",
+            "title": "Stay in touch",
+            "one": "Browse the Web with Internet Explorer 6 and keep your favorite sites.",
+            "two": "Write to your friends with Outlook Express: they reply.",
+            "three": "Chat live in Windows Messenger, emoticons included.",
+            "four": "Click the computers next to the clock to see the status of your connection.",
+            "try": "Open Internet Explorer"
+        },
+        "safety": {
+            "tab": "Safe and Easy",
+            "title": "Safe and easy",
+            "one": "The Security Center watches the firewall, the updates and the antivirus.",
+            "two": "Windows Update keeps your computer up to date in a few clicks.",
+            "three": "Everyone gets an account, a picture and a password.",
+            "four": "Control Panel takes care of everything else, category by category.",
+            "try": "Open Control Panel"
+        },
+        "games": {
+            "tab": "Games",
+            "title": "And finally, take a break",
+            "one": "Spider Solitaire, Solitaire and FreeCell for the patient.",
+            "two": "Minesweeper for the logical, Hearts for the cunning.",
+            "three": "Reversi and Checkers against the computer.",
+            "four": "Alt+Tab remains the best defense when someone walks in.",
+            "try": "Play Spider Solitaire"
+        }
+    }
+}

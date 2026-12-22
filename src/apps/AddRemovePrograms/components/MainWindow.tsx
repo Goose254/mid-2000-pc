@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './addRemove.module.scss';
 
@@ -7,15 +7,21 @@ import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { useComponentsStore } from '@/common/stores/componentsStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { getAppIdFromPid } from '@/common/utils/windowId';
+import { useUpdatesStore } from '@/common/stores/updatesStore';
+import { updateRow } from '@/apps/InternetExplorer/windowsUpdate';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { Select } from '@/components/atoms/Select/Select';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
+import UpdateIcon from '@/assets/windows-icons/shell32.dll_14_47-8.png';
 import RemoveIcon from '@/assets/windows-icons/appwiz.cpl_14_1503.png';
+import DefaultsIcon from '@/assets/windows-icons/moricons.dll_14_114-10.png';
 import AddIcon from '@/assets/icons/program.svg';
 import ComponentsIcon from '@/assets/icons/system-file.svg';
+import { ACCESS_APPS } from '../accessApps';
+import { Defaults } from './Defaults';
 
-type Pane = 'remove' | 'add' | 'components';
+type Pane = 'remove' | 'add' | 'components' | 'defaults';
 
 export interface AddRemoveLaunchArgs {
   pane: Pane;
@@ -25,9 +31,12 @@ const PANES: { id: Pane; icon: string }[] = [
   { id: 'remove', icon: RemoveIcon },
   { id: 'add', icon: AddIcon },
   { id: 'components', icon: ComponentsIcon },
+  { id: 'defaults', icon: DefaultsIcon },
 ];
 
 const REMOVABLE = APP_REGISTRY.filter((app) => app.installedSize !== undefined);
+/** Programmes de Windows que l'on peut masquer : « 0,00 Mo », comme sous Windows XP. */
+const COMPONENTS = [...REMOVABLE, ...APP_REGISTRY.filter((app) => ACCESS_APPS.includes(app.id))];
 
 /** « Ajouter ou supprimer des programmes » : retire et remet les accessoires et les jeux. */
 export const AddRemoveMainWindow: React.FC<SingleWindowProps<AddRemoveLaunchArgs>> = ({ windowId, args }) => {
@@ -35,6 +44,10 @@ export const AddRemoveMainWindow: React.FC<SingleWindowProps<AddRemoveLaunchArgs
   const { t: tCommon } = useTranslation();
   const { removed, setRemoved } = useComponentsStore();
   const [pane, setPane] = useState<Pane>(args?.pane ?? 'remove');
+  // Relancé par « Configurer les programmes par défaut » alors qu'il est déjà ouvert.
+  useEffect(() => {
+    if (args) setPane(args.pane);
+  }, [args]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [sortKey, setSortKey] = useState<'name' | 'size'>('name');
   const [draft, setDraft] = useState(removed);
@@ -46,6 +59,9 @@ export const AddRemoveMainWindow: React.FC<SingleWindowProps<AddRemoveLaunchArgs
   const sorted = [...REMOVABLE].sort((a, b) =>
     sortKey === 'size' ? (b.installedSize ?? 0) - (a.installedSize ?? 0) : getAppName(a).localeCompare(getAppName(b))
   );
+  const components = [...COMPONENTS].sort((a, b) => getAppName(a).localeCompare(getAppName(b)));
+  const updates = useUpdatesStore((state) => state.settings.installed);
+  const [showsUpdates, setShowsUpdates] = useState(false);
   const listed = sorted.filter((app) => removed.includes(app.id) === (pane === 'add'));
 
   const isRunning = (app: AppDefinition) =>
@@ -53,15 +69,18 @@ export const AddRemoveMainWindow: React.FC<SingleWindowProps<AddRemoveLaunchArgs
 
   const update = (ids: string[]) => {
     // Un programme ouvert ne peut pas être retiré.
-    const running = REMOVABLE.find((app) => ids.includes(app.id) && !removed.includes(app.id) && isRunning(app));
+    const running = COMPONENTS.find((app) => ids.includes(app.id) && !removed.includes(app.id) && isRunning(app));
     if (running) {
       setRunningApp(running);
-      return;
+      return false;
     }
     setRemoved(ids);
     setDraft(ids);
     setSelectedId(null);
+    return true;
   };
+
+  const close = () => useWindowsStore.getState().closeWindow(windowId);
 
   const showPane = (id: Pane) => {
     setPane(id);
@@ -83,7 +102,8 @@ export const AddRemoveMainWindow: React.FC<SingleWindowProps<AddRemoveLaunchArgs
       <div className={styles.main}>
         <div className={styles.header}>
           <span>{t(`title.${pane}`)}</span>
-          {pane !== 'components' && (
+          {pane === 'remove' && <Checkbox label={t('showUpdates')} checked={showsUpdates} onChange={({ target }) => setShowsUpdates(target.checked)} />}
+          {(pane === 'remove' || pane === 'add') && (
             <label>
               {t('sortBy')}
               <Select value={sortKey} onChange={(event) => setSortKey(event.target.value as 'name' | 'size')}>
@@ -94,9 +114,10 @@ export const AddRemoveMainWindow: React.FC<SingleWindowProps<AddRemoveLaunchArgs
           )}
         </div>
 
-        <div className={styles.list}>
+        {pane === 'defaults' && <Defaults removed={removed} onApply={update} onClose={close} />}
+        <div className={styles.list} hidden={pane === 'defaults'}>
           {pane === 'components'
-            ? sorted.map((app) => (
+            ? components.map((app) => (
                 <div key={app.id} className={styles.component}>
                   <Checkbox
                     label={
@@ -144,10 +165,23 @@ export const AddRemoveMainWindow: React.FC<SingleWindowProps<AddRemoveLaunchArgs
                   </div>
                 );
               })}
-          {pane !== 'components' && listed.length === 0 && <div className={styles.empty}>{t(`empty.${pane}`)}</div>}
+          {pane === 'remove' &&
+            showsUpdates &&
+            updates.map(updateRow).map(({ name, date }) => (
+              <div key={name} className={styles.program}>
+                <span className={styles.programName}>
+                  <img src={UpdateIcon} alt="" />
+                  {name}
+                </span>
+                <span>
+                  {t('installedOn')} {date}
+                </span>
+              </div>
+            ))}
+          {(pane === 'remove' || pane === 'add') && listed.length === 0 && <div className={styles.empty}>{t(`empty.${pane}`)}</div>}
         </div>
 
-        <div className={styles.buttons}>
+        <div className={styles.buttons} hidden={pane === 'defaults'}>
           {pane === 'components' && (
             <Button
               disabled={draft.length === removed.length && draft.every((id) => removed.includes(id))}
@@ -156,7 +190,7 @@ export const AddRemoveMainWindow: React.FC<SingleWindowProps<AddRemoveLaunchArgs
               {tCommon('dialog.apply')}
             </Button>
           )}
-          <Button onClick={() => useWindowsStore.getState().closeWindow(windowId)}>{t('close')}</Button>
+          <Button onClick={close}>{t('close')}</Button>
         </div>
       </div>
 

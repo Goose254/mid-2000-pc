@@ -1,6 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
+import { openPath } from '@/apps/openPath';
+import { useFsStore } from '@/common/fs';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useBalloonStore } from '@/common/stores/balloonStore';
 import { useLanStatus, useNetworkStore } from '@/common/stores/networkStore';
@@ -10,6 +13,7 @@ import { readStored, writeStored } from '@/common/utils/storage';
 const TOUR_KEY = 'mid-2000-pc-tour-v1';
 /** Attente après l'ouverture de la session. */
 const TOUR_MS = 12_000;
+const STARTUP_MS = 1_500;
 const SECURITY_MS = 25_000;
 
 /** Ce que Windows signale de lui-même : la visite guidée, la sécurité, le réseau. */
@@ -35,6 +39,25 @@ export const SessionAlerts: React.FC = () => {
     return () => {
       window.clearTimeout(tour);
       window.clearTimeout(security);
+    };
+  }, []);
+
+  // Dossier « Démarrage » ; Maj enfoncée pendant l'ouverture de la session l'ignore.
+  useEffect(() => {
+    let isSkipped = false;
+    const watch = ({ key }: KeyboardEvent) => {
+      isSkipped ||= key === 'Shift';
+    };
+    window.addEventListener('keydown', watch);
+    const timer = window.setTimeout(() => {
+      window.removeEventListener('keydown', watch);
+      const fs = useFsStore.getState();
+      if (isSkipped || !fs.exists(SPECIAL_PATHS.startup)) return;
+      fs.readDir(SPECIAL_PATHS.startup).forEach(({ path }) => openPath(path));
+    }, STARTUP_MS);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('keydown', watch);
     };
   }, []);
 

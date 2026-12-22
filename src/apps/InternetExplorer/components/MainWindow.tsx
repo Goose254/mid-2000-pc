@@ -16,6 +16,7 @@ import ForwardIcon from '@/assets/explorer-icons/forward.png';
 import SearchIcon from '@/assets/explorer-icons/search.png';
 import IEIcon from '@/assets/program-icons/IEXPLORE.EXE_14_32528-6.png';
 import WindowsFlag from '@/assets/explorer-toolbar-windows-icon.png';
+import { WEB_SITES } from '@/common/constants/webSites';
 import { useFsStore } from '@/common/fs';
 import { useFocusWhenActive } from '@/common/utils/useFocusWhenActive';
 import { useAppsStore } from '@/common/stores/appsStore';
@@ -216,7 +217,7 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
         </WindowToolbarMenuButton>
         <WindowToolbarMenuButton label={t('menu.tools')}>
           <FloatingMenu>
-            <MenuItem label="Windows Update" disabled />
+            <MenuItem label="Windows Update" onClick={() => navigate(WEB_SITES.windowsUpdate)} />
             <MenuSeparator />
             <MenuItem label={t('menu.options')} onClick={() => launchApp('inetcpl.cpl')} />
           </FloatingMenu>

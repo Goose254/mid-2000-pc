@@ -116,5 +116,48 @@
         "historyHint_one": "The History folder contains a link to {{count}} page you have visited.",
         "historyHint_other": "The History folder contains links to {{count}} pages you have visited.",
         "clearHistory": "Clear History"
+    },
+    "update": {
+        "kb": "KB",
+        "mb": "MB",
+        "sizeLine": "Download size: {{size}}, less than 1 minute",
+        "none": "No high priority updates",
+        "noneExpress": "Your computer is up to date. To see the optional updates, go back home and choose Custom.",
+        "noneCustom": "Your computer is up to date: there is nothing left to install.",
+        "home": "Back to the home page",
+        "install": "Install Updates",
+        "total_one": "{{count}} update found ({{size}} high priority)",
+        "total_other": "{{count}} updates found ({{size}} high priority)",
+        "kind": {
+            "critical": "High-priority updates",
+            "optional": "Software, Optional",
+            "hardware": "Hardware, Optional"
+        },
+        "nothing": "No updates selected",
+        "installing": "Downloading and installing...",
+        "done": "Installation complete",
+        "doneText_one": "The update was successfully installed.",
+        "doneText_other": "{{count}} updates were successfully installed.",
+        "seeHistory": "Review your update history",
+        "noHistory": "No update has been installed on this computer.",
+        "success": "Successful",
+        "name": {
+            "KB835935": "Windows XP Service Pack 2 (KB835935)",
+            "KB823980": "Security Update for Windows XP (KB823980)",
+            "KB828741": "Security Update for Windows XP (KB828741)",
+            "KB890830": "Malicious Software Removal Tool (KB890830)",
+            "KB811113": "Recommended Update Rollup for Windows XP (KB811113)",
+            "KB904942": "Update for Windows XP (KB904942)",
+            "nForce": "NVIDIA nForce - Network Controller"
+        },
+        "about": {
+            "KB835935": "A Security Center, a firewall that is on by default and a pop-up blocker. Make yourself a coffee.",
+            "KB823980": "A security issue could allow an attacker to restart your computer in 60 seconds.",
+            "KB828741": "Fixes several vulnerabilities in the RPC/DCOM services.",
+            "KB890830": "Checks your computer for the most prevalent malicious software and helps remove it.",
+            "KB811113": "Bundles fixes released since Windows XP came out.",
+            "KB904942": "Improves Fast User Switching while a sound is playing.",
+            "nForce": "Network driver update released by NVIDIA."
+        }
     }
 }

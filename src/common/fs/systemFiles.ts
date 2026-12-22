@@ -71,6 +71,9 @@ interface FolderSpec {
 
 const SYSTEM_TREE: FolderSpec = {
   folders: {
+    'Documents and Settings': {
+      folders: { Utilisateur: { folders: { 'Menu Démarrer': { folders: { Programmes: { folders: { Démarrage: {} } } } } } } },
+    },
     'Program Files': {
       folders: {
         'Internet Explorer': { files: { 'iexplore.exe': 93184 } },

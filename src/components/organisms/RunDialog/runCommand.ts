@@ -1,3 +1,4 @@
+import { WEB_SITES } from '@/common/constants/webSites';
 import { extensionOf, FsError, normalizePath, useFsStore } from '@/common/fs';
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import { openPath, OpenResult } from '@/apps/openPath';
@@ -18,6 +19,17 @@ const VARIABLES: Record<string, string> = {
   homepath: 'C:\\Documents and Settings\\Utilisateur',
   temp: 'C:\\WINDOWS\\Temp',
   tmp: 'C:\\WINDOWS\\Temp',
+};
+
+/** Dossiers de l'adresse `shell:`. */
+const SHELL_FOLDERS: Record<string, string> = {
+  personal: SPECIAL_PATHS.myDocuments,
+  'my pictures': SPECIAL_PATHS.myPictures,
+  'my music': SPECIAL_PATHS.myMusic,
+  desktop: SPECIAL_PATHS.desktop,
+  favorites: SPECIAL_PATHS.favoris,
+  startup: SPECIAL_PATHS.startup,
+  fonts: 'C:\\WINDOWS\\Fonts',
 };
 
 export const expandVariables = (text: string): string =>
@@ -50,6 +62,10 @@ export const runCommand = (input: string): OpenResult => {
   const command = expandVariables(input.trim());
   const { program, args } = splitCommand(command);
 
+  // « shell:startup » : un dossier de l'utilisateur, par son nom interne.
+  const shellFolder = SHELL_FOLDERS[command.toLowerCase().replace(/^shell:/, '')];
+  if (/^shell:/i.test(command)) return shellFolder ? openPath(shellFolder) : 'missing';
+
   // Un chemin sans guillemets peut contenir des espaces.
   const wholePath = existingPath(command.replace(/^"|"$/g, ''));
   if (wholePath) return openPath(wholePath);
@@ -60,6 +76,8 @@ export const runCommand = (input: string): OpenResult => {
     runControl(isFolderApplet(executable) ? executable : args);
     return 'opened';
   }
+
+  if (['wupdmgr', 'wupdmgr.exe'].includes(executable)) return openPath(WEB_SITES.windowsUpdate);
 
   const app = findAppByCommand(command);
   if (!app || !isInstalled(app.id)) return 'missing';

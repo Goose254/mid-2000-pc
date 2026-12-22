@@ -285,7 +285,9 @@
         "soundRecorder": "Sound Recorder",
         "outlookExpress": "Outlook Express",
         "addressBook": "Address Book",
-        "windowsMessenger": "Windows Messenger"
+        "windowsMessenger": "Windows Messenger",
+        "activation": "Activate Windows",
+        "tour": "Tour Windows XP"
     },
     "places": {
         "myComputer": "My Computer",
@@ -296,7 +298,8 @@
         "favorites": "Favorites",
         "desktop": "Desktop",
         "sharedDocuments": "Shared Documents",
-        "localDisk": "Local Disk (C:)"
+        "localDisk": "Local Disk (C:)",
+        "startup": "Startup"
     },
     "files": {
         "newFolder": "New Folder",

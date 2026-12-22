@@ -285,7 +285,9 @@
         "soundRecorder": "Magnétophone",
         "outlookExpress": "Outlook Express",
         "addressBook": "Carnet d'adresses",
-        "windowsMessenger": "Windows Messenger"
+        "windowsMessenger": "Windows Messenger",
+        "activation": "Activation de Windows",
+        "tour": "Visite guidée de Windows XP"
     },
     "places": {
         "myComputer": "Poste de travail",
@@ -296,7 +298,8 @@
         "favorites": "Favoris",
         "desktop": "Bureau",
         "sharedDocuments": "Documents partagés",
-        "localDisk": "Disque local (C:)"
+        "localDisk": "Disque local (C:)",
+        "startup": "Démarrage"
     },
     "files": {
         "newFolder": "Nouveau dossier",

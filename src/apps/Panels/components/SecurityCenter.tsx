@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next';
 import styles from './panels.module.scss';
 
 import { openHelp } from '@/apps/HelpCenter/openHelp';
+import { openPath } from '@/apps/openPath';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
+import { WEB_SITES } from '@/common/constants/webSites';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useSecurityStore } from '@/common/stores/securityStore';
 import { Button } from '@/components/atoms/Button/Button';
@@ -61,8 +63,8 @@ export const SecurityCenterMainWindow: React.FC<SingleWindowProps> = ({ windowId
         <div className={styles.resources}>
           <div>
             <h3>{t('resources')}</h3>
-            <button type="button" onClick={launch('iexplore.exe')}>{t('latest')}</button>
-            <button type="button" onClick={launch('wupdmgr.exe')}>{t('checkUpdates')}</button>
+            <button type="button" onClick={() => openPath(WEB_SITES.msn)}>{t('latest')}</button>
+            <button type="button" onClick={() => openPath(WEB_SITES.windowsUpdate)}>{t('checkUpdates')}</button>
             <button type="button" onClick={() => openHelp()}>{t('help')}</button>
             <button type="button" onClick={() => setDialog('alerts')}>{t('changeAlerts')}</button>
           </div>

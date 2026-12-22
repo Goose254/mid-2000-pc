@@ -1,0 +1,49 @@
+<title>Windows Update - Analyse</title>
+<meta name="description" content="Recherche de mises à jour.">
+<style>
+  body { background: #fff; color: #000; font: 11px Verdana, Tahoma, Arial, sans-serif; margin: 0; padding: 0; }
+  .top { display: flex; align-items: center; height: 58px; padding: 0 16px; background: linear-gradient(90deg, #fff 20%, #6b90e2 75%, #2a55b8); color: #2a55b8; font: bold 22px 'Franklin Gothic Medium', Arial, sans-serif; }
+  .top svg { margin-right: 10px; }
+  .bar1 { padding: 4px 16px; background: #2a55b8; color: #fff; }
+  .bar1 a { margin-right: 18px; color: #fff; text-decoration: none; }
+  .bar1 a:hover { text-decoration: underline; }
+  .cols { display: flex; }
+  .side { flex: 0 0 168px; min-height: 330px; padding: 12px; background: #e6edfb; border-right: 1px solid #b8c9ee; box-sizing: border-box; }
+  .side b { display: block; margin: 0 0 5px; color: #2a55b8; }
+  .side a { display: block; margin: 0 0 6px 8px; color: #2a55b8; }
+  .side hr { border: 0; border-top: 1px solid #b8c9ee; }
+  .main { flex: 1; min-width: 0; padding: 14px 18px; line-height: 1.5; }
+  h1 { margin: 0 0 8px; color: #2a55b8; font: bold 18px 'Franklin Gothic Medium', Arial, sans-serif; }
+  h2 { margin: 0 0 6px; color: #2a55b8; font-size: 13px; }
+  h3 { margin: 14px 0 4px; padding: 3px 8px; background: #dde6f9; color: #1c3f94; font-size: 11px; }
+  a { color: #2a55b8; }
+  p { margin: 0 0 8px; }
+  .choice { display: flex; gap: 12px; align-items: flex-start; margin: 12px 0; padding: 10px 12px; border: 1px solid #b8c9ee; background: linear-gradient(#fff, #f1f5fd); }
+  .choice p { margin: 0; }
+  input[type=submit] { min-width: 96px; padding: 3px 10px; font: bold 11px Verdana, Tahoma, sans-serif; }
+  .update { padding: 6px 8px; border-bottom: 1px dotted #b8c9ee; }
+  .update p { margin: 0 0 0 22px; color: #444; }
+  .total { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 7px 10px; border: 1px solid #e3c65b; background: #fffbe0; font-weight: bold; }
+  .bar { width: 260px; max-width: 100%; height: 14px; margin: 8px 0; padding: 2px; box-sizing: border-box; border: 1px solid #7f9db9; background: #fff; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: repeating-linear-gradient(90deg, #3fc84a 0 8px, #fff 8px 10px); animation: grow 3s steps(26) both; }
+  .bar.scan i { width: 30%; animation: scan 1s linear infinite; }
+  .then, .steps li { animation: show 0s 3s both; }
+  .steps { margin: 8px 0; padding-left: 18px; }
+  .gone { animation: hide 0s 3s both; }
+  @keyframes grow { from { width: 0; } to { width: 100%; } }
+  @keyframes scan { from { margin-left: -30%; } to { margin-left: 100%; } }
+  @keyframes show { from { height: 0; overflow: hidden; visibility: hidden; } to { visibility: visible; } }
+  @keyframes hide { to { display: none; height: 0; overflow: hidden; visibility: hidden; } }
+  table { width: 100%; border-collapse: collapse; }
+  th { padding: 3px 6px; background: #dde6f9; color: #1c3f94; text-align: left; }
+  td { padding: 4px 6px; border-bottom: 1px dotted #b8c9ee; }
+  .ok { color: #1c8a24; font-weight: bold; }
+</style>
+<div class="top"><svg width="34" height="34" viewBox="0 0 34 34"><defs><radialGradient id="wu" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e4f3ff"/><stop offset=".5" stop-color="#5a9be8"/><stop offset="1" stop-color="#1c3f94"/></radialGradient></defs><circle cx="16" cy="17" r="14" fill="url(#wu)"/><path d="M6 11q5-5 9-3l-2 5-4 2zM17 15q7-3 11 2-2 8-8 9-1-5-4-6zM8 21l5 2v5q-4-2-5-7z" fill="#4fb04a"/><path d="M22 4l9 1-2 9-3-3-6 5-3-3 6-6z" fill="#f7c325" stroke="#b07c00"/></svg> Windows Update</div>
+<div class="bar1"><a href="http://www.windowsupdate.pc/">Accueil</a><a href="http://www.windowsupdate.pc/historique">Historique</a><a href="http://www.astuces-xp.pc/">Astuces</a></div>
+<div class="cols">
+<div class="side"><b>Windows Update</b><a href="http://www.windowsupdate.pc/">Accueil Windows Update</a><hr><b>Autres options</b><a href="http://www.windowsupdate.pc/historique">Consulter votre historique</a><hr><b>Voir aussi</b><a href="http://www.astuces-xp.pc/">Astuces Windows XP</a><a href="http://www.catalogue-windows.pc/">Catalogue Windows</a></div>
+<div class="main">
+<div class="gone"><h1>Recherche des dernières mises à jour pour votre ordinateur...</h1><div class="bar scan"><i></i></div></div>
+<div class="then">{{update}}</div>
+</div></div>

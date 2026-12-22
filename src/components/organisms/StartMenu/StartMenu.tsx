@@ -2,13 +2,15 @@ import React, { useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './StartMenu.module.scss';
 
+import { WEB_SITES } from '@/common/constants/webSites';
 import { isInstalled } from '@/common/stores/componentsStore';
 import { useOverlaysStore } from '@/common/stores/overlaysStore';
 import { useStartMenuStore } from '@/common/stores/startMenuStore';
 import { useCurrentUser } from '@/common/stores/usersStore';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { ACCESSORY_FOLDERS, getAppById, getProgramShortcuts, getStartMenuShortcut, ProgramFolder, StartMenuSlot } from '@/apps/registry';
-import { ExplorerLaunchArgs, PRINTERS } from '@/apps/Explorer/locations';
+import type { AddRemoveLaunchArgs } from '@/apps/AddRemovePrograms/components/MainWindow';
+import { ExplorerLaunchArgs, PRINTERS, SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import { openHelp } from '@/apps/HelpCenter/openHelp';
 import { fileIconSet, pickIcon } from '@/apps/Explorer/model';
 import { openPath } from '@/apps/openPath';
@@ -67,6 +69,23 @@ const RecentDocumentsItem: React.FC = () => {
         ))}
         {documents.length > 0 && <MenuSeparator variant="startPrimaryContextual" />}
         {documents.length > 0 && <MenuItem label={t('startMenu.recentClear')} onClick={clear} />}
+      </FloatingMenu>
+    </MenuItem>
+  );
+};
+
+/** « Démarrage » : ce que Windows ouvre avec la session. */
+const StartupItem: React.FC = () => {
+  const { t } = useTranslation();
+  const fs = useFsStore.getState();
+  const entries = fs.exists(SPECIAL_PATHS.startup) ? fs.readDir(SPECIAL_PATHS.startup) : [];
+  return (
+    <MenuItem label={t('startMenu.startup')} icon={ProgramFolderSmallIcon}>
+      <FloatingMenu variant="startMenu">
+        {entries.length === 0 && <MenuItem label={t('startMenu.recentEmpty')} disabled />}
+        {entries.map(({ name, path, type }) => (
+          <MenuItem key={path} label={name.replace(/\.lnk$/i, '')} icon={type === 'folder' ? ProgramFolderSmallIcon : pickIcon(fileIconSet(path), 16)} onClick={() => openPath(path)} />
+        ))}
       </FloatingMenu>
     </MenuItem>
   );
@@ -134,6 +153,9 @@ export const StartMenu: React.FC<StartMenuProps> = ({ triggerRef }) => {
     );
   };
 
+  const hasBrowser = isInstalled('iexplore.exe');
+  const openDefaults = () => launchApp('appwiz.cpl', { pane: 'defaults' } satisfies AddRemoveLaunchArgs);
+
   const renderProgramFolder = (folder: ProgramFolder) => {
     const shortcuts = getProgramShortcuts(folder).filter(({ appId }) => isInstalled(appId));
     const subfolders = folder === 'accessories' ? ACCESSORY_FOLDERS : [];
@@ -161,8 +183,8 @@ export const StartMenu: React.FC<StartMenuProps> = ({ triggerRef }) => {
         </button>
         <div className={styles.startMenuLists}>
           <div className={styles.startMenuLeftList} data-column="">
-            <MenuItem variant="startPrimary" label="Internet" info="Internet Explorer" icon={IEIcon} primary onClick={() => launchApp('iexplore.exe')} />
-            <MenuItem variant="startPrimary" label={t('startMenu.email')} info="Outlook Express" icon={OEIcon} primary onClick={() => launchApp('msimn.exe')} />
+            {hasBrowser && <MenuItem variant="startPrimary" label="Internet" info="Internet Explorer" icon={IEIcon} primary onClick={() => launchApp('iexplore.exe')} />}
+            {isInstalled('msimn.exe') && <MenuItem variant="startPrimary" label={t('startMenu.email')} info="Outlook Express" icon={OEIcon} primary onClick={() => launchApp('msimn.exe')} />}
             <MenuSeparator variant="startPrimary" />
             {FREQUENT_APPS.filter(isInstalled).map(getAppById).map(
               (app) =>
@@ -176,29 +198,26 @@ export const StartMenu: React.FC<StartMenuProps> = ({ triggerRef }) => {
                   />
                 )
             )}
-            <MenuItem
-              variant="startPrimary"
-              label={t('apps.mediaPlayer')}
-              icon={WMPIcon}
-              onClick={() => launchApp('wmplayer.exe')}
-            />
-            <MenuItem variant="startPrimary" label={t('startMenu.tour')} icon={TourIcon} disabled />
+            {isInstalled('wmplayer.exe') && (
+              <MenuItem variant="startPrimary" label={t('apps.mediaPlayer')} icon={WMPIcon} onClick={() => launchApp('wmplayer.exe')} />
+            )}
+            <MenuItem variant="startPrimary" label={t('startMenu.tour')} icon={TourIcon} onClick={() => launchApp('tourstart.exe')} />
             <MenuSeparator variant="startPrimary" />
             <MenuItem variant="startPrimary" label={t('startMenu.allPrograms')}>
               <FloatingMenu variant="startMenu">
-                <MenuItem label={t('startMenu.activation')} icon={WindowsActivationSmallIcon} disabled />
-                <MenuItem label={t('startMenu.catalog')} icon={WindowsCatalogSmallIcon} disabled />
-                <MenuItem label={t('startMenu.defaultPrograms')} icon={DefaultProgramsSmallIcon} disabled />
-                <MenuItem label="Windows Update" icon={WindowsUpdateSmallIcon} disabled />
+                <MenuItem label={t('startMenu.activation')} icon={WindowsActivationSmallIcon} onClick={() => launchApp('msoobe.exe')} />
+                <MenuItem label={t('startMenu.catalog')} icon={WindowsCatalogSmallIcon} disabled={!hasBrowser} onClick={() => openPath(WEB_SITES.catalog)} />
+                <MenuItem label={t('startMenu.defaultPrograms')} icon={DefaultProgramsSmallIcon} onClick={openDefaults} />
+                <MenuItem label="Windows Update" icon={WindowsUpdateSmallIcon} disabled={!hasBrowser} onClick={() => openPath(WEB_SITES.windowsUpdate)} />
                 <MenuSeparator variant="startPrimaryContextual" />
                 {renderProgramFolder('accessories')}
                 {renderProgramFolder('games')}
-                <MenuItem label={t('startMenu.startup')} icon={ProgramFolderSmallIcon} disabled />
+                <StartupItem />
                 {renderProgram('iexplore.exe', IESmallIcon)}
                 {renderProgram('wmplayer.exe', WMPSmallIcon)}
                 {renderProgram('msimn.exe', OESmallIcon)}
                 {renderProgram('msmsgs.exe', MessengerIcon)}
-                <MenuItem label="MSN" icon={MSNSmallIcon} disabled />
+                <MenuItem label="MSN" icon={MSNSmallIcon} disabled={!hasBrowser} onClick={() => openPath(WEB_SITES.msn)} />
                 <MenuItem label="Windows Movie Maker" icon={WMMSmallIcon} disabled />
               </FloatingMenu>
             </MenuItem>
@@ -211,7 +230,7 @@ export const StartMenu: React.FC<StartMenuProps> = ({ triggerRef }) => {
             {renderAppEntry('my-computer', true)}
             <MenuSeparator variant="startSecondary" />
             {renderAppEntry('control-panel')}
-            <MenuItem variant="startSecondary" label={t('startMenu.defaultPrograms')} icon={DefaultProgramsIcon} disabled />
+            <MenuItem variant="startSecondary" label={t('startMenu.defaultPrograms')} icon={DefaultProgramsIcon} onClick={openDefaults} />
             <MenuItem variant="startSecondary" label={t('startMenu.printers')} icon={PrintersIcon} onClick={() => launchApp('explorer.exe', { location: PRINTERS } satisfies ExplorerLaunchArgs)} />
             <MenuSeparator variant="startSecondary" />
             <MenuItem variant="startSecondary" label={t('startMenu.help')} icon={HelpAndSupportIcon} onClick={() => openHelp()} />

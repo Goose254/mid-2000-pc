@@ -1,0 +1,64 @@
+{
+    "activation": {
+        "title": "Activation de Windows",
+        "product": "Activation du produit Windows",
+        "activated": "Windows est déjà activé.",
+        "exit": "Cliquez sur OK pour quitter."
+    },
+    "tour": {
+        "topics": "Sujets de la visite",
+        "title": "Bienvenue dans la visite guidée de Windows XP",
+        "intro": "Cinq sujets, quelques minutes : découvrez le Bureau, la musique, Internet, la sécurité et les jeux. Choisissez un sujet ou laissez-vous guider.",
+        "exit": "Quitter",
+        "back": "Précédent",
+        "next": "Suivant",
+        "start": "Démarrer",
+        "finish": "Terminer",
+        "position": "{{index}} sur {{count}}",
+        "basics": {
+            "tab": "Notions de base",
+            "title": "Prenez vos marques",
+            "one": "Le bouton Démarrer mène à tous vos programmes, vos documents et vos réglages.",
+            "two": "Double-cliquez sur une icône du Bureau pour l'ouvrir ; faites-la glisser pour la ranger.",
+            "three": "Chaque fenêtre ouverte a son bouton dans la barre des tâches. Cliquez dessus avec le bouton droit pour les disposer en mosaïque.",
+            "four": "Les fichiers supprimés vont dans la Corbeille : rien n'est perdu tant que vous ne la videz pas.",
+            "try": "Ouvrir le Poste de travail"
+        },
+        "media": {
+            "tab": "Musique et images",
+            "title": "Le monde du multimédia",
+            "one": "Écoutez vos morceaux dans le Lecteur Windows Media et regardez les visualisations.",
+            "two": "Faites défiler vos photos en diaporama depuis le dossier Mes images.",
+            "three": "Dessinez dans Paint, puis faites de votre œuvre le papier peint du Bureau.",
+            "four": "Enregistrez votre voix avec le Magnétophone et ajoutez-lui de l'écho.",
+            "try": "Ouvrir le Lecteur Windows Media"
+        },
+        "internet": {
+            "tab": "Internet",
+            "title": "Restez en contact",
+            "one": "Parcourez la Toile avec Internet Explorer 6 et gardez vos sites préférés en favoris.",
+            "two": "Écrivez à vos amis avec Outlook Express : ils répondent.",
+            "three": "Bavardez en direct dans Windows Messenger, émoticônes comprises.",
+            "four": "Cliquez sur les ordinateurs près de l'horloge pour voir l'état de votre connexion.",
+            "try": "Ouvrir Internet Explorer"
+        },
+        "safety": {
+            "tab": "Sécurité",
+            "title": "Sûr et facile",
+            "one": "Le Centre de sécurité surveille le pare-feu, les mises à jour et l'antivirus.",
+            "two": "Windows Update garde votre ordinateur à jour en quelques clics.",
+            "three": "Chacun son compte, sa photo et son mot de passe.",
+            "four": "Le Panneau de configuration règle tout le reste, catégorie par catégorie.",
+            "try": "Ouvrir le Panneau de configuration"
+        },
+        "games": {
+            "tab": "Jeux",
+            "title": "Et pour finir, une pause",
+            "one": "Spider Solitaire, Solitaire et FreeCell pour les patients.",
+            "two": "Le Démineur pour les logiques, la Dame de pique pour les rusés.",
+            "three": "Reversi et les Dames, contre l'ordinateur.",
+            "four": "Alt+Tab reste la meilleure défense quand quelqu'un entre dans la pièce.",
+            "try": "Jouer au Spider Solitaire"
+        }
+    }
+}
