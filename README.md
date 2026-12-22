@@ -26,13 +26,19 @@ complet avec ses fenêtres, sa barre des tâches et son menu Démarrer.
   Recherche, le tout sur un disque virtuel conservé dans le navigateur.
 - **Accessoires** : Bloc-notes, WordPad (documents RTF), Paint, Calculatrice
   standard et scientifique, Aperçu des images, Lecteur Windows Media et ses
-  visualisations, invite de commandes (`dir`, `copy`, `tree`, fichiers `.bat`).
+  visualisations, Windows Movie Maker, Magnétophone, Table des caractères,
+  invite de commandes (`dir`, `copy`, `tree`, fichiers `.bat`).
 - **Internet Explorer** : un petit Web d'époque livré avec le PC, historique,
-  favoris, téléchargements vers le disque virtuel.
-- **Jeux** : Démineur et Solitaire, cascade de victoire comprise.
+  favoris, téléchargements vers le disque virtuel, options de sécurité.
+- **Courrier et messagerie** : Outlook Express, Carnet d'adresses et Windows
+  Messenger, avec des correspondants qui vivent dans le PC.
+- **Jeux** : Démineur, Solitaire, FreeCell, Spider Solitaire, Dame de Pique,
+  Reversi et Dames.
 - **Système** : Gestionnaire des tâches, Panneau de configuration (Affichage,
-  Sons, Date et heure, Comptes d'utilisateurs, Ajout/Suppression de
-  programmes...), Centre d'aide et de support, et un écran bleu si l'on termine
+  Sons, Souris, Alimentation, Réseau, Imprimantes, Comptes d'utilisateurs...),
+  outils d'administration (Services, Gestionnaire de périphériques,
+  Observateur d'événements), Éditeur du Registre, `msconfig` et mode sans
+  échec, Défragmenteur, Centre d'aide et de support, et un écran bleu si l'on termine
   le mauvais processus.
 - **Session et arrêt** : mots de passe, changement rapide d'utilisateur, mise
   en veille, fermeture de session, arrêt et redémarrage.

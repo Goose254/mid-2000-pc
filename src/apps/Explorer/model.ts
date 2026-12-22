@@ -33,6 +33,12 @@ import { findAppByExecutable } from '@/apps/registry';
 import CommandFile from '@/assets/icons/cmd.svg';
 import FontsFolder from '@/assets/icons/fonts.svg';
 import BlankFile from '@/assets/icons/file-blank.svg';
+import MovieFile16 from '@/assets/program-icons/wmplayer.exe_14_IDR_MAINFRAME-8.png';
+import MovieFile32 from '@/assets/program-icons/wmplayer.exe_14_IDR_MAINFRAME-7.png';
+import MovieFile48 from '@/assets/program-icons/wmplayer.exe_14_IDR_MAINFRAME-6.png';
+import MovieProject16 from '@/assets/program-icons/WMM2RES.dll_14_63098-8.png';
+import MovieProject32 from '@/assets/program-icons/WMM2RES.dll_14_63098-7.png';
+import MovieProject48 from '@/assets/program-icons/WMM2RES.dll_14_63098-6.png';
 import OpenFolder from '@/assets/icons/folder-open.svg';
 import ImageFile from '@/assets/icons/image-file.svg';
 import ProgramFile from '@/assets/icons/program.svg';
@@ -256,6 +262,8 @@ const KNOWN_TYPES: Record<string, string> = {
   gif: 'gif',
   png: 'png',
   mp3: 'mp3',
+  mswmm: 'movieProject',
+  wmv: 'movie',
   wav: 'wave',
   mid: 'midi',
   exe: 'application',
@@ -309,6 +317,8 @@ const EXTENSION_ICONS: Record<string, IconSet> = {
   bat: uniform(CommandFile),
   cmd: uniform(CommandFile),
   ttf: uniform(FontsFolder),
+  mswmm: iconSet(MovieProject16, MovieProject32, MovieProject32, MovieProject48),
+  wmv: iconSet(MovieFile16, MovieFile32, MovieFile32, MovieFile48),
 };
 
 /** Jeu d'icônes d'un fichier selon son extension. */

@@ -218,7 +218,7 @@ export const StartMenu: React.FC<StartMenuProps> = ({ triggerRef }) => {
                 {renderProgram('msimn.exe', OESmallIcon)}
                 {renderProgram('msmsgs.exe', MessengerIcon)}
                 <MenuItem label="MSN" icon={MSNSmallIcon} disabled={!hasBrowser} onClick={() => openPath(WEB_SITES.msn)} />
-                <MenuItem label="Windows Movie Maker" icon={WMMSmallIcon} disabled />
+                {renderProgram('moviemk.exe', WMMSmallIcon)}
               </FloatingMenu>
             </MenuItem>
           </div>

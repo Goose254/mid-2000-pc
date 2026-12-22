@@ -1,0 +1,125 @@
+{
+    "untitled": "Untitled",
+    "projects": "Windows Movie Maker Projects (*.mswmm)",
+    "pictureFiles": "Pictures",
+    "musicFiles": "Audio and Music files",
+    "movieName": "My movie",
+    "unsaved": "Do you want to save your changes to {{name}}?",
+    "exported": "The movie \"{{name}}\" has been saved. Do you want to watch it now?",
+    "hint": "Drag pictures here to begin making your movie.",
+    "showTimeline": "Show Timeline",
+    "showStoryboard": "Show Storyboard",
+    "noMusic": "No music",
+    "removeMusic": "Remove",
+    "menu": {
+        "file": "File",
+        "new": "New Project",
+        "open": "Open Project...",
+        "save": "Save Project",
+        "saveAs": "Save Project As...",
+        "export": "Save Movie File...",
+        "import": "Import into Collections...",
+        "importMusic": "Add Music...",
+        "exit": "Exit",
+        "edit": "Edit",
+        "undo": "Undo",
+        "redo": "Redo",
+        "delete": "Delete",
+        "deleteKey": "Del",
+        "view": "View",
+        "tasks": "Task Pane",
+        "storyboard": "Storyboard",
+        "timeline": "Timeline",
+        "tools": "Tools",
+        "clip": "Clip",
+        "add": "Add to Storyboard",
+        "effect": "Video Effect",
+        "transition": "Video Transition",
+        "longer": "Lengthen by one second",
+        "shorter": "Shorten by one second",
+        "editTitle": "Edit Title...",
+        "help": "Help Topics",
+        "about": "About Windows Movie Maker"
+    },
+    "tasks": {
+        "heading": "Movie Tasks",
+        "import": "Capture Video",
+        "pictures": "Import pictures",
+        "music": "Import audio or music",
+        "edit": "Edit Movie",
+        "collection": "Show collections",
+        "effects": "View video effects",
+        "transitions": "View video transitions",
+        "title": "Make titles or credits",
+        "finish": "Finish Movie",
+        "save": "Save to my computer"
+    },
+    "pane": {
+        "collection": {
+            "name": "Collection: Collections",
+            "note": "Drag a picture and drop it on the storyboard below."
+        },
+        "effects": {
+            "name": "Video Effects",
+            "note": "Drag a video effect and drop it on a clip in the storyboard below."
+        },
+        "transitions": {
+            "name": "Video Transitions",
+            "note": "Drag a transition and drop it on the second of two clips."
+        }
+    },
+    "effect": {
+        "none": "None",
+        "fadeIn": "Fade In, From Black",
+        "fadeOut": "Fade Out, To Black",
+        "grayscale": "Grayscale",
+        "sepia": "Sepia Tone",
+        "mirror": "Mirror, Horizontal",
+        "zoomIn": "Ease In",
+        "zoomOut": "Ease Out"
+    },
+    "transition": {
+        "none": "None",
+        "fade": "Fade",
+        "slide": "Slide",
+        "wipe": "Wipe",
+        "circle": "Circle",
+        "bars": "Bars",
+        "zoom": "Zoom"
+    },
+    "title": {
+        "add": "Add Title",
+        "edit": "Edit Title",
+        "text": "Title text:",
+        "subtitle": "Subtitle:",
+        "place": "Location:",
+        "atStart": "At the beginning of the movie",
+        "beforeSelected": "Before the selected clip",
+        "atEnd": "At the end of the movie",
+        "background": "Background color",
+        "color": "Color {{number}}",
+        "sample": "My Movie"
+    },
+    "controls": {
+        "play": "Play",
+        "pause": "Pause",
+        "stop": "Stop",
+        "start": "Back to start",
+        "end": "Go to end",
+        "position": "Seek"
+    },
+    "player": {
+        "file": "File",
+        "open": "Open...",
+        "exit": "Exit",
+        "play": "Play",
+        "playPause": "Play",
+        "pause": "Pause",
+        "space": "Space",
+        "stop": "Stop",
+        "about": "About the Player",
+        "screen": "Screen",
+        "movies": "Windows Media Video (*.wmv)",
+        "invalid": "This file is not a movie, or it is damaged."
+    }
+}

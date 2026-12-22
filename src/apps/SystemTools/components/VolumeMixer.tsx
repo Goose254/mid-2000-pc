@@ -63,6 +63,7 @@ const Strip: React.FC<StripProps> = ({ name, muteLabel, volume, balance, isMuted
 /** Contrôle du volume (`sndvol32.exe`). */
 export const VolumeMixerMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
   const { t } = useTranslation('SystemTools', { keyPrefix: 'mixer' });
+  const { t: tCommon } = useTranslation();
   const { settings, change } = useSoundStore();
   const [showsAbout, setShowsAbout] = useState(false);
   return (
@@ -77,7 +78,7 @@ export const VolumeMixerMainWindow: React.FC<SingleWindowProps> = ({ windowId })
               { label: t('exit'), onClick: () => useWindowsStore.getState().closeWindow(windowId) },
             ],
           },
-          { label: '?', items: [{ label: t('about'), onClick: () => setShowsAbout(true) }] },
+          { label: tCommon('helpMenu'), items: [{ label: t('about'), onClick: () => setShowsAbout(true) }] },
         ]}
       />
       <div className={styles.mixer}>

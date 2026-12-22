@@ -292,7 +292,9 @@
         "deviceManager": "Device Manager",
         "eventViewer": "Event Viewer",
         "services": "Services",
-        "systemConfiguration": "System Configuration Utility"
+        "systemConfiguration": "System Configuration Utility",
+        "movieMaker": "Windows Movie Maker",
+        "moviePlayer": "Windows Media Player 6.4"
     },
     "places": {
         "myComputer": "My Computer",

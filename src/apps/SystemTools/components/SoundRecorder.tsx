@@ -59,6 +59,7 @@ const ICONS: Record<string, React.ReactNode> = {
 /** Magnétophone (`sndrec32.exe`) : enregistre le vrai micro, en fichiers `.wav` du disque virtuel. */
 export const SoundRecorderMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = ({ windowId, args }) => {
   const { t, i18n } = useTranslation('SystemTools', { keyPrefix: 'recorder' });
+  const { t: tCommon } = useTranslation();
   const [samples, setSamples] = useState<Float32Array>(EMPTY);
   const [position, setPosition] = useState(0);
   const [mode, setMode] = useState<'idle' | 'playing' | 'recording'>('idle');
@@ -238,7 +239,7 @@ export const SoundRecorderMainWindow: React.FC<SingleWindowProps<DocumentLaunchA
               { label: t('reverse'), disabled: isEmpty || !isIdle, onClick: applyEffect(reverse) },
             ],
           },
-          { label: '?', items: [{ label: t('about'), onClick: () => setShowsAbout(true) }] },
+          { label: tCommon('helpMenu'), items: [{ label: t('about'), onClick: () => setShowsAbout(true) }] },
         ]}
       />
       <div className={styles.body}>

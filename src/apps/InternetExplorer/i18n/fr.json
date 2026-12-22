@@ -113,6 +113,7 @@
         "default": "Par défaut",
         "blank": "Page vierge",
         "history": "Historique",
+        "historyHint_zero": "L'historique ne contient aucune page visitée.",
         "historyHint_one": "L'historique contient un lien vers {{count}} page visitée.",
         "historyHint_other": "L'historique contient des liens vers {{count}} pages visitées.",
         "clearHistory": "Effacer l'historique",

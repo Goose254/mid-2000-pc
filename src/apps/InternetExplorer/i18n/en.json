@@ -113,6 +113,7 @@
         "default": "Use Default",
         "blank": "Use Blank",
         "history": "History",
+        "historyHint_zero": "The History folder does not contain any visited page.",
         "historyHint_one": "The History folder contains a link to {{count}} page you have visited.",
         "historyHint_other": "The History folder contains links to {{count}} pages you have visited.",
         "clearHistory": "Clear History",

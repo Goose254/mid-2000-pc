@@ -46,6 +46,7 @@ type OpenDialog =
 /** Éditeur du Registre (`regedit.exe`). */
 export const RegistryEditorMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
   const { t } = useTranslation('SystemTools', { keyPrefix: 'regedit' });
+  const { t: tCommon } = useTranslation();
   const { t: tDialog } = useTranslation('common', { keyPrefix: 'dialog' });
   const [, refresh] = useReducer((count: number) => count + 1, 0);
   const [selected, setSelected] = useState(ROOT);
@@ -168,7 +169,7 @@ export const RegistryEditorMainWindow: React.FC<SingleWindowProps> = ({ windowId
           },
           { label: t('edit'), items: [...editItems, null, { label: t('find'), info: 'Ctrl+F', onClick: () => setDialog({ kind: 'find' }) }, { label: t('findNext'), info: 'F3', onClick: () => search() }] },
           { label: t('view'), items: [{ label: t('refresh'), info: 'F5', onClick: refresh }] },
-          { label: '?', items: [{ label: t('about'), onClick: () => setDialog({ kind: 'about' }) }] },
+          { label: tCommon('helpMenu'), items: [{ label: t('about'), onClick: () => setDialog({ kind: 'about' }) }] },
         ]}
       />
       <div

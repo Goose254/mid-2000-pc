@@ -1,0 +1,125 @@
+{
+    "untitled": "Sans titre",
+    "projects": "Projets Windows Movie Maker (*.mswmm)",
+    "pictureFiles": "Images",
+    "musicFiles": "Fichiers audio et musicaux",
+    "movieName": "Mon film",
+    "unsaved": "Voulez-vous enregistrer les modifications apportées à {{name}} ?",
+    "exported": "Le film « {{name}} » a été enregistré. Voulez-vous le regarder maintenant ?",
+    "hint": "Faites glisser des images ici pour commencer votre film.",
+    "showTimeline": "Afficher la chronologie",
+    "showStoryboard": "Afficher la table de montage séquentiel",
+    "noMusic": "Aucune musique",
+    "removeMusic": "Retirer",
+    "menu": {
+        "file": "Fichier",
+        "new": "Nouveau projet",
+        "open": "Ouvrir un projet...",
+        "save": "Enregistrer le projet",
+        "saveAs": "Enregistrer le projet sous...",
+        "export": "Enregistrer le fichier vidéo...",
+        "import": "Importer dans la collection...",
+        "importMusic": "Ajouter de la musique...",
+        "exit": "Quitter",
+        "edit": "Edition",
+        "undo": "Annuler",
+        "redo": "Rétablir",
+        "delete": "Supprimer",
+        "deleteKey": "Suppr",
+        "view": "Affichage",
+        "tasks": "Volet Tâches",
+        "storyboard": "Table de montage séquentiel",
+        "timeline": "Chronologie",
+        "tools": "Outils",
+        "clip": "Clip",
+        "add": "Ajouter à la table de montage",
+        "effect": "Effet vidéo",
+        "transition": "Transition vidéo",
+        "longer": "Allonger d'une seconde",
+        "shorter": "Raccourcir d'une seconde",
+        "editTitle": "Modifier le titre...",
+        "help": "Rubriques d'aide",
+        "about": "À propos de Windows Movie Maker"
+    },
+    "tasks": {
+        "heading": "Tâches de la vidéo",
+        "import": "Capturer la vidéo",
+        "pictures": "Importer des images",
+        "music": "Importer de l'audio ou de la musique",
+        "edit": "Modifier la vidéo",
+        "collection": "Afficher les collections",
+        "effects": "Afficher les effets vidéo",
+        "transitions": "Afficher les transitions vidéo",
+        "title": "Créer des titres ou un générique",
+        "finish": "Terminer la vidéo",
+        "save": "Enregistrer sur mon ordinateur"
+    },
+    "pane": {
+        "collection": {
+            "name": "Collection : Collections",
+            "note": "Faites glisser une image vers la table de montage ci-dessous."
+        },
+        "effects": {
+            "name": "Effets vidéo",
+            "note": "Faites glisser un effet sur un clip de la table de montage."
+        },
+        "transitions": {
+            "name": "Transitions vidéo",
+            "note": "Faites glisser une transition sur le second des deux clips."
+        }
+    },
+    "effect": {
+        "none": "Aucun",
+        "fadeIn": "Fondu d'entrée, du noir",
+        "fadeOut": "Fondu de sortie, au noir",
+        "grayscale": "Nuances de gris",
+        "sepia": "Sépia",
+        "mirror": "Miroir horizontal",
+        "zoomIn": "Zoom avant, lent",
+        "zoomOut": "Zoom arrière, lent"
+    },
+    "transition": {
+        "none": "Aucune",
+        "fade": "Fondu",
+        "slide": "Glissement",
+        "wipe": "Balayage",
+        "circle": "Cercle",
+        "bars": "Barres",
+        "zoom": "Agrandissement"
+    },
+    "title": {
+        "add": "Ajouter un titre",
+        "edit": "Modifier le titre",
+        "text": "Texte du titre :",
+        "subtitle": "Sous-titre :",
+        "place": "Emplacement :",
+        "atStart": "Au début du film",
+        "beforeSelected": "Avant le clip sélectionné",
+        "atEnd": "À la fin du film",
+        "background": "Couleur d'arrière-plan",
+        "color": "Couleur {{number}}",
+        "sample": "Mon film"
+    },
+    "controls": {
+        "play": "Lire",
+        "pause": "Pause",
+        "stop": "Arrêter",
+        "start": "Revenir au début",
+        "end": "Aller à la fin",
+        "position": "Position"
+    },
+    "player": {
+        "file": "Fichier",
+        "open": "Ouvrir...",
+        "exit": "Quitter",
+        "play": "Lecture",
+        "playPause": "Lire",
+        "pause": "Pause",
+        "space": "Espace",
+        "stop": "Arrêter",
+        "about": "À propos du Lecteur",
+        "screen": "Écran",
+        "movies": "Fichier vidéo Windows Media (*.wmv)",
+        "invalid": "Ce fichier n'est pas un film, ou il est endommagé."
+    }
+}

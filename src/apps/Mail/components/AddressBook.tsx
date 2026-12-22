@@ -30,6 +30,7 @@ const EMPTY = { name: '', address: '', homePhone: '', workPhone: '', notes: '' }
 /** Carnet d'adresses de Windows (`wab.exe`). */
 export const AddressBookMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
   const { t } = useTranslation('Mail', { keyPrefix: 'book' });
+  const { t: tCommon } = useTranslation();
   const { t: tDialog } = useTranslation('common', { keyPrefix: 'dialog' });
   const contacts = useContactsStore((state) => state.settings.contacts);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -67,7 +68,7 @@ export const AddressBookMainWindow: React.FC<SingleWindowProps> = ({ windowId })
             ],
           },
           { label: t('tools'), items: [{ label: t('sendMail'), disabled: !selected, onClick: write }] },
-          { label: '?', items: [{ label: t('about'), onClick: () => setDialog('about') }] },
+          { label: tCommon('helpMenu'), items: [{ label: t('about'), onClick: () => setDialog('about') }] },
         ]}
       />
       <WindowToolbar variant="gradient" className={styles.toolbar}>

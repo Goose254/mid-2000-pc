@@ -25,6 +25,7 @@ import { StatusIcon } from './StatusIcon';
 /** Fenêtre principale de Windows Messenger : connexion, puis liste des contacts. */
 export const MessengerMainWindow: React.FC<{ windowId: string; pid: string }> = ({ windowId, pid }) => {
   const { t } = useTranslation('Messenger');
+  const { t: tCommon } = useTranslation();
   const { t: tDialog } = useTranslation('common', { keyPrefix: 'dialog' });
   const { status, presence, conversations, signIn, signOut, setStatus } = useMessengerStore();
   const { settings, change } = useMessengerSettings();
@@ -109,7 +110,7 @@ export const MessengerMainWindow: React.FC<{ windowId: string; pid: string }> = 
               { label: t('menu.options'), onClick: openOptions },
             ],
           },
-          { label: '?', items: [{ label: t('menu.about'), onClick: () => setDialog('about') }] },
+          { label: tCommon('helpMenu'), items: [{ label: t('menu.about'), onClick: () => setDialog('about') }] },
         ]}
       />
       <div className={styles.banner}>

@@ -141,7 +141,9 @@
         "compressed": "Dossier compressé",
         "shortcut": "Raccourci",
         "applet": "Panneau de configuration",
-        "internetShortcut": "Raccourci Internet"
+        "internetShortcut": "Raccourci Internet",
+        "movie": "Fichier vidéo Windows Media",
+        "movieProject": "Projet Windows Movie Maker"
     },
     "unit": {
         "bytes_one": "{{value}} octet",

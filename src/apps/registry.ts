@@ -69,6 +69,9 @@ import DeviceManagerIcon from '@/assets/icons/device-manager.svg';
 import EventViewerIcon from '@/assets/icons/event-viewer.svg';
 import ServicesIcon from '@/assets/icons/services.svg';
 import MsconfigIcon from '@/assets/icons/msconfig.svg';
+import MovieMakerIcon48 from '@/assets/program-icons/moviemk.exe_14_128-6.png';
+import MovieMakerIcon32 from '@/assets/program-icons/moviemk.exe_14_128-7.png';
+import MovieMakerIcon16 from '@/assets/program-icons/moviemk.exe_14_128-8.png';
 import PaintIcon from '@/assets/icons/paint.svg';
 import type { PictureViewerLaunchArgs } from './PictureViewer/main';
 import type { CommandPromptLaunchArgs } from './CommandPrompt/main';
@@ -337,7 +340,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
   }),
   defineApp<MediaPlayerLaunchArgs>({
     id: 'wmplayer.exe',
-    executables: ['wmplayer.exe', 'mplayer2.exe'],
+    executables: ['wmplayer.exe'],
     nameKey: 'apps.mediaPlayer',
     icons: { large: MediaPlayerIcon48, medium: MediaPlayerIcon32, small: MediaPlayerIcon32, xsmall: MediaPlayerIcon16 },
     opens: AUDIO_EXTENSIONS,
@@ -764,6 +767,27 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     multiInstance: false,
     defaultWindowSize: { width: 520, height: 430 },
     load: () => import('./Administration/main').then((module) => module.SystemConfigurationApp),
+  }),
+  defineApp<DocumentLaunchArgs>({
+    id: 'moviemk.exe',
+    executables: ['moviemk.exe'],
+    installedSize: 6.2,
+    nameKey: 'apps.movieMaker',
+    icons: { large: MovieMakerIcon48, medium: MovieMakerIcon32, small: MovieMakerIcon32, xsmall: MovieMakerIcon16 },
+    opens: ['mswmm'],
+    multiInstance: true,
+    defaultWindowSize: { width: 800, height: 560 },
+    load: () => import('./MovieMaker/main').then((module) => module.MovieMakerApp),
+  }),
+  defineApp<DocumentLaunchArgs>({
+    id: 'mplayer2.exe',
+    executables: ['mplayer2.exe'],
+    nameKey: 'apps.moviePlayer',
+    icons: { large: MediaPlayerIcon48, medium: MediaPlayerIcon32, small: MediaPlayerIcon32, xsmall: MediaPlayerIcon16 },
+    opens: ['wmv'],
+    multiInstance: true,
+    defaultWindowSize: { width: 420, height: 410 },
+    load: () => import('./MovieMaker/main').then((module) => module.MoviePlayerApp),
   }),
   defineApp({
     id: 'sol.exe',

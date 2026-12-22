@@ -28,6 +28,7 @@ interface ConsoleFrameProps {
 /** Cadre de la Microsoft Management Console : menus, barre d'outils, arborescence et détails. */
 export const ConsoleFrame: React.FC<ConsoleFrameProps> = ({ windowId, tree, actions = [], children }) => {
   const { t } = useTranslation('Administration', { keyPrefix: 'console' });
+  const { t: tCommon } = useTranslation();
   const [showsTree, setShowsTree] = useState(true);
   const [showsAbout, setShowsAbout] = useState(false);
   return (
@@ -37,7 +38,7 @@ export const ConsoleFrame: React.FC<ConsoleFrameProps> = ({ windowId, tree, acti
           { label: t('file'), items: [{ label: t('exit'), onClick: () => useWindowsStore.getState().closeWindow(windowId) }] },
           { label: t('action'), items: actions.length > 0 ? actions : [{ label: t('noAction'), disabled: true }] },
           { label: t('view'), items: [{ label: t('tree'), mark: showsTree && 'check', disabled: !tree, onClick: () => setShowsTree(!showsTree) }] },
-          { label: '?', items: [{ label: t('help'), onClick: () => openHelp() }, null, { label: t('about'), onClick: () => setShowsAbout(true) }] },
+          { label: tCommon('helpMenu'), items: [{ label: t('help'), onClick: () => openHelp() }, null, { label: t('about'), onClick: () => setShowsAbout(true) }] },
         ]}
       />
       <WindowToolbar className={styles.toolbar}>

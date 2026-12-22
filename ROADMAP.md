@@ -23,6 +23,18 @@ ferait Windows.
 - [x] **Solitaire** (`sol.exe`) : règles complètes, tirage par une ou trois
   cartes, cascade de victoire.
 - [x] **WordPad** (`wordpad.exe`) : texte enrichi.
+- [x] **Jeux** : FreeCell, Spider Solitaire, Dame de Pique, Reversi, Dames.
+- [x] **Outlook Express**, **Carnet d'adresses** et **Windows Messenger** : des
+  correspondants simulés, aucun message ne quitte le navigateur.
+- [x] **Windows Movie Maker** : images, titres, effets, transitions et musique ;
+  le film enregistré (`.wmv`, un format propre au site) se lit dans le petit lecteur.
+- [x] **Outils** : Éditeur du Registre, Défragmenteur, Nettoyage de disque,
+  Magnétophone, Contrôle du volume, Informations système, Table des caractères.
+- [x] **Administration** : Services, Gestionnaire de périphériques, Observateur
+  d'événements, Gestion des disques, `msconfig`, mode sans échec. Arrêter un
+  service ou désactiver un périphérique a son effet (son, réseau).
+- [x] **Panneaux** : Souris, Clavier, Alimentation, Accessibilité, Sécurité,
+  Pare-feu, Réseau, Imprimantes, Polices, Voix ; tous les onglets d'Options Internet.
 
 ### Bureau et Explorateur
 
@@ -36,10 +48,14 @@ ferait Windows.
 - [x] « À propos de Windows » (`winver`).
 - [x] Écran bleu que l'on quitte par une touche.
 
-### Hors de portée
+- [x] Assistant Recherche : le chien ou l'enchanteur, que l'on peut renvoyer.
+- [x] Icônes redessinées avec le relief de XP là où il n'en existait pas de fichier.
 
-Impression, réseau, courrier électronique et Windows Update n'ont pas de sens
-dans un onglet de navigateur : leurs entrées restent grisées.
+### Simulé, par nature
+
+Un onglet de navigateur n'imprime pas sur une vraie imprimante, n'envoie pas de
+courrier et ne met rien à jour : ces programmes font leur travail à l'intérieur
+du PC simulé.
 
 ## Fait
 
@@ -77,7 +93,9 @@ sinon des polices libres de même allure (`src/assets/fonts/README.md`).
   d'utilisateurs.
 - Bloc-notes, WordPad, Paint, Calculatrice (standard et scientifique), Aperçu
   des images, Lecteur Windows Media, Invite de commandes, Internet Explorer.
-- Démineur, Solitaire, Gestionnaire des tâches, Centre d'aide et de support.
+- Démineur et jeux de cartes et de plateau, Gestionnaire des tâches, Centre d'aide
+  et de support.
+- Outlook Express, Messenger, Movie Maker, outils système et d'administration.
 
 **Outillage** : interface entièrement en français et en anglais (un test
 compare les deux), tests Vitest de la logique, tests Playwright du site

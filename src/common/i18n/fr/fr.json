@@ -292,7 +292,9 @@
         "deviceManager": "Gestionnaire de périphériques",
         "eventViewer": "Observateur d'événements",
         "services": "Services",
-        "systemConfiguration": "Utilitaire de configuration système"
+        "systemConfiguration": "Utilitaire de configuration système",
+        "movieMaker": "Windows Movie Maker",
+        "moviePlayer": "Lecteur Windows Media 6.4"
     },
     "places": {
         "myComputer": "Poste de travail",

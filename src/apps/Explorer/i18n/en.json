@@ -141,7 +141,9 @@
         "compressed": "Compressed (zipped) Folder",
         "shortcut": "Shortcut",
         "applet": "Control Panel",
-        "internetShortcut": "Internet Shortcut"
+        "internetShortcut": "Internet Shortcut",
+        "movie": "Windows Media Audio/Video file",
+        "movieProject": "Windows Movie Maker Project"
     },
     "unit": {
         "bytes_one": "{{value}} byte",
