@@ -1,4 +1,5 @@
 import { useAppsStore } from '@/common/stores/appsStore';
+import { useOverlaysStore } from '@/common/stores/overlaysStore';
 import { CONTROL_PANEL, ExplorerLaunchArgs } from './Explorer/locations';
 import { getAppById } from './registry';
 
@@ -14,6 +15,10 @@ const APPLETS: Record<string, string> = {
 /** Commande `control` : le Panneau de configuration, ou l'une de ses icônes. */
 export const runControl = (argument = ''): void => {
   const name = argument.trim().toLowerCase();
+  if (name === 'taskbar') {
+    useOverlaysStore.getState().setShowsTaskbarProperties(true);
+    return;
+  }
   const applet = getAppById(APPLETS[name] ?? name);
   const { launchApp } = useAppsStore.getState();
   if (applet?.id.endsWith('.cpl')) void launchApp(applet.id);

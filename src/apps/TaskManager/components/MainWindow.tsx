@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { openHelp } from '@/apps/HelpCenter/openHelp';
 import { Tab, TabList, TabPanel, Tabs } from 'react-tabs';
 
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
@@ -124,7 +125,7 @@ export const TaskManagerMainWindow: React.FC<TaskManagerMainWindowProps> = ({ ta
         </WindowToolbarMenuButton>
         <WindowToolbarMenuButton label="?">
           <FloatingMenu>
-            <MenuItem label={t('menu.help.topics')} disabled />
+            <MenuItem label={t('menu.help.topics')} onClick={() => openHelp('taskmgr')} />
             <MenuSeparator />
             <MenuItem label={t('menu.help.about')} onClick={() => setActiveDialog('about')} />
           </FloatingMenu>

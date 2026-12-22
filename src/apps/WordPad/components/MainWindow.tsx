@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './wordpad.module.scss';
 
+import { openHelp } from '@/apps/HelpCenter/openHelp';
 import { FontDialog } from '@/apps/Notepad/components/FontDialog';
 import { SearchDialog } from '@/apps/Notepad/components/SearchDialog';
 import { findNext, SearchOptions } from '@/apps/Notepad/textSearch';
@@ -267,7 +268,7 @@ export const WordPadMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> 
         </WindowToolbarMenuButton>
         <WindowToolbarMenuButton label="?">
           <FloatingMenu>
-            <MenuItem label={t('menu.help.topics')} disabled />
+            <MenuItem label={t('menu.help.topics')} onClick={() => openHelp('wordpad')} />
             <MenuSeparator />
             <MenuItem label={t('menu.help.about')} onClick={() => setDialog('about')} />
           </FloatingMenu>

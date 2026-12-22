@@ -18,7 +18,8 @@
             "delete": "Delete",
             "rename": "Rename",
             "properties": "Properties",
-            "close": "Close"
+            "close": "Close",
+            "openContaining": "Open Containing Folder"
         },
         "edit": {
             "label": "Edit",
@@ -92,7 +93,8 @@
         "origin": "Original Location",
         "totalBytes": "Total Size",
         "freeBytes": "Free Space",
-        "comment": "Comments"
+        "comment": "Comments",
+        "inFolder": "In Folder"
     },
     "group": {
         "files": "Files Stored on This Computer",
@@ -348,5 +350,50 @@
         "pickIcon": "or pick a Control Panel icon",
         "toClassic": "Switch to Classic View",
         "toCategories": "Switch to Category View"
+    },
+    "search": {
+        "results": "Search Results",
+        "title": "Search Companion",
+        "close": "Close",
+        "question": "What do you want to search for?",
+        "also": "You may also want to...",
+        "choice": {
+            "media": "Pictures or music",
+            "documents": "Documents (text, Web page, etc.)",
+            "all": "All files and folders",
+            "computers": "Computers or people",
+            "help": "Information in Help and Support Center",
+            "internet": "Search the Internet",
+            "done": "Yes, finished searching",
+            "refine": "No, refine this search",
+            "restart": "Start a new search"
+        },
+        "form": {
+            "media": "Search for all pictures and music, or a specific name.",
+            "documents": "Do you remember when it was last modified?",
+            "all": "Search by any or all of the criteria below."
+        },
+        "pictures": "Pictures and photos",
+        "music": "Music",
+        "name": "All or part of the file name:",
+        "text": "A word or phrase in the file:",
+        "folder": "Look in:",
+        "modified": "When was it modified?",
+        "age": {
+            "any": "Don't remember",
+            "week": "Within the last week",
+            "month": "Past month",
+            "year": "Within the past year"
+        },
+        "back": "Back",
+        "submit": "Search",
+        "stop": "Stop",
+        "searching": "Searching...",
+        "searchingIn": "In {{folder}}",
+        "found_one": "{{count}} file found.",
+        "found_other": "{{count}} files found.",
+        "finished": "Search finished.",
+        "satisfied": "Did you find what you wanted?",
+        "nothing": "There are no results to display. Would you like to search another way?"
     }
 }

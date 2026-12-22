@@ -18,7 +18,8 @@
             "delete": "Supprimer",
             "rename": "Renommer",
             "properties": "Propriétés",
-            "close": "Fermer"
+            "close": "Fermer",
+            "openContaining": "Ouvrir le dossier contenant l'élément"
         },
         "edit": {
             "label": "Edition",
@@ -92,7 +93,8 @@
         "origin": "Emplacement d'origine",
         "totalBytes": "Taille totale",
         "freeBytes": "Espace libre",
-        "comment": "Commentaires"
+        "comment": "Commentaires",
+        "inFolder": "Dans le dossier"
     },
     "group": {
         "files": "Fichiers stockés sur cet ordinateur",
@@ -348,5 +350,50 @@
         "pickIcon": "ou une icône du Panneau de configuration",
         "toClassic": "Basculer vers l'affichage classique",
         "toCategories": "Basculer vers l'affichage des catégories"
+    },
+    "search": {
+        "results": "Résultats de la recherche",
+        "title": "Assistant Recherche",
+        "close": "Fermer",
+        "question": "Que voulez-vous rechercher ?",
+        "also": "Vous pouvez aussi...",
+        "choice": {
+            "media": "Des images ou de la musique",
+            "documents": "Des documents (texte, page Web, etc.)",
+            "all": "Tous les fichiers et tous les dossiers",
+            "computers": "Des ordinateurs ou des personnes",
+            "help": "Des informations dans le Centre d'aide et de support",
+            "internet": "Rechercher sur Internet",
+            "done": "Oui, terminer la recherche",
+            "refine": "Non, affiner cette recherche",
+            "restart": "Commencer une nouvelle recherche"
+        },
+        "form": {
+            "media": "Recherchez toutes les images et la musique, ou un nom précis.",
+            "documents": "Vous vous souvenez de la date de la dernière modification ?",
+            "all": "Recherchez selon l'un ou plusieurs des critères ci-dessous."
+        },
+        "pictures": "Images et photos",
+        "music": "Musique",
+        "name": "Une partie ou l'ensemble du nom de fichier :",
+        "text": "Un mot ou une phrase dans le fichier :",
+        "folder": "Rechercher dans :",
+        "modified": "Quand a-t-il été modifié ?",
+        "age": {
+            "any": "Je ne sais pas",
+            "week": "La semaine dernière",
+            "month": "Le mois dernier",
+            "year": "L'année dernière"
+        },
+        "back": "Précédent",
+        "submit": "Rechercher",
+        "stop": "Arrêter",
+        "searching": "Recherche en cours...",
+        "searchingIn": "Dans {{folder}}",
+        "found_one": "{{count}} fichier trouvé.",
+        "found_other": "{{count}} fichiers trouvés.",
+        "finished": "Recherche terminée.",
+        "satisfied": "Avez-vous trouvé ce que vous vouliez ?",
+        "nothing": "Il n'y a aucun résultat à afficher. Voulez-vous chercher autrement ?"
     }
 }

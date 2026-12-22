@@ -248,7 +248,9 @@
         "mediaPlayer": "Windows Media Player",
         "internetExplorer": "Internet Explorer",
         "internetOptions": "Internet Properties",
-        "wordPad": "WordPad"
+        "wordPad": "WordPad",
+        "aboutWindows": "About Windows",
+        "helpCenter": "Help and Support Center"
     },
     "places": {
         "myComputer": "My Computer",
@@ -316,7 +318,9 @@
         "search": "Search",
         "run": "Run...",
         "logOff": "Log Off",
-        "turnOff": "Turn Off Computer"
+        "turnOff": "Turn Off Computer",
+        "recentEmpty": "(Empty)",
+        "recentClear": "Clear List"
     },
     "shutdown": {
         "title": "Turn off computer",

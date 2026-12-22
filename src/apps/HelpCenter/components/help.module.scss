@@ -1,0 +1,257 @@
+// Centre d'aide et de support : bandeau bleu, sommaire à gauche, rubrique à droite.
+
+.help {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  outline: none;
+  background: #fff;
+  container: help / inline-size;
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+.banner {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 14px;
+  border-bottom: 2px solid #f0a13c;
+  background: linear-gradient(90deg, #6b8fe0 0%, #2a50b4 60%, #173a94 100%);
+  color: #fff;
+
+  form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: bold;
+  }
+
+  h1 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font: 18px 'Franklin Gothic Medium', 'Trebuchet MS', Tahoma, sans-serif;
+    white-space: nowrap;
+  }
+
+  h1 img {
+    width: 32px;
+  }
+}
+
+.go {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #fff;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #7fd06a, #2f8a1f);
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    background: #fff;
+    clip-path: polygon(0 35%, 50% 35%, 50% 0, 100% 50%, 50% 100%, 50% 65%, 0 65%);
+  }
+}
+
+.home {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 3fr 2fr;
+  align-content: start;
+  gap: 24px;
+  min-height: 0;
+  padding: 18px 22px;
+  overflow: auto;
+  background: linear-gradient(180deg, #e9effc, #fff 60%);
+
+  h2 {
+    margin: 0 0 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #9db4e6;
+    color: #1c3f94;
+    font-size: 14px;
+  }
+
+  ul {
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+  }
+
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #1c4fc4;
+    text-align: left;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.groups {
+  li {
+    margin-bottom: 12px;
+  }
+
+  button {
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+  p {
+    margin: 2px 0 0;
+    color: #444;
+  }
+}
+
+.tasks li {
+  margin-bottom: 8px;
+}
+
+.tip {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.columns {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+
+  nav {
+    flex-shrink: 0;
+    width: 230px;
+    padding: 12px 10px;
+    box-sizing: border-box;
+    overflow: auto;
+    border-right: 1px solid #9db4e6;
+    background: #e6edfb;
+
+    h2 {
+      margin: 0 0 8px;
+      color: #1c3f94;
+      font-size: 12px;
+    }
+  }
+
+  main {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 20px;
+    overflow: auto;
+    user-select: text;
+  }
+
+  article {
+    max-width: 560px;
+    font-size: 12px;
+    line-height: 1.5;
+
+    h2 {
+      margin: 0 0 12px;
+      color: #1c3f94;
+      font-size: 17px;
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 14px 0 4px;
+      font-size: 13px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    a {
+      margin-right: 14px;
+      color: #1c4fc4;
+      text-decoration: underline;
+    }
+
+    table {
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 3px 10px;
+      border: 1px solid #c3cfea;
+      text-align: left;
+    }
+
+    th {
+      background: #e6edfb;
+    }
+  }
+}
+
+.topicList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  button {
+    width: 100%;
+    padding: 4px 6px;
+    border: 0;
+    background: none;
+    color: #1c4fc4;
+    text-align: left;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &[aria-current] {
+      background: #2a50b4;
+      color: #fff;
+    }
+  }
+}
+
+.placeholder {
+  color: #555;
+}
+
+@container help (max-width: 480px) {
+  .banner {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+
+  .home {
+    grid-template-columns: 1fr;
+  }
+
+  .columns {
+    flex-direction: column;
+
+    nav {
+      width: auto;
+      max-height: 40%;
+      border-right: 0;
+      border-bottom: 1px solid #9db4e6;
+    }
+  }
+}

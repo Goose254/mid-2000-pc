@@ -34,7 +34,8 @@ export const ExplorerApp: AppImplementation<ComponentProps<typeof ExplorerMainWi
       initialLocation.kind === 'computer' ? name : locationTitle(initialLocation),
       <ExplorerMainWindow windowId={windowId} initialLocation={initialLocation} initialShowTree={args?.showTree ?? false} />,
       <img src={locationIcon(initialLocation)} alt="" />,
-      { size: defaultWindowSize },
+      // L'Assistant Recherche et ses résultats demandent plus de place.
+      { size: initialLocation.kind === 'search' ? { width: 860, height: 600 } : defaultWindowSize },
     );
 
     return {

@@ -8,6 +8,12 @@ import { useStartMenuStore } from '@/common/stores/startMenuStore';
 import { useCurrentUser } from '@/common/stores/usersStore';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { getAppById, getProgramShortcuts, getStartMenuShortcut, ProgramFolder, StartMenuSlot } from '@/apps/registry';
+import type { ExplorerLaunchArgs } from '@/apps/Explorer/locations';
+import { openHelp } from '@/apps/HelpCenter/openHelp';
+import { fileIconSet, pickIcon } from '@/apps/Explorer/model';
+import { openPath } from '@/apps/openPath';
+import { getBaseName, useFsStore } from '@/common/fs';
+import { useRecentDocumentsStore } from '@/common/stores/recentDocumentsStore';
 import { Avatar } from '@/components/atoms/Avatar/Avatar';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
@@ -44,6 +50,26 @@ import WMMSmallIcon from '@/assets/windows-icons/wmm2res.dll_14_128-8.png';
 
 /** Programmes de la colonne de gauche, sous Internet et le courrier. */
 const FREQUENT_APPS = ['notepad.exe', 'calc.exe', 'winmine.exe', 'taskmgr.exe'];
+
+/** « Mes documents récents » : les documents qui existent encore. */
+const RecentDocumentsItem: React.FC = () => {
+  const { t } = useTranslation();
+  const { paths, clear } = useRecentDocumentsStore();
+  const fs = useFsStore.getState();
+  const documents = paths.filter((path) => fs.exists(path));
+  return (
+    <MenuItem variant="startSecondary" label={t('startMenu.recentDocuments')} icon={MyRecentDocumentsIcon} primary>
+      <FloatingMenu variant="startMenu">
+        {documents.length === 0 && <MenuItem label={t('startMenu.recentEmpty')} disabled />}
+        {documents.map((path) => (
+          <MenuItem key={path} label={getBaseName(path)} icon={pickIcon(fileIconSet(path), 16)} title={path} onClick={() => openPath(path)} />
+        ))}
+        {documents.length > 0 && <MenuSeparator variant="startPrimaryContextual" />}
+        {documents.length > 0 && <MenuItem label={t('startMenu.recentClear')} onClick={clear} />}
+      </FloatingMenu>
+    </MenuItem>
+  );
+};
 
 interface StartMenuProps {
   /** Bouton Démarrer, qui ouvre et referme lui-même le menu. */
@@ -176,7 +202,7 @@ export const StartMenu: React.FC<StartMenuProps> = ({ triggerRef }) => {
           </div>
           <div className={styles.startMenuRightList} data-column="">
             {renderAppEntry('my-documents', true)}
-            <MenuItem variant="startSecondary" label={t('startMenu.recentDocuments')} icon={MyRecentDocumentsIcon} primary disabled />
+            <RecentDocumentsItem />
             {renderAppEntry('my-pictures', true)}
             {renderAppEntry('my-music', true)}
             {renderAppEntry('my-computer', true)}
@@ -185,8 +211,8 @@ export const StartMenu: React.FC<StartMenuProps> = ({ triggerRef }) => {
             <MenuItem variant="startSecondary" label={t('startMenu.defaultPrograms')} icon={DefaultProgramsIcon} disabled />
             <MenuItem variant="startSecondary" label={t('startMenu.printers')} icon={PrintersIcon} disabled />
             <MenuSeparator variant="startSecondary" />
-            <MenuItem variant="startSecondary" label={t('startMenu.help')} icon={HelpAndSupportIcon} disabled />
-            <MenuItem variant="startSecondary" label={t('startMenu.search')} icon={SearchIcon} disabled />
+            <MenuItem variant="startSecondary" label={t('startMenu.help')} icon={HelpAndSupportIcon} onClick={() => openHelp()} />
+            <MenuItem variant="startSecondary" label={t('startMenu.search')} icon={SearchIcon} onClick={() => launchApp('explorer.exe', { location: { kind: 'search' } } satisfies ExplorerLaunchArgs)} />
             <MenuItem variant="startSecondary" label={t('startMenu.run')} icon={RunIcon} onClick={openRunDialog} />
           </div>
         </div>

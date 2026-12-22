@@ -68,7 +68,7 @@ export const DesktopIcon: React.FC<DesktopIconProps> = ({
           className={styles.renameInput}
         />
       ) : (
-        <span className={styles.desktopIconLabel}>{label}</span>
+        <span className={styles.desktopIconLabel} data-item-name="">{label}</span>
       )}
     </div>
   </div>

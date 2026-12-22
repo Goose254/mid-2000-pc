@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useTranslation } from 'react-i18next';
 import styles from './paint.module.scss';
 
+import { openHelp } from '@/apps/HelpCenter/openHelp';
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { useDisplayStore, WallpaperPosition } from '@/common/stores/displayStore';
@@ -260,7 +261,7 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
         </WindowToolbarMenuButton>
         <WindowToolbarMenuButton label="?">
           <FloatingMenu>
-            <MenuItem label={t('menu.help.topics')} disabled />
+            <MenuItem label={t('menu.help.topics')} onClick={() => openHelp('paint')} />
             <MenuSeparator />
             <MenuItem label={t('menu.help.about')} onClick={() => setDialog('about')} />
           </FloatingMenu>

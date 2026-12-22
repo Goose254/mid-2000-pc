@@ -65,6 +65,7 @@ import Cd48 from '@/assets/windows-icons/shell32.dll_14_12-6.png';
 import Desktop48 from '@/assets/windows-icons/desk.cpl_14_40-6.png';
 import Recycle32 from '@/assets/windows-icons/shell32.dll_14_254-7.png';
 import ControlPanel32 from '@/assets/windows-icons/shell32.dll_14_137-8.png';
+import Search32 from '@/assets/windows-icons/shell32.dll_14_23-10.png';
 import NetworkPlaces from '@/assets/windows-icons/shell32.dll_14_47-8.png';
 import SharedFolder48 from '@/assets/windows-icons/shell32.dll_14_267-6.png';
 import FileText16 from '@/assets/windows-icons/file-text-16.png';
@@ -107,6 +108,7 @@ export const LOCALDISK_ICONS = uniform(LocalDisk48);
 export const FLOPPY_ICONS = uniform(Floppy48);
 export const CD_ICONS = uniform(Cd48);
 export const RECYCLE_ICONS = uniform(Recycle32);
+export const SEARCH_ICONS = uniform(Search32);
 export const CONTROL_PANEL_ICONS = uniform(ControlPanel32);
 
 // Icônes uniques (16px) pour le volet des tâches / l'arborescence / les dialogues.
@@ -135,6 +137,7 @@ export const sameLocation = (a: Location, b: Location): boolean => {
   if (a.kind !== b.kind) return false;
   if (a.kind === 'folder' && b.kind === 'folder') return a.path === b.path;
   if (a.kind === 'control' && b.kind === 'control') return a.category === b.category;
+  if (a.kind === 'search' && b.kind === 'search') return JSON.stringify(a.query) === JSON.stringify(b.query);
   return true;
 };
 
@@ -371,6 +374,8 @@ export const locationTitle = (loc: Location): string => {
       return i18n.t(loc.category ? `Explorer:category.${loc.category}` : 'common:apps.controlPanel');
     case 'folder':
       return folderDisplayName(loc.path);
+    case 'search':
+      return text('search.results');
   }
 };
 
@@ -383,6 +388,8 @@ export const locationIconSet = (loc: Location): IconSet => {
       return RECYCLE_ICONS;
     case 'control':
       return CONTROL_PANEL_ICONS;
+    case 'search':
+      return SEARCH_ICONS;
     case 'folder':
       return isDriveRoot(loc.path) ? LOCALDISK_ICONS : folderIconSet(loc.path);
   }
@@ -395,6 +402,8 @@ export const locationIcon = (loc: Location, size: IconSize = 16): string => pick
 export const parentLocation = (loc: Location): Location | null => {
   switch (loc.kind) {
     case 'computer':
+      return null;
+    case 'search':
       return null;
     case 'trash':
       return COMPUTER; // la Corbeille « remonte » vers le Bureau/Poste de travail
@@ -457,5 +466,8 @@ export type ViewMode = 'thumbnails' | 'tiles' | 'icons' | 'list' | 'details';
 export const VIEW_MODES: ViewMode[] = ['thumbnails', 'tiles', 'icons', 'list', 'details'];
 
 /** Vue par défaut d'un emplacement (Miniatures pour les dossiers d'images). */
-export const defaultViewMode = (loc: Location): ViewMode =>
-  loc.kind === 'control' ? 'icons' : loc.kind === 'folder' && isPictureFolder(loc.path) ? 'thumbnails' : 'tiles';
+export const defaultViewMode = (loc: Location): ViewMode => {
+  if (loc.kind === 'control') return 'icons';
+  if (loc.kind === 'search') return 'details';
+  return loc.kind === 'folder' && isPictureFolder(loc.path) ? 'thumbnails' : 'tiles';
+};

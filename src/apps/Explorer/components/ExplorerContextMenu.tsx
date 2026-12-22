@@ -10,6 +10,7 @@ import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
 import { FileMenuItems } from '@/components/organisms/FileMenu/FileMenuItems';
 import type { ExplorerItem } from '../items';
 import type { ExplorerLaunchArgs } from '../locations';
+import { folderLocation } from '../model';
 import { useExplorer } from '../useExplorer';
 import { ArrangeMenu, NewMenu, SendToMenu, ViewModeItems } from './menus';
 
@@ -31,13 +32,17 @@ const TrashItemMenu: React.FC<{ item: ExplorerItem }> = ({ item }) => {
   );
 };
 
+const launchSearch = (folder: string) =>
+  void useAppsStore.getState().launchApp('explorer.exe', { location: { kind: 'search', folder } } satisfies ExplorerLaunchArgs);
+
 const ItemMenu: React.FC<{ item: ExplorerItem }> = ({ item }) => {
   const { t } = useTranslation('Explorer');
-  const { openSelection, navigate, setClipboard, sendTo, deleteSelection, beginRename, setDialog, currentFolderPath } =
+  const { state, openSelection, navigate, setClipboard, sendTo, deleteSelection, beginRename, setDialog, currentFolderPath } =
     useExplorer();
   if (item.kind === 'applet') return <MenuItem label={t('menu.file.open')} primary onClick={openSelection} />;
 
   const { navigateTo } = item;
+  const isResult = state.location.kind === 'search';
   const isDrive = item.kind === 'drive';
   const args: ExplorerLaunchArgs = { location: navigateTo ?? undefined, showTree: true };
 
@@ -51,10 +56,17 @@ const ItemMenu: React.FC<{ item: ExplorerItem }> = ({ item }) => {
             disabled={!navigateTo}
             onClick={() => void useAppsStore.getState().launchApp('explorer.exe', args)}
           />
-          <MenuItem label={t('menu.file.search')} disabled />
+          <MenuItem
+            label={t('menu.file.search')}
+            disabled={navigateTo?.kind !== 'folder'}
+            onClick={() => navigateTo?.kind === 'folder' && launchSearch(navigateTo.path)}
+          />
         </>
       )}
       {item.kind === 'file' && item.path && <FileMenuItems path={item.path} />}
+      {isResult && item.origin && (
+        <MenuItem label={t('menu.file.openContaining')} onClick={() => navigate(folderLocation(item.origin ?? ''))} />
+      )}
       <MenuSeparator />
       {!isDrive && (
         <>

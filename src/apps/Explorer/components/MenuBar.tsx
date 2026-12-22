@@ -13,6 +13,7 @@ import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
 import WindowsBrand from '@/assets/explorer-toolbar-windows-icon.png';
 
 import { COMPUTER, folderLocation, locationTitle, SPECIAL_PATHS } from '../model';
+import { openHelp } from '@/apps/HelpCenter/openHelp';
 import { useExplorer } from '../useExplorer';
 import { ArrangeMenu, NewMenu, SendToMenu, ViewModeItems } from './menus';
 
@@ -106,12 +107,17 @@ export const MenuBar: React.FC = () => {
           />
           <MenuItem label={t('menu.view.explorerBar')}>
             <FloatingMenu>
-              <MenuItem label={t('toolbar.search')} disabled />
+              <MenuItem
+                label={t('toolbar.search')}
+                info="Ctrl+E"
+                mark={state.pane === 'search' && 'check'}
+                onClick={() => dispatch({ type: 'togglePane', pane: 'search' })}
+              />
               <MenuItem label={t('menu.favorites.label')} disabled />
               <MenuItem
                 label={t('toolbar.folders')}
-                mark={state.showTree && 'check'}
-                onClick={() => dispatch({ type: 'toggle', option: 'showTree' })}
+                mark={state.pane === 'folders' && 'check'}
+                onClick={() => dispatch({ type: 'togglePane', pane: 'folders' })}
               />
             </FloatingMenu>
           </MenuItem>
@@ -155,7 +161,7 @@ export const MenuBar: React.FC = () => {
 
       <WindowToolbarMenuButton label="?">
         <FloatingMenu>
-          <MenuItem label={t('menu.help.center')} disabled />
+          <MenuItem label={t('menu.help.center')} onClick={() => openHelp()} />
           <MenuSeparator />
           <MenuItem label={t('menu.help.about')} onClick={() => setDialog({ kind: 'about' })} />
         </FloatingMenu>

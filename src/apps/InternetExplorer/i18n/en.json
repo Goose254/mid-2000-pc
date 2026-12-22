@@ -64,7 +64,8 @@
         "today": "Today"
     },
     "search": {
-        "none": "No page contains \"{{query}}\"."
+        "none": "No page contains \"{{query}}\".",
+        "results": "Results for \"{{query}}\":"
     },
     "filter": {
         "html": "HTML Files"

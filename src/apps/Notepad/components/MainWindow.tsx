@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './notepad.module.scss';
 
+import { openHelp } from '@/apps/HelpCenter/openHelp';
 import { useFsStore } from '@/common/fs';
 import { systemDate } from '@/common/utils/systemClock';
 import { useWindowsStore } from '@/common/stores/windowsStore';
@@ -295,7 +296,7 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
 
         <WindowToolbarMenuButton label="?">
           <FloatingMenu>
-            <MenuItem label={t('menu.help.topics')} disabled />
+            <MenuItem label={t('menu.help.topics')} onClick={() => openHelp('notepad')} />
             <MenuSeparator />
             <MenuItem label={t('menu.help.about')} onClick={() => setDialog('about')} />
           </FloatingMenu>

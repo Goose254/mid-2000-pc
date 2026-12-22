@@ -8,6 +8,9 @@
 import type { SortDir, SortKey } from './items';
 import { defaultViewMode, Location, sameLocation, ViewMode } from './model';
 
+/** Volet gauche : tâches habituelles, arborescence ou Assistant Recherche. */
+export type ExplorerPane = 'tasks' | 'folders' | 'search';
+
 export interface ExplorerState {
   /** Emplacement courant. */
   location: Location;
@@ -16,8 +19,7 @@ export interface ExplorerState {
   /** Pile « Suivante » (le plus proche en tête). */
   forward: Location[];
   viewMode: ViewMode;
-  /** Volet gauche : arborescence (`true`) ou volet des tâches (`false`). */
-  showTree: boolean;
+  pane: ExplorerPane;
   showStatusBar: boolean;
   showGroups: boolean;
   /** Clés des éléments sélectionnés. */
@@ -35,7 +37,7 @@ export const initialExplorerState = (location: Location, showTree: boolean): Exp
   back: [],
   forward: [],
   viewMode: defaultViewMode(location),
-  showTree,
+  pane: location.kind === 'search' ? 'search' : showTree ? 'folders' : 'tasks',
   showStatusBar: true,
   showGroups: false,
   selection: [],
@@ -52,7 +54,9 @@ export type ExplorerAction =
   /** Avance (positif) ou recule (négatif) dans l'historique. */
   | { type: 'travel'; steps: number }
   | { type: 'setView'; mode: ViewMode }
-  | { type: 'toggle'; option: 'showTree' | 'showStatusBar' | 'showGroups' }
+  | { type: 'toggle'; option: 'showStatusBar' | 'showGroups' }
+  /** Montre un volet, ou revient aux tâches s'il est déjà là. */
+  | { type: 'togglePane'; pane: ExplorerPane }
   | { type: 'select'; keys: string[]; anchor?: string | null }
   | { type: 'setSort'; key: SortKey }
   | { type: 'beginRename'; key: string }
@@ -92,6 +96,8 @@ export const explorerReducer = (state: ExplorerState, action: ExplorerAction): E
       return { ...state, viewMode: action.mode };
     case 'toggle':
       return { ...state, [action.option]: !state[action.option] };
+    case 'togglePane':
+      return { ...state, pane: state.pane === action.pane ? 'tasks' : action.pane };
     case 'select':
       return {
         ...state,

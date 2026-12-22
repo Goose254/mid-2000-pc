@@ -8,12 +8,25 @@
  * ces définitions.
  */
 
+export interface SearchQuery {
+  /** Morceau du nom, ou motif avec `*` et `?`. */
+  name: string;
+  /** Texte contenu dans le fichier. */
+  text: string;
+  /** Dossier fouillé, sous-dossiers compris. */
+  folder: string;
+  modified: 'any' | 'week' | 'month' | 'year';
+  /** Familles de fichiers ; toutes si absent. */
+  kinds?: ('pictures' | 'music' | 'documents')[];
+}
+
 /** Un emplacement navigable de l'Explorateur. */
 export type Location =
   | { kind: 'computer' } // « Poste de travail » (racine virtuelle : les lecteurs)
   | { kind: 'folder'; path: string } // un dossier réel du lecteur C:
   | { kind: 'trash' } // la Corbeille (liste `trash` du store FS)
-  | { kind: 'control'; category?: string }; // le Panneau de configuration, ou l'une de ses catégories
+  | { kind: 'control'; category?: string } // le Panneau de configuration, ou l'une de ses catégories
+  | { kind: 'search'; query?: SearchQuery; folder?: string }; // une recherche faite, ou à faire (dans `folder`)
 
 export const COMPUTER: Location = { kind: 'computer' };
 export const TRASH: Location = { kind: 'trash' };

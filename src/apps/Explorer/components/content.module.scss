@@ -134,6 +134,17 @@ $sel: var(--selection, #316ac5);
     }
   }
 
+  .columnEdge {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 7px;
+    cursor: col-resize;
+    touch-action: none;
+  }
+
   .thLabel {
     text-overflow: ellipsis;
     overflow: hidden;

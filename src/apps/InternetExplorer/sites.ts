@@ -98,9 +98,11 @@ export const searchPages = async (query: string): Promise<{ url: string; title: 
 };
 
 const resultsHtml = async (query: string): Promise<string> => {
+  if (query.trim() === '') return '';
   const results = await searchPages(query);
   if (results.length === 0) return `<p>${escapeHtml(i18n.t('InternetExplorer:search.none', { query, interpolation: { escapeValue: false } }))}</p>`;
-  return `<ol>${results
+  const title = i18n.t('InternetExplorer:search.results', { query, interpolation: { escapeValue: false } });
+  return `<p>${escapeHtml(title)}</p><ol>${results
     .map(({ url, title, description }) => `<li><a href="${url}">${title}</a><br>${description}<br><small>${url}</small></li>`)
     .join('')}</ol>`;
 };

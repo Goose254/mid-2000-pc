@@ -27,6 +27,7 @@ import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
 import { FileMenuItems } from '@/components/organisms/FileMenu/FileMenuItems';
+import type { ExplorerLaunchArgs } from '@/apps/Explorer/locations';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { PropertiesDialog } from '@/components/organisms/PropertiesDialog/PropertiesDialog';
 import { DesktopContextMenu, DesktopSortKey } from './DesktopContextMenu';
@@ -48,6 +49,8 @@ import { DESKTOP_PATH, DesktopItem, fileIconId, RECYCLE_BIN_ID, useDesktopItems 
 const POSITIONS_KEY = 'desktop-icon-positions-v1';
 const SETTINGS_KEY = 'mid-2000-pc-desktop-v1';
 const DRAG_THRESHOLD = 4;
+/** Attente avant de renommer : le temps d'un éventuel double-clic (ms). */
+const SLOW_CLICK_MS = 500;
 
 interface DesktopSettings {
   autoArrange: boolean;
@@ -225,6 +228,10 @@ export const DesktopIcons: React.FC = () => {
     setPositions(arrangeInOrder([...shortcuts, ...files].map((item) => item.id), bounds));
   };
 
+  // Second clic sur le nom d'une icône déjà sélectionnée : elle se renomme, sauf double-clic.
+  const renameTimer = useRef<ReturnType<typeof setTimeout>>();
+  useEffect(() => () => clearTimeout(renameTimer.current), []);
+
   const refresh = () => {
     setIsRefreshing(true);
     setTimeout(() => setIsRefreshing(false), 80);
@@ -237,6 +244,15 @@ export const DesktopIcons: React.FC = () => {
     if (!area || renamingId) return;
     const id = (event.target as Element).closest<HTMLElement>('[data-icon-id]')?.dataset.iconId;
     const isToggling = event.ctrlKey || event.metaKey;
+    clearTimeout(renameTimer.current);
+    const clicked = items.find((item) => item.id === id);
+    const canRename =
+      document.activeElement === area &&
+      clicked !== undefined &&
+      clicked.path !== null &&
+      selection.length === 1 &&
+      selection[0] === id &&
+      (event.target as Element).closest('[data-item-name]') !== null;
     area.focus({ preventScroll: true });
 
     if (id && isToggling && event.button === 0) {
@@ -306,6 +322,7 @@ export const DesktopIcons: React.FC = () => {
       if (!id) return;
       if (!moved) {
         select([id]);
+        if (canRename) renameTimer.current = setTimeout(() => setRenamingId(id), SLOW_CLICK_MS);
         return;
       }
       if (end.type === 'pointercancel') return;
@@ -338,6 +355,7 @@ export const DesktopIcons: React.FC = () => {
   };
 
   const handleDoubleClick = (event: React.MouseEvent) => {
+    clearTimeout(renameTimer.current);
     // La capture du pointeur fait de la zone la cible du clic : on relit la position.
     const target = document.elementFromPoint(event.clientX, event.clientY);
     const id = target?.closest<HTMLElement>('[data-icon-id]')?.dataset.iconId;
@@ -359,6 +377,7 @@ export const DesktopIcons: React.FC = () => {
   // --- Clavier ---------------------------------------------------------------
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
+    clearTimeout(renameTimer.current);
     if (renamingId || event.target !== areaRef.current || !settings.showIcons) return;
     const { key } = event;
     const letter = key.toLowerCase();
@@ -388,6 +407,9 @@ export const DesktopIcons: React.FC = () => {
     } else if (key === 'F2') {
       event.preventDefault();
       if (selectedItems.length === 1 && selectedItems[0].path !== null) setRenamingId(selectedItems[0].id);
+    } else if (key === 'F3') {
+      event.preventDefault();
+      void useAppsStore.getState().launchApp('explorer.exe', { location: { kind: 'search' } } satisfies ExplorerLaunchArgs);
     } else if (key === 'F5') {
       event.preventDefault();
       refresh();

@@ -59,7 +59,7 @@ export interface ExplorerItem {
   editable: boolean;
   /** Deuxième ligne des Mosaïques (type de lecteur, espace libre…). */
   secondary?: string;
-  /** Dossier d'origine d'un élément de la Corbeille. */
+  /** Dossier d'origine d'un élément de la Corbeille, ou qui contient un résultat de recherche. */
   origin?: string;
   /** Capacité et espace libre d'un lecteur prêt. */
   totalBytes?: number;
@@ -189,14 +189,19 @@ export const columnsFor = (location: Location): SortKey[] => {
       return ['name', 'origin', 'modifiedAt', 'size', 'type'];
     case 'control':
       return ['name', 'comment'];
+    case 'search':
+      return ['name', 'origin', 'size', 'type', 'modifiedAt'];
     case 'folder':
       return ['name', 'size', 'type', 'modifiedAt'];
   }
 };
 
 /** Clé du nom d'une colonne ; dans la Corbeille, la date est celle de suppression. */
-export const columnLabelKey = (column: SortKey, location: Location): string =>
-  column === 'modifiedAt' && location.kind === 'trash' ? 'column.deletedAt' : `column.${column}`;
+export const columnLabelKey = (column: SortKey, location: Location): string => {
+  if (column === 'modifiedAt' && location.kind === 'trash') return 'column.deletedAt';
+  if (column === 'origin' && location.kind === 'search') return 'column.inFolder';
+  return `column.${column}`;
+};
 
 export const columnText = (item: ExplorerItem, column: SortKey): string => {
   switch (column) {

@@ -15,9 +15,12 @@ import { findByPrefix, isArrowKey, ItemBox, neighbourBox } from '../contentNavig
 import { columnLabelKey, columnsFor, columnText, ExplorerItem, SortKey } from '../items';
 import { IconSize, pickIcon, ViewMode } from '../model';
 import { useExplorer } from '../useExplorer';
+import { ColumnWidths, dragColumn, fittingWidth, measureColumns } from './columnResize';
 
 /** Délai de survol qui sélectionne, quand un simple clic ouvre (ms). */
 const HOVER_SELECT_MS = 350;
+/** Attente avant de renommer : le temps d'un éventuel double-clic (ms). */
+const SLOW_CLICK_MS = 500;
 /** Pause qui sépare deux recherches au clavier (ms). */
 const TYPE_AHEAD_MS = 1000;
 
@@ -43,7 +46,7 @@ const ItemLabel: React.FC<{ item: ExplorerItem; className: string }> = ({ item, 
   if (state.renaming === item.key) {
     return <RenameInput itemKey={item.key} name={item.label} onCommit={commitRename} onCancel={cancelRename} />;
   }
-  return <span className={`${styles.name} ${className}`}>{item.label}</span>;
+  return <span data-item-name="" className={`${styles.name} ${className}`}>{item.label}</span>;
 };
 
 /** Attributs communs à un élément, quelle que soit la vue. */
@@ -82,9 +85,27 @@ const DetailsView: React.FC = () => {
   const { items, groups, state, dispatch } = useExplorer();
   const itemProps = useItemProps();
   const columns = columnsFor(state.location);
+  const tableRef = useRef<HTMLTableElement>(null);
+  const [widths, setWidths] = useState<ColumnWidths>({});
+  // Tant qu'aucune n'a été tirée, les colonnes se partagent la largeur.
+  const isResized = columns.every((column) => widths[column] !== undefined);
+  const total = columns.reduce((sum, column) => sum + (widths[column] ?? 0), 0);
+
+  const startResize = (event: React.PointerEvent, column: SortKey) => {
+    if (event.button !== 0 || !tableRef.current) return;
+    event.stopPropagation();
+    const measured = measureColumns(tableRef.current, columns);
+    setWidths(measured);
+    dragColumn(event, measured[column] ?? 0, (width) => setWidths((current) => ({ ...current, [column]: width })));
+  };
+  const fitColumn = (column: SortKey) => {
+    if (!tableRef.current) return;
+    const measured = measureColumns(tableRef.current, columns);
+    setWidths({ ...measured, [column]: fittingWidth(tableRef.current, columns.indexOf(column)) });
+  };
 
   return (
-    <table className={styles.detailsTable}>
+    <table ref={tableRef} className={styles.detailsTable} style={isResized ? { width: total } : undefined}>
       <thead>
         <tr>
           {columns.map((column) => (
@@ -92,12 +113,23 @@ const DetailsView: React.FC = () => {
               key={column}
               className={`${styles.th} ${COLUMN_CLASSES[column]}`}
               aria-sort={state.sortKey === column ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : undefined}
+              style={isResized ? { width: widths[column] } : undefined}
               onClick={() => dispatch({ type: 'setSort', key: column })}
             >
               <span className={styles.thLabel}>{t(columnLabelKey(column, state.location))}</span>
               {state.sortKey === column && (
                 <span className={styles.sortArrow}>{state.sortDir === 'asc' ? '▲' : '▼'}</span>
               )}
+              <span
+                className={styles.columnEdge}
+                data-column-edge={column}
+                onPointerDown={(event) => startResize(event, column)}
+                onClick={(event) => event.stopPropagation()}
+                onDoubleClick={(event) => {
+                  event.stopPropagation();
+                  fitColumn(column);
+                }}
+              />
             </th>
           ))}
         </tr>
@@ -244,6 +276,8 @@ export const ContentView: React.FC = () => {
   const focusedKey = useRef<string | null>(null);
   const typeAhead = useRef({ text: '', time: 0 });
   const hoverTimer = useRef<ReturnType<typeof setTimeout>>();
+  /** Second clic sur le nom d'un élément déjà sélectionné : il se renomme, sauf double-clic. */
+  const renameTimer = useRef<ReturnType<typeof setTimeout>>();
 
   // Une fenêtre qui s'ouvre, ou change de dossier, répond tout de suite au clavier.
   useEffect(() => {
@@ -252,7 +286,13 @@ export const ContentView: React.FC = () => {
     const isTyping = document.activeElement?.closest('[data-popup]');
     if (isActive && !isTyping) innerRef.current?.focus({ preventScroll: true });
   }, [windowId, state.location]);
-  useEffect(() => () => clearTimeout(hoverTimer.current), []);
+  useEffect(
+    () => () => {
+      clearTimeout(hoverTimer.current);
+      clearTimeout(renameTimer.current);
+    },
+    []
+  );
 
   const itemOf = (key: string | null): ExplorerItem | undefined => items.find((item) => item.key === key);
 
@@ -303,6 +343,8 @@ export const ContentView: React.FC = () => {
   const handlePointerDown = (event: React.PointerEvent) => {
     if (state.renaming || (event.target as Element).closest('thead')) return;
     clearTimeout(hoverTimer.current);
+    clearTimeout(renameTimer.current);
+    const hadFocus = document.activeElement === innerRef.current;
     innerRef.current?.focus({ preventScroll: true });
     const item = itemOf(keyAt(event.target));
 
@@ -326,7 +368,12 @@ export const ContentView: React.FC = () => {
 
     const dragged = wasSelected ? explorer.selectedItems : [item];
     const paths = dragged.flatMap((candidate) => (candidate.kind !== 'drive' && candidate.path) || []);
-    const onClick = () => select([item.key]);
+    const isOnName = (event.target as Element).closest('[data-item-name]') !== null;
+    const canRename = isOnName && hadFocus && wasSelected && dragged.length === 1 && item.editable && !options.singleClick;
+    const onClick = () => {
+      select([item.key]);
+      if (canRename) renameTimer.current = setTimeout(() => explorer.beginRename(item.key), SLOW_CLICK_MS);
+    };
     if (paths.length === 0) {
       if (wasSelected) onClick();
       return;
@@ -349,6 +396,7 @@ export const ContentView: React.FC = () => {
   };
 
   const handleDoubleClick = (event: React.MouseEvent) => {
+    clearTimeout(renameTimer.current);
     const item = itemOf(keyAt(event.target));
     if (item && !state.renaming && !options.singleClick) open(item);
   };
@@ -422,6 +470,7 @@ export const ContentView: React.FC = () => {
   };
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
+    clearTimeout(renameTimer.current);
     const inner = innerRef.current;
     if (state.renaming || !inner) return;
     if (handleShortcut(event)) {

@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useRecentDocumentsStore } from '@/common/stores/recentDocumentsStore';
 import styles from './FileDialog.module.scss';
 
 import { entryToItem, ExplorerItem } from '@/apps/Explorer/items';
@@ -62,6 +63,10 @@ export const FileDialog: React.FC<FileDialogProps> = ({
   const [question, setQuestion] = useState<{ text: string; onConfirm?: () => void } | null>(null);
 
   const filter = filters[filterIndex];
+  const choose = (path: string) => {
+    useRecentDocumentsStore.getState().add(normalizePath(path));
+    onSelect(normalizePath(path));
+  };
   const title = t(mode === 'open' ? 'openTitle' : 'saveTitle');
 
   const items = useMemo(() => {
@@ -105,7 +110,7 @@ export const FileDialog: React.FC<FileDialogProps> = ({
     if (mode === 'open') {
       const withExtension = `${target}.${filter.extensions?.[0] ?? ''}`;
       if (!fs.exists(target) && fs.exists(withExtension)) target = withExtension;
-      if (fs.exists(target)) onSelect(normalizePath(target));
+      if (fs.exists(target)) choose(target);
       else setQuestion({ text: t('notFound', { name: input }) });
       return;
     }
@@ -117,9 +122,9 @@ export const FileDialog: React.FC<FileDialogProps> = ({
     } else if (!fs.exists(parentOf(target))) {
       setQuestion({ text: t('missingFolder', { name: input }) });
     } else if (fs.exists(target)) {
-      setQuestion({ text: t('overwrite', { path: target }), onConfirm: () => onSelect(normalizePath(target)) });
+      setQuestion({ text: t('overwrite', { path: target }), onConfirm: () => choose(target) });
     } else {
-      onSelect(normalizePath(target));
+      choose(target);
     }
   };
 

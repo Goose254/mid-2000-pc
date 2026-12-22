@@ -29,6 +29,8 @@ import SolitaireIcon from '@/assets/icons/solitaire.svg';
 import PaintIcon from '@/assets/icons/paint.svg';
 import type { PictureViewerLaunchArgs } from './PictureViewer/main';
 import type { CommandPromptLaunchArgs } from './CommandPrompt/main';
+import HelpIcon from '@/assets/windows-icons/shell32.dll_14_263-10.png';
+import type { HelpLaunchArgs } from './HelpCenter/openHelp';
 import type { InternetExplorerLaunchArgs } from './InternetExplorer/main';
 import type { MediaPlayerLaunchArgs } from './MediaPlayer/main';
 import { AUDIO_EXTENSIONS, extensionOf, IMAGE_EXTENSIONS, TEXT_EXTENSIONS } from '@/common/fs';
@@ -342,6 +344,24 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     multiInstance: true,
     defaultWindowSize: { width: 620, height: 460 },
     load: () => import('./WordPad/main').then((module) => module.WordPadApp),
+  }),
+  defineApp<HelpLaunchArgs>({
+    id: 'helpctr.exe',
+    executables: ['helpctr.exe'],
+    nameKey: 'apps.helpCenter',
+    icons: sameIcon(HelpIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 700, height: 480 },
+    load: () => import('./HelpCenter/main').then((module) => module.HelpCenterApp),
+  }),
+  defineApp({
+    id: 'winver.exe',
+    executables: ['winver.exe'],
+    nameKey: 'apps.aboutWindows',
+    icons: { large: ExplorerIcon48, medium: ExplorerIcon32, small: ExplorerIcon24, xsmall: SystemIcon16 },
+    multiInstance: false,
+    defaultWindowSize: { width: 420, height: 318 },
+    load: () => import('./WinVer/main').then((module) => module.WinVerApp),
   }),
   // --- Panneau de configuration ---------------------------------------------
   defineApp<DisplayLaunchArgs>({

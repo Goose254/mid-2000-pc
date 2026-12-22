@@ -22,7 +22,7 @@ export const FolderTree: React.FC = () => {
           className={styles.treeClose}
           aria-label={t('closePane')}
           title={t('closePane')}
-          onClick={() => dispatch({ type: 'toggle', option: 'showTree' })}
+          onClick={() => dispatch({ type: 'togglePane', pane: 'folders' })}
         >
           ×
         </button>

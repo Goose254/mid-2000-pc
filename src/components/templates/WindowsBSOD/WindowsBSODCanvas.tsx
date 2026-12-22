@@ -21,6 +21,8 @@ const TOP = 28; // ligne de base de la première ligne
 const LINE_HEIGHT = 16;
 const FONT_SIZE = 13;
 const BG = '#0000AA';
+/** Le clic ou la touche qui a provoqué l'erreur ne doit pas déjà redémarrer. */
+const KEY_DELAY_MS = 600;
 
 /**
  * Écran bleu de la mort (BSOD) Windows XP, rendu au canvas.
@@ -30,13 +32,13 @@ const BG = '#0000AA';
  * Le composant est destiné à être enveloppé dans `<Display width={640}
  * height={480}>` (comme le BIOS) : le canvas est dessiné à 640×480 puis
  * agrandi par Display, ce qui donne le bon ratio d'écran et le léger flou de
- * la police. Après quelques secondes, la machine « redémarre » via
+ * la police. Sur une touche, ou après quelques secondes, la machine « redémarre » via
  * `onComplete` (retour au BIOS).
  */
 export const WindowsBSODCanvas: React.FC<WindowsBSODCanvasProps> = ({
   processName,
   onComplete,
-  delayMs = 5000,
+  delayMs = 12000,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -93,7 +95,22 @@ export const WindowsBSODCanvas: React.FC<WindowsBSODCanvasProps> = ({
 
   useEffect(() => {
     const timer = setTimeout(onComplete, delayMs);
-    return () => clearTimeout(timer);
+    // Une touche ou un clic redémarre tout de suite. La capture évite que la
+    // touche n'agisse aussi sur le BIOS qui suit.
+    const restart = (event: Event) => {
+      if (performance.now() - start < KEY_DELAY_MS) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      onComplete();
+    };
+    const start = performance.now();
+    window.addEventListener('keydown', restart, true);
+    window.addEventListener('pointerdown', restart, true);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('keydown', restart, true);
+      window.removeEventListener('pointerdown', restart, true);
+    };
   }, [onComplete, delayMs]);
 
   return <canvas ref={canvasRef} style={{ display: 'block', cursor: 'none' }} />;

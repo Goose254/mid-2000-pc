@@ -67,13 +67,19 @@ export const Toolbar: React.FC = () => {
         onClick={() => parent && navigate(parent)}
       />
       <MenuSeparator direction="vertical" />
-      <WindowToolbarButton icon={SearchIcon} label={t('toolbar.search')} disabled />
+      <WindowToolbarButton
+        icon={SearchIcon}
+        label={t('toolbar.search')}
+        onClick={() => dispatch({ type: 'togglePane', pane: 'search' })}
+        className={state.pane === 'search' ? styles.toolbarActive : undefined}
+        aria-pressed={state.pane === 'search'}
+      />
       <WindowToolbarButton
         icon={FoldersIcon}
         label={t('toolbar.folders')}
-        onClick={() => dispatch({ type: 'toggle', option: 'showTree' })}
-        className={state.showTree ? styles.toolbarActive : undefined}
-        aria-pressed={state.showTree}
+        onClick={() => dispatch({ type: 'togglePane', pane: 'folders' })}
+        className={state.pane === 'folders' ? styles.toolbarActive : undefined}
+        aria-pressed={state.pane === 'folders'}
       />
       <MenuSeparator direction="vertical" />
       <WindowToolbarButton icon={ViewsIcon} title={t('toolbar.views')} aria-label={t('toolbar.views')}>

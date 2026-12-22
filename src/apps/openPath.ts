@@ -3,6 +3,7 @@ import { extensionOf, fileKind, getBaseName, normalizePath, useFsStore } from '@
 import { useAppsStore } from '@/common/stores/appsStore';
 import type { ExplorerLaunchArgs } from './Explorer/locations';
 import type { InternetExplorerLaunchArgs } from './InternetExplorer/main';
+import { useRecentDocumentsStore } from '@/common/stores/recentDocumentsStore';
 import type { DocumentLaunchArgs } from '@/components/organisms/FileDialog/useFileDocument';
 import { isInstalled } from '@/common/stores/componentsStore';
 import { runControl } from './controlCommand';
@@ -54,6 +55,7 @@ export const openPath = (path: string): OpenResult => {
     default: {
       const app = getAppsForFile(name).find(({ id }) => isInstalled(id));
       if (!app) return 'noProgram';
+      useRecentDocumentsStore.getState().add(target);
       launchApp(app.id, { path: target } satisfies DocumentLaunchArgs);
       return 'opened';
     }

@@ -1,0 +1,207 @@
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import styles from './search.module.scss';
+
+import type { InternetExplorerLaunchArgs } from '@/apps/InternetExplorer/main';
+import { HOME_URL } from '@/apps/InternetExplorer/address';
+import { openHelp } from '@/apps/HelpCenter/openHelp';
+import { ROOT_PATH } from '@/common/fs';
+import { useAppsStore } from '@/common/stores/appsStore';
+import { isInstalled } from '@/common/stores/componentsStore';
+import { Button } from '@/components/atoms/Button/Button';
+import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
+import { Input } from '@/components/atoms/Input/Input';
+import { Select } from '@/components/atoms/Select/Select';
+import { SearchQuery } from '../locations';
+import { folderDisplayName, SPECIAL_PATHS } from '../model';
+import { useExplorer } from '../useExplorer';
+import { SearchDog } from './SearchDog';
+
+type Step = 'menu' | 'media' | 'documents' | 'all' | 'results';
+
+const AGES: SearchQuery['modified'][] = ['any', 'week', 'month', 'year'];
+/** Le temps que le chien fasse son travail. */
+const SEARCH_MS = 900;
+
+const Choice: React.FC<{ label: string; onClick: () => void; disabled?: boolean }> = ({ label, onClick, disabled }) => (
+  <li>
+    <button type="button" className={styles.choice} disabled={disabled} onClick={onClick}>
+      {label}
+    </button>
+  </li>
+);
+
+/** Assistant Recherche : une question, un formulaire, puis les résultats à droite. */
+export const SearchPane: React.FC = () => {
+  const { t } = useTranslation('Explorer', { keyPrefix: 'search' });
+  const { state, dispatch, currentFolderPath, navigate, items } = useExplorer();
+  const { location } = state;
+  const shown = location.kind === 'search' ? location.query : undefined;
+
+  const [step, setStep] = useState<Step>(shown ? 'results' : 'menu');
+  const [form, setForm] = useState<Exclude<Step, 'menu' | 'results'>>('all');
+  const [isSearching, setIsSearching] = useState(false);
+  const [name, setName] = useState('');
+  const [text, setText] = useState('');
+  const [modified, setModified] = useState<SearchQuery['modified']>('any');
+  const [media, setMedia] = useState({ pictures: true, music: true });
+  const [folder, setFolder] = useState<string>(
+    (location.kind === 'search' ? location.folder : currentFolderPath) ?? ROOT_PATH
+  );
+
+  const places = [ROOT_PATH, SPECIAL_PATHS.myDocuments, SPECIAL_PATHS.desktop, SPECIAL_PATHS.myPictures, SPECIAL_PATHS.myMusic];
+  if (!places.includes(folder)) places.unshift(folder);
+
+  const goTo = (next: Step) => {
+    if (next !== 'menu' && next !== 'results') setForm(next);
+    setStep(next);
+  };
+
+  const query: SearchQuery = {
+    name,
+    text: form === 'all' ? text : '',
+    folder: form === 'all' ? folder : ROOT_PATH,
+    modified: form === 'media' ? 'any' : modified,
+  };
+  if (form === 'media') query.kinds = [...(media.pictures ? ['pictures' as const] : []), ...(media.music ? ['music' as const] : [])];
+  if (form === 'documents') query.kinds = ['documents'];
+
+  useEffect(() => {
+    if (!isSearching) return;
+    const timer = window.setTimeout(() => {
+      setIsSearching(false);
+      setStep('results');
+      navigate({ kind: 'search', query });
+    }, SEARCH_MS);
+    return () => window.clearTimeout(timer);
+    // La recherche part avec ce que contenait le formulaire au clic.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isSearching]);
+
+  const close = () => dispatch({ type: 'togglePane', pane: 'search' });
+
+  const nameField = (
+    <label>
+      {t('name')}
+      <Input value={name} autoFocus onChange={(event) => setName(event.target.value)} />
+    </label>
+  );
+  const modifiedField = (
+    <label>
+      {t('modified')}
+      <Select value={modified} onChange={(event) => setModified(event.target.value as SearchQuery['modified'])}>
+        {AGES.map((age) => (
+          <option key={age} value={age}>
+            {t(`age.${age}`)}
+          </option>
+        ))}
+      </Select>
+    </label>
+  );
+
+  return (
+    <aside className={styles.pane} aria-label={t('title')}>
+      <header>
+        <span>{t('title')}</span>
+        <button type="button" aria-label={t('close')} title={t('close')} onClick={close}>
+          ×
+        </button>
+      </header>
+      <div className={styles.body}>
+        <div className={styles.bubble}>
+          {isSearching && (
+            <>
+              <h3>{t('searching')}</h3>
+              <p>{t('searchingIn', { folder: folderDisplayName(query.folder) })}</p>
+              <div className={styles.buttons}>
+                <Button onClick={() => setIsSearching(false)}>{t('stop')}</Button>
+              </div>
+            </>
+          )}
+
+          {!isSearching && step === 'menu' && (
+            <>
+              <h3>{t('question')}</h3>
+              <ul>
+                <Choice label={t('choice.media')} onClick={() => goTo('media')} />
+                <Choice label={t('choice.documents')} onClick={() => goTo('documents')} />
+                <Choice label={t('choice.all')} onClick={() => goTo('all')} />
+                <Choice label={t('choice.computers')} disabled onClick={() => undefined} />
+                <Choice label={t('choice.help')} onClick={() => openHelp()} />
+              </ul>
+              <p>{t('also')}</p>
+              <ul>
+                <Choice
+                  label={t('choice.internet')}
+                  disabled={!isInstalled('iexplore.exe')}
+                  onClick={() =>
+                    void useAppsStore
+                      .getState()
+                      .launchApp('iexplore.exe', { url: `${HOME_URL}recherche?q=` } satisfies InternetExplorerLaunchArgs)
+                  }
+                />
+              </ul>
+            </>
+          )}
+
+          {!isSearching && step !== 'menu' && step !== 'results' && (
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                setIsSearching(true);
+              }}
+            >
+              <h3>{t(`form.${step}`)}</h3>
+              {step === 'media' && (
+                <>
+                  <Checkbox label={t('pictures')} checked={media.pictures} onChange={(event) => setMedia({ ...media, pictures: event.target.checked })} />
+                  <Checkbox label={t('music')} checked={media.music} onChange={(event) => setMedia({ ...media, music: event.target.checked })} />
+                </>
+              )}
+              {step === 'documents' && modifiedField}
+              {nameField}
+              {step === 'all' && (
+                <>
+                  <label>
+                    {t('text')}
+                    <Input value={text} onChange={(event) => setText(event.target.value)} />
+                  </label>
+                  <label>
+                    {t('folder')}
+                    <Select value={folder} onChange={(event) => setFolder(event.target.value)}>
+                      {places.map((place) => (
+                        <option key={place} value={place}>
+                          {folderDisplayName(place)}
+                        </option>
+                      ))}
+                    </Select>
+                  </label>
+                  {modifiedField}
+                </>
+              )}
+              <div className={styles.buttons}>
+                <Button type="button" onClick={() => goTo('menu')}>
+                  {t('back')}
+                </Button>
+                <Button type="submit">{t('submit')}</Button>
+              </div>
+            </form>
+          )}
+
+          {!isSearching && step === 'results' && (
+            <>
+              <h3>{shown ? t('found', { count: items.length }) : t('finished')}</h3>
+              <p>{t(shown && items.length === 0 ? 'nothing' : 'satisfied')}</p>
+              <ul>
+                <Choice label={t('choice.done')} onClick={close} />
+                <Choice label={t('choice.refine')} onClick={() => goTo(form)} />
+                <Choice label={t('choice.restart')} onClick={() => goTo('menu')} />
+              </ul>
+            </>
+          )}
+        </div>
+        <SearchDog isSearching={isSearching} />
+      </div>
+    </aside>
+  );
+};

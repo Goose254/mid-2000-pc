@@ -1,0 +1,44 @@
+{
+    "title": "Help and Support Center",
+    "back": "Back",
+    "forward": "Forward",
+    "home": "Home",
+    "history": "History",
+    "search": "Search",
+    "go": "Start searching",
+    "pickTopic": "Pick a Help topic",
+    "pickTask": "Pick a task",
+    "didYouKnow": "Did you know?",
+    "pickInList": "Pick a topic in the list on the left.",
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results",
+    "noResult": "No topic contains \"{{query}}\". Try another word.",
+    "noHistory": "You have not opened any topic yet.",
+    "cannotRun": "Cannot open {{name}}. The program may have been removed.",
+    "group": {
+        "basics": "Windows basics",
+        "files": "Files and folders",
+        "customize": "Customizing your computer",
+        "programs": "Programs and games",
+        "fix": "Fixing a problem"
+    },
+    "groupHint": {
+        "basics": "The desktop, windows and keyboard shortcuts.",
+        "files": "Organize, find and recover your documents.",
+        "customize": "Wallpaper, sounds, user accounts.",
+        "programs": "Write, draw, listen, browse, play.",
+        "fix": "Frozen program, blue screen, forgotten password."
+    },
+    "task": {
+        "programs": "Add or remove programs",
+        "system": "See information about your computer",
+        "taskManager": "Close a program that is not responding",
+        "about": "Find out which version of Windows you have"
+    },
+    "tip": {
+        "paint": "A picture drawn in Paint can become your wallpaper: open the File menu.",
+        "cmd": "A .bat file holds commands: double-click it to run them one after the other.",
+        "rename": "To rename a file, click its name a second time after a short pause.",
+        "solitaire": "In Solitaire, a right-click sends every possible card to the suits."
+    }
+}

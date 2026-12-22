@@ -46,6 +46,7 @@ import {
   VIRTUAL_DRIVES,
 } from './model';
 import type { ExplorerLaunchArgs } from './locations';
+import { searchFiles } from './search';
 import { explorerReducer, initialExplorerState } from './state';
 import { isTrashItem, restoreTrashItems, trashItemId } from './trash';
 import { ContextMenuState, DialogState, ExplorerContext, ExplorerContextValue, MessageState } from './useExplorer';
@@ -67,6 +68,10 @@ const readItems = (location: Location, showHidden: boolean): ExplorerItem[] => {
     case 'control':
       // Les catégories ont leur propre vue (`CategoryView`).
       return useFolderOptionsStore.getState().options.classicControlPanel ? APPLETS.map(appletToItem) : [];
+    case 'search':
+      return location.query
+        ? searchFiles(location.query, showHidden).map((entry) => ({ ...entryToItem(entry), origin: getParentPath(entry.path) ?? '' }))
+        : [];
     case 'folder':
       if (!fs.exists(location.path)) return [];
       return fs

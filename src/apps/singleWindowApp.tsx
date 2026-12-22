@@ -48,6 +48,11 @@ export const singleWindowApp = <Args = undefined,>(
       <img src={this.icons.xsmall} alt="" />,
       { size, ...options }
     );
-    return { killInstance: () => {} };
+    return {
+      killInstance: () => {},
+      // Relancée alors qu'elle est déjà ouverte, sa fenêtre reçoit les nouveaux arguments.
+      reopen: (next) =>
+        useWindowsStore.getState().updateWindow(windowId, { content: <MainWindow windowId={windowId} args={next as Args} /> }),
+    };
   },
 });

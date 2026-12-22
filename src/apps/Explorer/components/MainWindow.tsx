@@ -11,6 +11,7 @@ import { Toolbar } from './Toolbar';
 import { AddressBar } from './AddressBar';
 import { TaskPane } from './TaskPane';
 import { FolderTree } from './FolderTree';
+import { SearchPane } from './SearchPane';
 import { CategoryView } from './CategoryView';
 import { ContentView } from './ContentView';
 import { StatusBar } from './StatusBar';
@@ -19,16 +20,25 @@ import { ExplorerDialogs } from './ExplorerDialogs';
 
 /** Corps de l'Explorateur (une fois le contexte fourni). */
 const ExplorerShell: React.FC = () => {
-  const { state, options } = useExplorer();
+  const { state, dispatch, options } = useExplorer();
   const showsCategories = state.location.kind === 'control' && !options.classicControlPanel;
   return (
-    <div className={styles.explorer}>
+    <div
+      className={styles.explorer}
+      onKeyDown={(event) => {
+        const isSearchKey = event.key === 'F3' || (event.ctrlKey && ['e', 'f'].includes(event.key.toLowerCase()));
+        if (!isSearchKey) return;
+        event.preventDefault();
+        dispatch({ type: 'togglePane', pane: 'search' });
+      }}
+    >
       <MenuBar />
       <Toolbar />
       <AddressBar />
       <div className={styles.body}>
-        {state.showTree && <FolderTree />}
-        {!state.showTree && options.commonTasks && (
+        {state.pane === 'folders' && <FolderTree />}
+        {state.pane === 'search' && <SearchPane />}
+        {state.pane === 'tasks' && options.commonTasks && (
           <OverlayScrollbarsComponent
             className={`overlayscrollbars-react ${styles.taskScroll}`}
             options={{ scrollbars: { autoHide: 'never', clickScroll: true } }}
