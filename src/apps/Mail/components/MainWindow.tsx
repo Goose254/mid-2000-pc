@@ -16,6 +16,7 @@ import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { StatusBarItem } from '@/components/atoms/StatusBarItem/StatusBarItem';
 import { WindowStatusBar } from '@/components/atoms/WindowStatusBar/WindowStatusBar';
 import { WindowToolbar } from '@/components/atoms/WindowToolbar/WindowToolbar';
+import { PaneHeader } from '@/components/atoms/PaneHeader/PaneHeader';
 import { MenuBar } from '@/components/molecules/MenuBar/MenuBar';
 import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
@@ -33,6 +34,10 @@ import ForwardIcon from '@/assets/icons/mail-forward.svg';
 import InboxIcon from '@/assets/icons/mail-inbox.svg';
 import LocalIcon from '@/assets/icons/mail-local.svg';
 import NewIcon from '@/assets/icons/mail-new.svg';
+import AddressBookIcon from '@/assets/program-icons/wab.exe_14_IDI_ICON_ABOOK-7.png';
+import LettersArt from '@/assets/icons/oe-letters.svg';
+import PenArt from '@/assets/icons/oe-pen.svg';
+import OnlineIcon from '@/assets/icons/tray-network.svg';
 import OutboxIcon from '@/assets/icons/mail-outbox.svg';
 import OutlookIcon from '@/assets/program-icons/msoeres.dll_14_52-6.png';
 import OutlookSmallIcon from '@/assets/program-icons/msoeres.dll_14_52-8.png';
@@ -68,7 +73,8 @@ export const MailMainWindow: React.FC<{ windowId: string; pid: string }> = ({ wi
   const [folder, setFolder] = useState<MailFolder | 'home'>('home');
   const [selected, setSelected] = useState<string[]>([]);
   const [sort, setSort] = useState<{ key: SortKey; isAscending: boolean }>({ key: 'time', isAscending: false });
-  const [panes, setPanes] = useState({ contacts: true, preview: true });
+  const [showsTip, setShowsTip] = useState(true);
+  const [panes, setPanes] = useState({ folders: true, contacts: true, preview: true });
   const [query, setQuery] = useState('');
   const [work, setWork] = useState<string | null>(null);
   const [status, setStatus] = useState('');
@@ -226,6 +232,7 @@ export const MailMainWindow: React.FC<{ windowId: string; pid: string }> = ({ wi
   return (
     <div className={styles.window}>
       <MenuBar
+        isBand
         menus={[
           {
             label: t('menu.file'),
@@ -257,6 +264,7 @@ export const MailMainWindow: React.FC<{ windowId: string; pid: string }> = ({ wi
           {
             label: t('menu.view'),
             items: [
+              { label: t('folders'), mark: panes.folders && 'check', onClick: () => setPanes({ ...panes, folders: !panes.folders }) },
               { label: t('contacts'), mark: panes.contacts && 'check', onClick: () => setPanes({ ...panes, contacts: !panes.contacts }) },
               { label: t('menu.preview'), mark: panes.preview && 'check', onClick: () => setPanes({ ...panes, preview: !panes.preview }) },
             ],
@@ -274,7 +282,8 @@ export const MailMainWindow: React.FC<{ windowId: string; pid: string }> = ({ wi
         ]}
       />
       <WindowToolbar variant="gradient" className={styles.toolbar}>
-        <ToolButton icon={NewIcon} label={t('tool.new')} onClick={create} />
+        <span className="toolbar-grip" />
+        <ToolButton icon={NewIcon} label={t('tool.new')} hasArrow onClick={create} />
         <MenuSeparator direction="vertical" />
         {folder !== 'home' && (
           <>
@@ -286,10 +295,10 @@ export const MailMainWindow: React.FC<{ windowId: string; pid: string }> = ({ wi
             <MenuSeparator direction="vertical" />
           </>
         )}
-        <ToolButton icon={SendReceiveIcon} label={t('tool.sendReceive')} onClick={() => checkMail(true)} />
+        <ToolButton icon={SendReceiveIcon} label={t('tool.sendReceive')} hasArrow onClick={() => checkMail(true)} />
         <MenuSeparator direction="vertical" />
         <ToolButton icon={AddressesIcon} label={t('tool.addresses')} onClick={openAddressBook} />
-        <ToolButton icon={FindIcon} label={t('tool.find')} disabled={folder === 'home'} onClick={() => setDialog('find')} />
+        <ToolButton icon={FindIcon} label={t('tool.find')} hasArrow onClick={() => setDialog('find')} />
       </WindowToolbar>
       <div className={styles.folderBar}>
         <img src={folder === 'home' ? OutlookSmallIcon : FOLDER_ICONS[folder]} alt="" />
@@ -298,8 +307,11 @@ export const MailMainWindow: React.FC<{ windowId: string; pid: string }> = ({ wi
       </div>
 
       <div className={styles.panes}>
+        {(panes.folders || panes.contacts) && (
         <div className={styles.side}>
-          <div className={styles.sideTitle}>{t('folders')}</div>
+          {panes.folders && (
+            <>
+          <PaneHeader title={t('folders')} closeLabel={tDialog('close')} onClose={() => setPanes({ ...panes, folders: false })} />
           <ul className={styles.folders} role="tree">
             <li role="treeitem" aria-selected={folder === 'home'}>
               <button type="button" onClick={() => openFolder('home')}>
@@ -330,9 +342,11 @@ export const MailMainWindow: React.FC<{ windowId: string; pid: string }> = ({ wi
               </ul>
             </li>
           </ul>
+            </>
+          )}
           {panes.contacts && (
             <>
-              <div className={styles.sideTitle}>{t('contacts')}</div>
+              <PaneHeader title={`${t('contacts')} ▾`} closeLabel={tDialog('close')} onClose={() => setPanes({ ...panes, contacts: false })} />
               <div className={styles.contacts}>
                 {contacts.map(({ id, name, address }) => (
                   <button key={id} type="button" title={address} onDoubleClick={() => openMail(pid, { to: name })} onKeyDown={({ key }) => key === 'Enter' && openMail(pid, { to: name })}>
@@ -344,37 +358,53 @@ export const MailMainWindow: React.FC<{ windowId: string; pid: string }> = ({ wi
             </>
           )}
         </div>
+        )}
 
         {folder === 'home' ? (
           <div className={styles.home}>
             <h1>
-              <img src={OutlookIcon} alt="" />
-              Outlook <em>Express</em>
+              <strong>Outlook</strong>
+              <em>Express</em>
             </h1>
-            <div>
-              <section>
-                <h2>{t('home.mail')}</h2>
-                <p>
-                  <img src={InboxIcon} alt="" />
-                  {unread > 0 ? (
-                    <button type="button" onClick={() => openFolder('inbox')}>
-                      {t('home.unread', { count: unread })}
+            <div className={styles.homeBar}>
+              <button type="button" onClick={() => setDialog('find')}>{t('home.find')}</button>
+            </div>
+            <div className={styles.homeBody}>
+              <div>
+                <section style={{ backgroundImage: `url("${LettersArt}")` }}>
+                  <h2>{t('home.mail')}</h2>
+                  <p>
+                    <img src={UnreadIcon} alt="" />
+                    {unread > 0 ? (
+                      <button type="button" className={styles.unread} onClick={() => openFolder('inbox')}>
+                        {t('home.unread', { count: unread })}
+                      </button>
+                    ) : (
+                      t('home.none')
+                    )}
+                  </p>
+                  <button type="button" onClick={create}>{t('home.create')}</button>
+                  <button type="button" onClick={() => openFolder('inbox')}>{t('home.read')}</button>
+                </section>
+                <section style={{ backgroundImage: `url("${PenArt}")` }}>
+                  <h2>{t('contacts')}</h2>
+                  <p>
+                    <img src={AddressBookIcon} alt="" />
+                    <button type="button" onClick={openAddressBook}>{t('home.addressBook')}</button>
+                  </p>
+                </section>
+              </div>
+              {showsTip && (
+                <aside>
+                  <h2>
+                    {t('home.tip')}
+                    <button type="button" aria-label={tDialog('close')} onClick={() => setShowsTip(false)}>
+                      ✕
                     </button>
-                  ) : (
-                    t('home.none')
-                  )}
-                </p>
-                <button type="button" onClick={create}>{t('home.create')}</button>
-                <button type="button" onClick={() => openFolder('inbox')}>{t('home.read')}</button>
-              </section>
-              <section>
-                <h2>{t('contacts')}</h2>
-                <button type="button" onClick={openAddressBook}>{t('home.addressBook')}</button>
-              </section>
-              <section>
-                <h2>{t('home.tip')}</h2>
-                <p>{t('home.tipText')}</p>
-              </section>
+                  </h2>
+                  <p>{t('home.tipText')}</p>
+                </aside>
+              )}
             </div>
           </div>
         ) : (
@@ -439,8 +469,14 @@ export const MailMainWindow: React.FC<{ windowId: string; pid: string }> = ({ wi
         <StatusBarItem>
           {folder === 'home' ? '' : t('status.count', { count: listed.length, unread: listed.filter(({ isRead }) => !isRead).length })}
         </StatusBarItem>
-        <StatusBarItem>{work ?? status}</StatusBarItem>
-        <StatusBarItem>{t(isOnline() ? 'status.online' : 'status.offline')}</StatusBarItem>
+        <StatusBarItem className={styles.connection}>
+          <img src={OnlineIcon} alt="" />
+          {t(isOnline() ? 'status.online' : 'status.offline')}
+        </StatusBarItem>
+        <StatusBarItem className={styles.news}>
+          <img src={OutlookSmallIcon} alt="" />
+          {work || status || t('status.none')}
+        </StatusBarItem>
       </WindowStatusBar>
 
       {menu && (
@@ -449,7 +485,10 @@ export const MailMainWindow: React.FC<{ windowId: string; pid: string }> = ({ wi
         </ContextMenu>
       )}
       {dialog === 'find' && (
-        <FormDialog windowId={windowId} title={t('findTitle')} onSubmit={() => setQuery(query.trim())} onClose={() => setDialog(null)}>
+        <FormDialog windowId={windowId} title={t('findTitle')} onSubmit={() => {
+          setQuery(query.trim());
+          if (folder === 'home') openFolder('inbox');
+        }} onClose={() => setDialog(null)}>
           <label className={styles.findField}>
             {t('findWhat')}
             <Input value={query} autoFocus onChange={({ target }) => setQuery(target.value)} />

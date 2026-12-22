@@ -7,7 +7,9 @@
 }
 
 .toolbar > div {
-  min-height: 48px;
+  min-height: 52px;
+  align-items: center;
+  padding-left: 0;
   overflow: hidden;
 }
 
@@ -17,10 +19,11 @@
   align-items: center;
   flex-shrink: 0;
   gap: 1px;
-  min-width: 46px;
+  position: relative;
+  min-width: 72px;
   max-width: 116px;
-  height: 44px;
-  padding: 2px 4px;
+  height: 50px;
+  padding: 6px 4px 0;
   border: 1px solid transparent;
   border-radius: 3px;
   background: none;
@@ -32,11 +35,25 @@
     height: 24px;
   }
 
-  span {
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  // Au plus large que le bouton, un libellé reste entier.
+  > span {
+    flex-shrink: 0;
+  }
+
+  &.withArrow {
+    min-width: 92px;
+    margin-right: 4px;
+    padding-right: 20px;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 20px;
+      right: 6px;
+      border: 3px solid transparent;
+      border-top-color: currentColor;
+      border-bottom: 0;
+    }
   }
 
   &:not(:disabled):hover {
@@ -64,12 +81,13 @@
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  gap: 6px;
-  height: 24px;
-  padding: 0 8px;
-  background: #808080;
+  gap: 5px;
+  height: 23px;
+  margin: 3px 2px 4px 0;
+  padding: 0 5px;
+  background: #aca899;
   color: #fff;
-  font: bold 14px var(--font-heading);
+  font: 17px var(--font-smooth);
 
   small {
     font: 11px var(--font-ui);
@@ -84,27 +102,36 @@
 .panes {
   display: flex;
   flex: 1;
-  gap: 3px;
+  gap: 4px;
   min-height: 0;
 }
 
 .side {
   display: flex;
   flex-direction: column;
-  flex: 0 0 176px;
+  flex: 0 0 197px;
   min-height: 0;
   border: 1px solid #aca899;
   background: #fff;
 }
 
-.sideTitle {
-  flex-shrink: 0;
-  padding: 2px 6px;
-  border-bottom: 1px solid #aca899;
+// Un volet : son nom, puis sa liste, bordés d'un trait gris.
+.side header {
+  height: 19px;
+  padding: 0 4px;
+  border: 0;
   background: #ece9d8;
+  box-shadow: inset 0 -1px #aca899, inset 1px 1px #fff;
 
   &:not(:first-child) {
-    border-top: 1px solid #aca899;
+    height: 23px;
+    border-top: 4px solid #ece9d8;
+    box-shadow: inset 0 -1px #aca899, inset 0 1px #aca899, inset 1px 2px #fff;
+  }
+
+  button {
+    margin: 0;
+    padding: 3px 4px;
   }
 }
 
@@ -122,13 +149,40 @@
   overflow: auto;
 
   ul {
-    margin-left: 14px;
+    margin-left: 19px;
+  }
+
+  // Pointillés entre un dossier et son parent.
+  ul li {
+    position: relative;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -11px;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(#aca899 1px, transparent 1px) 0 0 / 1px 2px;
+    }
+
+    &::after {
+      top: 9px;
+      width: 10px;
+      height: 1px;
+      background: linear-gradient(90deg, #aca899 1px, transparent 1px) 0 0 / 2px 1px;
+    }
+
+    &:last-child::before {
+      height: 9px;
+    }
   }
 
   button {
     display: flex;
     align-items: center;
-    height: 17px;
+    height: 18px;
     padding: 0;
     border: 0;
     background: none;
@@ -154,6 +208,10 @@
   }
 
   li[aria-selected='true'] > button span {
+    background: #ece9d8;
+  }
+
+  li[aria-selected='true'] > button:focus span {
     background: var(--selection, #316ac5);
     color: #fff;
   }
@@ -385,73 +443,134 @@
 .home {
   flex: 1;
   min-width: 0;
-  border: 1px solid #aca899;
+  border: 1px solid;
+  border-color: #aca899 #fff #fff #aca899;
+  box-shadow: inset 1px 1px #716f64;
+  padding: 1px 0 0 1px;
   background: #fff;
+  font: 11px/13px Verdana, 'DejaVu Sans', sans-serif;
   overflow: auto;
 
   h1 {
-    display: flex;
-    align-items: center;
-    gap: 8px;
     margin: 0;
-    padding: 10px 14px;
-    background: linear-gradient(90deg, #6d8fe0, #a9c1f3 55%, #fff);
-    color: #fff;
-    font: bold 22px var(--font-heading);
-    text-shadow: 1px 1px 1px rgb(0 0 60 / 45%);
+    height: 50px;
+    background: linear-gradient(#fff 25px, #000 25px);
+    font: bold 28px/28px Verdana, 'DejaVu Sans', sans-serif;
+    letter-spacing: -2px;
+
+    strong {
+      display: block;
+      height: 23px;
+      line-height: 26px;
+    }
 
     em {
-      font-weight: normal;
+      display: block;
+      padding-left: 26px;
+      color: #1b8cff;
+      font-size: 24px;
+      font-style: normal;
+      line-height: 25px;
     }
-
-    img {
-      width: 40px;
-      height: 40px;
-    }
   }
 
-  > div {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 18px;
-    padding: 16px;
-  }
-
-  h2 {
-    margin: 0 0 8px;
-    padding-bottom: 3px;
-    border-bottom: 1px solid #a9c1f3;
-    color: #1f3f94;
-    font: bold 13px var(--font-heading);
-  }
-
-  section > button,
-  p button {
-    display: block;
-    margin: 0 0 7px;
+  button {
     padding: 0;
     border: 0;
     background: none;
-    color: #1c4fc4;
+    color: #000;
     font: inherit;
     text-align: left;
     text-decoration: underline;
     cursor: var(--cursor-pointer, pointer);
+
+    &:hover {
+      color: #00f;
+    }
+  }
+
+  h2 {
+    margin: 0;
+    font: bold 11px/19px Verdana, 'DejaVu Sans', sans-serif;
+    letter-spacing: 0.5px;
+  }
+}
+
+.homeBar {
+  height: 23px;
+  padding: 0 20px;
+  background: #777;
+  line-height: 22px;
+  text-align: right;
+
+  button {
+    color: #ccc;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+}
+
+.homeBody {
+  display: flex;
+  min-height: calc(100% - 73px);
+
+  > div {
+    flex: 1;
+    min-width: 0;
+    padding-right: 9px;
+  }
+
+  section {
+    min-height: 74px;
+    padding-bottom: 14px;
+    background: right -9px top / 115px auto no-repeat;
+
+    // Le titre sur gris, prolongé par un filet.
+    h2 {
+      margin-bottom: 4px;
+      padding-left: 4px;
+      background:
+        linear-gradient(#ccc, #ccc) 0 0 / 140px 100% no-repeat,
+        linear-gradient(#ccc, #ccc) 0 100% / 100% 1px no-repeat;
+    }
+
+    > button,
+    p {
+      display: block;
+      margin: 0 12px 4px 38px;
+    }
   }
 
   p {
-    display: flex;
-    gap: 6px;
-    margin: 0 0 7px;
-    line-height: 16px;
+    margin: 0;
+  }
 
-    img {
-      width: 16px;
-      height: 16px;
+  img {
+    display: inline;
+    width: 16px;
+    height: 16px;
+    margin-right: 4px;
+    vertical-align: -4px;
+  }
+
+  aside {
+    flex: 0 0 116px;
+    padding: 6px;
+    background: #ccc;
+
+    h2 {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      line-height: 16px;
     }
 
-    button {
-      margin: 0;
+    h2 button {
+      text-decoration: none;
     }
   }
 }
@@ -530,27 +649,97 @@
   margin-bottom: 6px;
 }
 
+// --- Carnet d'adresses ------------------------------------------------------------
+
+.bookToolbar {
+  display: flex;
+  flex-shrink: 0;
+  height: 43px;
+  border: 1px solid;
+  border-color: #aca899 #fff #aca899 #aca899;
+  box-shadow: inset 1px 1px #fff, 0 1px #fff;
+  overflow: hidden;
+
+  .toolButton {
+    min-width: 62px;
+    height: 41px;
+    padding-top: 2px;
+
+    img {
+      width: 22px;
+      height: 22px;
+    }
+  }
+}
+
+.bookPanes {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+  min-height: 0;
+  padding-top: 6px;
+
+  > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .list {
+    flex: 1;
+    border-color: #7f9db9;
+  }
+}
+
+.bookFolders {
+  flex: 0 0 172px;
+  box-sizing: border-box;
+  border: 1px solid #7f9db9;
+  background: #fff;
+
+  button {
+    height: 16px;
+  }
+}
+
 .filter {
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  gap: 6px;
-  padding: 6px 8px;
+  height: 22px;
   white-space: nowrap;
 
   input {
-    width: 190px;
+    width: 202px;
+  }
+
+  > :last-child {
+    margin-left: 64px;
   }
 }
 
+.connection {
+  flex: 0 0 128px;
+}
+
+.news {
+  flex: 0 0 177px;
+}
+
 @container mail (max-width: 520px) {
+  .connection {
+    display: none;
+  }
+
   .side {
     flex-basis: 118px;
   }
 
+  .bookFolders,
   .contacts,
-  .contacts + *,
-  .sideTitle:nth-of-type(n + 2) {
+  .side header:not(:first-child),
+  .homeBody aside {
     display: none;
   }
 }

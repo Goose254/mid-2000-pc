@@ -7,32 +7,27 @@
   background: #ece9d8;
 }
 
-.menuToolbar {
-  position: relative;
-  padding-right: 40px;
-}
-
-.throbber {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
+.links {
   display: flex;
+  align-self: stretch;
   align-items: center;
-  justify-content: center;
-  width: 38px;
-  border-left: 1px solid #aca899;
-  background: #fff;
+  gap: 9px;
+  margin-left: 18px;
+  padding: 0 0 0 4px;
+  border: 0;
+  border-left: 1px solid #d8d2bd;
+  background: none;
+  color: #7f7c73;
 
-  &.loading img {
-    animation: wave 0.9s ease-in-out infinite;
+  span {
+    align-self: flex-start;
+    color: #000;
+    font: bold 13px/14px var(--font-smooth);
   }
 }
 
-@keyframes wave {
-  50% {
-    transform: perspective(60px) rotateY(50deg) scale(1.1);
-  }
+.navToolbar > div {
+  padding-left: 3px;
 }
 
 .navToolbar button[aria-pressed='true'] {

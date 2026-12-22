@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './mail.module.scss';
 
@@ -11,17 +11,20 @@ import { Input } from '@/components/atoms/Input/Input';
 import { StatusBarItem } from '@/components/atoms/StatusBarItem/StatusBarItem';
 import { Textarea } from '@/components/atoms/Textarea/Textarea';
 import { WindowStatusBar } from '@/components/atoms/WindowStatusBar/WindowStatusBar';
-import { WindowToolbar } from '@/components/atoms/WindowToolbar/WindowToolbar';
 import { MenuBar } from '@/components/molecules/MenuBar/MenuBar';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { FormDialog } from '@/components/organisms/Dialog/FormDialog';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import BookIcon from '@/assets/program-icons/wab.exe_14_IDI_ICON_ABOOK-6.png';
+import BookSmallIcon from '@/assets/program-icons/wab.exe_14_IDI_ICON_ABOOK-7.png';
+import { FOLDER_ICONS } from '@/apps/Explorer/model';
+import FindIcon from '@/assets/icons/mail-find.svg';
+import PrintIcon from '@/assets/icons/web-print.svg';
 import CardIcon from '@/assets/program-icons/wab.exe_14_IDI_ICON_VCARD.png';
 import ContactIcon from '@/assets/icons/contact.svg';
 import DeleteIcon from '@/assets/icons/mail-delete.svg';
 import MailIcon from '@/assets/icons/mail-new.svg';
-import NewIcon from '@/assets/program-icons/wab32res.dll_14_1920.png';
+import PropertiesIcon from '@/assets/icons/task-properties.svg';
 import type { MailLaunchArgs } from '../main';
 import { ToolButton } from './ToolButton';
 
@@ -38,12 +41,21 @@ export const AddressBookMainWindow: React.FC<SingleWindowProps> = ({ windowId })
   const [edited, setEdited] = useState<Contact | null>(null);
   const [dialog, setDialog] = useState<'delete' | 'about' | null>(null);
 
-  const listed = contacts.filter(({ name }) => name.toLowerCase().includes(filter.toLowerCase())).sort((a, b) => a.name.localeCompare(b.name));
+  // Les contacts sont tous à l'identité principale : aucun n'est partagé.
+  const [isShared, setIsShared] = useState(false);
+  const [showsFolders, setShowsFolders] = useState(true);
+  const filterRef = useRef<HTMLLabelElement>(null);
+  const focusFilter = () => filterRef.current?.querySelector('input')?.focus();
+
+  const listed = (isShared ? [] : contacts).filter(({ name }) => name.toLowerCase().includes(filter.toLowerCase())).sort((a, b) => a.name.localeCompare(b.name));
   const selected = listed.find(({ id }) => id === selectedId);
   const create = () => setEdited({ id: `${Date.now()}`, ...EMPTY });
   const write = () => selected && useAppsStore.getState().launchApp('msimn.exe', { to: selected.name } satisfies MailLaunchArgs);
   const askDelete = () => selected && setDialog('delete');
-  useWindowKeys(windowId, { Delete: askDelete, 'Ctrl+N': create }, !edited && !dialog);
+  useWindowKeys(windowId, { Delete: askDelete, 'Ctrl+N': create, 'Ctrl+F': focusFilter }, !edited && !dialog);
+
+  const title = `${t('title')} - ${t('mainIdentity')}`;
+  useEffect(() => useWindowsStore.getState().updateWindow(windowId, { title }), [windowId, title]);
 
   const field = (key: keyof typeof EMPTY, isFocused = false) =>
     edited && (
@@ -67,21 +79,48 @@ export const AddressBookMainWindow: React.FC<SingleWindowProps> = ({ windowId })
               { label: t('exit'), onClick: () => useWindowsStore.getState().closeWindow(windowId) },
             ],
           },
+          {
+            label: t('edit'),
+            items: [{ label: t('find'), info: 'Ctrl+F', onClick: focusFilter }],
+          },
+          { label: t('view'), items: [{ label: t('folders'), mark: showsFolders && 'check', onClick: () => setShowsFolders(!showsFolders) }] },
           { label: t('tools'), items: [{ label: t('sendMail'), disabled: !selected, onClick: write }] },
           { label: tCommon('helpMenu'), items: [{ label: t('about'), onClick: () => setDialog('about') }] },
         ]}
       />
-      <WindowToolbar variant="gradient" className={styles.toolbar}>
-        <ToolButton icon={NewIcon} label={t('new')} onClick={create} />
-        <ToolButton icon={CardIcon} label={t('properties')} disabled={!selected} onClick={() => selected && setEdited(selected)} />
+      <div className={styles.bookToolbar} role="toolbar">
+        <ToolButton icon={CardIcon} label={t('new')} onClick={create} />
+        <ToolButton icon={PropertiesIcon} label={t('properties')} disabled={!selected} onClick={() => selected && setEdited(selected)} />
         <ToolButton icon={DeleteIcon} label={t('delete')} disabled={!selected} onClick={askDelete} />
+        <ToolButton icon={FindIcon} label={t('findPeople')} onClick={focusFilter} />
+        <ToolButton icon={PrintIcon} label={t('print')} disabled />
         <ToolButton icon={MailIcon} label={t('write')} disabled={!selected} onClick={write} />
-      </WindowToolbar>
-      <label className={styles.filter}>
-        {t('filter')}
-        <Input value={filter} onChange={({ target }) => setFilter(target.value)} />
-      </label>
-      <div className={styles.list} tabIndex={0}>
+      </div>
+      <div className={styles.bookPanes}>
+        {showsFolders && (
+          <ul className={`${styles.folders} ${styles.bookFolders}`} role="tree">
+            <ul role="group">
+              <li role="treeitem" aria-selected={isShared}>
+                <button type="button" onClick={() => setIsShared(true)}>
+                  <img src={BookSmallIcon} alt="" />
+                  <span>{t('shared')}</span>
+                </button>
+              </li>
+              <li role="treeitem" aria-selected={!isShared}>
+                <button type="button" onClick={() => setIsShared(false)}>
+                  <img src={FOLDER_ICONS[16]} alt="" />
+                  <span>{t('identity')}</span>
+                </button>
+              </li>
+            </ul>
+          </ul>
+        )}
+        <div>
+          <label ref={filterRef} className={styles.filter}>
+            {t('filter')}
+            <Input value={filter} onChange={({ target }) => setFilter(target.value)} />
+          </label>
+          <div className={styles.list} tabIndex={0}>
         <table>
           <thead>
             <tr>
@@ -105,6 +144,8 @@ export const AddressBookMainWindow: React.FC<SingleWindowProps> = ({ windowId })
             ))}
           </tbody>
         </table>
+          </div>
+        </div>
       </div>
       <WindowStatusBar>
         <StatusBarItem>{t('count', { count: listed.length })}</StatusBarItem>

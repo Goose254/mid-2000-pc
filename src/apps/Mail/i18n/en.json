@@ -103,7 +103,8 @@
         "read": "Read Mail",
         "addressBook": "Open the Address Book...",
         "tip": "Tip of the day",
-        "tipText": "To write to someone, double-click their name in the Contacts list."
+        "tipText": "To write to someone, double-click their name in the Contacts list.",
+        "find": "Find a Message..."
     },
     "noRecipient": "Please enter at least one recipient in the \"To\" or \"Cc\" box.",
     "unknownRecipient": "The recipient \"{{name}}\" could not be found in the Address Book and is not a valid address.",
@@ -200,6 +201,15 @@
         "count_one": "{{count}} item",
         "count_other": "{{count}} items",
         "propertiesTitle": "{{name}} Properties",
-        "confirmDelete": "Are you sure you want to permanently delete \"{{name}}\" from the Address Book?"
+        "confirmDelete": "Are you sure you want to permanently delete \"{{name}}\" from the Address Book?",
+        "edit": "Edit",
+        "view": "View",
+        "find": "Find People...",
+        "findPeople": "Find People",
+        "folders": "Folders and Groups",
+        "print": "Print",
+        "shared": "Shared Contacts",
+        "identity": "Main Identity's Contacts",
+        "mainIdentity": "Main Identity"
     }
 }

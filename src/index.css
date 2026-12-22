@@ -55,6 +55,15 @@ html[data-whats-this] #root * {
   white-space: nowrap;
 }
 
+/* Poignée d'une barre d'outils déverrouillée : une colonne de points en relief. */
+.toolbar-grip {
+  flex-shrink: 0;
+  align-self: stretch;
+  width: 3px;
+  margin: 3px 7px 3px 4px;
+  background: linear-gradient(#a59f92 2px, #fff 2px 3px, transparent 3px) 0 0 / 2px 4px;
+}
+
 .react-tabs {
   -webkit-tap-highlight-color: transparent;
 }

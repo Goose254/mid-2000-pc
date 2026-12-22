@@ -1,0 +1,30 @@
+.band > div {
+  min-height: 22px;
+  align-items: center;
+  padding-left: 1px;
+
+  > button {
+    padding: 0 8px 1px;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  justify-content: center;
+  width: 38px;
+  margin-left: auto;
+  border-left: 1px solid #d8d2bd;
+  background: #fff;
+}
+
+.loading img {
+  animation: wave 0.9s ease-in-out infinite;
+}
+
+@keyframes wave {
+  50% {
+    transform: perspective(60px) rotateY(50deg) scale(1.1);
+  }
+}

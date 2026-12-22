@@ -25,16 +25,6 @@
 /* --------------------------------------------------------------------------
    Barres de menus / outils
    -------------------------------------------------------------------------- */
-.menuToolbar > div {
-  min-height: 22px;
-  align-items: center;
-  padding-left: 1px;
-
-  > button {
-    padding: 0 8px 1px;
-  }
-}
-
 .navToolbar > div {
   padding-left: 3px;
 }
@@ -45,13 +35,6 @@
 
 .folders {
   margin-left: -3px;
-}
-
-.windowsBrand {
-  margin-left: auto;
-  align-self: stretch;
-  border-left: 1px solid #aca899;
-  padding-left: 2px;
 }
 
 .historyArrow {

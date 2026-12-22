@@ -15,30 +15,53 @@
     "noResult": "No topic contains \"{{query}}\". Try another word.",
     "noHistory": "You have not opened any topic yet.",
     "cannotRun": "Cannot open {{name}}. The program may have been removed.",
-    "group": {
-        "basics": "Windows basics",
-        "files": "Files and folders",
-        "customize": "Customizing your computer",
-        "programs": "Programs and games",
-        "fix": "Fixing a problem"
-    },
-    "groupHint": {
-        "basics": "The desktop, windows and keyboard shortcuts.",
-        "files": "Organize, find and recover your documents.",
-        "customize": "Wallpaper, sounds, user accounts.",
-        "programs": "Write, draw, listen, browse, play.",
-        "fix": "Frozen program, blue screen, forgotten password."
-    },
-    "task": {
-        "programs": "Add or remove programs",
-        "system": "See information about your computer",
-        "taskManager": "Close a program that is not responding",
-        "about": "Find out which version of Windows you have"
-    },
     "tip": {
         "paint": "A picture drawn in Paint can become your wallpaper: open the File menu.",
         "cmd": "A .bat file holds commands: double-click it to run them one after the other.",
         "rename": "To rename a file, click its name a second time after a short pause.",
         "solitaire": "In Solitaire, a right-click sends every possible card to the suits."
-    }
+    },
+    "group": {
+        "whatsnew": "What's new in Windows XP",
+        "media": "Music, video, games, and photos",
+        "basics": "Windows basics",
+        "web": "Networking and the Web",
+        "remote": "Working remotely",
+        "security": "Security and administration",
+        "customize": "Customizing your computer",
+        "accessibility": "Accessibility",
+        "printing": "Printing and faxing",
+        "performance": "Performance and maintenance",
+        "hardware": "Hardware",
+        "fix": "Fixing a problem"
+    },
+    "askAssistance": "Ask for assistance",
+    "assistance": {
+        "remote": "Invite a friend to connect to your computer with *Remote Assistance*",
+        "support": "Get *support*, or find information in the *Bidouille PC forum*"
+    },
+    "task": {
+        "update": "Keep your computer up-to-date with *Windows Update*",
+        "hardware": "Find *compatible hardware and software* for Windows XP",
+        "msconfig": "Choose what starts with Windows with the *System Configuration Utility*",
+        "tools": "Use *Tools* to view your computer information and diagnose problems"
+    },
+    "index": "Index",
+    "favorites": "Favorites",
+    "support": "Support",
+    "options": "Options",
+    "edition": "Windows XP Professional",
+    "searchOptions": "Set search options",
+    "addFavorite": "Add to Favorites",
+    "removeFavorite": "Remove from Favorites",
+    "noFavorites": "You have no favorite topics yet. Open one, then click Add to Favorites.",
+    "filterIndex": "Type in the keyword to find:",
+    "fontSize": "Font size used for Help content",
+    "font": {
+        "small": "Small",
+        "medium": "Medium",
+        "large": "Large"
+    },
+    "optionsHint": "Customize Help and Support Center",
+    "showsTopicCount": "Search results shown"
 }

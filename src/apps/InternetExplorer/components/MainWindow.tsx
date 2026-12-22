@@ -8,6 +8,11 @@ import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import FavoritesIcon from '@/assets/windows-icons/favoris-24.png';
 import HistoryIcon from '@/assets/icons/browser-history.svg';
 import HomeIcon from '@/assets/icons/browser-home.svg';
+import ZoneIcon from '@/assets/icons/zone-internet.svg';
+import MediaIcon from '@/assets/icons/web-media.svg';
+import MailIcon from '@/assets/icons/web-mail.svg';
+import PrintIcon from '@/assets/icons/web-print.svg';
+import EditIcon from '@/assets/icons/web-edit.svg';
 import RefreshIcon from '@/assets/icons/browser-refresh.svg';
 import StopIcon from '@/assets/icons/browser-stop.svg';
 import HtmlIcon from '@/assets/program-icons/IEXPLORE.EXE_14_32529-8.png';
@@ -15,7 +20,6 @@ import BackIcon from '@/assets/explorer-icons/back.png';
 import ForwardIcon from '@/assets/explorer-icons/forward.png';
 import SearchIcon from '@/assets/explorer-icons/search.png';
 import IEIcon from '@/assets/program-icons/IEXPLORE.EXE_14_32528-6.png';
-import WindowsFlag from '@/assets/explorer-toolbar-windows-icon.png';
 import { WEB_SITES } from '@/common/constants/webSites';
 import { useFsStore } from '@/common/fs';
 import { useFocusWhenActive } from '@/common/utils/useFocusWhenActive';
@@ -30,6 +34,7 @@ import { WindowToolbar } from '@/components/atoms/WindowToolbar/WindowToolbar';
 import { WindowToolbarButton } from '@/components/atoms/WindowToolbarButton/WindowToolbarButton';
 import { WindowToolbarMenuButton } from '@/components/atoms/WindowToolbarMenuButton/WindowToolbarMenuButton';
 import { AddressBar } from '@/components/molecules/AddressBar/AddressBar';
+import { MenuBand } from '@/components/molecules/MenuBand/MenuBand';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
@@ -81,7 +86,7 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
   const program = 'Microsoft Internet Explorer';
   const title = content?.kind === 'page' ? content.page.title : content ? t('error.windowTitle') : '';
   useEffect(() => {
-    useWindowsStore.getState().updateWindow(windowId, { title: title ? `${title} - ${program}` : program });
+    useWindowsStore.getState().updateWindow(windowId, { title: title ? `${title} - ${program}` : program, icon: <img src={HtmlIcon} alt="" /> });
   }, [windowId, title]);
 
   const localPath = pathOfUrl(url);
@@ -165,7 +170,7 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
 
   return (
     <div className={styles.browser} ref={browserRef} tabIndex={-1} onKeyDown={handleKeyDown}>
-      <WindowToolbar variant="gradient" className={styles.menuToolbar}>
+      <MenuBand isLoading={isLoading}>
         <WindowToolbarMenuButton label={t('menu.file')}>
           <FloatingMenu>
             <MenuItem label={t('menu.newWindow')} info="Ctrl+N" onClick={() => launchApp('iexplore.exe', { url } satisfies InternetExplorerLaunchArgs)} />
@@ -233,10 +238,7 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
             <MenuItem label={t('menu.about')} onClick={() => setDialog('about')} />
           </FloatingMenu>
         </WindowToolbarMenuButton>
-        <span className={`${styles.throbber} ${isLoading ? styles.loading : ''}`}>
-          <img src={WindowsFlag} alt="" />
-        </span>
-      </WindowToolbar>
+      </MenuBand>
 
       {bars.toolbar && (
         <WindowToolbar variant="gradient" className={styles.navToolbar}>
@@ -253,6 +255,7 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
             aria-pressed={panel === 'favorites'}
             onClick={() => togglePanel('favorites')}
           />
+          <WindowToolbarButton icon={MediaIcon} label={t('toolbar.media')} onClick={() => launchApp('wmplayer.exe')} />
           <WindowToolbarButton
             icon={HistoryIcon}
             title={t('toolbar.history')}
@@ -260,10 +263,23 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
             aria-pressed={panel === 'history'}
             onClick={() => togglePanel('history')}
           />
+          <MenuSeparator direction="vertical" />
+          <WindowToolbarButton icon={MailIcon} title={t('toolbar.mail')} aria-label={t('toolbar.mail')}>
+            <FloatingMenu>
+              <MenuItem label={t('toolbar.readMail')} onClick={() => launchApp('msimn.exe')} />
+            </FloatingMenu>
+          </WindowToolbarButton>
+          <WindowToolbarButton icon={PrintIcon} title={t('toolbar.print')} aria-label={t('toolbar.print')} disabled />
+          <WindowToolbarButton icon={EditIcon} title={t('toolbar.edit')} aria-label={t('toolbar.edit')} disabled={content?.kind !== 'page'} onClick={viewSource} />
         </WindowToolbar>
       )}
       {bars.address && (
-        <AddressBar label={t('address')} icon={HtmlIcon} address={address} suggestions={typed} onNavigate={browser.submitAddress} />
+        <AddressBar label={t('address')} icon={HtmlIcon} address={address} suggestions={typed} onNavigate={browser.submitAddress}>
+          <button type="button" className={styles.links} onClick={() => togglePanel('favorites')}>
+            {t('links')}
+            <span>»</span>
+          </button>
+        </AddressBar>
       )}
 
       <div className={styles.body}>
@@ -286,7 +302,7 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
           <StatusBarItem className={styles.pane} />
           <StatusBarItem className={styles.pane} />
           <StatusBarItem className={styles.zone}>
-            <img src={IEIcon} alt="" />
+            <img src={localPath ? IEIcon : ZoneIcon} alt="" />
             <span>{localPath ? tCommon('places.myComputer') : 'Internet'}</span>
           </StatusBarItem>
         </WindowStatusBar>

@@ -15,30 +15,53 @@
     "noResult": "Aucune rubrique ne contient « {{query}} ». Essayez un autre mot.",
     "noHistory": "Vous n'avez encore ouvert aucune rubrique.",
     "cannotRun": "Impossible d'ouvrir {{name}}. Le programme a peut-être été supprimé.",
-    "group": {
-        "basics": "Notions de base de Windows",
-        "files": "Fichiers et dossiers",
-        "customize": "Personnaliser votre ordinateur",
-        "programs": "Programmes et jeux",
-        "fix": "Résoudre un problème"
-    },
-    "groupHint": {
-        "basics": "Le Bureau, les fenêtres et les raccourcis clavier.",
-        "files": "Ranger, retrouver et récupérer vos documents.",
-        "customize": "Papier peint, sons, comptes d'utilisateurs.",
-        "programs": "Écrire, dessiner, écouter, naviguer, jouer.",
-        "fix": "Programme bloqué, écran bleu, mot de passe oublié."
-    },
-    "task": {
-        "programs": "Ajouter ou supprimer des programmes",
-        "system": "Voir les informations sur votre ordinateur",
-        "taskManager": "Fermer un programme qui ne répond plus",
-        "about": "Connaître votre version de Windows"
-    },
     "tip": {
         "paint": "Une image dessinée dans Paint peut devenir votre papier peint : ouvrez le menu Fichier.",
         "cmd": "Un fichier .bat contient des commandes : un double-clic les exécute l'une après l'autre.",
         "rename": "Pour renommer un fichier, cliquez une seconde fois sur son nom après une courte pause.",
         "solitaire": "Au Solitaire, un clic droit envoie toutes les cartes possibles sur les couleurs."
-    }
+    },
+    "group": {
+        "whatsnew": "Nouveautés de Windows XP",
+        "media": "Musique, vidéo, jeux et photos",
+        "basics": "Notions de base de Windows",
+        "web": "Mise en réseau et Web",
+        "remote": "Travailler à distance",
+        "security": "Sécurité et administration",
+        "customize": "Personnalisation de l'ordinateur",
+        "accessibility": "Accessibilité",
+        "printing": "Impression et télécopie",
+        "performance": "Performances et maintenance",
+        "hardware": "Matériel",
+        "fix": "Résolution des problèmes"
+    },
+    "askAssistance": "Demander une assistance",
+    "assistance": {
+        "remote": "Inviter un ami à se connecter à votre ordinateur avec l'*Assistance à distance*",
+        "support": "Obtenir un *support technique*, ou trouver des informations sur le *forum de Bidouille PC*"
+    },
+    "task": {
+        "update": "Maintenir votre ordinateur à jour avec *Windows Update*",
+        "hardware": "Trouver du *matériel et des logiciels compatibles* avec Windows XP",
+        "msconfig": "Choisir ce qui démarre avec Windows avec l'*Utilitaire de configuration système*",
+        "tools": "Utiliser les *Outils* pour afficher les informations sur l'ordinateur et diagnostiquer les problèmes"
+    },
+    "index": "Index",
+    "favorites": "Favoris",
+    "support": "Support",
+    "options": "Options",
+    "edition": "Windows XP Professionnel",
+    "searchOptions": "Options de recherche",
+    "addFavorite": "Ajouter aux Favoris",
+    "removeFavorite": "Supprimer des Favoris",
+    "noFavorites": "Aucune rubrique dans vos favoris. Ouvrez-en une, puis cliquez sur Ajouter aux Favoris.",
+    "filterIndex": "Tapez le mot clé à rechercher :",
+    "fontSize": "Taille de police utilisée pour le contenu de l'aide",
+    "font": {
+        "small": "Petite",
+        "medium": "Moyenne",
+        "large": "Grande"
+    },
+    "optionsHint": "Personnaliser le Centre d'aide et de support",
+    "showsTopicCount": "Résultats de recherche affichés"
 }

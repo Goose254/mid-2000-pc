@@ -1,16 +1,14 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import styles from './chrome.module.scss';
 
 import { FavoriteItems } from '@/apps/InternetExplorer/components/FavoriteItems';
 import { openPath } from '@/apps/openPath';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
-import { WindowToolbar } from '@/components/atoms/WindowToolbar/WindowToolbar';
 import { WindowToolbarMenuButton } from '@/components/atoms/WindowToolbarMenuButton/WindowToolbarMenuButton';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
-import WindowsBrand from '@/assets/explorer-toolbar-windows-icon.png';
+import { MenuBand } from '@/components/molecules/MenuBand/MenuBand';
 
 import { COMPUTER, folderLocation, locationTitle, SPECIAL_PATHS } from '../model';
 import { openHelp } from '@/apps/HelpCenter/openHelp';
@@ -32,7 +30,7 @@ export const MenuBar: React.FC = () => {
   const hasSelection = selectedItems.length > 0;
 
   return (
-    <WindowToolbar variant="gradient" className={styles.menuToolbar}>
+    <MenuBand>
       <WindowToolbarMenuButton label={t('menu.file.label')}>
         <FloatingMenu>
           {hasSelection && !isTrash && (
@@ -167,7 +165,6 @@ export const MenuBar: React.FC = () => {
         </FloatingMenu>
       </WindowToolbarMenuButton>
 
-      <img src={WindowsBrand} className={styles.windowsBrand} alt="" />
-    </WindowToolbar>
+    </MenuBand>
   );
 };

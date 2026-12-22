@@ -294,11 +294,13 @@ export const WordPadMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> 
           <ToolButton name="undo" label={t('menu.edit.undo')} onClick={() => run('undo')} />
           <span className={styles.separator} />
           <ToolButton name="date" label={t('tool.date')} onClick={() => setDialog('date')} />
+          <span className={styles.end} />
         </WindowToolbar>
       )}
       {bars.formatBar && <FormatBar editor={editor} />}
       {bars.ruler && <Ruler />}
 
+      <div className={styles.sheet}>
       <div
         ref={pageRef}
         className={styles.page}
@@ -310,6 +312,7 @@ export const WordPadMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> 
         spellCheck={false}
         onInput={() => setIsModified(true)}
       />
+      </div>
 
       {bars.statusBar && (
         <WindowStatusBar>

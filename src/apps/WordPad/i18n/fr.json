@@ -98,5 +98,7 @@
         "fuchsia": "Fuchsia",
         "aqua": "Turquoise",
         "white": "Blanc"
-    }
+    },
+    "script": "Jeu de caractères",
+    "western": "Occidental"
 }

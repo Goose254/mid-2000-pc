@@ -103,7 +103,8 @@
         "read": "Lire le courrier",
         "addressBook": "Ouvrir le Carnet d'adresses...",
         "tip": "Conseil du jour",
-        "tipText": "Pour écrire à quelqu'un, double-cliquez sur son nom dans la liste des contacts."
+        "tipText": "Pour écrire à quelqu'un, double-cliquez sur son nom dans la liste des contacts.",
+        "find": "Rechercher un message..."
     },
     "noRecipient": "Vous devez indiquer au moins un destinataire dans la zone « À » ou « Cc ».",
     "unknownRecipient": "Le destinataire « {{name}} » est introuvable dans le Carnet d'adresses, et ce n'est pas une adresse valide.",
@@ -200,6 +201,15 @@
         "count_one": "{{count}} élément",
         "count_other": "{{count}} éléments",
         "propertiesTitle": "Propriétés de {{name}}",
-        "confirmDelete": "Voulez-vous vraiment supprimer « {{name}} » du Carnet d'adresses ?"
+        "confirmDelete": "Voulez-vous vraiment supprimer « {{name}} » du Carnet d'adresses ?",
+        "edit": "Edition",
+        "view": "Affichage",
+        "find": "Rechercher des personnes...",
+        "findPeople": "Rechercher des personnes",
+        "folders": "Dossiers et groupes",
+        "print": "Imprimer",
+        "shared": "Contacts partagés",
+        "identity": "Contacts de l'identité principale",
+        "mainIdentity": "Identité principale"
     }
 }

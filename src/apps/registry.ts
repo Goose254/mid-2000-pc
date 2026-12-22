@@ -401,7 +401,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     icons: { large: WordPadIcon32, medium: WordPadIcon32, small: WordPadIcon32, xsmall: WordPadIcon16 },
     opens: ['rtf', 'doc', 'wri', ...TEXT_EXTENSIONS],
     multiInstance: true,
-    defaultWindowSize: { width: 620, height: 460 },
+    defaultWindowSize: { width: 600, height: 460 },
     load: () => import('./WordPad/main').then((module) => module.WordPadApp),
   }),
   defineApp<HelpLaunchArgs>({
@@ -410,7 +410,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     nameKey: 'apps.helpCenter',
     icons: sameIcon(HelpIcon),
     multiInstance: false,
-    defaultWindowSize: { width: 700, height: 480 },
+    defaultWindowSize: { width: 800, height: 570 },
     load: () => import('./HelpCenter/main').then((module) => module.HelpCenterApp),
   }),
   defineApp({
@@ -699,7 +699,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     nameKey: 'apps.addressBook',
     icons: twoIcons(AddressBookIcon32, AddressBookIcon16),
     multiInstance: false,
-    defaultWindowSize: { width: 600, height: 380 },
+    defaultWindowSize: { width: 690, height: 375 },
     load: () => import('./Mail/addressBook').then((module) => module.AddressBookApp),
   }),
   defineApp({

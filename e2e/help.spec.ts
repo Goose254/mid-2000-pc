@@ -4,7 +4,7 @@ test("le Centre d'aide se parcourt, se cherche et lance des programmes", async (
   await xp.startButton.click();
   await xp.menuItem('Aide et support').click();
   const help = xp.window("Centre d'aide et de support");
-  await help.getByRole('button', { name: 'Fichiers et dossiers' }).click();
+  await help.getByRole('button', { name: 'Notions de base de Windows' }).click();
   await help.getByRole('button', { name: 'Récupérer un fichier supprimé' }).click();
   await expect(help.getByRole('heading', { name: 'Récupérer un fichier supprimé' })).toBeVisible();
 

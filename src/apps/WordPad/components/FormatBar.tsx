@@ -42,7 +42,7 @@ export const ToolButton: React.FC<ToolButtonProps> = ({ name, label, isPressed, 
     onMouseDown={(event) => event.preventDefault()}
     onClick={onClick}
   >
-    <ToolIcon name={name} />
+    <ToolIcon name={name} disabled={disabled} />
   </button>
 );
 
@@ -59,10 +59,13 @@ export const FormatBar: React.FC<{ editor: Editor }> = ({ editor }) => {
           <option key={font}>{font}</option>
         ))}
       </Select>
-      <Select aria-label={t('size')} value={format.size} onChange={(event) => editor.setSize(Number(event.target.value))}>
+      <Select className={styles.size} aria-label={t('size')} value={format.size} onChange={(event) => editor.setSize(Number(event.target.value))}>
         {withCurrent(FONT_SIZES, format.size).map((size) => (
           <option key={size}>{size}</option>
         ))}
+      </Select>
+      <Select className={styles.script} aria-label={t('script')} defaultValue={0}>
+        <option value={0}>{t('western')}</option>
       </Select>
       <span className={styles.separator} />
       <ToolButton name="bold" label={t('bold')} isPressed={format.bold} onClick={() => run('bold')} />
@@ -73,7 +76,7 @@ export const FormatBar: React.FC<{ editor: Editor }> = ({ editor }) => {
         openClassName={styles.pressed}
         title={t('textColor')}
         aria-label={t('textColor')}
-        face={<ToolIcon name="color" color={format.color} />}
+        face={<ToolIcon name="color" />}
         menu={
           <FloatingMenu>
             {Object.entries(COLORS).map(([id, color]) => (
@@ -93,6 +96,7 @@ export const FormatBar: React.FC<{ editor: Editor }> = ({ editor }) => {
       <ToolButton name="right" label={t('alignRight')} isPressed={format.align === 'right'} onClick={() => run('justifyRight')} />
       <span className={styles.separator} />
       <ToolButton name="bullets" label={t('bullets')} isPressed={format.bullet} onClick={() => run('insertUnorderedList')} />
+      <span className={styles.end} />
     </WindowToolbar>
   );
 };

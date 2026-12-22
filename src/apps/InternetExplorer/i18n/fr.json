@@ -38,7 +38,12 @@
         "home": "Démarrage",
         "search": "Rechercher",
         "favorites": "Favoris",
-        "history": "Historique"
+        "history": "Historique",
+        "media": "Média",
+        "mail": "Courrier",
+        "readMail": "Lire le courrier",
+        "print": "Imprimer",
+        "edit": "Modifier"
     },
     "address": "Adresse",
     "status": {
@@ -236,5 +241,6 @@
         }
     },
     "downloadRefused": "Vos paramètres de sécurité actuels ne permettent pas le téléchargement de ce fichier.",
-    "securityAlert": "Alerte de sécurité"
+    "securityAlert": "Alerte de sécurité",
+    "links": "Liens"
 }

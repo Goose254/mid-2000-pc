@@ -1,11 +1,12 @@
 import i18n from 'i18next';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { startWhatsThis } from '@/common/utils/whatsThis';
 import { TASKBAR_HEIGHT } from '@/common/constants/layout';
 import { RunDialog } from './RunDialog';
 
 import RunDialogTitleIcon from '@/assets/windows-icons/shell32.dll_14_160-10.png';
 
-const RUN_DIALOG_SIZE = { width: 363, height: 186 };
+const RUN_DIALOG_SIZE = { width: 347, height: 186 };
 /** Espace laissé entre la boîte de dialogue et la barre des tâches. */
 const RUN_DIALOG_BOTTOM_GAP = 4;
 
@@ -31,8 +32,9 @@ export function openRunDialog(): void {
       },
       size: RUN_DIALOG_SIZE,
       fixedSize: true,
+      hideTitleIcon: true,
       buttons: {
-        help: { visible: false, enabled: false },
+        help: { visible: true, enabled: true, action: startWhatsThis },
         minimize: { visible: false, enabled: false },
         maximize: { visible: false, enabled: false },
       },

@@ -26,7 +26,7 @@ export const AboutContent: React.FC<AboutContentProps> = ({ program, icon, onClo
           <br />
           Microsoft Corporation
         </small>
-        <span className={styles.flag} style={{ backgroundImage: `url(${XPLogo})` }} />
+        <span className={styles.flag} style={{ backgroundImage: `url("${XPLogo}")` }} />
         <span className={styles.name}>
           <span>Microsoft</span>
           <strong>

@@ -38,7 +38,12 @@
         "home": "Home",
         "search": "Search",
         "favorites": "Favorites",
-        "history": "History"
+        "history": "History",
+        "media": "Media",
+        "mail": "Mail",
+        "readMail": "Read Mail",
+        "print": "Print",
+        "edit": "Edit"
     },
     "address": "Address",
     "status": {
@@ -236,5 +241,6 @@
         }
     },
     "downloadRefused": "Your current security settings do not allow this file to be downloaded.",
-    "securityAlert": "Security Alert"
+    "securityAlert": "Security Alert",
+    "links": "Links"
 }

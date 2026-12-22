@@ -2,8 +2,15 @@
 import french from './topics/fr.html?raw';
 import english from './topics/en.html?raw';
 
-export const HELP_GROUPS = ['basics', 'files', 'customize', 'programs', 'fix'] as const;
-export type HelpGroup = (typeof HELP_GROUPS)[number];
+/** Thèmes de la page d'accueil, par paquets : chaque paquet a son image. */
+export const HELP_AREAS = [
+  ['whatsnew', 'media', 'basics'],
+  ['web', 'remote', 'security'],
+  ['customize', 'accessibility'],
+  ['printing', 'performance', 'hardware', 'fix'],
+] as const;
+export const HELP_GROUPS = HELP_AREAS.flat();
+export type HelpGroup = (typeof HELP_AREAS)[number][number];
 
 export interface HelpTopic {
   id: string;

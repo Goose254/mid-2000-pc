@@ -98,5 +98,7 @@
         "fuchsia": "Fuchsia",
         "aqua": "Aqua",
         "white": "White"
-    }
+    },
+    "script": "Script",
+    "western": "Western"
 }

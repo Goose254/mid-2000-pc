@@ -5,6 +5,7 @@ import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { WindowToolbar } from '@/components/atoms/WindowToolbar/WindowToolbar';
 import { WindowToolbarMenuButton } from '@/components/atoms/WindowToolbarMenuButton/WindowToolbarMenuButton';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
+import { MenuBand } from '@/components/molecules/MenuBand/MenuBand';
 
 export interface MenuEntry {
   label: string;
@@ -38,12 +39,16 @@ const Entries: React.FC<{ items: (MenuEntry | null)[] }> = ({ items }) => (
 );
 
 /** Barre de menus décrite par des données : un tableau par menu, `null` pour un séparateur. */
-export const MenuBar: React.FC<{ menus: MenuDefinition[]; lastToolbar?: boolean }> = ({ menus, lastToolbar = true }) => (
-  <WindowToolbar variant="plain" lastToolbar={lastToolbar}>
-    {menus.map(({ label, items }) => (
-      <WindowToolbarMenuButton key={label} label={label}>
-        <Entries items={items} />
-      </WindowToolbarMenuButton>
-    ))}
-  </WindowToolbar>
-);
+export const MenuBar: React.FC<{ menus: MenuDefinition[]; lastToolbar?: boolean; isBand?: boolean }> = ({ menus, lastToolbar = true, isBand }) => {
+  const buttons = menus.map(({ label, items }) => (
+    <WindowToolbarMenuButton key={label} label={label}>
+      <Entries items={items} />
+    </WindowToolbarMenuButton>
+  ));
+  if (isBand) return <MenuBand hasGrip>{buttons}</MenuBand>;
+  return (
+    <WindowToolbar variant="plain" lastToolbar={lastToolbar}>
+      {buttons}
+    </WindowToolbar>
+  );
+};

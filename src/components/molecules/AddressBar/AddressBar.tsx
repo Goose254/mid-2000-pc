@@ -14,10 +14,12 @@ interface AddressBarProps {
   /** Adresses de la liste déroulante. */
   suggestions: string[];
   onNavigate: (address: string) => void;
+  /** Ce qui suit le bouton (barre des liens). */
+  children?: React.ReactNode;
 }
 
 /** Barre d'adresse de l'Explorateur et d'Internet Explorer : icône, champ et bouton « OK » (« Go » en anglais). */
-export const AddressBar: React.FC<AddressBarProps> = ({ label, icon, address, suggestions, onNavigate }) => {
+export const AddressBar: React.FC<AddressBarProps> = ({ label, icon, address, suggestions, onNavigate, children }) => {
   const { t } = useTranslation();
   const [text, setText] = useState(address);
   useEffect(() => setText(address), [address]);
@@ -49,6 +51,7 @@ export const AddressBar: React.FC<AddressBarProps> = ({ label, icon, address, su
             <img src={GoIcon} alt="" />
             {t('addressBar.go')}
           </button>
+          {children}
         </div>
       </div>
     </WindowToolbar>
