@@ -22,6 +22,7 @@ import {
   renameEntry,
   requestDeletion,
   transferFiles,
+  NewEntryKind,
 } from '@/common/fs/operations';
 import { useUndoStore } from '@/common/fs/undoStore';
 import { useAppsStore } from '@/common/stores/appsStore';
@@ -224,7 +225,7 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({
 
   // --- Opérations ------------------------------------------------------------
 
-  const create = (kind: 'folder' | 'text') => {
+  const create = (kind: NewEntryKind) => {
     if (!currentFolderPath) return;
     try {
       dispatch({ type: 'beginRename', key: createEntry(currentFolderPath, kind) });

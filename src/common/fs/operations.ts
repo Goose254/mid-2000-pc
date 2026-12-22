@@ -22,10 +22,21 @@ const firstFreeName = (dir: string, candidate: (attempt: number) => string): str
   return candidate(attempt);
 };
 
+export type NewEntryKind = 'folder' | 'text' | 'richText' | 'document' | 'bitmap';
+
+/** Nom et extension de ce que crée le menu « Nouveau ». */
+const NEW_ENTRIES: Record<NewEntryKind, { key: string; extension: string }> = {
+  folder: { key: 'newFolder', extension: '' },
+  text: { key: 'newTextDocument', extension: '.txt' },
+  richText: { key: 'newRichText', extension: '.rtf' },
+  document: { key: 'newDocument', extension: '.doc' },
+  bitmap: { key: 'newBitmap', extension: '.bmp' },
+};
+
 /** Crée un élément au nom libre (« Nouveau dossier (2) ») et retourne son chemin. */
-export const createEntry = (dir: string, kind: 'folder' | 'text'): string => {
-  const base = i18n.t(kind === 'folder' ? 'common:files.newFolder' : 'common:files.newTextDocument');
-  const extension = kind === 'folder' ? '' : '.txt';
+export const createEntry = (dir: string, kind: NewEntryKind): string => {
+  const { key, extension } = NEW_ENTRIES[kind];
+  const base = i18n.t(`common:files.${key}`);
   const name = firstFreeName(dir, (n) => (n === 1 ? `${base}${extension}` : `${base} (${n})${extension}`));
   const path = childPath(dir, name);
 

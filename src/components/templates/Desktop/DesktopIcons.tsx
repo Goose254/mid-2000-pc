@@ -15,6 +15,7 @@ import {
   renameEntry,
   requestDeletion,
   transferFiles,
+  NewEntryKind,
 } from '@/common/fs/operations';
 import { useUndoStore } from '@/common/fs/undoStore';
 import { useAppsStore } from '@/common/stores/appsStore';
@@ -185,7 +186,7 @@ export const DesktopIcons: React.FC = () => {
     }
   };
 
-  const create = (kind: 'folder' | 'text', x: number, y: number) => {
+  const create = (kind: NewEntryKind, x: number, y: number) => {
     const id = fileIconId(createEntry(DESKTOP_PATH, kind));
     // La nouvelle icône apparaît là où on a cliqué.
     setPositions((current) => ({ ...current, [id]: cellAt(x, y, bounds) }));

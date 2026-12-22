@@ -247,7 +247,8 @@
         "solitaire": "Solitaire",
         "mediaPlayer": "Lecteur Windows Media",
         "internetExplorer": "Internet Explorer",
-        "internetOptions": "Propriétés de Internet"
+        "internetOptions": "Propriétés de Internet",
+        "wordPad": "WordPad"
     },
     "places": {
         "myComputer": "Poste de travail",
@@ -285,7 +286,10 @@
         "deleteMany": "Voulez-vous vraiment supprimer ces {{total}} éléments définitivement ?",
         "shortcutTo": "Raccourci vers {{name}}",
         "missing": "L'élément auquel mène « {{name}} » a été modifié ou déplacé : ce raccourci ne fonctionne plus.",
-        "undoErrorTitle": "Impossible d'annuler l'opération"
+        "undoErrorTitle": "Impossible d'annuler l'opération",
+        "newRichText": "Nouveau document au format RTF",
+        "newDocument": "Nouveau document WordPad",
+        "newBitmap": "Nouveau Image bitmap"
     },
     "dialog": {
         "ok": "OK",

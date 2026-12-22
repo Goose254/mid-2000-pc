@@ -1,0 +1,102 @@
+{
+    "untitled": "Document",
+    "unsaved": "Save changes to {{name}}?",
+    "pasteBlocked": "Your browser only allows pasting from the keyboard: use Ctrl+V.",
+    "notFound": "WordPad has finished searching the document.",
+    "status": "For Help, press F1",
+    "filter": {
+        "rtf": "Rich Text Format (RTF)",
+        "text": "Text Document",
+        "all": "All Documents"
+    },
+    "menu": {
+        "file": {
+            "label": "File",
+            "new": "New...",
+            "open": "Open...",
+            "save": "Save",
+            "saveAs": "Save As...",
+            "print": "Print...",
+            "preview": "Print Preview",
+            "pageSetup": "Page Setup...",
+            "send": "Send...",
+            "exit": "Exit"
+        },
+        "edit": {
+            "label": "Edit",
+            "undo": "Undo",
+            "redo": "Repeat",
+            "cut": "Cut",
+            "copy": "Copy",
+            "paste": "Paste",
+            "clear": "Clear",
+            "clearKey": "Del",
+            "selectAll": "Select All",
+            "find": "Find...",
+            "findNext": "Find Next",
+            "replace": "Replace..."
+        },
+        "view": {
+            "label": "View",
+            "toolbar": "Toolbar",
+            "formatBar": "Format Bar",
+            "ruler": "Ruler",
+            "statusBar": "Status Bar"
+        },
+        "insert": {
+            "label": "Insert",
+            "date": "Date and Time...",
+            "object": "Object..."
+        },
+        "format": {
+            "label": "Format",
+            "font": "Font...",
+            "bullets": "Bullet Style"
+        },
+        "help": {
+            "topics": "Help Topics",
+            "about": "About WordPad"
+        }
+    },
+    "tool": {
+        "new": "New",
+        "open": "Open",
+        "save": "Save",
+        "print": "Print",
+        "preview": "Print Preview",
+        "find": "Find",
+        "date": "Date/Time"
+    },
+    "font": "Font",
+    "size": "Font Size",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "textColor": "Color",
+    "alignLeft": "Align Left",
+    "alignCenter": "Center",
+    "alignRight": "Align Right",
+    "bullets": "Bullets",
+    "date": {
+        "title": "Date and Time",
+        "formats": "Available formats:"
+    },
+    "color": {
+        "black": "Black",
+        "maroon": "Maroon",
+        "green": "Green",
+        "olive": "Olive",
+        "navy": "Navy",
+        "purple": "Purple",
+        "teal": "Teal",
+        "gray": "Gray",
+        "silver": "Silver",
+        "red": "Red",
+        "lime": "Lime",
+        "yellow": "Yellow",
+        "blue": "Blue",
+        "fuchsia": "Fuchsia",
+        "aqua": "Aqua",
+        "white": "White"
+    }
+}

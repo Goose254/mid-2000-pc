@@ -1,0 +1,102 @@
+{
+    "untitled": "Document",
+    "unsaved": "Enregistrer les modifications dans {{name}} ?",
+    "pasteBlocked": "Votre navigateur réserve le collage au clavier : utilisez Ctrl+V.",
+    "notFound": "WordPad a terminé la recherche dans le document.",
+    "status": "Pour obtenir de l'aide, appuyez sur F1",
+    "filter": {
+        "rtf": "Format RTF (Rich Text Format)",
+        "text": "Document texte",
+        "all": "Tous les documents"
+    },
+    "menu": {
+        "file": {
+            "label": "Fichier",
+            "new": "Nouveau...",
+            "open": "Ouvrir...",
+            "save": "Enregistrer",
+            "saveAs": "Enregistrer sous...",
+            "print": "Imprimer...",
+            "preview": "Aperçu avant impression",
+            "pageSetup": "Mise en page...",
+            "send": "Envoyer...",
+            "exit": "Quitter"
+        },
+        "edit": {
+            "label": "Edition",
+            "undo": "Annuler",
+            "redo": "Répéter",
+            "cut": "Couper",
+            "copy": "Copier",
+            "paste": "Coller",
+            "clear": "Effacer",
+            "clearKey": "Suppr",
+            "selectAll": "Sélectionner tout",
+            "find": "Rechercher...",
+            "findNext": "Suivant",
+            "replace": "Remplacer..."
+        },
+        "view": {
+            "label": "Affichage",
+            "toolbar": "Barre d'outils",
+            "formatBar": "Barre de format",
+            "ruler": "Règle",
+            "statusBar": "Barre d'état"
+        },
+        "insert": {
+            "label": "Insertion",
+            "date": "Date et heure...",
+            "object": "Objet..."
+        },
+        "format": {
+            "label": "Format",
+            "font": "Police...",
+            "bullets": "Style de puce"
+        },
+        "help": {
+            "topics": "Rubriques d'aide",
+            "about": "À propos de WordPad"
+        }
+    },
+    "tool": {
+        "new": "Nouveau",
+        "open": "Ouvrir",
+        "save": "Enregistrer",
+        "print": "Imprimer",
+        "preview": "Aperçu avant impression",
+        "find": "Rechercher",
+        "date": "Date et heure"
+    },
+    "font": "Police",
+    "size": "Taille de la police",
+    "bold": "Gras",
+    "italic": "Italique",
+    "underline": "Souligné",
+    "textColor": "Couleur",
+    "alignLeft": "Aligner à gauche",
+    "alignCenter": "Centrer",
+    "alignRight": "Aligner à droite",
+    "bullets": "Puces",
+    "date": {
+        "title": "Date et heure",
+        "formats": "Formats disponibles :"
+    },
+    "color": {
+        "black": "Noir",
+        "maroon": "Marron",
+        "green": "Vert",
+        "olive": "Olive",
+        "navy": "Bleu foncé",
+        "purple": "Violet",
+        "teal": "Bleu-vert",
+        "gray": "Gris",
+        "silver": "Argent",
+        "red": "Rouge",
+        "lime": "Vert clair",
+        "yellow": "Jaune",
+        "blue": "Bleu",
+        "fuchsia": "Fuchsia",
+        "aqua": "Turquoise",
+        "white": "Blanc"
+    }
+}

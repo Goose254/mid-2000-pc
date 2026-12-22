@@ -1,10 +1,12 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import type { NewEntryKind } from '@/common/fs/operations';
 import { useUndoStore } from '@/common/fs/undoStore';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
+import { NewFileMenu } from '@/components/organisms/FileMenu/NewFileMenu';
 import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
 
 export type DesktopSortKey = 'name' | 'size' | 'type' | 'modified';
@@ -25,7 +27,7 @@ interface DesktopContextMenuProps {
   onPaste: () => void;
   onPasteShortcut: () => void;
   onUndo: () => void;
-  onCreate: (kind: 'folder' | 'text') => void;
+  onCreate: (kind: NewEntryKind) => void;
 }
 
 /** Menu du bureau, hors des icônes. */
@@ -78,20 +80,7 @@ export const DesktopContextMenu: React.FC<DesktopContextMenuProps> = ({
       <MenuItem label={t('pasteShortcut')} disabled={!canPaste} onClick={onPasteShortcut} />
       {undoKind && <MenuItem label={tExplorer(`menu.edit.undoKind.${undoKind}`)} info="Ctrl+Z" onClick={onUndo} />}
       <MenuSeparator />
-      <MenuItem label={t('new')}>
-        <FloatingMenu>
-          <MenuItem label={t('folder')} onClick={() => onCreate('folder')} />
-          <MenuItem label={t('shortcut')} disabled />
-          <MenuSeparator />
-          <MenuItem label={t('briefcase')} disabled />
-          <MenuItem label={t('bitmapImage')} disabled />
-          <MenuItem label={t('wordPadDocument')} disabled />
-          <MenuItem label={t('rtfFormatDocument')} disabled />
-          <MenuItem label={t('textDocument')} onClick={() => onCreate('text')} />
-          <MenuItem label={t('waveSound')} disabled />
-          <MenuItem label={t('compressedFolder')} disabled />
-        </FloatingMenu>
-      </MenuItem>
+      <NewFileMenu onCreate={onCreate} />
       <MenuSeparator />
       <MenuItem
         label={t('properties')}

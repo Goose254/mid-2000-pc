@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
+import { NewFileMenu } from '@/components/organisms/FileMenu/NewFileMenu';
 import { columnLabelKey, columnsFor } from '../items';
 import { VIEW_MODES } from '../model';
 import { useExplorer } from '../useExplorer';
@@ -51,17 +52,8 @@ export const ArrangeMenu: React.FC = () => {
 };
 
 export const NewMenu: React.FC = () => {
-  const { t } = useTranslation('Explorer');
   const { create, currentFolderPath } = useExplorer();
-  return (
-    <MenuItem label={t('menu.file.new')} disabled={currentFolderPath === null}>
-      <FloatingMenu>
-        <MenuItem label={t('menu.file.newFolder')} onClick={() => create('folder')} />
-        <MenuSeparator />
-        <MenuItem label={t('menu.file.newText')} onClick={() => create('text')} />
-      </FloatingMenu>
-    </MenuItem>
-  );
+  return <NewFileMenu disabled={currentFolderPath === null} onCreate={create} />;
 };
 
 export const SendToMenu: React.FC = () => {

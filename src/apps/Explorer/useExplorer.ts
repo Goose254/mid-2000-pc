@@ -9,6 +9,7 @@
  */
 import { createContext, useContext } from 'react';
 
+import type { NewEntryKind } from '@/common/fs/operations';
 import type { DropTarget } from '@/common/stores/fileDragStore';
 import type { FileClipboard } from '@/common/stores/fileClipboardStore';
 import type { UndoKind } from '@/common/fs/undoStore';
@@ -69,7 +70,7 @@ export interface ExplorerContextValue {
   select: (keys: string[]) => void;
 
   // Opérations
-  create: (kind: 'folder' | 'text') => void;
+  create: (kind: NewEntryKind) => void;
   beginRename: (key: string) => void;
   commitRename: (key: string, newName: string) => void;
   cancelRename: () => void;

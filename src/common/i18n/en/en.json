@@ -247,7 +247,8 @@
         "solitaire": "Solitaire",
         "mediaPlayer": "Windows Media Player",
         "internetExplorer": "Internet Explorer",
-        "internetOptions": "Internet Properties"
+        "internetOptions": "Internet Properties",
+        "wordPad": "WordPad"
     },
     "places": {
         "myComputer": "My Computer",
@@ -285,7 +286,10 @@
         "deleteMany": "Are you sure you want to permanently delete these {{total}} items?",
         "shortcutTo": "Shortcut to {{name}}",
         "missing": "The item that '{{name}}' refers to has been changed or moved, so this shortcut will no longer work properly.",
-        "undoErrorTitle": "Cannot undo the operation"
+        "undoErrorTitle": "Cannot undo the operation",
+        "newRichText": "New Rich Text Document",
+        "newDocument": "New WordPad Document",
+        "newBitmap": "New Bitmap Image"
     },
     "dialog": {
         "ok": "OK",

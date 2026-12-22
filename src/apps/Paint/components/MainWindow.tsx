@@ -15,17 +15,14 @@ import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { DocumentLaunchArgs, useFileDocument } from '@/components/organisms/FileDialog/useFileDocument';
 import PaintIcon from '@/assets/icons/paint.svg';
 
-import { Color, createBitmap, parseColor, Point, skewBitmap, stretchBitmap } from '../bitmap';
-import { decodeImage, readImageFile, toCanvas, writeImageFile } from '../imageFile';
+import { parseColor, Point, skewBitmap, stretchBitmap } from '../bitmap';
+import { blankSheet, decodeImage, readImageFile, toCanvas, writeImageFile } from '../imageFile';
 import { PaintDocument } from '../paintDocument';
 import { DEFAULT_SETTINGS, PALETTE, Tool } from '../tools';
 import { ColorBox } from './ColorBox';
 import { PaintCanvas } from './PaintCanvas';
 import { AttributesDialog, FlipDialog, StretchDialog, ZoomDialog } from './PaintDialogs';
 import { Toolbox } from './Toolbox';
-
-const WHITE: Color = [255, 255, 255, 255];
-const blankSheet = () => createBitmap(480, 320, WHITE);
 
 type OpenDialog = 'attributes' | 'flip' | 'stretch' | 'zoom' | 'about';
 

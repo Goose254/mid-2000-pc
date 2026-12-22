@@ -16,6 +16,7 @@
  */
 import i18n from 'i18next';
 import type { AppImplementation, AppManifest } from '@/common/types/appTemplate';
+import WordPadIcon from '@/assets/icons/wordpad.svg';
 import CommandPromptIcon from '@/assets/icons/cmd.svg';
 import InternetExplorerIcon48 from '@/assets/program-icons/IEXPLORE.EXE_14_32528-6.png';
 import InternetExplorerIcon32 from '@/assets/program-icons/IEXPLORE.EXE_14_32528-7.png';
@@ -330,6 +331,17 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     multiInstance: true,
     defaultWindowSize: { width: 600, height: 440 },
     load: () => import('./Notepad/main').then((module) => module.NotepadApp),
+  }),
+  defineApp<DocumentLaunchArgs>({
+    id: 'wordpad.exe',
+    executables: ['wordpad.exe', 'write.exe'],
+    programFolder: 'accessories',
+    nameKey: 'apps.wordPad',
+    icons: sameIcon(WordPadIcon),
+    opens: ['rtf', 'doc', 'wri', ...TEXT_EXTENSIONS],
+    multiInstance: true,
+    defaultWindowSize: { width: 620, height: 460 },
+    load: () => import('./WordPad/main').then((module) => module.WordPadApp),
   }),
   // --- Panneau de configuration ---------------------------------------------
   defineApp<DisplayLaunchArgs>({
