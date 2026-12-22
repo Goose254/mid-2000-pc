@@ -48,6 +48,7 @@
         "effect": {
             "animations": "Animate windows and controls",
             "menuShadows": "Show shadows under menus",
+            "dragContents": "Show window contents while dragging",
             "labelShadows": "Use drop shadows for icon labels on the desktop",
             "smoothFonts": "Smooth edges of screen fonts"
         },

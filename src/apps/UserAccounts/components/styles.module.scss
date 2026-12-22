@@ -183,6 +183,7 @@ $pointer: var(--cursor-pointer);
   border: 0;
   background: none;
   color: $link;
+  font-family: var(--font-ui-12);
   font-size: 12px;
   line-height: 16px;
   text-align: left;
@@ -259,6 +260,7 @@ $pointer: var(--cursor-pointer);
   strong {
     overflow: hidden;
     color: $link;
+    font-family: var(--font-ui-12);
     font-size: 12px;
     text-overflow: ellipsis;
   }

@@ -48,7 +48,10 @@
     "appearance": {
         "style": "Windows and buttons:",
         "xpStyle": "Windows XP style",
-        "scheme": "Color scheme:"
+        "scheme": "Color scheme:",
+        "fontSize": "Font size:",
+        "normal": "Normal",
+        "effects": "Effects..."
     },
     "scheme": {
         "blue": "Default (blue)",
@@ -69,5 +72,17 @@
         "pixels": "{{width}} by {{height}} pixels",
         "bits": "Highest ({{count}} bit)",
         "note": "The resolution follows the size of the browser window."
+    },
+    "effects": {
+        "title": "Effects",
+        "transition": "Use the following transition effect for menus and tooltips:",
+        "fade": "Fade effect",
+        "smooth": "Use the following method to smooth edges of screen fonts:",
+        "standard": "Standard",
+        "clearType": "ClearType",
+        "largeIcons": "Use large icons",
+        "menuShadows": "Show shadows under menus",
+        "dragContents": "Show window contents while dragging",
+        "hideUnderline": "Hide underlined letters for keyboard navigation until I press the Alt key"
     }
 }

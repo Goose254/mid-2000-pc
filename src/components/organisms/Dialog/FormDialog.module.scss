@@ -1,4 +1,7 @@
 .form {
+  --font-ui: var(--font-dialog);
+
+  font-family: var(--font-ui);
   display: flex;
   gap: 12px;
 
@@ -32,4 +35,13 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+.below {
+  flex-direction: column;
+
+  .buttons {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
 }

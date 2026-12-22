@@ -1,5 +1,6 @@
-/* Polices de l'interface. Les vraies (Tahoma, Trebuchet MS…) quand le système
-   les a, sinon des polices libres de même allure : voir assets/fonts/README.md. */
+/* Polices de l'interface, à commencer par celles dessinées en points. Avec ClearType, les vraies
+   (Tahoma, Trebuchet MS…) quand le système les a, sinon des polices libres de même allure :
+   voir assets/fonts/README.md. */
 
 @font-face {
   font-family: 'Wine Tahoma';
@@ -48,9 +49,93 @@
   font-style: italic;
 }
 
+/* Lettres au point près, comme Windows XP les dessinait : une police par taille
+   (voir tools/pixel-fonts). À n'employer qu'à la taille de leur nom. */
+
+@font-face {
+  font-family: 'XP Tahoma 9';
+  src: url(../assets/fonts/xp-tahoma-9.woff2) format('woff2');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'XP Tahoma 11';
+  src: url(../assets/fonts/xp-tahoma-11.woff2) format('woff2');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'XP Tahoma 11';
+  src: url(../assets/fonts/xp-tahoma-11-bold.woff2) format('woff2');
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: 'XP Tahoma 12';
+  src: url(../assets/fonts/xp-tahoma-12.woff2) format('woff2');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'XP Tahoma 12';
+  src: url(../assets/fonts/xp-tahoma-12-bold.woff2) format('woff2');
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: 'XP Tahoma 13';
+  src: url(../assets/fonts/xp-tahoma-13.woff2) format('woff2');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'XP Tahoma 13';
+  src: url(../assets/fonts/xp-tahoma-13-bold.woff2) format('woff2');
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: 'XP Sans 11';
+  src: url(../assets/fonts/xp-sans-11.woff2) format('woff2');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'XP Sans 11';
+  src: url(../assets/fonts/xp-sans-11-bold.woff2) format('woff2');
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: 'XP Title 13';
+  src: url(../assets/fonts/xp-title-13-bold.woff2) format('woff2');
+  font-weight: 700;
+}
+
 :root {
-  --font-ui: Tahoma, 'Wine Tahoma', Verdana, sans-serif;
-  --font-title: 'Trebuchet MS', 'Fira Sans', Tahoma, 'Wine Tahoma', sans-serif;
-  --font-heading: 'Franklin Gothic Medium', 'Franklin Gothic', Tahoma, 'Wine Tahoma', sans-serif;
+  --font-smooth: Tahoma, 'Wine Tahoma', Verdana, sans-serif;
+  --font-ui: 'XP Tahoma 11', var(--font-smooth);
+  --font-ui-9: 'XP Tahoma 9', var(--font-smooth);
+  --font-ui-12: 'XP Tahoma 12', var(--font-smooth);
+  --font-ui-13: 'XP Tahoma 13', var(--font-smooth);
+  --font-dialog: 'XP Sans 11', 'Microsoft Sans Serif', var(--font-smooth);
+  --font-title-smooth: 'Trebuchet MS', 'Fira Sans', var(--font-smooth);
+  --font-title: 'XP Title 13', var(--font-title-smooth);
+  --font-heading: 'Franklin Gothic Medium', 'Franklin Gothic', var(--font-smooth);
   --font-mono: 'Lucida Console', Consolas, 'DejaVu Sans Mono', monospace;
+}
+
+/* Propriétés de Affichage > Apparence > Effets : ClearType adoucit toutes les tailles. */
+html[data-clear-type] {
+  --font-ui: var(--font-smooth);
+  --font-ui-9: var(--font-smooth);
+  --font-ui-12: var(--font-smooth);
+  --font-ui-13: var(--font-smooth);
+  --font-dialog: 'Microsoft Sans Serif', var(--font-smooth);
+  --font-title: var(--font-title-smooth);
+}
+
+/* Un calque à part : sans lui, le navigateur borde les lettres de couleurs sous Windows. */
+html:not([data-clear-type]) #root {
+  will-change: transform;
 }

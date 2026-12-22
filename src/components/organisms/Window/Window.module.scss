@@ -194,3 +194,12 @@ $active-bottom-border-center: var(--chrome-window-bottom-border-active-center, u
 .no-resize-cursor {
   cursor: var(--cursor-default);
 }
+
+// Déplacement sans le contenu : le cadre pointillé de Windows.
+.outline {
+  position: fixed;
+  z-index: 1;
+  border: 4px dotted #808080;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}

@@ -55,10 +55,10 @@ function App() {
   const logout = useUsersStore((state) => state.logout);
   const scheme = useDisplayStore((state) => state.settings.scheme);
 
-  const effectsOff = useEffectsStore((state) => state.settings.off);
+  const effects = useEffectsStore((state) => state.settings);
 
   useEffect(() => void applyColorScheme(scheme), [scheme]);
-  useEffect(() => applyEffects(effectsOff), [effectsOff]);
+  useEffect(() => applyEffects(effects), [effects]);
 
   /** Fin de session : l'utilisateur est déconnecté et son bureau vidé. */
   const endSession = () => {

@@ -48,7 +48,10 @@
     "appearance": {
         "style": "Fenêtres et boutons :",
         "xpStyle": "Style Windows XP",
-        "scheme": "Modèle de couleurs :"
+        "scheme": "Modèle de couleurs :",
+        "fontSize": "Taille de police :",
+        "normal": "Normal",
+        "effects": "Effets..."
     },
     "scheme": {
         "blue": "Par défaut (bleu)",
@@ -69,5 +72,17 @@
         "pixels": "{{width}} par {{height}} pixels",
         "bits": "Optimale ({{count}} bits)",
         "note": "La résolution suit la taille de la fenêtre du navigateur."
+    },
+    "effects": {
+        "title": "Effets",
+        "transition": "Utiliser l'effet de transition suivant pour les menus et les info-bulles :",
+        "fade": "Effet de fondu",
+        "smooth": "Utiliser la méthode suivante pour lisser les polices d'écran :",
+        "standard": "Standard",
+        "clearType": "ClearType",
+        "largeIcons": "Utiliser de grandes icônes",
+        "menuShadows": "Afficher une ombre sous les menus",
+        "dragContents": "Afficher le contenu des fenêtres pendant leur déplacement",
+        "hideUnderline": "Masquer les lettres soulignées pour la navigation au clavier jusqu'à ce que j'appuie sur la touche Alt"
     }
 }

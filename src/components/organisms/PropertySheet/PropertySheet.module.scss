@@ -1,4 +1,8 @@
 .sheet {
+  // Les feuilles de propriétés s'écrivent en MS Sans Serif, le reste du système en Tahoma.
+  --font-ui: var(--font-dialog);
+
+  font-family: var(--font-ui);
   display: flex;
   flex-direction: column;
   flex: 1;

@@ -39,6 +39,7 @@
 
   p {
     margin: 0 0 10px;
+    font-family: var(--font-ui-12);
     font-size: 12px;
     line-height: 1.5;
   }
@@ -130,6 +131,7 @@
     position: relative;
     margin-bottom: 10px;
     padding-left: 18px;
+    font-family: var(--font-ui-13);
     font-size: 13px;
     line-height: 1.45;
     animation: slide 0.5s ease-out both;
@@ -182,7 +184,7 @@
   border: 0;
   background: none;
   color: #ffd76a;
-  font: bold 12px var(--font-ui);
+  font: bold 12px var(--font-ui-12);
   text-align: left;
   text-decoration: underline;
   cursor: var(--cursor-pointer, pointer);
@@ -211,6 +213,7 @@
   p {
     max-width: 430px;
     margin: 0;
+    font-family: var(--font-ui-13);
     font-size: 13px;
     line-height: 1.5;
   }

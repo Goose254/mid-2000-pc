@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { EffectsDialog } from './EffectsDialog';
 import styles from './display.module.scss';
 
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
@@ -85,6 +86,7 @@ export const DisplayMainWindow = ({ windowId, args }: SingleWindowProps<DisplayL
   const { settings, change } = useDisplayStore();
   const [draft, setDraft] = useState(settings);
   const [isBrowsing, setIsBrowsing] = useState(false);
+  const [hasEffects, setHasEffects] = useState(false);
   const edit = (changes: Partial<DisplaySettings>) => setDraft((current) => ({ ...current, ...changes }));
   const hasChanges = (Object.keys(draft) as (keyof DisplaySettings)[]).some((key) => draft[key] !== settings[key]);
 
@@ -246,6 +248,15 @@ export const DisplayMainWindow = ({ windowId, args }: SingleWindowProps<DisplayL
             ))}
           </Select>
         </label>
+        <div className={styles.fontRow}>
+          <label className={styles.field}>
+            {t('appearance.fontSize')}
+            <Select>
+              <option>{t('appearance.normal')}</option>
+            </Select>
+          </label>
+          <Button onClick={() => setHasEffects(true)}>{t('appearance.effects')}</Button>
+        </div>
       </div>
     ),
     settings: (
@@ -283,6 +294,7 @@ export const DisplayMainWindow = ({ windowId, args }: SingleWindowProps<DisplayL
         hasChanges={hasChanges}
         onApply={() => change(draft)}
       />
+      {hasEffects && <EffectsDialog windowId={windowId} onClose={() => setHasEffects(false)} />}
       {isBrowsing && (
         <FileDialog
           windowId={windowId}

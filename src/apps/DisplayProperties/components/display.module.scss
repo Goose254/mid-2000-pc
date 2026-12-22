@@ -237,7 +237,7 @@
   padding: 0 5px;
   background: var(--title);
   color: #fff;
-  font: bold 11px/18px var(--font-title);
+  font: bold 13px/18px var(--font-title);
 
   [data-scheme='silver'] & {
     color: #20202c;
@@ -279,4 +279,26 @@
   border: 1px solid #003c74;
   border-radius: 3px;
   background: #f8f7f2;
+}
+
+.fontRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.effects {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 340px;
+
+  > select {
+    width: 160px;
+    margin: 0 0 4px 18px;
+  }
+
+  > span {
+    padding-left: 18px;
+  }
 }

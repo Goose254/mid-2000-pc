@@ -48,6 +48,7 @@
         "effect": {
             "animations": "Animer les fenêtres et les contrôles",
             "menuShadows": "Afficher une ombre sous les menus",
+            "dragContents": "Afficher le contenu des fenêtres pendant leur déplacement",
             "labelShadows": "Utiliser des ombres pour le nom des icônes du Bureau",
             "smoothFonts": "Lisser les polices d'écran"
         },

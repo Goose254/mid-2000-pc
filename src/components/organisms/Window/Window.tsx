@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, useCallback, useMemo } from 'react';
 import { TitleBar } from '../../molecules/TitleBar/TitleBar';
 import styles from './Window.module.scss';
+import { useEffectsStore } from '@/common/stores/effectsStore';
 import { useTaskbarSettingsStore } from '@/common/stores/taskbarSettingsStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { WindowInfo } from '@/common/types/window';
@@ -75,6 +76,10 @@ export const Window: React.FC<WindowProps> = ({
 
   const setWindowPosition = useWindowsStore((state) => state.setWindowPosition);
   const setWindowSize = useWindowsStore((state) => state.setWindowSize);
+
+  /** Sans « Afficher le contenu des fenêtres pendant leur déplacement » : seul un cadre bouge. */
+  const [outline, setOutline] = useState<{ x: number; y: number } | null>(null);
+  const showsContents = useEffectsStore((state) => !state.settings.off.includes('dragContents'));
 
   const dragStart = useRef({ x: 0, y: 0 });
   const resizeStart = useRef({ x: 0, y: 0 });
@@ -153,10 +158,9 @@ export const Window: React.FC<WindowProps> = ({
   // le drag/resize et peut être une vraie dépendance du useEffect ci-dessous.
   const handlePointerMove = useCallback((e: PointerEvent) => {
     if (isDragging) {
-      setWindowPosition(id, {
-        x: e.clientX - dragStart.current.x,
-        y: e.clientY - dragStart.current.y,
-      });
+      const target = { x: e.clientX - dragStart.current.x, y: e.clientY - dragStart.current.y };
+      if (showsContents) setWindowPosition(id, target);
+      else setOutline(target);
     }
 
     if (isResizing !== 'none') {
@@ -171,13 +175,15 @@ export const Window: React.FC<WindowProps> = ({
       setWindowSize(id, { width, height });
       setWindowPosition(id, { x, y });
     }
-  }, [id, isDragging, isResizing, setWindowPosition, setWindowSize]);
+  }, [id, isDragging, isResizing, showsContents, setWindowPosition, setWindowSize]);
 
   // Libération du clic souris (fin déplacement/redimensionnement)
   const handlePointerUp = useCallback(() => {
+    if (outline) setWindowPosition(id, outline);
+    setOutline(null);
     setIsDragging(false);
     setIsResizing('none');
-  }, []);
+  }, [id, outline, setWindowPosition]);
 
   // Attache/détache les events globaux pour suivre le déplacement/redimensionnement
   useEffect(() => {
@@ -415,6 +421,8 @@ export const Window: React.FC<WindowProps> = ({
           <div className={`${styles["window-corner-resize"]} ${styles.ne}`} onPointerDown={(e) => handleResizing(e, 'ne')} />
         </>
       )}
+
+      {outline && <div className={styles.outline} style={{ left: outline.x, top: outline.y, width: size.width, height: size.height }} />}
 
       {/* Barre de titre */}
       <div

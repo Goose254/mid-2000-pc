@@ -1,6 +1,9 @@
 // « Ouvrir » / « Enregistrer sous » : lieux à gauche, fichiers au centre,
 // nom et type en bas, boutons à droite.
 .fileDialog {
+  --font-ui: var(--font-dialog);
+
+  font-family: var(--font-ui);
   display: grid;
   grid-template-columns: 84px minmax(0, 1fr) 78px;
   gap: 6px 8px;

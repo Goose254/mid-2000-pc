@@ -196,6 +196,7 @@
 
   small {
     color: #6b6755;
+    font-family: var(--font-ui-9);
     font-size: 10px;
   }
 }
@@ -258,6 +259,7 @@
 
   p {
     margin: 0 0 3px 12px;
+    font-family: var(--font-ui-12);
     font-size: 12px;
     line-height: 19px;
   }
@@ -344,7 +346,7 @@
     background: #fff;
     outline: none;
     resize: none;
-    font: 12px var(--font-ui);
+    font: 12px var(--font-ui-12);
   }
 
   button {
@@ -386,6 +388,7 @@
       padding: 0 4px;
       border: 0;
       background: none;
+      font-family: var(--font-smooth);
       font-size: 14px;
     }
   }
