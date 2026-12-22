@@ -1,54 +1,38 @@
-import React, { useEffect } from 'react';
-import styles from './WindowsXPLogoffScreen.module.scss';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import styles from './WindowsXPLogoffScreen.module.scss';
+
 import { playSound } from '@/common/sound/playSound';
+import { WelcomeBrand, WelcomeFrame } from '../WelcomeFrame/WelcomeFrame';
 
 interface WindowsXPLogoffScreenProps {
-  /**
-   * 'logoff'  → « Fermeture de la session… » (retour au logon)
-   * 'shutdown' → « Windows va s'arrêter… » (extinction ou redémarrage)
-   */
+  /** Ce qui suit la fermeture de session : l'écran d'accueil, ou l'arrêt. */
   variant: 'logoff' | 'shutdown';
-  /** Appelé une fois l'animation terminée. */
   onComplete: () => void;
   /** Durée d'affichage avant `onComplete` (ms). */
   duration?: number;
 }
 
-/**
- * Écran transitoire de fin de session, visuellement calqué sur l'écran de logon
- * (dégradé bleu XP, séparateurs). Sert au « Fermeture de la session… » comme au
- * « Windows va s'arrêter… ».
- */
-export const WindowsXPLogoffScreen: React.FC<WindowsXPLogoffScreenProps> = ({
-  variant,
-  onComplete,
-  duration = 2600,
-}) => {
+/** Fin de session : les étapes se suivent sous le logo. */
+export const WindowsXPLogoffScreen: React.FC<WindowsXPLogoffScreenProps> = ({ variant, onComplete, duration = 3000 }) => {
   const { t } = useTranslation('common', { keyPrefix: 'session' });
+  const steps = variant === 'shutdown' ? ['loggingOff', 'savingSettings', 'shuttingDown'] : ['loggingOff', 'savingSettings'];
+  const [step, setStep] = useState(0);
+  const stepCount = steps.length;
 
   useEffect(() => {
     playSound('logoff');
     const timer = setTimeout(onComplete, duration);
-    return () => clearTimeout(timer);
-  }, [onComplete, duration]);
-
-  const message = variant === 'shutdown' ? t('shuttingDown') : t('loggingOff');
+    const stepTimer = setInterval(() => setStep((current) => Math.min(current + 1, stepCount - 1)), duration / 4);
+    return () => {
+      clearTimeout(timer);
+      clearInterval(stepTimer);
+    };
+  }, [onComplete, duration, stepCount]);
 
   return (
-    <div className={styles.logoff}>
-      <div className={styles.topSeparator} />
-      <div className={styles.content}>
-        <div className={styles.spinner} aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className={styles.message}>{message}</div>
-        <div className={styles.subMessage}>{t('savingSettings')}</div>
-      </div>
-      <div className={styles.bottomSeparator} />
-      <div className={styles.footer} />
-    </div>
+    <WelcomeFrame className={styles.logoff}>
+      <WelcomeBrand message={t(steps[step])} />
+    </WelcomeFrame>
   );
 };

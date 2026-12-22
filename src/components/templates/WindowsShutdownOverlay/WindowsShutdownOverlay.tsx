@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './WindowsShutdownOverlay.module.scss';
-import StandbyComputerIcon from '../../../assets/windows-icons/shell32.dll_14_26-9.png';
-import ShutdownComputerIcon from '../../../assets/windows-icons/shell32.dll_14_28-9.png';
-import RestartComputerIcon from '../../../assets/windows-icons/shell32.dll_14_27-9.png';
-import LogoffIcon from '../../../assets/windows-icons/shell32.dll_14_45-10.png';
-import SwitchUserIcon from '../../../assets/windows-icons/nusrmgr.cpl_14_200-7.png';
+import StandbyComputerIcon from '@/assets/icons/power-standby.svg';
+import ShutdownComputerIcon from '@/assets/windows-icons/shell32.dll_14_28-9.png';
+import RestartComputerIcon from '@/assets/windows-icons/shell32.dll_14_27-9.png';
+import LogoffIcon from '@/assets/icons/power-log-off.svg';
+import SwitchUserIcon from '@/assets/icons/power-switch-user.svg';
 import { Button } from '../../atoms/Button/Button';
 import { useOverlaysStore } from '@/common/stores/overlaysStore';
 import { usePowerStore } from '@/common/stores/powerStore';
@@ -20,15 +20,9 @@ interface ActionProps {
 }
 
 const Action: React.FC<ActionProps> = ({ icon, label, ...button }) => (
-  <button type="button" className={styles['shutdown-overlay-element']} {...button}>
-    <span className={styles['shutdown-overlay-icon']}>
-      <img src={icon} alt="" />
-      <span
-        className={styles['shutdown-overlay-icon-overlay']}
-        style={{ '--icon-image': `url(${icon})` } as React.CSSProperties}
-      />
-    </span>
-    <span className={styles['shutdown-overlay-icon-label']}>{label}</span>
+  <button type="button" className={styles.action} {...button}>
+    <img src={icon} alt="" />
+    <span className="pixel-center">{label}</span>
   </button>
 );
 
@@ -82,7 +76,7 @@ export const WindowsShutdownOverlay: React.FC<{ dialog: 'shutdown' | 'logoff' }>
 
   return (
     <div
-      className={`${styles['shutdown-overlay-container']} ${isFaded ? styles.faded : ''}`}
+      className={`${styles.overlay} ${isFaded ? styles.faded : ''}`}
       data-popup=""
       onKeyDown={handleKeyDown}
       onContextMenu={(event) => event.preventDefault()}
@@ -92,11 +86,13 @@ export const WindowsShutdownOverlay: React.FC<{ dialog: 'shutdown' | 'logoff' }>
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={styles['shutdown-overlay-window']}
+        className={styles.box}
       >
-        <div className={styles['shutdown-overlay-window-title']}>{title}</div>
-        <div className={styles['shutdown-overlay-window-content']}>
-          <div className={styles['shutdown-overlay-top-separator']}></div>
+        <div className={styles.title}>
+          {title}
+          <i />
+        </div>
+        <div className={styles.actions}>
           {dialog === 'logoff' ? (
             <>
               <Action icon={SwitchUserIcon} label={t('shutdown.switchUser')} onClick={choose(lock)} />
@@ -110,7 +106,7 @@ export const WindowsShutdownOverlay: React.FC<{ dialog: 'shutdown' | 'logoff' }>
             </>
           )}
         </div>
-        <Button className={styles['shutdown-overlay-cancel-button']} size="small" onClick={close}>
+        <Button className={styles.cancel} onClick={close}>
           {t('dialog.cancel')}
         </Button>
       </div>

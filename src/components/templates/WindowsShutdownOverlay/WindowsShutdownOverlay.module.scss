@@ -1,138 +1,105 @@
-.shutdown-overlay-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 100000;
-    transition: backdrop-filter 6s;
+// « Arrêter l'ordinateur » : 314 × 200, au tiers de la hauteur de l'écran.
+.overlay {
+  position: fixed;
+  z-index: 100000;
+  inset: 0;
+  transition: backdrop-filter 6s;
 
-    &.faded {
-      backdrop-filter: grayscale(100%) brightness(90%);
-    }
+  &.faded {
+    backdrop-filter: grayscale(100%) brightness(90%);
   }
-  
-  .shutdown-overlay-window {
+}
+
+.box {
+  position: absolute;
+  top: calc((100vh - 200px) / 3);
+  left: calc((100vw - 314px) / 2);
+  box-sizing: border-box;
+  width: 314px;
+  height: 200px;
+  border: 1px solid #000;
+  background: #003399;
+  color: #fff;
+}
+
+.title {
+  position: relative;
+  height: 43px;
+  padding-left: 12px;
+  font: 19px/43px var(--font-arial);
+  white-space: nowrap;
+  -webkit-text-stroke: 0.3px;
+
+  // Le drapeau du logo, sans son texte.
+  i {
     position: absolute;
-    top: calc(40% - 100px);
-    left: max(0px, calc(50% - 193px));
-    width: min(386px, 100vw);
-    height: 200px;
-    background-size: 100% 100%;
-    background-position: 0px 0px, 0px 0px;
-    background-image: radial-gradient(50% 50% at 100px 100%, #00309c 0%, #F4953800 100%), linear-gradient(0deg, #00309c 0%, #00309c 100%);
-    border: 1px solid black;
+    top: 5px;
+    right: 6px;
+    width: 37px;
+    height: 33px;
+    background: url('../../../assets/xp-logon-logo.png') -31px 0 / 79px auto no-repeat;
   }
-  
-  .shutdown-overlay-window-title {
-    width: 100%;
-    height: 43px;
-    padding: 10px 14px;
-    color: white;
-    font-family: var(--font-ui);
-    font-size: 18px;
-    font-family: var(--font-heading);
-    font-weight: normal;
-  }
-  
-  .shutdown-overlay-window-content {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-evenly;
-    width: 100%;
-    height: 113px;
-    background-size: 100% 100%;
-    background-position: 0px 0px, 0px 0px;
-    background-image: radial-gradient(200px 200px at 200px 50px, #FFFFFF70 0%, #FFFFFF00 100%), linear-gradient(0deg, #5a7edc 0%, #5a7edc 100%);
-    border-bottom: 1px solid #0f40a4;
-  }
-  
-  .shutdown-overlay-top-separator {
-    flex: 0 0 100%;
-    height: 2px;
-    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%);
-  }
-  
-  .shutdown-overlay-element {
-    display: flex;
-    flex-basis: 33%;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    height: 111px;
-    margin-top: 10px;
-  
-    outline: none;
+}
 
-    &:disabled {
-      opacity: 0.4;
-      filter: grayscale(100%) brightness(75%);
-    }
+.actions {
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 113px;
+  padding: 37px 0 0 1px;
+  background:
+    linear-gradient(90deg, #3c64b6, #d8e6fa 45%, #d5e4f8 52%, #6285c4) top / 100% 2px no-repeat,
+    linear-gradient(#1444a6, #1444a6) bottom / 100% 1px no-repeat,
+    linear-gradient(90deg, #5a7dde, #99b8f6 58%, #6e8fe6);
+}
 
-    // Tout l'élément est cliquable, libellé compris.
-    &:not(:disabled) {
-      cursor: var(--cursor-pointer);
+.action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 86px;
+  height: 58px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: #fff;
+  font: bold 11px/14px var(--font-ui);
+  white-space: nowrap;
+  cursor: var(--cursor-pointer);
 
-      &:hover .shutdown-overlay-icon,
-      &:focus-visible .shutdown-overlay-icon {
-        filter: contrast(120%);
-      }
-
-      &:active .shutdown-overlay-icon {
-        filter: brightness(80%);
-      }
-
-      &:focus-visible .shutdown-overlay-icon-label {
-        outline: 1px dotted white;
-        outline-offset: 2px;
-      }
-    }
+  // « Fermer la session » : deux boutons, plus écartés.
+  &:first-child:nth-last-child(2),
+  &:nth-child(2):last-child {
+    flex-basis: 115px;
   }
 
-  .shutdown-overlay-icon {
-    display: block;
-    width: 32px;
-    height: 32px;
+  img {
+    width: 33px;
+    height: 33px;
+    margin-bottom: 7px;
   }
-  
-  .shutdown-overlay-icon-overlay {
-    display: block;
-    width: 32px;
-    height: 32px;
-    position: relative;
-    bottom: 32px;
-    mask-image: var(--icon-image);
-    -webkit-mask-image: var(--icon-image);
-    background-repeat: no-repeat;
-    background-size: 32px 32px;
+
+  &:hover img,
+  &:focus-visible img {
+    filter: brightness(1.18);
   }
-  
-  .shutdown-overlay-element:not(:disabled):hover .shutdown-overlay-icon-overlay {
-    background-image: radial-gradient(32px 32px at 16px 16px, #ffffff50 0%, #ffffff00 100%);
-    opacity: 1;
+
+  &:active img {
+    filter: brightness(0.8);
   }
-  
-  .shutdown-overlay-element:not(:disabled):active .shutdown-overlay-icon-overlay {
-    width: 30px;
-    height: 30px;
-    background-image: none;
-    box-shadow: inset 4px 4px 2px #00000050;
-    backdrop-filter: luminosity(0%);
-    transform: translate(1px, 1px);
+
+  &:disabled {
+    opacity: 0.5;
+    filter: grayscale(1);
   }
-  
-  .shutdown-overlay-icon-label {
-    color: white;
-    font-family: var(--font-ui);
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    margin-top: 10px;
-  }
-  
-  .shutdown-overlay-cancel-button {
-    position: absolute;
-    bottom: 12px;
-    right: 16px;
-  }
-  
+}
+
+.cancel {
+  position: absolute;
+  right: 11px;
+  bottom: 11px;
+  min-width: 57px;
+  height: 18px;
+  padding: 0;
+}

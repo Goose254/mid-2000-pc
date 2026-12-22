@@ -1,11 +1,17 @@
 import React, { useEffect } from 'react';
-import styles from './WindowsXPSplashScreen.module.scss';
-import { playSound } from '@/common/sound/playSound';
-import { BootStage } from '../../../App';
 import { useTranslation } from 'react-i18next';
+import styles from './WindowsXPSplashScreen.module.scss';
 
+import { playSound } from '@/common/sound/playSound';
+import { useUsersStore } from '@/common/stores/usersStore';
+import { Avatar } from '@/components/atoms/Avatar/Avatar';
+import { BootStage } from '../../../App';
+import { WelcomeFrame } from '../WelcomeFrame/WelcomeFrame';
+
+/** « Bienvenue » : la session du compte choisi s'ouvre. */
 export const WindowsXPSplashScreen: React.FC<{ onComplete: (bootStage?: BootStage) => void }> = ({ onComplete }) => {
-  const { t } = useTranslation('common', { keyPrefix : 'splashScreen' });
+  const { t } = useTranslation();
+  const user = useUsersStore((state) => state.users.find(({ id }) => id === state.currentUserId));
 
   useEffect(() => {
     playSound('startup');
@@ -14,12 +20,17 @@ export const WindowsXPSplashScreen: React.FC<{ onComplete: (bootStage?: BootStag
   }, [onComplete]);
 
   return (
-    <div className={styles.splashScreenContainer}>
-      <div className={styles.splashScreenTopSeparator}></div>
-      <div className={styles.splashScreenContent}>
-        <div className={styles.splashScreenWelcome}>{t('welcome')}</div>
-      </div>
-      <div className={styles.splashScreenBottomSeparator}></div>
-    </div>
+    <WelcomeFrame className={styles.splash}>
+      <div className={styles.welcome}>{t('splashScreen.welcome')}</div>
+      {user && (
+        <div className={styles.account}>
+          <Avatar avatar={user.avatar} name={user.name} size={52} framed />
+          <div>
+            {user.name}
+            <small>{t('session.welcomeBack')}</small>
+          </div>
+        </div>
+      )}
+    </WelcomeFrame>
   );
 };

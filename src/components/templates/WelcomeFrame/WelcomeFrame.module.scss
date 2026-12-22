@@ -1,0 +1,57 @@
+// Mesures prises sur le vrai écran d'accueil, en 800 × 600.
+.frame {
+  position: fixed;
+  // Au-dessus du Bureau quand on change d'utilisateur.
+  z-index: 15000;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #5a7edc;
+  color: #fff;
+  font-family: var(--font-smooth);
+  overflow: hidden;
+}
+
+.top {
+  flex: 0 0 80px;
+  background:
+    linear-gradient(90deg, #466dcd, #c7ddff 25%, #afc8f6 50%, #7c9be5 75%, #466dcd) bottom / 100% 2px no-repeat,
+    #00309c;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  min-height: 0;
+  background: radial-gradient(circle at 60px 40px, #94b4ef 0, #89a9ec 40px, #789ae6 80px, #678be0 120px, #5a7edc 165px) no-repeat;
+}
+
+.bottom {
+  position: relative;
+  flex: 0 0 96px;
+  background:
+    linear-gradient(90deg, #003399, #f99736 25%, #c1814d 50%, #535578 75%, #003399) top / 100% 2px no-repeat,
+    linear-gradient(90deg, #3934ad, #00309c);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 7px 19px 0 0;
+  text-align: right;
+  user-select: none;
+
+  img {
+    width: 136px;
+  }
+
+  p {
+    margin: 17px 24px 0 0;
+    -webkit-text-stroke: 0.3px;
+    color: #eff7ff;
+    font: 19px/24px var(--font-arial);
+  }
+}

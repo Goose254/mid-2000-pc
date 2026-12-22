@@ -1,47 +1,32 @@
+import Snowflake from '@/assets/account-pictures/snowflake.svg';
+import Football from '@/assets/account-pictures/football.svg';
+import Fish from '@/assets/account-pictures/fish.svg';
+import Palms from '@/assets/account-pictures/palms.svg';
+import Butterfly from '@/assets/account-pictures/butterfly.svg';
+import Rocket from '@/assets/account-pictures/rocket.svg';
+import Flower from '@/assets/account-pictures/flower.svg';
+import Duck from '@/assets/account-pictures/duck.svg';
 import DefaultAvatarImage from '@/assets/default-avatar.png';
 
-/**
- * Catalogue d'avatars pour les comptes utilisateurs.
- *
- * Les tuiles d'avatars originales de Windows XP sont sous copyright Microsoft et
- * absentes du dépôt. On propose donc :
- *  - l'avatar « échecs » livré avec le projet (`default-avatar.png`, une vraie
- *    image XP disponible dans les assets) ;
- *  - une série d'avatars « CSS » : l'initiale du compte sur un fond coloré.
- *
- * Un vrai jeu de tuiles XP (bulle, poisson, fleur, etc.) pourrait remplacer les
- * avatars colorés en ajoutant simplement des entrées de type `image`.
- */
-export type AvatarKind = 'image' | 'color';
-
+/** Image de compte : les échecs livrés avec le projet, et huit dessins dans l'esprit de ceux de XP. */
 export interface AvatarDefinition {
-  /** Identifiant stable stocké dans le compte utilisateur */
+  /** Identifiant enregistré dans le compte ; les couleurs datent des premières versions. */
   id: string;
-  kind: AvatarKind;
-  /** Source de l'image (avatars de type `image`) */
-  src?: string;
-  /** Couleur de fond (avatars de type `color`) */
-  color?: string;
+  src: string;
 }
 
 export const DEFAULT_AVATAR_ID = 'chess';
 
 export const AVATARS: AvatarDefinition[] = [
-  { id: 'chess', kind: 'image', src: DefaultAvatarImage },
-  { id: 'blue', kind: 'color', color: '#3a6ea5' },
-  { id: 'green', kind: 'color', color: '#4a8c3f' },
-  { id: 'orange', kind: 'color', color: '#d9862b' },
-  { id: 'red', kind: 'color', color: '#b0483f' },
-  { id: 'teal', kind: 'color', color: '#2f8f8a' },
-  { id: 'purple', kind: 'color', color: '#6b4a8f' },
-  { id: 'pink', kind: 'color', color: '#c25a8a' },
+  { id: 'chess', src: DefaultAvatarImage },
+  { id: 'blue', src: Snowflake },
+  { id: 'green', src: Football },
+  { id: 'orange', src: Fish },
+  { id: 'red', src: Palms },
+  { id: 'teal', src: Butterfly },
+  { id: 'purple', src: Rocket },
+  { id: 'pink', src: Flower },
+  { id: 'duck', src: Duck },
 ];
 
-export const getAvatarById = (id: string | undefined): AvatarDefinition =>
-  AVATARS.find((avatar) => avatar.id === id) ??
-  AVATARS.find((avatar) => avatar.id === DEFAULT_AVATAR_ID) ??
-  AVATARS[0];
-
-/** Retourne l'initiale affichée pour les avatars colorés. */
-export const getAvatarInitial = (name: string): string =>
-  (name.trim().charAt(0) || '?').toUpperCase();
+export const getAvatarById = (id: string | undefined): AvatarDefinition => AVATARS.find((avatar) => avatar.id === id) ?? AVATARS[0];

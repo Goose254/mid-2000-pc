@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './WindowsXPLogonScreen.module.scss';
 
+import ErrorIcon from '@/assets/icons/message-error.svg';
 import type { UserAccount } from '@/common/stores/usersStore';
 import { Avatar } from '@/components/atoms/Avatar/Avatar';
 
@@ -37,7 +38,7 @@ export const LogonTile: React.FC<LogonTileProps> = ({ user, isSelected, isDimmed
   return (
     <div className={`${styles.accountTile} ${isSelected ? styles.selected : ''} ${isDimmed ? styles.dimmed : ''}`}>
       <button type="button" data-logon-account="" onClick={user.password ? onSelect : onLogin}>
-        <Avatar avatar={user.avatar} name={user.name} size={48} framed />
+        <Avatar avatar={user.avatar} name={user.name} size={52} framed />
         <span className={styles.accountName}>
           {user.name}
           {status && <span className={styles.accountStatus}>{status}</span>}
@@ -74,7 +75,10 @@ export const LogonTile: React.FC<LogonTileProps> = ({ user, isSelected, isDimmed
             )}
             {balloon && (
               <div className={styles.balloon} role="alert" onClick={() => setBalloon(null)}>
-                <strong>{t(balloon === 'hint' ? 'hintTitle' : 'wrongTitle')}</strong>
+                <strong>
+                  {balloon === 'wrong' && <img src={ErrorIcon} alt="" />}
+                  {t(balloon === 'hint' ? 'hintTitle' : 'wrongTitle')}
+                </strong>
                 {balloon === 'hint' ? user.passwordHint : t(user.passwordHint ? 'wrongWithHint' : 'wrongText')}
               </div>
             )}

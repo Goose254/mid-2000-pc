@@ -1,46 +1,32 @@
 import React from 'react';
-import styles from './WindowsXPShutdownScreen.module.scss';
 import { useTranslation } from 'react-i18next';
+import styles from './WindowsXPShutdownScreen.module.scss';
+
+import WindowsLogo from '@/assets/xp-boot-logo.png';
+import Display from '@/components/wrapper/Display';
 
 interface WindowsXPShutdownScreenProps {
-  /**
-   * Rallume la machine. Comme il s'agit d'une VM, on offre un moyen discret de
-   * relancer le cycle de boot (retour au BIOS).
-   */
+  /** Rallume la machine : retour au BIOS. */
   onPowerOn: () => void;
 }
 
-/**
- * Écran d'extinction classique de Windows XP :
- * « Vous pouvez maintenant éteindre votre ordinateur en toute sécurité. »
- * Un bouton d'alimentation discret permet de rallumer la VM.
- */
+/** « Vous pouvez maintenant éteindre… », en mode texte graphique 640 × 480. */
 export const WindowsXPShutdownScreen: React.FC<WindowsXPShutdownScreenProps> = ({ onPowerOn }) => {
   const { t } = useTranslation('common', { keyPrefix: 'session' });
 
   return (
     <div className={styles.shutdown}>
-      <div className={styles.message}>{t('poweroff.message')}</div>
-
-      <button type="button" className={styles.powerButton} onClick={onPowerOn} title={t('poweroff.restart')}>
-        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-          <path
-            d="M12 3v9"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-          />
-          <path
-            d="M7.6 6.4a7 7 0 1 0 8.8 0"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-          />
-        </svg>
-        <span>{t('poweroff.restart')}</span>
-      </button>
+      <Display width={640} height={480}>
+        <div className={styles.screen}>
+          <img src={WindowsLogo} alt="Microsoft Windows" />
+          <p>{t('poweroff.message')}</p>
+          <button type="button" onClick={onPowerOn} aria-label={t('poweroff.restart')} title={t('poweroff.restart')}>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M12 3v9M7.600 6.400a7 7 0 1 0 8.800 0" fill="none" stroke="currentColor" strokeWidth="2.400" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
+      </Display>
     </div>
   );
 };

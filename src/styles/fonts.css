@@ -128,6 +128,7 @@
   --font-title-smooth: 'Trebuchet MS', 'Fira Sans', var(--font-smooth);
   --font-title: 'XP Title 13', var(--font-title-smooth);
   --font-heading: 'Franklin Gothic Medium', 'Franklin Gothic', var(--font-smooth);
+  --font-arial: Arial, 'Liberation Sans', Helvetica, sans-serif;
   --font-mono: 'Lucida Console', Consolas, 'DejaVu Sans Mono', monospace;
 }
 

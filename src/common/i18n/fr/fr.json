@@ -74,13 +74,14 @@
             "current": "Image actuelle",
             "names": {
                 "chess": "Échecs",
-                "blue": "Initiale bleue",
-                "green": "Initiale verte",
-                "orange": "Initiale orange",
-                "red": "Initiale rouge",
-                "teal": "Initiale turquoise",
-                "purple": "Initiale violette",
-                "pink": "Initiale rose"
+                "blue": "Flocon",
+                "green": "Ballon de football",
+                "orange": "Poisson",
+                "red": "Palmiers",
+                "teal": "Papillon",
+                "purple": "Fusée",
+                "pink": "Fleur",
+                "duck": "Canard"
             }
         },
         "type": {

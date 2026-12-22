@@ -1,278 +1,280 @@
-// Dégradés repris du splash / de l'overlay d'arrêt pour rester cohérent.
-$deep-blue: #00309c;
-$mid-blue: #5a7edc;
-$font-stack: var(--font-ui);
-
 .logon {
-  position: fixed;
-  // Au-dessus du Bureau quand on change d'utilisateur.
-  z-index: 15000;
-  inset: 0;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  background-size: 100% 100%;
-  background-position: 0 0, 0 0;
-  background-image:
-    radial-gradient(60% 60% at 100px 100%, #f4953830 0%, #f4953800 100%),
-    linear-gradient(0deg, #{$deep-blue} 0%, #{$deep-blue} 100%);
   cursor: var(--cursor-pointer);
 }
 
-.topSeparator {
-  // Bande bleu foncé haute : mêmes dimensions exactes que le splash screen
-  // (78px haut / 74px bas → zone claire = calc(100vh - 156px)).
-  height: 2px;
-  margin-top: 78px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 1) 30%, rgba(255, 255, 255, 0) 100%);
-}
-
-.body {
+.brandSide {
   display: flex;
-  align-items: stretch;
-  flex: 1 1 auto;
-  min-height: 0;
-  background-size: 100% 100%;
-  background-position: 0 0, 0 0;
-  background-image:
-    radial-gradient(600px 300px at 30% 40%, #ffffff20 0%, #ffffff00 100%),
-    linear-gradient(0deg, #{$mid-blue} 0%, #{$mid-blue} 100%);
-}
-
-.brand {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-end;
-  flex: 1 1 50%;
-  padding: 0 44px;
-  text-align: right;
-}
-
-.brandLogo {
-  width: 150px;
-  height: auto;
-  // Logo affiché tel quel (l'asset porte déjà ses couleurs : « XP » orange, drapeau coloré).
-  user-select: none;
-}
-
-.brandInstruction {
-  margin-top: 20px;
-  color: #ffffff;
-  font-family: $font-stack;
-  font-size: 15px;
-  max-width: 320px;
-  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+  flex: 0 0 calc(50% - 2px);
+  justify-content: flex-end;
+  box-sizing: border-box;
 }
 
 .divider {
-  // Ligne verticale fine (1px) séparant le branding des comptes.
-  // `align-self: stretch` garantit une hauteur réelle (= zone centrale claire),
-  // évitant le rendu à hauteur nulle d'un div vide avec un `height: %`.
-  width: 1px;
-  flex-shrink: 0;
-  align-self: stretch;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0) 10%,
-    rgba(255, 255, 255, 0.85) 50%,
-    rgba(255, 255, 255, 0) 90%
-  );
+  flex: 0 0 1px;
+  background: linear-gradient(rgba(148, 176, 239, 0) 1%, #91aeee 50%, rgba(148, 176, 239, 0) 99%);
 }
 
 .accounts {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  justify-content: center;
-  gap: 6px;
-  flex: 1 1 50%;
-  padding: 0 44px;
-  overflow-y: auto;
+  min-width: 0;
+  padding: 10px 14px 10px 26px;
+  overflow: hidden auto;
+
+  // La bulle d'erreur déborde de la colonne.
+  &:has(.balloon) {
+    overflow: visible;
+  }
+
+  // Centrés tant qu'ils tiennent.
+  &::before,
+  &::after {
+    content: '';
+    margin: auto;
+  }
 }
 
 .accountTile {
+  --avatar-frame: #dee7ff;
+
   position: relative;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  transition: opacity 150ms;
+  flex: 0 0 70px;
+  max-width: 360px;
+  margin-bottom: 7px;
+  border-radius: 7px;
+
+  // Cadre et fond s'effacent vers la droite.
+  &.selected::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid #9cb2ea;
+    border-radius: 7px;
+    background: linear-gradient(90deg, #1242a6 25%, rgba(18, 66, 166, 0));
+    background-clip: padding-box;
+    mask-image: linear-gradient(90deg, #000 30%, transparent);
+  }
 
   > button {
+    position: relative;
     display: flex;
-    align-items: center;
-    gap: 14px;
+    align-items: flex-start;
+    gap: 13px;
     width: 100%;
-    padding: 8px 12px;
+    height: 70px;
+    padding: 9px 0 0 10px;
     border: 0;
-    border-radius: 6px;
     background: none;
     text-align: left;
     cursor: var(--cursor-pointer);
   }
 
-  &:hover,
   &.selected,
+  &:hover,
   &:focus-within {
-    border-color: #1a4ab8;
-    background: linear-gradient(90deg, #00309c 0%, rgba(0, 48, 156, 0) 90%);
+    --avatar-frame: #ffcc00;
   }
 
-  &.dimmed:not(:hover) {
-    opacity: 0.45;
+  &.dimmed:not(:hover, :focus-within) {
+    opacity: 0.5;
   }
+}
+
+.accountName {
+  color: #fff;
+  font: 19px/21px var(--font-arial);
+  white-space: nowrap;
+  -webkit-text-stroke: 0.3px;
+}
+
+.accountStatus {
+  display: block;
+  margin-top: 4px;
+  color: #fff;
+  font: 11px/14px var(--font-arial);
+  -webkit-text-stroke: 0;
 }
 
 .passwordForm {
-  padding: 0 12px 10px 82px;
-  margin-top: -14px;
-  color: #fff;
-  font-family: $font-stack;
-  font-size: 11px;
+  position: absolute;
+  top: 33px;
+  left: 75px;
+  font: 11px/14px var(--font-arial);
 }
 
 .passwordRow {
-  position: relative;
+  position: absolute;
+  top: 17px;
+  left: -4px;
   display: flex;
   align-items: center;
-  gap: 6px;
-  width: fit-content;
-  margin-top: 4px;
+  gap: 5px;
 
   input {
-    width: 160px;
-    height: 24px;
-    padding: 0 6px;
+    box-sizing: border-box;
+    width: 161px;
+    height: 27px;
+    margin-right: 7px;
+    padding: 0 8px;
     border: 0;
-    border-radius: 4px;
-    box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.35);
-    font-family: $font-stack;
+    border-radius: 3px;
+    outline: 0;
+    box-shadow: 1px 2px 2px rgba(0, 20, 90, 0.55);
+    font: 14px var(--font-smooth);
   }
+}
+
+.passwordForm label {
+  white-space: nowrap;
 }
 
 .goButton,
 .hintButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  box-sizing: border-box;
   width: 24px;
   height: 24px;
   padding: 0;
   border: 1px solid #fff;
-  border-radius: 4px;
+  border-radius: 3px;
+  box-shadow: 1px 2px 2px rgba(0, 20, 90, 0.55);
   color: #fff;
-  font-family: var(--font-smooth);
-  font-size: 15px;
-  font-weight: 700;
+  font: bold 15px/22px var(--font-arial);
   cursor: var(--cursor-pointer);
-}
 
-.goButton {
-  background: linear-gradient(135deg, #8fd486 0%, #2f9331 60%, #1b701e 100%);
+  &:hover {
+    filter: brightness(1.12);
+  }
 
-  &::before {
-    content: '';
-    border: solid transparent;
-    border-width: 6px 0 6px 9px;
-    border-left-color: #fff;
+  &:active {
+    filter: brightness(0.85);
   }
 }
 
+.goButton {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M4 11h12M11 5.500l5.500 5.500-5.500 5.500' fill='none' stroke='%23fff' stroke-width='2.700'/%3E%3C/svg%3E"),
+    linear-gradient(135deg, #8cc98c 0, #2f9e35 35%, #129c17 80%, #45b844);
+}
+
 .hintButton {
-  background: linear-gradient(135deg, #8fb1f5 0%, #2f5fd0 60%, #1b3f9e 100%);
+  background: linear-gradient(135deg, #a3bdf6 0, #3f6fdc 40%, #1a4fc4 80%, #4f7fe6);
 }
 
 .balloon {
   position: absolute;
   z-index: 1;
-  top: calc(100% + 12px);
-  left: 8px;
-  width: 260px;
-  padding: 8px 10px;
+  top: calc(100% + 17px);
+  left: 6px;
+  box-sizing: border-box;
+  width: 313px;
+  padding: 9px 11px 8px 10px;
   border: 1px solid #000;
   border-radius: 7px;
   background: #ffffe1;
-  box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.4);
   color: #000;
-  line-height: 14px;
+  font: 11px/13px var(--font-ui);
+  white-space: pre-line;
 
   strong {
-    display: block;
-    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 5px;
   }
 
-  &::before,
-  &::after {
+  img {
+    width: 16px;
+    height: 16px;
+  }
+
+  // Pointe de la bulle, tournée vers le mot de passe.
+  &::before {
     content: '';
     position: absolute;
     bottom: 100%;
-    left: 16px;
-    border: solid transparent;
-    border-width: 0 12px 12px 0;
-    border-bottom-color: #000;
-  }
-
-  &::after {
-    left: 17px;
-    border-width: 0 10px 10px 0;
-    border-bottom-color: #ffffe1;
+    left: 15px;
+    width: 19px;
+    height: 19px;
+    margin-bottom: -1px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='19' shape-rendering='crispEdges'%3E%3Cpath d='M.5 19V.5L19 19' fill='%23ffffe1' stroke='%23000'/%3E%3C/svg%3E");
   }
 }
 
-.accountName {
-  color: #ffffff;
-  font-family: $font-stack;
-  font-size: 17px;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
-}
+// À droite de l'écran, la bulle s'étend vers la gauche.
+@media (max-width: 860px) {
+  .balloon {
+    right: calc(100% - 34px);
+    left: auto;
 
-.accountStatus {
-  display: block;
-  margin-top: 2px;
-  color: #cdd8f4;
-  font-size: 11px;
-}
-
-.bottomSeparator {
-  height: 2px;
-  background: linear-gradient(90deg, rgba(244, 149, 56, 0) 0%, rgba(244, 149, 56, 1) 30%, rgba(244, 149, 56, 0) 100%);
-}
-
-.footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 74px;
-  padding: 0 40px;
+    &::before {
+      right: 15px;
+      left: auto;
+      transform: scaleX(-1);
+    }
+  }
 }
 
 .powerButton {
-  display: inline-flex;
+  position: absolute;
+  top: 22px;
+  left: 23px;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  background: transparent;
-  color: #ffffff;
-  font-family: $font-stack;
-  font-size: 13px;
+  gap: 6px;
+  padding: 2px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 19px/24px var(--font-smooth);
+  letter-spacing: 0.3px;
   cursor: var(--cursor-pointer);
 
   img {
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
+    filter: drop-shadow(1px 2px 1px rgba(0, 0, 60, 0.45));
   }
 
-  &:hover {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: rgba(255, 255, 255, 0.25);
+  &:hover span {
+    text-decoration: underline;
   }
 }
 
 .hint {
-  max-width: 360px;
-  color: #cdd8f4;
-  font-family: $font-stack;
-  font-size: 11px;
-  text-align: right;
+  position: absolute;
+  top: 23px;
+  left: calc(100% - 331px);
+  font: 12px/14px var(--font-ui-12);
   white-space: pre-line;
+}
+
+@media (max-width: 600px) {
+  .brandSide {
+    flex-basis: 36%;
+
+    img {
+      width: 100px;
+    }
+
+    p {
+      margin-right: 0;
+      padding-left: 10px;
+      font-size: 14px;
+      line-height: 17px;
+    }
+  }
+
+  .accounts {
+    padding: 10px 4px 10px 12px;
+  }
+
+  .passwordRow input {
+    width: 110px;
+    margin-right: 0;
+  }
+
+  .hint {
+    display: none;
+  }
 }

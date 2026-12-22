@@ -23,7 +23,7 @@ import ViewsIcon from '@/assets/explorer-icons/views.png';
 import CreateFolderIcon from '@/assets/icons/task-new-folder.svg';
 import DesktopIcon from '@/assets/icons/desktop-place.svg';
 import DriveIcon from '@/assets/windows-icons/shell32.dll_14_9-6.png';
-import NetworkIcon from '@/assets/windows-icons/shell32.dll_14_47-8.png';
+import NetworkIcon from '@/assets/icons/network-places.svg';
 import RecentIcon from '@/assets/windows-icons/shell32.dll_14_21-9.png';
 import FolderIcon from '@/assets/windows-icons/folder-32.png';
 import NewFolderIcon from '@/assets/windows-icons/folder-16.png';

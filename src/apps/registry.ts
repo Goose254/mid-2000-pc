@@ -98,7 +98,7 @@ import ExplorerIcon24 from '@/assets/windows-icons/mycomputer-24.png';
 import ExplorerIcon16 from '@/assets/windows-icons/mycomputer-16.png';
 import DesktopMyComputerIcon from '@/assets/windows-icons/explorer.exe_14_100-9.png';
 import DesktopMyDocumentsIcon from '@/assets/windows-icons/shell32.dll_14_235-9.png';
-import DesktopNetworkIcon from '@/assets/windows-icons/shell32.dll_14_47-8.png';
+import DesktopNetworkIcon from '@/assets/icons/network-places.svg';
 import DesktopRecycleBinIcon from '@/assets/windows-icons/shell32.dll_14_254-7.png';
 import StartMyDocumentsIcon from '@/assets/windows-icons/mydocs.dll_14_100-10.png';
 import StartMyPicturesIcon from '@/assets/windows-icons/mydocs.dll_14_101-10.png';

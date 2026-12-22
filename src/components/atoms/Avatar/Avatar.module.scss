@@ -14,18 +14,9 @@
   }
 }
 
-/* Variante encadrée : cadre blanc façon photo de compte (logon, applet). */
+/* Variante encadrée : cadre clair de la photo de compte (accueil, comptes). */
 .framed {
-  border: 2px solid #fff;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
-  background: #3a6ea5;
-}
-
-.initial {
-  color: #ffffff;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  line-height: 1;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
-  user-select: none;
+  box-sizing: border-box;
+  border: 2px solid var(--avatar-frame, #dee7ff);
+  box-shadow: 1px 2px 2px rgba(0, 20, 90, 0.5);
 }

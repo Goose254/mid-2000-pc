@@ -74,13 +74,14 @@
             "current": "Current picture",
             "names": {
                 "chess": "Chess",
-                "blue": "Blue initial",
-                "green": "Green initial",
-                "orange": "Orange initial",
-                "red": "Red initial",
-                "teal": "Teal initial",
-                "purple": "Purple initial",
-                "pink": "Pink initial"
+                "blue": "Snowflake",
+                "green": "Soccer ball",
+                "orange": "Fish",
+                "red": "Palm trees",
+                "teal": "Butterfly",
+                "purple": "Lift-off",
+                "pink": "Flower",
+                "duck": "Rubber duck"
             }
         },
         "type": {
