@@ -1,36 +1,76 @@
-.keyboard {
+.keyboardWindow {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 6px;
+  height: 100%;
+}
+
+.keyboard {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  padding: 3px 2px 1px 4px;
+  background: #316ac5;
+  overflow-x: auto;
+  // Sur un téléphone, le clavier défile de côté.
+  overscroll-behavior: contain;
 }
 
 .keys {
   display: flex;
-  gap: 2px;
-  height: 25px;
+  height: 20px;
+  margin-bottom: 3px;
 
   &:first-child {
-    margin-bottom: 4px;
+    margin-bottom: 8px;
+  }
+
+  &:nth-child(2),
+  &:nth-child(4),
+  &:nth-child(5) {
+    margin-bottom: 2px;
+  }
+
+  &:last-child {
+    margin-bottom: 0;
   }
 
   button {
-    flex-basis: 0;
-    min-width: 0;
+    flex-shrink: 0;
+    height: 20px;
     padding: 0;
-    border: 1px solid;
-    border-color: #fff #716f64 #716f64 #fff;
-    box-shadow: 0 0 0 0.5px #aca899;
-    background: #f4f2e8;
+    border: 0;
+    border-radius: 2px;
+    background: #fff;
     color: #000;
-    font: 11px var(--font-ui);
+    font: bold 11px/13px var(--font-dialog);
+    overflow: hidden;
 
-    &:active,
-    &[aria-pressed='true'] {
-      border-color: #716f64 #fff #fff #716f64;
-      background: #316ac5;
+    &[data-tall] {
+      height: 43px;
+    }
+
+    &:active {
+      background: #000;
       color: #fff;
     }
+  }
+
+  .pale {
+    background: #7a96df;
+    color: #d8e4f8;
+
+    &[aria-pressed='true'] {
+      background: #fff;
+      color: #316ac5;
+    }
+  }
+
+  svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    margin: 0 auto;
+    fill: currentColor;
   }
 }
 

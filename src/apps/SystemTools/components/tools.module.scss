@@ -278,85 +278,297 @@
   }
 }
 
-// --- Contrôle du volume ----------------------------------------------------------------
+// --- Contrôle du volume : positions relevées sur Windows XP ----------------------------
 
 .mixer {
   display: flex;
   flex: 1;
+  min-height: 0;
+  border-top: 1px solid #aca899;
+  box-shadow: inset 0 1px #fff;
+  overflow: auto hidden;
 
   > div {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 8px 10px;
-    border-left: 1px solid #fff;
-    border-right: 1px solid #aca899;
+    position: relative;
+    flex: 0 0 105px;
+    height: 100%;
+
+    > * {
+      position: absolute;
+    }
+
+    // Traits gravés : sous les noms, puis entre les tranches.
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+    }
+
+    &::before {
+      top: 30px;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: #aca899;
+      box-shadow: 0 1px #fff;
+    }
+
+    &::after {
+      top: 39px;
+      right: 0;
+      bottom: 0;
+      width: 1px;
+      margin-right: 1px;
+      background: #aca899;
+      box-shadow: 1px 0 #fff;
+    }
+
+    &:last-child {
+      flex-basis: 94px;
+
+      &::after {
+        display: none;
+      }
+    }
+  }
+
+  // Le réglage général, plus large, est tout à fait séparé des autres.
+  > div:first-child {
+    flex-basis: 139px;
+    margin-right: 7px;
+
+    &::before {
+      left: 6px;
+      width: 120px;
+    }
+
+    &::after {
+      top: 0;
+    }
+
+    .volumeLabel,
+    strong,
+    label {
+      left: 6px;
+    }
+
+    .left {
+      left: 24px;
+    }
+
+    .balance {
+      left: 46px;
+    }
+
+    .right {
+      left: 101px;
+    }
+
+    .level {
+      left: 51px;
+    }
   }
 
   strong {
-    align-self: stretch;
-    min-height: 26px;
+    top: 9px;
+    left: 0;
     font-weight: normal;
+    white-space: nowrap;
   }
 
-  .level {
-    writing-mode: vertical-lr;
-    direction: rtl;
-    width: 24px;
-    height: 92px;
+  .volumeLabel {
+    top: 39px;
+    left: 0;
+
+    & ~ .volumeLabel {
+      top: 92px;
+    }
+  }
+
+  .left,
+  .right {
+    top: 59px;
+    left: 1px;
+    width: 11px;
+    height: 16px;
+  }
+
+  .right {
+    left: 78px;
+    transform: scaleX(-1);
   }
 
   .balance {
-    width: 74px;
+    top: 58px;
+    left: 23px;
+    width: 44px;
+    height: 26px;
+    padding-bottom: 5px;
+    box-sizing: border-box;
+    background: linear-gradient(90deg, #aca899 1px, transparent 1px) 5px 100% / 16px 3px repeat-x;
+  }
+
+  .level {
+    top: 115px;
+    left: 28px;
+    width: 36px;
+    height: 76px;
+    writing-mode: vertical-lr;
+    direction: rtl;
+    background:
+      linear-gradient(#aca899 1px, transparent 1px) 3px 5px / 4px 10.7px repeat-y,
+      linear-gradient(#aca899 1px, transparent 1px) 30px 5px / 4px 10.7px repeat-y;
+
+    &::-webkit-slider-runnable-track {
+      width: 4px;
+      height: 100%;
+      border-color: #989794 #fff #fff #989794;
+    }
+
+    &::-moz-range-track {
+      width: 2px;
+      height: 100%;
+    }
+
+    &::-webkit-slider-thumb {
+      width: 22px;
+      height: 11px;
+      margin: 0 0 0 -10px;
+      background: url('../../../assets/icons/slider-level.svg');
+    }
+
+    &::-moz-range-thumb {
+      width: 22px;
+      height: 11px;
+      background: url('../../../assets/icons/slider-level.svg');
+    }
+  }
+
+  label {
+    top: 201px;
+    left: 0;
+    white-space: nowrap;
   }
 }
 
-// --- Magnétophone -----------------------------------------------------------------------
+// --- Magnétophone : un programme resté à l'apparence de Windows 95 --------------------------
+
+.recorderBody {
+  --font-ui: var(--font-dialog);
+
+  padding: 7px 9px 0;
+  font-family: var(--font-ui);
+}
 
 .recorder {
   display: flex;
-  align-items: stretch;
-  gap: 8px;
+  justify-content: space-between;
 
   > div {
     display: flex;
-    flex: 1;
     flex-direction: column;
     justify-content: center;
-    gap: 3px;
-    padding: 4px 6px;
+    gap: 4px;
+    width: 60px;
+    height: 37px;
+    box-sizing: border-box;
     border: 1px solid;
     border-color: #aca899 #fff #fff #aca899;
+    line-height: 13px;
+    text-align: center;
     white-space: nowrap;
   }
 
   canvas {
-    width: 116px;
-    height: 46px;
+    width: 113px;
+    height: 36px;
     border: 1px solid;
-    border-color: #716f64 #fff #fff #716f64;
+    border-color: #aca899 #fff #fff #aca899;
     background: #000;
+  }
+}
+
+.classicSlider {
+  display: block;
+  width: 236px;
+  height: 22px;
+  margin: 7px 8px 5px;
+
+  &::-webkit-slider-runnable-track {
+    height: 2px;
+    border: 0;
+    border-top: 1px solid #aca899;
+    border-bottom: 1px solid #fff;
+    background: none;
+    box-shadow: 0 -1px #716f64;
+  }
+
+  &::-moz-range-track {
+    height: 0;
+    border: 0;
+    border-top: 1px solid #716f64;
+    border-bottom: 1px solid #fff;
+    background: none;
+  }
+
+  &::-webkit-slider-thumb {
+    width: 11px;
+    height: 22px;
+    margin-top: -11px;
+    border: 1px solid;
+    border-color: #fff #716f64 #716f64 #fff;
+    box-sizing: border-box;
+    background: #ece9d8;
+    box-shadow: inset -1px -1px #aca899;
+  }
+
+  &::-moz-range-thumb {
+    width: 9px;
+    height: 20px;
+    border: 1px solid;
+    border-color: #fff #716f64 #716f64 #fff;
+    background: #ece9d8;
+    box-shadow: inset -1px -1px #aca899;
   }
 }
 
 .transport {
   display: flex;
-  gap: 4px;
+  justify-content: space-between;
 
   button {
     display: grid;
-    flex: 1 1 0;
-    width: auto;
-    min-width: 0;
-    height: 26px;
+    width: 48px;
+    height: 24px;
     padding: 0;
+    border: 1px solid;
+    border-color: #fff #716f64 #716f64 #fff;
+    background: #ece9d8;
+    box-shadow: inset -1px -1px #aca899;
     place-items: center;
+
+    &:active:not(:disabled) {
+      border-color: #716f64 #fff #fff #716f64;
+      box-shadow: inset 1px 1px #aca899;
+    }
+
+    &:focus {
+      outline: 1px dotted #000;
+      outline-offset: -4px;
+    }
   }
 
   svg {
-    width: 18px;
-    height: 12px;
+    width: 24px;
+    height: 13px;
+    fill: #000;
+  }
+
+  :disabled svg {
+    filter: drop-shadow(1px 1px #fff);
+
+    * {
+      fill: #aca899;
+    }
   }
 }

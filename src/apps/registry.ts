@@ -35,6 +35,10 @@ import ReversiIcon32 from '@/assets/program-icons/Rvsezm.exe_14_IDI_ICON-6.png';
 import ReversiIcon16 from '@/assets/program-icons/Rvsezm.exe_14_IDI_ICON-7.png';
 import CheckersIcon32 from '@/assets/program-icons/chkrzm.exe_14_IDI_ICON-6.png';
 import CheckersIcon16 from '@/assets/program-icons/chkrzm.exe_14_IDI_ICON-7.png';
+import CommandPromptSmallIcon from '@/assets/icons/command-prompt-small.svg';
+import VolumeMixerSmallIcon from '@/assets/icons/mixer-small.svg';
+import SoundRecorderSmallIcon from '@/assets/icons/recorder-small.svg';
+import OnScreenKeyboardIcon from '@/assets/icons/on-screen-keyboard.svg';
 import KeyboardIcon from '@/assets/icons/keyboard.svg';
 import MouseIcon from '@/assets/icons/mouse.svg';
 import AccessibilityIcon from '@/assets/icons/accessibility.svg';
@@ -282,7 +286,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
       xsmall: TaskManagerIcon16,
     },
     multiInstance: false,
-    defaultWindowSize: { width: 503, height: 493 },
+    defaultWindowSize: { width: 404, height: 455 },
     desktop: [{ id: 'task-manager', labelKey: 'apps.taskManagerShort' }],
     load: () => import('./TaskManager/main').then((module) => module.TaskManagerApp),
   }),
@@ -315,10 +319,10 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     executables: ['cmd.exe', 'command.com'],
     programFolder: 'accessories',
     nameKey: 'apps.commandPrompt',
-    icons: sameIcon(CommandPromptIcon),
+    icons: twoIcons(CommandPromptIcon, CommandPromptSmallIcon),
     opens: ['bat', 'cmd'],
     multiInstance: true,
-    defaultWindowSize: { width: 676, height: 342 },
+    defaultWindowSize: { width: 669, height: 338 },
     load: () => import('./CommandPrompt/main').then((module) => module.CommandPromptApp),
   }),
   defineApp<InternetExplorerLaunchArgs>({
@@ -415,7 +419,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     nameKey: 'apps.aboutWindows',
     icons: { large: ExplorerIcon48, medium: ExplorerIcon32, small: ExplorerIcon24, xsmall: SystemIcon16 },
     multiInstance: false,
-    defaultWindowSize: { width: 420, height: 318 },
+    defaultWindowSize: { width: 419, height: 354 },
     load: () => import('./WinVer/main').then((module) => module.WinVerApp),
   }),
   // --- Panneau de configuration ---------------------------------------------
@@ -605,9 +609,9 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     executables: ['osk.exe'],
     programFolder: 'accessibility',
     nameKey: 'apps.onScreenKeyboard',
-    icons: sameIcon(KeyboardIcon),
+    icons: sameIcon(OnScreenKeyboardIcon),
     multiInstance: false,
-    defaultWindowSize: { width: 560, height: 212 },
+    defaultWindowSize: { width: 612, height: 195 },
     load: () => import('./Accessories/main').then((module) => module.OnScreenKeyboardApp),
   }),
   defineApp({
@@ -655,9 +659,9 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     executables: ['sndvol32.exe'],
     programFolder: 'entertainment',
     nameKey: 'apps.volumeControl',
-    icons: sameIcon(VolumeMixerIcon),
+    icons: twoIcons(VolumeMixerIcon, VolumeMixerSmallIcon),
     multiInstance: false,
-    defaultWindowSize: { width: 560, height: 322 },
+    defaultWindowSize: { width: 561, height: 300 },
     load: () => import('./SystemTools/main').then((module) => module.VolumeMixerApp),
   }),
   defineApp<DocumentLaunchArgs>({
@@ -665,9 +669,9 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     executables: ['sndrec32.exe'],
     programFolder: 'entertainment',
     nameKey: 'apps.soundRecorder',
-    icons: sameIcon(SoundRecorderIcon),
+    icons: twoIcons(SoundRecorderIcon, SoundRecorderSmallIcon),
     multiInstance: false,
-    defaultWindowSize: { width: 330, height: 190 },
+    defaultWindowSize: { width: 276, height: 159 },
     load: () => import('./SystemTools/main').then((module) => module.SoundRecorderApp),
   }),
   defineApp({

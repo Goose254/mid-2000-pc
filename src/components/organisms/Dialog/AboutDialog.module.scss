@@ -1,26 +1,97 @@
-.banner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 78px;
-  margin: -8px -8px 0;
-  border-bottom: 5px solid #e2771e;
-  background: #000;
+// « À propos de Windows », aux mesures de Windows XP.
+.sheet {
+  // Le bandeau va d'un bord à l'autre de la boîte.
+  margin: -14px -12px -12px;
+}
 
-  img {
-    height: 68px;
+.banner {
+  position: relative;
+  height: 77px;
+  background:
+    linear-gradient(90deg, #637ed4, #a98989 23%, #f69538 47%, #f69538 55%, #c69376 71%, #6c8ce2) 0 100% / 100% 5px no-repeat,
+    radial-gradient(ellipse 60% 130% at 62% 45%, #a5c1f8, #8eacf0 55%, #6286e1);
+  color: #fff;
+  overflow: hidden;
+
+  small {
+    position: absolute;
+    bottom: 8px;
+    left: 7px;
+    font: 9px/11px var(--font-smooth);
   }
+}
+
+.flag {
+  position: absolute;
+  top: 7px;
+  left: 111px;
+  width: 61px;
+  height: 54px;
+  background: -50px -1px / 125px auto no-repeat;
+  // Seulement le drapeau du logo, sans le nom ni « xp ».
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 84% 98%, 40% 98%, 32% 90%, 0 90%);
+  filter: drop-shadow(1px 2px 1px rgb(20 40 110 / 45%));
+}
+
+.name {
+  position: absolute;
+  top: 9px;
+  left: 175px;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-heading);
+  white-space: nowrap;
+
+  > span {
+    font-size: 10px;
+    line-height: 13px;
+  }
+
+  > span:last-child {
+    padding-left: 5px;
+    font-size: 14px;
+    line-height: 17px;
+  }
+
+  strong {
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: -0.5px;
+  }
+
+  em {
+    margin-left: 1px;
+    color: #ff5a1f;
+    font-size: 19px;
+    font-style: normal;
+    vertical-align: 8px;
+  }
+}
+
+.maker {
+  position: absolute;
+  right: 6px;
+  bottom: 9px;
+  font: italic 900 10px/11px Arial, Helvetica, sans-serif;
+  letter-spacing: -0.4px;
 }
 
 .content {
   display: flex;
-  gap: 16px;
-  width: 380px;
-  padding: 14px 6px 4px;
+  width: 413px;
+  max-width: 100%;
+  padding: 12px 11px 0 26px;
+  box-sizing: border-box;
 
   > img {
     width: 32px;
     height: 32px;
+    margin-right: 46px;
+  }
+
+  .noIcon {
+    width: 78px;
   }
 
   > div {
@@ -28,12 +99,22 @@
   }
 
   p {
-    margin: 0 0 12px;
-    line-height: 14px;
+    margin: 0 0 14px;
+    line-height: 16px;
+  }
+
+  .licensed {
+    margin: 0;
+
+    span {
+      display: block;
+      padding-left: 15px;
+    }
   }
 
   hr {
     height: 0;
+    margin: 6px 0;
     border: 0;
     border-top: 1px solid #aca899;
     border-bottom: 1px solid #fff;
@@ -42,11 +123,12 @@
 
 .memory {
   display: flex;
-  justify-content: space-between;
-  padding: 4px 0;
+  gap: 12px;
+  line-height: 13px;
 }
 
 .buttons {
   display: flex;
   justify-content: flex-end;
+  padding: 27px 9px 11px;
 }

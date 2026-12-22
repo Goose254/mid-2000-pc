@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { characterOf, LAYOUTS, Modifiers } from '../keyboard';
+import { characterOf, KEY_GAP, KEY_WIDTH, LAYOUTS, Modifiers } from '../keyboard';
 
 const NONE: Modifiers = { shift: false, caps: false, ctrl: false, alt: false, altGr: false };
 const find = (layout: 'fr' | 'en', key: string) => LAYOUTS[layout].flat().find((other) => other.key === key)!;
@@ -26,8 +26,8 @@ describe('Clavier visuel', () => {
 
   it('a des rangées de même largeur', () => {
     for (const layout of Object.values(LAYOUTS)) {
-      const widths = layout.map((row) => row.reduce((sum, { width = 1 }) => sum + width, 0));
-      expect(Math.max(...widths) - Math.min(...widths)).toBeLessThanOrEqual(1);
+      const widths = layout.map((row) => row.reduce((sum, { width = KEY_WIDTH, gap = 0 }) => sum + width + gap + KEY_GAP, 0));
+      expect(new Set(widths).size).toBe(1);
     }
   });
 });

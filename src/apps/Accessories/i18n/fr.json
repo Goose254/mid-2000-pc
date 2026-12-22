@@ -16,5 +16,16 @@
             "tab": "onglet",
             "button": "bouton"
         }
+    },
+    "osk": {
+        "file": "Fichier",
+        "exit": "Quitter",
+        "keyboard": "Clavier",
+        "enhanced": "Clavier étendu",
+        "standard": "Clavier standard",
+        "settings": "Paramètres",
+        "onTop": "Toujours visible",
+        "click": "Utiliser le son du clic",
+        "about": "À propos du Clavier visuel"
     }
 }

@@ -1,7 +1,11 @@
 .screen {
   height: 100%;
+  position: relative;
   overflow-y: scroll;
-  font: 12px/14px var(--font-mono);
+  border: 2px solid;
+  border-color: #aca899 #fff #fff #716f64;
+  box-sizing: border-box;
+  font: 12px/12px 'XP Console 12', var(--font-mono);
   cursor: var(--cursor-default);
 
   pre,
@@ -23,9 +27,14 @@
   }
 }
 
+// Tampon de trois cents lignes, comme celui de cmd.exe.
+.buffer {
+  min-height: 3600px;
+}
+
 .line {
+  position: relative;
   display: flex;
-  padding-bottom: 14px;
 
   span {
     white-space: pre-wrap;
@@ -39,11 +48,30 @@
     border: 0;
     outline: none;
     background: none;
-    // Curseur plein de la console ; un simple trait là où il n'existe pas.
-    caret-shape: underscore;
+    caret-color: transparent;
+  }
+
+  // Le curseur de la console : un trait plein sous la lettre à venir.
+  i {
+    position: absolute;
+    top: 9px;
+    width: 8px;
+    height: 2px;
+    background: currentColor;
+    animation: blink 1.06s steps(1) infinite;
+  }
+
+  &:not(:focus-within) i {
+    display: none;
   }
 
   &.busy {
     visibility: hidden;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
   }
 }

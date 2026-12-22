@@ -29,11 +29,16 @@ $face: #ece9d8;
   }
 }
 
-// Barre de menus d'un programme : à plat, sans aucun trait.
+// Barre de menus d'un programme : à plat, un filet blanc dessous.
 .plain {
+  border-bottom: 1px solid #fff;
   background: $face;
 
   .innerContainer {
-    min-height: 20px;
+    min-height: 19px;
+  }
+
+  button {
+    padding-bottom: 3px;
   }
 }

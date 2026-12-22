@@ -8,6 +8,7 @@ Windows XP n'adoucit pas ses petits caractères : chaque lettre est dessinée au
   `fonts/tahoma.sfd`, `tahomabd.sfd` et `ms_sans_serif.sfd` de son dépôt, avec quelques
   lettres retouchées (RETOUCHES).
 - Titres : le dessin du projet, `title.txt`.
+- Console : Perfect DOS VGA (déjà livrée), ramenée de 16 à 12 rangées.
 Chaque point devient un carré : à la taille prévue (11 ou 13 px), la lettre tombe juste.
 """
 import re
@@ -16,8 +17,9 @@ import unicodedata
 from pathlib import Path
 
 from fontTools.fontBuilder import FontBuilder
+from fontTools.pens.pointInsidePen import PointInsidePen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
-from fontTools.ttLib import newTable
+from fontTools.ttLib import TTFont, newTable
 
 HERE = Path(__file__).parent
 OUT = HERE.parent.parent / 'src' / 'assets' / 'fonts'
@@ -159,6 +161,31 @@ def read_title():
     return glyphs
 
 
+def read_console():
+    """Perfect DOS VGA (8 x 16) ramenée aux 8 x 12 points de la console de Windows."""
+    font = TTFont(OUT / 'perfect-dos.ttf')
+    drawings, codes, dot = font.getGlyphSet(), font.getBestCmap(), font['head'].unitsPerEm // 16
+
+    def is_inked(name, x, y):
+        pen = PointInsidePen(drawings, (x * dot + dot // 2, y * dot + dot // 2))
+        drawings[name].draw(pen)
+        return bool(pen.getResult())
+
+    def drop(rows, preferred):
+        """Retire une rangée, de préférence le double de sa voisine."""
+        rows.pop(next((index for index in preferred if rows[index] == rows[index - 1]), preferred[0]))
+
+    glyphs = {0x20: (8, set()), 0xA0: (8, set())}
+    for code, name in codes.items():
+        if code in glyphs or code not in WANTED:
+            continue
+        rows = [''.join('#' if is_inked(name, x, y) else '.' for x in range(8)) for y in range(11, -5, -1)]
+        drop(rows, [13, 12, 14])
+        drop(rows, [8, 9, 7, 10, 6])
+        glyphs[code] = (8, points(rows[1:13], 0, -3))
+    return glyphs
+
+
 def embolden(glyphs):
     """Le gras de MS Sans Serif : la même lettre, redoublée un point à droite."""
     return {code: (width + bool(dots), dots | {(x + 1, y) for x, y in dots}) for code, (width, dots) in glyphs.items()}
@@ -241,3 +268,4 @@ if __name__ == '__main__':
     sans = read_strike(wine / 'ms_sans_serif.sfd', 13, 3)
     build(embolden(sans), 11, 11, 2, 'xp-sans-11', True, 'xp-sans-11-bold.woff2', credit)
     build(read_title(), 13, 13, 4, 'xp-title-13', True, 'xp-title-13-bold.woff2', 'mid-2000-pc, MIT')
+    build(read_console(), 12, 9, 3, 'xp-console-12', False, 'xp-console-12.woff2', 'Perfect DOS VGA 437, Zeh Fernando')

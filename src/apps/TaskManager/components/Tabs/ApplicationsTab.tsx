@@ -38,16 +38,16 @@ export const TaskManagerApplicationsTab: React.FC<TaskManagerApplicationsTabProp
         cell: (info) => (
           <div className={styles.taskCell}>
             {info.row.original.icon}
-            {info.getValue()}
+            <span>{info.getValue()}</span>
           </div>
         ),
-        size: 330,
+        size: 254,
       }),
       columnHelper.display({
         id: 'state',
         header: t('applications.status'),
         cell: () => t('applications.running'),
-        size: 120,
+        size: 104,
       }),
     ],
     [t]
@@ -66,6 +66,7 @@ export const TaskManagerApplicationsTab: React.FC<TaskManagerApplicationsTabProp
   return (
     <div className={styles.tabContent}>
       <TabTable
+        className={`${styles.tableContainer} ${styles.nameOnly}`}
         data={applications}
         columns={columns}
         getRowId={(window) => window.id}

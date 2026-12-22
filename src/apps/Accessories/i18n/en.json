@@ -16,5 +16,16 @@
             "tab": "tab",
             "button": "button"
         }
+    },
+    "osk": {
+        "file": "File",
+        "exit": "Exit",
+        "keyboard": "Keyboard",
+        "enhanced": "Enhanced Keyboard",
+        "standard": "Standard Keyboard",
+        "settings": "Settings",
+        "onTop": "Always on Top",
+        "click": "Use Click Sound",
+        "about": "About On-Screen Keyboard"
     }
 }

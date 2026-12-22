@@ -25,15 +25,15 @@
 
 .display {
   display: block;
-  height: 21px;
+  height: 23px;
   box-sizing: border-box;
-  padding: 2px 5px;
+  padding: 3px 5px;
   overflow: hidden;
   border: 1px solid #7f9db9;
   background: #fff;
-  font-family: var(--font-ui-12);
-  font-size: 12px;
-  line-height: 15px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  line-height: 13px;
   text-align: right;
   user-select: text;
   white-space: nowrap;
@@ -59,12 +59,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
+  width: 27px;
   height: 26px;
   flex-shrink: 0;
   box-sizing: border-box;
   border: 1px solid;
-  border-color: #aca899 #fff #fff #aca899;
+  border-color: #716f64 #fff #fff #716f64;
+  box-shadow: inset 1px 1px #aca899;
 }
 
 .clearRow {
@@ -76,13 +77,38 @@
 
 .standardKeys {
   display: grid;
-  flex: 1;
-  grid-template-columns: 34px repeat(5, 1fr);
-  gap: 5px;
+  grid-template-columns: 41px repeat(5, 34px);
+  grid-auto-rows: 27px;
+  gap: 6px 5px;
 
   // La colonne de la mémoire est à part.
   > :nth-child(6n + 1) {
-    margin-right: 2px;
+    width: 34px;
+  }
+}
+
+// Mode standard, aux mesures de Windows.
+.standard {
+  gap: 0;
+  padding: 2px 8px 0;
+
+  .top {
+    gap: 0;
+    margin: 13px 1px 9px 4px;
+  }
+
+  .clearRow {
+    grid-template-columns: 61px 60px 60px;
+    gap: 5px;
+    margin-left: 16px;
+  }
+
+  .key {
+    min-height: 27px;
+  }
+
+  .standardKeys {
+    padding-left: 1px;
   }
 }
 
@@ -114,7 +140,8 @@
   padding: 0;
   border: 1px solid #003c74;
   border-radius: 3px;
-  background: linear-gradient(180deg, #fff, #ecebe5 86%, #d8d0c4);
+  background: linear-gradient(180deg, #fff 1px, #fcfcfb 2px, #f6f6f3 6px, #f0f0ea calc(100% - 3px), #ebebe5 calc(100% - 3px) calc(100% - 2px), #e2dfd6 calc(100% - 2px) calc(100% - 1px), #d6d0c5 calc(100% - 1px));
+  box-shadow: 0 -1px 0 rgb(0 0 0 / 5%), 0 1px 0 rgb(255 255 255 / 60%);
   font-family: inherit;
   font-size: 11px;
 

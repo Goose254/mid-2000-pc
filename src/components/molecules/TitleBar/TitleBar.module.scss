@@ -78,6 +78,7 @@ $inactive-maximized-center: var(--chrome-window-top-border-inactive-center-maxim
 }
 
 .titleBarTitleLabel {
+  translate: 0 var(--title-label-shift, 0);
   display: block;
   min-width: 0;
   overflow: hidden;

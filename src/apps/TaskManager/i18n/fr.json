@@ -41,6 +41,12 @@
         "help": {
             "topics": "Rubriques d'aide du Gestionnaire des tâches",
             "about": "À propos du Gestionnaire des tâches"
+        },
+        "windows": {
+            "label": "Fenêtres",
+            "horizontal": "Mosaïque horizontale",
+            "vertical": "Mosaïque verticale",
+            "cascade": "Cascade"
         }
     },
     "tabs": {

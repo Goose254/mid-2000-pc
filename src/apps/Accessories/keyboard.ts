@@ -8,52 +8,83 @@ export interface Key {
   /** Avec ALT GR. */
   alt?: string;
   label?: string;
-  /** Largeur, en touches. */
+  /** Largeur, en pixels. */
   width?: number;
+  /** Vide avant la touche, en pixels. */
+  gap?: number;
+  /** Sur deux rangées. */
+  isTall?: boolean;
 }
 
 const letters = (text: string): Key[] => [...text].map((letter) => ({ key: letter, shifted: letter.toUpperCase() }));
 const pairs = (plain: string, shifted: string, alt = ''): Key[] =>
   [...plain].map((key, index) => ({ key, shifted: shifted[index], alt: alt[index] === ' ' ? undefined : alt[index] }));
 
-const FUNCTION_ROW: Key[] = [
-  { key: 'Escape', label: 'esc' },
-  ...Array.from({ length: 12 }, (_, index) => ({ key: `F${index + 1}` })),
-  { key: 'Delete', label: 'del', width: 2 },
-];
-const BACKSPACE: Key = { key: 'Backspace', label: 'bksp', width: 2 };
-const TAB: Key = { key: 'Tab', label: 'tab', width: 1.5 };
-const LOCK: Key = { key: 'CapsLock', label: 'lock', width: 1.75 };
+/** Touches de même taille, à la suite. */
+const row = (...keys: (Key | string)[]): Key[] =>
+  keys.map((key) => (typeof key === 'string' ? { key, label: key.length === 1 ? undefined : key } : key));
+const functionKeys = (from: number, gap: number): Key[] =>
+  Array.from({ length: 4 }, (_, index) => ({ key: `F${from + index}`, gap: index === 0 ? gap : undefined }));
+
+const FUNCTION_ROW: Key[] = [{ key: 'Escape', label: 'esc' }, ...functionKeys(1, 27), ...functionKeys(5, 15), ...functionKeys(9, 15)];
+const BACKSPACE: Key = { key: 'Backspace', label: 'bksp', width: 54 };
+const TAB: Key = { key: 'Tab', label: 'tab', width: 39 };
+const LOCK: Key = { key: 'CapsLock', label: 'lock', width: 51 };
+const ENTER: Key = { key: 'Enter', label: 'ent', width: 54 };
 const SHIFT: Key = { key: 'Shift', label: 'shft' };
-const BOTTOM_ROW: Key[] = [
-  { key: 'Control', label: 'ctrl', width: 1.5 },
-  { key: 'Alt', label: 'alt', width: 1.5 },
-  { key: ' ', label: '', width: 6 },
-  { key: 'AltGraph', label: 'alt gr', width: 1.5 },
-  { key: 'ArrowUp', label: '↑' },
-  { key: 'ArrowDown', label: '↓' },
-  { key: 'ArrowLeft', label: '←' },
-  { key: 'ArrowRight', label: '→' },
+const WINDOWS: Key = { key: 'Meta', label: 'win' };
+const bottomRow = (rightAlt: Key): Key[] => [
+  { key: 'Control', label: 'ctrl', width: 39 },
+  WINDOWS,
+  { key: 'Alt', label: 'alt', width: 39 },
+  { key: ' ', label: '', width: 156 },
+  { ...rightAlt, width: 39 },
+  WINDOWS,
+  { key: 'ContextMenu', label: 'menu' },
+  { key: 'Control', label: 'ctrl', width: 39 },
 ];
 
+/** Bloc principal, puis touches de déplacement et pavé numérique, communs à toutes les langues. */
 export const LAYOUTS: Record<'fr' | 'en', Key[][]> = {
   fr: [
     FUNCTION_ROW,
     [...pairs('²&é"\'(-è_çà)=', ' 1234567890°+', '  ~#{[|`\\^@]}'), BACKSPACE],
-    [TAB, ...letters('azertyuiop'), ...pairs('^$', '¨£', ' ¤'), { key: '*', shifted: 'µ', width: 1.5 }],
-    [LOCK, ...letters('qsdfghjklm'), ...pairs('ù', '%'), { key: 'Enter', label: 'ent', width: 2.25 }],
-    [{ ...SHIFT, width: 1.5 }, ...pairs('<', '>'), ...letters('wxcvbn'), ...pairs(',;:!', '?./§'), { ...SHIFT, width: 2.5 }],
-    BOTTOM_ROW,
+    [TAB, ...letters('azertyuiop'), ...pairs('^$', '¨£', ' ¤'), { key: '*', shifted: 'µ', width: 39 }],
+    [LOCK, ...letters('qsdfghjklm'), ...pairs('ù', '%'), ENTER],
+    [{ ...SHIFT, width: 36 }, ...pairs('<', '>'), ...letters('wxcvbn'), ...pairs(',;:!', '?./§'), { ...SHIFT, width: 69 }],
+    bottomRow({ key: 'AltGraph', label: 'altgr' }),
   ],
   en: [
     FUNCTION_ROW,
     [...pairs('`1234567890-=', '~!@#$%^&*()_+'), BACKSPACE],
-    [TAB, ...letters('qwertyuiop'), ...pairs('[]', '{}'), { key: '\\', shifted: '|', width: 1.5 }],
-    [LOCK, ...letters('asdfghjkl'), ...pairs(";'", ':"'), { key: 'Enter', label: 'ent', width: 2.25 }],
-    [{ ...SHIFT, width: 2 }, ...letters('zxcvbnm'), ...pairs(',./', '<>?'), { ...SHIFT, width: 3 }],
-    BOTTOM_ROW,
+    [TAB, ...letters('qwertyuiop'), ...pairs('[]', '{}'), { key: '\\', shifted: '|', width: 39 }],
+    [LOCK, ...letters('asdfghjkl'), ...pairs(";'", ':"'), ENTER],
+    [{ ...SHIFT, width: 63 }, ...letters('zxcvbnm'), ...pairs(',./', '<>?'), { ...SHIFT, width: 69 }],
+    bottomRow({ key: 'Alt', label: 'alt' }),
   ],
 };
+
+export const NAVIGATION: Key[][] = [
+  [{ key: 'PrintScreen', label: 'psc' }, { key: 'ScrollLock', label: 'slk' }, { key: 'Pause', label: 'brk' }],
+  [{ key: 'Insert', label: 'ins' }, { key: 'Home', label: 'hm' }, { key: 'PageUp', label: 'pup' }],
+  [{ key: 'Delete', label: 'del' }, { key: 'End', label: 'end' }, { key: 'PageDown', label: 'pdn' }],
+  [],
+  [{ key: 'ArrowUp', label: '↑', gap: 27 }],
+  [{ key: 'ArrowLeft', label: '←' }, { key: 'ArrowDown', label: '↓' }, { key: 'ArrowRight', label: '→' }],
+];
+
+export const NUMBER_PAD: Key[][] = [
+  [],
+  row({ key: 'NumLock', label: 'nlk' }, '/', '*', '-'),
+  row('7', '8', '9', { key: '+', isTall: true }),
+  row('4', '5', '6'),
+  row('1', '2', '3', { key: 'Enter', label: 'ent', isTall: true }),
+  row({ key: '0', width: 51 }, '.'),
+];
+
+/** Largeur d'une touche ordinaire et écart entre deux touches, en pixels. */
+export const KEY_WIDTH = 24;
+export const KEY_GAP = 3;
 
 export interface Modifiers {
   shift: boolean;
@@ -82,20 +113,28 @@ const applyDefault = (target: HTMLElement, key: string) => {
   else if (key === 'Enter') {
     if (target instanceof HTMLInputElement) target.form?.requestSubmit();
     else document.execCommand(target.isContentEditable ? 'insertParagraph' : 'insertText', false, '\n');
-  } else if (key.startsWith('Arrow')) moveCaret(target, key);
+  } else if (key.startsWith('Arrow') || key === 'Home' || key === 'End') moveCaret(target, key);
   else if (key.length === 1) document.execCommand('insertText', false, key);
 };
 
 const moveCaret = (target: HTMLElement, key: string) => {
-  const isForward = key === 'ArrowRight' || key === 'ArrowDown';
+  const isToLineEnd = key === 'Home' || key === 'End';
+  const isForward = key === 'ArrowRight' || key === 'ArrowDown' || key === 'End';
   const isVertical = key === 'ArrowUp' || key === 'ArrowDown';
   if (target.isContentEditable) {
-    window.getSelection()?.modify('move', isForward ? 'forward' : 'backward', isVertical ? 'line' : 'character');
+    window.getSelection()?.modify('move', isForward ? 'forward' : 'backward', isToLineEnd ? 'lineboundary' : isVertical ? 'line' : 'character');
     return;
   }
   const field = target as HTMLInputElement;
   // Certains champs (nombre, date) n'ont pas de curseur accessible.
   if (field.selectionStart === null || isVertical) return;
+  if (isToLineEnd) {
+    const { value, selectionStart } = field;
+    const end = value.indexOf('\n', selectionStart);
+    const edge = isForward ? (end < 0 ? value.length : end) : value.lastIndexOf('\n', selectionStart - 1) + 1;
+    field.setSelectionRange(edge, edge);
+    return;
+  }
   const position = Math.min(field.value.length, Math.max(0, field.selectionStart + (isForward ? 1 : -1)));
   field.setSelectionRange(position, position);
 };

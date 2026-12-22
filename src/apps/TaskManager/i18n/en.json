@@ -41,6 +41,12 @@
         "help": {
             "topics": "Task Manager Help Topics",
             "about": "About Task Manager"
+        },
+        "windows": {
+            "label": "Windows",
+            "horizontal": "Tile Horizontally",
+            "vertical": "Tile Vertically",
+            "cascade": "Cascade"
         }
     },
     "tabs": {

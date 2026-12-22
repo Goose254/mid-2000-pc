@@ -83,6 +83,7 @@ export const Table = <TData,>({
           <div
             key={row.id}
             data-row-id={row.id}
+            aria-selected={row.getIsSelected()}
             className={`${styles.tr} ${row.getIsSelected() ? styles.selected : ''}`}
             onClick={() => select(row)}
             onDoubleClick={() => onRowDoubleClick?.(row.original)}

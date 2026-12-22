@@ -26,6 +26,7 @@ $resizer-height: 4px;
   &.fixed {
     --frame-width: 3px;
     --title-height: 29px;
+    --title-label-shift: -1px;
     --title-face: var(--title-face-fixed);
     --title-face-inactive: var(--title-face-fixed-inactive);
     --frame-bottom: var(--frame-bottom-fixed);

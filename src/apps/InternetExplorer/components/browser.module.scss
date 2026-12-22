@@ -115,23 +115,8 @@
   flex-shrink: 0;
   width: 180px;
   overflow: hidden auto;
-  border-right: 3px solid #ece9d8;
+  border-right: 4px solid #ece9d8;
   background: #fff;
-
-  header {
-    display: flex;
-    justify-content: space-between;
-    padding: 3px 6px;
-    border-bottom: 1px solid #aca899;
-    background: #ece9d8;
-
-    button {
-      padding: 0 4px;
-      border: 0;
-      background: none;
-      line-height: 1;
-    }
-  }
 
   ul {
     margin: 0;

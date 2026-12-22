@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { openHelp } from '@/apps/HelpCenter/openHelp';
 import { Tab, TabList, TabPanel, Tabs } from 'react-tabs';
+import styles from './mainWindow.module.scss';
 
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
@@ -25,6 +26,7 @@ import { AboutDialog, SelectColumnsDialog } from './dialogs/TaskManagerDialogs';
 import {
   getRefreshIntervalMs,
   RefreshRate,
+  TAB_APPLICATIONS,
   TAB_PROCESSES,
   TaskManagerOptions,
   useTaskManagerStore,
@@ -59,6 +61,11 @@ export const TaskManagerMainWindow: React.FC<TaskManagerMainWindowProps> = ({ ta
   useEffect(() => {
     useWindowsStore.getState().updateWindow(taskManagerWindowId, { alwaysOnTop, hideWhenMinimized });
   }, [taskManagerWindowId, alwaysOnTop, hideWhenMinimized]);
+
+  const minimizeAll = () => {
+    const { windows, toggleMinimizeWindow } = useWindowsStore.getState();
+    windows.filter(({ id }) => id !== taskManagerWindowId).forEach(({ id }) => toggleMinimizeWindow(id, true));
+  };
 
   return (
     <>
@@ -108,6 +115,16 @@ export const TaskManagerMainWindow: React.FC<TaskManagerMainWindowProps> = ({ ta
             />
           </FloatingMenu>
         </WindowToolbarMenuButton>
+        {activeTabIndex === TAB_APPLICATIONS && (
+          <WindowToolbarMenuButton label={t('menu.windows.label')}>
+            <FloatingMenu>
+              <MenuItem label={t('menu.windows.horizontal')} onClick={() => useWindowsStore.getState().arrange('horizontal')} />
+              <MenuItem label={t('menu.windows.vertical')} onClick={() => useWindowsStore.getState().arrange('vertical')} />
+              <MenuItem label={t('applications.minimize')} onClick={minimizeAll} />
+              <MenuItem label={t('menu.windows.cascade')} onClick={() => useWindowsStore.getState().arrange('cascade')} />
+            </FloatingMenu>
+          </WindowToolbarMenuButton>
+        )}
         <WindowToolbarMenuButton label={t('menu.shutDown.label')}>
           <FloatingMenu>
             <MenuItem label={t('menu.shutDown.standBy')} disabled />
@@ -131,7 +148,7 @@ export const TaskManagerMainWindow: React.FC<TaskManagerMainWindowProps> = ({ ta
         </WindowToolbarMenuButton>
       </WindowToolbar>
       <Tabs
-        style={{ padding: '3px 6px', height: 'calc(100% - 72px)' }}
+        className={`react-tabs ${styles.tabs}`}
         selectedIndex={activeTabIndex}
         onSelect={(index) => setActiveTabIndex(index)}
       >
@@ -159,7 +176,7 @@ export const TaskManagerMainWindow: React.FC<TaskManagerMainWindowProps> = ({ ta
           <TaskManagerUsersTab taskManagerWindowId={taskManagerWindowId} />
         </TabPanel>
       </Tabs>
-      <WindowStatusBar>
+      <WindowStatusBar className={styles.status}>
         <StatusBarItem>{t('status.processes', { value: metrics.processCount })}</StatusBarItem>
         <StatusBarItem>{t('status.cpu', { value: metrics.cpuUsage })}</StatusBarItem>
         <StatusBarItem>

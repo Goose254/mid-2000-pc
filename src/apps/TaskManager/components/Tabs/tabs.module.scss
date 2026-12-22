@@ -2,8 +2,8 @@
     display: flex;
     flex: 1 1;
     background-color: #ece9d8;
-    margin: 1px 1px 1px 3px;
-    padding: 15px;
+    margin: 0 3px 1px;
+    padding: 16px 11px 15px 14px;
     flex-direction: column;
     justify-content: space-between;
     min-width: 0;
@@ -21,9 +21,10 @@
 .buttons {
     display: flex;
     justify-content: flex-end;
-    gap: 8px;
+    gap: 6px;
 
     > button {
+        min-width: 78px;
         max-width: none;
     }
 }
@@ -42,4 +43,28 @@
 .numberCell {
     padding-right: 5px;
     text-align: right;
+}
+
+// Applications : seul le nom est mis en surbrillance, pas la ligne.
+.nameOnly [data-row-id] {
+    height: 17px;
+
+    &[aria-selected='true'] {
+        background: none;
+        color: #000;
+
+        .taskCell span {
+            background: var(--selection, #316ac5);
+            color: #fff;
+        }
+    }
+
+    .taskCell {
+        gap: 1px;
+
+        span {
+            padding: 2px 6px 2px 2px;
+            line-height: 13px;
+        }
+    }
 }

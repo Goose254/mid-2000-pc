@@ -376,7 +376,7 @@ export const formatKo = (value: number): string => i18n.t('TaskManager:units.kb'
 
 /** Une quantité en Ko, affichée en Mo : « 95 Mo ». */
 export const formatMo = (valueKo: number): string =>
-  i18n.t('TaskManager:units.mb', { value: formatNumber(valueKo / 1024) });
+  i18n.t('TaskManager:units.mb', { value: Math.round(valueKo / 1024) });
 
 /** Pourcentage d'UC sur deux chiffres : « 07 ». */
 export const formatCpu = (cpu: number): string => String(Math.round(cpu)).padStart(2, '0');

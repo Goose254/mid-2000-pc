@@ -107,6 +107,12 @@
 }
 
 @font-face {
+  font-family: 'XP Console 12';
+  src: url(../assets/fonts/xp-console-12.woff2) format('woff2');
+  font-weight: 400;
+}
+
+@font-face {
   font-family: 'XP Title 13';
   src: url(../assets/fonts/xp-title-13-bold.woff2) format('woff2');
   font-weight: 700;

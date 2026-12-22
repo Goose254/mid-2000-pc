@@ -8,7 +8,6 @@ import { useFsStore } from '@/common/fs';
 import { getAudioContext } from '@/common/sound/playSound';
 import { masterVolume } from '@/common/sound/soundStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
-import { Button } from '@/components/atoms/Button/Button';
 import { MenuBar } from '@/components/molecules/MenuBar/MenuBar';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { DocumentLaunchArgs, useFileDocument } from '@/components/organisms/FileDialog/useFileDocument';
@@ -29,9 +28,9 @@ const drawWave = (canvas: HTMLCanvasElement, samples: ArrayLike<number>) => {
   context.beginPath();
   for (let x = 0; x < width; x++) {
     const sample = samples.length ? samples[Math.floor((x / width) * samples.length)] : 0;
-    const reach = Math.max(0.5, Math.abs(sample) * (height / 2 - 2));
+    const reach = Math.round(Math.abs(sample) * (height / 2 - 2));
     context.moveTo(x + 0.5, height / 2 - reach);
-    context.lineTo(x + 0.5, height / 2 + reach);
+    context.lineTo(x + 0.5, height / 2 + reach + 1);
   }
   context.stroke();
 };
@@ -49,11 +48,11 @@ const decode = async (source: ArrayBuffer): Promise<Float32Array> => {
 };
 
 const ICONS: Record<string, React.ReactNode> = {
-  start: <path d="M9 0v12L3 6zM16 0v12l-6-6zM1 0h2v12H1z" />,
-  end: <path d="M9 0v12l6-6zM2 0v12l6-6zM15 0h2v12h-2z" />,
-  play: <path d="M5 0l10 6-10 6z" />,
-  stop: <path d="M4 1h10v10H4z" />,
-  record: <circle cx="9" cy="6" r="5" fill="#d8201a" />,
+  start: <path d="M12 1v11L1 6.5zM23 1v11L12 6.5z" />,
+  end: <path d="M1 1v11l11-5.5zM12 1v11l11-5.5z" />,
+  play: <path d="M7 1v11l12-5.5z" />,
+  stop: <path d="M6 2h13v10H6z" />,
+  record: <circle cx="12" cy="6.5" r="6" fill="#800000" />,
 };
 
 /** Magnétophone (`sndrec32.exe`) : enregistre le vrai micro, en fichiers `.wav` du disque virtuel. */
@@ -199,9 +198,9 @@ export const SoundRecorderMainWindow: React.FC<SingleWindowProps<DocumentLaunchA
   const isIdle = mode === 'idle';
   const isEmpty = samples.length === 0;
   const button = (name: string, isEnabled: boolean, onClick: () => void) => (
-    <Button aria-label={t(name)} title={t(name)} disabled={!isEnabled} onClick={onClick}>
-      <svg viewBox="0 0 18 12" fill={isEnabled ? '#1c1c1c' : '#aca899'}>{ICONS[name]}</svg>
-    </Button>
+    <button type="button" aria-label={t(name)} title={t(name)} disabled={!isEnabled} onClick={onClick}>
+      <svg viewBox="0 0 24 13">{ICONS[name]}</svg>
+    </button>
   );
 
   return (
@@ -242,13 +241,13 @@ export const SoundRecorderMainWindow: React.FC<SingleWindowProps<DocumentLaunchA
           { label: tCommon('helpMenu'), items: [{ label: t('about'), onClick: () => setShowsAbout(true) }] },
         ]}
       />
-      <div className={styles.body}>
+      <div className={styles.recorderBody}>
         <div className={styles.recorder}>
           <div>
             <span>{t('position')}</span>
             <span>{seconds(position)}</span>
           </div>
-          <canvas ref={canvasRef} width={116} height={46} />
+          <canvas ref={canvasRef} width={113} height={36} />
           <div>
             <span>{t('length')}</span>
             <span>{seconds(mode === 'recording' ? MAX_SECONDS : length)}</span>
@@ -256,6 +255,7 @@ export const SoundRecorderMainWindow: React.FC<SingleWindowProps<DocumentLaunchA
         </div>
         <input
           type="range"
+          className={styles.classicSlider}
           aria-label={t('position')}
           min={0}
           max={mode === 'recording' ? MAX_SECONDS : length || 1}

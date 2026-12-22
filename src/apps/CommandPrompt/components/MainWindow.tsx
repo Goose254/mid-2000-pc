@@ -17,10 +17,12 @@ export const CommandPromptMainWindow: React.FC<SingleWindowProps<CommandPromptLa
   const [shell] = useState(() => new Shell(args?.path && getParentPath(args.path)));
   const [output, setOutput] = useState(() => (args?.path ? '' : Shell.banner()));
   const [line, setLine] = useState('');
+  const [caret, setCaret] = useState(0);
   const [question, setQuestion] = useState<CommandResult['ask'] | null>(null);
   const [isBusy, setIsBusy] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const screenRef = useRef<HTMLDivElement>(null);
+  const promptRef = useRef<HTMLLabelElement>(null);
   const historyRef = useRef<{ lines: string[]; index: number }>({ lines: [], index: 0 });
   const completionRef = useRef<{ choices: string[]; index: number; shown: string }>({ choices: [], index: 0, shown: '' });
   const timerRef = useRef(0);
@@ -37,7 +39,11 @@ export const CommandPromptMainWindow: React.FC<SingleWindowProps<CommandPromptLa
 
   useLayoutEffect(() => {
     const screen = screenRef.current;
-    if (screen) screen.scrollTop = screen.scrollHeight;
+    const prompt = promptRef.current;
+    if (!screen || !prompt) return;
+    // La dernière ligne reste visible ; sous elle s'étend le reste, vide, du tampon.
+    const bottom = prompt.offsetTop + prompt.offsetHeight - screen.clientHeight;
+    screen.scrollTop = Math.max(0, bottom);
   }, [output, line]);
 
   const print = (text: string) => setOutput((current) => `${current}\n${text}`.split('\n').slice(-MAX_LINES).join('\n'));
@@ -161,8 +167,9 @@ export const CommandPromptMainWindow: React.FC<SingleWindowProps<CommandPromptLa
         if (window.getSelection()?.toString() === '') inputRef.current?.focus({ preventScroll: true });
       }}
     >
+      <div className={styles.buffer}>
       <pre role="log">{`${output}\n`}</pre>
-      <label className={`${styles.line} ${isBusy ? styles.busy : ''}`}>
+      <label ref={promptRef} className={`${styles.line} ${isBusy ? styles.busy : ''}`}>
         <span>{question ? question.question : shell.prompt}</span>
         <input
           ref={inputRef}
@@ -173,10 +180,14 @@ export const CommandPromptMainWindow: React.FC<SingleWindowProps<CommandPromptLa
           autoCapitalize="off"
           autoCorrect="off"
           spellCheck={false}
-          style={{ color: shell.foreground, caretColor: shell.foreground }}
+          style={{ color: shell.foreground }}
+          onSelect={({ currentTarget }) => setCaret(currentTarget.selectionStart ?? line.length)}
           onChange={(event) => setLine(event.target.value)}
         />
+        {/* Huit pixels par caractère : la console n'a qu'une chasse. */}
+        <i style={{ left: ((question ? question.question : shell.prompt).length + Math.min(caret, line.length)) * 8 }} />
       </label>
+      </div>
     </div>
   );
 };

@@ -29,7 +29,7 @@ import {
 } from '../engine';
 
 const SETTINGS_KEY = 'mid-2000-pc-calculator-v1';
-const SIZES = { standard: { width: 262, height: 262 }, scientific: { width: 482, height: 318 } };
+const SIZES = { standard: { width: 260, height: 260 }, scientific: { width: 480, height: 318 } };
 
 const RADIXES: { value: Radix; label: string; key: string }[] = [
   { value: 16, label: 'Hex', key: 'F5' },
@@ -225,7 +225,7 @@ export const CalculatorMainWindow: React.FC<SingleWindowProps> = ({ windowId }) 
         disabled={isWrongDigit || (face.decimalOnly && state.radix !== 10)}
         onClick={() => pressFace(face)}
       >
-        {face.label}
+        <span className="pixel-center">{face.label}</span>
       </button>
     );
   };
@@ -233,13 +233,13 @@ export const CalculatorMainWindow: React.FC<SingleWindowProps> = ({ windowId }) 
   const clearKeys = (
     <div className={styles.clearRow}>
       <button type="button" className={`${styles.key} ${styles.red}`} onClick={() => send({ type: 'backspace' })}>
-        {t('backspace')}
+        <span className="pixel-center">{t('backspace')}</span>
       </button>
       <button type="button" className={`${styles.key} ${styles.red}`} onClick={() => send({ type: 'clearEntry' })}>
-        CE
+        <span className="pixel-center">CE</span>
       </button>
       <button type="button" className={`${styles.key} ${styles.red}`} onClick={() => send({ type: 'clear' })}>
-        C
+        <span className="pixel-center">C</span>
       </button>
     </div>
   );
@@ -276,7 +276,7 @@ export const CalculatorMainWindow: React.FC<SingleWindowProps> = ({ windowId }) 
         </WindowToolbarMenuButton>
       </WindowToolbar>
 
-      <div className={styles.body}>
+      <div className={`${styles.body} ${isScientific ? '' : styles.standard}`}>
         <output className={styles.display} aria-label={t('display')}>
           {state.error ? t(`error.${state.error}`) : text}
         </output>

@@ -63,7 +63,7 @@
         "process": "ERROR: The process \"{{name}}\" not found.",
         "pingUnknown": "Ping request could not find host {{host}}. Please check the name and try again."
     },
-    "version": "version",
+    "version": "Version",
     "dirMark": "<DIR>",
     "files": "File(s)",
     "folders": "Dir(s)  ",

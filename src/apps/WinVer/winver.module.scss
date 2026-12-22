@@ -1,6 +1,13 @@
 .about {
+  display: flex;
+  flex-direction: column;
   height: 100%;
-  padding: 8px 10px;
+  overflow: hidden;
   box-sizing: border-box;
   background: #ece9d8;
+}
+
+// « OK » se tient en bas à droite.
+.about > :last-child {
+  margin-top: auto;
 }

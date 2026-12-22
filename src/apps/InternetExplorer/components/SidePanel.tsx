@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { PaneHeader } from '@/components/atoms/PaneHeader/PaneHeader';
 import { useTranslation } from 'react-i18next';
 import styles from './browser.module.scss';
 
@@ -74,12 +75,7 @@ export const SidePanel: React.FC<SidePanelProps> = ({ kind, onNavigate, onAddFav
 
   return (
     <aside className={styles.panel} aria-label={t(`toolbar.${kind}`)}>
-      <header>
-        <strong>{t(`toolbar.${kind}`)}</strong>
-        <button type="button" aria-label={t('panel.close')} onClick={onClose}>
-          ×
-        </button>
-      </header>
+      <PaneHeader title={t(`toolbar.${kind}`)} closeLabel={t('panel.close')} onClose={onClose} />
       {kind === 'favorites' && (
         <button type="button" className={styles.panelAction} onClick={onAddFavorite}>
           {t('favorites.addShort')}
