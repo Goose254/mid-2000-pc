@@ -9,6 +9,8 @@ import { playSound } from '@/common/sound/playSound';
 import { useCurrentUser } from '@/common/stores/usersStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { useWindowKeys } from '@/common/utils/useWindowKeys';
+import { StatusBarItem } from '@/components/atoms/StatusBarItem/StatusBarItem';
+import { WindowStatusBar } from '@/components/atoms/WindowStatusBar/WindowStatusBar';
 import { Button } from '@/components/atoms/Button/Button';
 import { MenuBar } from '@/components/molecules/MenuBar/MenuBar';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
@@ -189,9 +191,9 @@ export const HeartsMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
           )}
         </div>
       </div>
-      <div className={styles.status} role="status">
-        {status}
-      </div>
+      <WindowStatusBar>
+        <StatusBarItem role="status">{status}</StatusBarItem>
+      </WindowStatusBar>
 
       {dialog === 'about' && <AboutDialog windowId={windowId} title={t('menu.about')} program={tCommon('apps.hearts')} icon={HeartsIcon} onClose={() => setDialog(null)} />}
       {dialog === 'score' && (

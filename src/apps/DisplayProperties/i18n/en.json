@@ -9,10 +9,14 @@
     "none": "(None)",
     "browse": "Browse...",
     "themes": {
-        "description": "A theme is a background plus a set of colors to help you personalize your computer with one click.",
+        "description": "A theme is a background plus a set of sounds, icons, and other elements to help you personalize your computer with one click.",
         "theme": "Theme:",
         "modified": "Modified theme",
-        "sample": "Sample:"
+        "sample": "Sample:",
+        "save": "Save As...",
+        "delete": "Delete",
+        "mine": "My Favorite Theme",
+        "files": "Theme Files (*.theme)"
     },
     "desktop": {
         "background": "Background:",
@@ -21,7 +25,8 @@
         "center": "Center",
         "tile": "Tile",
         "stretch": "Stretch",
-        "pictures": "Pictures"
+        "pictures": "Pictures",
+        "customize": "Customize Desktop..."
     },
     "wallpaper": {
         "bliss": "Bliss",
@@ -43,7 +48,13 @@
         "curves": "Mystify",
         "marquee": "Marquee",
         "logo": "Windows XP",
-        "blank": "Blank"
+        "blank": "Blank",
+        "settings": "Settings",
+        "power": "Monitor power",
+        "powerText": "To adjust monitor power settings and save energy, click Power.",
+        "powerButton": "Power...",
+        "noOptions": "This screen saver has no options that you can set.",
+        "marqueeOptions": "Marquee Setup"
     },
     "appearance": {
         "style": "Windows and buttons:",
@@ -71,7 +82,10 @@
         "quality": "Color quality",
         "pixels": "{{width}} by {{height}} pixels",
         "bits": "Highest ({{count}} bit)",
-        "note": "The resolution follows the size of the browser window."
+        "note": "The resolution follows the size of the browser window.",
+        "less": "Less",
+        "more": "More",
+        "troubleshoot": "Troubleshoot..."
     },
     "effects": {
         "title": "Effects",
@@ -84,5 +98,34 @@
         "menuShadows": "Show shadows under menus",
         "dragContents": "Show window contents while dragging",
         "hideUnderline": "Hide underlined letters for keyboard navigation until I press the Alt key"
+    },
+    "advanced": "Advanced",
+    "advancedAppearance": {
+        "title": "Advanced Appearance",
+        "note": "If you select a windows and buttons setting other than Windows Classic, it will override the following settings, except in some older programs.",
+        "item": "Item:",
+        "desktop": "Desktop",
+        "color": "Color 1:"
+    },
+    "customize": {
+        "title": "Desktop Items",
+        "icons": "Desktop icons"
+    },
+    "monitorDialog": {
+        "title": "Plug and Play Monitor and NVIDIA GeForce 7800 GTX",
+        "adapter": "Adapter",
+        "monitor": "Monitor",
+        "adapterType": "Adapter Type",
+        "adapterInfo": "Adapter Information",
+        "chip": "Chip Type:",
+        "dac": "DAC Type:",
+        "memory": "Memory Size:",
+        "string": "Adapter String:",
+        "bios": "Bios Information:",
+        "monitorType": "Monitor type",
+        "plugAndPlay": "Plug and Play Monitor",
+        "monitorSettings": "Monitor settings",
+        "refreshRate": "Screen refresh rate:",
+        "hertz": "{{value}} Hertz"
     }
 }

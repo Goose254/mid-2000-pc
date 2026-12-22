@@ -12,9 +12,17 @@ export const SheetWindow: React.FC<SheetWindowProps> = ({ windowId, ...sheet }) 
   const rootRef = useRef<HTMLDivElement>(null);
   const onClose = () => useWindowsStore.getState().closeWindow(windowId);
 
-  useEffect(() => rootRef.current?.querySelector<HTMLElement>('[data-autofocus]')?.focus(), []);
+  // Comme sous Windows : le premier réglage de l'onglet, sinon « OK ».
+  useEffect(() => {
+    const root = rootRef.current;
+    const first = root?.querySelector<HTMLElement>(
+      '.react-tabs__tab-panel--selected :is(select, input, button, textarea, [tabindex="0"]):not(:disabled)'
+    );
+    (first ?? root?.querySelector<HTMLElement>('[data-autofocus]'))?.focus({ preventScroll: true });
+  }, []);
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === 'Tab') delete rootRef.current?.dataset.quiet;
     if (event.defaultPrevented) return;
     if (event.key === 'Escape') {
       event.preventDefault();
@@ -26,7 +34,7 @@ export const SheetWindow: React.FC<SheetWindowProps> = ({ windowId, ...sheet }) 
   };
 
   return (
-    <div ref={rootRef} className={styles.window} tabIndex={-1} onKeyDown={handleKeyDown}>
+    <div ref={rootRef} data-quiet="" className={styles.window} tabIndex={-1} onKeyDown={handleKeyDown}>
       <PropertySheet {...sheet} onClose={onClose} />
     </div>
   );

@@ -3,9 +3,9 @@ $hover-background: var(--selection, #316ac5);
 
 .xpWindowToolbarMenuButton {
   flex-shrink: 0;
-  max-height: 22px;
-  padding: 1px 6px 2px;
-  margin-bottom: 1px;
+  height: 19px;
+  padding: 0 6px 1px 5px;
+  line-height: 13px;
 }
 
 // Fenêtre inactive : la barre de menus est grisée.

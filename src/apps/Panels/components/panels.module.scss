@@ -9,6 +9,11 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
+    padding: 4px 9px 11px;
+  }
+
+  > fieldset + fieldset {
+    margin-top: -4px;
   }
 
   > button {
@@ -19,7 +24,7 @@
 .intro {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 15px;
 
   img {
     flex-shrink: 0;
@@ -38,6 +43,15 @@
     flex: 1;
     min-width: 60px;
   }
+
+  // Le texte est en face du curseur, pas des graduations.
+  &:has([data-ticks]) {
+    align-items: flex-start;
+
+    span {
+      margin-top: 2px;
+    }
+  }
 }
 
 .row {
@@ -53,6 +67,122 @@
   flex-direction: column;
   gap: 4px;
   width: 100%;
+}
+
+.row > button {
+  min-width: 74px;
+}
+
+.resetDelay {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 19px;
+
+  select {
+    width: 50px;
+  }
+}
+
+.shortcut {
+  width: 320px;
+  white-space: pre-line;
+}
+
+.clickLock {
+  width: 250px;
+}
+
+.schemeName {
+  flex-direction: column;
+  gap: 5px;
+  width: 240px;
+}
+
+.schemeButtons {
+  display: flex;
+  align-self: flex-end;
+  gap: 8px;
+  margin: 5px 1px 3px;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.delay {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+
+  select {
+    flex: 0 1 221px;
+    min-width: 0;
+  }
+}
+
+// « Boutons » : le texte, et la souris dont le bouton principal est bleu.
+.buttons {
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  justify-content: space-between;
+  gap: 10px !important;
+  padding: 0 9px 3px !important;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding-top: 7px;
+  }
+
+  > img {
+    flex-shrink: 0;
+    width: 98px;
+    height: 101px;
+    margin-top: -4px;
+  }
+}
+
+// « Vitesse » du clavier : une image devant chaque curseur.
+.repetition {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 13px 20px;
+  width: 100%;
+  padding: 10px 10px 0 13px;
+  box-sizing: border-box;
+
+  .slider {
+    margin-top: 8px;
+  }
+
+  .slider span:first-child {
+    width: 28px;
+  }
+}
+
+.test {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: calc(100% - 23px);
+  margin: 3px 12px 8px 11px;
+}
+
+.caretRate {
+  padding: 12px 21px 8px 24px !important;
+
+  .slider {
+    align-items: flex-start;
+  }
+
+  .slider > :nth-child(2) {
+    width: 28px;
+    margin-left: 38px;
+  }
 }
 
 .indent {
@@ -106,21 +236,28 @@
 
 // Dossier à ouvrir pour essayer le double-clic.
 .testFolder {
-  width: 48px;
-  height: 48px;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 59px;
+  margin-right: 2px;
   padding: 0;
-  border: 0;
+  border: 1px solid;
+  border-color: #aca899 #fff #fff #aca899;
   background: none;
 
   img {
-    width: 48px;
-    height: 48px;
+    width: 32px;
+    height: 32px;
   }
 }
 
 .caret {
   width: 1px;
-  height: 18px;
+  height: 13px;
+  margin-top: 3px;
   background: #000;
   animation: blink var(--blink, 1060ms) step-end infinite;
 }

@@ -1,0 +1,150 @@
+.monitor {
+  position: relative;
+  flex-shrink: 0;
+  align-self: center;
+  width: 177px;
+  height: 159px;
+}
+
+.screen {
+  position: absolute;
+  top: 15px;
+  left: 11px;
+  width: 152px;
+  height: 112px;
+  overflow: hidden;
+
+  > * {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.desktop {
+  position: relative;
+  overflow: hidden;
+}
+
+// Bordure en creux des aperçus.
+%sample {
+  position: relative;
+  flex-shrink: 0;
+  width: 352px;
+  max-width: 100%;
+  border: 2px solid;
+  border-color: #aca899 #fff #fff #aca899;
+  box-shadow: inset 1px 1px #716f64;
+  overflow: hidden;
+}
+
+.theme {
+  @extend %sample;
+
+  height: 222px;
+
+  > * {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.scheme {
+  @extend %sample;
+
+  height: 188px;
+}
+
+.bin {
+  position: absolute;
+  right: 20px;
+  bottom: 10px;
+  width: 32px;
+  height: 32px;
+}
+
+.window {
+  --title-height: 29px;
+  --title-face: var(--title-face-fixed);
+
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+}
+
+.inactive {
+  --frame-left: var(--frame-left-inactive);
+  --frame-right: var(--frame-right-inactive);
+  --frame-bottom-fixed: var(--frame-bottom-fixed-inactive);
+  --title-face-inactive: var(--title-face-fixed-inactive);
+}
+
+.body {
+  position: relative;
+  flex: 1;
+  padding: 1px 3px 3px 4px;
+  background:
+    var(--frame-left) left / 4px 100% no-repeat,
+    var(--frame-right) right / 4px 100% no-repeat,
+    var(--frame-bottom-fixed) bottom / 100% 3px no-repeat,
+    #fff;
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--dialog-face, #ece9d8);
+}
+
+.scrollBar {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  bottom: 3px;
+  display: flex;
+  flex-direction: column;
+  width: 17px;
+  background: #fefefb;
+
+  span {
+    height: 17px;
+    background: var(--scroll-up);
+  }
+
+  span:nth-child(2) {
+    background: var(--scroll-thumb);
+  }
+
+  span:last-child {
+    margin-top: auto;
+    background: var(--scroll-down);
+  }
+}
+
+.themeWindow {
+  top: 32px;
+  left: 30px;
+  width: 218px;
+  height: 126px;
+}
+
+.behind {
+  top: 7px;
+  left: 8px;
+  width: 316px;
+  height: 138px;
+}
+
+.front {
+  top: 30px;
+  left: 19px;
+  width: 320px;
+  height: 135px;
+}
+
+.box {
+  top: 58px;
+  left: 98px;
+  width: 150px;
+  height: 100px;
+}

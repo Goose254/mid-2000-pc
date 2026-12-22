@@ -21,6 +21,8 @@ import { useFsStore } from '@/common/fs';
 import { useFocusWhenActive } from '@/common/utils/useFocusWhenActive';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { StatusBarItem } from '@/components/atoms/StatusBarItem/StatusBarItem';
+import { WindowStatusBar } from '@/components/atoms/WindowStatusBar/WindowStatusBar';
 import { Input } from '@/components/atoms/Input/Input';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
@@ -274,17 +276,20 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
       </div>
 
       {bars.status && (
-        <div className={styles.statusBar}>
-          <div className={styles.statusMain}>
+        <WindowStatusBar>
+          <StatusBarItem>
             <img src={HtmlIcon} alt="" />
             <span role="status">{status}</span>
-          </div>
-          <div className={styles.progress}>{isLoading && <span />}</div>
-          <div className={styles.zone}>
+          </StatusBarItem>
+          <StatusBarItem className={styles.progress}>{isLoading && <span />}</StatusBarItem>
+          <StatusBarItem className={styles.pane} />
+          <StatusBarItem className={styles.pane} />
+          <StatusBarItem className={styles.pane} />
+          <StatusBarItem className={styles.zone}>
             <img src={IEIcon} alt="" />
             <span>{localPath ? tCommon('places.myComputer') : 'Internet'}</span>
-          </div>
-        </div>
+          </StatusBarItem>
+        </WindowStatusBar>
       )}
 
       {download && isRefused && (

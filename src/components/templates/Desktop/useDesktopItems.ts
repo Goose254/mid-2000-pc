@@ -6,6 +6,7 @@ import { entryToItem, ExplorerItem } from '@/apps/Explorer/items';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useFsStore } from '@/common/fs';
 import { useComponentsStore } from '@/common/stores/componentsStore';
+import { OptionalDesktopIcon, useDisplayStore } from '@/common/stores/displayStore';
 import { useFolderOptionsStore } from '@/common/stores/folderOptionsStore';
 import RecycleBinFullIcon from '@/assets/windows-icons/recycle-bin-full-32.png';
 import TeamsIcon from '@/assets/program-icons/teams.exe.svg';
@@ -13,6 +14,8 @@ import TeamsIcon from '@/assets/program-icons/teams.exe.svg';
 export const DESKTOP_PATH = SPECIAL_PATHS.desktop;
 export const RECYCLE_BIN_ID = 'recycle-bin';
 
+/** Icônes que « Éléments du Bureau » peut retirer. */
+const OPTIONAL_ICONS: OptionalDesktopIcon[] = ['my-documents', 'my-computer', 'network-places', 'internet-explorer'];
 const TEAMS_URL = 'https://teams-suggest.douay.me';
 
 export interface DesktopItem {
@@ -45,6 +48,7 @@ export const useDesktopItems = (): DesktopItem[] => {
   const root = useFsStore((state) => state.root);
   const options = useFolderOptionsStore((state) => state.options);
   const removed = useComponentsStore((state) => state.removed);
+  const desktopIcons = useDisplayStore((state) => state.settings.desktopIcons);
   const isTrashFull = useFsStore((state) => state.trash.length > 0);
 
   useEffect(() => {
@@ -56,11 +60,12 @@ export const useDesktopItems = (): DesktopItem[] => {
   return useMemo(() => {
     void root; // relit le dossier à chaque changement du disque
     const base = { name: '', path: null, size: 0, typeLabel: '', modifiedAt: 0 };
+    const hiddenIcons: string[] = OPTIONAL_ICONS.filter((id) => !desktopIcons.includes(id));
     const fs = useFsStore.getState();
     const files = fs.exists(DESKTOP_PATH) ? fs.readDir(DESKTOP_PATH) : [];
 
     return [
-      ...getDesktopShortcuts().filter(({ appId }) => !removed.includes(appId)).map((shortcut) => ({
+      ...getDesktopShortcuts().filter(({ appId, id }) => !removed.includes(appId) && !hiddenIcons.includes(id)).map((shortcut) => ({
         ...base,
         id: shortcut.id,
         label: t(shortcut.labelKey),
@@ -91,5 +96,5 @@ export const useDesktopItems = (): DesktopItem[] => {
         modifiedAt: file.modifiedAt,
       })),
     ];
-  }, [root, options, removed, isTrashFull, t]);
+  }, [root, options, removed, desktopIcons, isTrashFull, t]);
 };

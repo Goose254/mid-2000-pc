@@ -51,7 +51,15 @@
         "lines": "lines at a time",
         "hardware": "Hardware",
         "device": "PS/2 Compatible Mouse",
-        "deviceKind": "Mice and other pointing devices"
+        "deviceKind": "Mice and other pointing devices",
+        "swapHow": "Select this check box to make the button on the right the one you use for primary functions such as selecting and dragging.",
+        "speed": "Speed:",
+        "clickLock": "ClickLock",
+        "clickLockOn": "Turn on ClickLock",
+        "settings": "Settings...",
+        "clickLockNote": "Enables you to highlight or drag without holding down the mouse button. To set, briefly press the mouse button. To release, click the mouse button again.",
+        "clickLockSettings": "Settings for ClickLock",
+        "clickLockDelay": "Adjust how long you need to hold down a mouse button before your click is locked."
     },
     "keyboard": {
         "speed": "Speed",
@@ -74,21 +82,24 @@
         "sound": "Sound",
         "display": "Display",
         "mouse": "Mouse",
-        "shortcut": "Use shortcut: press SHIFT five times",
+        "shortcut": "Keyboard shortcut",
         "stickyKeys": {
             "title": "StickyKeys",
-            "note": "Use StickyKeys if you want to use SHIFT, CTRL, or ALT key by pressing one key at a time.",
-            "use": "Use StickyKeys"
+            "note": "Use StickyKeys if you want to use SHIFT, CTRL, ALT, or Windows logo key by pressing one key at a time.",
+            "use": "Use StickyKeys",
+            "shortcut": "The shortcut for StickyKeys is:\nPress the SHIFT key five times."
         },
         "filterKeys": {
             "title": "FilterKeys",
-            "note": "Use FilterKeys if you want Windows to ignore repeated keystrokes.",
-            "use": "Use FilterKeys"
+            "note": "Use FilterKeys if you want Windows to ignore brief or repeated keystrokes, or slow the repeat rate.",
+            "use": "Use FilterKeys",
+            "shortcut": "The shortcut for FilterKeys is:\nHold down the right SHIFT key for eight seconds."
         },
         "toggleKeys": {
             "title": "ToggleKeys",
             "note": "Use ToggleKeys if you want to hear tones when pressing CAPS LOCK, NUM LOCK, and SCROLL LOCK.",
-            "use": "Use ToggleKeys"
+            "use": "Use ToggleKeys",
+            "shortcut": "The shortcut for ToggleKeys is:\nHold down the NUM LOCK key for five seconds."
         },
         "soundSentry": {
             "title": "SoundSentry",
@@ -106,7 +117,27 @@
             "use": "Show location of pointer"
         },
         "caret": "Cursor Options",
-        "caretNote": "You can change the speed that the cursor blinks."
+        "caretNote": "You can change the speed that the cursor blinks.",
+        "general": "General",
+        "settings": "Settings",
+        "settingsFor": "Settings for {{feature}}",
+        "useShortcut": "Use shortcut",
+        "extraHelp": "Show extra keyboard help in programs",
+        "reset": {
+            "title": "Automatic reset",
+            "use": "Turn off accessibility features after idle for:",
+            "minutes": "minutes"
+        },
+        "notification": {
+            "title": "Notification",
+            "warn": "Give warning message when turning a feature on",
+            "sound": "Make a sound when turning a feature on or off"
+        },
+        "serialKey": {
+            "title": "SerialKey devices",
+            "note": "SerialKey devices allow alternative access to keyboard and mouse features.",
+            "use": "Support SerialKey devices"
+        }
     },
     "power": {
         "schemes": "Power Schemes",
@@ -136,7 +167,19 @@
         "hibernate": "Hibernate",
         "hibernateNote": "When your computer hibernates, it stores whatever it has in memory on your hard disk and then shuts down. When your computer comes out of hibernation, it returns to its previous state.",
         "hibernateOn": "Enable hibernation",
-        "hibernateHow": "To use it, hold down SHIFT in \"Turn off computer\"."
+        "hibernateHow": "To use it, hold down SHIFT in \"Turn off computer\".",
+        "saveAs": "Save As...",
+        "delete": "Delete",
+        "saveScheme": "Save Scheme",
+        "saveThis": "Save this power scheme as:",
+        "ups": "UPS",
+        "upsNote": "The uninterruptible power supply (UPS) powers your computer if the electricity goes out.",
+        "upsStatus": "Status",
+        "upsStopped": "The UPS service is currently stopped.",
+        "upsDetails": "Details",
+        "upsMaker": "Manufacturer:",
+        "upsNone": "(No UPS)",
+        "upsModel": "Model:"
     },
     "speech": {
         "tab": "Text To Speech",

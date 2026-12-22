@@ -3,7 +3,7 @@ import styles from './StatusBarItem.module.scss';
 
 interface StatusBarItemProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: 'plain';
-  children: React.ReactNode;
+  children?: React.ReactNode;
   className?: string;
 }
 

@@ -123,6 +123,8 @@ input[type='time']::-webkit-calendar-picker-indicator {
 }
 
 :root {
+  /* Poignée des barres d'état ; les fenêtres de taille fixe ou agrandies n'en ont pas. */
+  --size-grip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M9 1h2v2H9zM5 5h2v2H5zM9 5h2v2H9zM1 9h2v2H1zM5 9h2v2H5zM9 9h2v2H9z' fill='%23fff'/%3E%3Cpath d='M8 0h2v2H8zM4 4h2v2H4zM8 4h2v2H8zM0 8h2v2H0zM4 8h2v2H4zM8 8h2v2H8z' fill='%23b8b4a2'/%3E%3C/svg%3E");
   --progress-blocks:
     repeating-linear-gradient(90deg, transparent 0 8px, #fff 8px 10px),
     linear-gradient(180deg, #b6ecb2, #4fd04a 45%, #2fb82b 60%, #9fe59b);
@@ -143,7 +145,7 @@ input[type='time']::-webkit-calendar-picker-indicator {
 }
 
 #root ::-webkit-scrollbar-corner {
-  background: #ece9d8;
+  background: var(--size-grip) right 1px bottom 1px no-repeat #ece9d8;
 }
 
 /* Le contour vient d'une image étirée par le milieu, la face d'un dégradé, avec

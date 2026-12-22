@@ -2,6 +2,8 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './chrome.module.scss';
 
+import { StatusBarItem } from '@/components/atoms/StatusBarItem/StatusBarItem';
+import { WindowStatusBar } from '@/components/atoms/WindowStatusBar/WindowStatusBar';
 import { formatDateTime, formatDiskSize, formatSize, MyComputerIcon, objectCount } from '../model';
 import { CATEGORIES } from '../controlPanel';
 import { useExplorer } from '../useExplorer';
@@ -28,15 +30,15 @@ export const StatusBar: React.FC = () => {
   }
 
   return (
-    <div className={styles.statusBar}>
-      <div className={`${styles.statusPanel} ${styles.statusMain}`}>{summary}</div>
-      <div className={`${styles.statusPanel} ${styles.statusSize}`}>
+    <WindowStatusBar>
+      <StatusBarItem>{summary}</StatusBarItem>
+      <StatusBarItem className={styles.statusSize}>
         {files.length > 0 && formatDiskSize(files.reduce((sum, file) => sum + file.size, 0))}
-      </div>
-      <div className={`${styles.statusPanel} ${styles.statusZone}`}>
+      </StatusBarItem>
+      <StatusBarItem className={styles.statusZone}>
         <img src={MyComputerIcon} alt="" width={16} height={16} />
         <span>{tCommon('places.myComputer')}</span>
-      </div>
-    </div>
+      </StatusBarItem>
+    </WindowStatusBar>
   );
 };

@@ -1,21 +1,24 @@
+// Volet de la barre d'état, séparé du suivant par un trait gravé.
 .statusBarItem {
   display: flex;
-  flex-grow: 1;
-  min-height: 22px;
-  font-family: var(--font-ui);
-  font-size: 11px;
-  padding-top: 4px;
-  padding-left: 1px;
-  justify-content: space-between;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 0 6px 0 2px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 
-  &::after {
-    content: "";
-    display: flex;
-    width: 2px;
-    height: calc(100% - 1px);
-    background-color: white;
-    border-left: 1px solid #bcbaa6;
-    margin-top: -1px;
-    margin-right: 2px;
+  & + & {
+    padding-left: 4px;
+    background: linear-gradient(90deg, #c7c5b2 1px, #fff 1px) 0 3px / 2px 12px no-repeat;
+  }
+
+  img {
+    display: block;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
   }
 }

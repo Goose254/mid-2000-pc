@@ -26,7 +26,7 @@
   min-height: var(--panel-height, 0);
   min-width: 0;
   box-sizing: border-box;
-  padding: 14px 12px;
+  padding: 12px 12px 14px 14px;
   border: 1px solid #fcfcfe;
   border-top-width: 2px;
   background: linear-gradient(180deg, #fcfcfe, #f4f3ee) padding-box;
@@ -50,7 +50,7 @@
 
   // Sans priorité : une mise en page à colonnes doit pouvoir l'annuler.
   :where(fieldset + fieldset) {
-    margin-top: 10px;
+    margin-top: 4px;
   }
 
   legend {
@@ -60,7 +60,7 @@
 
   p {
     margin: 0;
-    line-height: 14px;
+    line-height: 13px;
   }
 }
 
@@ -76,6 +76,11 @@
   display: flex;
   flex: 1;
   min-height: 0;
-  padding: 7px 8px 8px 6px;
+  padding: 7px 7px 8px 6px;
   outline: none;
+
+  // Le cadre pointillé n'apparaît qu'une fois la touche Tab employée.
+  &[data-quiet] :global(.react-tabs__tab-panel) * {
+    outline: none !important;
+  }
 }

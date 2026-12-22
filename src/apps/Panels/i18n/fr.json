@@ -51,7 +51,15 @@
         "lines": "lignes à la fois",
         "hardware": "Matériel",
         "device": "Souris compatible PS/2",
-        "deviceKind": "Souris et autres périphériques"
+        "deviceKind": "Souris et autres périphériques",
+        "swapHow": "Activez cette case à cocher pour que le bouton droit effectue les fonctions principales, telles que la sélection et le glissement.",
+        "speed": "Vitesse :",
+        "clickLock": "Verrouillage du clic",
+        "clickLockOn": "Activer le verrouillage du clic",
+        "settings": "Paramètres...",
+        "clickLockNote": "Vous permet de sélectionner ou de glisser sans maintenir le bouton de la souris enfoncé. Pour l'activer, maintenez brièvement le bouton enfoncé. Pour le désactiver, cliquez de nouveau.",
+        "clickLockSettings": "Paramètres du verrouillage du clic",
+        "clickLockDelay": "Réglez la durée pendant laquelle le bouton doit être maintenu enfoncé avant que le clic soit verrouillé."
     },
     "keyboard": {
         "speed": "Vitesse",
@@ -74,21 +82,24 @@
         "sound": "Son",
         "display": "Affichage",
         "mouse": "Souris",
-        "shortcut": "Utiliser le raccourci : cinq appuis sur MAJ",
+        "shortcut": "Raccourci clavier",
         "stickyKeys": {
             "title": "Touches rémanentes",
-            "note": "Utilisez les touches rémanentes si vous voulez utiliser les touches MAJ, CTRL ou ALT en appuyant sur une touche à la fois.",
-            "use": "Utiliser les touches rémanentes"
+            "note": "Utilisez les touches rémanentes si vous voulez utiliser MAJ, CTRL, ALT ou la touche Windows en appuyant sur une seule touche à la fois.",
+            "use": "Utiliser les touches rémanentes",
+            "shortcut": "Le raccourci pour les touches rémanentes est :\nAppuyez cinq fois sur la touche MAJ."
         },
         "filterKeys": {
             "title": "Touches filtres",
-            "note": "Utilisez les touches filtres si vous voulez que Windows ignore les frappes répétées.",
-            "use": "Utiliser les touches filtres"
+            "note": "Utilisez les touches filtres si vous voulez que Windows ignore les frappes brèves ou répétées, ou ralentisse la vitesse de répétition.",
+            "use": "Utiliser les touches filtres",
+            "shortcut": "Le raccourci pour les touches filtres est :\nMaintenez la touche MAJ de droite pendant huit secondes."
         },
         "toggleKeys": {
             "title": "Touches bascules",
             "note": "Utilisez les touches bascules si vous voulez entendre un son lorsque vous appuyez sur VERR. MAJ, VERR. NUM ou ARRÊT DÉFIL.",
-            "use": "Utiliser les touches bascules"
+            "use": "Utiliser les touches bascules",
+            "shortcut": "Le raccourci pour les touches bascules est :\nMaintenez la touche VERR NUM pendant cinq secondes."
         },
         "soundSentry": {
             "title": "Sentinelle sonore",
@@ -106,7 +117,27 @@
             "use": "Afficher l'emplacement du pointeur"
         },
         "caret": "Options du curseur",
-        "caretNote": "Vous pouvez modifier la vitesse de clignotement du curseur."
+        "caretNote": "Vous pouvez modifier la vitesse de clignotement du curseur.",
+        "general": "Général",
+        "settings": "Paramètres",
+        "settingsFor": "Paramètres pour {{feature}}",
+        "useShortcut": "Utiliser le raccourci",
+        "extraHelp": "Afficher une aide supplémentaire sur le clavier dans les programmes",
+        "reset": {
+            "title": "Réinitialisation automatique",
+            "use": "Désactiver les fonctions d'accessibilité si l'ordinateur est inactif pendant :",
+            "minutes": "minutes"
+        },
+        "notification": {
+            "title": "Notification",
+            "warn": "Avertir lors de l'activation d'une fonction",
+            "sound": "Émettre un son lors de l'activation ou de la désactivation d'une fonction"
+        },
+        "serialKey": {
+            "title": "Périphériques série",
+            "note": "La prise en charge des périphériques série permet un autre accès au clavier et à la souris.",
+            "use": "Prendre en charge les périphériques série"
+        }
     },
     "power": {
         "schemes": "Modes d'alimentation",
@@ -136,7 +167,19 @@
         "hibernate": "Mise en veille prolongée",
         "hibernateNote": "Quand l'ordinateur passe en veille prolongée, il enregistre tout ce qui est en mémoire sur le disque dur, puis s'éteint. Au redémarrage, il revient dans son état précédent.",
         "hibernateOn": "Activer la mise en veille prolongée",
-        "hibernateHow": "Pour l'utiliser, maintenez MAJ enfoncée dans « Arrêter l'ordinateur »."
+        "hibernateHow": "Pour l'utiliser, maintenez MAJ enfoncée dans « Arrêter l'ordinateur ».",
+        "saveAs": "Enregistrer...",
+        "delete": "Supprimer",
+        "saveScheme": "Enregistrer le mode",
+        "saveThis": "Enregistrer ce mode de gestion comme :",
+        "ups": "Onduleur",
+        "upsNote": "Le système d'alimentation sans interruption (onduleur) alimente votre ordinateur en cas de panne de courant.",
+        "upsStatus": "État",
+        "upsStopped": "Le service d'onduleur est actuellement arrêté.",
+        "upsDetails": "Détails",
+        "upsMaker": "Fabricant :",
+        "upsNone": "(Aucun onduleur)",
+        "upsModel": "Modèle :"
     },
     "speech": {
         "tab": "Synthèse vocale",

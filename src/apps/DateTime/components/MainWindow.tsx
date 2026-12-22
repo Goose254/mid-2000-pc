@@ -5,10 +5,13 @@ import styles from './dateTime.module.scss';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { setSystemTime, systemDate, systemNow } from '@/common/utils/systemClock';
 import { Select } from '@/components/atoms/Select/Select';
+import { Spinner } from '@/components/atoms/Spinner/Spinner';
 import { SheetWindow } from '@/components/organisms/PropertySheet/SheetWindow';
 import { monthWeeks, withDate } from '../calendar';
+import { useTimeZoneStore, zoneOffset } from '../timeZones';
 import { AnalogClock } from './AnalogClock';
 import { InternetTime } from './InternetTime';
+import { TimeZoneTab } from './TimeZoneTab';
 
 const MONTHS = Array.from({ length: 12 }, (_, month) => month);
 const YEARS = { min: 1980, max: 2099 };
@@ -21,6 +24,8 @@ export const DateTimeMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =>
   /** Date choisie, tant qu'elle n'est pas appliquée ; sinon la pendule tourne. */
   const [draft, setDraft] = useState<Date | null>(null);
   const shown = draft ?? now;
+  const { settings, change } = useTimeZoneStore();
+  const [zone, setZone] = useState(settings.zone);
 
   useEffect(() => {
     const timer = setInterval(() => setNow(systemDate()), 1000);
@@ -30,13 +35,21 @@ export const DateTimeMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =>
   const firstDay = i18n.language.startsWith('fr') ? 1 : 0;
   const dayName = new Intl.DateTimeFormat(i18n.language, { weekday: 'narrow' });
   const monthName = new Intl.DateTimeFormat(i18n.language, { month: 'long' });
-  const { timeZone } = new Intl.DateTimeFormat().resolvedOptions();
-  const zoneName = new Intl.DateTimeFormat(i18n.language, { timeZoneName: 'long' })
+  const zoneName = new Intl.DateTimeFormat(i18n.language, { timeZone: zone, timeZoneName: 'long' })
     .formatToParts(shown)
     .find((part) => part.type === 'timeZoneName')?.value;
-  const zoneOffset = new Intl.DateTimeFormat('en', { timeZoneName: 'longOffset' })
-    .formatToParts(shown)
-    .find((part) => part.type === 'timeZoneName')?.value;
+
+  /** Change l'année, ou la partie de l'heure où est le curseur, d'un cran. */
+  const stepYear = (step: number) => {
+    const year = shown.getFullYear() + step;
+    if (year >= YEARS.min && year <= YEARS.max) setDraft(withDate(shown, year, shown.getMonth()));
+  };
+  const stepTime = (step: number) => {
+    const next = new Date(shown);
+    next.setMinutes(next.getMinutes() + step);
+    next.setDate(shown.getDate());
+    setDraft(next);
+  };
 
   const changeTime = (value: string) => {
     const [hours, minutes, seconds = 0] = value.split(':').map(Number);
@@ -49,9 +62,12 @@ export const DateTimeMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =>
   return (
     <SheetWindow
       windowId={windowId}
-      hasChanges={draft !== null}
+      hasChanges={draft !== null || zone !== settings.zone}
       onApply={() => {
         if (draft) setSystemTime(draft.getTime());
+        const shift = zoneOffset(zone, shown) - zoneOffset(settings.zone, shown);
+        if (shift !== 0) setSystemTime(systemNow() + shift * 60_000);
+        change({ zone });
         setDraft(null);
         setNow(new Date(systemNow()));
       }}
@@ -74,6 +90,7 @@ export const DateTimeMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =>
                       </option>
                     ))}
                   </Select>
+                  <span className={styles.spun}>
                   <input
                     type="number"
                     aria-label={t('year')}
@@ -85,6 +102,8 @@ export const DateTimeMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =>
                       if (year >= YEARS.min && year <= YEARS.max) setDraft(withDate(shown, year, shown.getMonth()));
                     }}
                   />
+                  <Spinner label={t('year')} onStep={stepYear} />
+                  </span>
                 </div>
                 <table className={styles.calendar}>
                   <thead>
@@ -119,6 +138,7 @@ export const DateTimeMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =>
               <fieldset className={styles.time}>
                 <legend>{t('time')}</legend>
                 <AnalogClock date={shown} />
+                <span className={styles.spun}>
                 <input
                   type="time"
                   step={1}
@@ -126,6 +146,8 @@ export const DateTimeMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =>
                   value={[shown.getHours(), shown.getMinutes(), shown.getSeconds()].map(pad).join(':')}
                   onChange={(event) => changeTime(event.target.value)}
                 />
+                <Spinner label={t('time')} onStep={stepTime} />
+                </span>
               </fieldset>
               <div className={styles.zone}>{t('currentZone', { zone: zoneName })}</div>
             </div>
@@ -134,13 +156,7 @@ export const DateTimeMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =>
         {
           label: t('timeZone'),
           content: (
-            <div className={styles.zonePanel}>
-              <strong>
-                ({zoneOffset}) {zoneName}
-              </strong>
-              <div>{timeZone}</div>
-              <p>{t('zoneNote')}</p>
-            </div>
+            <TimeZoneTab value={zone} year={shown.getFullYear()} onChange={setZone} />
           ),
         },
         {

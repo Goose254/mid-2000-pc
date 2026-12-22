@@ -12,6 +12,8 @@ import { extensionOf, useFsStore } from '@/common/fs';
 import { fsErrorMessage } from '@/common/fs/operations';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { systemDate } from '@/common/utils/systemClock';
+import { StatusBarItem } from '@/components/atoms/StatusBarItem/StatusBarItem';
+import { WindowStatusBar } from '@/components/atoms/WindowStatusBar/WindowStatusBar';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { Select } from '@/components/atoms/Select/Select';
@@ -309,7 +311,13 @@ export const WordPadMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> 
         onInput={() => setIsModified(true)}
       />
 
-      {bars.statusBar && <div className={styles.statusBar}>{t('status')}</div>}
+      {bars.statusBar && (
+        <WindowStatusBar>
+          <StatusBarItem>{t('status')}</StatusBarItem>
+          <StatusBarItem className={styles.indicator} />
+          <StatusBarItem className={styles.indicator} />
+        </WindowStatusBar>
+      )}
 
       {dialogs}
       {(dialog === 'find' || dialog === 'replace') && (

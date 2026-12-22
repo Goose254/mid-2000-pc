@@ -1,38 +1,39 @@
-// Variables de configuration
-$toolbar-font-family: var(--font-ui);
-$toolbar-font-size: 11px;
-$toolbar-bg-gradient: linear-gradient(90deg, rgba(243,244,237,1) 0%, rgba(234,229,213,1) 70%);
-$toolbar-bg-plain: rgba(234,229,213,1);
-$toolbar-border-bottom: 1px solid white;
-$toolbar-border-bottom-last: none;
-
-$inner-container-min-height: 23px;
-$inner-container-border-bottom: 1px solid #d8d2bd;
-$inner-container-border-bottom-last: 1px solid #b9b2a0;
+$face: #ece9d8;
 
 .xpWindowToolbar {
-  font-family: $toolbar-font-family;
-  font-size: $toolbar-font-size;
-  border-bottom: $toolbar-border-bottom;
+  font-family: var(--font-ui);
+  font-size: 11px;
 
   .innerContainer {
     display: flex;
-    border-bottom: $inner-container-border-bottom;
   }
 }
 
-.lastToolbar {
-  border-bottom: $toolbar-border-bottom-last;
+// Barre d'outils à bandes (Explorateur, Internet Explorer) : dégradé et trait
+// gravé entre deux bandes.
+.gradient {
+  border-bottom: 1px solid #fff;
+  background: linear-gradient(90deg, #f3f4ed 0%, $face 70%);
 
   .innerContainer {
-    border-bottom: $inner-container-border-bottom-last;
+    min-height: 23px;
+    border-bottom: 1px solid #d8d2bd;
   }
 }
 
-.gradient {
-  background: $toolbar-bg-gradient;
+.gradient.lastToolbar {
+  border-bottom: 0;
+
+  .innerContainer {
+    border-bottom-color: #b9b2a0;
+  }
 }
 
+// Barre de menus d'un programme : à plat, sans aucun trait.
 .plain {
-  background: $toolbar-bg-plain;
+  background: $face;
+
+  .innerContainer {
+    min-height: 20px;
+  }
 }

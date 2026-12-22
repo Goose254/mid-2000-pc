@@ -80,7 +80,7 @@ import type { HelpLaunchArgs } from './HelpCenter/openHelp';
 import type { InternetExplorerLaunchArgs } from './InternetExplorer/main';
 import type { MediaPlayerLaunchArgs } from './MediaPlayer/main';
 import { AUDIO_EXTENSIONS, extensionOf, IMAGE_EXTENSIONS, TEXT_EXTENSIONS } from '@/common/fs';
-import { COMPUTER, CONTROL_PANEL, SPECIAL_PATHS, TRASH } from './Explorer/locations';
+import { COMPUTER, CONTROL_PANEL, NETWORK_PLACES, SPECIAL_PATHS, TRASH } from './Explorer/locations';
 import type { ExplorerLaunchArgs } from './Explorer/locations';
 import type { DocumentLaunchArgs } from '@/components/organisms/FileDialog/useFileDocument';
 import type { AddRemoveLaunchArgs } from './AddRemovePrograms/main';
@@ -94,6 +94,7 @@ import ExplorerIcon24 from '@/assets/windows-icons/mycomputer-24.png';
 import ExplorerIcon16 from '@/assets/windows-icons/mycomputer-16.png';
 import DesktopMyComputerIcon from '@/assets/windows-icons/explorer.exe_14_100-9.png';
 import DesktopMyDocumentsIcon from '@/assets/windows-icons/shell32.dll_14_235-9.png';
+import DesktopNetworkIcon from '@/assets/windows-icons/shell32.dll_14_47-8.png';
 import DesktopRecycleBinIcon from '@/assets/windows-icons/shell32.dll_14_254-7.png';
 import StartMyDocumentsIcon from '@/assets/windows-icons/mydocs.dll_14_100-10.png';
 import StartMyPicturesIcon from '@/assets/windows-icons/mydocs.dll_14_101-10.png';
@@ -242,6 +243,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
         icon: DesktopMyDocumentsIcon,
         args: { location: { kind: 'folder', path: SPECIAL_PATHS.myDocuments } },
       },
+      { id: 'network-places', labelKey: 'places.networkPlaces', icon: DesktopNetworkIcon, args: { location: NETWORK_PLACES } },
       { id: 'recycle-bin', labelKey: 'places.recycleBin', icon: DesktopRecycleBinIcon, args: { location: TRASH } },
     ],
     startMenu: [
@@ -324,6 +326,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     executables: ['iexplore.exe'],
     nameKey: 'apps.internetExplorer',
     icons: { large: InternetExplorerIcon48, medium: InternetExplorerIcon32, small: InternetExplorerIcon32, xsmall: InternetExplorerIcon16 },
+    desktop: [{ id: 'internet-explorer' }],
     opens: ['htm', 'html', 'url'],
     multiInstance: true,
     defaultWindowSize: { width: 760, height: 540 },
@@ -422,7 +425,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     nameKey: 'apps.display',
     icons: sameIcon(DisplayIcon),
     multiInstance: false,
-    defaultWindowSize: { width: 410, height: 470 },
+    defaultWindowSize: { width: 404, height: 455 },
     load: () => import('./DisplayProperties/main').then((module) => module.DisplayApp),
   }),
   defineApp({
@@ -431,7 +434,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     nameKey: 'apps.dateTime',
     icons: sameIcon(ClockIcon),
     multiInstance: false,
-    defaultWindowSize: { width: 420, height: 376 },
+    defaultWindowSize: { width: 404, height: 348 },
     load: () => import('./DateTime/main').then((module) => module.DateTimeApp),
   }),
   defineApp({
@@ -449,7 +452,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     nameKey: 'apps.regional',
     icons: sameIcon(RegionIcon),
     multiInstance: false,
-    defaultWindowSize: { width: 400, height: 440 },
+    defaultWindowSize: { width: 404, height: 485 },
     load: () => import('./Regional/main').then((module) => module.RegionalApp),
   }),
   defineApp({
@@ -476,7 +479,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     nameKey: 'apps.mouse',
     icons: sameIcon(MouseIcon),
     multiInstance: false,
-    defaultWindowSize: { width: 410, height: 430 },
+    defaultWindowSize: { width: 404, height: 455 },
     load: () => import('./Panels/main').then((module) => module.MouseApp),
   }),
   defineApp({
@@ -485,7 +488,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     nameKey: 'apps.keyboard',
     icons: sameIcon(KeyboardIcon),
     multiInstance: false,
-    defaultWindowSize: { width: 410, height: 430 },
+    defaultWindowSize: { width: 404, height: 455 },
     load: () => import('./Panels/main').then((module) => module.KeyboardApp),
   }),
   defineApp({
@@ -494,7 +497,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     nameKey: 'apps.accessibility',
     icons: sameIcon(AccessibilityIcon),
     multiInstance: false,
-    defaultWindowSize: { width: 420, height: 470 },
+    defaultWindowSize: { width: 367, height: 450 },
     load: () => import('./Panels/main').then((module) => module.AccessibilityApp),
   }),
   defineApp({
@@ -503,7 +506,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     nameKey: 'apps.power',
     icons: sameIcon(PowerIcon),
     multiInstance: false,
-    defaultWindowSize: { width: 420, height: 430 },
+    defaultWindowSize: { width: 404, height: 455 },
     load: () => import('./Panels/main').then((module) => module.PowerApp),
   }),
   defineApp({

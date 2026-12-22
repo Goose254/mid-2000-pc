@@ -9,10 +9,14 @@
     "none": "(Aucun)",
     "browse": "Parcourir...",
     "themes": {
-        "description": "Un thème est un arrière-plan et un ensemble de couleurs qui personnalisent votre ordinateur en un seul clic.",
+        "description": "Un thème est composé d'un arrière-plan, d'un ensemble de sons, d'icônes et d'autres éléments qui vous aident à personnaliser votre ordinateur en un clic.",
         "theme": "Thème :",
         "modified": "Thème en cours modifié",
-        "sample": "Exemple :"
+        "sample": "Exemple :",
+        "save": "Enregistrer...",
+        "delete": "Supprimer",
+        "mine": "Mes thèmes favoris",
+        "files": "Fichiers thèmes (*.theme)"
     },
     "desktop": {
         "background": "Arrière-plan :",
@@ -21,7 +25,8 @@
         "center": "Centrer",
         "tile": "Mosaïque",
         "stretch": "Étirer",
-        "pictures": "Images"
+        "pictures": "Images",
+        "customize": "Personnalisation du Bureau..."
     },
     "wallpaper": {
         "bliss": "Colline verdoyante",
@@ -43,7 +48,13 @@
         "curves": "Mystère",
         "marquee": "Texte défilant",
         "logo": "Windows XP",
-        "blank": "Écran noir"
+        "blank": "Écran noir",
+        "settings": "Paramètres",
+        "power": "Gestion de l'alimentation du moniteur",
+        "powerText": "Pour ajuster les paramètres d'alimentation du moniteur et économiser l'énergie, cliquez sur Gestion de l'alimentation.",
+        "powerButton": "Gestion de l'alimentation...",
+        "noOptions": "Cet écran de veille n'a aucune option à définir.",
+        "marqueeOptions": "Options du texte défilant"
     },
     "appearance": {
         "style": "Fenêtres et boutons :",
@@ -71,7 +82,10 @@
         "quality": "Qualité couleur",
         "pixels": "{{width}} par {{height}} pixels",
         "bits": "Optimale ({{count}} bits)",
-        "note": "La résolution suit la taille de la fenêtre du navigateur."
+        "note": "La résolution suit la taille de la fenêtre du navigateur.",
+        "less": "Moins",
+        "more": "Plus",
+        "troubleshoot": "Dépanner..."
     },
     "effects": {
         "title": "Effets",
@@ -84,5 +98,34 @@
         "menuShadows": "Afficher une ombre sous les menus",
         "dragContents": "Afficher le contenu des fenêtres pendant leur déplacement",
         "hideUnderline": "Masquer les lettres soulignées pour la navigation au clavier jusqu'à ce que j'appuie sur la touche Alt"
+    },
+    "advanced": "Avancé",
+    "advancedAppearance": {
+        "title": "Apparence avancée",
+        "note": "Si vous sélectionnez un paramètre de fenêtres et de boutons différent de Windows classique, il remplacera les paramètres suivants, sauf dans certains anciens programmes.",
+        "item": "Élément :",
+        "desktop": "Bureau",
+        "color": "Couleur 1 :"
+    },
+    "customize": {
+        "title": "Éléments du Bureau",
+        "icons": "Icônes du Bureau"
+    },
+    "monitorDialog": {
+        "title": "Moniteur Plug-and-Play et NVIDIA GeForce 7800 GTX",
+        "adapter": "Carte",
+        "monitor": "Écran",
+        "adapterType": "Type de carte",
+        "adapterInfo": "Informations sur la carte",
+        "chip": "Type de circuit :",
+        "dac": "Type DAC :",
+        "memory": "Taille mémoire :",
+        "string": "Chaîne de la carte :",
+        "bios": "Informations du BIOS :",
+        "monitorType": "Type de moniteur",
+        "plugAndPlay": "Moniteur Plug-and-Play",
+        "monitorSettings": "Paramètres du moniteur",
+        "refreshRate": "Fréquence de rafraîchissement de l'écran :",
+        "hertz": "{{value}} Hertz"
     }
 }

@@ -7,6 +7,8 @@ import { useFsStore } from '@/common/fs';
 import { systemDate } from '@/common/utils/systemClock';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { readStored, writeStored } from '@/common/utils/storage';
+import { StatusBarItem } from '@/components/atoms/StatusBarItem/StatusBarItem';
+import { WindowStatusBar } from '@/components/atoms/WindowStatusBar/WindowStatusBar';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { WindowToolbar } from '@/components/atoms/WindowToolbar/WindowToolbar';
@@ -318,9 +320,10 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
       />
 
       {settings.showStatusBar && !settings.wrap && (
-        <div className={styles.statusBar}>
-          <div className={styles.statusPanel}>{t('position', caret)}</div>
-        </div>
+        <WindowStatusBar>
+          <StatusBarItem />
+          <StatusBarItem className={styles.position}>{t('position', caret)}</StatusBarItem>
+        </WindowStatusBar>
       )}
 
       {dialogs}

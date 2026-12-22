@@ -7,6 +7,9 @@ export type WallpaperPosition = 'center' | 'tile' | 'stretch';
 export type ColorScheme = 'blue' | 'olive' | 'silver';
 export type ScreensaverId = 'pipes' | 'stars' | 'curves' | 'marquee' | 'logo' | 'blank';
 
+/** Icônes de Windows que « Éléments du Bureau » montre ou retire. */
+export type OptionalDesktopIcon = 'my-documents' | 'my-computer' | 'network-places' | 'internet-explorer';
+
 export interface DisplaySettings {
   /** Papier peint fourni (`bliss`...), chemin d'une image, ou `null`. */
   wallpaper: string | null;
@@ -21,6 +24,7 @@ export interface DisplaySettings {
   lockOnResume: boolean;
   /** Texte de l'écran de veille « Texte défilant ». */
   marqueeText: string;
+  desktopIcons: OptionalDesktopIcon[];
 }
 
 export const DEFAULT_DISPLAY: DisplaySettings = {
@@ -32,6 +36,7 @@ export const DEFAULT_DISPLAY: DisplaySettings = {
   screensaverDelay: 10,
   lockOnResume: false,
   marqueeText: 'Windows XP',
+  desktopIcons: ['my-documents', 'my-computer'],
 };
 
 interface DisplayState {

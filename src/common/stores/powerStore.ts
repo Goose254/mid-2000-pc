@@ -1,10 +1,12 @@
 import { createSettingsStore } from './settingsStore';
 
-export type PowerScheme = 'desktop' | 'laptop' | 'presentation' | 'alwaysOn' | 'minimal';
+/** Les modes fournis ont un nom traduit, ceux de l'utilisateur portent le leur. */
+export type BuiltInScheme = 'desktop' | 'laptop' | 'presentation' | 'alwaysOn' | 'minimal';
 
 /** Alimentation : attentes en minutes, 0 pour « Jamais ». */
 export interface PowerSettings {
-  scheme: PowerScheme;
+  scheme: string;
+  schemes: Record<string, PowerDelays>;
   monitorOff: number;
   disksOff: number;
   standby: number;
@@ -14,9 +16,9 @@ export interface PowerSettings {
   hibernation: boolean;
 }
 
-type Delays = Pick<PowerSettings, 'monitorOff' | 'disksOff' | 'standby'>;
+export type PowerDelays = Pick<PowerSettings, 'monitorOff' | 'disksOff' | 'standby'>;
 
-export const POWER_SCHEMES: Record<PowerScheme, Delays> = {
+export const POWER_SCHEMES: Record<BuiltInScheme, PowerDelays> = {
   desktop: { monitorOff: 20, disksOff: 0, standby: 0 },
   laptop: { monitorOff: 15, disksOff: 30, standby: 20 },
   presentation: { monitorOff: 0, disksOff: 0, standby: 0 },
@@ -26,6 +28,7 @@ export const POWER_SCHEMES: Record<PowerScheme, Delays> = {
 
 export const usePowerStore = createSettingsStore<PowerSettings>('mid-2000-pc-power-v1', {
   scheme: 'desktop',
+  schemes: POWER_SCHEMES,
   ...POWER_SCHEMES.desktop,
   showTrayIcon: false,
   askPassword: true,

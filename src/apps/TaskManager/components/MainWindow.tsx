@@ -15,7 +15,6 @@ import { useSystemStore } from '@/common/stores/systemStore';
 import { useCurrentUser } from '@/common/stores/usersStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 
-import ResizeDots from '@/assets/resize-dots.png';
 import { TaskManagerApplicationsTab } from './Tabs/ApplicationsTab';
 import { TaskManagerProcessesTab } from './Tabs/ProcessesTab';
 import { TaskManagerPerformanceTab } from './Tabs/PerformanceTab';
@@ -166,7 +165,6 @@ export const TaskManagerMainWindow: React.FC<TaskManagerMainWindowProps> = ({ ta
         <StatusBarItem>
           {t('status.commit', { used: formatMo(metrics.commitTotalKo), limit: formatMo(metrics.commitLimitKo) })}
         </StatusBarItem>
-        <img src={ResizeDots} alt="" style={{ marginLeft: '20px' }} />
       </WindowStatusBar>
 
       {activeDialog === 'about' && (

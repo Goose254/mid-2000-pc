@@ -306,7 +306,8 @@
         "desktop": "Bureau",
         "sharedDocuments": "Documents partagés",
         "localDisk": "Disque local (C:)",
-        "startup": "Démarrage"
+        "startup": "Démarrage",
+        "networkPlaces": "Favoris réseau"
     },
     "files": {
         "newFolder": "Nouveau dossier",
@@ -425,11 +426,6 @@
         "setWallpaper": "Établir en tant qu'élément d'arrière-plan du Bureau",
         "openWith": "Ouvrir avec"
     },
-    "stickyKeys": {
-        "title": "Touches rémanentes",
-        "message": "Le fait d'appuyer cinq fois sur la touche MAJ active les touches rémanentes. Elles permettent d'utiliser les touches MAJ, CTRL et ALT en appuyant sur une touche à la fois.\n\nPour garder les touches rémanentes activées, cliquez sur OK.\nPour annuler, cliquez sur Annuler.\nPour désactiver le raccourci clavier, cliquez sur Paramètres.",
-        "settings": "Paramètres"
-    },
     "tray": {
         "atRisk": "Alertes de sécurité Windows",
         "openSecurity": "Ouvrir le Centre de sécurité",
@@ -484,5 +480,20 @@
         "ok": "Ferme la boîte de dialogue et enregistre toutes les modifications effectuées.",
         "cancel": "Ferme la boîte de dialogue sans enregistrer les modifications effectuées.",
         "apply": "Enregistre toutes les modifications effectuées sans fermer la boîte de dialogue."
+    },
+    "accessibility": {
+        "settings": "Paramètres",
+        "stickyKeys": {
+            "title": "Touches rémanentes",
+            "message": "Le fait d'appuyer cinq fois sur la touche MAJ active les touches rémanentes. Elles permettent d'utiliser les touches MAJ, CTRL et ALT en appuyant sur une touche à la fois.\n\nPour garder les touches rémanentes activées, cliquez sur OK.\nPour annuler, cliquez sur Annuler.\nPour désactiver le raccourci clavier, cliquez sur Paramètres."
+        },
+        "filterKeys": {
+            "title": "Touches filtres",
+            "message": "Vous avez maintenu la touche MAJ de droite pendant 8 secondes. Les touches filtres font que Windows ignore les frappes brèves ou répétées.\n\nCliquez sur OK pour les activer, ou sur Annuler pour conserver les réglages actuels."
+        },
+        "toggleKeys": {
+            "title": "Touches bascules",
+            "message": "Vous avez maintenu la touche VERR NUM pendant 5 secondes. Les touches bascules émettent un son quand vous appuyez sur VERR MAJ, VERR NUM ou ARRÊT DÉFIL.\n\nCliquez sur OK pour les activer, ou sur Annuler pour conserver les réglages actuels."
+        }
     }
 }

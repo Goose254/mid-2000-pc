@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useTimeZoneStore, zoneShift } from '../timeZones';
 import styles from './dateTime.module.scss';
 
 import { isOnline } from '@/common/stores/networkStore';
@@ -10,6 +11,7 @@ import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { Select } from '@/components/atoms/Select/Select';
 
+/** Serveurs proposés par Windows XP. */
 const SERVERS = ['time.windows.com', 'time.nist.gov'];
 const SYNC_MS = 1600;
 
@@ -36,7 +38,7 @@ export const InternetTime: React.FC<{ onSync: () => void }> = ({ onSync }) => {
         setState('failed');
         return;
       }
-      const now = Date.now();
+      const now = Date.now() + zoneShift(useTimeZoneStore.getState().settings.zone, new Date());
       setSystemTime(now);
       change({ lastSync: now });
       setState('idle');

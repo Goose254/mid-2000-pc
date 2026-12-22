@@ -306,7 +306,8 @@
         "desktop": "Desktop",
         "sharedDocuments": "Shared Documents",
         "localDisk": "Local Disk (C:)",
-        "startup": "Startup"
+        "startup": "Startup",
+        "networkPlaces": "My Network Places"
     },
     "files": {
         "newFolder": "New Folder",
@@ -425,11 +426,6 @@
         "setWallpaper": "Set as Desktop Background",
         "openWith": "Open With"
     },
-    "stickyKeys": {
-        "title": "StickyKeys",
-        "message": "Pressing the SHIFT key five times turns on StickyKeys. StickyKeys lets you use the SHIFT, CTRL, and ALT keys by pressing one key at a time.\n\nTo keep StickyKeys on, click OK.\nTo cancel StickyKeys, click Cancel.\nTo deactivate the key combination for StickyKeys, click Settings.",
-        "settings": "Settings"
-    },
     "tray": {
         "atRisk": "Windows Security Alerts",
         "openSecurity": "Open Security Center",
@@ -484,5 +480,20 @@
         "ok": "Closes the dialog box and saves any changes you have made.",
         "cancel": "Closes the dialog box without saving any changes you have made.",
         "apply": "Saves any changes you have made without closing the dialog box."
+    },
+    "accessibility": {
+        "settings": "Settings",
+        "stickyKeys": {
+            "title": "StickyKeys",
+            "message": "Pressing the SHIFT key five times turns on StickyKeys. StickyKeys lets you use the SHIFT, CTRL, and ALT keys by pressing one key at a time.\n\nTo keep StickyKeys on, click OK.\nTo cancel StickyKeys, click Cancel.\nTo deactivate the key combination for StickyKeys, click Settings."
+        },
+        "filterKeys": {
+            "title": "FilterKeys",
+            "message": "Holding down the right SHIFT key for 8 seconds turns on FilterKeys. FilterKeys causes Windows to ignore brief or repeated keystrokes.\n\nTo keep FilterKeys on, click OK. To cancel FilterKeys, click Cancel."
+        },
+        "toggleKeys": {
+            "title": "ToggleKeys",
+            "message": "Holding down the NUM LOCK key for 5 seconds turns on ToggleKeys. ToggleKeys causes Windows to play a tone when you press CAPS LOCK, NUM LOCK, or SCROLL LOCK.\n\nTo keep ToggleKeys on, click OK. To cancel ToggleKeys, click Cancel."
+        }
     }
 }

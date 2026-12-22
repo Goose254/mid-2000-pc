@@ -5,13 +5,16 @@ import styles from './panels.module.scss';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { useInputStore } from '@/common/stores/inputStore';
 import { useSettingsDraft } from '@/common/utils/useSettingsDraft';
+import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { Input } from '@/components/atoms/Input/Input';
 import { Select } from '@/components/atoms/Select/Select';
+import { FormDialog } from '@/components/organisms/Dialog/FormDialog';
 import { SheetWindow } from '@/components/organisms/PropertySheet/SheetWindow';
 import { POINTER_NAMES, POINTER_SCHEMES, pointerImage, PointerScheme } from '@/styles/cursors';
 import FolderIcon from '@/assets/icons/folder-closed.svg';
 import FolderOpenIcon from '@/assets/icons/folder-open.svg';
+import MouseImage from '@/assets/pictures/mouse-buttons.svg';
 import MouseIcon from '@/assets/icons/mouse.svg';
 import { HardwareTab } from './HardwareTab';
 
@@ -30,6 +33,8 @@ export const MouseMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [pointer, setPointer] = useState(POINTER_NAMES[0]);
   const [lastClick, setLastClick] = useState(0);
+  const [setsClickLock, setSetsClickLock] = useState(false);
+  const [clickLockMs, setClickLockMs] = useState(draft.clickLockMs);
 
   // Le dossier s'essaie avec la vitesse affichée, pas encore appliquée.
   const testClick = (event: React.MouseEvent) => {
@@ -40,6 +45,7 @@ export const MouseMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
   };
 
   return (
+    <>
     <SheetWindow
       windowId={windowId}
       hasChanges={hasChanges}
@@ -49,10 +55,13 @@ export const MouseMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
           label: t('buttons'),
           content: (
             <div className={styles.panel}>
-              <fieldset>
+              <fieldset className={styles.buttons} title={t('swapNote')}>
                 <legend>{t('configuration')}</legend>
-                <Checkbox label={t('swap')} disabled />
-                <p>{t('swapNote')}</p>
+                <div>
+                  <Checkbox label={t('swap')} disabled />
+                  <p>{t('swapHow')}</p>
+                </div>
+                <img src={MouseImage} alt="" />
               </fieldset>
               <fieldset>
                 <legend>{t('doubleClick')}</legend>
@@ -60,9 +69,11 @@ export const MouseMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
                   <div className={styles.field}>
                     <p>{t('doubleClickNote')}</p>
                     <div className={styles.slider}>
+                      <span>{t('speed')}</span>
                       <span>{t('slow')}</span>
                       <input
                         type="range"
+                        data-ticks=""
                         min={FASTEST_MS}
                         max={SLOWEST_MS}
                         step={50}
@@ -77,6 +88,16 @@ export const MouseMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
                     <img src={isOpen ? FolderOpenIcon : FolderIcon} alt="" />
                   </button>
                 </div>
+              </fieldset>
+              <fieldset>
+                <legend>{t('clickLock')}</legend>
+                <div className={styles.row}>
+                  <Checkbox label={t('clickLockOn')} checked={draft.clickLock} onChange={({ target }) => edit({ clickLock: target.checked })} />
+                  <Button disabled={!draft.clickLock} onClick={() => setSetsClickLock(true)}>
+                    {t('settings')}
+                  </Button>
+                </div>
+                <p>{t('clickLockNote')}</p>
               </fieldset>
             </div>
           ),
@@ -161,5 +182,27 @@ export const MouseMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
         { label: t('hardware'), content: <HardwareTab icon={MouseIcon} device={t('device')} kind={t('deviceKind')} /> },
       ]}
     />
+      {setsClickLock && (
+        <FormDialog windowId={windowId} title={t('clickLockSettings')} onSubmit={() => edit({ clickLockMs })} onClose={() => setSetsClickLock(false)}>
+          <div className={styles.clickLock}>
+            <p>{t('clickLockDelay')}</p>
+            <div className={styles.slider}>
+              <span>{t('short')}</span>
+              <input
+                type="range"
+                data-ticks=""
+                min={200}
+                max={2200}
+                step={200}
+                aria-label={t('clickLockSettings')}
+                value={clickLockMs}
+                onChange={({ target }) => setClickLockMs(Number(target.value))}
+              />
+              <span>{t('long')}</span>
+            </div>
+          </div>
+        </FormDialog>
+      )}
+    </>
   );
 };

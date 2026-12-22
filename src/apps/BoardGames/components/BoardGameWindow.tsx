@@ -4,6 +4,8 @@ import styles from './board.module.scss';
 
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { useWindowKeys } from '@/common/utils/useWindowKeys';
+import { StatusBarItem } from '@/components/atoms/StatusBarItem/StatusBarItem';
+import { WindowStatusBar } from '@/components/atoms/WindowStatusBar/WindowStatusBar';
 import { MenuBar, MenuEntry } from '@/components/molecules/MenuBar/MenuBar';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { LEVELS } from '../board';
@@ -86,10 +88,10 @@ export const BoardGameWindow: React.FC<BoardGameWindowProps> = ({ windowId, name
           ))}
         </div>
       </div>
-      <div className={styles.status}>
-        <span role="status">{status}</span>
-        <span>{score}</span>
-      </div>
+      <WindowStatusBar>
+        <StatusBarItem role="status">{status}</StatusBarItem>
+        <StatusBarItem>{score}</StatusBarItem>
+      </WindowStatusBar>
       {showsAbout && <AboutDialog windowId={windowId} title={t('menu.about', { name })} program={name} icon={icon} onClose={() => setShowsAbout(false)} />}
     </div>
   );

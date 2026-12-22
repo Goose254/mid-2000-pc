@@ -210,8 +210,8 @@ def write(path, selector, values):
     path.write_text(f'/* Écrit par tools/controls/build.py : ne pas retoucher à la main. */\n{selector} {{\n{lines}\n}}\n')
 
 
-write(STYLES / 'controls-art.css', ':root', {**variables(BLUE), **shared()})
-write(STYLES / 'schemes' / 'olive-art.css', ":root[data-color-scheme='olive']", variables(OLIVE))
+write(STYLES / 'controls-art.css', ":where(:root),\n[data-color-scheme='blue']", {**variables(BLUE), **shared()})
+write(STYLES / 'schemes' / 'olive-art.css', "[data-color-scheme='olive']", variables(OLIVE))
 
 
 # --- Habillage argenté ------------------------------------------------------
@@ -335,4 +335,4 @@ def silver_chrome():
     return out
 
 
-write(STYLES / 'schemes' / 'silver-art.css', ":root[data-color-scheme='silver']", {**variables(SILVER), **silver_chrome()})
+write(STYLES / 'schemes' / 'silver-art.css', "[data-color-scheme='silver']", {**variables(SILVER), **silver_chrome()})

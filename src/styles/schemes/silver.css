@@ -1,6 +1,6 @@
 @import './silver-art.css';
 
-:root[data-color-scheme='silver'] {
+[data-color-scheme='silver'] {
   --frame-left: linear-gradient(90deg, #66667e 0px 1px, #fbfcfd 1px 2px, #fbfcfd 2px 3px, #66667e 3px 4px);
   --frame-right: linear-gradient(90deg, #66667e 0px 1px, #fbfcfd 1px 2px, #fbfcfd 2px 3px, #66667e 3px 4px);
   --frame-bottom: linear-gradient(180deg, #66667e 0px 1px, #fbfcfd 1px 2px, #fbfcfd 2px 3px, #66667e 3px 4px);

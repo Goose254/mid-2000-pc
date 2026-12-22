@@ -98,5 +98,5 @@ $inactive-maximized-center: var(--chrome-window-top-border-inactive-center-maxim
 .titleBarWindowControlsWrapper {
   display: flex;
   flex-shrink: 0;
-  margin: 3px 6px 0 0;
+  margin: 3px calc(var(--frame-width, 4px) + 2px) 0 0;
 }

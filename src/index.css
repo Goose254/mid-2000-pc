@@ -20,6 +20,13 @@
     --cursor-nwse-resize: url(./assets/cursors/nwse-resize.cur), nwse-resize;
 }
 
+/* L'écran ne défile jamais : ce qui dépasse n'ajoute pas d'ascenseur au navigateur. */
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+}
+
 #root {
     font-family: var(--font-ui);
     background-color: black;

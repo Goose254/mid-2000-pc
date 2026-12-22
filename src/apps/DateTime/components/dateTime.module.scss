@@ -1,46 +1,100 @@
 .dateTime {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  grid-template-columns: 182px 169px;
+  gap: 16px 10px;
+  margin: -1px -5px 0;
 
   fieldset {
+    height: 201px;
     margin: 0;
+    padding: 5px 9px 0 10px;
   }
 
   input {
     box-sizing: border-box;
     height: 21px;
-    padding: 0 1px 0 4px;
+    padding: 0 0 0 4px;
     border: 1px solid #7f9db9;
     outline: none;
-    background-color: #fff;
+    background: #fff;
     font: inherit;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-calendar-picker-indicator {
+      display: none;
+    }
+
+    &::-webkit-datetime-edit-fields-wrapper,
+    &::-webkit-datetime-edit {
+      padding: 0;
+    }
+  }
+
+  @media (max-width: 400px) {
+    grid-template-columns: 1fr;
   }
 }
 
 .selects {
   display: flex;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: 10px;
+  margin-bottom: 11px;
 
-  > * {
-    flex: 1;
-    min-width: 0;
+  select {
+    width: 75px;
+  }
+
+  input {
+    width: 63px;
   }
 }
 
+.spun {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+// Des colonnes de largeur entière : les chiffres au point près restent nets.
 .calendar {
-  width: 100%;
-  border: 1px solid #7f9db9;
-  border-collapse: collapse;
+  display: block;
+  width: 161px;
+  height: 128px;
+  border: 1px solid;
+  border-color: #aca899 #f1efe2 #f1efe2 #aca899;
+  box-shadow: inset 1px 1px #716f64;
+  border-spacing: 0;
   background: #fff;
-  text-align: center;
+  overflow: hidden;
+
+  thead,
+  tbody {
+    display: block;
+  }
+
+  thead {
+    padding: 1px 0 0 1px;
+  }
+
+  tbody {
+    padding-left: 1px;
+  }
+
+  tr {
+    display: grid;
+    grid-template-columns: repeat(7, 22px);
+    padding-left: 2px;
+  }
 
   th {
-    padding: 2px;
+    height: 18px;
     background: #7a96df;
-    color: #fff;
+    box-shadow: -2px 0 #7a96df, 4px 0 #7a96df;
+    color: #d6dff7;
     font-weight: normal;
+    line-height: 18px;
+    text-align: left;
+    text-indent: 6px;
     text-transform: uppercase;
   }
 
@@ -49,21 +103,25 @@
     padding: 0;
   }
 
+  // Aligné à droite comme les nombres de Windows.
   button {
-    width: 100%;
-    height: 18px;
-    padding: 0;
+    display: block;
+    height: 13px;
+    margin: 2px 4px 0 auto;
+    padding: 0 0 0 1px;
     border: 0;
+    outline: none;
     background: none;
     font: inherit;
-
-    &:hover:not([aria-pressed='true']) {
-      color: var(--selection, #316ac5);
-    }
+    line-height: 13px;
 
     &[aria-pressed='true'] {
-      background: var(--selection, #316ac5);
+      background: #0054e3;
       color: #fff;
+    }
+
+    &:focus-visible {
+      outline: 1px dotted #000;
     }
   }
 }
@@ -72,29 +130,50 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+
+  svg {
+    flex-shrink: 0;
+    margin-top: -5px;
+  }
+
+  input {
+    width: 86px;
+  }
+
+  .spun {
+    margin: 8px 0 0 7px;
+  }
 }
 
 .zone {
   grid-column: 1 / -1;
+  padding-left: 0;
 }
 
 .zonePanel {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
+  margin: -2px -4px 0;
+
+  img {
+    width: 100%;
+    height: 170px;
+    border: 1px solid #aca899;
+    object-fit: cover;
+  }
 }
 
 .internetTime {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: 13px;
 
   > div {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     width: 100%;
   }
 
@@ -103,14 +182,15 @@
     flex: 1;
     align-items: center;
     gap: 8px;
+    min-width: 0;
   }
 
   select {
     flex: 1;
+    min-width: 0;
   }
 
   p {
-    min-height: 28px;
-    line-height: 1.4;
+    min-height: 26px;
   }
 }

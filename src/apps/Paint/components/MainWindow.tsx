@@ -7,6 +7,8 @@ import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { useDisplayStore, WallpaperPosition } from '@/common/stores/displayStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { StatusBarItem } from '@/components/atoms/StatusBarItem/StatusBarItem';
+import { WindowStatusBar } from '@/components/atoms/WindowStatusBar/WindowStatusBar';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { WindowToolbar } from '@/components/atoms/WindowToolbar/WindowToolbar';
@@ -324,11 +326,11 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
       />
 
       {bars.statusBar && (
-        <div className={styles.statusBar}>
-          <span>{t(`hint.${tool}`)}</span>
-          <span>{pointer.point && `${pointer.point.x},${pointer.point.y}`}</span>
-          <span>{pointer.size && `${pointer.size.width}x${pointer.size.height}`}</span>
-        </div>
+        <WindowStatusBar>
+          <StatusBarItem>{t(`hint.${tool}`)}</StatusBarItem>
+          <StatusBarItem className={styles.measure}>{pointer.point && `${pointer.point.x},${pointer.point.y}`}</StatusBarItem>
+          <StatusBarItem className={styles.measure}>{pointer.size && `${pointer.size.width}x${pointer.size.height}`}</StatusBarItem>
+        </WindowStatusBar>
       )}
 
       {dialog === 'attributes' && (

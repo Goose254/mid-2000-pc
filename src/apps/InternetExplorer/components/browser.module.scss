@@ -183,40 +183,6 @@
   background: #fff;
 }
 
-.statusBar {
-  display: flex;
-  flex-shrink: 0;
-  gap: 2px;
-  height: 21px;
-  padding: 2px 0 0;
-  border-top: 1px solid #fff;
-
-  > div {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding: 0 4px;
-    border: 1px solid;
-    border-color: #aca899 #fff #fff #aca899;
-  }
-
-  img {
-    width: 14px;
-    height: 14px;
-  }
-}
-
-.statusMain {
-  flex: 1;
-  min-width: 0;
-
-  span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-}
-
 .progress {
   width: 90px;
 
@@ -232,10 +198,6 @@
   from {
     width: 0;
   }
-}
-
-.zone {
-  width: 120px;
 }
 
 .favoriteName {
@@ -334,4 +296,12 @@
   justify-content: flex-end;
   gap: 6px;
   margin-top: 12px;
+}
+
+.pane {
+  flex: 0 0 23px;
+}
+
+.zone {
+  flex: 0 0 152px;
 }

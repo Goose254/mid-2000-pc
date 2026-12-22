@@ -6,11 +6,16 @@ const loaders: Record<Exclude<ColorScheme, 'blue'>, () => Promise<unknown>> = {
   silver: () => import('./schemes/silver.css'),
 };
 
+/** Charge un modèle sans l'appliquer ; un élément le porte avec `data-color-scheme`. */
+export const loadColorScheme = async (scheme: ColorScheme): Promise<void> => {
+  if (scheme !== 'blue') await loaders[scheme]();
+};
+
 let requested: ColorScheme = 'blue';
 
 /** Habille fenêtres, barre des tâches et menu Démarrer ; le modèle est chargé au besoin. */
 export const applyColorScheme = async (scheme: ColorScheme): Promise<void> => {
   requested = scheme;
-  if (scheme !== 'blue') await loaders[scheme]();
+  await loadColorScheme(scheme);
   if (requested === scheme) document.documentElement.dataset.colorScheme = scheme;
 };

@@ -17,45 +17,21 @@
   min-height: 0;
   width: 100%;
   box-sizing: border-box;
-  border: none;
-  border-top: 1px solid #7f7f7f;
+  border: 1px solid #7f9db9;
   outline: none;
   resize: none;
   background: #ffffff;
   color: #000000;
-  padding: 1px 2px;
+  padding: 1px 0 0 1px;
   white-space: pre;
-  overflow: auto;
+  // Les deux ascenseurs restent là, grisés quand tout tient dans la fenêtre.
+  overflow: scroll;
 }
 
 .wrap {
   white-space: pre-wrap;
   overflow-x: hidden;
   word-break: break-word;
-}
-
-.statusBar {
-  flex-shrink: 0;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  height: 21px;
-  background: #ece9d8;
-  border-top: 1px solid #d8d5c7;
-  box-shadow: inset 0 1px 0 #ffffff;
-  padding: 0 1px;
-}
-
-.statusPanel {
-  display: flex;
-  align-items: center;
-  height: 17px;
-  padding: 0 10px;
-  margin: 0 1px;
-  min-width: 140px;
-  border: 1px solid;
-  border-color: #9a9784 #ffffff #ffffff #9a9784;
-  box-sizing: border-box;
 }
 
 /* --- Boîtes de dialogue ------------------------------------------------- */
@@ -139,4 +115,8 @@
   margin: 12px 0 0;
   border: 1px solid #aca899;
   overflow: hidden;
+}
+
+.position {
+  flex: 0 0 150px;
 }

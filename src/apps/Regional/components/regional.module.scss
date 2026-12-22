@@ -1,21 +1,85 @@
-.panel {
+.sheet {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  margin: -4px -2px 0;
+
+  fieldset {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    padding: 4px 16px 13px 11px;
+  }
+
+  fieldset + fieldset {
+    margin-top: 10px;
+  }
+}
+
+.format {
+  display: flex;
+  gap: 9px;
+  margin-top: -5px;
+
+  select {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.samples {
+  margin-bottom: -2px;
 }
 
 .sample {
   display: flex;
   align-items: center;
+  margin-bottom: -5px;
 
   span {
-    width: 92px;
+    width: 69px;
+    margin-top: -4px;
   }
 
   output {
     flex: 1;
-    padding: 3px 6px;
-    border: 1px solid #c9c7ba;
-    background: #f5f4ea;
+    height: 20px;
+    padding: 3px 3px 0;
+    box-sizing: border-box;
+    border: 1px solid #7f9db9;
+    line-height: 13px;
+  }
+}
+
+.details {
+  align-self: flex-end;
+}
+
+.codePages {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  height: 150px;
+  padding: 5px;
+  border: 1px solid #7f9db9;
+  background: #fff;
+  overflow-y: auto;
+}
+
+.formatFields {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 14px 2px 0;
+
+  label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  select {
+    flex: 0 0 180px;
   }
 }

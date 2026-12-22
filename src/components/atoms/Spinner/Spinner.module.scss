@@ -1,0 +1,23 @@
+.spinner {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  width: 15px;
+  height: 19px;
+  background: var(--spin-buttons) center / 100% 100% no-repeat;
+
+  &:has(:hover) {
+    background-image: var(--spin-buttons-hot, var(--spin-buttons));
+  }
+
+  &:has(:active) {
+    background-image: var(--spin-buttons-down, var(--spin-buttons));
+  }
+
+  button {
+    flex: 1;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+}

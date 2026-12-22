@@ -16,6 +16,7 @@ export const CaretBlink: React.FC<{ value: number | null; onChange: (value: numb
       <span>{t('none')}</span>
       <input
         type="range"
+        data-ticks=""
         min={0}
         max={PERIODS.slowest - PERIODS.fastest}
         step={100}
