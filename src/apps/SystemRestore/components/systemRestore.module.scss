@@ -1,0 +1,317 @@
+// Couleurs et marges de rstrui.css et des pages HTML du programme.
+.wizard {
+  --link: navy;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  background: #fff url('../../../assets/panels/rstrui-watermark.jpg') right bottom no-repeat;
+  color: #000;
+  font-size: 11px;
+  line-height: 13px;
+
+  p {
+    margin: 0 0 13px;
+    white-space: pre-line;
+  }
+
+  strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #009;
+  }
+}
+
+.header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  box-sizing: border-box;
+  height: 63px;
+  padding: 0 40px 0 20px;
+  border-bottom: 3px solid #69c;
+  background: url('../../../assets/panels/rstrui-header.jpg');
+  color: #fff;
+
+  > img {
+    margin-right: 13px;
+  }
+
+  h1 {
+    flex: 1;
+    margin: 0;
+    font: bold 19px/23px var(--font-smooth);
+  }
+
+  // Sans icône, le titre commence où il serait avec elle.
+  h1:first-child {
+    padding-left: 45px;
+  }
+}
+
+.help {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  cursor: var(--cursor-pointer, pointer);
+
+  // L'image est posée sur un carré blanc dans la ressource.
+  img {
+    border-radius: 50%;
+    clip-path: circle(9px);
+  }
+
+  span {
+    text-decoration: underline;
+  }
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  padding: 25px 17% 0 8%;
+  overflow: auto;
+
+  &:has(.welcome),
+  &:has(.pickers) {
+    padding-right: 8%;
+  }
+}
+
+.footer {
+  display: flex;
+  flex-shrink: 0;
+  gap: 11px;
+  align-items: center;
+  padding: 8px 17% 24px 8%;
+
+  .content:has(.welcome) + &,
+  .content:has(.pickers) + & {
+    padding-right: 8%;
+  }
+
+  > span {
+    flex: 1;
+  }
+
+  button {
+    min-width: 75px;
+    height: 23px;
+    font-family: var(--font-ui-12);
+    font-size: 12px;
+  }
+}
+
+.welcome {
+  display: flex;
+  height: 100%;
+
+  > div {
+    flex: 1;
+    padding-right: 32px;
+  }
+
+  > div + div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 13px 0 0 32px;
+    border-left: 1px solid #039;
+  }
+}
+
+.wide {
+  margin-right: 8%;
+}
+
+.pickers {
+  display: grid;
+  grid-template-columns: 262px 302px;
+  gap: 0 24px;
+}
+
+.calendar,
+.pointList {
+  border: 1px solid #000;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  height: 21px;
+  background: #296695;
+  color: #fff;
+  font-weight: bold;
+
+  span {
+    flex: 1;
+    text-align: center;
+  }
+
+  [data-empty] {
+    color: silver;
+  }
+
+  button {
+    width: 21px;
+    height: 21px;
+    padding: 0;
+    border: 2px outset #b7d7f0;
+    background: #b7d7f0;
+    color: #2f6790;
+    font: bold 11px/13px var(--font-ui);
+    cursor: var(--cursor-pointer, pointer);
+
+    &:active {
+      border-style: inset;
+    }
+  }
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  outline: none;
+
+  > div {
+    box-sizing: border-box;
+    height: 22px;
+    padding: 1px 3px 0 0;
+    border: 1px solid;
+    border-color: #fff #000 #000 #fff;
+    background: #fff;
+    color: #00009f;
+    text-align: right;
+  }
+
+  > .weekday {
+    height: 17px;
+    padding: 1px 0 0;
+    background: #b7d7f0;
+    color: #2f6790;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  > .outside {
+    color: #7f7f7f;
+  }
+
+  > .bold {
+    color: navy;
+    font: bold 12px/14px var(--font-ui-12);
+    cursor: var(--cursor-pointer, pointer);
+  }
+
+  > .bold[aria-selected='true'] {
+    border-width: 3px;
+    border-color: #000 #bfbfbf #bfbfbf #000;
+    padding: 0 1px 0 0;
+    background: #296695;
+    color: #fff;
+  }
+}
+
+.pointList {
+  align-self: start;
+
+  ul {
+    height: 120px;
+    margin: 0;
+    padding: 0;
+    outline: none;
+    background: #fff;
+    color: navy;
+    list-style: none;
+    overflow: auto;
+  }
+
+  li {
+    overflow: hidden;
+    padding: 1px 8px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    cursor: var(--cursor-pointer, pointer);
+  }
+
+  li span {
+    padding-left: 8px;
+  }
+
+  li[aria-selected='true'] {
+    background: navy;
+    color: #fff;
+    font-weight: bold;
+  }
+
+  .none {
+    margin: 10px;
+    padding: 0;
+    white-space: normal;
+    cursor: inherit;
+  }
+}
+
+.form {
+  padding-left: 40px;
+
+  > div {
+    max-width: 380px;
+    margin-bottom: 13px;
+  }
+}
+
+.point {
+  color: red;
+  font-weight: bold;
+}
+
+.wizard .warning {
+  color: red;
+}
+
+.wizard .apart {
+  margin-top: 39px;
+}
+
+.progress {
+  display: block;
+  width: 90%;
+  margin: 26px 0 52px;
+}
+
+.choices {
+  margin: 0 0 39px;
+  padding-left: 32px;
+  list-style: disc;
+
+  li {
+    margin-bottom: 6px;
+  }
+}
+
+.renamed {
+  width: 80%;
+  height: 160px;
+  background: #fff;
+  overflow: auto;
+
+  th {
+    color: #009;
+    text-align: left;
+  }
+
+  td,
+  th {
+    padding: 2px 12px 2px 0;
+    white-space: nowrap;
+  }
+}

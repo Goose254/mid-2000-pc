@@ -22,6 +22,8 @@ export interface SoundSettings {
   volume: number;
   balance: number;
   isMuted: boolean;
+  /** Grave et aigu, de -1 à 1. */
+  tone: { bass: number; treble: number };
   channels: Record<SoundChannel, ChannelSettings>;
   /** Icône de volume dans la zone de notification. */
   showTrayIcon: boolean;
@@ -33,6 +35,7 @@ const DEFAULTS: SoundSettings = {
   volume: 0.7,
   balance: 0,
   isMuted: false,
+  tone: { bass: 0, treble: 0 },
   channels: { wave: CHANNEL, synth: CHANNEL, cd: CHANNEL, line: { ...CHANNEL, isMuted: true } },
   showTrayIcon: true,
   scheme: 'windows',

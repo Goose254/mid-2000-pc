@@ -1,4 +1,5 @@
 .wordpad {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -105,7 +106,15 @@
 
   .indents {
     top: 2px;
-    left: 12px;
+    pointer-events: none;
+
+    path {
+      pointer-events: all;
+    }
+  }
+
+  .tab {
+    top: 13px;
   }
 }
 
@@ -136,7 +145,18 @@
 
   p,
   ul {
+    box-sizing: border-box;
     margin: 0;
+  }
+
+  // Retour à la ligne : à la marge de la page, ou jamais.
+  &[data-wrap='ruler'] > * {
+    width: var(--text-width);
+  }
+
+  &[data-wrap='none'] {
+    white-space: pre;
+    overflow-wrap: normal;
   }
 
   ul {
@@ -150,11 +170,25 @@
   color: var(--selection-text, #fff);
 }
 
-.dates {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  width: 220px;
+.stops {
+  box-sizing: border-box;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--field-edge, #7f9db9);
+  border-top: 0;
+  background: #fff;
+  list-style: none;
+  overflow: auto;
+
+  li {
+    padding: 0 3px;
+
+    &[aria-selected='true'] {
+      background: var(--selection, #316ac5);
+      color: var(--selection-text, #fff);
+    }
+  }
 }
 
 .indicator {

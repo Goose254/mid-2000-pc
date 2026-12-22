@@ -14,7 +14,14 @@
             "label": "Options",
             "alwaysOnTop": "Always On Top",
             "minimizeOnUse": "Minimize On Use",
-            "hideWhenMinimized": "Hide When Minimized"
+            "hideWhenMinimized": "Hide When Minimized",
+            "show16Bit": "Show 16-bit tasks",
+            "networkAlwaysActive": "Tab Always Active",
+            "cumulative": "Show Cumulative Data",
+            "autoScale": "Auto Scale",
+            "reset": "Reset",
+            "showScale": "Show Scale",
+            "fullAccountName": "Show Full Account Name"
         },
         "view": {
             "label": "View",
@@ -26,7 +33,21 @@
                 "low": "Low",
                 "paused": "Paused"
             },
-            "selectColumns": "Select Columns..."
+            "selectColumns": "Select Columns...",
+            "large": "Large Icons",
+            "small": "Small Icons",
+            "details": "Details",
+            "cpuHistory": "CPU History",
+            "oneGraph": "One Graph, All CPUs",
+            "graphPerCpu": "One Graph Per CPU",
+            "kernelTimes": "Show Kernel Times",
+            "networkHistory": "Network Adapter History",
+            "bytesSent": "Bytes Sent",
+            "bytesReceived": "Bytes Received",
+            "bytesTotal": "Bytes Total",
+            "red": "(Red)",
+            "yellow": "(Yellow)",
+            "green": "(Green)"
         },
         "shutDown": {
             "label": "Shut Down",
@@ -46,7 +67,10 @@
             "label": "Windows",
             "horizontal": "Tile Horizontally",
             "vertical": "Tile Vertically",
-            "cascade": "Cascade"
+            "cascade": "Cascade",
+            "minimize": "Minimize",
+            "maximize": "Maximize",
+            "bringToFront": "Bring To Front"
         }
     },
     "tabs": {
@@ -97,7 +121,8 @@
             "belowNormal": "BelowNormal",
             "low": "Low"
         },
-        "setAffinity": "Set Affinity..."
+        "setAffinity": "Set Affinity...",
+        "notApplicable": "N/A"
     },
     "columns": {
         "title": "Select Columns",
@@ -115,7 +140,19 @@
             "pageFaults": "Page Faults",
             "virtualMemoryKo": "VM Size",
             "handles": "Handles",
-            "threads": "Threads"
+            "threads": "Threads",
+            "pageFaultsDelta": "PF Delta",
+            "pagedPoolKo": "Paged Pool",
+            "nonPagedPoolKo": "NP Pool",
+            "priority": "Base Pri",
+            "userObjects": "USER Objects",
+            "gdiObjects": "GDI Objects",
+            "ioReads": "I/O Reads",
+            "ioWrites": "I/O Writes",
+            "ioOther": "I/O Other",
+            "ioReadBytes": "I/O Read Bytes",
+            "ioWriteBytes": "I/O Write Bytes",
+            "ioOtherBytes": "I/O Other Bytes"
         },
         "name": {
             "pid": "PID (Process Identifier)",
@@ -129,8 +166,23 @@
             "pageFaults": "Page Faults",
             "virtualMemoryKo": "Virtual Memory Size",
             "handles": "Handle Count",
-            "threads": "Thread Count"
-        }
+            "threads": "Thread Count",
+            "imageName": "Image Name",
+            "pageFaultsDelta": "Page Faults Delta",
+            "pagedPoolKo": "Paged Pool",
+            "nonPagedPoolKo": "Non-paged Pool",
+            "priority": "Base Priority",
+            "userObjects": "USER Objects",
+            "gdiObjects": "GDI Objects",
+            "ioReads": "I/O Reads",
+            "ioWrites": "I/O Writes",
+            "ioOther": "I/O Other",
+            "ioReadBytes": "I/O Read Bytes",
+            "ioWriteBytes": "I/O Write Bytes",
+            "ioOtherBytes": "I/O Other Bytes"
+        },
+        "introNetwork": "Select the columns that will appear on the Networking page of the Task Manager.",
+        "introUsers": "Select the columns that will appear on the Users page of the Task Manager."
     },
     "performance": {
         "cpuUsage": "CPU Usage",
@@ -159,7 +211,34 @@
         "state": "State",
         "lan": "Local Area Connection",
         "linkSpeed": "100 Mbps",
-        "operational": "Operational"
+        "operational": "Operational",
+        "description": "Adapter Description",
+        "sentThroughput": "Bytes Sent Throughput",
+        "receivedThroughput": "Bytes Received Throughput",
+        "throughput": "Bytes Throughput",
+        "sent": "Bytes Sent",
+        "received": "Bytes Received",
+        "bytes": "Bytes",
+        "sentDelta": "Bytes Sent Per Interval",
+        "receivedDelta": "Bytes Received Per Interval",
+        "bytesDelta": "Bytes Per Interval",
+        "name": {
+            "adapter": "Network Adapter Name",
+            "description": "Adapter Description",
+            "usage": "Network Utilization",
+            "speed": "Link Speed",
+            "state": "State",
+            "sentThroughput": "Bytes Sent Throughput",
+            "receivedThroughput": "Bytes Received Throughput",
+            "throughput": "Bytes Throughput",
+            "sent": "Bytes Sent",
+            "received": "Bytes Received",
+            "bytes": "Bytes",
+            "sentDelta": "Bytes Sent/Interval",
+            "receivedDelta": "Bytes Received/Interval",
+            "bytesDelta": "Bytes/Interval"
+        },
+        "card": "NE2000 Compatible Fast Ethernet Adapter"
     },
     "users": {
         "user": "User",
@@ -172,25 +251,41 @@
         "disconnect": "Disconnect",
         "logOff": "Logoff",
         "sendMessage": "Send Message...",
-        "logOffConfirm": "Do you want to log off the selected user(s)?"
+        "logOffConfirm": "Do you want to log off the selected user(s)?",
+        "connect": "Connect",
+        "remoteControl": "Remote Control",
+        "menuMessage": "Send Message...",
+        "disconnectConfirm": "Do you want to disconnect the selected user(s)?",
+        "message": {
+            "title": "Send Message",
+            "subject": "Message title:",
+            "body": "Message:",
+            "received": "Message from {{name}} on {{date}}"
+        },
+        "name": {
+            "user": "User Name",
+            "id": "ID",
+            "status": "Status",
+            "client": "Client Name",
+            "session": "Session"
+        }
     },
     "about": {
         "title": "About Windows Task Manager",
-        "name": "Windows Task Manager",
-        "description": "A recreation of the Windows XP Task Manager",
-        "notice": "mid-2000-pc — a tribute, with no original code"
+        "name": "Windows Task Manager"
     },
     "affinity": {
         "title": "Processor Affinity",
-        "intro": "The Processor Affinity setting controls which CPUs the process \"{{name}}\" will be allowed to execute on.",
+        "intro": "The Processor Affinity setting controls which CPUs the process will be allowed to execute on.",
         "cpu": "CPU {{number}}"
     },
     "warning": {
         "title": "Task Manager Warning",
-        "message": "WARNING: Terminating a process can cause undesired results including loss of data and system instability. The process will not be given the chance to save its state or data before it is terminated. Are you sure you want to terminate the process?"
+        "message": "WARNING: Terminating a process can cause undesired\nresults including loss of data and system instability. The\nprocess will not be given the chance to save its state or\ndata before it is terminated. Are you sure you want to\nterminate the process?",
+        "priority": "WARNING: Changing the priority class of this process may\ncause undesired results including system instability. Are you\nsure you want to change the priority class?"
     },
     "denied": {
         "title": "Unable to Terminate Process",
-        "message": "The operation could not be completed.\nAccess is denied."
+        "message": "The operation could not be completed.\n\nAccess is denied."
     }
 }

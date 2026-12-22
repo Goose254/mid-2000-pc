@@ -27,24 +27,36 @@
   right: 8px;
 }
 
-.choices {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 6px 20px 2px;
+.smile {
+  position: absolute;
+  top: 130px;
+  left: 156px;
+  width: 320px;
+  height: 320px;
+  image-rendering: pixelated;
+}
+
+.centered {
+  text-align: center;
 }
 
 .stats {
   border-collapse: collapse;
-  outline: none;
-
-  th {
-    padding: 4px 24px 2px 0;
-    font-weight: bold;
-    text-align: left;
-  }
 
   td {
-    padding: 1px 24px 1px 0;
+    padding: 0;
+    line-height: 13px;
+
+    &:first-child {
+      width: 32px;
+    }
+
+    &:nth-child(2) {
+      width: 96px;
+    }
+
+    &:last-child {
+      white-space: nowrap;
+    }
   }
 }

@@ -26,17 +26,22 @@ its windows, taskbar and Start menu.
   virtual disk kept in the browser.
 - **Accessories**: Notepad, WordPad (RTF documents), Paint, standard and
   scientific Calculator, Picture Viewer, Windows Media Player with
-  visualizations, Windows Movie Maker, Sound Recorder, Character Map, and a command prompt (`dir`, `copy`, `tree`, `.bat` files).
+  visualizations, Windows Movie Maker, Sound Recorder, Character Map,
+  Magnifier, On-Screen Keyboard, ClipBook Viewer, Phone Dialer, Remote Desktop
+  Connection, and a command prompt (`dir`, `copy`, `tree`, `.bat` files).
+  Documents print, with page setup and preview.
 - **Internet Explorer**: a small period Web that ships with the PC, history,
   favorites, downloads to the virtual disk, security options.
 - **Mail and messaging**: Outlook Express, Address Book and Windows Messenger,
   with correspondents who live inside the PC.
 - **Games**: Minesweeper, Solitaire, FreeCell, Spider Solitaire, Hearts,
-  Reversi and Checkers.
+  Reversi, Checkers, Spades and Backgammon, and "Heavy Weather", an original
+  pinball game made for this project.
 - **System**: Task Manager, Control Panel (Display, Sounds, Mouse, Power,
   Network, Printers, User Accounts...), administrative tools (Services, Device
   Manager, Event Viewer), Registry Editor, `msconfig` and safe mode, Disk
-  Defragmenter, Help and Support Center, and a blue
+  Defragmenter, System Restore, Scheduled Tasks, Performance Monitor, DirectX
+  Diagnostic Tool, Help and Support Center, and a blue
   screen if you end the wrong process.
 - **Session and shutdown**: passwords, fast user switching, stand by, log off,
   shut down and restart.

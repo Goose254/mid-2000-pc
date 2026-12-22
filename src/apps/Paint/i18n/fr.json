@@ -69,30 +69,48 @@
         "title": "Attributs",
         "width": "Largeur :",
         "height": "Hauteur :",
-        "unit": "pixels"
+        "saved": "Dernier enregistrement du fichier :",
+        "never": "Non disponible",
+        "disk": "Taille sur le disque :",
+        "resolution": "Résolution :",
+        "dpi": "96 x 96 points par pouce",
+        "units": "Unités",
+        "inches": "Pouces",
+        "cm": "Cm",
+        "pixels": "Pixels",
+        "colors": "Couleurs",
+        "mono": "Noir et blanc",
+        "color": "Couleurs",
+        "transparency": "Transparence",
+        "transparent": "Utiliser une couleur de fond transparente",
+        "choose": "Choisir la couleur...",
+        "default": "Par défaut",
+        "size": "{{size}} octets"
     },
     "flip": {
         "title": "Retourner et faire pivoter",
         "legend": "Retourner ou faire pivoter",
         "flipHorizontal": "Retourner horizontalement",
         "flipVertical": "Retourner verticalement",
-        "rotate": "Faire pivoter d'un angle de :",
+        "rotate": "Faire pivoter d'un angle de",
         "rotate90": "90°",
         "rotate180": "180°",
         "rotate270": "270°"
     },
     "stretch": {
         "title": "Étirer et incliner",
-        "stretch": "Étirer",
-        "skew": "Incliner",
+        "stretch": "Étirement",
+        "skew": "Inclinaison",
         "horizontal": "Horizontal :",
         "vertical": "Vertical :",
-        "degrees": "degrés"
+        "degrees": "degrés",
+        "skewX": "Horizontale :",
+        "skewY": "Verticale :"
     },
     "zoom": {
         "title": "Zoom personnalisé",
-        "current": "Zoom actuel : {{value}} %",
-        "legend": "Zoom"
+        "current": "Zoom actuel :",
+        "legend": "Faire un zoom de"
     },
     "menu": {
         "file": {
@@ -101,11 +119,15 @@
             "open": "Ouvrir...",
             "save": "Enregistrer",
             "saveAs": "Enregistrer sous...",
-            "scan": "À partir d'un scanneur ou d'un appareil photo...",
+            "scan": "D'un scanneur ou d'un appareil photo...",
             "print": "Imprimer...",
-            "wallpaperTiled": "Papier peint par défaut (mosaïque)",
-            "wallpaperCentered": "Papier peint par défaut (centré)",
-            "exit": "Quitter"
+            "wallpaperTiled": "Définir comme arrière-plan (mosaïque)",
+            "wallpaperCentered": "Définir comme arrière-plan (centré)",
+            "exit": "Quitter",
+            "preview": "Aperçu avant impression",
+            "pageSetup": "Mise en page...",
+            "send": "Envoyer...",
+            "recent": "Fichier récent"
         },
         "edit": {
             "label": "Edition",
@@ -116,7 +138,9 @@
             "paste": "Coller",
             "clearSelection": "Effacer la sélection",
             "deleteKey": "Suppr",
-            "selectAll": "Sélectionner tout"
+            "selectAll": "Sélectionner tout",
+            "copyTo": "Copier vers...",
+            "pasteFrom": "Coller à partir de..."
         },
         "view": {
             "label": "Affichage",
@@ -125,7 +149,12 @@
             "normal": "Taille normale",
             "large": "Grande taille",
             "custom": "Personnalisé...",
-            "grid": "Afficher la grille"
+            "grid": "Afficher la grille",
+            "textToolbar": "Barre d'outils texte",
+            "normalKey": "Ctrl+PgPréc",
+            "largeKey": "Ctrl+PgSuiv",
+            "thumbnail": "Afficher la miniature",
+            "bitmap": "Afficher l'image"
         },
         "image": {
             "label": "Image",
@@ -134,7 +163,8 @@
             "invert": "Inverser les couleurs",
             "attributes": "Attributs...",
             "clear": "Effacer l'image",
-            "opaque": "Dessin opaque"
+            "opaque": "Dessiner opaque",
+            "clearKey": "Ctrl+Maj+N"
         },
         "colors": {
             "label": "Couleurs",
@@ -144,5 +174,19 @@
             "topics": "Rubriques d'aide",
             "about": "À propos de Paint"
         }
-    }
+    },
+    "thumbnail": "Miniature",
+    "fonts": {
+        "title": "Polices",
+        "font": "Police",
+        "size": "Taille",
+        "script": "Script",
+        "western": "Occidental",
+        "bold": "Gras",
+        "italic": "Italique",
+        "underline": "Souligné"
+    },
+    "grow": "L'image dans le Presse-papiers est plus grande que la bitmap.\nVoulez-vous que la bitmap soit agrandie ?",
+    "lossy": "Si vous enregistrez dans ce format, vous risquez de perdre des informations sur les couleurs.\nVoulez-vous continuer ?",
+    "toMono": "La conversion en noir et blanc ne peut pas être annulée. Cette action affecte le fichier en cours et peut entraîner une perte de couleurs.\nVoulez-vous continuer ?"
 }

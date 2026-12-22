@@ -16,6 +16,7 @@ import { WindowToolbarMenuButton } from '@/components/atoms/WindowToolbarMenuBut
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { useFileDocument } from '@/components/organisms/FileDialog/useFileDocument';
+import { escapeHtml, usePrinting } from '@/components/organisms/Printing/usePrinting';
 import { DEFAULT_FONT, fontStyle, NotepadFont } from '../font';
 import { caretPosition, findNext, lineStart, replaceAll, SearchOptions } from '../textSearch';
 import { FontDialog } from '@/components/organisms/FontDialog/FontDialog';
@@ -96,6 +97,17 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
     write: (path) => {
       useFsStore.getState().writeFile(path, text.replace(/\n/g, '\r\n'));
       setSavedText(text);
+    },
+  });
+
+  const printing = usePrinting({
+    windowId,
+    name,
+    hasHeader: true,
+    getHtml: () => {
+      const { family, size, bold, italic } = settings.font;
+      // Des apostrophes : la règle est écrite dans un attribut.
+      return `<div style="white-space:pre-wrap;line-height:1.2;font:${italic ? 'italic ' : ''}${bold ? 'bold ' : ''}${size}pt '${family}'">${escapeHtml(text)}</div>`;
     },
   });
 
@@ -206,6 +218,7 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
       'ctrl+f': () => openSearch('find'),
       'ctrl+h': () => openSearch('replace'),
       'ctrl+g': () => !settings.wrap && setDialog('goTo'),
+      'ctrl+p': printing.print,
       f3: () => goToNext(),
       f5: insertDateTime,
     }[shortcut];
@@ -224,8 +237,8 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
             <MenuItem label={t('menu.file.save')} info="Ctrl+S" onClick={() => save()} />
             <MenuItem label={t('menu.file.saveAs')} onClick={saveAs} />
             <MenuSeparator />
-            <MenuItem label={t('menu.file.pageSetup')} disabled />
-            <MenuItem label={t('menu.file.print')} info="Ctrl+P" disabled />
+            <MenuItem label={t('menu.file.pageSetup')} onClick={printing.setup} />
+            <MenuItem label={t('menu.file.print')} info="Ctrl+P" onClick={printing.print} />
             <MenuSeparator />
             <MenuItem
               label={t('menu.file.exit')}
@@ -328,6 +341,7 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
       )}
 
       {dialogs}
+      {printing.dialogs}
       {(dialog === 'find' || dialog === 'replace') && (
         <SearchDialog
           windowId={windowId}

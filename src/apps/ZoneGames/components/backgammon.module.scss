@@ -1,0 +1,145 @@
+// Couleurs et polices des ressources d'origine.
+$gold: #ffcc00;
+
+.board {
+  position: absolute;
+  inset: 0;
+  font: 11px/14px var(--font-arial);
+  touch-action: none;
+}
+
+.name {
+  color: #669900;
+  font-size: 12px;
+  line-height: 15px;
+  white-space: nowrap;
+}
+
+.text {
+  color: $gold;
+  white-space: nowrap;
+}
+
+.match {
+  line-height: 22px;
+  text-align: center;
+}
+
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.zone {
+  padding: 0;
+  border: 0;
+  background: none;
+  outline: none;
+
+  &:focus-visible {
+    outline: 1px dotted #fff;
+  }
+}
+
+.checker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: transform 0.35s ease-in-out;
+  pointer-events: none;
+}
+
+.held {
+  transition: none;
+}
+
+.mark {
+  z-index: 41;
+  pointer-events: none;
+}
+
+.frame {
+  color: $gold;
+  font: bold 11px/14px var(--font-arial);
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    color: #ffffcc;
+  }
+
+  &:active:not(:disabled) {
+    padding-top: 2px;
+  }
+
+  &:disabled {
+    font-weight: normal;
+  }
+}
+
+.roll {
+  z-index: 41;
+  color: #000;
+  font: bold 11px/14px var(--font-arial);
+
+  &:active {
+    padding-left: 2px;
+  }
+}
+
+.status {
+  z-index: 42;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 3px 14px 4px 8px;
+  color: #ffbd52;
+  font: 12px/15px var(--font-arial);
+}
+
+.game {
+  z-index: 42;
+  color: #fff;
+  font: 12px/15px var(--font-arial);
+
+  > b {
+    color: #cc6600;
+    font-size: 24px;
+    line-height: 33px;
+    text-align: center;
+  }
+}
+
+.matchOver {
+  z-index: 42;
+  color: #fff;
+  font: bold 31px/32px Verdana, 'DejaVu Sans', sans-serif;
+
+  > b {
+    text-align: center;
+  }
+
+  > .won,
+  > .lost {
+    font-size: 17px;
+    line-height: 20px;
+  }
+
+  > .lost {
+    color: #000;
+  }
+
+  > button {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checker {
+    transition: none;
+  }
+}

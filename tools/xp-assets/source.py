@@ -101,6 +101,13 @@ class Resources:
             if number not in self.data[RT_ICON] or w != h or (w in best and best[w][0] >= bpp):
                 continue
             best[w] = (bpp, self.icon_image(number, w, h, bpp))
+        if not best:
+            # Icône plus haute que large (Restauration du système) : centrée dans un carré.
+            for i in range(struct.unpack_from('<H', group, 4)[0]):
+                w, h, _, _, _, bpp, _, number = struct.unpack_from('<BBBBHHIH', group, 6 + 14 * i)
+                square = Image.new('RGBA', (h, h))
+                square.paste(self.icon_image(number, w, h, bpp), ((h - w) // 2, 0))
+                best[h] = (bpp, square)
         return {size: image for size, (_, image) in sorted(best.items())}
 
 

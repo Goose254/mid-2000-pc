@@ -11,7 +11,7 @@ test("dessiner, enregistrer, revoir dans l'aperçu et poser en papier peint", as
   await page.mouse.move(box.x + 120, box.y + 90, { steps: 4 });
   await page.mouse.up();
 
-  await xp.menu(paint, 'Fichier', 'Papier peint par défaut (centré)');
+  await xp.menu(paint, 'Fichier', 'Définir comme arrière-plan (centré)');
   const save = xp.dialog('Enregistrer sous');
   await save.getByRole('textbox').fill('cadre');
   await page.keyboard.press('Enter');

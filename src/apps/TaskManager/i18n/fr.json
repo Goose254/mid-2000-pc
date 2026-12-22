@@ -13,8 +13,15 @@
         "options": {
             "label": "Options",
             "alwaysOnTop": "Toujours visible",
-            "minimizeOnUse": "Réduire lors de l'utilisation",
-            "hideWhenMinimized": "Masquer lorsque réduit"
+            "minimizeOnUse": "Réduire à l'exécution",
+            "hideWhenMinimized": "Masquer l'icône réduite",
+            "show16Bit": "Afficher les tâches 16 bits",
+            "networkAlwaysActive": "Onglet toujours actif",
+            "cumulative": "Afficher les données cumulatives",
+            "autoScale": "Ajuster l'échelle automatiquement",
+            "reset": "Réinitialiser",
+            "showScale": "Afficher l'échelle",
+            "fullAccountName": "Afficher le nom complet du compte"
         },
         "view": {
             "label": "Affichage",
@@ -26,13 +33,27 @@
                 "low": "Basse",
                 "paused": "En pause"
             },
-            "selectColumns": "Sélectionner les colonnes..."
+            "selectColumns": "Sélectionner les colonnes...",
+            "large": "Grandes icônes",
+            "small": "Petites icônes",
+            "details": "Détails",
+            "cpuHistory": "Historique du processeur",
+            "oneGraph": "Un seul graphique, toutes les UC",
+            "graphPerCpu": "Un graphique par UC",
+            "kernelTimes": "Afficher les temps du noyau",
+            "networkHistory": "Historique de la carte réseau",
+            "bytesSent": "Octets envoyés",
+            "bytesReceived": "Octets reçus",
+            "bytesTotal": "Octets au total",
+            "red": "(Rouge)",
+            "yellow": "(Jaune)",
+            "green": "(Vert)"
         },
         "shutDown": {
             "label": "Arrêter",
             "standBy": "Mettre en veille",
             "hibernate": "Mettre en veille prolongée",
-            "turnOff": "Arrêter",
+            "turnOff": "Désactiver",
             "restart": "Redémarrer",
             "logOff": "Fermer la session {{name}}",
             "switchUser": "Changer d'utilisateur",
@@ -46,7 +67,10 @@
             "label": "Fenêtres",
             "horizontal": "Mosaïque horizontale",
             "vertical": "Mosaïque verticale",
-            "cascade": "Cascade"
+            "cascade": "Cascade",
+            "minimize": "Réduire",
+            "maximize": "Agrandir",
+            "bringToFront": "Mettre au premier plan"
         }
     },
     "tabs": {
@@ -58,7 +82,7 @@
     },
     "status": {
         "processes": "Processus : {{value}}",
-        "cpu": "UC utilisée : {{value}} %",
+        "cpu": "UC utilisée : {{value}}%",
         "commit": "Charge dédiée : {{used}} / {{limit}}"
     },
     "units": {
@@ -73,10 +97,10 @@
         "endTask": "Fin de tâche",
         "switchTo": "Basculer vers",
         "newTask": "Nouvelle tâche...",
-        "bringToFront": "Amener au premier plan",
+        "bringToFront": "Mettre au premier plan",
         "minimize": "Réduire",
         "maximize": "Agrandir",
-        "goToProcess": "Aller au processus"
+        "goToProcess": "Aller dans le processus"
     },
     "processes": {
         "idle": "Processus inactif du système",
@@ -97,46 +121,74 @@
             "belowNormal": "Inférieure à la normale",
             "low": "Basse"
         },
-        "setAffinity": "Définir l'affinité..."
+        "setAffinity": "Définir l'affinité...",
+        "notApplicable": "N/A"
     },
     "columns": {
-        "title": "Sélectionner les colonnes",
-        "intro": "Sélectionnez les colonnes à afficher dans la page Processus du Gestionnaire des tâches.",
+        "title": "Sélection de colonnes",
+        "intro": "Sélectionnez les colonnes qui apparaîtront dans la page Processus du Gestionnaire des tâches.",
         "header": {
             "imageName": "Nom de l'image",
             "pid": "PID",
             "userName": "Nom de l'utilisateur",
-            "sessionId": "ID de session",
+            "sessionId": "Identificateur de session",
             "cpu": "Processeur",
             "cpuTime": "Temps processeur",
             "memoryKo": "Util. mémoire",
-            "peakMemoryKo": "Util. mémoire max.",
-            "memoryDeltaKo": "Diff. mémoire",
-            "pageFaults": "Défauts de page",
-            "virtualMemoryKo": "Taille de MV",
+            "peakMemoryKo": "Util. max. mém.",
+            "memoryDeltaKo": "Delta mém.",
+            "pageFaults": "Erreurs de page",
+            "virtualMemoryKo": "Taille MV",
             "handles": "Handles",
-            "threads": "Threads"
+            "threads": "Threads",
+            "pageFaultsDelta": "Delta de DdP",
+            "pagedPoolKo": "Réserve paginée",
+            "nonPagedPoolKo": "Rés. non pag.",
+            "priority": "Priorité",
+            "userObjects": "Objets USER",
+            "gdiObjects": "Objets GDI",
+            "ioReads": "Lectures E/S",
+            "ioWrites": "Écritures E/S",
+            "ioOther": "Autres E/S",
+            "ioReadBytes": "Octets de lecture E/S",
+            "ioWriteBytes": "Octets d'écriture E/S",
+            "ioOtherBytes": "Octets d'autres E/S"
         },
         "name": {
-            "pid": "PID (identificateur de processus)",
+            "pid": "PID (Identificateur de Processus)",
             "userName": "Nom de l'utilisateur",
-            "sessionId": "ID de session",
+            "sessionId": "Identificateur de session",
             "cpu": "Utilisation du processeur",
             "cpuTime": "Temps processeur",
             "memoryKo": "Utilisation de la mémoire",
             "peakMemoryKo": "Utilisation maximale de la mémoire",
-            "memoryDeltaKo": "Différentiel de mémoire",
-            "pageFaults": "Défauts de page",
+            "memoryDeltaKo": "Écart d'utilisation de la mémoire",
+            "pageFaults": "Erreurs de page",
             "virtualMemoryKo": "Taille de la mémoire virtuelle",
             "handles": "Nombre de handles",
-            "threads": "Nombre de threads"
-        }
+            "threads": "Nombre de threads",
+            "imageName": "Nom de l'image",
+            "pageFaultsDelta": "Écart d'erreurs de pagination",
+            "pagedPoolKo": "Réserve paginée",
+            "nonPagedPoolKo": "Réserve non paginée",
+            "priority": "Priorité de base",
+            "userObjects": "Objets USER",
+            "gdiObjects": "Objets GDI",
+            "ioReads": "Lectures E/S",
+            "ioWrites": "Écritures E/S",
+            "ioOther": "Autres E/S",
+            "ioReadBytes": "Octets de lecture E/S",
+            "ioWriteBytes": "Octets d'écriture E/S",
+            "ioOtherBytes": "Octets d'autres E/S"
+        },
+        "introNetwork": "Sélectionnez les colonnes qui apparaîtront dans la page Réseau du Gestionnaire des tâches.",
+        "introUsers": "Sélectionner les colonnes qui vont apparaître sur la page Utilisateurs du Gestionnaire de tâches."
     },
     "performance": {
-        "cpuUsage": "Utilisation de l'UC",
+        "cpuUsage": "Util. de l'UC",
         "cpuHistory": "Historique de l'utilisation de l'UC",
-        "pageFile": "Fichier d'échange",
-        "pageFileHistory": "Historique de l'utilisation du fichier d'échange",
+        "pageFile": "Util. du fichier",
+        "pageFileHistory": "Historique d'utilisation du fichier d'échange",
         "totals": "Totaux",
         "handles": "Handles",
         "threads": "Threads",
@@ -147,50 +199,93 @@
         "systemCache": "Cache système",
         "commitCharge": "Charge dédiée (Ko)",
         "limit": "Limite",
-        "peak": "Maximum",
-        "kernelMemory": "Mémoire du noyau (Ko)",
+        "peak": "Pic",
+        "kernelMemory": "Mémoire pour le noyau (Ko)",
         "paged": "Paginée",
         "nonpaged": "Non paginée"
     },
     "network": {
-        "adapter": "Carte réseau",
+        "adapter": "Nom de la carte",
         "usage": "Utilisation du réseau",
-        "speed": "Vitesse de la liaison",
+        "speed": "Vitesse de liaison",
         "state": "État",
         "lan": "Connexion au réseau local",
         "linkSpeed": "100 Mbits/s",
-        "operational": "Opérationnel"
+        "operational": "Opérationnel",
+        "description": "Description de la carte",
+        "sentThroughput": "Débit des octets envoyés",
+        "receivedThroughput": "Vitesse en octets reçus",
+        "throughput": "Vitesse en octets",
+        "sent": "Octets envoyés",
+        "received": "Octets reçus",
+        "bytes": "Octets",
+        "sentDelta": "Octets envoyés par intervalle",
+        "receivedDelta": "Octets reçus par intervalle",
+        "bytesDelta": "Octet par intervalle",
+        "name": {
+            "adapter": "Nom de la carte réseau",
+            "description": "Description de la carte",
+            "usage": "Utilisation du réseau",
+            "speed": "Vitesse de la connexion",
+            "state": "État",
+            "sentThroughput": "Débit des octets envoyés",
+            "receivedThroughput": "Débit des octets reçus",
+            "throughput": "Débit en octets",
+            "sent": "Octets envoyés",
+            "received": "Octets reçus",
+            "bytes": "Octets",
+            "sentDelta": "Octets envoyés/intervalle",
+            "receivedDelta": "Octets reçus/intervalle",
+            "bytesDelta": "Octets/intervalle"
+        },
+        "card": "Carte Fast Ethernet compatible NE2000"
     },
     "users": {
         "user": "Utilisateur",
-        "id": "Ident.",
+        "id": "Identificateur",
         "status": "État",
         "client": "Nom du client",
         "session": "Session",
         "active": "Actif",
         "console": "Console",
-        "disconnect": "Déconnecter",
+        "disconnect": "Se déconnecter",
         "logOff": "Fermer la session",
         "sendMessage": "Envoyer un message...",
-        "logOffConfirm": "Voulez-vous fermer la session des utilisateurs sélectionnés ?"
+        "logOffConfirm": "Voulez-vous vraiment mettre fin à la connexion des utilisateurs sélectionnés ?",
+        "connect": "Connexion",
+        "remoteControl": "Contrôle distant",
+        "menuMessage": "Envoyer message...",
+        "disconnectConfirm": "Voulez-vous vraiment déconnecter tous les utilisateurs sélectionnés ?",
+        "message": {
+            "title": "Envoyer un message",
+            "subject": "Titre du message :",
+            "body": "Message :",
+            "received": "Message de {{name}} le {{date}}"
+        },
+        "name": {
+            "user": "Nom de l'utilisateur",
+            "id": "Identificateur",
+            "status": "État",
+            "client": "Nom du client",
+            "session": "Session"
+        }
     },
     "about": {
-        "title": "À propos du Gestionnaire des tâches de Windows",
-        "name": "Gestionnaire des tâches de Windows",
-        "description": "Reproduction du Gestionnaire des tâches de Windows XP",
-        "notice": "mid-2000-pc — hommage, sans code original"
+        "title": "À propos de Gestionnaire des tâches de Windows",
+        "name": "Gestionnaire des tâches de Windows"
     },
     "affinity": {
-        "title": "Relation du processeur",
-        "intro": "La relation du processeur contrôle sur quels processeurs le processus « {{name}} » est autorisé à s'exécuter.",
-        "cpu": "UC {{number}}"
+        "title": "Affinité du processeur",
+        "intro": "Le paramètre Affinité du processeur contrôle sur quelles UC le processus sera autorisé à s'exécuter.",
+        "cpu": "CPU {{number}}"
     },
     "warning": {
         "title": "Avertissement du Gestionnaire des tâches",
-        "message": "AVERTISSEMENT : la fin d'un processus peut entraîner des résultats indésirables, dont la perte de données et l'instabilité du système. Le processus n'aura pas la possibilité d'enregistrer son état ou ses données avant d'être terminé. Voulez-vous vraiment terminer le processus ?"
+        "message": "Avertissement : terminer un processus peut engendrer la perte\nde données ou l'instabilité du système. Le processus\nn'aura pas la possibilité d'enregistrer son état ou ses données\navant d'être arrêté. Voulez-vous vraiment arrêter le\nprocessus ?",
+        "priority": "Avertissement : modifier la classe de priorité de ce processus peut\nengendrer des résultats non désirés, comme l'instabilité du système.\nVoulez-vous vraiment modifier la classe de priorité ?"
     },
     "denied": {
-        "title": "Impossible de terminer le processus",
-        "message": "L'opération n'a pas pu être effectuée.\nAccès refusé."
+        "title": "Impossible d'arrêter le processus",
+        "message": "L'opération n'a pas pu être terminée.\n\nAccès refusé."
     }
 }

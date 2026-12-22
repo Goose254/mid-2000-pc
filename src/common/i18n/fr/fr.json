@@ -1,5 +1,10 @@
 {
     "helpMenu": "?",
+    "helpItems": {
+        "contents": "Sommaire",
+        "search": "Aide sur...",
+        "using": "Utiliser l'aide"
+    },
     "addressBar": {
         "go": "OK"
     },
@@ -295,7 +300,18 @@
         "services": "Services",
         "systemConfiguration": "Utilitaire de configuration système",
         "movieMaker": "Windows Movie Maker",
-        "moviePlayer": "Lecteur Windows Media 6.4"
+        "moviePlayer": "Lecteur Windows Media 6.4",
+        "internetSpades": "Atout Pique sur Internet",
+        "internetBackgammon": "Backgammon sur Internet",
+        "systemRestore": "Restauration du système",
+        "scheduledTasks": "Tâches planifiées",
+        "performance": "Performances",
+        "dxdiag": "Outil de diagnostic DirectX",
+        "magnifier": "Loupe",
+        "remoteDesktop": "Connexion Bureau à distance",
+        "phoneDialer": "Numéroteur téléphonique",
+        "clipBook": "Gestionnaire de l'Album",
+        "heavyWeather": "Gros Temps"
     },
     "places": {
         "myComputer": "Poste de travail",
@@ -447,7 +463,11 @@
             "connected": "Connexion au réseau local\nVitesse : 100,0 Mbits/s\nStatut : Connecté",
             "unplugged": "Connexion au réseau local\nUn câble réseau est débranché.",
             "disabled": "Connexion au réseau local\nDésactivée"
-        }
+        },
+        "printing_one": "{{count}} document en attente pour {{owner}}",
+        "printing_other": "{{count}} documents en attente pour {{owner}}",
+        "openPrinters": "Ouvrir toutes les imprimantes actives et les télécopieurs",
+        "printersFolder": "Ouvrir le dossier Imprimantes et télécopies"
     },
     "balloon": {
         "tour": {
@@ -536,5 +556,70 @@
         "script": "Script :",
         "western": "Occidental",
         "openType": "Cette police est de type OpenType. La même police sera utilisée à l'impression et à l'écran."
+    },
+    "printing": {
+        "title": "Imprimer",
+        "general": "Général",
+        "select": "Sélection de l'imprimante",
+        "add": "Ajouter une imprimante",
+        "status": "État :",
+        "location": "Emplacement :",
+        "comment": "Commentaire :",
+        "toFile": "Imprimer dans un fichier",
+        "preferences": "Préférences",
+        "find": "Rechercher une imprimante...",
+        "range": "Étendue de pages",
+        "all": "Tout",
+        "selection": "Sélection",
+        "current": "Page actuelle",
+        "some": "Pages :",
+        "rangeNote": "Entrez un numéro ou une étendue de pages. Par exemple, 5-12",
+        "copies": "Copies",
+        "copyCount": "Nombre de copies :",
+        "collate": "Copies assemblées",
+        "confirm": "Imprimer",
+        "ready": "Prête",
+        "paused": "Suspendue",
+        "waiting_one": "Prête ; document en attente : {{count}}",
+        "waiting_other": "Prête ; documents en attente : {{count}}",
+        "badRange": "La syntaxe pour l'étendue de pages est incorrecte.\nEntrez le numéro des pages et/ou les groupes de pages, séparés par des virgules. Par exemple, 1,3,5-12.",
+        "noPrinter": "Avant de pouvoir effectuer une tâche liée à l'imprimante telle que la mise en page ou l'impression d'un document, vous devez installer une imprimante. Voulez-vous l'installer maintenant ?",
+        "noSpooler": "Le document n'a pas pu être imprimé : le service Spouleur d'impression n'est pas démarré.",
+        "setup": "Mise en page",
+        "paper": "Papier",
+        "size": "Taille :",
+        "source": "Source :",
+        "auto": "Sélection automatique",
+        "orientation": "Orientation",
+        "portrait": "Portrait",
+        "landscape": "Paysage",
+        "margins": "Marges (mm)",
+        "left": "Gauche :",
+        "right": "Droite :",
+        "top": "Haut :",
+        "bottom": "Bas :",
+        "header": "En-tête :",
+        "footer": "Pied de page :",
+        "sample": "Aperçu",
+        "printer": "Imprimante...",
+        "badMargins": "Les marges ne conviennent pas à ce format de papier. Entrez d'autres valeurs.",
+        "papers": {
+            "a4": "A4",
+            "a5": "A5",
+            "a3": "A3",
+            "letter": "Lettre US",
+            "legal": "Légal US"
+        },
+        "preview": "Aperçu avant impression",
+        "print": "Imprimer...",
+        "next": "Page suiv.",
+        "previous": "Page préc.",
+        "onePage": "Une page",
+        "twoPages": "Deux pages",
+        "zoomIn": "Zoom avant",
+        "zoomOut": "Zoom arrière",
+        "close": "Fermer",
+        "page": "Page {{page}}",
+        "pages": "Pages {{from}}-{{to}}"
     }
 }

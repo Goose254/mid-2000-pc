@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import { openPath } from '@/apps/openPath';
+import { startScheduler } from '@/apps/ScheduledTasks/scheduler';
+import { startSystemRestore } from '@/apps/SystemRestore/session';
 import { useFsStore } from '@/common/fs';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useBalloonStore } from '@/common/stores/balloonStore';
@@ -44,6 +46,9 @@ export const SessionAlerts: React.FC = () => {
       window.clearTimeout(security);
     };
   }, []);
+
+  useEffect(startScheduler, []);
+  useEffect(startSystemRestore, []);
 
   // Dossier « Démarrage » ; Maj enfoncée pendant l'ouverture de la session l'ignore.
   useEffect(() => {

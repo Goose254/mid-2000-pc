@@ -27,34 +27,37 @@
     "currency": "EUR",
     "stock": "Talon",
     "menu": {
-        "game": "Jeu",
-        "deal": "Distribuer",
+        "game": "Partie",
+        "deal": "Donne",
         "undo": "Annuler",
-        "deck": "Jeu de cartes...",
+        "deck": "Jeux...",
         "options": "Options...",
         "exit": "Quitter",
-        "about": "À propos de Solitaire"
+        "about": "À propos du Solitaire"
     },
-    "score": "Score : {{score}}",
+    "score": "Points : {{score}}",
     "time": "Temps : {{seconds}}",
-    "bonus": "Prime de rapidité : {{points}}",
-    "dealAgain": "Voulez-vous jouer une autre partie ?",
+    "bonus": "Bonus : {{points}}",
+    "dealAgain": "Redistribuer ?",
     "deck": {
-        "title": "Choix du dos des cartes",
+        "title": "Choisissez un motif de carte",
         "back": "Dos n° {{number}}"
     },
     "options": {
         "title": "Options",
-        "draw": "Tirage",
-        "draw1": "Une carte",
-        "draw3": "Trois cartes",
+        "draw": "Main",
+        "draw1": "Tirer une carte",
+        "draw3": "Tirer trois cartes",
         "scoring": "Score",
         "standard": "Standard",
-        "vegas": "Las Vegas",
+        "vegas": "Vegas",
         "none": "Aucun",
-        "isTimed": "Partie chronométrée",
+        "isTimed": "Jeu chronométré",
         "showStatusBar": "Barre d'état",
-        "outlineDragging": "Déplacement en contour",
-        "keepScore": "Score cumulé"
-    }
+        "outlineDragging": "Silhouette sous le déplacement",
+        "keepScore": "Score",
+        "keepScoreMore": "cumulatif"
+    },
+    "credit": "Développé pour Microsoft par Wes Cherry",
+    "stopCascade": "Appuyez sur Échap ou cliquez pour arrêter..."
 }

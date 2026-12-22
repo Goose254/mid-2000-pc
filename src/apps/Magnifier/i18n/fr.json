@@ -1,0 +1,27 @@
+{
+    "title": "Paramètres de la Loupe",
+    "level": "Coefficient de grossissement :",
+    "tracking": "Suivi",
+    "followsMouse": "Suivre le pointeur de la souris",
+    "followsKeyboard": "Suivre les éléments sélectionnés au clavier",
+    "followsText": "Suivre l'édition du texte",
+    "presentation": "Présentation",
+    "isInverted": "Inverser les couleurs",
+    "startsMinimized": "Démarrer sous forme d'icône",
+    "isShown": "Afficher la Loupe",
+    "help": "Aide",
+    "exit": "Quitter",
+    "lens": "Loupe",
+    "options": "Options",
+    "hide": "Masquer",
+    "dockHint": "Cliquez sur la fenêtre et faites-la glisser pour l'ancrer.",
+    "floatHint": "Cliquez sur la fenêtre et faites-la glisser pour la rendre flottante.",
+    "welcome": {
+        "title": "Loupe Microsoft",
+        "notice": "La Loupe est conçue pour offrir un niveau minimal de fonctionnalités aux utilisateurs dont la vision est légèrement réduite. La plupart de ces utilisateurs nécessiteront un utilitaire de grossissement doté de fonctionnalités plus performantes pour un usage quotidien.",
+        "more": "Pour obtenir une liste des utilitaires de grossissement conçus pour Windows, consultez",
+        "link": "Site Web Microsoft",
+        "off": "Ne plus afficher ce message",
+        "ok": "OK"
+    }
+}

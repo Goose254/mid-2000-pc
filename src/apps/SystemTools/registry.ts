@@ -16,8 +16,9 @@ import { useSecurityStore } from '@/common/stores/securityStore';
 import { createSettingsStore } from '@/common/stores/settingsStore';
 import { useTaskbarSettingsStore } from '@/common/stores/taskbarSettingsStore';
 import { useUsersStore } from '@/common/stores/usersStore';
+import { formatRegFile, parseRegFile } from './regFile';
 
-export type ValueType = 'REG_SZ' | 'REG_DWORD';
+export type ValueType = 'REG_SZ' | 'REG_BINARY' | 'REG_DWORD' | 'REG_MULTI_SZ' | 'REG_EXPAND_SZ';
 
 export interface RegistryValue {
   /** Chemin de la clé, depuis la ruche. */
@@ -25,6 +26,7 @@ export interface RegistryValue {
   /** Vide pour la valeur « (par défaut) ». */
   name: string;
   type: ValueType;
+  /** Nombre d'un DWORD, octets « 01 ff » d'une valeur binaire, une ligne par chaîne multiple. */
   data: string | number;
 }
 
@@ -110,6 +112,16 @@ const FIXED: RegistryValue[] = [
   { path: NT, name: 'CSDVersion', type: 'REG_SZ', data: 'Service Pack 3' },
   { path: NT, name: 'ProductId', type: 'REG_SZ', data: '55274-640-1011873-23081' },
   { path: NT, name: 'PathName', type: 'REG_SZ', data: 'C:\\WINDOWS' },
+  { path: NT, name: 'DigitalProductId', type: 'REG_BINARY', data: 'a4 00 00 00 03 00 00 00 35 35 32 37 34 2d 36 34 30 2d 31 30 31 31 38 37 33 2d 32 33 30 38 31 00' },
+  { path: NT, name: 'InstallDate', type: 'REG_DWORD', data: 0x43b7c1f0 },
+  { path: `${HKLM}\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment`, name: 'ComSpec', type: 'REG_EXPAND_SZ', data: '%SystemRoot%\\system32\\cmd.exe' },
+  { path: `${HKLM}\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment`, name: 'Path', type: 'REG_EXPAND_SZ', data: '%SystemRoot%\\system32;%SystemRoot%;%SystemRoot%\\System32\\Wbem' },
+  { path: `${HKLM}\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment`, name: 'TEMP', type: 'REG_EXPAND_SZ', data: '%SystemRoot%\\TEMP' },
+  { path: `${HKLM}\\SYSTEM\\CurrentControlSet\\Control\\Session Manager`, name: 'BootExecute', type: 'REG_MULTI_SZ', data: 'autocheck autochk *' },
+  { path: `${HKLM}\\SYSTEM\\CurrentControlSet\\Services\\Spooler`, name: 'ImagePath', type: 'REG_EXPAND_SZ', data: '%SystemRoot%\\system32\\spoolsv.exe' },
+  { path: `${HKLM}\\SYSTEM\\CurrentControlSet\\Services\\Spooler`, name: 'DependOnService', type: 'REG_MULTI_SZ', data: 'RPCSS' },
+  { path: `${HKLM}\\SYSTEM\\CurrentControlSet\\Services\\Spooler`, name: 'Start', type: 'REG_DWORD', data: 2 },
+  { path: `${HKCU}\\Control Panel\\Desktop`, name: 'UserPreferencesMask', type: 'REG_BINARY', data: '9e 3e 07 80' },
   { path: `${NT}\\Winlogon`, name: 'Shell', type: 'REG_SZ', data: 'Explorer.exe' },
   { path: `${NT}\\Winlogon`, name: 'Userinit', type: 'REG_SZ', data: 'C:\\WINDOWS\\system32\\userinit.exe,' },
   { path: `${HKLM}\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run`, name: 'ctfmon.exe', type: 'REG_SZ', data: 'C:\\WINDOWS\\system32\\ctfmon.exe' },
@@ -176,6 +188,8 @@ export const freeName = (taken: string[], candidate: (attempt: number) => string
   return candidate(attempt);
 };
 
+export const parentKey = (path: string): string => path.slice(0, path.lastIndexOf('\\'));
+
 export const addKey = (path: string): void => custom().change({ keys: [...custom().settings.keys, path] });
 
 /** Clé faite seulement d'ajouts de l'utilisateur : elle peut être supprimée ou renommée. */
@@ -195,29 +209,65 @@ export const renameKey = (path: string, name: string): string => {
   return next;
 };
 
-export const formatData = ({ type, data }: Pick<RegistryValue, 'type' | 'data'>): string =>
-  type === 'REG_DWORD' ? `0x${Number(data).toString(16).padStart(8, '0')} (${data})` : String(data);
-
-/** Fichier `.reg` d'une clé et de ses sous-clés. */
-export const exportKey = (path: string): string => {
-  const values = allValues().filter((value) => isUnder(value.path, path));
-  const quote = (value: string) => `"${value.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
-  const sections = [...new Set([path, ...values.map((value) => value.path)])].map((key) => {
-    const lines = values
-      .filter((value) => value.path === key)
-      .map(({ name, type, data }) => `${name ? quote(name) : '@'}=${type === 'REG_DWORD' ? `dword:${Number(data).toString(16).padStart(8, '0')}` : quote(String(data))}`);
-    return `[${key}]\n${lines.join('\n')}`;
-  });
-  return `Windows Registry Editor Version 5.00\n\n${sections.join('\n\n')}\n`;
+export const formatData = ({ type, data }: Pick<RegistryValue, 'type' | 'data'>): string => {
+  if (type === 'REG_DWORD') return `0x${Number(data).toString(16).padStart(8, '0')} (${data})`;
+  return type === 'REG_MULTI_SZ' ? String(data).split('\n').join(' ') : String(data);
 };
 
+const subtree = (path: string): string[] => [path, ...childKeys(path).flatMap(subtree)];
+
+/** Fichier `.reg` d'une clé et de ses sous-clés, ou de tout le Registre. */
+export const exportKey = (path: string): string => {
+  const keys = (path === '' ? HIVES : [path]).flatMap(subtree);
+  return formatRegFile(keys, allValues());
+};
+
+/** Inscrit un fichier `.reg` dans le Registre : `invalid` si ce n'en est pas un, `partial` si Windows en refuse une partie. */
+export const importKeys = (file: string): 'done' | 'partial' | 'invalid' => {
+  const commands = parseRegFile(file);
+  if (!commands) return 'invalid';
+  const isKnown = (path: string) => HIVES.some((hive) => isUnder(path, hive));
+  const run = (command: (typeof commands)[number]): boolean => {
+    if (command.kind === 'value') return isKnown(command.value.path) && writeValue(command.value);
+    if (!isKnown(command.path)) return false;
+    if (command.kind === 'key') {
+      if (!HIVES.includes(command.path) && !childKeys(parentKey(command.path)).includes(command.path)) addKey(command.path);
+      return true;
+    }
+    if (command.kind === 'deleteKey') {
+      if (!isCustomKey(command.path)) return false;
+      deleteKey(command.path);
+      return true;
+    }
+    const value = { path: command.path, name: command.name, type: 'REG_SZ', data: '' } as const;
+    if (!isCustomValue(value)) return false;
+    deleteValue(value);
+    return true;
+  };
+  return commands.map(run).every(Boolean) ? 'done' : 'partial';
+};
+
+/** Favoris du menu : comme sous Windows, ce sont des valeurs du Registre. */
+export const FAVORITES_KEY = `${HKCU}\\Software\\Microsoft\\Windows\\CurrentVersion\\Applets\\Regedit\\Favorites`;
+
+export interface FindOptions {
+  keys: boolean;
+  values: boolean;
+  data: boolean;
+  /** « Mot entier seulement ». */
+  whole: boolean;
+}
+
+export const FIND_ALL: FindOptions = { keys: true, values: true, data: true, whole: false };
+
 /** Résultat suivant de « Rechercher », après la clé et la valeur courantes. */
-export const findNext = (query: string, from: { path: string; name: string | null }): { path: string; name: string | null } | null => {
+export const findNext = (query: string, from: { path: string; name: string | null }, options: FindOptions = FIND_ALL): { path: string; name: string | null } | null => {
   const words = query.toLowerCase();
+  const matches = (other: string) => (options.whole ? other.toLowerCase() === words : other.toLowerCase().includes(words));
   const visit = (path: string): { path: string; name: string | null }[] => [
-    ...(path.split('\\').pop()!.toLowerCase().includes(words) ? [{ path, name: null }] : []),
+    ...(options.keys && matches(path.split('\\').pop()!) ? [{ path, name: null }] : []),
     ...valuesOf(path)
-      .filter((value) => value.name.toLowerCase().includes(words) || String(value.data).toLowerCase().includes(words))
+      .filter((value) => (options.values && matches(value.name)) || (options.data && matches(String(value.data))))
       .map(({ name }) => ({ path, name })),
     ...childKeys(path).flatMap(visit),
   ];

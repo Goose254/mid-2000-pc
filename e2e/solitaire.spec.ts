@@ -27,10 +27,10 @@ test('tirer, déplacer, annuler et changer les options du Solitaire', async ({ x
   await page.keyboard.press('Control+z');
   await expect(waste).toHaveCount(0);
 
-  await xp.menu(game, 'Jeu', 'Options...');
+  await xp.menu(game, 'Partie', 'Options...');
   const options = xp.dialog('Options');
-  await options.getByText('Las Vegas').click();
-  await options.getByText('Une carte').click();
+  await options.getByText('Vegas').click();
+  await options.getByText('Tirer une carte').click();
   await options.getByRole('button', { name: 'OK' }).click();
   await expect(status).toContainText(/-52/);
   await game.locator('[data-pile="stock"]').last().click();

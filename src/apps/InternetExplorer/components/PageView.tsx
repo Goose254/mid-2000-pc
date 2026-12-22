@@ -22,17 +22,19 @@ interface PageViewProps {
   onNavigate: (url: string) => void;
   /** Adresse du lien survolé, pour la barre d'état. */
   onHover: (url: string | null) => void;
+  /** Clic droit, sur un lien ou ailleurs. */
+  onMenu: (menu: { x: number; y: number; link: string | null }) => void;
 }
 
 /**
  * Page affichée dans un arbre d'ombre : ses styles ne débordent pas sur le
  * Bureau, et les événements de souris continuent d'atteindre les fenêtres.
  */
-export const PageView: React.FC<PageViewProps> = ({ page, url, zoom, onNavigate, onHover }) => {
+export const PageView: React.FC<PageViewProps> = ({ page, url, zoom, onNavigate, onHover, onMenu }) => {
   const hostRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<HTMLDivElement>(null);
-  const handlersRef = useRef({ url, onNavigate, onHover });
-  handlersRef.current = { url, onNavigate, onHover };
+  const handlersRef = useRef({ url, onNavigate, onHover, onMenu });
+  handlersRef.current = { url, onNavigate, onHover, onMenu };
 
   const options = useWebOptions((state) => state.settings);
   const optionsRef = useRef<HTMLStyleElement | null>(null);
@@ -71,10 +73,19 @@ export const PageView: React.FC<PageViewProps> = ({ page, url, zoom, onNavigate,
       handlersRef.current.onNavigate(`${action}?${fields.toString()}`);
     };
     const handleHover = (event: Event) => handlersRef.current.onHover(linkOf(event));
+    const handleMenu = (event: Event) => {
+      // Un champ garde son propre menu.
+      if ((event.target as Element).closest?.('input, textarea')) return;
+      event.preventDefault();
+      const { clientX, clientY } = event as MouseEvent;
+      handlersRef.current.onMenu({ x: clientX, y: clientY, link: linkOf(event) });
+    };
+    root.addEventListener('contextmenu', handleMenu);
     root.addEventListener('click', handleClick);
     root.addEventListener('submit', handleSubmit);
     root.addEventListener('mouseover', handleHover);
     return () => {
+      root.removeEventListener('contextmenu', handleMenu);
       root.removeEventListener('click', handleClick);
       root.removeEventListener('submit', handleSubmit);
       root.removeEventListener('mouseover', handleHover);

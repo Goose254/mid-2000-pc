@@ -4,7 +4,7 @@ import styles from './PerformanceTab.module.scss';
 
 import { useTaskManagerStore } from '../../stores/taskManagerStore';
 import { formatNumber, formatMo } from '../../utils/processMetrics';
-import { GaugeCanvas, GraphCanvas } from './PerfCanvas';
+import { GaugeCanvas, GraphCanvas, KERNEL_COLOR } from './PerfCanvas';
 
 /** Ligne « libellé : valeur » d'un encadré de compteurs. */
 const CounterLine: React.FC<{ label: string; value: string }> = ({ label, value }) => (
@@ -22,6 +22,10 @@ export const TaskManagerPerformanceTab: React.FC = () => {
   const tick = useTaskManagerStore((state) => state.tickCount);
   const commitPeakKo = useTaskManagerStore((state) => state.commitPeakKo);
 
+  const kernelTimes = useTaskManagerStore((state) => state.options.kernelTimes);
+  // Le noyau prend à peu près le tiers du temps d'une machine au repos.
+  const kernel = (usage: number) => Math.round(usage * 0.35);
+
   const pfUsage = (metrics.commitTotalKo / metrics.commitLimitKo) * 100;
   const kernelTotalKo = metrics.kernelPagedKo + metrics.kernelNonPagedKo;
 
@@ -30,11 +34,17 @@ export const TaskManagerPerformanceTab: React.FC = () => {
       <div className={styles.graphRow}>
         <fieldset className={`${styles.box} ${styles.gaugeBox}`}>
           <legend>{t('performance.cpuUsage')}</legend>
-          <GaugeCanvas value={metrics.cpuUsage} label={t('units.percent', { value: metrics.cpuUsage })} className={styles.gaugeCanvas} />
+          <GaugeCanvas value={metrics.cpuUsage} kernel={kernelTimes ? kernel(metrics.cpuUsage) : 0} label={t('units.percent', { value: metrics.cpuUsage })} className={styles.gaugeCanvas} />
         </fieldset>
         <fieldset className={`${styles.box} ${styles.graphBox}`}>
           <legend>{t('performance.cpuHistory')}</legend>
-          <GraphCanvas history={cpuHistory} tick={tick} className={styles.graphCanvas} />
+          <GraphCanvas
+            traces={[
+              { history: cpuHistory, color: '#00ff00' },
+              ...(kernelTimes ? [{ history: cpuHistory.map(kernel), color: KERNEL_COLOR }] : []),
+            ]}
+            tick={tick}
+            className={styles.graphCanvas} />
         </fieldset>
       </div>
 
@@ -45,7 +55,7 @@ export const TaskManagerPerformanceTab: React.FC = () => {
         </fieldset>
         <fieldset className={`${styles.box} ${styles.graphBox}`}>
           <legend>{t('performance.pageFileHistory')}</legend>
-          <GraphCanvas history={pfHistory} tick={tick} className={styles.graphCanvas} />
+          <GraphCanvas traces={[{ history: pfHistory, color: '#ffff00' }]} tick={tick} className={styles.graphCanvas} />
         </fieldset>
       </div>
 

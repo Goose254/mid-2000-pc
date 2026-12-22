@@ -1,0 +1,112 @@
+{
+    "help": "Aide",
+    "back": "< &Précédent",
+    "next": "&Suivant >",
+    "cancel": "&Annuler",
+    "ok": "&OK",
+    "home": "&Démarrage",
+    "close": "&Fermer",
+    "main": {
+        "title": "Restauration du système",
+        "text": "La Restauration du système permet d'annuler les problèmes survenus sur votre ordinateur et restaurer ses paramètres et sa performance. Elle remet votre ordinateur à son état précédent (appelé point de restauration) sans provoquer la perte de vos documents sauvegardés, de vos messages, de l'historique et des listes favorites.\n\nToute modification effectuée par la Restauration du système est complètement réversible.\n\nVotre ordinateur crée automatiquement des points de restauration, mais vous pouvez également les créer vous-même à l'aide de la Restauration du système. Par exemple, avant toute modification importante de votre système : installation d'un nouveau programme, modification de votre Registre.",
+        "settings": "Paramètres de la restauration du système",
+        "choose": "Pour commencer, sélectionnez la tâche que vous voulez effectuer :",
+        "restore": "&Restaurer mon ordinateur à une heure antérieure",
+        "create": "Cré&er un point de restauration",
+        "undo": "Annuler ma &dernière restauration",
+        "instruction": "Pour continuer, sélectionnez une option et cliquez sur Suivant."
+    },
+    "pick": {
+        "title": "Sélectionnez un point de restauration",
+        "text": "Le calendrier suivant affiche en gras toutes les dates qui ont des points de restauration disponibles. La liste affiche les points de restauration qui sont disponibles à la date sélectionnée.\n\nDes types possibles de restauration sont : Des points de vérification système (restauration planifiée des points créés par votre ordinateur), des points de restauration manuelle (points de restauration créés par vous), et des points de restauration d'installation (points de restauration automatique créés quand certains programmes sont installés).",
+        "step1": "1. Sur ce calendrier, cliquez sur une date en gras.",
+        "step2": "2. Sur cette liste, cliquez sur un point de restauration.",
+        "previousMonth": "Affiche le mois précédent.",
+        "nextMonth": "Affiche le mois suivant.",
+        "previousDay": "Affiche le jour précédent.",
+        "nextDay": "Affiche le jour suivant.",
+        "calendar": "Calendrier",
+        "points": "Points de restauration",
+        "noneOnDay": "Aucun point de restauration n'a encore été sélectionné pour cette journée. Pour restaurer immédiatement, choisissez un autre jour et point de restauration et essayez à nouveau.",
+        "none": "Aucun point de restauration n'est actuellement disponible.",
+        "noneSelected": "Sélectionnez le point auquel restaurer votre ordinateur, puis cliquez sur Suivant.",
+        "tip": {
+            "manual": "Restaure votre ordinateur à cette heure",
+            "checkpoint": "Restaure votre ordinateur à cette heure",
+            "restore": "Restaure votre ordinateur dans l'état antérieur à l'exécution de cette restauration"
+        }
+    },
+    "kind": {
+        "checkpoint": "Point de vérification système",
+        "restore": "Opération de restauration"
+    },
+    "create": {
+        "title": "Créer un point de restauration",
+        "text": "Votre ordinateur crée automatiquement des points de restauration à des heures régulièrement planifiées ou avant l'installation de certains programmes. Cependant vous pouvez utiliser Restauration du système pour créer vos propres points de restauration à des heures autres que ceux planifiés par votre ordinateur.",
+        "text2": "Entrez une description du point de restauration dans la boîte de dialogue suivante. Choisissez une description facile à identifier au cas où vous ayez besoin de restaurer votre ordinateur plus tard.",
+        "description": "Description du point de restauration :",
+        "note": "La date et l'heure sont automatiquement ajoutées à votre point de restauration.",
+        "note2": "Ce point de restauration ne peut pas être modifié après sa création. Avant de continuer, vérifiez le nom que vous avez entré.",
+        "create": "&Créer"
+    },
+    "created": {
+        "title": "Point de restauration créé",
+        "new": "Nouveau point de restauration :",
+        "instruction": "Pour effectuer une autre tâche, cliquez sur Démarrage."
+    },
+    "confirm": {
+        "title": "Confirmez la sélection du point de restauration",
+        "titleUndo": "Confirmez l'annulation de la restauration",
+        "point": "Point de restauration sélectionné :",
+        "pointUndo": "La restauration du système va annuler la restauration suivante :",
+        "text": "Ce processus ne cause pas la perte de votre travail récent tels que des documents sauvegardés ou des courriers électroniques, et peut être complètement inversé.",
+        "warning": "Lors de la restauration, Restauration du système ferme Windows. Lorsque la restauration est terminée, Windows redémarre en utilisant les paramètres de date et d'heure indiqués ci-dessus.",
+        "important": "Important : avant de continuer, enregistrez vos modifications et fermez tous les programmes ouverts.",
+        "wait": "La restauration du système peut prendre un moment pour recueillir des informations concernant le point de restauration sélectionné avant de fermer votre ordinateur.",
+        "instruction": "Pour restaurer votre système à cette date et à cette heure, cliquez sur Suivant.",
+        "instructionUndo": "Pour annuler cette restauration, cliquez sur Suivant."
+    },
+    "progress": {
+        "title": "Restauration en cours",
+        "titleUndo": "Annulation de la dernière restauration",
+        "text": "La restauration de votre ordinateur peut prendre un moment. Votre ordinateur redémarrera automatiquement à la fin de la restauration.",
+        "textUndo": "L'annulation de votre dernière restauration peut prendre un moment. Votre ordinateur redémarrera automatiquement à la fin de l'opération.",
+        "point": "Point de restauration sélectionné :",
+        "pointUndo": "Annulation en cours de la restauration suivante :",
+        "warning": "Ne pas modifier, ouvrir ou supprimer des fichiers ou programmes avant la fin de la restauration."
+    },
+    "success": {
+        "title": "Restauration complète",
+        "titleUndo": "Annulation terminée",
+        "point": "Votre ordinateur a été restauré à :",
+        "pointUndo": "Restauration système a correctement annulé la restauration suivante :",
+        "otherwise": "Si cette restauration ne corrige pas le problème, vous pouvez :",
+        "otherwiseUndo": "Si cette annulation ne corrige pas votre problème, vous pouvez sélectionner un autre point de restauration.",
+        "another": "Choisissez un autre point de restauration",
+        "undo": "Annuler la restauration",
+        "renamed": "Certains dossiers ont été renommés pour préserver leurs fichiers. Pour afficher la liste des dossiers renommés, cliquez sur le lien suivant.",
+        "renamedLink": "Dossiers/fichiers renommés"
+    },
+    "renamed": {
+        "title": "Dossiers/fichiers renommés",
+        "before": "Ancien nom",
+        "after": "Nouveau nom",
+        "folder": "Emplacement"
+    },
+    "failed": {
+        "title": "Restauration incomplète",
+        "titleUndo": "Annulation incomplète",
+        "point": "Votre ordinateur ne peut pas être restauré à :",
+        "pointUndo": "Restauration du système n'a pas pu inverser la restauration suivante :",
+        "unchanged": "Aucun changement n'a été effectué sur votre ordinateur.",
+        "retry": "Pour choisir un autre point de restauration, redémarrez Restauration du système.",
+        "instruction": "Pour redémarrer Restauration du système, cliquez sur Démarrage."
+    },
+    "message": {
+        "title": "Restauration du système",
+        "quit": "Voulez-vous vraiment quitter Restauration du système ?",
+        "off": "La Restauration du système a été désactivée.\n\nVoulez-vous activer la Restauration du système maintenant ?",
+        "offSafeMode": "La Restauration du système a été désactivée et ne peut pas être activée en mode sans échec.\nPour activer la Restauration du système, redémarrez votre ordinateur en mode normal et exécutez la Restauration du système à nouveau.",
+        "full": "Espace disque insuffisant pour la restauration. Libérez de la place sur le lecteur et réessayez.\n\nCliquez sur OK pour quitter Restauration du système."
+    }
+}

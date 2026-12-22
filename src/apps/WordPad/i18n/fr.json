@@ -2,7 +2,7 @@
     "untitled": "Document",
     "unsaved": "Enregistrer les modifications dans {{name}} ?",
     "pasteBlocked": "Votre navigateur réserve le collage au clavier : utilisez Ctrl+V.",
-    "notFound": "WordPad a terminé la recherche dans le document.",
+    "notFound": "WordPad a terminé la recherche du document.",
     "status": "Pour obtenir de l'aide, appuyez sur F1",
     "filter": {
         "rtf": "Format RTF (Rich Text Format)",
@@ -20,7 +20,8 @@
             "preview": "Aperçu avant impression",
             "pageSetup": "Mise en page...",
             "send": "Envoyer...",
-            "exit": "Quitter"
+            "exit": "Quitter",
+            "recent": "Fichier récent"
         },
         "edit": {
             "label": "Edition",
@@ -33,15 +34,20 @@
             "clearKey": "Suppr",
             "selectAll": "Sélectionner tout",
             "find": "Rechercher...",
-            "findNext": "Suivant",
-            "replace": "Remplacer..."
+            "findNext": "Rechercher le suivant",
+            "replace": "Remplacer...",
+            "pasteSpecial": "Collage spécial...",
+            "links": "Liaisons...",
+            "objectProperties": "Propriétés de l'objet",
+            "objectKey": "Alt+Entrée"
         },
         "view": {
             "label": "Affichage",
             "toolbar": "Barre d'outils",
             "formatBar": "Barre de format",
             "ruler": "Règle",
-            "statusBar": "Barre d'état"
+            "statusBar": "Barre d'état",
+            "options": "Options..."
         },
         "insert": {
             "label": "Insertion",
@@ -51,7 +57,9 @@
         "format": {
             "label": "Format",
             "font": "Police...",
-            "bullets": "Style de puce"
+            "bullets": "Style de puce",
+            "paragraph": "Paragraphe...",
+            "tabs": "Tabulations..."
         },
         "help": {
             "topics": "Rubriques d'aide",
@@ -100,5 +108,50 @@
         "white": "Blanc"
     },
     "script": "Jeu de caractères",
-    "western": "Occidental"
+    "western": "Occidental",
+    "notMeasure": "N'est pas une mesure valide.",
+    "newDocument": {
+        "title": "Nouveau",
+        "kind": "Nouveau type de document :",
+        "rtf": "Document au format RTF",
+        "text": "Document texte",
+        "unicode": "Document texte Unicode"
+    },
+    "paragraph": {
+        "title": "Paragraphe",
+        "indent": "Retrait",
+        "left": "À gauche :",
+        "right": "À droite :",
+        "first": "De 1re ligne :",
+        "align": "Alignement :",
+        "leftAlign": "Gauche",
+        "centerAlign": "Centré",
+        "rightAlign": "Droite"
+    },
+    "tabs": {
+        "title": "Tabulations",
+        "position": "Position d'arrêt du tabulateur",
+        "define": "Définir",
+        "clear": "Effacer",
+        "clearAll": "Effacer tout"
+    },
+    "options": {
+        "title": "Options",
+        "units": "Unités de mesure",
+        "inches": "Pouces",
+        "centimeters": "Centimètres",
+        "points": "Points",
+        "picas": "Picas",
+        "selectsWords": "Sélection automatique des mots",
+        "text": "Texte",
+        "rtf": "Format RTF",
+        "word": "Word",
+        "write": "Write",
+        "embedded": "Incorporé",
+        "wrap": "Retour automatique à la ligne",
+        "wrap_none": "Pas de retour à la ligne",
+        "wrap_window": "Retour à la ligne sur fenêtre",
+        "wrap_ruler": "Retour à la ligne sur la règle",
+        "bars": "Barres d'outils"
+    }
 }

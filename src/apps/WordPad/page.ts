@@ -1,5 +1,5 @@
 /** Entre le document et la page modifiable du navigateur. */
-import { Alignment, appendText, DEFAULT_STYLE, Paragraph, TextRun, TextStyle } from './richText';
+import { Alignment, appendText, DEFAULT_STYLE, Indent, layoutOf, NO_INDENT, Paragraph, TextRun, TextStyle } from './richText';
 
 const POINTS_PER_PIXEL = 72 / 96;
 
@@ -22,13 +22,33 @@ const runElement = ({ text, font, size, color, bold, italic, underline }: TextRu
   return wrapper;
 };
 
+/** Pose retraits et taquets sur un bloc. Le navigateur ne connaît qu'un pas de tabulation : celui du premier taquet. */
+export const setLayout = (block: HTMLElement, indent: Indent, tabs: number[]): void => {
+  const points = (value: number) => (value ? `${value}pt` : '');
+  block.style.paddingLeft = points(indent.left);
+  block.style.paddingRight = points(indent.right);
+  block.style.textIndent = points(indent.first);
+  block.style.tabSize = points(tabs[0] ?? 0);
+  if (tabs.length > 0) block.dataset.tabs = tabs.join(' ');
+  else delete block.dataset.tabs;
+};
+
+export const layoutOfBlock = (block: HTMLElement): { indent: Indent; tabs: number[] } => {
+  const points = (value: string) => (value.endsWith('pt') ? parseFloat(value) : 0);
+  return {
+    indent: { left: points(block.style.paddingLeft), right: points(block.style.paddingRight), first: points(block.style.textIndent) },
+    tabs: block.dataset.tabs?.split(' ').map(Number) ?? [],
+  };
+};
+
 /** Construit la page : un `<p>` par paragraphe, une liste par suite de puces. */
 export const showDocument = (root: HTMLElement, paragraphs: Paragraph[]): void => {
   root.replaceChildren();
   let list: HTMLElement | null = null;
-  paragraphs.forEach(({ align, bullet, runs }) => {
+  paragraphs.forEach(({ align, bullet, indent = NO_INDENT, tabs = [], runs }) => {
     const block = document.createElement(bullet ? 'li' : 'p');
     if (align !== 'left') block.style.textAlign = align;
+    setLayout(block, indent, tabs);
     block.append(...runs.map(runElement));
     if (runs.length === 0) block.append(document.createElement('br'));
     if (!bullet) {
@@ -70,7 +90,7 @@ const alignmentOf = (element: Element): Alignment => {
   return textAlign === 'center' || textAlign === 'right' ? textAlign : 'left';
 };
 
-const BLOCKS = 'p, div, li, h1, h2, h3, h4, h5, h6, blockquote, pre, tr';
+export const BLOCKS = 'p, div, li, h1, h2, h3, h4, h5, h6, blockquote, pre, tr';
 
 /** Relit la page, même enrichie par un collage. */
 export const readDocument = (root: HTMLElement): Paragraph[] => {
@@ -81,7 +101,11 @@ export const readDocument = (root: HTMLElement): Paragraph[] => {
     const block = (node instanceof Element && node.matches(BLOCKS) ? node : node.parentElement?.closest(BLOCKS)) ?? root;
     const owner = root.contains(block) ? block : root;
     if (current?.block !== owner) {
-      current = { block: owner, paragraph: { align: alignmentOf(owner), bullet: owner.closest('li') !== null, runs: [] } };
+      const { indent, tabs } = layoutOfBlock(owner as HTMLElement);
+      current = {
+        block: owner,
+        paragraph: { align: alignmentOf(owner), bullet: owner.closest('li') !== null, ...layoutOf(indent, tabs), runs: [] },
+      };
       paragraphs.push(current.paragraph);
     }
     return current.paragraph;

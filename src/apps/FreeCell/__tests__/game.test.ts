@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cardsLeft, dealNumber, FreeCellGame, isStuck, isWon, movable, move, runLength, sendHome } from '../game';
+import { cardsLeft, dealNumber, FreeCellGame, isStuck, isWon, movable, move, runLength, sendHome, shortage } from '../game';
 
 const SUITS = 'TCHP';
 /** « 7H » : sept de cœur (T trèfle, C carreau, H cœur, P pique). */
@@ -27,6 +27,8 @@ describe('FreeCell', () => {
     expect(movable(full, column(0), column(1))).toBe(3);
     const noCells = { ...full, cells: ['1T', '1C', '1H', '1P'].map(card) };
     expect(movable(noCells, column(0), column(1))).toBe(0);
+    expect(shortage(noCells, column(0), column(1))).toEqual({ needed: 3, most: 1 });
+    expect(shortage(full, column(0), column(2))).toBeNull();
     const moved = move(full, column(0), column(1))!;
     expect(moved.columns[1]).toHaveLength(4);
     expect(moved.columns[0]).toHaveLength(0);

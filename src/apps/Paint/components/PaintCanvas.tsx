@@ -19,7 +19,7 @@ import {
   spray,
 } from '../shapes';
 import type { Tool, ToolSettings } from '../tools';
-import { rasterizeText } from '../textTool';
+import { lineHeight, pixelSize, rasterizeText, TextFont } from '../textTool';
 
 interface PaintCanvasProps {
   document: PaintDocument;
@@ -28,11 +28,16 @@ interface PaintCanvasProps {
   foreground: string;
   background: string;
   zoom: number;
+  textFont: TextFont;
+  /** Une zone de texte est ouverte : la barre des polices suit. */
+  onTextBox: (isOpen: boolean) => void;
   showGrid: boolean;
   onPickColor: (color: string, isBackground: boolean) => void;
   /** Loupe : point visé et sens. */
   onMagnify: () => void;
   onPointer: (point: Point | null, size: { width: number; height: number } | null) => void;
+  /** Clic droit dans la sélection. */
+  onSelectionMenu: (position: { x: number; y: number }) => void;
 }
 
 /** Geste en cours, du bouton enfoncé au bouton relâché. */
@@ -72,10 +77,13 @@ export const PaintCanvas: React.FC<PaintCanvasProps> = ({
   foreground,
   background,
   zoom,
+  textFont,
+  onTextBox,
   showGrid,
   onPickColor,
   onMagnify,
   onPointer,
+  onSelectionMenu,
 }) => {
   const { t } = useTranslation('Paint');
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -100,9 +108,14 @@ export const PaintCanvas: React.FC<PaintCanvasProps> = ({
     if (!textBox) return;
     setTextBox(null);
     if (textBox.text.trim() === '') return;
-    const pixels = rasterizeText(textBox.text, textBox.width, textBox.height, foreground, doc.isTransparent ? null : background);
+    const pixels = rasterizeText(textBox.text, textBox.width, textBox.height, foreground, doc.isTransparent ? null : background, textFont);
     doc.draw((bitmap) => pasteBitmap(bitmap, pixels, textBox));
   };
+
+  const hasTextBox = textBox !== null;
+  const onTextBoxRef = useRef(onTextBox);
+  onTextBoxRef.current = onTextBox;
+  useEffect(() => onTextBoxRef.current(hasTextBox), [hasTextBox]);
 
   // Changer d'outil termine ce qui était commencé.
   const finishRef = useRef(() => {});
@@ -204,6 +217,10 @@ export const PaintCanvas: React.FC<PaintCanvasProps> = ({
     }
     const isRight = event.button === 2;
     const start = pointAt(event);
+    if (isRight && (tool === 'select' || tool === 'freeSelect') && doc.isInSelection(start)) {
+      onSelectionMenu({ x: event.clientX, y: event.clientY });
+      return;
+    }
     const gesture: Gesture = { start, last: start, path: [start], isRight, grab: null };
     if (textBox) {
       commitText();
@@ -343,7 +360,7 @@ export const PaintCanvas: React.FC<PaintCanvasProps> = ({
       case 'text': {
         doc.preview = null;
         const rect = hasMoved ? boundsOf([start, last]) : { ...start, width: 0, height: 0 };
-        setTextBox({ x: rect.x, y: rect.y, width: Math.max(120, rect.width), height: Math.max(24, rect.height), text: '' });
+        setTextBox({ x: rect.x, y: rect.y, width: Math.max(120, rect.width), height: Math.max(lineHeight(textFont) + 4, rect.height), text: '' });
         doc.refresh();
         break;
       }
@@ -443,7 +460,12 @@ export const PaintCanvas: React.FC<PaintCanvasProps> = ({
             top: scaled(textBox.y),
             width: scaled(textBox.width),
             height: scaled(textBox.height),
-            fontSize: scaled(16),
+            fontFamily: `'${textFont.family}', sans-serif`,
+            fontSize: scaled(pixelSize(textFont)),
+            lineHeight: `${scaled(lineHeight(textFont))}px`,
+            fontWeight: textFont.bold ? 'bold' : 'normal',
+            fontStyle: textFont.italic ? 'italic' : 'normal',
+            textDecoration: textFont.underline ? 'underline' : 'none',
             color: foreground,
             background: doc.isTransparent ? 'transparent' : background,
           }}

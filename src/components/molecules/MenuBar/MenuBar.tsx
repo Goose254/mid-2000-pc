@@ -21,7 +21,10 @@ export interface MenuEntry {
 export interface MenuDefinition {
   label: string;
   /** `null` trace un séparateur. */
-  items: (MenuEntry | null)[];
+  items?: (MenuEntry | null)[];
+  /** Commande posée dans la barre même, sans menu. */
+  onClick?: () => void;
+  disabled?: boolean;
 }
 
 const Entries: React.FC<{ items: (MenuEntry | null)[] }> = ({ items }) => (
@@ -40,9 +43,9 @@ const Entries: React.FC<{ items: (MenuEntry | null)[] }> = ({ items }) => (
 
 /** Barre de menus décrite par des données : un tableau par menu, `null` pour un séparateur. */
 export const MenuBar: React.FC<{ menus: MenuDefinition[]; lastToolbar?: boolean; isBand?: boolean }> = ({ menus, lastToolbar = true, isBand }) => {
-  const buttons = menus.map(({ label, items }) => (
-    <WindowToolbarMenuButton key={label} label={label}>
-      <Entries items={items} />
+  const buttons = menus.map(({ label, items, onClick, disabled }) => (
+    <WindowToolbarMenuButton key={label} label={label} onCommand={onClick} disabled={disabled}>
+      {items && <Entries items={items} />}
     </WindowToolbarMenuButton>
   ));
   if (isBand) return <MenuBand hasGrip>{buttons}</MenuBand>;

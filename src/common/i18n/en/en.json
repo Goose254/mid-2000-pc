@@ -1,5 +1,10 @@
 {
     "helpMenu": "Help",
+    "helpItems": {
+        "contents": "Contents",
+        "search": "Search for Help on...",
+        "using": "How to Use Help"
+    },
     "addressBar": {
         "go": "Go"
     },
@@ -295,7 +300,18 @@
         "services": "Services",
         "systemConfiguration": "System Configuration Utility",
         "movieMaker": "Windows Movie Maker",
-        "moviePlayer": "Windows Media Player 6.4"
+        "moviePlayer": "Windows Media Player 6.4",
+        "internetSpades": "Internet Spades",
+        "internetBackgammon": "Internet Backgammon",
+        "systemRestore": "System Restore",
+        "scheduledTasks": "Scheduled Tasks",
+        "performance": "Performance",
+        "dxdiag": "DirectX Diagnostic Tool",
+        "magnifier": "Magnifier",
+        "remoteDesktop": "Remote Desktop Connection",
+        "phoneDialer": "Phone Dialer",
+        "clipBook": "ClipBook Viewer",
+        "heavyWeather": "Heavy Weather"
     },
     "places": {
         "myComputer": "My Computer",
@@ -447,7 +463,11 @@
             "connected": "Local Area Connection\nSpeed: 100.0 Mbps\nStatus: Connected",
             "unplugged": "Local Area Connection\nA network cable is unplugged.",
             "disabled": "Local Area Connection\nDisabled"
-        }
+        },
+        "printing_one": "{{count}} document pending for {{owner}}",
+        "printing_other": "{{count}} documents pending for {{owner}}",
+        "openPrinters": "Open All Active Printers and Faxes",
+        "printersFolder": "Open the Printers and Faxes Folder"
     },
     "balloon": {
         "tour": {
@@ -536,5 +556,70 @@
         "script": "Script:",
         "western": "Western",
         "openType": "This is an OpenType font. This same font will be used on both your printer and your screen."
+    },
+    "printing": {
+        "title": "Print",
+        "general": "General",
+        "select": "Select Printer",
+        "add": "Add Printer",
+        "status": "Status:",
+        "location": "Location:",
+        "comment": "Comment:",
+        "toFile": "Print to file",
+        "preferences": "Preferences",
+        "find": "Find Printer...",
+        "range": "Page Range",
+        "all": "All",
+        "selection": "Selection",
+        "current": "Current Page",
+        "some": "Pages:",
+        "rangeNote": "Enter either a single page number or a single page range. For example, 5-12",
+        "copies": "Copies",
+        "copyCount": "Number of copies:",
+        "collate": "Collate",
+        "confirm": "Print",
+        "ready": "Ready",
+        "paused": "Paused",
+        "waiting_one": "Ready; document waiting: {{count}}",
+        "waiting_other": "Ready; documents waiting: {{count}}",
+        "badRange": "The page range syntax is invalid.\nEnter page numbers and/or page ranges separated by commas. For example, 1,3,5-12.",
+        "noPrinter": "Before you can perform printer-related tasks such as page setup or printing a document, you need to install a printer. Do you want to install a printer now?",
+        "noSpooler": "The document could not be printed: the Print Spooler service is not running.",
+        "setup": "Page Setup",
+        "paper": "Paper",
+        "size": "Size:",
+        "source": "Source:",
+        "auto": "Automatically Select",
+        "orientation": "Orientation",
+        "portrait": "Portrait",
+        "landscape": "Landscape",
+        "margins": "Margins (mm)",
+        "left": "Left:",
+        "right": "Right:",
+        "top": "Top:",
+        "bottom": "Bottom:",
+        "header": "Header:",
+        "footer": "Footer:",
+        "sample": "Preview",
+        "printer": "Printer...",
+        "badMargins": "The margins do not fit this paper size. Enter different values.",
+        "papers": {
+            "a4": "A4",
+            "a5": "A5",
+            "a3": "A3",
+            "letter": "Letter",
+            "legal": "Legal"
+        },
+        "preview": "Print Preview",
+        "print": "Print...",
+        "next": "Next Page",
+        "previous": "Prev Page",
+        "onePage": "One Page",
+        "twoPages": "Two Page",
+        "zoomIn": "Zoom In",
+        "zoomOut": "Zoom Out",
+        "close": "Close",
+        "page": "Page {{page}}",
+        "pages": "Pages {{from}}-{{to}}"
     }
 }

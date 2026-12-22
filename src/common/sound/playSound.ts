@@ -98,7 +98,15 @@ const playBuffer = async (source: string): Promise<void> => {
   node.buffer = buffer;
   master.gain.value = masterVolume();
   panner.pan.value = masterBalance();
-  node.connect(master).connect(panner).connect(audio.destination);
+  // Graves et aigus de « Contrôles avancés », à 12 dB au plus.
+  const [bass, treble] = (['bass', 'treble'] as const).map((band) => {
+    const filter = audio.createBiquadFilter();
+    filter.type = band === 'bass' ? 'lowshelf' : 'highshelf';
+    filter.frequency.value = band === 'bass' ? 250 : 3000;
+    filter.gain.value = useSoundStore.getState().settings.tone[band] * 12;
+    return filter;
+  });
+  node.connect(bass).connect(treble).connect(master).connect(panner).connect(audio.destination);
   node.onended = () => panner.disconnect();
   node.start();
 };

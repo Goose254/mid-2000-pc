@@ -1,4 +1,5 @@
 .browser {
+  position: relative;
   outline: none;
   display: flex;
   flex-direction: column;
@@ -284,4 +285,34 @@
 
 .zone {
   flex: 0 0 152px;
+}
+
+.properties {
+  padding: 12px;
+
+  header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--face-shadow);
+
+    img {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 14px 8px;
+    margin: 14px 0 0;
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    user-select: text;
+  }
 }

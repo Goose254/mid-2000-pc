@@ -1,5 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { RenameInput } from '@/components/atoms/RenameInput/RenameInput';
 import styles from './tools.module.scss';
 
 interface TreeProps {
@@ -12,6 +13,11 @@ interface TreeProps {
   selected: string;
   onToggle: (id: string) => void;
   onSelect: (id: string) => void;
+  /** Élément dont on tape le nouveau nom. */
+  renaming?: string | null;
+  onRename?: (id: string, name: string) => void;
+  onCancelRename?: () => void;
+  onNodeMenu?: (event: React.MouseEvent, id: string) => void;
 }
 
 const TreeNodes: React.FC<TreeProps> = ({ nodes, ...tree }) => {
@@ -35,9 +41,18 @@ const TreeNodes: React.FC<TreeProps> = ({ nodes, ...tree }) => {
                 {isOpen ? '−' : '+'}
               </button>
               <img src={tree.iconOf(id, id === tree.selected)} alt="" />
-              <span data-selected={id === tree.selected} onMouseDown={() => tree.onSelect(id)} onDoubleClick={() => tree.onToggle(id)}>
-                {tree.labelOf(id)}
-              </span>
+              {id === tree.renaming ? (
+                <RenameInput itemKey={id} name={String(tree.labelOf(id))} onCommit={tree.onRename!} onCancel={tree.onCancelRename!} />
+              ) : (
+                <span
+                  data-selected={id === tree.selected}
+                  onMouseDown={() => tree.onSelect(id)}
+                  onDoubleClick={() => tree.onToggle(id)}
+                  onContextMenu={(event) => tree.onNodeMenu?.(event, id)}
+                >
+                  {tree.labelOf(id)}
+                </span>
+              )}
             </div>
             {isOpen && (
               <ul role="group">

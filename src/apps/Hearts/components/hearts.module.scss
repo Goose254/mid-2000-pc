@@ -76,6 +76,20 @@
   }
 }
 
+// Classement de fin de partie.
+.ranking {
+  margin-top: 8px;
+
+  div {
+    display: flex;
+    gap: 12px;
+  }
+
+  span {
+    width: 110px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card {
     transition: none;

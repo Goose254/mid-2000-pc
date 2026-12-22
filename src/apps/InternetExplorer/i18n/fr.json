@@ -21,7 +21,26 @@
         "favorites": "Favoris",
         "tools": "Outils",
         "options": "Options Internet...",
-        "about": "À propos de Internet Explorer"
+        "about": "À propos de Internet Explorer",
+        "pageSetup": "Mise en page...",
+        "preview": "Aperçu avant impression...",
+        "send": "Envoyer",
+        "sendPage": "Page par courrier électronique...",
+        "sendLink": "Lien par courrier électronique...",
+        "sendShortcut": "Raccourci vers le Bureau",
+        "properties": "Propriétés",
+        "cut": "Couper",
+        "find": "Rechercher dans cette page...",
+        "goTo": "Atteindre",
+        "altLeft": "Alt+Flèche gauche",
+        "altRight": "Alt+Flèche droite",
+        "altHome": "Alt+Origine",
+        "homePage": "Page de démarrage",
+        "mailAndNews": "Courrier et News",
+        "sendLinkTo": "Envoyer un lien...",
+        "sendPageTo": "Envoyer la page...",
+        "synchronize": "Synchroniser...",
+        "contents": "Sommaire et index"
     },
     "textSize": {
         "largest": "La plus grande",
@@ -242,5 +261,28 @@
     },
     "downloadRefused": "Vos paramètres de sécurité actuels ne permettent pas le téléchargement de ce fichier.",
     "securityAlert": "Alerte de sécurité",
-    "links": "Liens"
+    "links": "Liens",
+    "context": {
+        "open": "Ouvrir",
+        "openNew": "Ouvrir dans une nouvelle fenêtre",
+        "copyLink": "Copier le raccourci",
+        "shortcut": "Créer un raccourci",
+        "source": "Afficher la source"
+    },
+    "findDone": "La recherche dans le document est terminée.",
+    "properties": {
+        "title": "Propriétés",
+        "general": "Général",
+        "protocol": "Protocole :",
+        "type": "Type :",
+        "connection": "Connexion :",
+        "address": "Adresse (URL) :",
+        "size": "Taille :",
+        "file": "Protocole de fichier",
+        "unknown": "Protocole inconnu",
+        "html": "Document HTML",
+        "notEncrypted": "Non chiffrée",
+        "bytes_one": "{{formatted}} octet",
+        "bytes_other": "{{formatted}} octets"
+    }
 }

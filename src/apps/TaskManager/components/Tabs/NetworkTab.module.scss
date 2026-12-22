@@ -33,6 +33,7 @@
     background: #000;
     width: 100%;
     flex: 1 1 auto;
+    min-width: 0;
     min-height: 160px;
     // Bezel enfoncé (sunken) comme les graphes de l'onglet Performances.
     border: 2px solid;
@@ -50,4 +51,19 @@
     flex: 0 0 auto;
     height: 84px;
     min-width: 0;
+}
+
+.graph {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.scale {
+    display: flex;
+    flex: 0 0 34px;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-right: 4px;
+    text-align: right;
 }

@@ -7,7 +7,8 @@
         "standard": "Standard",
         "scientific": "Scientific",
         "grouping": "Digit grouping",
-        "about": "About Calculator"
+        "about": "About Calculator",
+        "topics": "Help Topics"
     },
     "display": "Display",
     "backspace": "Backspace",
@@ -20,5 +21,14 @@
         "divideByZero": "Cannot divide by zero.",
         "invalidInput": "Invalid input for function.",
         "overflow": "Overflow."
+    },
+    "radix": {
+        "16": "Hex",
+        "10": "Decimal",
+        "8": "Octal",
+        "2": "Binary"
+    },
+    "word": {
+        "8": "Byte"
     }
 }

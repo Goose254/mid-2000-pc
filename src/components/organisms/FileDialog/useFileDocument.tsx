@@ -4,8 +4,14 @@ import { useTranslation } from 'react-i18next';
 import { getBaseName, getParentPath } from '@/common/fs';
 import { fsErrorMessage } from '@/common/fs/operations';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { createSettingsStore } from '@/common/stores/settingsStore';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { FileDialog, FileFilter } from './FileDialog';
+
+/** « Fichier récent » : les quatre derniers documents de chaque programme. */
+const useRecentFiles = createSettingsStore<Record<string, string[]>>('mid-2000-pc-recent-files-v1', {});
+const NO_FILES: string[] = [];
+const MAX_RECENT = 4;
 
 /** Arguments de lancement d'une application qui ouvre un fichier. */
 export interface DocumentLaunchArgs {
@@ -53,6 +59,9 @@ export interface FileDocument {
   openDocument: () => void;
   save: (then?: AfterSave) => void;
   saveAs: () => void;
+  /** Derniers fichiers ouverts ou enregistrés par ce programme. */
+  recent: string[];
+  openRecent: (path: string) => void;
   showMessage: (text: string, icon?: 'error' | 'info') => void;
   /** Boîtes de dialogue, à rendre dans la fenêtre. */
   dialogs: React.ReactNode;
@@ -82,6 +91,7 @@ export const useFileDocument = ({
   const [path, setPath] = useState(initialPath);
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
   const [message, setMessage] = useState<{ text: string; icon: 'error' | 'info' } | null>(null);
+  const recent = useRecentFiles((state) => state.settings[program] ?? NO_FILES);
   const name = path === null ? untitled : getBaseName(path);
 
   useEffect(() => {
@@ -103,6 +113,13 @@ export const useFileDocument = ({
     window.addEventListener('beforeunload', warn);
     return () => window.removeEventListener('beforeunload', warn);
   }, [isModified]);
+
+  useEffect(() => {
+    if (path === null) return;
+    const { settings, change } = useRecentFiles.getState();
+    const files = settings[program] ?? NO_FILES;
+    if (files[0] !== path) change({ [program]: [path, ...files.filter((file) => file !== path)].slice(0, MAX_RECENT) });
+  }, [path, program]);
 
   const closeDialog = () => setDialog(null);
   const showMessage = (text: string, icon: 'error' | 'info' = 'info') => setMessage({ text, icon });
@@ -198,6 +215,8 @@ export const useFileDocument = ({
     openDocument: () => afterSaving(() => setDialog({ kind: 'open' })),
     save,
     saveAs: () => setDialog({ kind: 'saveAs' }),
+    recent,
+    openRecent: (target) => afterSaving(() => void show(target)),
     showMessage,
     dialogs,
   };

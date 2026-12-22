@@ -4,6 +4,7 @@ import App from './App.tsx';
 import { I18nextProvider } from 'react-i18next';
 import i18n from './i18n';
 import './index.css';
+import { watchClipboard } from './apps/ClipBook/clipboard';
 import { installPixelText } from './common/pixelText/pixelText';
 import { installScrollbars } from './common/scrollbars/scrollbars';
 
@@ -11,6 +12,7 @@ const root = document.getElementById('root')!;
 
 installScrollbars(root);
 installPixelText();
+watchClipboard();
 createRoot(root).render(
   <StrictMode>
     <I18nextProvider i18n={i18n}>

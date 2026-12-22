@@ -4,7 +4,8 @@ import styles from './solitaire.module.scss';
 
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { Radio } from '@/components/atoms/Radio/Radio';
-import { FormDialog } from '@/components/organisms/Dialog/FormDialog';
+import { At, PageGroup } from '@/components/organisms/DialogPage/DialogPage';
+import { PageDialog } from '@/components/organisms/DialogPage/PageDialog';
 import { BACK_COUNT, backUrl } from '../cardArt';
 import type { SolitaireSettings } from '../settings';
 
@@ -24,26 +25,27 @@ export const OptionsDialog: React.FC<SettingsDialogProps> = ({ windowId, setting
     <Checkbox label={t(key)} checked={draft[key]} disabled={disabled} onChange={(event) => change({ [key]: event.target.checked })} />
   );
   return (
-    <FormDialog windowId={windowId} title={t('title')} onSubmit={() => onSubmit(draft)} onClose={onClose}>
-      <div className={styles.optionGroups}>
-        <fieldset>
-          <legend>{t('draw')}</legend>
-          {([1, 3] as const).map((count) => (
-            <Radio key={count} name="draw" label={t(`draw${count}`)} checked={draft.drawCount === count} onChange={() => change({ drawCount: count })} />
-          ))}
-        </fieldset>
-        <fieldset>
-          <legend>{t('scoring')}</legend>
-          {(['standard', 'vegas', 'none'] as const).map((scoring) => (
-            <Radio key={scoring} name="scoring" label={t(scoring)} checked={draft.scoring === scoring} onChange={() => change({ scoring })} />
-          ))}
-        </fieldset>
-      </div>
-      {checkbox('isTimed')}
-      {checkbox('showStatusBar')}
-      {checkbox('outlineDragging')}
-      {checkbox('keepScore', draft.scoring !== 'vegas')}
-    </FormDialog>
+    <PageDialog windowId={windowId} title={t('title')} size={[276, 166]} ok={[67, 136]} cancel={[149, 136]} onSubmit={() => onSubmit(draft)} onClose={onClose}>
+      <PageGroup box={[6, 6, 122, 58]} label={t('draw')}>
+        {([1, 3] as const).map((count, index) => (
+          <At key={count} box={[12, 21 + index * 20, 112, 16]}>
+            <Radio name="draw" label={t(`draw${count}`)} checked={draft.drawCount === count} onChange={() => change({ drawCount: count })} />
+          </At>
+        ))}
+      </PageGroup>
+      <PageGroup box={[184, 6, 82, 78]} label={t('scoring')}>
+        {(['standard', 'vegas', 'none'] as const).map((scoring, index) => (
+          <At key={scoring} box={[190, 23 + index * 19, 72, 16]}>
+            <Radio name="scoring" label={t(scoring)} checked={draft.scoring === scoring} onChange={() => change({ scoring })} />
+          </At>
+        ))}
+      </PageGroup>
+      <At box={[12, 72, 160, 16]}>{checkbox('isTimed')}</At>
+      <At box={[12, 91, 160, 16]}>{checkbox('showStatusBar')}</At>
+      <At box={[12, 110, 171, 16]}>{checkbox('outlineDragging')}</At>
+      <At box={[190, 91, 80, 16]}>{checkbox('keepScore', draft.scoring !== 'vegas')}</At>
+      <At box={[207, 110, 60, 13]} className={draft.scoring === 'vegas' ? '' : styles.off}>{t('keepScoreMore')}</At>
+    </PageDialog>
   );
 };
 
@@ -52,11 +54,10 @@ export const DeckDialog: React.FC<SettingsDialogProps> = ({ windowId, settings, 
   const { t } = useTranslation('Solitaire');
   const [back, setBack] = useState(settings.back);
   return (
-    <FormDialog windowId={windowId} title={t('deck.title')} onSubmit={() => onSubmit({ ...settings, back })} onClose={onClose}>
-      <div className={styles.backs}>
-        {Array.from({ length: BACK_COUNT }, (_, index) => (
+    <PageDialog windowId={windowId} title={t('deck.title')} size={[267, 182]} ok={[59, 153]} cancel={[141, 153]} onSubmit={() => onSubmit({ ...settings, back })} onClose={onClose}>
+      {Array.from({ length: BACK_COUNT }, (_, index) => (
+        <At key={index} box={[12 + (index % 6) * 42, 6 + Math.floor(index / 6) * 72, 39, 68]} className={styles.back}>
           <button
-            key={index}
             type="button"
             aria-label={t('deck.back', { number: index + 1 })}
             aria-pressed={back === index}
@@ -68,8 +69,8 @@ export const DeckDialog: React.FC<SettingsDialogProps> = ({ windowId, settings, 
           >
             <img src={backUrl(index)} alt="" draggable={false} />
           </button>
-        ))}
-      </div>
-    </FormDialog>
+        </At>
+      ))}
+    </PageDialog>
   );
 };

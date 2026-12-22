@@ -23,7 +23,7 @@ interface ProcessesTabProps {
 
 const PRIORITIES: Priority[] = ['realtime', 'high', 'aboveNormal', 'normal', 'belowNormal', 'low'];
 
-type NumericField = 'displayPid' | Exclude<ProcessColumn, 'pid' | 'userName' | 'sessionId'>;
+type NumericField = 'displayPid' | Exclude<ProcessColumn, 'pid' | 'userName' | 'sessionId' | 'priority'>;
 
 /** Colonnes de nombres : champ affiché, mise en forme et largeur. */
 const NUMERIC_COLUMNS: Partial<
@@ -39,6 +39,17 @@ const NUMERIC_COLUMNS: Partial<
   virtualMemoryKo: { field: 'virtualMemoryKo', format: formatKo, size: 90 },
   handles: { field: 'handles', format: formatNumber, size: 60 },
   threads: { field: 'threads', format: formatNumber, size: 60 },
+  pageFaultsDelta: { field: 'pageFaultsDelta', format: formatNumber, size: 75 },
+  pagedPoolKo: { field: 'pagedPoolKo', format: formatKo, size: 95 },
+  nonPagedPoolKo: { field: 'nonPagedPoolKo', format: formatKo, size: 80 },
+  userObjects: { field: 'userObjects', format: formatNumber, size: 80 },
+  gdiObjects: { field: 'gdiObjects', format: formatNumber, size: 70 },
+  ioReads: { field: 'ioReads', format: formatNumber, size: 80 },
+  ioReadBytes: { field: 'ioReadBytes', format: formatNumber, size: 125 },
+  ioWrites: { field: 'ioWrites', format: formatNumber, size: 85 },
+  ioWriteBytes: { field: 'ioWriteBytes', format: formatNumber, size: 125 },
+  ioOther: { field: 'ioOther', format: formatNumber, size: 75 },
+  ioOtherBytes: { field: 'ioOtherBytes', format: formatNumber, size: 125 },
 };
 
 const columnHelper = createColumnHelper<ProcessMetric>();
@@ -55,8 +66,8 @@ export const TaskManagerProcessesTab: React.FC<ProcessesTabProps> = ({ taskManag
 
   const [selectedPid, setSelectedPid] = useState<string | null>(null);
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number; pid: string } | null>(null);
-  const [message, setMessage] = useState<{ kind: 'warning' | 'denied'; target: ProcessMetric } | null>(null);
-  const [affinityProcess, setAffinityProcess] = useState<string | null>(null);
+  const [message, setMessage] = useState<{ kind: 'warning' | 'denied' | 'priority'; target: ProcessMetric; priority?: Priority } | null>(null);
+  const [isAffinityOpen, setIsAffinityOpen] = useState(false);
 
   const selected = processes.find((process) => process.pid === selectedPid);
   const contextProcess = processes.find((process) => process.pid === contextMenu?.pid);
@@ -79,6 +90,13 @@ export const TaskManagerProcessesTab: React.FC<ProcessesTabProps> = ({ taskManag
             size: numeric.size,
           });
         }
+        if (column === 'priority') {
+          return columnHelper.accessor(({ pid }) => (pid === IDLE_PID ? t('processes.notApplicable') : t(`processes.priority.${priorities[pid] ?? 'normal'}`)), {
+            id: column,
+            header: header(column),
+            size: 130,
+          });
+        }
         return column === 'sessionId'
           ? columnHelper.display({
               id: column,
@@ -92,7 +110,7 @@ export const TaskManagerProcessesTab: React.FC<ProcessesTabProps> = ({ taskManag
             );
       }),
     ];
-  }, [t, visibleColumns, userName]);
+  }, [t, visibleColumns, userName, priorities]);
 
   // « Aller au processus », demandé depuis l'onglet Applications.
   useEffect(() => {
@@ -128,8 +146,10 @@ export const TaskManagerProcessesTab: React.FC<ProcessesTabProps> = ({ taskManag
         selectedId={selectedPid}
         onSelect={setSelectedPid}
         onRowContextMenu={(event, process) =>
-          setContextMenu({ x: event.clientX, y: event.clientY, pid: process.pid })
-        }
+{
+          setSelectedPid(process.pid);
+          setContextMenu({ x: event.clientX, y: event.clientY, pid: process.pid });
+        }}
       />
       <div className={styles.buttons}>
         <Button disabled={!selected} onClick={() => selected && requestTerminate(selected)}>
@@ -150,14 +170,14 @@ export const TaskManagerProcessesTab: React.FC<ProcessesTabProps> = ({ taskManag
                   key={priority}
                   label={t(`processes.priority.${priority}`)}
                   mark={(priorities[contextProcess.pid] ?? 'normal') === priority && 'bullet'}
-                  onClick={() => setPriority(contextProcess.pid, priority)}
+                  onClick={() => setMessage({ kind: 'priority', target: contextProcess, priority })}
                 />
               ))}
             </FloatingMenu>
           </MenuItem>
           <MenuItem
             label={t('processes.setAffinity')}
-            onClick={() => setAffinityProcess(contextProcess.imageName)}
+            onClick={() => setIsAffinityOpen(true)}
           />
         </ContextMenu>
       )}
@@ -187,13 +207,22 @@ export const TaskManagerProcessesTab: React.FC<ProcessesTabProps> = ({ taskManag
           onConfirm={closeMessage}
         />
       )}
-      {affinityProcess && (
-        <AffinityDialog
+      {message?.kind === 'priority' && message.priority && (
+        <MessageBox
           windowId={taskManagerWindowId}
-          processName={affinityProcess}
-          onClose={() => setAffinityProcess(null)}
+          title={t('warning.title')}
+          icon="warning"
+          message={t('warning.priority')}
+          confirmLabel={tCommon('dialog.yes')}
+          cancelLabel={tCommon('dialog.no')}
+          onConfirm={() => {
+            closeMessage();
+            setPriority(message.target.pid, message.priority!);
+          }}
+          onCancel={closeMessage}
         />
       )}
+      {isAffinityOpen && <AffinityDialog windowId={taskManagerWindowId} onClose={() => setIsAffinityOpen(false)} />}
     </div>
   );
 };

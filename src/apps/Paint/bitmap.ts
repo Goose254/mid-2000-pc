@@ -107,6 +107,21 @@ const transposeBitmap = (bitmap: Bitmap): Bitmap =>
 
 export type Transform = 'flipHorizontal' | 'flipVertical' | 'rotate90' | 'rotate180' | 'rotate270' | 'invert';
 
+/** Noir et blanc, sans nuances. */
+export const toMonochrome = (bitmap: Bitmap): Bitmap => {
+  const result = cloneBitmap(bitmap);
+  for (let index = 0; index < result.data.length; index += 4) result.data.fill(isLight(result.data[index], result.data[index + 1], result.data[index + 2]) ? 255 : 0, index, index + 3);
+  return result;
+};
+
+const isLight = (r: number, g: number, b: number): boolean => 0.3 * r + 0.59 * g + 0.11 * b >= 128;
+
+/** Le noir ou le blanc le plus proche d'une couleur. */
+export const monochromeOf = (hex: string): string => {
+  const [r, g, b] = parseColor(hex);
+  return isLight(r, g, b) ? '#ffffff' : '#000000';
+};
+
 export const transformBitmap = (bitmap: Bitmap, transform: Transform): Bitmap => {
   const { width, height } = bitmap;
   switch (transform) {

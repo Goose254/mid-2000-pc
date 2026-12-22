@@ -70,3 +70,58 @@
         }
     }
 }
+
+// Applications en grandes ou en petites icônes.
+.icons {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 2px;
+    overflow: auto;
+    padding: 4px;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    width: 160px;
+    height: 17px;
+
+    img,
+    svg {
+        flex: none;
+        width: 16px;
+        height: 16px;
+    }
+
+    span {
+        overflow: hidden;
+        padding: 1px 2px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &[aria-selected='true'] span {
+        background: var(--selection, #316ac5);
+        color: var(--selection-text, #fff);
+    }
+
+    [data-view='large'] & {
+        flex-direction: column;
+        width: 75px;
+        height: 66px;
+        padding-top: 4px;
+        text-align: center;
+
+        img,
+        svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        span {
+            max-width: 100%;
+        }
+    }
+}

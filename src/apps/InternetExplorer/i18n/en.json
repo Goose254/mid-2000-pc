@@ -21,7 +21,26 @@
         "favorites": "Favorites",
         "tools": "Tools",
         "options": "Internet Options...",
-        "about": "About Internet Explorer"
+        "about": "About Internet Explorer",
+        "pageSetup": "Page Setup...",
+        "preview": "Print Preview...",
+        "send": "Send",
+        "sendPage": "Page by E-mail...",
+        "sendLink": "Link by E-mail...",
+        "sendShortcut": "Shortcut to Desktop",
+        "properties": "Properties",
+        "cut": "Cut",
+        "find": "Find (on This Page)...",
+        "goTo": "Go To",
+        "altLeft": "Alt+Left Arrow",
+        "altRight": "Alt+Right Arrow",
+        "altHome": "Alt+Home",
+        "homePage": "Home Page",
+        "mailAndNews": "Mail and News",
+        "sendLinkTo": "Send a Link...",
+        "sendPageTo": "Send Page...",
+        "synchronize": "Synchronize...",
+        "contents": "Contents and Index"
     },
     "textSize": {
         "largest": "Largest",
@@ -242,5 +261,28 @@
     },
     "downloadRefused": "Your current security settings do not allow this file to be downloaded.",
     "securityAlert": "Security Alert",
-    "links": "Links"
+    "links": "Links",
+    "context": {
+        "open": "Open",
+        "openNew": "Open in New Window",
+        "copyLink": "Copy Shortcut",
+        "shortcut": "Create Shortcut",
+        "source": "View Source"
+    },
+    "findDone": "Finished searching the document.",
+    "properties": {
+        "title": "Properties",
+        "general": "General",
+        "protocol": "Protocol:",
+        "type": "Type:",
+        "connection": "Connection:",
+        "address": "Address (URL):",
+        "size": "Size:",
+        "file": "File Protocol",
+        "unknown": "Unknown Protocol",
+        "html": "HTML Document",
+        "notEncrypted": "Not Encrypted",
+        "bytes_one": "{{formatted}} byte",
+        "bytes_other": "{{formatted}} bytes"
+    }
 }

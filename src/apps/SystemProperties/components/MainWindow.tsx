@@ -43,8 +43,11 @@ const GeneralPage: React.FC = () => {
   );
 };
 
+/** Rang de « Restauration du système » parmi les onglets. */
+const RESTORE_TAB = 4;
+
 /** « Propriétés système » : sept onglets sur deux rangées. */
-export const SystemPropertiesMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
+export const SystemPropertiesMainWindow: React.FC<SingleWindowProps<{ tab?: string }>> = ({ windowId, args }) => {
   const { t } = useTranslation('SystemProperties', { keyPrefix: 'tab' });
   const { change: changeComputer, ...identity } = useComputerStore();
   const [computer, setComputer] = useState<ComputerDraft>(identity);
@@ -68,6 +71,7 @@ export const SystemPropertiesMainWindow: React.FC<SingleWindowProps> = ({ window
         if (restoreOff !== isRestoreOff) changeService('srservice', { startup: restoreOff ? 'disabled' : 'auto', isRunning: !restoreOff });
       }}
       firstRow={4}
+      initialTab={args?.tab === 'restore' ? RESTORE_TAB : 0}
       tabs={[
         { label: t('general'), content: <GeneralPage /> },
         { label: t('name'), content: <NamePage windowId={windowId} draft={computer} onEdit={(changes) => setComputer({ ...computer, ...changes })} /> },

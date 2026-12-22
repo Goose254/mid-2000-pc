@@ -1,11 +1,13 @@
 import { RefObject, useEffect, useRef, useState } from 'react';
 
-import { styleOf } from './page';
-import { Alignment, DEFAULT_STYLE, TextStyle } from './richText';
+import { BLOCKS, layoutOfBlock, setLayout, styleOf } from './page';
+import { Alignment, DEFAULT_STYLE, Indent, NO_INDENT, TextStyle } from './richText';
 
 export interface Format extends TextStyle {
   align: Alignment;
   bullet: boolean;
+  indent: Indent;
+  tabs: number[];
 }
 
 /** Surlignage de la sélection quand le focus est ailleurs (liste des polices, « Rechercher »). */
@@ -38,11 +40,13 @@ export interface Editor {
   /** Commande d'édition du navigateur, qui sait l'annuler. */
   run: (command: string, value?: string) => void;
   setSize: (size: number) => void;
+  /** Retraits et taquets des paragraphes touchés par la sélection. */
+  setParagraph: (layout: Partial<Pick<Format, 'indent' | 'tabs'>>) => void;
 }
 
 /** Mise en forme de la page modifiable, appliquée à sa sélection. */
 export const useEditor = (pageRef: RefObject<HTMLElement>): Editor => {
-  const [format, setFormat] = useState<Format>({ ...DEFAULT_STYLE, align: 'left', bullet: false });
+  const [format, setFormat] = useState<Format>({ ...DEFAULT_STYLE, align: 'left', bullet: false, indent: NO_INDENT, tabs: [] });
   const [hasSelection, setHasSelection] = useState(false);
   const rangeRef = useRef<Range | null>(null);
   const sizeRef = useRef(DEFAULT_STYLE.size);
@@ -61,6 +65,7 @@ export const useEditor = (pageRef: RefObject<HTMLElement>): Editor => {
       italic: isOn('italic'),
       underline: isOn('underline'),
       ...paragraphFormat(),
+      ...layoutOfBlock((element.closest(BLOCKS) ?? page) as HTMLElement),
     });
   };
 
@@ -168,6 +173,20 @@ export const useEditor = (pageRef: RefObject<HTMLElement>): Editor => {
     readFormat();
   };
 
+  const setParagraph = ({ indent, tabs }: Partial<Pick<Format, 'indent' | 'tabs'>>) => {
+    const page = pageRef.current;
+    focus();
+    const range = rangeRef.current;
+    if (!page || !range) return;
+    const blocks = [...page.querySelectorAll<HTMLElement>(BLOCKS)].filter((block) => range.intersectsNode(block));
+    for (const block of blocks) {
+      const current = layoutOfBlock(block);
+      setLayout(block, indent ?? current.indent, tabs ?? current.tabs);
+    }
+    page.dispatchEvent(new Event('input', { bubbles: true }));
+    readFormat();
+  };
+
   return {
     format,
     hasSelection,
@@ -176,5 +195,6 @@ export const useEditor = (pageRef: RefObject<HTMLElement>): Editor => {
     select,
     run,
     setSize,
+    setParagraph,
   };
 };

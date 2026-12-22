@@ -33,6 +33,18 @@ ferait Windows.
 - [x] **Administration** : Services, Gestionnaire de périphériques, Observateur
   d'événements, Gestion des disques, `msconfig`, mode sans échec. Arrêter un
   service ou désactiver un périphérique a son effet (son, réseau).
+- [x] **Accessoires ajoutés** : Loupe, Clavier visuel, Gestionnaire de l'Album,
+  Numéroteur téléphonique, Connexion Bureau à distance.
+- [x] **Outils ajoutés** : Restauration du système, Tâches planifiées, Analyseur
+  de performances, Outil de diagnostic DirectX.
+- [x] **Jeux ajoutés** : Atout Pique et Backgammon, contre l'ordinateur, et
+  « Gros Temps », un flipper original (table, règles, dessins et sons du projet).
+  `pinball.exe` l'ouvre aussi.
+- [x] **Impression** : Imprimer, Mise en page et Aperçu, communs au Bloc-notes, à
+  WordPad, à Internet Explorer et au Carnet d'adresses ; file d'attente.
+- [x] **Menus et boîtes de dialogue** revus sur le CD : WordPad (retraits,
+  tabulations, options), Gestionnaire des tâches, Éditeur du Registre
+  (fichiers `.reg`), Internet Explorer, Carnet d'adresses (CSV), Paint, jeux.
 - [x] **Panneaux** : Souris, Clavier, Alimentation, Accessibilité, Sécurité,
   Pare-feu, Réseau, Imprimantes, Polices, Voix ; tous les onglets d'Options Internet.
 
@@ -118,6 +130,13 @@ construit sur ordinateur et sur téléphone, CI GitHub Actions.
 - Les mots de passe des comptes sont un décor : ils sont gardés en clair dans
   le `localStorage` du navigateur.
 - Le `localStorage` limite le disque virtuel à quelques mégaoctets.
+- WordPad retient tous les taquets de tabulation, mais n'aligne le texte que sur
+  un pas régulier, celui du premier : le navigateur ne connaît rien d'autre.
+- La Loupe recouvre le Bureau au lieu de réduire la zone de travail.
+- Le Bureau à distance s'arrête à l'écran d'ouverture de session.
+- Restent grisés : Collage spécial et Liaisons (WordPad), Autorisations
+  (Registre), Connecter un lecteur réseau (Explorateur), Travailler hors
+  connexion (Internet Explorer).
 - Le build affiche des avertissements de dépréciation de Sass.
 
 ## Ajouter une application

@@ -27,18 +27,22 @@ complet avec ses fenêtres, sa barre des tâches et son menu Démarrer.
 - **Accessoires** : Bloc-notes, WordPad (documents RTF), Paint, Calculatrice
   standard et scientifique, Aperçu des images, Lecteur Windows Media et ses
   visualisations, Windows Movie Maker, Magnétophone, Table des caractères,
-  invite de commandes (`dir`, `copy`, `tree`, fichiers `.bat`).
+  Loupe, Clavier visuel, Gestionnaire de l'Album, Numéroteur téléphonique,
+  Connexion Bureau à distance, invite de commandes (`dir`, `copy`, `tree`,
+  fichiers `.bat`). Les documents s'impriment, avec mise en page et aperçu.
 - **Internet Explorer** : un petit Web d'époque livré avec le PC, historique,
   favoris, téléchargements vers le disque virtuel, options de sécurité.
 - **Courrier et messagerie** : Outlook Express, Carnet d'adresses et Windows
   Messenger, avec des correspondants qui vivent dans le PC.
 - **Jeux** : Démineur, Solitaire, FreeCell, Spider Solitaire, Dame de Pique,
-  Reversi et Dames.
+  Reversi, Dames, Atout Pique et Backgammon, et « Gros Temps », un flipper
+  original créé pour ce projet.
 - **Système** : Gestionnaire des tâches, Panneau de configuration (Affichage,
   Sons, Souris, Alimentation, Réseau, Imprimantes, Comptes d'utilisateurs...),
   outils d'administration (Services, Gestionnaire de périphériques,
   Observateur d'événements), Éditeur du Registre, `msconfig` et mode sans
-  échec, Défragmenteur, Centre d'aide et de support, et un écran bleu si l'on termine
+  échec, Défragmenteur, Restauration du système, Tâches planifiées, Analyseur
+  de performances, Outil de diagnostic DirectX, Centre d'aide et de support, et un écran bleu si l'on termine
   le mauvais processus.
 - **Session et arrêt** : mots de passe, changement rapide d'utilisateur, mise
   en veille, fermeture de session, arrêt et redémarrage.
@@ -141,6 +145,8 @@ pip install pefile pillow
 python tools/xp-assets/build.py E:/I386
 # Une partie seulement
 python tools/xp-assets/build.py E:/I386 --only icons,theme
+# Les programmes qui ont leur propre script
+python tools/xp-assets/clipbook.py E:/I386
 ```
 
 Le résultat est dans `src/assets` et dans les feuilles `*-art.css` de

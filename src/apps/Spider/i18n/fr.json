@@ -6,20 +6,62 @@
         "game": "Jeu",
         "new": "Nouvelle partie",
         "undo": "Annuler",
-        "deal": "Distribuer une rangée",
-        "dealBar": "Distribuer !",
-        "hint": "Afficher un coup possible",
+        "deal": "Distribuer la rangée suivante",
+        "dealBar": "Distribuer",
+        "hint": "Déplacement autorisé",
         "level": "Difficulté...",
         "exit": "Quitter",
-        "about": "À propos de Spider Solitaire"
+        "about": "À propos de Spider...",
+        "restart": "Recommencer cette partie",
+        "statistics": "Statistiques...",
+        "options": "Options...",
+        "save": "Enregistrer cette partie",
+        "open": "Ouvrir la dernière partie enregistrée"
     },
     "level": {
         "title": "Difficulté",
-        "question": "Choisissez le niveau de difficulté :",
+        "question": "Choisissez un niveau de difficulté :",
         "1": "Facile : une couleur",
         "2": "Moyen : deux couleurs",
         "4": "Difficile : quatre couleurs"
     },
-    "emptyColumn": "Vous ne pouvez pas distribuer une nouvelle rangée tant qu'une colonne est vide.",
-    "won": "Félicitations, vous avez gagné !\nVoulez-vous commencer une autre partie ?"
+    "emptyColumn": "La distribution d'une nouvelle rangée est interdite si un emplacement est vide.",
+    "won": "Félicitations, vous avez gagné !",
+    "levels": {
+        "1": "Facile",
+        "2": "Moyen",
+        "4": "Difficile"
+    },
+    "wonTitle": "Partie terminée",
+    "again": "Voulez-vous commencer une nouvelle partie ?",
+    "confirm": {
+        "new": "Voulez-vous vraiment commencer une nouvelle partie ?",
+        "restart": "Voulez-vous vraiment recommencer cette partie au début ?",
+        "save": "Une autre partie est déjà enregistrée. Voulez-vous vraiment remplacer la partie enregistrée précédemment par la partie en cours ?",
+        "open": "Voulez-vous vraiment annuler la partie en cours et charger la partie enregistrée précédemment ?",
+        "exit": "Voulez-vous enregistrer cette partie avant de quitter ?",
+        "reset": "Voulez-vous vraiment réinitialiser toutes les statistiques de jeu ?"
+    },
+    "options": {
+        "title": "Options Spider",
+        "isAnimated": "Animer la distribution des cartes",
+        "savesOnExit": "Enregistrer automatiquement la partie actuelle en quittant",
+        "opensLast": "Ouvrir automatiquement la dernière partie enregistrée au démarrage",
+        "confirmsSave": "Demander confirmation avant d'enregistrer une partie",
+        "confirmsOpen": "Demander confirmation avant d'ouvrir une partie enregistrée",
+        "hasSound": "Utiliser des effets sonores"
+    },
+    "statistics": {
+        "title": "Statistiques Spider",
+        "best": "Meilleurs scores",
+        "percentage": "Pourcentage",
+        "streaks": "Tendances",
+        "wins": "Victoires :",
+        "losses": "Défaites :",
+        "rate": "Pourcent. de victoires :",
+        "current": "Actuelle :",
+        "currentWins": "{{count}} victoire(s)",
+        "currentLosses": "{{count}} défaite(s)",
+        "reset": "Réinitialiser"
+    }
 }

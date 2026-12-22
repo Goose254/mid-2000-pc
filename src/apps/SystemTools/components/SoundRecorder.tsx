@@ -2,23 +2,32 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './tools.module.scss';
 
+import { openHelp } from '@/apps/HelpCenter/openHelp';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import { useFsStore } from '@/common/fs';
-import { getAudioContext } from '@/common/sound/playSound';
+import { getAudioContext, soundFile } from '@/common/sound/playSound';
 import { masterVolume } from '@/common/sound/soundStore';
+import { useAppsStore } from '@/common/stores/appsStore';
+import { useWindowKeys } from '@/common/utils/useWindowKeys';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { MenuBar } from '@/components/molecules/MenuBar/MenuBar';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
+import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
+import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
 import { DocumentLaunchArgs, useFileDocument } from '@/components/organisms/FileDialog/useFileDocument';
 import { StripIcon } from '@/components/atoms/StripIcon/StripIcon';
 import RecorderIcon from '@/assets/icons/recorder.svg';
 import RecorderIcons from '@/assets/toolbars/recorder.png';
-import { addEcho, amplify, changeSpeed, encodeWave, reverse, SAMPLE_RATE, toDataUrl } from '../wave';
+import { RecorderProperties } from './RecorderProperties';
+import { addEcho, amplify, changeSpeed, encodeWave, insertAt, mixAt, reverse, SAMPLE_RATE, toDataUrl } from '../wave';
 
 /** Le Magnétophone de Windows s'arrête au bout d'une minute. */
 const MAX_SECONDS = 60;
 const EMPTY = new Float32Array(0);
+
+/** Son copié, commun à tous les Magnétophones. */
+let clipboard: Float32Array | null = null;
 
 /** Dernier niveau d'un signal, dessiné en vert sur fond noir. */
 const drawWave = (canvas: HTMLCanvasElement, samples: ArrayLike<number>) => {
@@ -49,6 +58,15 @@ const decode = async (source: ArrayBuffer): Promise<Float32Array> => {
   return (await offline.startRendering()).getChannelData(0);
 };
 
+/** Lit un fichier du disque virtuel, enregistré par le Magnétophone ou livré avec Windows. */
+const readSound = async (path: string): Promise<Float32Array> => {
+  const source = useFsStore.getState().readImage(path);
+  const url = source?.startsWith('data:') ? source : source?.startsWith('builtin:') ? soundFile(source.slice('builtin:'.length)) : null;
+  return url ? decode(await (await fetch(url)).arrayBuffer()) : EMPTY;
+};
+
+type OpenDialog = 'about' | 'properties' | 'insertFile' | 'mixFile';
+
 /** Les boutons, dans l'ordre de la bande d'icônes. */
 const BUTTONS = ['start', 'end', 'play', 'stop', 'record'];
 
@@ -60,7 +78,9 @@ export const SoundRecorderMainWindow: React.FC<SingleWindowProps<DocumentLaunchA
   const [position, setPosition] = useState(0);
   const [mode, setMode] = useState<'idle' | 'playing' | 'recording'>('idle');
   const [isModified, setIsModified] = useState(false);
-  const [showsAbout, setShowsAbout] = useState(false);
+  const [dialog, setDialog] = useState<OpenDialog | null>(null);
+  const [question, setQuestion] = useState<{ text: string; onYes: () => void } | null>(null);
+  const closeDialog = () => setDialog(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   /** Arrête la lecture ou l'enregistrement en cours. */
   const stopRef = useRef<(() => void) | null>(null);
@@ -77,8 +97,7 @@ export const SoundRecorderMainWindow: React.FC<SingleWindowProps<DocumentLaunchA
     isModified,
     unsavedMessage: (name) => t('unsaved', { name }),
     load: async (path) => {
-      const source = path && useFsStore.getState().readImage(path);
-      const next = source?.startsWith('data:') ? await decode(await (await fetch(source)).arrayBuffer()) : EMPTY;
+      const next = path ? await readSound(path) : EMPTY;
       if (path && next.length === 0) throw new Error(t('unreadable'));
       setSamples(next);
       setPosition(0);
@@ -96,8 +115,7 @@ export const SoundRecorderMainWindow: React.FC<SingleWindowProps<DocumentLaunchA
   useEffect(() => {
     if (!initialPath || loadRef.current) return;
     loadRef.current = true;
-    const source = useFsStore.getState().readImage(initialPath);
-    if (source?.startsWith('data:')) void fetch(source).then((response) => response.arrayBuffer()).then(decode).then(setSamples).catch(() => undefined);
+    readSound(initialPath).then(setSamples).catch(() => undefined);
   }, [initialPath]);
 
   // À l'arrêt, le tracé montre l'instant choisi.
@@ -191,7 +209,32 @@ export const SoundRecorderMainWindow: React.FC<SingleWindowProps<DocumentLaunchA
     setPosition((current) => Math.min(current, next.length / SAMPLE_RATE));
     setIsModified(true);
   };
-  const seconds = (value: number) => t('seconds', { value: value.toLocaleString(i18n.language, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) });
+  const index = Math.floor(position * SAMPLE_RATE);
+  const number = (value: number) => value.toLocaleString(i18n.language, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const seconds = (value: number) => t('seconds', { value: number(value) });
+  const confirm = (text: string, onYes: () => void) => setQuestion({ text, onYes });
+  const pasteInsert = () => clipboard && applyEffect((all) => insertAt(all, clipboard!, index))();
+  const copy = () => {
+    clipboard = samples;
+  };
+  const revert = () => {
+    if (file.path === null) return;
+    readSound(file.path)
+      .then((next) => {
+        setSamples(next);
+        setPosition(0);
+        setIsModified(false);
+      })
+      .catch(() => file.showMessage(t('unreadable'), 'error'));
+  };
+  const addFile = (path: string) => {
+    const add = dialog === 'insertFile' ? insertAt : mixAt;
+    closeDialog();
+    readSound(path)
+      .then((added) => (added.length > 0 ? applyEffect((all) => add(all, added, index))() : file.showMessage(t('unreadable'), 'error')))
+      .catch(() => file.showMessage(t('unreadable'), 'error'));
+  };
+  useWindowKeys(windowId, { 'Ctrl+C': copy, 'Ctrl+V': pasteInsert }, mode === 'idle' && dialog === null);
   const isIdle = mode === 'idle';
   const isEmpty = samples.length === 0;
   const button = (name: string, isEnabled: boolean, onClick: () => void) => (
@@ -211,6 +254,8 @@ export const SoundRecorderMainWindow: React.FC<SingleWindowProps<DocumentLaunchA
               { label: t('open'), onClick: file.openDocument },
               { label: t('save'), disabled: isEmpty, onClick: () => file.save() },
               { label: t('saveAs'), disabled: isEmpty, onClick: file.saveAs },
+              { label: t('revert'), disabled: file.path === null || !isModified, onClick: () => confirm(t('confirmRevert'), revert) },
+              { label: t('properties'), onClick: () => setDialog('properties') },
               null,
               { label: t('exit'), onClick: () => useWindowsStore.getState().requestCloseWindow(windowId) },
             ],
@@ -218,8 +263,17 @@ export const SoundRecorderMainWindow: React.FC<SingleWindowProps<DocumentLaunchA
           {
             label: t('edit'),
             items: [
-              { label: t('deleteBefore'), disabled: isEmpty || !isIdle, onClick: applyEffect((all) => all.slice(Math.floor(position * SAMPLE_RATE))) },
-              { label: t('deleteAfter'), disabled: isEmpty || !isIdle, onClick: applyEffect((all) => all.slice(0, Math.floor(position * SAMPLE_RATE))) },
+              { label: t('copy'), info: 'Ctrl+C', disabled: isEmpty || !isIdle, onClick: copy },
+              { label: t('pasteInsert'), info: 'Ctrl+V', disabled: !clipboard || !isIdle, onClick: pasteInsert },
+              { label: t('pasteMix'), disabled: !clipboard || !isIdle, onClick: () => clipboard && applyEffect((all) => mixAt(all, clipboard!, index))() },
+              null,
+              { label: t('insertFile'), disabled: !isIdle, onClick: () => setDialog('insertFile') },
+              { label: t('mixFile'), disabled: !isIdle, onClick: () => setDialog('mixFile') },
+              null,
+              { label: t('deleteBefore'), disabled: isEmpty || !isIdle || index === 0, onClick: () => confirm(t('confirmBefore', { position: number(position) }), applyEffect((all) => all.slice(index))) },
+              { label: t('deleteAfter'), disabled: isEmpty || !isIdle || index >= samples.length, onClick: () => confirm(t('confirmAfter', { position: number(position) }), applyEffect((all) => all.slice(0, index))) },
+              null,
+              { label: t('audioProperties'), onClick: () => void useAppsStore.getState().launchApp('mmsys.cpl') },
             ],
           },
           {
@@ -235,7 +289,7 @@ export const SoundRecorderMainWindow: React.FC<SingleWindowProps<DocumentLaunchA
               { label: t('reverse'), disabled: isEmpty || !isIdle, onClick: applyEffect(reverse) },
             ],
           },
-          { label: tCommon('helpMenu'), items: [{ label: t('about'), onClick: () => setShowsAbout(true) }] },
+          { label: tCommon('helpMenu'), items: [{ label: t('topics'), onClick: () => openHelp('sound') }, null, { label: t('about'), onClick: () => setDialog('about') }] },
         ]}
       />
       <div className={styles.recorderBody}>
@@ -270,7 +324,26 @@ export const SoundRecorderMainWindow: React.FC<SingleWindowProps<DocumentLaunchA
         </div>
       </div>
       {file.dialogs}
-      {showsAbout && <AboutDialog windowId={windowId} title={t('about')} program={t('title')} icon={RecorderIcon} onClose={() => setShowsAbout(false)} />}
+      {(dialog === 'insertFile' || dialog === 'mixFile') && (
+        <FileDialog windowId={windowId} mode="open" initialDirectory={SPECIAL_PATHS.myMusic} filters={[{ label: t('sounds'), extensions: ['wav'] }]} onSelect={addFile} onClose={closeDialog} />
+      )}
+      {dialog === 'properties' && <RecorderProperties windowId={windowId} name={file.name} seconds={seconds(length)} size={samples.length} onClose={closeDialog} />}
+      {question && (
+        <MessageBox
+          windowId={windowId}
+          title={t('title')}
+          icon="warning"
+          message={question.text}
+          confirmLabel={tCommon('dialog.ok')}
+          onConfirm={() => {
+            setQuestion(null);
+            question.onYes();
+          }}
+          cancelLabel={tCommon('dialog.cancel')}
+          onCancel={() => setQuestion(null)}
+        />
+      )}
+      {dialog === 'about' && <AboutDialog windowId={windowId} title={t('about')} program={t('title')} icon={RecorderIcon} onClose={closeDialog} />}
     </div>
   );
 };

@@ -5,6 +5,8 @@ import { getAppIdFromPid } from '@/common/utils/windowId';
 export interface HelpLaunchArgs {
   /** Identifiant d'une rubrique (`topics/*.html`). */
   topic?: string;
+  /** Ouvre l'index, où l'on cherche un mot. */
+  index?: boolean;
 }
 
 /** Rubrique qui parle de chaque programme ; `null` s'il a sa propre aide. */
@@ -38,6 +40,25 @@ const TOPICS: Record<string, string | null> = {
   'wscui.cpl': 'security',
   'firewall.cpl': 'firewall',
   'wuaucpl.cpl': 'maintenance',
+  'calc.exe': 'calculator',
+  'regedit.exe': 'regedit',
+  'grostemps.exe': null,
+  'shvlzm.exe': 'games',
+  'bckgzm.exe': 'games',
+  'osk.exe': 'accessibility',
+  'magnify.exe': 'accessibility',
+  'narrator.exe': 'accessibility',
+  'access.cpl': 'accessibility',
+  'sndvol32.exe': 'sound',
+  'sndrec32.exe': 'sound',
+  'mmsys.cpl': 'sound',
+  'rstrui.exe': 'maintenance',
+  'mstask.exe': 'maintenance',
+  'perfmon.msc': 'maintenance',
+  'dxdiag.exe': 'hardware',
+  'mstsc.exe': 'remote',
+  'dialer.exe': 'remote',
+  'prnqueue.exe': 'printing',
   'winmine.exe': null,
 };
 
@@ -51,3 +72,5 @@ export const openHelpOfActiveWindow = (): void => {
 /** Ouvre le Centre d'aide et de support, sur une rubrique ou sur l'accueil. */
 export const openHelp = (topic?: string): void =>
   void useAppsStore.getState().launchApp('helpctr.exe', { topic } satisfies HelpLaunchArgs);
+
+export const openHelpIndex = (): void => void useAppsStore.getState().launchApp('helpctr.exe', { index: true } satisfies HelpLaunchArgs);

@@ -69,7 +69,23 @@
         "title": "Attributes",
         "width": "Width:",
         "height": "Height:",
-        "unit": "pixels"
+        "saved": "File last saved:",
+        "never": "Not Available",
+        "disk": "Size on disk:",
+        "resolution": "Resolution:",
+        "dpi": "96 x 96 dots per inch",
+        "units": "Units",
+        "inches": "Inches",
+        "cm": "Cm",
+        "pixels": "Pixels",
+        "colors": "Colors",
+        "mono": "Black and white",
+        "color": "Colors",
+        "transparency": "Transparency",
+        "transparent": "Use Transparent background color",
+        "choose": "Select Color...",
+        "default": "Default",
+        "size": "{{size}} bytes"
     },
     "flip": {
         "title": "Flip and Rotate",
@@ -87,11 +103,13 @@
         "skew": "Skew",
         "horizontal": "Horizontal:",
         "vertical": "Vertical:",
-        "degrees": "degrees"
+        "degrees": "degrees",
+        "skewX": "Horizontal:",
+        "skewY": "Vertical:"
     },
     "zoom": {
         "title": "Custom Zoom",
-        "current": "Current zoom: {{value}}%",
+        "current": "Current zoom:",
         "legend": "Zoom to"
     },
     "menu": {
@@ -105,7 +123,11 @@
             "print": "Print...",
             "wallpaperTiled": "Set As Background (Tiled)",
             "wallpaperCentered": "Set As Background (Centered)",
-            "exit": "Exit"
+            "exit": "Exit",
+            "preview": "Print Preview",
+            "pageSetup": "Page Setup...",
+            "send": "Send...",
+            "recent": "Recent File"
         },
         "edit": {
             "label": "Edit",
@@ -116,7 +138,9 @@
             "paste": "Paste",
             "clearSelection": "Clear Selection",
             "deleteKey": "Del",
-            "selectAll": "Select All"
+            "selectAll": "Select All",
+            "copyTo": "Copy To...",
+            "pasteFrom": "Paste From..."
         },
         "view": {
             "label": "View",
@@ -125,7 +149,12 @@
             "normal": "Normal Size",
             "large": "Large Size",
             "custom": "Custom...",
-            "grid": "Show Grid"
+            "grid": "Show Grid",
+            "textToolbar": "Text Toolbar",
+            "normalKey": "Ctrl+PgUp",
+            "largeKey": "Ctrl+PgDn",
+            "thumbnail": "Show Thumbnail",
+            "bitmap": "View Bitmap"
         },
         "image": {
             "label": "Image",
@@ -134,7 +163,8 @@
             "invert": "Invert Colors",
             "attributes": "Attributes...",
             "clear": "Clear Image",
-            "opaque": "Draw Opaque"
+            "opaque": "Draw Opaque",
+            "clearKey": "Ctrl+Shft+N"
         },
         "colors": {
             "label": "Colors",
@@ -144,5 +174,19 @@
             "topics": "Help Topics",
             "about": "About Paint"
         }
-    }
+    },
+    "thumbnail": "Thumbnail",
+    "fonts": {
+        "title": "Fonts",
+        "font": "Font",
+        "size": "Size",
+        "script": "Script",
+        "western": "Western",
+        "bold": "Bold",
+        "italic": "Italic",
+        "underline": "Underline"
+    },
+    "grow": "The image in the clipboard is larger than the bitmap.\nWould you like the bitmap enlarged?",
+    "lossy": "Saving into this format may cause some loss of color information.\nDo you want to continue?",
+    "toMono": "Converting to black and white cannot be undone. This action affects the current file and may cause some loss of color.\nDo you want to continue?"
 }

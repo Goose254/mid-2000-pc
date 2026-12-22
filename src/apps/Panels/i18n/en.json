@@ -522,7 +522,21 @@
         "pages": "Pages",
         "size": "Size",
         "submitted": "Submitted",
-        "documents": "0 document(s) in queue"
+        "documentMenu": "Document",
+        "pauseJob": "Pause",
+        "resumeJob": "Resume",
+        "restartJob": "Restart",
+        "cancelJob": "Cancel",
+        "view": "View",
+        "statusBar": "Status Bar",
+        "printing": "Printing",
+        "jobPaused": "Paused",
+        "cancelTitle": "Printers",
+        "confirmCancel": "Are you sure you want to cancel all documents for {{printer}}?",
+        "progress": "{{printed}}/{{pages}}",
+        "documents_one": "{{count}} document(s) in queue",
+        "documents_other": "{{count}} document(s) in queue",
+        "cancelKey": "Del"
     },
     "font": {
         "done": "Done",

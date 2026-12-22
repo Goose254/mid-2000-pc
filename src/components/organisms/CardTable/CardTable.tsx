@@ -38,6 +38,8 @@ interface CardTableProps {
   /** Largeur du tapis, réduite pour tenir dans une fenêtre plus étroite. */
   width: number;
   back?: number;
+  /** Les cartes glissent jusqu'à leur nouvelle place. */
+  isAnimated?: boolean;
   onResize?: (size: { width: number; height: number }) => void;
   onMove: (from: string, count: number, to: string) => void;
   onPileClick?: (pile: string, count: number) => void;
@@ -56,7 +58,7 @@ interface Drag {
 }
 
 /** Tapis de cartes : il place les cartes et les fait glisser d'un tas à l'autre. */
-export const CardTable: React.FC<CardTableProps> = ({ cards, piles, width, back = 0, onResize, onMove, onPileClick, onPileDoubleClick, children }) => {
+export const CardTable: React.FC<CardTableProps> = ({ cards, piles, width, back = 0, isAnimated = false, onResize, onMove, onPileClick, onPileDoubleClick, children }) => {
   const { t } = useTranslation('Solitaire');
   const rootRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
@@ -162,7 +164,7 @@ export const CardTable: React.FC<CardTableProps> = ({ cards, piles, width, back 
               alt={nameOf(card)}
               data-pile={card.pile}
               draggable={false}
-              className={`${styles.card} ${card.isSelected ? styles.selected : ''}`}
+              className={`${styles.card} ${card.isSelected ? styles.selected : ''} ${isAnimated && !isHeld ? styles.gliding : ''}`}
               style={{
                 left: card.x + (isHeld ? drag.x - drag.startX : 0),
                 top: card.y + (isHeld ? drag.y - drag.startY : 0),

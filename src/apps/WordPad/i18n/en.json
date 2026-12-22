@@ -20,7 +20,8 @@
             "preview": "Print Preview",
             "pageSetup": "Page Setup...",
             "send": "Send...",
-            "exit": "Exit"
+            "exit": "Exit",
+            "recent": "Recent File"
         },
         "edit": {
             "label": "Edit",
@@ -34,14 +35,19 @@
             "selectAll": "Select All",
             "find": "Find...",
             "findNext": "Find Next",
-            "replace": "Replace..."
+            "replace": "Replace...",
+            "pasteSpecial": "Paste Special...",
+            "links": "Links...",
+            "objectProperties": "Object Properties",
+            "objectKey": "Alt+Enter"
         },
         "view": {
             "label": "View",
             "toolbar": "Toolbar",
             "formatBar": "Format Bar",
             "ruler": "Ruler",
-            "statusBar": "Status Bar"
+            "statusBar": "Status Bar",
+            "options": "Options..."
         },
         "insert": {
             "label": "Insert",
@@ -51,7 +57,9 @@
         "format": {
             "label": "Format",
             "font": "Font...",
-            "bullets": "Bullet Style"
+            "bullets": "Bullet Style",
+            "paragraph": "Paragraph...",
+            "tabs": "Tabs..."
         },
         "help": {
             "topics": "Help Topics",
@@ -100,5 +108,50 @@
         "white": "White"
     },
     "script": "Script",
-    "western": "Western"
+    "western": "Western",
+    "notMeasure": "This is not a valid measurement.",
+    "newDocument": {
+        "title": "New",
+        "kind": "New document type:",
+        "rtf": "Rich Text Document",
+        "text": "Text Document",
+        "unicode": "Unicode Text Document"
+    },
+    "paragraph": {
+        "title": "Paragraph",
+        "indent": "Indentation",
+        "left": "Left:",
+        "right": "Right:",
+        "first": "First line:",
+        "align": "Alignment:",
+        "leftAlign": "Left",
+        "centerAlign": "Center",
+        "rightAlign": "Right"
+    },
+    "tabs": {
+        "title": "Tabs",
+        "position": "Tab stop position",
+        "define": "Set",
+        "clear": "Clear",
+        "clearAll": "Clear All"
+    },
+    "options": {
+        "title": "Options",
+        "units": "Measurement units",
+        "inches": "Inches",
+        "centimeters": "Centimeters",
+        "points": "Points",
+        "picas": "Picas",
+        "selectsWords": "Automatic word selection",
+        "text": "Text",
+        "rtf": "Rich Text",
+        "word": "Word",
+        "write": "Write",
+        "embedded": "Embedded",
+        "wrap": "Word wrap",
+        "wrap_none": "No wrap",
+        "wrap_window": "Wrap to window",
+        "wrap_ruler": "Wrap to ruler",
+        "bars": "Toolbars"
+    }
 }

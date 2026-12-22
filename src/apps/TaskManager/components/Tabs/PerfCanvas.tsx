@@ -15,27 +15,32 @@ const GRID_CELL = 12;
 
 // Jauge LED (valeur instantanée) : vert vif pour les cellules allumées, damier
 // vert sombre/noir pour les cellules éteintes.
+/** Temps du noyau. */
+export const KERNEL_COLOR = '#ff0000';
 const GAUGE_ON = '#00ff00';
 const GAUGE_OFF_DOT = '#0a3a0a';
 
-interface GraphCanvasProps {
+export interface Trace {
   /** Historique des valeurs (0..max), le plus récent en fin de tableau. */
   history: number[];
+  color: string;
+}
+
+interface GraphCanvasProps {
+  /** Courbes, la dernière au premier plan. */
+  traces: Trace[];
   /** Compteur de tick : fait défiler la grille vers la gauche. */
   tick: number;
   /** Valeur maximale de l'axe (100 par défaut). */
   max?: number;
-  /** Couleur du tracé. */
-  color?: string;
   className?: string;
 }
 
-/** Courbe défilante remplie (historique d'utilisation). */
+/** Courbes défilantes (historique d'utilisation) : un trait, sans remplissage. */
 export const GraphCanvas: React.FC<GraphCanvasProps> = ({
-  history,
+  traces,
   tick,
   max = 100,
-  color = '#00ff00',
   className,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -69,31 +74,16 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
     ctx.stroke();
 
     // Tracé (ancré à droite : les valeurs récentes arrivent par la droite)
-    const count = history.length;
-    if (count >= 1) {
-      const stepX = w / (HISTORY_LENGTH - 1);
-      const toX = (index: number) => w - (count - 1 - index) * stepX;
-      const toY = (value: number) => h - Math.max(0, Math.min(1, value / max)) * (h - 1);
-
-      // Remplissage sous la courbe (vert sombre)
-      ctx.beginPath();
-      ctx.moveTo(toX(0), h);
-      history.forEach((value, index) => ctx.lineTo(toX(index), toY(value)));
-      ctx.lineTo(toX(count - 1), h);
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(0, 200, 0, 0.25)';
-      ctx.fill();
-
-      // Ligne
+    const stepX = w / (HISTORY_LENGTH - 1);
+    for (const { history, color } of traces) {
       ctx.beginPath();
       history.forEach((value, index) => {
-        const x = toX(index);
-        const y = toY(value);
+        const x = w - (history.length - 1 - index) * stepX;
+        const y = h - 1 - Math.max(0, Math.min(1, value / max)) * (h - 2);
         if (index === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       });
       ctx.strokeStyle = color;
-      ctx.lineWidth = 1;
       ctx.stroke();
     }
   };
@@ -128,6 +118,8 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
 interface GaugeCanvasProps {
   /** Valeur courante servant au remplissage (0..max). */
   value: number;
+  /** Part du noyau, en rouge au bas de la jauge. */
+  kernel?: number;
   max?: number;
   /** Texte affiché en vert DANS la boîte (ex: « 10 % » ou « 207 Mo »). */
   label: string;
@@ -143,6 +135,7 @@ interface GaugeCanvasProps {
  */
 export const GaugeCanvas: React.FC<GaugeCanvasProps> = ({
   value,
+  kernel = 0,
   max = 100,
   label,
   className,
@@ -194,6 +187,7 @@ export const GaugeCanvas: React.FC<GaugeCanvasProps> = ({
     const numCells = Math.max(1, Math.floor(areaH / slot));
     const ratio = Math.max(0, Math.min(1, value / max));
     const litCells = Math.round(ratio * numCells);
+    const kernelCells = Math.round(Math.min(ratio, kernel / max) * numCells);
     const colW = Math.max(1, Math.floor((w - padX * 2 - colGap) / 2));
 
     for (let col = 0; col < 2; col++) {
@@ -201,7 +195,7 @@ export const GaugeCanvas: React.FC<GaugeCanvasProps> = ({
       for (let i = 0; i < numCells; i++) {
         const y = ledBottom - (i + 1) * slot + cellGap;
         if (i < litCells) {
-          ctx.fillStyle = GAUGE_ON;
+          ctx.fillStyle = i < kernelCells ? KERNEL_COLOR : GAUGE_ON;
           ctx.fillRect(x, y, colW, cellH);
         } else if (patternRef.current) {
           ctx.fillStyle = patternRef.current;
@@ -221,7 +215,7 @@ export const GaugeCanvas: React.FC<GaugeCanvasProps> = ({
   // Redessine à chaque changement de valeur / libellé.
   useEffect(() => {
     drawRef.current();
-  }, [value, max, label]);
+  }, [value, kernel, max, label]);
 
   // Ajuste la résolution du canvas à sa taille CSS réelle (re-render au resize
   // du conteneur, pour que la jauge s'étire avec la fenêtre).

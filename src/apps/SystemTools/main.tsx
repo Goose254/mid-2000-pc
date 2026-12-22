@@ -1,3 +1,4 @@
+import type { DocumentLaunchArgs } from '@/components/organisms/FileDialog/useFileDocument';
 import { FIXED_WINDOW, SHEET_WINDOW, singleWindowApp } from '@/apps/singleWindowApp';
 import { CharacterMapMainWindow } from './components/CharacterMap';
 import { DefragmenterMainWindow } from './components/Defragmenter';
@@ -11,7 +12,7 @@ import { VolumeMixerMainWindow } from './components/VolumeMixer';
 export const CharacterMapApp = singleWindowApp(CharacterMapMainWindow, FIXED_WINDOW);
 export const DefragmenterApp = singleWindowApp(DefragmenterMainWindow);
 export const DiskCleanupApp = singleWindowApp(DiskCleanupMainWindow, SHEET_WINDOW);
-export const RegistryEditorApp = singleWindowApp(RegistryEditorMainWindow);
+export const RegistryEditorApp = singleWindowApp<DocumentLaunchArgs>(RegistryEditorMainWindow);
 export const SoundRecorderApp = singleWindowApp(SoundRecorderMainWindow, FIXED_WINDOW);
 export const SystemInformationApp = singleWindowApp(SystemInformationMainWindow);
 export const VolumeMixerApp = singleWindowApp(VolumeMixerMainWindow, FIXED_WINDOW);

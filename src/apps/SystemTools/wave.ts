@@ -27,6 +27,24 @@ export const toDataUrl = (bytes: Uint8Array): string => {
   return `data:audio/wav;base64,${btoa(text)}`;
 };
 
+/** Ajoute un son à un autre : à sa place, le reste repoussé, ou par-dessus. */
+export const insertAt = (samples: Float32Array, added: Float32Array, index: number): Float32Array => {
+  const next = new Float32Array(samples.length + added.length);
+  next.set(samples.subarray(0, index));
+  next.set(added, index);
+  next.set(samples.subarray(index), index + added.length);
+  return next;
+};
+
+export const mixAt = (samples: Float32Array, added: Float32Array, index: number): Float32Array => {
+  const next = new Float32Array(Math.max(samples.length, index + added.length));
+  next.set(samples);
+  added.forEach((sample, offset) => {
+    next[index + offset] = Math.max(-1, Math.min(1, next[index + offset] + sample));
+  });
+  return next;
+};
+
 export const amplify = (samples: Float32Array, factor: number): Float32Array => samples.map((sample) => Math.max(-1, Math.min(1, sample * factor)));
 export const reverse = (samples: Float32Array): Float32Array => samples.slice().reverse();
 

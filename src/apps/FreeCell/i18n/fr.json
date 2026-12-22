@@ -1,43 +1,63 @@
 {
-    "title": "FreeCell - Partie n° {{number}}",
+    "title": "Jeu FreeCell n° {{number}}",
     "left": "Cartes restantes : {{cards}}",
     "menu": {
-        "game": "Jeu",
+        "game": "Partie",
         "new": "Nouvelle partie",
-        "select": "Choisir une partie...",
-        "restart": "Recommencer la partie",
+        "select": "Choisir une partie",
+        "restart": "Redémarrer la partie",
         "statistics": "Statistiques...",
         "undo": "Annuler",
         "exit": "Quitter",
-        "about": "À propos de FreeCell"
+        "about": "À propos de FreeCell...",
+        "options": "Options..."
     },
     "select": {
-        "title": "Numéro de la partie",
-        "label": "Choisissez un numéro de partie de 1 à {{last}} :"
+        "title": "Numéro de partie",
+        "label": "Choisissez un numéro de partie",
+        "range": "de 1 à {{last}}"
     },
     "statistics": {
         "title": "Statistiques de FreeCell",
-        "total": "Total : {{percent}} %",
+        "total": "Total",
         "won": "gagnées :",
         "lost": "perdues :",
-        "streaks": "Séries",
+        "streaks": "Tendance",
         "current": "en cours :",
-        "wins": "victoires",
-        "losses": "défaites",
-        "clear": "Effacer"
+        "wins": "gains :",
+        "losses": "pertes :",
+        "clear": "Effacer",
+        "session": "Cette session",
+        "percent": "{{percent}} %",
+        "streakWon_one": "{{count}} gagnée",
+        "streakWon_other": "{{count}} gagnées",
+        "streakLost_one": "{{count}} perte",
+        "streakLost_other": "{{count}} perdues",
+        "confirmClear": "Voulez-vous vraiment supprimer les statistiques ?"
     },
     "column": {
-        "title": "Déplacer vers une colonne vide...",
-        "all": "Déplacer la colonne",
+        "title": "Déplacement vers une colonne vide...",
+        "all": "Déplacer une colonne",
         "one": "Déplacer une seule carte"
     },
     "resign": "Voulez-vous abandonner cette partie ?",
     "won": {
         "title": "Partie terminée",
-        "message": "Félicitations, vous avez gagné !\nVoulez-vous rejouer ?"
+        "message": "Félicitations, vous avez gagné !\n\nVoulez-vous rejouer ?",
+        "select": "Choisir une partie"
     },
     "stuck": {
         "title": "Partie terminée",
-        "message": "Désolé, vous avez perdu : il n'y a plus de coup possible.\nVoulez-vous rejouer ?"
-    }
+        "message": "Désolé, vous avez perdu. Il n'y a plus de déplacements autorisés.\nVoulez-vous rejouer ?",
+        "same": "Partie identique"
+    },
+    "credit": "par Jim Horne",
+    "options": {
+        "title": "Options de FreeCell",
+        "warns": "Avertir en cas de déplacements non autorisés",
+        "isQuick": "Jeu rapide (sans animation)",
+        "parks": "Un double-clic déplace la carte vers une place libre"
+    },
+    "illegal": "Ce déplacement n'est pas permis.",
+    "tooMany": "Ce déplacement nécessite {{needed}} cartes. Vous ne pouvez en déplacer que {{most}}."
 }

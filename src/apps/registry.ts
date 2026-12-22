@@ -60,6 +60,17 @@ import EventViewerIcon from '@/assets/icons/event-viewer.png';
 import ServicesIcon from '@/assets/icons/services.svg';
 import MsconfigIcon from '@/assets/icons/msconfig.svg';
 import MovieMakerIcon from '@/assets/icons/movie-maker.svg';
+import HeavyWeatherIcon from '@/assets/icons/heavy-weather.svg';
+import InternetSpadesIcon from '@/assets/icons/internet-spades.svg';
+import InternetBackgammonIcon from '@/assets/icons/internet-backgammon.svg';
+import SystemRestoreIcon from '@/assets/icons/system-restore.svg';
+import ScheduledTasksIcon from '@/assets/icons/scheduled-tasks.svg';
+import PerformanceIcon from '@/assets/icons/performance.svg';
+import DxdiagIcon from '@/assets/icons/dxdiag.svg';
+import MagnifierIcon from '@/assets/icons/magnifier.svg';
+import RemoteDesktopIcon from '@/assets/icons/remote-desktop.svg';
+import PhoneDialerIcon from '@/assets/icons/phone-dialer.svg';
+import ClipbookIcon from '@/assets/icons/clipbook.png';
 import PaintIcon from '@/assets/icons/paint.svg';
 import type { PictureViewerLaunchArgs } from './PictureViewer/main';
 import type { CommandPromptLaunchArgs } from './CommandPrompt/main';
@@ -329,6 +340,16 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     load: () => import('./Paint/main').then((module) => module.PaintApp),
   }),
   defineApp<DocumentLaunchArgs>({
+    id: 'regedit.exe',
+    executables: ['regedit.exe', 'regedt32.exe'],
+    nameKey: 'apps.registryEditor',
+    icons: sameIcon(RegistryEditorIcon),
+    opens: ['reg'],
+    multiInstance: false,
+    defaultWindowSize: { width: 660, height: 430 },
+    load: () => import('./SystemTools/main').then((module) => module.RegistryEditorApp),
+  }),
+  defineApp<DocumentLaunchArgs>({
     id: 'notepad.exe',
     executables: ['notepad.exe'],
     programFolder: 'accessories',
@@ -405,7 +426,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     defaultWindowSize: { width: 404, height: 485 },
     load: () => import('./Regional/main').then((module) => module.RegionalApp),
   }),
-  defineApp({
+  defineApp<{ tab?: string }>({
     id: 'sysdm.cpl',
     executables: ['sysdm.cpl'],
     nameKey: 'apps.system',
@@ -620,15 +641,6 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     defaultWindowSize: { width: 276, height: 159 },
     load: () => import('./SystemTools/main').then((module) => module.SoundRecorderApp),
   }),
-  defineApp({
-    id: 'regedit.exe',
-    executables: ['regedit.exe', 'regedt32.exe'],
-    nameKey: 'apps.registryEditor',
-    icons: sameIcon(RegistryEditorIcon),
-    multiInstance: false,
-    defaultWindowSize: { width: 660, height: 430 },
-    load: () => import('./SystemTools/main').then((module) => module.RegistryEditorApp),
-  }),
   defineApp<MailLaunchArgs>({
     id: 'msimn.exe',
     executables: ['msimn.exe'],
@@ -820,6 +832,114 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     multiInstance: false,
     desktop: [{ id: 'minesweeper' }],
     load: () => import('./Minesweeper/main').then((module) => module.MinesweeperApp),
+  }),
+  defineApp({
+    id: 'grostemps.exe',
+    executables: ['grostemps.exe', 'pinball.exe'],
+    programFolder: 'games',
+    nameKey: 'apps.heavyWeather',
+    icons: sameIcon(HeavyWeatherIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 616, height: 644 },
+    load: () => import('./HeavyWeather/main').then((module) => module.HeavyWeatherApp),
+  }),
+  defineApp({
+    id: 'shvlzm.exe',
+    executables: ['shvlzm.exe'],
+    programFolder: 'games',
+    nameKey: 'apps.internetSpades',
+    icons: sameIcon(InternetSpadesIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 626, height: 515 },
+    load: () => import('./ZoneGames/main').then((module) => module.SpadesApp),
+  }),
+  defineApp({
+    id: 'bckgzm.exe',
+    executables: ['bckgzm.exe'],
+    programFolder: 'games',
+    nameKey: 'apps.internetBackgammon',
+    icons: sameIcon(InternetBackgammonIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 648, height: 532 },
+    load: () => import('./ZoneGames/main').then((module) => module.BackgammonApp),
+  }),
+  defineApp({
+    id: 'rstrui.exe',
+    executables: ['rstrui.exe'],
+    programFolder: 'systemTools',
+    nameKey: 'apps.systemRestore',
+    icons: sameIcon(SystemRestoreIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 776, height: 573 },
+    load: () => import('./SystemRestore/main').then((module) => module.SystemRestoreApp),
+  }),
+  defineApp({
+    id: 'mstask.exe',
+    executables: ['mstask.exe'],
+    programFolder: 'systemTools',
+    nameKey: 'apps.scheduledTasks',
+    icons: sameIcon(ScheduledTasksIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 640, height: 440 },
+    load: () => import('./ScheduledTasks/main').then((module) => module.ScheduledTasksApp),
+  }),
+  defineApp({
+    id: 'perfmon.msc',
+    executables: ['perfmon.msc', 'perfmon.exe'],
+    nameKey: 'apps.performance',
+    icons: sameIcon(PerformanceIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 800, height: 560 },
+    load: () => import('./Performance/main').then((module) => module.PerformanceApp),
+  }),
+  defineApp({
+    id: 'dxdiag.exe',
+    executables: ['dxdiag.exe'],
+    nameKey: 'apps.dxdiag',
+    icons: sameIcon(DxdiagIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 732, height: 533 },
+    load: () => import('./DxDiag/main').then((module) => module.DxDiagApp),
+  }),
+  defineApp({
+    id: 'magnify.exe',
+    executables: ['magnify.exe'],
+    programFolder: 'accessibility',
+    nameKey: 'apps.magnifier',
+    icons: sameIcon(MagnifierIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 288, height: 326 },
+    load: () => import('./Magnifier/main').then((module) => module.MagnifierApp),
+  }),
+  defineApp<DocumentLaunchArgs>({
+    id: 'mstsc.exe',
+    executables: ['mstsc.exe'],
+    opens: ['rdp'],
+    programFolder: 'communications',
+    nameKey: 'apps.remoteDesktop',
+    icons: sameIcon(RemoteDesktopIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 411, height: 212 },
+    load: () => import('./RemoteDesktop/main').then((module) => module.RemoteDesktopApp),
+  }),
+  defineApp({
+    id: 'dialer.exe',
+    executables: ['dialer.exe'],
+    programFolder: 'communications',
+    nameKey: 'apps.phoneDialer',
+    icons: sameIcon(PhoneDialerIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 600, height: 400 },
+    load: () => import('./PhoneDialer/main').then((module) => module.PhoneDialerApp),
+  }),
+  defineApp({
+    id: 'clipbrd.exe',
+    executables: ['clipbrd.exe'],
+    nameKey: 'apps.clipBook',
+    icons: sameIcon(ClipbookIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 560, height: 380 },
+    load: () => import('./ClipBook/main').then((module) => module.ClipBookApp),
   }),
 ];
 

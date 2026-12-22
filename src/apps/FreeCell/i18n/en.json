@@ -4,27 +4,36 @@
     "menu": {
         "game": "Game",
         "new": "New Game",
-        "select": "Select Game...",
+        "select": "Select Game",
         "restart": "Restart Game",
         "statistics": "Statistics...",
         "undo": "Undo",
         "exit": "Exit",
-        "about": "About FreeCell"
+        "about": "About FreeCell...",
+        "options": "Options..."
     },
     "select": {
         "title": "Game Number",
-        "label": "Select a game number from 1 to {{last}}:"
+        "label": "Select a game number",
+        "range": "from 1 to {{last}}"
     },
     "statistics": {
         "title": "FreeCell Statistics",
-        "total": "Total: {{percent}}%",
+        "total": "Total",
         "won": "won:",
         "lost": "lost:",
         "streaks": "Streaks",
         "current": "current:",
-        "wins": "wins",
-        "losses": "losses",
-        "clear": "Clear"
+        "wins": "wins:",
+        "losses": "losses:",
+        "clear": "Clear",
+        "session": "This session",
+        "percent": "{{percent}}%",
+        "streakWon_one": "{{count}} win",
+        "streakWon_other": "{{count}} wins",
+        "streakLost_one": "{{count}} loss",
+        "streakLost_other": "{{count}} losses",
+        "confirmClear": "Are you sure you want to delete all statistics?"
     },
     "column": {
         "title": "Move to Empty Column...",
@@ -34,10 +43,21 @@
     "resign": "Do you want to resign this game?",
     "won": {
         "title": "Game Over",
-        "message": "Congratulations, you win!\nDo you want to play again?"
+        "message": "Congratulations, you win!\n\nDo you want to play again?",
+        "select": "Select game"
     },
     "stuck": {
         "title": "Game Over",
-        "message": "Sorry, you lose. There are no more legal moves.\nDo you want to play again?"
-    }
+        "message": "Sorry, you lose. There are no more legal moves.\nDo you want to play again?",
+        "same": "Same game"
+    },
+    "credit": "by Jim Horne",
+    "options": {
+        "title": "FreeCell Options",
+        "warns": "Display messages on illegal moves",
+        "isQuick": "Quick play (no animation)",
+        "parks": "Double click moves card to free cell"
+    },
+    "illegal": "That move is not allowed.",
+    "tooMany": "That move requires moving {{needed}} cards. You only have enough free space to move {{most}} cards."
 }

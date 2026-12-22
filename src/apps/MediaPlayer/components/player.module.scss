@@ -381,6 +381,11 @@
     background: #dbe5fb;
   }
 
+  tbody tr[aria-selected='true'] {
+    background: var(--selection, #316ac5);
+    color: var(--selection-text, #fff);
+  }
+
   p {
     padding: 12px;
     text-align: center;

@@ -522,7 +522,21 @@
         "pages": "Pages",
         "size": "Taille",
         "submitted": "Soumis",
-        "documents": "0 document(s) dans la file d'attente"
+        "documentMenu": "Document",
+        "pauseJob": "Suspendre",
+        "resumeJob": "Reprendre",
+        "restartJob": "Redémarrage",
+        "cancelJob": "Annuler",
+        "view": "Affichage",
+        "statusBar": "Barre d'état",
+        "printing": "Impression en cours",
+        "jobPaused": "Suspendu",
+        "cancelTitle": "Imprimantes",
+        "confirmCancel": "Voulez-vous vraiment annuler tous les documents de {{printer}} ?",
+        "progress": "{{printed}}/{{pages}}",
+        "documents_one": "{{count}} document(s) dans la file d'attente",
+        "documents_other": "{{count}} document(s) dans la file d'attente",
+        "cancelKey": "Suppr"
     },
     "font": {
         "done": "Terminé",

@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useReducer, useRef, useState } from 
 import { useTranslation } from 'react-i18next';
 import styles from './calculator.module.scss';
 
+import { openHelp } from '@/apps/HelpCenter/openHelp';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { readStored, writeStored } from '@/common/utils/storage';
@@ -37,12 +38,17 @@ const RADIXES: { value: Radix; label: string; key: string }[] = [
   { value: 8, label: 'Oct', key: 'F7' },
   { value: 2, label: 'Bin', key: 'F8' },
 ];
-const ANGLES: AngleUnit[] = ['degrees', 'radians', 'grads'];
-const WORDS: { value: WordSize; label: string }[] = [
-  { value: 64, label: 'Qword' },
-  { value: 32, label: 'Dword' },
-  { value: 16, label: 'Word' },
-  { value: 8, label: 'Byte' },
+const ANGLES: { value: AngleUnit; key: string }[] = [
+  { value: 'degrees', key: 'F2' },
+  { value: 'radians', key: 'F3' },
+  { value: 'grads', key: 'F4' },
+];
+const WORDS: { value: WordSize; label?: string; key: string }[] = [
+  { value: 64, label: 'Qword', key: 'F12' },
+  { value: 32, label: 'Dword', key: 'F2' },
+  { value: 16, label: 'Word', key: 'F3' },
+  // Traduit : `word.8`.
+  { value: 8, key: 'F4' },
 ];
 
 /** Bouton : texte, touche envoyée, couleur du texte. */
@@ -189,6 +195,8 @@ export const CalculatorMainWindow: React.FC<SingleWindowProps> = ({ windowId }) 
 
   const text = displayText(state, { decimalMark, groupMark: isGrouped ? groupMark : undefined, exponential: isExponential });
 
+  const setAngle = (angle: AngleUnit) => update((current) => ({ ...current, angle }));
+
   const copy = () => void navigator.clipboard?.writeText(text.replace(/[,.]$/, '')).catch(() => undefined);
   const pasteText = (pasted: string) => {
     const number = Number(pasted.trim().replace(/[\s\u00a0\u202f]/g, '').replace(',', '.'));
@@ -207,8 +215,12 @@ export const CalculatorMainWindow: React.FC<SingleWindowProps> = ({ windowId }) 
       return;
     }
     const radix = RADIXES.find(({ key }) => key === event.key);
+    const angle = state.radix === 10 && ANGLES.find(({ key }) => key === event.key);
+    const word = state.radix !== 10 && WORDS.find(({ key }) => key === event.key);
     const letter = event.key.toUpperCase();
     if (radix && isScientific) update((current) => setRadix(current, radix.value));
+    else if (angle && isScientific) setAngle(angle.value);
+    else if (word && isScientific) update((current) => setWordSize(current, word.value));
     else if (/^[0-9]$/.test(event.key) || (state.radix === 16 && /^[A-F]$/.test(letter))) send({ type: 'digit', digit: letter });
     else if (KEYBOARD[event.key]) send(KEYBOARD[event.key]);
     else return;
@@ -266,11 +278,29 @@ export const CalculatorMainWindow: React.FC<SingleWindowProps> = ({ windowId }) 
             <MenuItem label={t('menu.standard')} mark={!isScientific && 'bullet'} onClick={() => setMode(false)} />
             <MenuItem label={t('menu.scientific')} mark={isScientific && 'bullet'} onClick={() => setMode(true)} />
             <MenuSeparator />
+            {isScientific && (
+              <>
+                {RADIXES.map(({ value, key }) => (
+                  <MenuItem key={key} label={t(`radix.${value}`)} info={key} mark={state.radix === value && 'bullet'} onClick={() => update((current) => setRadix(current, value))} />
+                ))}
+                <MenuSeparator />
+                {state.radix === 10
+                  ? ANGLES.map(({ value, key }) => (
+                      <MenuItem key={key} label={t(`angle.${value}`)} info={key} mark={state.angle === value && 'bullet'} onClick={() => setAngle(value)} />
+                    ))
+                  : WORDS.map(({ value, label, key }) => (
+                      <MenuItem key={key} label={label ?? t(`word.${value}`)} info={key} mark={state.wordSize === value && 'bullet'} onClick={() => update((current) => setWordSize(current, value))} />
+                    ))}
+                <MenuSeparator />
+              </>
+            )}
             <MenuItem label={t('menu.grouping')} mark={isGrouped && 'check'} onClick={() => change({ isGrouped: !isGrouped })} />
           </FloatingMenu>
         </WindowToolbarMenuButton>
         <WindowToolbarMenuButton label={t('common:helpMenu')}>
           <FloatingMenu>
+            <MenuItem label={t('menu.topics')} onClick={() => openHelp('calculator')} />
+            <MenuSeparator />
             <MenuItem label={t('menu.about')} onClick={() => setIsAboutOpen(true)} />
           </FloatingMenu>
         </WindowToolbarMenuButton>
@@ -291,11 +321,11 @@ export const CalculatorMainWindow: React.FC<SingleWindowProps> = ({ windowId }) 
               </fieldset>
               <fieldset>
                 {state.radix === 10
-                  ? ANGLES.map((angle) => (
-                      <Radio key={angle} name={`${windowId}-angle`} label={t(`angle.${angle}`)} checked={state.angle === angle} onChange={() => update((current) => ({ ...current, angle }))} />
+                  ? ANGLES.map(({ value }) => (
+                      <Radio key={value} name={`${windowId}-angle`} label={t(`angle.${value}`)} checked={state.angle === value} onChange={() => setAngle(value)} />
                     ))
                   : WORDS.map(({ value, label }) => (
-                      <Radio key={label} name={`${windowId}-word`} label={label} checked={state.wordSize === value} onChange={() => update((current) => setWordSize(current, value))} />
+                      <Radio key={value} name={`${windowId}-word`} label={label ?? t(`word.${value}`)} checked={state.wordSize === value} onChange={() => update((current) => setWordSize(current, value))} />
                     ))}
               </fieldset>
             </div>

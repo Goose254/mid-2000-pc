@@ -4,7 +4,11 @@
         "new": "Nouvelle partie",
         "score": "Score...",
         "exit": "Quitter",
-        "about": "À propos de la Dame de Pique"
+        "about": "À propos de la Dame de Pique",
+        "options": "Options...",
+        "sound": "Son",
+        "help": "Rubriques d'aide",
+        "quote": "Citation..."
     },
     "pass": {
         "1": "Passer à gauche",
@@ -12,18 +16,45 @@
         "3": "Passer à droite"
     },
     "status": {
-        "pass": "Choisissez trois cartes à passer à {{name}}.",
-        "play": "Choisissez une carte à jouer.",
-        "wait": "C'est à {{name}} de jouer.",
-        "trick": "{{name}} ramasse le pli."
+        "pass": "Sélectionnez trois cartes à passer à {{name}}.",
+        "play": "Choisissez une carte.",
+        "wait": "C'est le tour de {{name}}...",
+        "trick": "{{name}} ramasse le pli.",
+        "accept": "Appuyez sur OK pour accepter les cartes."
     },
     "illegal": {
         "first": "Vous devez commencer par le deux de trèfle.",
-        "follow": "Vous ne pouvez pas jouer cette carte.",
-        "hearts": "Vous ne pouvez pas entamer à cœur tant qu'un cœur n'a pas été joué."
+        "follow": "Vous devez choisir une carte de la même couleur. Jouez un {{suit}}.",
+        "hearts": "Les cœurs n'ont pas encore été joués. Choisissez une autre couleur.",
+        "points": "Vous ne pouvez pas jouer une carte à point au premier tour. Faites un autre choix."
     },
     "score": {
-        "title": "Score",
-        "winner": "Partie terminée : {{name}} gagne."
+        "title": "Feuille des scores",
+        "over": "Partie terminée",
+        "won": "La partie est terminée. Vous avez gagné !",
+        "place": {
+            "0": "En première place",
+            "1": "En deuxième place",
+            "2": "En troisième place",
+            "3": "En dernière place"
+        }
+    },
+    "opponents": {
+        "1": "Aude",
+        "2": "Michel",
+        "3": "Marc"
+    },
+    "options": {
+        "title": "Options de la Dame de pique",
+        "speed": "Vitesse d'animation",
+        "slow": "Lente",
+        "normal": "Normale",
+        "fast": "Rapide",
+        "names": "Noms des joueurs"
+    },
+    "quote": {
+        "title": "Citation pour la Dame de Pique",
+        "text": "À vaincre sans péril, on triomphe sans gloire...",
+        "author": "- Corneille, Le Cid"
     }
 }

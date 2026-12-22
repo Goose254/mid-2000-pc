@@ -35,7 +35,7 @@
         },
         "format": {
             "label": "Format",
-            "wordWrap": "Retour à la ligne automatique",
+            "wordWrap": "Retour automatique à la ligne",
             "font": "Police..."
         },
         "view": {

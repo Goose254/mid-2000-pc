@@ -208,12 +208,15 @@
 .panes {
   display: flex;
   flex: 1;
-  gap: 3px;
   min-height: 0;
 
+  &[data-splitting] {
+    cursor: var(--cursor-size-we, ew-resize);
+    user-select: none;
+  }
+
   > ul {
-    flex: 0 0 36%;
-    min-width: 150px;
+    flex: 0 0 var(--tree-width, 36%);
     margin: 0;
     padding: 3px;
     border: 1px solid var(--field-edge, #7f9db9);
@@ -255,6 +258,79 @@
     &[data-selected='true'] {
       outline: 1px dotted #ce953a;
       outline-offset: -1px;
+      background: var(--selection, #316ac5);
+      color: var(--selection-text, #fff);
+    }
+  }
+}
+
+.splitter {
+  flex: 0 0 3px;
+  cursor: var(--cursor-size-we, ew-resize);
+  touch-action: none;
+}
+
+// Octets d'une valeur du Registre.
+.hex {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 2px 4px;
+  border: 1px solid var(--field-edge, #7f9db9);
+  background: #fff;
+  outline: none;
+  overflow: auto;
+  cursor: text;
+  font: 13px/15px 'Courier New', monospace;
+
+  > div {
+    display: flex;
+    white-space: pre;
+  }
+
+  span {
+    width: 26px;
+    height: 15px;
+  }
+
+  div > :first-child {
+    width: 48px;
+  }
+
+  div > :last-child {
+    width: auto;
+    margin-left: 6px;
+  }
+
+  &:focus [data-caret] {
+    box-shadow: inset 1px 0 #000;
+  }
+}
+
+.dump {
+  box-sizing: border-box;
+  height: 100%;
+  margin: 0;
+  padding: 2px 3px;
+  border: 1px solid var(--field-edge, #7f9db9);
+  background: #fff;
+  overflow: auto;
+  font: 12px/14px 'Courier New', monospace;
+}
+
+.choices {
+  box-sizing: border-box;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--field-edge, #7f9db9);
+  background: #fff;
+  list-style: none;
+  overflow: auto;
+
+  li {
+    padding: 0 3px;
+
+    &[aria-selected='true'] {
       background: var(--selection, #316ac5);
       color: var(--selection-text, #fff);
     }
@@ -324,7 +400,7 @@
       box-shadow: 1px 0 #fff;
     }
 
-    &:last-child {
+    &:last-child:not(.master) {
       flex-basis: 94px;
 
       &::after {
@@ -333,8 +409,15 @@
     }
   }
 
+  .advanced {
+    top: 225px;
+    left: 6px;
+    width: 120px;
+    height: 23px;
+  }
+
   // Le réglage général, plus large, est tout à fait séparé des autres.
-  > div:first-child {
+  > .master {
     flex-basis: 139px;
     margin-right: 7px;
 
@@ -449,6 +532,18 @@
     left: 0;
     white-space: nowrap;
   }
+}
+
+.lineList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 3px;
+  overflow: auto;
+  border: 1px solid var(--field-border, #7f9db9);
+  background: #fff;
 }
 
 // --- Magnétophone : un programme resté à l'apparence de Windows 95 --------------------------

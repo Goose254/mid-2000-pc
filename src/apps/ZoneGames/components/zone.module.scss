@@ -1,0 +1,199 @@
+.window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--face);
+}
+
+.tableArea {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.table {
+  position: relative;
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+  font-family: var(--font-arial);
+  transform-origin: 50% 0;
+  user-select: none;
+}
+
+// --- Conversation ---------------------------------------------------------
+.chat {
+  display: flex;
+  flex: 1;
+  min-height: 61px;
+}
+
+.chatText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.history {
+  flex: 1;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 1px 3px;
+  border: 1px solid var(--field-edge, #7f9db9);
+  background: #fff;
+  color: #000;
+  font: 11px/13px Verdana, 'DejaVu Sans', sans-serif;
+  outline: none;
+  overflow-y: auto;
+  user-select: text;
+
+  p {
+    margin: 0;
+  }
+}
+
+.system {
+  color: #00f;
+}
+
+.phrases {
+  display: flex;
+  width: 100%;
+}
+
+.chatPanel {
+  display: flex;
+  flex-shrink: 0;
+  width: 165px;
+  font-size: 11px;
+  overflow: hidden;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    width: 60px;
+    padding: 1px 0 0 5px;
+    line-height: 18px;
+
+    > b {
+      font-family: Verdana, 'DejaVu Sans', sans-serif;
+      font-size: 11px;
+      line-height: 16px;
+    }
+
+    > label {
+      height: 18px;
+    }
+  }
+
+  > ul {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 2px 0 0;
+    line-height: 15px;
+    list-style: none;
+    white-space: nowrap;
+  }
+}
+
+// --- Présentation, recherche et fin de partie -----------------------------
+.banner {
+  color: #fff;
+  font-family: var(--font-arial);
+
+  small {
+    position: absolute;
+    top: 184px;
+    left: 7px;
+    font: 9px/10px var(--font-ui-9);
+  }
+}
+
+.bannerName {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  font-size: 21px;
+  line-height: 32px;
+  white-space: nowrap;
+}
+
+.offer > button {
+  position: relative;
+  display: block;
+  width: 380px;
+  height: 200px;
+  padding: 0;
+  border: 0;
+  color: #ffffcc;
+  font: bold 16px/18px var(--font-arial);
+  overflow: hidden;
+
+  > img {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  > span {
+    position: absolute;
+    white-space: nowrap;
+  }
+}
+
+.decision {
+  padding-left: 10px;
+  box-sizing: border-box;
+
+  &::before {
+    position: absolute;
+    top: 5px;
+    left: 0;
+    width: 3px;
+    height: 3px;
+    background: #000;
+    content: '';
+  }
+}
+
+.divider {
+  box-sizing: border-box;
+  border-right: 1px solid #fff;
+  border-left: 1px solid var(--face-shadow);
+}
+
+.warning {
+  font: 9px/11px var(--font-ui-9);
+}
+
+// --- Boutons dessinés -----------------------------------------------------
+.face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  background-position: var(--idle);
+  background-repeat: no-repeat;
+  font: bold 13px/15px var(--font-arial);
+  white-space: nowrap;
+  outline: none;
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    background-position: var(--hot);
+  }
+
+  &:active:not(:disabled) {
+    background-position: var(--down);
+  }
+
+  &:disabled {
+    background-position: var(--off);
+  }
+}

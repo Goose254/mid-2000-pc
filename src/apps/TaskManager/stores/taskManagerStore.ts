@@ -45,6 +45,8 @@ export function getRefreshIntervalMs(rate: RefreshRate): number {
 export const TAB_APPLICATIONS = 0;
 export const TAB_PROCESSES = 1;
 export const TAB_PERFORMANCE = 2;
+export const TAB_NETWORK = 3;
+export const TAB_USERS = 4;
 
 /** Options du menu « Options ». */
 export interface TaskManagerOptions {
@@ -53,7 +55,43 @@ export interface TaskManagerOptions {
   minimizeOnUse: boolean;
   /** Réduit, il n'a plus de bouton dans la barre des tâches, seulement son icône. */
   hideWhenMinimized: boolean;
+  /** Processus : « Afficher les tâches 16 bits ». */
+  show16Bit: boolean;
+  /** Performances : part du noyau, en rouge. */
+  kernelTimes: boolean;
+  /** Performances : « Un graphique par UC ». */
+  graphPerCpu: boolean;
+  /** Mise en réseau. */
+  networkAlwaysActive: boolean;
+  cumulative: boolean;
+  autoScale: boolean;
+  showScale: boolean;
+  bytesSent: boolean;
+  bytesReceived: boolean;
+  bytesTotal: boolean;
+  /** Utilisateurs : « ORDINATEUR\\nom ». */
+  fullAccountName: boolean;
 }
+
+/** Présentation de l'onglet Applications. */
+export type TaskView = 'large' | 'small' | 'details';
+
+const DEFAULT_OPTIONS: TaskManagerOptions = {
+  alwaysOnTop: false,
+  minimizeOnUse: true,
+  hideWhenMinimized: false,
+  show16Bit: true,
+  kernelTimes: false,
+  graphPerCpu: true,
+  networkAlwaysActive: false,
+  cumulative: false,
+  autoScale: true,
+  showScale: true,
+  bytesSent: false,
+  bytesReceived: false,
+  bytesTotal: true,
+  fullAccountName: false,
+};
 
 /** Colonnes facultatives de l'onglet Processus, dans l'ordre d'affichage. */
 export const PROCESS_COLUMNS = [
@@ -66,11 +104,44 @@ export const PROCESS_COLUMNS = [
   'peakMemoryKo',
   'memoryDeltaKo',
   'pageFaults',
+  'userObjects',
+  'ioReads',
+  'ioReadBytes',
+  'pageFaultsDelta',
   'virtualMemoryKo',
+  'pagedPoolKo',
+  'nonPagedPoolKo',
+  'priority',
   'handles',
   'threads',
+  'gdiObjects',
+  'ioWrites',
+  'ioWriteBytes',
+  'ioOther',
+  'ioOtherBytes',
 ] as const;
 export type ProcessColumn = (typeof PROCESS_COLUMNS)[number];
+
+/** Colonnes facultatives de l'onglet Mise en réseau. */
+export const NETWORK_COLUMNS = [
+  'description',
+  'usage',
+  'speed',
+  'state',
+  'sentThroughput',
+  'receivedThroughput',
+  'throughput',
+  'sent',
+  'received',
+  'bytes',
+  'sentDelta',
+  'receivedDelta',
+  'bytesDelta',
+] as const;
+export type NetworkColumn = (typeof NETWORK_COLUMNS)[number];
+
+export const USER_COLUMNS = ['id', 'status', 'client', 'session'] as const;
+export type UserColumn = (typeof USER_COLUMNS)[number];
 
 export type Priority = 'realtime' | 'high' | 'aboveNormal' | 'normal' | 'belowNormal' | 'low';
 
@@ -79,16 +150,24 @@ const SETTINGS_KEY = 'mid-2000-pc-taskmgr-v1';
 interface Settings {
   options: TaskManagerOptions;
   columns: ProcessColumn[];
+  networkColumns: NetworkColumn[];
+  userColumns: UserColumn[];
+  taskView: TaskView;
 }
 
 /** Comme sous Windows, les options sont retenues d'une utilisation à l'autre. */
 const loadSettings = (): Settings => {
   const stored = readStored(SETTINGS_KEY) as Partial<Settings> | null;
   return {
-    options: { alwaysOnTop: false, minimizeOnUse: false, hideWhenMinimized: false, ...stored?.options },
+    options: { ...DEFAULT_OPTIONS, ...stored?.options },
     columns: Array.isArray(stored?.columns)
       ? PROCESS_COLUMNS.filter((column) => stored.columns?.includes(column))
       : ['userName', 'cpu', 'memoryKo'],
+    networkColumns: Array.isArray(stored?.networkColumns)
+      ? NETWORK_COLUMNS.filter((column) => stored.networkColumns?.includes(column))
+      : ['usage', 'speed', 'state'],
+    userColumns: Array.isArray(stored?.userColumns) ? USER_COLUMNS.filter((column) => stored.userColumns?.includes(column)) : [...USER_COLUMNS],
+    taskView: stored?.taskView ?? 'details',
   };
 };
 
@@ -99,6 +178,14 @@ interface TaskManagerState extends Settings {
   cpuHistory: number[];
   pfHistory: number[];
   netHistory: number[];
+  /** Octets passés par la carte réseau depuis l'ouverture de la session. */
+  netSent: number;
+  netReceived: number;
+  /** Fenêtre choisie dans l'onglet Applications, que vise le menu Fenêtres. */
+  selectedTaskId: string | null;
+  selectTask: (id: string | null) => void;
+  resetNetwork: () => void;
+  setTaskView: (view: TaskView) => void;
   commitPeakKo: number;
   /** pids des processus système synthétiques terminés par l'utilisateur. */
   terminatedPids: Set<string>;
@@ -121,6 +208,8 @@ interface TaskManagerState extends Settings {
   setPriority: (pid: string, priority: Priority) => void;
   toggleOption: (option: keyof TaskManagerOptions) => void;
   setColumns: (columns: ProcessColumn[]) => void;
+  setNetworkColumns: (columns: NetworkColumn[]) => void;
+  setUserColumns: (columns: UserColumn[]) => void;
   /** Avance d'un pas la simulation et rafraîchit métriques + historiques. */
   tick: () => void;
 }
@@ -145,6 +234,14 @@ function runningUserInstances() {
     .instances.filter((instance) => windows.some((window) => window.appPid === instance.pid));
 }
 
+/** Débit d'une liaison à 100 Mbits/s, en octets par seconde. */
+export const LINK_BYTES = 12_500_000;
+/** Part des octets envoyés dans le trafic simulé. */
+export const SENT_SHARE = 0.3;
+
+const save = ({ options, columns, networkColumns, userColumns, taskView }: Settings) =>
+  writeStored(SETTINGS_KEY, { options, columns, networkColumns, userColumns, taskView } satisfies Settings);
+
 export const useTaskManagerStore = create<TaskManagerState>((set, get) => ({
   ...loadSettings(),
   tickCount: 0,
@@ -153,11 +250,23 @@ export const useTaskManagerStore = create<TaskManagerState>((set, get) => ({
   cpuHistory: [],
   pfHistory: [],
   netHistory: [],
+  netSent: 0,
+  netReceived: 0,
+  selectedTaskId: null,
   commitPeakKo: 0,
   terminatedPids: new Set<string>(),
   priorities: {},
   activeTabIndex: 0,
   processToSelect: null,
+
+  selectTask: (selectedTaskId) => set({ selectedTaskId }),
+
+  resetNetwork: () => set({ netHistory: [], netSent: 0, netReceived: 0 }),
+
+  setTaskView: (taskView) => {
+    set({ taskView });
+    save(get());
+  },
 
   setRefreshRate: (rate) => set({ refreshRate: rate }),
 
@@ -181,6 +290,9 @@ export const useTaskManagerStore = create<TaskManagerState>((set, get) => ({
       cpuHistory: [],
       pfHistory: [],
       netHistory: [],
+      netSent: 0,
+      netReceived: 0,
+      selectedTaskId: null,
       commitPeakKo: 0,
       activeTabIndex: 0,
       processToSelect: null,
@@ -190,15 +302,24 @@ export const useTaskManagerStore = create<TaskManagerState>((set, get) => ({
     set((state) => ({ priorities: { ...state.priorities, [pid]: priority } })),
 
   toggleOption: (option) => {
-    const { options, columns } = get();
-    const next = { ...options, [option]: !options[option] };
-    set({ options: next });
-    writeStored(SETTINGS_KEY, { options: next, columns } satisfies Settings);
+    const { options } = get();
+    set({ options: { ...options, [option]: !options[option] } });
+    save(get());
   },
 
   setColumns: (columns) => {
     set({ columns });
-    writeStored(SETTINGS_KEY, { options: get().options, columns } satisfies Settings);
+    save(get());
+  },
+
+  setNetworkColumns: (networkColumns) => {
+    set({ networkColumns });
+    save(get());
+  },
+
+  setUserColumns: (userColumns) => {
+    set({ userColumns });
+    save(get());
   },
 
   tick: () => {
@@ -211,6 +332,9 @@ export const useTaskManagerStore = create<TaskManagerState>((set, get) => ({
       state.terminatedPids
     );
     const networkUsage = computeNetworkUsage(nextTick);
+    // Sans « Onglet toujours actif », le réseau n'est relevé que lorsqu'on le regarde.
+    const watchesNetwork = state.options.networkAlwaysActive || state.activeTabIndex === TAB_NETWORK;
+    const bytes = (networkUsage / 100) * LINK_BYTES;
     const pfUsage = (metrics.commitTotalKo / metrics.commitLimitKo) * 100;
 
     set({
@@ -219,7 +343,11 @@ export const useTaskManagerStore = create<TaskManagerState>((set, get) => ({
       commitPeakKo: Math.max(state.commitPeakKo, metrics.commitTotalKo),
       cpuHistory: pushHistory(state.cpuHistory, metrics.cpuUsage),
       pfHistory: pushHistory(state.pfHistory, pfUsage),
-      netHistory: pushHistory(state.netHistory, networkUsage),
+      ...(watchesNetwork && {
+        netHistory: pushHistory(state.netHistory, networkUsage),
+        netSent: state.netSent + Math.round(bytes * SENT_SHARE),
+        netReceived: state.netReceived + Math.round(bytes * (1 - SENT_SHARE)),
+      }),
     });
   },
 }));

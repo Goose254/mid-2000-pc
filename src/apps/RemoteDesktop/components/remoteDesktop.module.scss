@@ -1,0 +1,250 @@
+@use '../../../styles/frame';
+
+// Microsoft Sans Serif, comme toutes les boîtes à part.
+.connection,
+.dialog,
+.view,
+.fullScreen {
+  --font-ui: var(--font-dialog);
+
+  font-family: var(--font-ui);
+  font-size: 11px;
+}
+
+.connection {
+  height: 100%;
+  background: var(--face);
+}
+
+.wrap {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.off {
+  color: var(--face-shadow, #aca899);
+  text-shadow: 1px 1px #fff;
+}
+
+.banner {
+  color: #fff;
+  font-family: Tahoma, var(--font-ui);
+
+  > img {
+    position: absolute;
+  }
+
+  > span,
+  > strong {
+    position: absolute;
+    left: 84px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  > span {
+    top: 11px;
+    font-size: 20px;
+  }
+
+  > strong {
+    top: 34px;
+    font-size: 24px;
+  }
+}
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.panel {
+  flex: 1;
+  border: 1px solid #fcfcfe;
+  border-top-width: 2px;
+  background: var(--face-sheet) padding-box;
+}
+
+.centered {
+  text-align: left;
+}
+
+.colorBar {
+  overflow: hidden;
+  border: 1px solid;
+  border-color: #aca899 #fff #fff #aca899;
+}
+
+.tree {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 1px;
+  border: 1px solid var(--field-edge, #7f9db9);
+  background: #fff;
+  outline: none;
+  overflow: auto;
+
+  [role='treeitem'] {
+    display: flex;
+    align-items: center;
+    height: 16px;
+
+    > img {
+      margin: 0 3px 0 5px;
+    }
+
+    > span {
+      padding: 1px 2px;
+    }
+
+    &[aria-level='2'] {
+      padding-left: 33px;
+    }
+
+    &[aria-selected='true'] > span {
+      background: var(--face);
+    }
+  }
+
+  &:focus [aria-selected='true'] > span {
+    background: var(--selection, #316ac5);
+    color: var(--selection-text, #fff);
+  }
+}
+
+// Case « + » ou « − » d'une branche.
+.expander {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  margin-left: 5px;
+  border: 1px solid #7b9ebd;
+  border-radius: 1px;
+  background:
+    linear-gradient(#000, #000) center / 5px 1px no-repeat,
+    linear-gradient(#000, #000) center / 1px 5px no-repeat,
+    linear-gradient(135deg, #fff 40%, #d2cec0);
+
+  &[data-open] {
+    background:
+      linear-gradient(#000, #000) center / 5px 1px no-repeat,
+      linear-gradient(135deg, #fff 40%, #d2cec0);
+  }
+}
+
+// --- Ordinateur distant ----------------------------------------------------
+
+.view {
+  height: 100%;
+  background: #000;
+  overflow: auto;
+}
+
+.fullScreen {
+  position: fixed;
+  inset: 0;
+  // Par-dessus la barre des tâches et ses bulles, sous l'écran de veille.
+  z-index: 13000;
+  background: #000;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.desktop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #000;
+
+  &[data-ready] {
+    background: #004e98;
+  }
+}
+
+.modal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+}
+
+.frame {
+  outline: none;
+
+  @include frame.fixed;
+  @include frame.faces('-fixed');
+}
+
+.frameBody {
+  padding: 0 3px;
+  background:
+    var(--side-left) left / 3px 100% no-repeat,
+    var(--side-right) right / 3px 100% no-repeat,
+    var(--face);
+}
+
+.frameBottom {
+  @include frame.bottom;
+}
+
+.barZone {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(440px, 80vw);
+  translate: -50%;
+}
+
+// Trapèze : deux fonds découpés, le premier fait le filet noir.
+.bar {
+  height: 22px;
+  background: #000;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 21px) 100%, 21px 100%);
+  transition: translate 0.25s linear;
+
+  [data-hidden] > & {
+    // Il en reste un filet, où la souris la rappelle.
+    translate: 0 -20px;
+  }
+
+  > div {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    height: 21px;
+    padding: 0 26px;
+    background: var(--tooltip, #ffffe1);
+    clip-path: polygon(1px 0, calc(100% - 1px) 0, calc(100% - 21px) 100%, 21px 100%);
+  }
+
+  span {
+    flex: 1;
+    overflow: hidden;
+    color: #000;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  button {
+    display: grid;
+    place-content: center;
+    width: 17px;
+    height: 17px;
+    padding: 0;
+    border: 1px solid transparent;
+    background: none;
+
+    &:hover {
+      border-color: #fff #aca899 #aca899 #fff;
+    }
+
+    &:active {
+      border-color: #aca899 #fff #fff #aca899;
+    }
+  }
+}

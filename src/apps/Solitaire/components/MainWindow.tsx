@@ -5,11 +5,8 @@ import styles from './solitaire.module.scss';
 import SolitaireIcon from '@/assets/icons/solitaire.svg';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { useWindowsStore } from '@/common/stores/windowsStore';
-import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
-import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
-import { WindowToolbar } from '@/components/atoms/WindowToolbar/WindowToolbar';
-import { WindowToolbarMenuButton } from '@/components/atoms/WindowToolbarMenuButton/WindowToolbarMenuButton';
-import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
+import { helpItems } from '@/apps/HelpCenter/helpItems';
+import { MenuBar } from '@/components/molecules/MenuBar/MenuBar';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import RecycleStock from '@/assets/cards/stock-recycle.png';
@@ -206,24 +203,23 @@ export const SolitaireMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =
 
   return (
     <div className={styles.solitaire}>
-      <WindowToolbar variant="plain" lastToolbar>
-        <WindowToolbarMenuButton label={t('menu.game')}>
-          <FloatingMenu>
-            <MenuItem label={t('menu.deal')} info="F2" onClick={() => startGame()} />
-            <MenuSeparator />
-            <MenuItem label={t('menu.undo')} info="Ctrl+Z" disabled={!previous || hasWon} onClick={undo} />
-            <MenuItem label={t('menu.deck')} onClick={() => setDialog('deck')} />
-            <MenuItem label={t('menu.options')} onClick={() => setDialog('options')} />
-            <MenuSeparator />
-            <MenuItem label={t('menu.exit')} onClick={() => useWindowsStore.getState().requestCloseWindow(windowId)} />
-          </FloatingMenu>
-        </WindowToolbarMenuButton>
-        <WindowToolbarMenuButton label={tCommon('helpMenu')}>
-          <FloatingMenu>
-            <MenuItem label={t('menu.about')} onClick={() => setDialog('about')} />
-          </FloatingMenu>
-        </WindowToolbarMenuButton>
-      </WindowToolbar>
+      <MenuBar
+        menus={[
+          {
+            label: t('menu.game'),
+            items: [
+              { label: t('menu.deal'), info: 'F2', onClick: () => startGame() },
+              null,
+              { label: t('menu.undo'), disabled: !previous || hasWon, onClick: undo },
+              { label: t('menu.deck'), onClick: () => setDialog('deck') },
+              { label: t('menu.options'), onClick: () => setDialog('options') },
+              null,
+              { label: t('menu.exit'), onClick: () => useWindowsStore.getState().requestCloseWindow(windowId) },
+            ],
+          },
+          { label: tCommon('helpMenu'), items: [...helpItems(tCommon, 'games'), { label: t('menu.about'), onClick: () => setDialog('about') }] },
+        ]}
+      />
 
       <div
         ref={tableRef}
@@ -292,7 +288,8 @@ export const SolitaireMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =
 
       {settings.showStatusBar && (
         <div className={styles.statusBar} role="status">
-          {bonus > 0 && <span className={styles.bonus}>{t('bonus', { points: bonus })}</span>}
+          {isCascading && <span className={styles.bonus}>{t('stopCascade')}</span>}
+          {bonus > 0 && !isCascading && <span className={styles.bonus}>{t('bonus', { points: bonus })}</span>}
           {settings.scoring !== 'none' && (
             <span className={settings.scoring === 'vegas' && score < 0 ? styles.debt : undefined}>{t('score', { score: formattedScore })}</span>
           )}
@@ -308,6 +305,7 @@ export const SolitaireMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =
           title={t('menu.about')}
           program={tCommon('apps.solitaire')}
           icon={SolitaireIcon}
+          credit={t('credit')}
           onClose={() => setDialog(null)}
         />
       )}

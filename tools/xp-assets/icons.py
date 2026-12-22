@@ -31,6 +31,8 @@ ICONS = {
     'shield-red': ('wuaucpl.cpl:5', 32), 'shield-yellow': ('wuaucpl.cpl:4', 32), 'shield-green': ('wuaucpl.cpl:3', 32),
     # Accessoires et jeux
     'mixer': ('sndvol32.exe:300', 48), 'recorder': ('sndrec32.exe:10', 48), 'paint': ('mspaint.exe:2', 32),
+    'paint-stretch-x': ('mspaint.exe:114', 32), 'paint-stretch-y': ('mspaint.exe:115', 32),
+    'paint-skew-x': ('mspaint.exe:116', 32), 'paint-skew-y': ('mspaint.exe:117', 32),
     'notepad': ('notepad.exe:2', 32), 'solitaire': ('sol.exe:500', 32), 'spider': ('spider.exe:103', 32),
     'freecell': ('freecell.exe:601', 32), 'messenger': ('msnmsgr.exe:1', 48), 'on-screen-keyboard': ('osk.exe:APP_OSK', 16),
     # Fichiers et dossiers
@@ -59,6 +61,11 @@ ICONS = {
     'inet-home': ('inetcplc.dll:1301', 32), 'inet-history': ('inetcplc.dll:1303', 32), 'inet-zone': ('inetcpl.cpl:1313', 32),
     'inet-privacy': ('inetcplc.dll:1307', 32), 'inet-personal': ('inetcplc.dll:1322', 32), 'inet-connection': ('inetcplc.dll:4460', 32),
     'inet-programs': ('inetcplc.dll:4490', 32),
+    # Programmes ajoutés depuis le CD
+    'internet-spades': ('shvlzm.exe:IDI_ICON', 32), 'internet-backgammon': ('bckgzm.exe:IDI_ICON', 32),
+    'system-restore': ('rstrui.exe:110', 32), 'scheduled-tasks': ('mstask.dll:100', 32), 'performance': ('perfmon.exe:10', 32),
+    'dxdiag': ('dxdiag.exe:7000', 32), 'magnifier': ('magnify.exe:128', 32), 'remote-desktop': ('mstsc.exe:101', 32),
+    'phone-dialer': ('dialer.exe:102', 32), 'clipbook': ('clipbrd.exe:2', 32),
     # Boîtes de message
     'message-error': ('user32.dll:103', 32), 'message-warning': ('user32.dll:101', 32),
     'message-question': ('user32.dll:102', 32), 'message-info': ('user32.dll:104', 32),

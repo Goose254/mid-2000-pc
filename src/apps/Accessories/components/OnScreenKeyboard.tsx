@@ -1,19 +1,26 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './accessories.module.scss';
 
+import { openHelp } from '@/apps/HelpCenter/openHelp';
+import { DEFAULT_FONT, NotepadFont } from '@/apps/Notepad/font';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { getWorkArea } from '@/common/utils/workArea';
 import { readStored, writeStored } from '@/common/utils/storage';
-import { playSound } from '@/common/sound/playSound';
+import { playFile, soundFile } from '@/common/sound/playSound';
 import { MenuBar } from '@/components/molecules/MenuBar/MenuBar';
-import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
-import KeyboardIcon from '@/assets/icons/on-screen-keyboard.svg';
-import { characterOf, Key, KEY_GAP, KEY_WIDTH, LAYOUTS, Modifiers, NAVIGATION, NUMBER_PAD, typeKey } from '../keyboard';
+import { FontDialog } from '@/components/organisms/FontDialog/FontDialog';
+import { KeyboardAbout, KeyboardNotice, TypingDialog, TypingSettings } from './KeyboardDialogs';
+import { characterOf, inBlock, Key, KEY_GAP, KEY_WIDTH, KeyCount, mainBlock, Modifiers, NAVIGATION, NUMBER_PAD, typeKey } from '../keyboard';
 
 const SETTINGS_KEY = 'mid-2000-pc-osk-v1';
 const WIDTHS = { enhanced: 612, standard: 421 };
+const KEY_COUNTS = [
+  { count: 101, label: 'keys101' },
+  { count: 102, label: 'keys102' },
+  { count: 106, label: 'keysJapanese' },
+] as const;
 
 const RELEASED: Modifiers = { shift: false, caps: false, ctrl: false, alt: false, altGr: false };
 const MODIFIERS: Record<string, keyof Modifiers> = { Shift: 'shift', CapsLock: 'caps', Control: 'ctrl', Alt: 'alt', AltGraph: 'altGr' };
@@ -38,8 +45,13 @@ const DRAWINGS: Record<string, React.ReactNode> = {
   ArrowRight: <path d="M2 8h9V4l5 5-5 5v-4H2z" />,
 };
 
-interface Settings {
+interface Settings extends TypingSettings {
   isEnhanced: boolean;
+  isBlock: boolean;
+  /** Selon la langue, tant qu'on n'a pas choisi. */
+  keyCount: KeyCount | null;
+  font: NotepadFont | null;
+  hidesNotice: boolean;
   isOnTop: boolean;
   hasClick: boolean;
 }
@@ -49,29 +61,48 @@ export const OnScreenKeyboardMainWindow: React.FC<SingleWindowProps> = ({ window
   const { t, i18n } = useTranslation('Accessories', { keyPrefix: 'osk' });
   const { t: tCommon } = useTranslation();
   const [held, setHeld] = useState(RELEASED);
-  const [showsAbout, setShowsAbout] = useState(false);
+  const [dialog, setDialog] = useState<'typing' | 'font' | 'about' | null>(null);
+  const closeDialog = () => setDialog(null);
   const [settings, setSettings] = useState<Settings>(() => ({
     isEnhanced: true,
     isOnTop: true,
     hasClick: false,
+    isBlock: false,
+    keyCount: null,
+    font: null,
+    hidesNotice: false,
+    typing: 'click',
+    hoverDelay: 1,
+    scanDelay: 1,
+    scanKey: ' ',
     ...(readStored(SETTINGS_KEY) as Partial<Settings> | null),
   }));
-  const { isEnhanced, isOnTop, hasClick } = settings;
+  const { isEnhanced, isOnTop, hasClick, isBlock, font, typing } = settings;
+  const [showsNotice, setShowsNotice] = useState(!settings.hidesNotice);
+  const language = i18n.language.startsWith('en') ? 'en' : 'fr';
+  const keyCount = settings.keyCount ?? (language === 'en' ? 101 : 102);
+  const main = mainBlock(language, keyCount);
+  const blocks = [isBlock ? inBlock(main) : main, ...(isEnhanced ? [NAVIGATION, NUMBER_PAD] : [])];
   const change = (changes: Partial<Settings>) => {
     const next = { ...settings, ...changes };
     setSettings(next);
     writeStored(SETTINGS_KEY, next);
   };
 
-  // En bas de l'écran, et la fenêtre qui était active le redevient.
+  // En bas de l'écran.
   useEffect(() => {
-    const { windows, setWindowPosition, bringToFront } = useWindowsStore.getState();
+    const { windows, setWindowPosition } = useWindowsStore.getState();
     const { size } = windows.find(({ id }) => id === windowId)!;
     const area = getWorkArea();
     setWindowPosition(windowId, { x: Math.max(0, Math.round((area.width - size.width) / 2)), y: Math.max(0, area.height - size.height - 8) });
+  }, [windowId]);
+  // L'avertissement lu, la fenêtre qui était active le redevient.
+  useEffect(() => {
+    if (showsNotice) return;
+    const { windows, bringToFront } = useWindowsStore.getState();
     const previous = windows.filter(({ id, isMinimized }) => id !== windowId && !isMinimized).sort((a, b) => b.zIndex - a.zIndex)[0];
     if (previous) bringToFront(previous.id);
-  }, [windowId]);
+  }, [windowId, showsNotice]);
   useEffect(() => {
     const { windows, updateWindow } = useWindowsStore.getState();
     const { size } = windows.find(({ id }) => id === windowId)!;
@@ -80,7 +111,8 @@ export const OnScreenKeyboardMainWindow: React.FC<SingleWindowProps> = ({ window
   }, [windowId, isEnhanced, isOnTop]);
 
   const press = (key: Key) => {
-    if (hasClick) playSound('navigate');
+    const click = hasClick && soundFile('osk-click');
+    if (click) playFile(click);
     const modifier = MODIFIERS[key.key];
     if (modifier) {
       setHeld({ ...held, [modifier]: !held[modifier] });
@@ -92,8 +124,60 @@ export const OnScreenKeyboardMainWindow: React.FC<SingleWindowProps> = ({ window
     setHeld({ ...RELEASED, caps: held.caps });
   };
 
-  const renderBlock = (rows: Key[][]) => (
-    <div>
+  const pressRef = useRef(press);
+  pressRef.current = press;
+
+  // « Pointer pour sélectionner » : la touche s'enfonce après une attente.
+  const hoverTimer = useRef(0);
+  const stopHover = () => window.clearTimeout(hoverTimer.current);
+  const startHover = (key: Key) => {
+    if (typing !== 'hover') return;
+    stopHover();
+    hoverTimer.current = window.setTimeout(() => pressRef.current(key), settings.hoverDelay * 1000);
+  };
+  useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
+
+  // Balayage : les rangées s'allument l'une après l'autre, puis les touches de celle que l'on arrête.
+  const scanRows = blocks.flatMap((rows, block) => rows.map((keys, row) => ({ block, row, keys }))).filter(({ keys }) => keys.length > 0);
+  const [scan, setScan] = useState({ row: 0, key: -1 });
+  const scanRef = useRef({ rows: scanRows, scan });
+  scanRef.current = { rows: scanRows, scan };
+  const isScanning = typing === 'scan' && dialog === null && !showsNotice;
+  useEffect(() => {
+    if (!isScanning) return;
+    const timer = window.setInterval(() => {
+      const { rows } = scanRef.current;
+      setScan(({ row, key }) => {
+        if (key < 0) return { row: (row + 1) % rows.length, key };
+        // Une rangée parcourue sans choix : on revient aux rangées.
+        return key + 1 < rows[row].keys.length ? { row, key: key + 1 } : { row, key: -1 };
+      });
+    }, settings.scanDelay * 1000);
+    const choose = (event: KeyboardEvent) => {
+      // Les frappes du clavier visuel lui-même ne comptent pas.
+      if (!event.isTrusted || event.key !== settings.scanKey) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (event.repeat) return;
+      const { rows, scan: at } = scanRef.current;
+      if (at.key < 0) {
+        setScan({ row: at.row, key: 0 });
+        return;
+      }
+      pressRef.current(rows[at.row].keys[at.key]);
+      setScan({ row: 0, key: -1 });
+    };
+    window.addEventListener('keydown', choose, true);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('keydown', choose, true);
+    };
+  }, [isScanning, settings.scanDelay, settings.scanKey]);
+  const lit = isScanning ? scanRows[scan.row] : undefined;
+  const isLit = (block: number, row: number, key: number) => lit?.block === block && lit.row === row && (scan.key < 0 || scan.key === key);
+
+  const renderBlock = (rows: Key[][], block: number) => (
+    <div key={block}>
       {rows.map((row, index) => (
         <div key={index} className={styles.keys}>
           {row.map((key, position) => (
@@ -106,7 +190,10 @@ export const OnScreenKeyboardMainWindow: React.FC<SingleWindowProps> = ({ window
               style={{ width: key.width ?? KEY_WIDTH, marginLeft: (key.gap ?? 0) + (position ? KEY_GAP : 0) }}
               aria-label={key.key}
               aria-pressed={MODIFIERS[key.key] && held[MODIFIERS[key.key]]}
-              onClick={() => press(key)}
+              data-lit={isLit(block, index, position) || undefined}
+              onPointerEnter={() => startHover(key)}
+              onPointerLeave={stopHover}
+              onClick={() => typing !== 'hover' && press(key)}
             >
               {DRAWINGS[key.key] ? (
                 <svg viewBox="0 0 18 18">{DRAWINGS[key.key]}</svg>
@@ -130,31 +217,61 @@ export const OnScreenKeyboardMainWindow: React.FC<SingleWindowProps> = ({ window
             items: [
               { label: t('enhanced'), mark: isEnhanced && 'bullet', onClick: () => change({ isEnhanced: true }) },
               { label: t('standard'), mark: !isEnhanced && 'bullet', onClick: () => change({ isEnhanced: false }) },
+              null,
+              { label: t('boardRegular'), mark: !isBlock && 'bullet', onClick: () => change({ isBlock: false }) },
+              { label: t('boardBlock'), mark: isBlock && 'bullet', onClick: () => change({ isBlock: true }) },
+              null,
+              ...KEY_COUNTS.map(({ count, label }) => ({ label: t(label), mark: keyCount === count && ('bullet' as const), onClick: () => change({ keyCount: count }) })),
             ],
           },
           {
             label: t('settings'),
             items: [
               { label: t('onTop'), mark: isOnTop && 'check', onClick: () => change({ isOnTop: !isOnTop }) },
+              null,
               { label: t('click'), mark: hasClick && 'check', onClick: () => change({ hasClick: !hasClick }) },
+              null,
+              { label: t('typing'), onClick: () => setDialog('typing') },
+              null,
+              { label: t('font'), onClick: () => setDialog('font') },
             ],
           },
-          { label: tCommon('helpMenu'), items: [{ label: t('about'), onClick: () => setShowsAbout(true) }] },
+          { label: tCommon('helpMenu'), items: [{ label: t('contents'), onClick: () => openHelp('accessibility') }, null, { label: t('about'), onClick: () => setDialog('about') }] },
         ]}
       />
       <div
         className={styles.keyboard}
+        style={font ? ({ '--key-font': `${font.italic ? 'italic ' : ''}${font.bold ? 'bold ' : ''}${Math.min(15, Math.round((font.size * 96) / 72))}px/1.2 '${font.family}', sans-serif` } as React.CSSProperties) : undefined}
         onMouseDown={(event) => {
           // Ni focus ni fenêtre active : la frappe va à la fenêtre d'en dessous.
           event.preventDefault();
           event.stopPropagation();
         }}
       >
-        {renderBlock(LAYOUTS[i18n.language.startsWith('en') ? 'en' : 'fr'])}
-        {isEnhanced && renderBlock(NAVIGATION)}
-        {isEnhanced && renderBlock(NUMBER_PAD)}
+        {blocks.map(renderBlock)}
       </div>
-      {showsAbout && <AboutDialog windowId={windowId} title={t('about')} program={tCommon('apps.onScreenKeyboard')} icon={KeyboardIcon} onClose={() => setShowsAbout(false)} />}
+      {dialog === 'typing' && <TypingDialog windowId={windowId} settings={settings} onSubmit={({ hoverDelay, scanDelay, scanKey, ...mode }) => change({ hoverDelay, scanDelay, scanKey, typing: mode.typing })} onClose={closeDialog} />}
+      {dialog === 'font' && (
+        <FontDialog
+          windowId={windowId}
+          font={font ?? { ...DEFAULT_FONT, family: 'Arial', size: 9 }}
+          onSubmit={(next) => {
+            change({ font: next });
+            closeDialog();
+          }}
+          onClose={closeDialog}
+        />
+      )}
+      {dialog === 'about' && <KeyboardAbout windowId={windowId} onClose={closeDialog} />}
+      {showsNotice && (
+        <KeyboardNotice
+          windowId={windowId}
+          onClose={(hidesNotice) => {
+            setShowsNotice(false);
+            if (hidesNotice) change({ hidesNotice });
+          }}
+        />
+      )}
     </div>
   );
 };

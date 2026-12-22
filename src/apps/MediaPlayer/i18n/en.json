@@ -84,5 +84,11 @@
         "radio": "Radio\nTuner",
         "burn": "Copy to CD\nor Device",
         "skins": "Skin\nChooser"
+    },
+    "context": {
+        "play": "Play",
+        "add": "Add to Playlist",
+        "remove": "Remove from List",
+        "properties": "Properties"
     }
 }

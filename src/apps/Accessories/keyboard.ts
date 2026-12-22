@@ -64,6 +64,43 @@ export const LAYOUTS: Record<'fr' | 'en', Key[][]> = {
   ],
 };
 
+/** Nombre de touches du clavier dessiné. */
+export type KeyCount = 101 | 102 | 106;
+
+const isShift = ({ key }: Key) => key === 'Shift';
+const EXTRA_KEY: Key = { key: '<', shifted: '>' };
+
+/**
+ * Bloc principal d'un clavier de 101, 102 ou 106 touches : le deuxième a une touche de plus
+ * à gauche du bas, le troisième y ajoute celles du japonais autour de la barre d'espace.
+ */
+export const mainBlock = (language: 'fr' | 'en', count: KeyCount): Key[][] => {
+  const rows = LAYOUTS[language];
+  const hasExtraKey = rows[4].some(({ key }) => key === '<');
+  const letterRow = rows[4].flatMap((key, index): Key[] => {
+    if (index === 0 && isShift(key)) return count === 101 ? [{ ...key, width: 63 }] : [{ ...key, width: 36 }, ...(hasExtraKey ? [] : [EXTRA_KEY])];
+    return key.key === '<' && count === 101 ? [] : [key];
+  });
+  const bottom = rows[5].flatMap((key): Key[] =>
+    count === 106 && key.key === ' '
+      ? [{ key: 'NonConvert', label: '無' }, { ...key, width: 75 }, { key: 'Convert', label: '変' }, { key: 'KanaMode', label: 'カナ' }]
+      : [key]
+  );
+  return [...rows.slice(0, 4), letterRow, bottom];
+};
+
+/** « Disposition en bloc » : des touches carrées en colonnes, sans décalage d'une rangée à l'autre. */
+export const inBlock = (rows: Key[][]): Key[][] => {
+  const columns = Math.max(...rows.map((keys) => keys.length));
+  return rows.map((keys) => {
+    const squares = keys.map((key): Key => ({ ...key, width: undefined, gap: undefined }));
+    // La barre d'espace prend la place qui reste.
+    const space = squares.find(({ key }) => key === ' ');
+    if (space) space.width = KEY_WIDTH + (columns - keys.length) * (KEY_WIDTH + KEY_GAP);
+    return squares;
+  });
+};
+
 export const NAVIGATION: Key[][] = [
   [{ key: 'PrintScreen', label: 'psc' }, { key: 'ScrollLock', label: 'slk' }, { key: 'Pause', label: 'brk' }],
   [{ key: 'Insert', label: 'ins' }, { key: 'Home', label: 'hm' }, { key: 'PageUp', label: 'pup' }],

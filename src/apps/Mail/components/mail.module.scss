@@ -728,3 +728,48 @@
     display: none;
   }
 }
+
+// Contacts en icônes ou en liste.
+.contactIcons {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 2px 8px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 150px;
+    padding: 1px 2px;
+  }
+
+  img {
+    width: 16px;
+    height: 16px;
+  }
+
+  [aria-selected='true'] span {
+    background: var(--selection, #316ac5);
+    color: var(--selection-text, #fff);
+  }
+
+  &[data-view='large'] li {
+    flex-direction: column;
+    width: 76px;
+    text-align: center;
+
+    img {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  &[data-view='list'] {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+}

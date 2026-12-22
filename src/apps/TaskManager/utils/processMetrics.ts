@@ -74,6 +74,18 @@ export interface ProcessMetric {
   /** Mémoire virtuelle (Ko). */
   virtualMemoryKo: number;
   pageFaults: number;
+  /** Défauts de page depuis l'actualisation précédente. */
+  pageFaultsDelta: number;
+  pagedPoolKo: number;
+  nonPagedPoolKo: number;
+  userObjects: number;
+  gdiObjects: number;
+  ioReads: number;
+  ioReadBytes: number;
+  ioWrites: number;
+  ioWriteBytes: number;
+  ioOther: number;
+  ioOtherBytes: number;
   /** Temps processeur consommé (secondes). */
   cpuTime: number;
   /** Nombre de threads. */
@@ -237,6 +249,13 @@ function buildMetric(
 
   const threads = profile.threadsBase + (hashString(`${pid}:thr`) % 12);
   const handles = profile.handlesBase + (hashString(`${pid}:hnd`) % 200);
+  const faultRate = hashString(`${pid}:pf`) % 4;
+  // Seuls les programmes qui ont une fenêtre tiennent des objets graphiques.
+  const drawn = (accountOverride ?? profile.account) === 'user' ? 1 : 0;
+  const pick = (key: string, minimum: number, range: number) => minimum + (hashString(`${pid}:${key}`) % range);
+  const ioReads = pick('ior', 4, 900) + tick * (hashString(`${pid}:ior`) % 3);
+  const ioWrites = pick('iow', 1, 300) + Math.floor((tick * (hashString(`${pid}:iow`) % 3)) / 4);
+  const ioOther = pick('ioo', 40, 4000) + tick * (hashString(`${pid}:ioo`) % 5);
 
   return {
     pid,
@@ -248,7 +267,18 @@ function buildMetric(
     peakMemoryKo: Math.ceil(baseMemory * 1.03),
     memoryDeltaKo: memoryKo - memoryAt(tick - 1),
     virtualMemoryKo: Math.round(baseMemory * (0.55 + (hashString(`${pid}:vm`) % 60) / 100)),
-    pageFaults: Math.round(baseMemory / 3) + tick * (hashString(`${pid}:pf`) % 4),
+    pageFaults: Math.round(baseMemory / 3) + tick * faultRate,
+    pageFaultsDelta: faultRate,
+    pagedPoolKo: pick('pp', 8, 90),
+    nonPagedPoolKo: pick('np', 1, 9),
+    userObjects: drawn * pick('usr', 6, 120),
+    gdiObjects: drawn * pick('gdi', 12, 180),
+    ioReads,
+    ioReadBytes: ioReads * pick('iorb', 400, 5000),
+    ioWrites,
+    ioWriteBytes: ioWrites * pick('iowb', 60, 2400),
+    ioOther,
+    ioOtherBytes: ioOther * pick('ioob', 20, 160),
     cpuTime: Math.floor(tick * profile.cpuMax * 0.012) + (hashString(`${pid}:time`) % (profile.cpuMax * 3)),
     threads,
     handles,
@@ -299,6 +329,17 @@ export function computeSystemMetrics(
     memoryDeltaKo: 0,
     virtualMemoryKo: 0,
     pageFaults: 0,
+    pageFaultsDelta: 0,
+    pagedPoolKo: 0,
+    nonPagedPoolKo: 0,
+    userObjects: 0,
+    gdiObjects: 0,
+    ioReads: 0,
+    ioReadBytes: 0,
+    ioWrites: 0,
+    ioWriteBytes: 0,
+    ioOther: 0,
+    ioOtherBytes: 0,
     cpuTime: tick,
     threads: 1,
     handles: 0,

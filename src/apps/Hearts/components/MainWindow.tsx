@@ -1,29 +1,28 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './hearts.module.scss';
 
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { backUrl, faceUrl } from '@/apps/Solitaire/cardArt';
-import { Card } from '@/apps/Solitaire/game';
-import { playSound } from '@/common/sound/playSound';
+import { Card, suitOf } from '@/apps/Solitaire/game';
+import { playFile, playSound, soundFile } from '@/common/sound/playSound';
 import { useCurrentUser } from '@/common/stores/usersStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { useWindowKeys } from '@/common/utils/useWindowKeys';
 import { StatusBarItem } from '@/components/atoms/StatusBarItem/StatusBarItem';
+import { openHelp } from '@/apps/HelpCenter/openHelp';
 import { WindowStatusBar } from '@/components/atoms/WindowStatusBar/WindowStatusBar';
 import { Button } from '@/components/atoms/Button/Button';
 import { MenuBar } from '@/components/molecules/MenuBar/MenuBar';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { Dialog } from '@/components/organisms/Dialog/Dialog';
 import HeartsIcon from '@/assets/icons/hearts.svg';
-import { chooseCard, collect, dealRound, HeartsGame, legalCards, pass, PASS_OFFSETS, PASSED, play, trickWinner } from '../game';
+import { chooseCard, collect, dealRound, HeartsGame, legalCards, pass, PASS_OFFSETS, PASSED, play, QUEEN_OF_SPADES, trickWinner } from '../game';
+import { DELAYS, useHeartsOptions } from '../options';
+import { OptionsDialog, QuoteDialog } from './HeartsDialogs';
 
 const WIDTH = 540;
 const HEIGHT = 440;
-const PLAY_MS = 420;
-const TRICK_MS = 1000;
-/** Les trois adversaires de Windows XP. */
-const OPPONENTS = ['Pauline', 'Michele', 'Ben'];
 
 /** Où chaque joueur pose sa carte, et d'où elle vient : bas, gauche, haut, droite. */
 const TRICK_AT = [[234, 218], [178, 170], [234, 122], [290, 170]];
@@ -37,10 +36,14 @@ export const HeartsMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
   const [game, setGame] = useState<HeartsGame>(() => dealRound());
   const [chosen, setChosen] = useState<Card[]>([]);
   const [message, setMessage] = useState<string | null>(null);
-  const [dialog, setDialog] = useState<'about' | 'score' | null>(null);
+  const [dialog, setDialog] = useState<'about' | 'score' | 'options' | 'quote' | null>(null);
   const [scale, setScale] = useState(1);
   const tableRef = useRef<HTMLDivElement>(null);
-  const names = [user?.name ?? tCommon('defaultUser'), ...OPPONENTS];
+  const { settings: options, change } = useHeartsOptions();
+  /** Les trois cartes qu'on vient de recevoir, encore sorties du jeu. */
+  const [received, setReceived] = useState<Card[]>([]);
+  const opponents = [1, 2, 3].map((player) => options.names[player - 1] || t(`opponents.${player}`));
+  const names = [user?.name ?? tCommon('defaultUser'), ...opponents];
   const isMyTurn = game.phase === 'playing' && game.turn === 0 && game.trick.length < 4;
   const isMinimized = useWindowsStore((state) => state.windows.some((window) => window.id === windowId && window.isMinimized));
 
@@ -52,25 +55,39 @@ export const HeartsMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
     return () => observer.disconnect();
   }, []);
 
+  const playCard = useCallback(
+    (card: Card): HeartsGame => {
+      const next = play(game, card);
+      // Le premier cœur se brise ; la dame de pique a son coup de tonnerre.
+      const name = card === QUEEN_OF_SPADES ? 'hearts-queen' : next.areHeartsBroken && !game.areHeartsBroken ? 'hearts-broken' : null;
+      const file = name && options.hasSound && soundFile(name);
+      if (file) playFile(file);
+      return next;
+    },
+    [game, options.hasSound]
+  );
+
   // Les adversaires jouent, puis le pli est ramassé.
   useEffect(() => {
-    if (game.phase !== 'playing' || isMinimized || dialog !== null) return;
+    if (game.phase !== 'playing' || isMinimized || dialog !== null || received.length > 0) return;
     const isFull = game.trick.length === 4;
     if (!isFull && game.turn === 0) return;
     const timer = window.setTimeout(
       () => {
-        const next = isFull ? collect(game) : play(game, chooseCard(game));
+        const next = isFull ? collect(game) : playCard(chooseCard(game));
         setGame(next);
         if (next.phase !== 'playing') setDialog('score');
       },
-      isFull ? TRICK_MS : PLAY_MS
+      DELAYS[options.speed][Number(isFull)]
     );
     return () => window.clearTimeout(timer);
-  }, [game, isMinimized, dialog]);
+  }, [game, isMinimized, dialog, received, options.speed, playCard]);
 
+  const hand = game.hands[0];
   const newGame = () => {
     setGame(dealRound());
     setChosen([]);
+    setReceived([]);
     setMessage(null);
     setDialog(null);
   };
@@ -81,7 +98,15 @@ export const HeartsMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
       setChosen([]);
     } else if (game.phase === 'gameOver') newGame();
   };
-  useWindowKeys(windowId, { F2: newGame, F9: () => setDialog('score') }, dialog === null);
+  useWindowKeys(windowId, { F2: newGame, F7: () => setDialog('options'), F8: () => change({ hasSound: !options.hasSound }), F9: () => setDialog('score') }, dialog === null);
+
+  /** Pourquoi cette carte ne peut pas être jouée. */
+  const refusal = (card: Card): string => {
+    if (game.trick.length === 0) return t(game.tricksPlayed === 0 ? 'illegal.first' : 'illegal.hearts');
+    const led = suitOf(game.trick[0].card);
+    if (suitOf(card) !== led && hand.some((other) => suitOf(other) === led)) return t('illegal.follow', { suit: tCards(`card.suit.${led}`) });
+    return t('illegal.points');
+  };
 
   const click = (card: Card) => {
     if (game.phase === 'passing') {
@@ -89,14 +114,14 @@ export const HeartsMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
       else if (chosen.length < PASSED) setChosen([...chosen, card]);
       return;
     }
-    if (!isMyTurn) return;
+    if (!isMyTurn || received.length > 0) return;
     if (!legalCards(game, 0).includes(card)) {
       playSound('ding');
-      setMessage(game.tricksPlayed === 0 && game.trick.length === 0 ? t('illegal.first') : game.trick.length > 0 ? t('illegal.follow') : t('illegal.hearts'));
+      setMessage(refusal(card));
       return;
     }
     setMessage(null);
-    setGame(play(game, card));
+    setGame(playCard(card));
   };
 
   const cardName = (card: Card) => tCards('card.name', { rank: tCards(`card.rank.${(card % 13) + 1}`), suit: tCards(`card.suit.${Math.floor(card / 13)}`) });
@@ -106,13 +131,16 @@ export const HeartsMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
     message ??
     (game.phase === 'passing'
       ? t('status.pass', { name: target })
-      : game.trick.length === 4
+      : received.length > 0
+        ? t('status.accept')
+        : game.trick.length === 4
         ? t('status.trick', { name: names[trickWinner(game.trick)] })
         : isMyTurn
           ? t('status.play')
-          : t('status.wait', { name: names[game.turn] }));
+          : game.phase === 'playing'
+            ? t('status.wait', { name: names[game.turn] })
+            : '');
 
-  const hand = game.hands[0];
   const handStep = Math.min(28, 330 / Math.max(1, hand.length - 1));
   const handLeft = (WIDTH - 71 - (hand.length - 1) * handStep) / 2;
   const totals = game.totals.at(-1) ?? [0, 0, 0, 0];
@@ -126,12 +154,15 @@ export const HeartsMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
             label: t('menu.game'),
             items: [
               { label: t('menu.new'), info: 'F2', onClick: newGame },
+              null,
+              { label: t('menu.options'), info: 'F7', onClick: () => setDialog('options') },
+              { label: t('menu.sound'), info: 'F8', mark: options.hasSound && 'check', onClick: () => change({ hasSound: !options.hasSound }) },
               { label: t('menu.score'), info: 'F9', onClick: () => setDialog('score') },
               null,
               { label: t('menu.exit'), onClick: () => useWindowsStore.getState().requestCloseWindow(windowId) },
             ],
           },
-          { label: tCommon('helpMenu'), items: [{ label: t('menu.about'), onClick: () => setDialog('about') }] },
+          { label: tCommon('helpMenu'), items: [{ label: t('menu.help'), onClick: () => openHelp('games') }, null, { label: t('menu.quote'), onClick: () => setDialog('quote') }, { label: t('menu.about'), onClick: () => setDialog('about') }] },
         ]}
       />
       <div ref={tableRef} className={styles.table}>
@@ -160,7 +191,7 @@ export const HeartsMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
               data-card={card}
               className={styles.card}
               aria-pressed={game.phase === 'passing' ? chosen.includes(card) : undefined}
-              style={{ left: handLeft + order * handStep, top: chosen.includes(card) && game.phase === 'passing' ? 300 : 318, zIndex: order }}
+              style={{ left: handLeft + order * handStep, top: received.includes(card) || (chosen.includes(card) && game.phase === 'passing') ? 300 : 318, zIndex: order }}
               onClick={() => click(card)}
             >
               <img src={faceUrl(card)} alt={cardName(card)} draggable={false} />
@@ -182,11 +213,18 @@ export const HeartsMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
               className={styles.pass}
               disabled={chosen.length < PASSED}
               onClick={() => {
-                setGame(pass(game, chosen));
+                const next = pass(game, chosen);
+                setGame(next);
+                setReceived(next.hands[0].filter((card) => !hand.includes(card)));
                 setChosen([]);
               }}
             >
               {t(`pass.${offset}`)}
+            </Button>
+          )}
+          {received.length > 0 && (
+            <Button className={styles.pass} autoFocus onClick={() => setReceived([])}>
+              OK
             </Button>
           )}
         </div>
@@ -196,8 +234,10 @@ export const HeartsMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
       </WindowStatusBar>
 
       {dialog === 'about' && <AboutDialog windowId={windowId} title={t('menu.about')} program={tCommon('apps.hearts')} icon={HeartsIcon} onClose={() => setDialog(null)} />}
+      {dialog === 'options' && <OptionsDialog windowId={windowId} options={options} names={opponents} onSubmit={change} onClose={() => setDialog(null)} />}
+      {dialog === 'quote' && <QuoteDialog windowId={windowId} onClose={() => setDialog(null)} />}
       {dialog === 'score' && (
-        <Dialog windowId={windowId} title={t('score.title')} onClose={closeScore} onEnter={closeScore}>
+        <Dialog windowId={windowId} title={t(game.phase === 'gameOver' ? 'score.over' : 'score.title')} onClose={closeScore} onEnter={closeScore}>
           <table className={styles.scores}>
             <thead>
               <tr>
@@ -216,7 +256,19 @@ export const HeartsMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
               ))}
             </tbody>
           </table>
-          {game.phase === 'gameOver' && <p>{t('score.winner', { name: names[totals.indexOf(lowest)] })}</p>}
+          {game.phase === 'gameOver' && (
+            <div className={styles.ranking}>
+              {totals[0] === lowest && <p>{t('score.won')}</p>}
+              {[0, 1, 2, 3]
+                .sort((a, b) => totals[a] - totals[b])
+                .map((player, place) => (
+                  <div key={player}>
+                    <span>{t(`score.place.${place}`)}</span>
+                    <b>{names[player]}</b>
+                  </div>
+                ))}
+            </div>
+          )}
           <div style={{ marginTop: 10, textAlign: 'center' }}>
             <Button autoFocus onClick={closeScore}>
               OK

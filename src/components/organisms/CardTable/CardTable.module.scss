@@ -35,3 +35,11 @@
 .selected {
   filter: invert(1);
 }
+
+.gliding {
+  transition: left 0.15s, top 0.15s;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

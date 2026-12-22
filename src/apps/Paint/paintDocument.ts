@@ -73,6 +73,11 @@ export class PaintDocument {
     return clipboard !== null;
   }
 
+  /** Le Presse-papiers déborde de la feuille. */
+  outgrows(pixels = clipboard): boolean {
+    return pixels !== null && (pixels.width > this.bitmap.width || pixels.height > this.bitmap.height);
+  }
+
   /** Remplace l'image par une autre, sans historique. */
   open(bitmap: Bitmap): void {
     this.bitmap = bitmap;
@@ -232,14 +237,14 @@ export class PaintDocument {
     return clipboard;
   }
 
-  /** Colle en haut à gauche ; la feuille s'agrandit si l'image n'y tient pas. */
-  pasteImage(pixels = clipboard, at: Point = { x: 0, y: 0 }): void {
+  /** Colle en haut à gauche, en agrandissant la feuille si l'image n'y tient pas. */
+  pasteImage(pixels = clipboard, at: Point = { x: 0, y: 0 }, canGrow = true): void {
     if (!pixels) return;
     this.deselect();
     this.remember();
     const width = Math.max(this.bitmap.width, pixels.width);
     const height = Math.max(this.bitmap.height, pixels.height);
-    if (width > this.bitmap.width || height > this.bitmap.height) {
+    if (canGrow && (width > this.bitmap.width || height > this.bitmap.height)) {
       this.bitmap = resizeCanvas(this.bitmap, width, height, this.background);
     }
     this.selection = { ...at, pixels, isFloating: true };

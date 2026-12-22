@@ -1,0 +1,202 @@
+// Petite horloge, ou croix rouge, posée en bas à gauche de l'icône du programme.
+.mark {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+
+.line {
+  height: 2px;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--face-shadow);
+  background: #fff;
+}
+
+.comments {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 2px 3px;
+  border: 1px solid var(--field-edge, #7f9db9);
+  font: 11px var(--font-ui);
+  resize: none;
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------
+   Champs à flèches et date
+   -------------------------------------------------------------------------- */
+.spun {
+  position: relative;
+  height: 100%;
+
+  > div,
+  input {
+    height: 100%;
+  }
+
+  > :last-child {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    height: calc(100% - 2px);
+  }
+
+  &[data-disabled] > :last-child {
+    filter: grayscale(1);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+}
+
+.date {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 20px 0 4px !important;
+  border: 1px solid var(--field-edge, #7f9db9);
+  background:
+    var(--combo-arrow) right 5px center / 9px 6px no-repeat,
+    var(--combo-button) right 1px center / 17px calc(100% - 2px) no-repeat,
+    #fff;
+  color: #000;
+  font: 11px var(--font-ui);
+  text-align: left !important;
+  white-space: nowrap;
+  overflow: hidden;
+  outline: none;
+
+  &:hover {
+    background-image: var(--combo-arrow), var(--combo-button-hot);
+  }
+
+  &:focus span {
+    background: var(--selection, #316ac5);
+    color: var(--selection-text, #fff);
+  }
+
+  &:disabled {
+    border-color: var(--off-edge, #c9c7ba);
+    background-color: var(--face);
+    background-image: var(--combo-arrow-off), var(--combo-button-off);
+    color: #aca899;
+  }
+}
+
+.calendar {
+  position: fixed;
+  z-index: 20000;
+  box-sizing: border-box;
+  width: 180px;
+  border: 1px solid #000;
+  background: #fff;
+  color: #000;
+  font: 11px var(--font-ui);
+  user-select: none;
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 26px;
+    padding: 0 6px;
+    background: var(--title-flat, #0a246a);
+    color: #fff;
+    font-weight: bold;
+
+    button {
+      width: 21px;
+      height: 15px;
+      padding: 0;
+      border: 1px solid;
+      border-color: #fff #716f64 #716f64 #fff;
+      background: var(--face);
+
+      &::before {
+        content: '';
+        display: block;
+        width: 0;
+        margin: auto;
+        border: solid transparent;
+        border-width: 4px 4px 4px 0;
+        border-right-color: #000;
+      }
+
+      &:last-child::before {
+        border-width: 4px 0 4px 4px;
+        border-left-color: #000;
+      }
+    }
+  }
+
+  footer {
+    padding: 2px 12px 5px;
+    font-weight: bold;
+  }
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin: 0 6px;
+
+  > * {
+    height: 15px;
+    line-height: 15px;
+    text-align: center;
+  }
+
+  b {
+    margin-bottom: 2px;
+    border-bottom: 1px solid #000;
+    color: var(--title-flat, #0a246a);
+    font-weight: normal;
+    overflow: hidden;
+  }
+
+  [data-outside] {
+    color: #aca899;
+  }
+
+  [data-today] {
+    outline: 1px solid #f00;
+    outline-offset: -1px;
+  }
+
+  [aria-selected='true'] {
+    border-radius: 8px;
+    background: var(--title-flat, #0a246a);
+    color: #fff;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Assistant
+   -------------------------------------------------------------------------- */
+.wizard {
+  --font-ui: var(--font-dialog);
+
+  padding: 11px 11px 0;
+  font-family: var(--font-ui);
+}
+
+.wizardButtons {
+  display: flex;
+  justify-content: flex-end;
+  margin: 10px -11px 0;
+  padding: 10px 11px;
+  border-top: 1px solid var(--face-shadow);
+  box-shadow: inset 0 1px #fff;
+
+  button {
+    flex: 0 0 75px;
+    max-width: none;
+    padding: 0 2px;
+    text-align: center;
+  }
+
+  button:last-child {
+    margin-left: 8px;
+  }
+}

@@ -1,5 +1,8 @@
 /** Lecture et écriture du format RTF, pour ce que WordPad sait mettre en forme. */
-import { appendText, DEFAULT_STYLE, Paragraph, TextRun, TextStyle } from './richText';
+import { appendText, DEFAULT_STYLE, Indent, layoutOf, NO_INDENT, Paragraph, TextRun, TextStyle } from './richText';
+
+/** Les longueurs s'écrivent en vingtièmes de point. */
+const TWIPS = 20;
 
 const BULLET = '\\bullet';
 
@@ -42,9 +45,12 @@ export const writeRtf = (paragraphs: Paragraph[]): string => {
     ].join('');
   };
 
-  const body = paragraphs.map(({ align, bullet, runs }) => {
-    const list = bullet ? `{\\pntext ${BULLET}\\tab}{\\*\\pn\\pnlvlblt\\pnindent0{\\pntxtb\\'B7}}\\fi-360\\li720` : '';
-    return `\\pard${list}${{ left: '', center: '\\qc', right: '\\qr' }[align]}${runs.map(writeRun).join('')}\\par`;
+  const length = (word: string, points: number) => (points ? `\\${word}${Math.round(points * TWIPS)}` : '');
+
+  const body = paragraphs.map(({ align, bullet, indent = NO_INDENT, tabs = [], runs }) => {
+    const list = bullet ? `{\\pntext ${BULLET}\\tab}{\\*\\pn\\pnlvlblt\\pnindent0{\\pntxtb\\'B7}}\\fi-360\\li720` : length('fi', indent.first) + length('li', indent.left);
+    const layout = length('ri', indent.right) + tabs.map((tab) => length('tx', tab)).join('');
+    return `\\pard${list}${layout}${{ left: '', center: '\\qc', right: '\\qr' }[align]}${runs.map(writeRun).join('')}\\par`;
   });
 
   const fontTable = fonts.map((font, index) => `{\\f${index}\\fnil\\fcharset0 ${font};}`).join('');
@@ -93,6 +99,8 @@ export const readRtf = (content: string): Paragraph[] => {
   const newParagraph = (previous?: Paragraph): Paragraph => ({
     align: previous?.align ?? 'left',
     bullet: previous?.bullet ?? false,
+    ...(previous?.indent && { indent: previous.indent }),
+    ...(previous?.tabs && { tabs: previous.tabs }),
     runs: [],
   });
   const paragraphs: Paragraph[] = [];
@@ -117,6 +125,15 @@ export const readRtf = (content: string): Paragraph[] => {
   const setStyle = (change: Partial<TextStyle>) => {
     group.style = { ...group.style, ...change };
   };
+
+  const setIndent = (change: Partial<Indent>) => {
+    paragraph.indent = { ...(paragraph.indent ?? NO_INDENT), ...change };
+  };
+  /** Les puces ont leur propre retrait, que la page leur donne déjà. */
+  const finish = ({ indent = NO_INDENT, tabs = [], ...rest }: Paragraph): Paragraph => ({
+    ...rest,
+    ...layoutOf(rest.bullet ? { ...indent, left: 0, first: 0 } : indent, tabs),
+  });
 
   const control = (word: string, parameter: number | null) => {
     const isOn = parameter !== 0;
@@ -154,7 +171,11 @@ export const readRtf = (content: string): Paragraph[] => {
       case 'ul': setStyle({ underline: isOn }); break;
       case 'ulnone': setStyle({ underline: false }); break;
       case 'plain': setStyle({ ...DEFAULT_STYLE, size: 12 }); break;
-      case 'pard': Object.assign(paragraph, { align: 'left', bullet: false }); break;
+      case 'pard': Object.assign(paragraph, { align: 'left', bullet: false, indent: undefined, tabs: undefined }); break;
+      case 'li': setIndent({ left: (parameter ?? 0) / TWIPS }); break;
+      case 'ri': setIndent({ right: (parameter ?? 0) / TWIPS }); break;
+      case 'fi': setIndent({ first: (parameter ?? 0) / TWIPS }); break;
+      case 'tx': paragraph.tabs = [...(paragraph.tabs ?? []), (parameter ?? 0) / TWIPS]; break;
       case 'ql': case 'qj': paragraph.align = 'left'; break;
       case 'qc': paragraph.align = 'center'; break;
       case 'qr': paragraph.align = 'right'; break;
@@ -185,5 +206,5 @@ export const readRtf = (content: string): Paragraph[] => {
   }
   // Le dernier `\par` termine le document, il n'ouvre pas un paragraphe de plus.
   if (paragraph.runs.length > 0 || paragraphs.length === 0) paragraphs.push(paragraph);
-  return paragraphs;
+  return paragraphs.map(finish);
 };

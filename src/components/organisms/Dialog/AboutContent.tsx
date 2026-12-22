@@ -11,11 +11,13 @@ interface AboutContentProps {
   program: string;
   /** Absente pour Windows lui-même. */
   icon?: string;
+  /** Auteur du programme, quand Windows le cite. */
+  credit?: string;
   onClose: () => void;
 }
 
 /** Bandeau, version et licence : l'intérieur de « À propos de... ». */
-export const AboutContent: React.FC<AboutContentProps> = ({ program, icon, onClose }) => {
+export const AboutContent: React.FC<AboutContentProps> = ({ program, icon, credit, onClose }) => {
   const { t, i18n } = useTranslation('common', { keyPrefix: 'about' });
   const user = useCurrentUser();
   return (
@@ -43,6 +45,12 @@ export const AboutContent: React.FC<AboutContentProps> = ({ program, icon, onClo
             {program}
             <br />
             Version 5.1 (Build 2600.xpsp_sp3 : Service Pack 3)
+            {credit && (
+              <>
+                <br />
+                {credit}
+              </>
+            )}
           </p>
           <p>{t('notice')}</p>
           <p className={styles.licensed}>

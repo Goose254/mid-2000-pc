@@ -5,7 +5,8 @@ import styles from './player.module.scss';
 import WindowsFlag from '@/assets/start-button-logo.png';
 import WMPIcon from '@/assets/icons/media-player.svg';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
-import { extensionOf, fileKind, getBaseName, useFsStore } from '@/common/fs';
+import { extensionOf, fileKind, getBaseName, getParentPath, useFsStore } from '@/common/fs';
+import { entryToItem, ExplorerItem } from '@/apps/Explorer/items';
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import { useFocusWhenActive } from '@/common/utils/useFocusWhenActive';
 import { useWindowsStore } from '@/common/stores/windowsStore';
@@ -16,6 +17,8 @@ import { WindowToolbarButton } from '@/components/atoms/WindowToolbarButton/Wind
 import { WindowToolbar } from '@/components/atoms/WindowToolbar/WindowToolbar';
 import { WindowToolbarMenuButton } from '@/components/atoms/WindowToolbarMenuButton/WindowToolbarMenuButton';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
+import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
+import { PropertiesDialog } from '@/components/organisms/PropertiesDialog/PropertiesDialog';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
 import { getDuration, getPosition, usePlayerStore } from '../playerStore';
@@ -25,6 +28,7 @@ import { PlayerFrame } from './PlayerFrame';
 import { Visualization } from './Visualization';
 
 type View = 'nowPlaying' | 'library';
+type Menu = { x: number; y: number; kind: View; position: number };
 /** Rubriques de la colonne de gauche ; celles sans vue sont hors de portée de la simulation. */
 const FEATURES: { id: string; view?: View }[] = [
   { id: 'nowPlaying', view: 'nowPlaying' },
@@ -66,8 +70,19 @@ export const MediaPlayerMainWindow: React.FC<Pick<SingleWindowProps, 'windowId'>
   const library = useMemo(() => listLibrary(root).map((path) => describeTrack(path)), [root]);
 
   const [view, setView] = useState<View>('nowPlaying');
+  const [menu, setMenu] = useState<Menu | null>(null);
+  const [marked, setMarked] = useState<number | null>(null);
+  const [properties, setProperties] = useState<ExplorerItem | null>(null);
   const [dialog, setDialog] = useState<'open' | 'about' | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
+  const menuTrack = menu && (menu.kind === 'library' ? library : tracks)[menu.position];
+  /** Fiche d'un morceau du disque ; ceux de l'ordinateur réel n'en ont pas. */
+  const itemOf = ({ path }: Track): ExplorerItem | null => {
+    const fs = useFsStore.getState();
+    const parent = fs.exists(path) ? getParentPath(path) : null;
+    const entry = parent === null ? undefined : fs.readDir(parent).find((other) => other.path === path);
+    return entry ? entryToItem(entry) : null;
+  };
   const [dragged, setDragged] = useState<number | null>(null);
   const playerRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLElement>(null);
@@ -361,6 +376,11 @@ export const MediaPlayerMainWindow: React.FC<Pick<SingleWindowProps, 'windowId'>
                     onClick={() => setSelected(position)}
                     onFocus={() => setSelected(position)}
                     onDoubleClick={() => player.play(position)}
+                    onContextMenu={(event) => {
+                      event.preventDefault();
+                      setSelected(position);
+                      setMenu({ x: event.clientX, y: event.clientY, kind: 'nowPlaying', position });
+                    }}
                     onKeyDown={(event) => event.key === 'Enter' && player.play(position)}
                   >
                     <span>{track.title}</span>
@@ -384,7 +404,15 @@ export const MediaPlayerMainWindow: React.FC<Pick<SingleWindowProps, 'windowId'>
               </thead>
               <tbody>
                 {library.map((track, position) => (
-                  <tr key={track.path} title={track.path} onDoubleClick={() => playAll(library, position)}>
+                  <tr key={track.path} title={track.path}
+                    aria-selected={position === marked}
+                    onMouseDown={() => setMarked(position)}
+                    onDoubleClick={() => playAll(library, position)}
+                    onContextMenu={(event) => {
+                      event.preventDefault();
+                      setMenu({ x: event.clientX, y: event.clientY, kind: 'library', position });
+                    }}
+                  >
                     <td>{track.title}</td>
                     <td>{track.artist || t('unknown')}</td>
                     <td>{track.album || t('unknown')}</td>
@@ -493,6 +521,19 @@ export const MediaPlayerMainWindow: React.FC<Pick<SingleWindowProps, 'windowId'>
           onClose={() => setDialog(null)}
         />
       )}
+      {menu && menuTrack && (
+        <ContextMenu x={menu.x} y={menu.y} onClose={() => setMenu(null)}>
+          <MenuItem label={t('context.play')} primary onClick={() => (menu.kind === 'library' ? playAll(library, menu.position) : player.play(menu.position))} />
+          {menu.kind === 'library' ? (
+            <MenuItem label={t('context.add')} onClick={() => player.addTracks([menuTrack])} />
+          ) : (
+            <MenuItem label={t('context.remove')} onClick={() => player.removeTrack(menu.position)} />
+          )}
+          <MenuSeparator />
+          <MenuItem label={t('context.properties')} disabled={!itemOf(menuTrack)} onClick={() => setProperties(itemOf(menuTrack))} />
+        </ContextMenu>
+      )}
+      {properties && <PropertiesDialog windowId={windowId} target={properties} onClose={() => setProperties(null)} />}
       {dialog === 'about' && (
         <AboutDialog windowId={windowId} title={t('menu.about')} program={program} icon={WMPIcon} onClose={() => setDialog(null)} />
       )}

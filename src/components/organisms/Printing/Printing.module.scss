@@ -1,0 +1,198 @@
+// --- Feuille de papier --------------------------------------------------------
+
+.paper {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid #000;
+  background: #fff;
+  box-shadow: 3px 3px 0 #000;
+  color: #000;
+}
+
+.print {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.area {
+  position: absolute;
+  overflow: hidden;
+}
+
+.flow {
+  column-fill: auto;
+  // Le compte des pages et leur aperçu doivent couper aux mêmes lignes.
+  font: 13px/normal Arial, sans-serif;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    break-inside: avoid;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.measure {
+  position: fixed;
+  top: 0;
+  left: -20000px;
+  visibility: hidden;
+}
+
+.header {
+  position: absolute;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  font: 13px 'Lucida Console', monospace;
+
+  span:last-child {
+    text-align: right;
+  }
+}
+
+// --- Aperçu -------------------------------------------------------------------
+
+// L'aperçu couvre la fenêtre : le document reste en place dessous.
+.preview {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--face);
+}
+
+.previewBar {
+  display: flex;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  gap: 3px;
+  padding: 3px;
+
+  button {
+    min-width: 76px;
+    height: 21px;
+    padding: 0 4px;
+  }
+}
+
+.desk {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  min-height: 0;
+  padding: 10px;
+  overflow: auto;
+  background: #808080;
+
+  // Centrée tant qu'elle tient, sans perdre son bord gauche quand elle déborde.
+  > :first-child {
+    margin-left: auto;
+  }
+
+  > :last-child {
+    margin-right: auto;
+  }
+}
+
+// --- Imprimer -----------------------------------------------------------------
+
+.sheet {
+  margin: -7px -6px -4px;
+  font-family: var(--font-ui);
+
+  :global(.react-tabs__tab-panel) {
+    border: 1px solid #fcfcfe;
+    background: var(--face-sheet);
+  }
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 7px 0 0;
+}
+
+.printers {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  border: 1px solid var(--field-border, #7f9db9);
+  background: #fff;
+
+  button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 76px;
+    margin: 4px 2px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    line-height: 13px;
+    text-align: center;
+  }
+
+  img {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 2px;
+  }
+
+  span {
+    padding: 0 2px;
+  }
+
+  [aria-selected='true'] span {
+    background: var(--selection, #316ac5);
+    color: var(--selection-text, #fff);
+  }
+}
+
+// --- Mise en page ---------------------------------------------------------------
+
+.setup {
+  --font-ui: var(--font-dialog);
+
+  max-width: calc(100vw - 6px);
+  max-height: calc(100vh - 70px);
+  overflow: auto;
+  font-family: var(--font-ui);
+}
+
+.sample {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+
+  > div {
+    position: relative;
+    border: 1px solid #000;
+    background: #fff;
+    box-shadow: 6px 6px 0 #aca899;
+
+    > div {
+      position: absolute;
+      box-sizing: border-box;
+      outline: 1px dotted #808080;
+      // Des lignes de texte grisées.
+      background: repeating-linear-gradient(#a0a0a0 0 1px, #fff 1px 4px);
+    }
+  }
+}

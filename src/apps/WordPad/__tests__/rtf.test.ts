@@ -1,7 +1,19 @@
 import { describe, expect, it } from 'vitest';
 
+import { formatMeasure, parseMeasure } from '../options';
 import { DEFAULT_STYLE, fromText, Paragraph, toText } from '../richText';
 import { isRtf, readRtf, writeRtf } from '../rtf';
+
+describe('mesures', () => {
+  it('lit et écrit dans l’unité choisie', () => {
+    expect(formatMeasure(72, 'centimeters', 'fr')).toBe('2,54 cm');
+    expect(parseMeasure('2,54 cm', 'inches')).toBe(72);
+    expect(parseMeasure('1.5', 'inches')).toBe(108);
+    expect(parseMeasure('2 pi', 'points')).toBe(24);
+    expect(parseMeasure('deux', 'points')).toBeNull();
+    expect(parseMeasure('', 'points')).toBeNull();
+  });
+});
 
 describe('RTF', () => {
   it('retrouve ce qui a été écrit', () => {
@@ -17,6 +29,7 @@ describe('RTF', () => {
       { align: 'left', bullet: false, runs: [] },
       { align: 'left', bullet: true, runs: [{ ...DEFAULT_STYLE, text: 'un\tdeux\ntrois', italic: true, underline: true }] },
       { align: 'right', bullet: false, runs: [{ ...DEFAULT_STYLE, text: '12' }] },
+      { align: 'left', bullet: false, indent: { left: 36, right: 18.5, first: -18 }, tabs: [72, 144.25], runs: [{ ...DEFAULT_STYLE, text: 'a\tb' }] },
     ];
     const rtf = writeRtf(paragraphs);
     expect(isRtf(rtf)).toBe(true);

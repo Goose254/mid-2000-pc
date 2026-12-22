@@ -1,0 +1,308 @@
+@use '../../../styles/frame';
+
+.clipbook {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--face);
+}
+
+.dialog {
+  --font-ui: var(--font-dialog);
+
+  font-family: var(--font-ui);
+  font-size: 11px;
+}
+
+.menuRow {
+  display: flex;
+
+  > :first-child {
+    flex: 1;
+  }
+}
+
+.childButtons {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding-right: 3px;
+
+  button {
+    padding: 0;
+    border: 1px solid transparent;
+    background: none;
+    line-height: 0;
+
+    &:hover {
+      border-color: #316ac5;
+      background: #c1d2ee;
+    }
+  }
+}
+
+.tool {
+  display: grid;
+  place-content: center;
+  width: 23px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: none;
+
+  &:hover:not(:disabled) {
+    border-color: #cecebe;
+    background: linear-gradient(#fdfdfb, #eeeee6);
+  }
+
+  &:active:not(:disabled) {
+    border-color: #9d9d92;
+    background: #dcdcd4;
+  }
+
+  &[aria-pressed='true'] {
+    border-color: #9d9d92;
+    background: #fbfbf8;
+  }
+
+  &:disabled > span {
+    filter: grayscale(1);
+    opacity: 0.35;
+  }
+}
+
+.gap {
+  width: 8px;
+}
+
+.area {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border: 1px solid;
+  border-color: #aca899 #fff #fff #aca899;
+  background: #808080;
+  overflow: hidden;
+  // Les fenêtres internes s'empilent entre elles, pas avec les menus.
+  isolation: isolate;
+}
+
+.child {
+  @include frame.faces;
+
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+
+  &[data-inactive] {
+    @include frame.faces('', '-inactive');
+  }
+}
+
+.childTitle {
+  flex-shrink: 0;
+  touch-action: none;
+}
+
+.childBody {
+  flex: 1;
+  min-height: 0;
+  padding: 0 4px;
+  background:
+    var(--side-left) left / 4px 100% no-repeat,
+    var(--side-right) right / 4px 100% no-repeat,
+    var(--face);
+
+  [data-maximized] > & {
+    padding: 0;
+    background: none;
+  }
+
+  > * {
+    box-sizing: border-box;
+    height: 100%;
+    background: #fff;
+    outline: none;
+  }
+}
+
+.childBottom {
+  @include frame.bottom;
+}
+
+.edge {
+  $grip: 5px;
+
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+
+  &[data-edge*='n'] {
+    bottom: auto;
+    height: 4px;
+  }
+
+  &[data-edge*='s'] {
+    top: auto;
+    height: $grip;
+  }
+
+  &[data-edge*='e'] {
+    left: auto;
+    width: $grip;
+  }
+
+  &[data-edge*='w'] {
+    right: auto;
+    width: $grip;
+  }
+
+  &[data-edge='n'],
+  &[data-edge='s'] {
+    cursor: ns-resize;
+  }
+
+  &[data-edge='e'],
+  &[data-edge='w'] {
+    cursor: ew-resize;
+  }
+
+  &[data-edge='nw'],
+  &[data-edge='se'] {
+    width: 9px;
+    height: 9px;
+    cursor: nwse-resize;
+  }
+
+  &[data-edge='ne'],
+  &[data-edge='sw'] {
+    width: 9px;
+    height: 9px;
+    cursor: nesw-resize;
+  }
+}
+
+.contents,
+.thumbnails {
+  overflow: auto;
+}
+
+.contents {
+  padding: 2px;
+}
+
+.thumbnails {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 112px);
+  align-content: start;
+  padding: 6px 2px;
+  row-gap: 8px;
+}
+
+// La miniature est la page entière, vue de loin.
+.thumbnail {
+  box-sizing: border-box;
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 3px;
+  border: 1px solid #000;
+  background: #fff;
+  overflow: hidden;
+
+  > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  > pre {
+    width: 400%;
+    transform: scale(0.25);
+    transform-origin: 0 0;
+  }
+}
+
+.pageName {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 16px;
+  min-width: 0;
+
+  .thumbnails & {
+    justify-content: center;
+    padding: 0 4px;
+  }
+
+  > span {
+    padding: 1px 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    [aria-selected='true'] > & {
+      background: var(--face);
+    }
+
+    :focus > [aria-selected='true'] > & {
+      background: var(--selection, #316ac5);
+      color: var(--selection-text, #fff);
+    }
+  }
+}
+
+.fullPage {
+  display: flex;
+}
+
+.pager {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 17px;
+  background: var(--face);
+
+  button {
+    height: 17px;
+    padding: 0;
+    border: 0;
+    background: none;
+
+    > img {
+      display: block;
+    }
+
+    &:not(:active) > :last-child,
+    &:active:not(:disabled) > :first-child,
+    &:disabled > :last-child {
+      display: none;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+    }
+  }
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+
+  > img {
+    display: block;
+  }
+}
+
+.text {
+  margin: 0;
+  padding: 2px 3px;
+  font: 11px var(--font-ui);
+  user-select: text;
+
+  &[data-oem] {
+    font-family: 'Lucida Console', monospace;
+  }
+}

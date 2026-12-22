@@ -8,6 +8,8 @@ import { openMail } from './openMail';
 export interface MailLaunchArgs {
   /** Ouvre un nouveau message à cette adresse (lien `mailto:`). */
   to?: string;
+  subject?: string;
+  body?: string;
 }
 
 /** Outlook Express (`msimn.exe`) : chaque message s'ouvre dans sa propre fenêtre. */
@@ -21,7 +23,10 @@ export const OutlookExpressApp: AppImplementation<{ windowId: string; pid: strin
       .openWindow(windowId, pid, getAppName(this), <MainWindow windowId={windowId} pid={pid} />, <img src={this.icons.xsmall} alt="" />, {
         size: this.defaultWindowSize,
       });
-    const compose = (next?: MailLaunchArgs) => next?.to && openMail(pid, { to: next.to });
+    const compose = (next?: MailLaunchArgs) => {
+      if (!next?.to && !next?.subject) return;
+      openMail(pid, { to: next.to ?? '', subject: next.subject ?? '', body: next.body ?? '' });
+    };
     compose(args);
     return { killInstance: () => {}, reopen: (next) => compose(next as MailLaunchArgs) };
   },

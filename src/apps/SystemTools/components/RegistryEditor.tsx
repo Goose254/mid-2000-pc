@@ -1,32 +1,36 @@
-import React, { useEffect, useReducer, useState } from 'react';
+import React, { useEffect, useReducer, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './tools.module.scss';
 
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
+import { openHelp } from '@/apps/HelpCenter/openHelp';
 import { useFsStore } from '@/common/fs';
+import { useComputerStore } from '@/common/stores/computerStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { useWindowKeys } from '@/common/utils/useWindowKeys';
-import { Input } from '@/components/atoms/Input/Input';
-import { Radio } from '@/components/atoms/Radio/Radio';
+import { RenameInput } from '@/components/atoms/RenameInput/RenameInput';
 import { StatusBarItem } from '@/components/atoms/StatusBarItem/StatusBarItem';
 import { WindowStatusBar } from '@/components/atoms/WindowStatusBar/WindowStatusBar';
+import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
 import { MenuBar, MenuEntry } from '@/components/molecules/MenuBar/MenuBar';
 import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
-import { FormDialog } from '@/components/organisms/Dialog/FormDialog';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
+import type { DocumentLaunchArgs } from '@/components/organisms/FileDialog/useFileDocument';
+import { escapeHtml, usePrinting } from '@/components/organisms/Printing/usePrinting';
 import RegeditIcon from '@/assets/icons/regedit.svg';
 import NumberIcon from '@/assets/icons/reg-number.png';
 import TextIcon from '@/assets/icons/reg-string.png';
 import FolderIcon from '@/assets/icons/folder.svg';
 import ComputerIcon from '@/assets/icons/my-computer.svg';
 import {
-  addKey, childKeys, deleteKey, deleteValue, exportKey, findNext, formatData, freeName, HIVES, isCustomKey, isCustomValue,
-  REGISTRY_SOURCES, RegistryValue, renameKey, ValueType, valuesOf, writeValue,
+  addKey, childKeys, deleteKey, deleteValue, exportKey, FAVORITES_KEY, FIND_ALL, findNext, formatData, freeName, HIVES, importKeys,
+  isCustomKey, isCustomValue, parentKey, REGISTRY_SOURCES, RegistryValue, renameKey, ValueType, valuesOf, writeValue,
 } from '../registry';
+import { BinaryDataDialog, FavoriteDialog, FindDialog, NetworkDialog, RemoveFavoritesDialog, ValueDialog } from './RegistryDialogs';
 import { Tree } from './Tree';
 
 const ROOT = '';
@@ -34,17 +38,32 @@ const childrenOf = (path: string): string[] => (path === ROOT ? HIVES : childKey
 const nameOfKey = (path: string): string => path.split('\\').pop()!;
 
 type OpenDialog =
-  | { kind: 'edit'; value: RegistryValue }
-  | { kind: 'renameKey' }
-  | { kind: 'renameValue'; value: RegistryValue }
-  | { kind: 'delete' }
-  | { kind: 'find' }
-  | { kind: 'export' }
-  | { kind: 'about' }
-  | { kind: 'message'; text: string; icon: 'error' | 'info' };
+  | { kind: 'edit' | 'editBinary' | 'binaryData'; value: RegistryValue }
+  | { kind: 'delete' | 'find' | 'export' | 'import' | 'loadHive' | 'network' | 'favorite' | 'removeFavorites' | 'about' }
+  | { kind: 'question'; path: string }
+  | { kind: 'message'; title: string; text: string; icon: 'error' | 'info' };
+
+/** Commandes de menu, telles que `ContextMenu` les attend. */
+const Entries: React.FC<{ items: (MenuEntry | null)[] }> = ({ items }) => (
+  <>
+    {items.map((entry, index) =>
+      entry === null ? (
+        <MenuSeparator key={index} />
+      ) : (
+        <MenuItem key={entry.label} label={entry.label} disabled={entry.disabled} primary={index === 0} onClick={entry.onClick}>
+          {entry.items && (
+            <FloatingMenu>
+              <Entries items={entry.items} />
+            </FloatingMenu>
+          )}
+        </MenuItem>
+      )
+    )}
+  </>
+);
 
 /** Éditeur du Registre (`regedit.exe`). */
-export const RegistryEditorMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
+export const RegistryEditorMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = ({ windowId, args }) => {
   const { t } = useTranslation('SystemTools', { keyPrefix: 'regedit' });
   const { t: tCommon } = useTranslation();
   const { t: tDialog } = useTranslation('common', { keyPrefix: 'dialog' });
@@ -53,8 +72,16 @@ export const RegistryEditorMainWindow: React.FC<SingleWindowProps> = ({ windowId
   const [open, setOpen] = useState<string[]>([ROOT]);
   const [valueName, setValueName] = useState<string | null>(null);
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
-  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
-  const [query, setQuery] = useState('');
+  const [menu, setMenu] = useState<{ x: number; y: number; target: 'key' | 'value' | 'values' } | null>(null);
+  const [search, setSearch] = useState({ query: '', options: FIND_ALL });
+  /** Clé ou valeur dont on tape le nouveau nom. */
+  const [renaming, setRenaming] = useState<'key' | 'value' | null>(null);
+  const [hasStatusBar, setHasStatusBar] = useState(true);
+  const [treeWidth, setTreeWidth] = useState<number | null>(null);
+  const [isSplitting, setIsSplitting] = useState(false);
+  const panes = useRef<HTMLDivElement>(null);
+  // Ouvert par un double-clic sur un fichier .reg, l'Éditeur ne fait que poser sa question.
+  const [isImportOnly] = useState(args !== undefined);
 
   useEffect(() => {
     const stops = REGISTRY_SOURCES.map((store) => store.subscribe(() => refresh()));
@@ -64,7 +91,24 @@ export const RegistryEditorMainWindow: React.FC<SingleWindowProps> = ({ windowId
   const values = selected === ROOT ? [] : valuesOf(selected);
   const value = values.find(({ name }) => name === valueName) ?? null;
   const close = () => setDialog(null);
-  const fail = (text: string) => setDialog({ kind: 'message', text, icon: 'error' });
+  const fail = (title: string, text: string) => setDialog({ kind: 'message', title, text, icon: 'error' });
+  const exit = () => useWindowsStore.getState().closeWindow(windowId);
+  const favorites = valuesOf(FAVORITES_KEY).filter(({ name }) => name !== '');
+  const printing = usePrinting({
+    windowId,
+    name: t('title'),
+    getHtml: () => `<div style="font: 13px/16px 'Courier New', monospace; white-space: pre-wrap; overflow-wrap: anywhere">${escapeHtml(exportKey(selected))}</div>`,
+  });
+
+  useEffect(() => {
+    if (args) setDialog({ kind: 'question', path: args.path });
+  }, [args]);
+
+  const importFile = (path: string) => {
+    const result = importKeys(useFsStore.getState().readFile(path));
+    if (result === 'done') setDialog({ kind: 'message', title: t('title'), text: t('importDone', { path }), icon: 'info' });
+    else fail(t('importTitle'), t(result === 'invalid' ? 'importInvalid' : 'importPartial', { path }));
+  };
 
   const reveal = (path: string) => {
     const parts = path.split('\\');
@@ -80,42 +124,81 @@ export const RegistryEditorMainWindow: React.FC<SingleWindowProps> = ({ windowId
     addKey(`${selected}\\${name}`);
     reveal(`${selected}\\${name}`);
     select(`${selected}\\${name}`);
-    setDialog({ kind: 'renameKey' });
+    setRenaming('key');
   };
   const createValue = (type: ValueType) => () => {
     const name = freeName(values.map((other) => other.name), (number) => t('newValueName', { number }));
-    const created: RegistryValue = { path: selected, name, type, data: type === 'REG_DWORD' ? 0 : '' };
-    writeValue(created);
+    writeValue({ path: selected, name, type, data: type === 'REG_DWORD' ? 0 : '' });
     setValueName(name);
-    setDialog({ kind: 'renameValue', value: created });
+    setRenaming('value');
   };
-  const search = (text = query) => {
-    if (text === '') {
+  const find = ({ query, options } = search) => {
+    if (query === '') {
       setDialog({ kind: 'find' });
       return;
     }
-    const found = findNext(text, { path: selected === ROOT ? HIVES[0] : selected, name: valueName });
+    const found = findNext(query, { path: selected === ROOT ? HIVES[0] : selected, name: valueName }, options);
     if (!found) {
-      setDialog({ kind: 'message', text: t('searchDone'), icon: 'info' });
+      setDialog({ kind: 'message', title: t('title'), text: t('searchDone'), icon: 'info' });
       return;
     }
     reveal(found.path);
     setSelected(found.path);
     setValueName(found.name);
   };
+  const isRoot = selected === ROOT;
+  const isHive = HIVES.includes(selected);
+  // La valeur « (par défaut) » n'a pas de nom à changer.
+  const canRename = value ? value.name !== '' : !isRoot && !isHive;
+  const canDelete = value ? true : !isRoot && !isHive;
   const askRename = () => {
-    if (value ? !isCustomValue(value) : !isCustomKey(selected)) fail(t('cannotRename'));
-    else setDialog(value ? { kind: 'renameValue', value } : { kind: 'renameKey' });
+    if (!canRename) return;
+    if (value ? !isCustomValue(value) : !isCustomKey(selected)) {
+      fail(t(value ? 'renameValueTitle' : 'renameKeyTitle'), t(value ? 'renameValueError' : 'renameKeyError', { name: value?.name ?? nameOfKey(selected) }));
+    } else setRenaming(value ? 'value' : 'key');
   };
   const askDelete = () => {
-    if (value ? !isCustomValue(value) : !isCustomKey(selected)) fail(t('cannotDelete'));
-    else setDialog({ kind: 'delete' });
+    if (canDelete) setDialog({ kind: 'delete' });
+  };
+  const renameSelectedKey = (path: string, text: string) => {
+    setRenaming(null);
+    const name = text.trim();
+    const current = nameOfKey(path);
+    if (name === current) return;
+    const siblings = childKeys(parentKey(path)).map((other) => nameOfKey(other).toLowerCase());
+    const problem =
+      name === '' ? 'keyEmpty' : name.includes('\\') ? 'keyBackslash' : siblings.includes(name.toLowerCase()) && name.toLowerCase() !== current.toLowerCase() ? 'keyExists' : null;
+    if (problem) fail(t('renameKeyTitle'), t(problem, { name: current }));
+    else {
+      const next = renameKey(path, name);
+      setOpen((paths) => paths.map((other) => (`${other}\\`.startsWith(`${path}\\`) ? next + other.slice(path.length) : other)));
+      setSelected(next);
+    }
+  };
+  const renameSelectedValue = (current: string, text: string) => {
+    setRenaming(null);
+    const name = text.trim();
+    const entry = values.find((other) => other.name === current);
+    if (!entry || name === current) return;
+    const exists = values.some((other) => other !== entry && other.name.toLowerCase() === name.toLowerCase());
+    if (name === '' || exists) {
+      fail(t('renameValueTitle'), t(exists ? 'valueExists' : 'valueEmpty', { name: current }));
+      return;
+    }
+    deleteValue(entry);
+    writeValue({ ...entry, name });
+    setValueName(name);
   };
   const remove = () => {
+    if (value ? !isCustomValue(value) : !isCustomKey(selected)) {
+      if (value) fail(t('deleteValueFailTitle'), t('deleteValueError'));
+      else fail(t('deleteKeyFailTitle'), t('deleteKeyError', { name: nameOfKey(selected) }));
+      return;
+    }
     if (value) deleteValue(value);
     else {
       deleteKey(selected);
-      setSelected(selected.slice(0, selected.lastIndexOf('\\')));
+      setSelected(parentKey(selected));
     }
     setValueName(null);
     close();
@@ -124,36 +207,79 @@ export const RegistryEditorMainWindow: React.FC<SingleWindowProps> = ({ windowId
   useWindowKeys(
     windowId,
     {
-      F3: () => search(),
+      F3: () => find(),
       F5: refresh,
-      F2: () => selected !== ROOT && askRename(),
+      F2: askRename,
+      'Ctrl+P': printing.print,
+      F1: () => openHelp('regedit'),
       'Ctrl+F': () => setDialog({ kind: 'find' }),
-      Delete: () => selected !== ROOT && askDelete(),
+      Delete: askDelete,
       Enter: () => value && setDialog({ kind: 'edit', value }),
     },
-    dialog === null
+    dialog === null && renaming === null
   );
 
-  const isRoot = selected === ROOT;
-  const editItems: (MenuEntry | null)[] = [
-    { label: t('modify'), disabled: !value, onClick: () => value && setDialog({ kind: 'edit', value }) },
-    null,
-    {
-      label: t('new'),
-      disabled: isRoot,
-      items: [
-        { label: t('key'), onClick: createKey },
-        null,
-        { label: t('stringValue'), onClick: createValue('REG_SZ') },
-        { label: t('dwordValue'), onClick: createValue('REG_DWORD') },
-      ],
-    },
-    null,
-    { label: t('delete'), info: t('deleteKey'), disabled: isRoot, onClick: askDelete },
-    { label: t('rename'), info: 'F2', disabled: isRoot, onClick: askRename },
-    null,
-    { label: t('copyName'), disabled: isRoot, onClick: () => void navigator.clipboard?.writeText(selected).catch(() => undefined) },
-  ];
+  const newMenu: MenuEntry = {
+    label: t('new'),
+    disabled: isRoot,
+    items: [
+      { label: t('key'), onClick: createKey },
+      null,
+      { label: t('stringValue'), onClick: createValue('REG_SZ') },
+      { label: t('binaryValue'), onClick: createValue('REG_BINARY') },
+      { label: t('dwordValue'), onClick: createValue('REG_DWORD') },
+      { label: t('multiValue'), onClick: createValue('REG_MULTI_SZ') },
+      { label: t('expandValue'), onClick: createValue('REG_EXPAND_SZ') },
+    ],
+  };
+  const modifyItems: MenuEntry[] = value
+    ? [
+        { label: t('modify'), onClick: () => setDialog({ kind: 'edit', value }) },
+        { label: t('modifyBinary'), onClick: () => setDialog({ kind: 'editBinary', value }) },
+      ]
+    : [];
+  const deleteItem: MenuEntry = { label: t('delete'), info: t('deleteKey'), disabled: !canDelete, onClick: askDelete };
+  const renameItem: MenuEntry = { label: t('rename'), disabled: !canRename, onClick: askRename };
+  const copyItem: MenuEntry = { label: t('copyName'), disabled: isRoot, onClick: () => void navigator.clipboard?.writeText(selected).catch(() => undefined) };
+  const permissions: MenuEntry = { label: t('permissions'), disabled: true };
+  const toggle = (path: string) => setOpen(open.includes(path) ? open.filter((other) => other !== path) : [...open, path]);
+  const expandItem: MenuEntry = {
+    label: t(open.includes(selected) && childrenOf(selected).length > 0 ? 'collapse' : 'expand'),
+    disabled: childrenOf(selected).length === 0,
+    onClick: () => toggle(selected),
+  };
+  const exportItem = (label: string): MenuEntry => ({ label, onClick: () => setDialog({ kind: 'export' }) });
+
+  const contextItems: Record<'key' | 'value' | 'values', (MenuEntry | null)[]> = {
+    key: isRoot
+      ? [expandItem, null, exportItem(t('exportShort'))]
+      : [
+          expandItem,
+          newMenu,
+          { label: t('findShort'), onClick: () => setDialog({ kind: 'find' }) },
+          null,
+          deleteItem,
+          renameItem,
+          null,
+          exportItem(t('exportShort')),
+          permissions,
+          null,
+          copyItem,
+        ],
+    value: [...modifyItems, null, deleteItem, renameItem],
+    values: [newMenu],
+  };
+  const openMenu = (event: React.MouseEvent, target: 'key' | 'value' | 'values') => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (target !== 'values' || !isRoot) setMenu({ x: event.clientX, y: event.clientY, target });
+  };
+
+  /** Le trait de séparation suit la souris, tenue ou non, jusqu'au clic suivant. */
+  const followSplit = ({ clientX }: React.PointerEvent) => {
+    const box = panes.current?.getBoundingClientRect();
+    if (box) setTreeWidth(Math.max(40, Math.min(box.width - 60, clientX - box.left)));
+  };
 
   return (
     <div className={styles.window}>
@@ -162,22 +288,82 @@ export const RegistryEditorMainWindow: React.FC<SingleWindowProps> = ({ windowId
           {
             label: t('file'),
             items: [
-              { label: t('export'), disabled: isRoot, onClick: () => setDialog({ kind: 'export' }) },
+              { label: t('import'), onClick: () => setDialog({ kind: 'import' }) },
+              exportItem(t('export')),
               null,
-              { label: t('exit'), onClick: () => useWindowsStore.getState().closeWindow(windowId) },
+              { label: t('loadHive'), disabled: selected !== 'HKEY_LOCAL_MACHINE' && selected !== 'HKEY_USERS', onClick: () => setDialog({ kind: 'loadHive' }) },
+              { label: t('unloadHive'), disabled: true },
+              null,
+              { label: t('connect'), onClick: () => setDialog({ kind: 'network' }) },
+              { label: t('disconnect'), disabled: true },
+              null,
+              { label: t('print'), info: 'Ctrl+P', onClick: printing.print },
+              null,
+              { label: t('exit'), onClick: exit },
             ],
           },
-          { label: t('edit'), items: [...editItems, null, { label: t('find'), info: 'Ctrl+F', onClick: () => setDialog({ kind: 'find' }) }, { label: t('findNext'), info: 'F3', onClick: () => search() }] },
-          { label: t('view'), items: [{ label: t('refresh'), info: 'F5', onClick: refresh }] },
-          { label: tCommon('helpMenu'), items: [{ label: t('about'), onClick: () => setDialog({ kind: 'about' }) }] },
+          {
+            label: t('edit'),
+            items: [
+              ...(value ? [...modifyItems, null] : []),
+              newMenu,
+              null,
+              permissions,
+              null,
+              deleteItem,
+              renameItem,
+              null,
+              copyItem,
+              null,
+              { label: t('find'), info: 'Ctrl+F', onClick: () => setDialog({ kind: 'find' }) },
+              { label: t('findNext'), info: 'F3', onClick: () => find() },
+            ],
+          },
+          {
+            label: t('view'),
+            items: [
+              { label: t('statusBar'), mark: hasStatusBar && 'check', onClick: () => setHasStatusBar(!hasStatusBar) },
+              null,
+              { label: t('split'), onClick: () => setIsSplitting(true) },
+              null,
+              { label: t('binaryData'), disabled: !value, onClick: () => value && setDialog({ kind: 'binaryData', value }) },
+              null,
+              { label: t('refresh'), info: 'F5', onClick: refresh },
+            ],
+          },
+          {
+            label: t('favorites'),
+            items: [
+              { label: t('addFavorite'), disabled: isRoot, onClick: () => setDialog({ kind: 'favorite' }) },
+              { label: t('removeFavorite'), disabled: favorites.length === 0, onClick: () => setDialog({ kind: 'removeFavorites' }) },
+              ...(favorites.length > 0 ? [null] : []),
+              ...favorites.map(({ name, data }) => ({
+                label: name,
+                onClick: () => {
+                  reveal(String(data));
+                  select(String(data));
+                },
+              })),
+            ],
+          },
+          {
+            label: tCommon('helpMenu'),
+            items: [
+              { label: t('helpTopics'), info: 'F1', onClick: () => openHelp('regedit') },
+              null,
+              { label: t('about'), onClick: () => setDialog({ kind: 'about' }) },
+            ],
+          },
         ]}
       />
       <div
+        ref={panes}
         className={styles.panes}
-        onContextMenu={(event) => {
-          event.preventDefault();
-          setMenu({ x: event.clientX, y: event.clientY });
-        }}
+        data-splitting={isSplitting || undefined}
+        style={treeWidth === null ? undefined : ({ '--tree-width': `${treeWidth}px` } as React.CSSProperties)}
+        onContextMenu={(event) => event.preventDefault()}
+        onPointerMove={isSplitting ? followSplit : undefined}
+        onPointerUp={() => setIsSplitting(false)}
       >
         <Tree
           nodes={[ROOT]}
@@ -187,14 +373,23 @@ export const RegistryEditorMainWindow: React.FC<SingleWindowProps> = ({ windowId
           open={open}
           selected={selected}
           onSelect={select}
-          onToggle={(path) => setOpen(open.includes(path) ? open.filter((other) => other !== path) : [...open, path])}
+          onToggle={toggle}
+          renaming={renaming === 'key' ? selected : null}
+          onRename={renameSelectedKey}
+          onCancelRename={() => setRenaming(null)}
+          onNodeMenu={(event, path) => {
+            if (path !== selected) select(path);
+            setValueName(null);
+            openMenu(event, 'key');
+          }}
         />
-        <div className={styles.table} onMouseDown={() => setValueName(null)}>
+        <div className={styles.splitter} onPointerDown={() => setIsSplitting(true)} />
+        <div className={styles.table} onMouseDown={() => setValueName(null)} onContextMenu={(event) => openMenu(event, 'values')}>
           <table>
             <thead>
               <tr>
                 <th>{t('name')}</th>
-                <th>Type</th>
+                <th>{t('type')}</th>
                 <th>{t('data')}</th>
               </tr>
             </thead>
@@ -208,69 +403,112 @@ export const RegistryEditorMainWindow: React.FC<SingleWindowProps> = ({ windowId
                     setValueName(entry.name);
                   }}
                   onDoubleClick={() => setDialog({ kind: 'edit', value: entry })}
+                  onContextMenu={(event) => openMenu(event, 'value')}
                 >
                   <td>
-                    <img src={entry.type === 'REG_DWORD' ? NumberIcon : TextIcon} alt="" />
-                    {entry.name || t('defaultValue')}
+                    <img src={entry.type === 'REG_DWORD' || entry.type === 'REG_BINARY' ? NumberIcon : TextIcon} alt="" />
+                    {renaming === 'value' && entry.name === valueName ? (
+                      <RenameInput itemKey={entry.name} name={entry.name} onCommit={renameSelectedValue} onCancel={() => setRenaming(null)} />
+                    ) : (
+                      entry.name || t('defaultValue')
+                    )}
                   </td>
                   <td>{entry.type}</td>
-                  <td>{entry.name === '' && entry.data === '' ? t('notSet') : formatData(entry)}</td>
+                  <td>{entry.data === '' && entry.name === '' ? t('notSet') : entry.data === '' && entry.type === 'REG_BINARY' ? t('emptyBinary') : formatData(entry)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       </div>
-      <WindowStatusBar>
-        <StatusBarItem>{[t('computer'), selected].filter(Boolean).join('\\')}</StatusBarItem>
-      </WindowStatusBar>
+      {hasStatusBar && (
+        <WindowStatusBar>
+          <StatusBarItem>{[t('computer'), selected].filter(Boolean).join('\\')}</StatusBarItem>
+        </WindowStatusBar>
+      )}
 
       {menu && (
-        <ContextMenu {...menu} onClose={() => setMenu(null)}>
-          {editItems.map((entry, index) =>
-            entry === null ? (
-              <MenuSeparator key={index} />
-            ) : entry.items ? null : (
-              <MenuItem key={entry.label} label={entry.label} disabled={entry.disabled} onClick={entry.onClick} />
-            )
-          )}
+        <ContextMenu x={menu.x} y={menu.y} onClose={() => setMenu(null)}>
+          <Entries items={contextItems[menu.target]} />
         </ContextMenu>
       )}
-      {dialog?.kind === 'edit' && (
+      {printing.view}
+      {printing.dialogs}
+      {(dialog?.kind === 'edit' || dialog?.kind === 'editBinary') && (
         <ValueDialog
           windowId={windowId}
           value={dialog.value}
-          onSubmit={(data) => (writeValue({ ...dialog.value, data }) ? close() : fail(t('invalidData')))}
-          onClose={close}
-        />
-      )}
-      {dialog?.kind === 'renameKey' && (
-        <NameDialog
-          windowId={windowId}
-          initialName={nameOfKey(selected)}
-          onSubmit={(name) => setSelected(renameKey(selected, name))}
-          onClose={close}
-        />
-      )}
-      {dialog?.kind === 'renameValue' && (
-        <NameDialog
-          windowId={windowId}
-          initialName={dialog.value.name}
-          onSubmit={(name) => {
-            deleteValue(dialog.value);
-            writeValue({ ...dialog.value, name });
-            setValueName(name);
+          isBinary={dialog.kind === 'editBinary'}
+          onSubmit={(data) => {
+            if (!writeValue({ ...dialog.value, data })) fail(t('editFailTitle'), t('invalidData', { name: dialog.value.name || t('defaultValue') }));
           }}
           onClose={close}
         />
       )}
+      {dialog?.kind === 'binaryData' && <BinaryDataDialog windowId={windowId} value={dialog.value} onClose={close} />}
       {dialog?.kind === 'find' && (
-        <FormDialog windowId={windowId} title={t('findTitle')} isValid={query.trim() !== ''} onSubmit={() => window.setTimeout(() => search(query))} onClose={close}>
-          <label className={styles.row}>
-            {t('findWhat')}
-            <Input value={query} autoFocus onChange={({ target }) => setQuery(target.value)} />
-          </label>
-        </FormDialog>
+        <FindDialog
+          windowId={windowId}
+          initialQuery={search.query}
+          initialOptions={search.options}
+          onFind={(query, options) => {
+            setSearch({ query, options });
+            find({ query, options });
+          }}
+          onClose={close}
+        />
+      )}
+      {dialog?.kind === 'favorite' && (
+        <FavoriteDialog
+          windowId={windowId}
+          initialName={nameOfKey(selected)}
+          onSubmit={(name) => {
+            if (favorites.some((other) => other.name.toLowerCase() === name.toLowerCase())) fail(t('favoriteFailTitle'), t('favoriteExists'));
+            else writeValue({ path: FAVORITES_KEY, name, type: 'REG_SZ', data: selected });
+          }}
+          onClose={close}
+        />
+      )}
+      {dialog?.kind === 'removeFavorites' && (
+        <RemoveFavoritesDialog
+          windowId={windowId}
+          names={favorites.map(({ name }) => name)}
+          onSubmit={(names) => favorites.filter(({ name }) => names.includes(name)).forEach(deleteValue)}
+          onClose={close}
+        />
+      )}
+      {dialog?.kind === 'network' && (
+        <NetworkDialog
+          windowId={windowId}
+          onSubmit={(name) =>
+            fail(
+              t('networkFailTitle'),
+              name.replace(/^\\+/, '').toUpperCase() === useComputerStore.getState().name ? t('networkSelf') : t('networkError', { name })
+            )
+          }
+          onClose={close}
+        />
+      )}
+      {(dialog?.kind === 'import' || dialog?.kind === 'loadHive') && (
+        <FileDialog
+          windowId={windowId}
+          mode="open"
+          filters={dialog.kind === 'import' ? [{ label: t('registryFiles'), extensions: ['reg'] }, { label: t('allFiles') }] : [{ label: t('allFiles') }]}
+          onSelect={(path) => (dialog.kind === 'import' ? importFile(path) : fail(t('hiveTitle'), t('hiveError', { path })))}
+          onClose={close}
+        />
+      )}
+      {dialog?.kind === 'question' && (
+        <MessageBox
+          windowId={windowId}
+          title={t('title')}
+          icon="question"
+          message={t('importQuestion', { path: dialog.path })}
+          confirmLabel={tDialog('yes')}
+          onConfirm={() => importFile(dialog.path)}
+          cancelLabel={tDialog('no')}
+          onCancel={isImportOnly ? exit : close}
+        />
       )}
       {dialog?.kind === 'delete' && (
         <MessageBox
@@ -285,7 +523,7 @@ export const RegistryEditorMainWindow: React.FC<SingleWindowProps> = ({ windowId
         />
       )}
       {dialog?.kind === 'message' && (
-        <MessageBox windowId={windowId} title={t('title')} icon={dialog.icon} message={dialog.text} confirmLabel={tDialog('ok')} onConfirm={close} />
+        <MessageBox windowId={windowId} title={dialog.title} icon={dialog.icon} message={dialog.text} confirmLabel={tDialog('ok')} onConfirm={isImportOnly ? exit : close} />
       )}
       {dialog?.kind === 'export' && (
         <FileDialog
@@ -301,72 +539,5 @@ export const RegistryEditorMainWindow: React.FC<SingleWindowProps> = ({ windowId
       )}
       {dialog?.kind === 'about' && <AboutDialog windowId={windowId} title={t('about')} program={t('title')} icon={RegeditIcon} onClose={close} />}
     </div>
-  );
-};
-
-interface NameDialogProps {
-  windowId: string;
-  initialName: string;
-  onSubmit: (name: string) => void;
-  onClose: () => void;
-}
-
-const NameDialog: React.FC<NameDialogProps> = ({ windowId, initialName, onSubmit, onClose }) => {
-  const { t } = useTranslation('SystemTools', { keyPrefix: 'regedit' });
-  const [name, setName] = useState(initialName);
-  return (
-    <FormDialog windowId={windowId} title={t('rename')} isValid={name.trim() !== '' && !name.includes('\\')} onSubmit={() => onSubmit(name.trim())} onClose={onClose}>
-      <label className={styles.field}>
-        {t('nameLabel')}
-        <Input value={name} autoFocus onFocus={({ target }) => target.select()} onChange={({ target }) => setName(target.value)} />
-      </label>
-    </FormDialog>
-  );
-};
-
-interface ValueDialogProps {
-  windowId: string;
-  value: RegistryValue;
-  onSubmit: (data: string | number) => void;
-  onClose: () => void;
-}
-
-/** « Modification de la chaîne » ou « Édition de la valeur DWORD », en hexadécimal ou en décimal. */
-const ValueDialog: React.FC<ValueDialogProps> = ({ windowId, value, onSubmit, onClose }) => {
-  const { t } = useTranslation('SystemTools', { keyPrefix: 'regedit' });
-  const isNumber = value.type === 'REG_DWORD';
-  const [base, setBase] = useState(16);
-  const [text, setText] = useState(isNumber ? Number(value.data).toString(16) : String(value.data));
-  const pattern = base === 16 ? /^[0-9a-f]{1,8}$/i : /^\d{1,10}$/;
-  const isValid = !isNumber || (pattern.test(text) && parseInt(text, base) <= 0xffffffff);
-  const changeBase = (next: number) => () => {
-    if (isValid) setText(parseInt(text, base).toString(next));
-    setBase(next);
-  };
-  return (
-    <FormDialog
-      windowId={windowId}
-      title={t(isNumber ? 'editNumber' : 'editText')}
-      isValid={isValid}
-      // Après la fermeture de cette boîte : un refus en ouvre une autre.
-      onSubmit={() => window.setTimeout(() => onSubmit(isNumber ? parseInt(text, base) : text))}
-      onClose={onClose}
-    >
-      <label className={styles.field}>
-        {t('valueName')}
-        <Input value={value.name || t('defaultValue')} readOnly />
-      </label>
-      <label className={styles.field}>
-        {t('valueData')}
-        <Input value={text} autoFocus onFocus={({ target }) => target.select()} onChange={({ target }) => setText(target.value)} />
-      </label>
-      {isNumber && (
-        <fieldset>
-          <legend>{t('base')}</legend>
-          <Radio name="base" label={t('hexadecimal')} checked={base === 16} onChange={changeBase(16)} />
-          <Radio name="base" label={t('decimal')} checked={base === 10} onChange={changeBase(10)} />
-        </fieldset>
-      )}
-    </FormDialog>
   );
 };

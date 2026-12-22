@@ -8,7 +8,7 @@ import { SearchDialog } from '@/apps/Notepad/components/SearchDialog';
 import { findNext, SearchOptions } from '@/apps/Notepad/textSearch';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import WordPadIcon from '@/assets/icons/wordpad.svg';
-import { extensionOf, useFsStore } from '@/common/fs';
+import { useFsStore } from '@/common/fs';
 import { fsErrorMessage } from '@/common/fs/operations';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { systemDate } from '@/common/utils/systemClock';
@@ -16,13 +16,15 @@ import { StatusBarItem } from '@/components/atoms/StatusBarItem/StatusBarItem';
 import { WindowStatusBar } from '@/components/atoms/WindowStatusBar/WindowStatusBar';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
-import { Select } from '@/components/atoms/Select/Select';
 import { WindowToolbar } from '@/components/atoms/WindowToolbar/WindowToolbar';
 import { WindowToolbarMenuButton } from '@/components/atoms/WindowToolbarMenuButton/WindowToolbarMenuButton';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
+import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
-import { FormDialog } from '@/components/organisms/Dialog/FormDialog';
 import { DocumentLaunchArgs, useFileDocument } from '@/components/organisms/FileDialog/useFileDocument';
+import { usePrinting } from '@/components/organisms/Printing/usePrinting';
+import { pageBox, usePageStore } from '@/common/printing/page';
+import { Bar, kindOf, useWordPadOptions } from '../options';
 import { readDocument, showDocument, textOf } from '../page';
 import { fromText, toText } from '../richText';
 import { isRtf, readRtf, writeRtf } from '../rtf';
@@ -30,8 +32,16 @@ import { useEditor } from '../useEditor';
 import { COLORS } from '../colors';
 import { FormatBar, ToolButton } from './FormatBar';
 import { Ruler } from './Ruler';
+import { ListDialog, OptionsDialog, ParagraphDialog, TabsDialog } from './WordPadDialogs';
 
-const isPlainText = (path: string): boolean => extensionOf(path) === 'txt';
+const isPlainText = (path: string): boolean => kindOf(path) === 'text';
+
+/** Types proposés par « Nouveau... ». */
+const NEW_KINDS = [
+  ['rtf', 'rtf'],
+  ['text', 'txt'],
+  ['unicode', 'txt'],
+] as const;
 
 const readFile = (path: string | null) => {
   const content = path === null ? '' : useFsStore.getState().readFile(path);
@@ -55,18 +65,20 @@ export const WordPadMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> 
   const editor = useEditor(pageRef);
   const { format, run } = editor;
   const [isModified, setIsModified] = useState(false);
-  const [dialog, setDialog] = useState<'find' | 'replace' | 'date' | 'font' | 'about' | null>(null);
+  const [dialog, setDialog] = useState<'new' | 'find' | 'replace' | 'date' | 'font' | 'paragraph' | 'tabs' | 'options' | 'about' | null>(null);
   const [search, setSearch] = useState<SearchOptions>({ query: '', matchCase: false, direction: 'down' });
   const [replacement, setReplacement] = useState('');
-  const [dateFormat, setDateFormat] = useState(0);
-  const [bars, setBars] = useState({ toolbar: true, formatBar: true, ruler: true, statusBar: true });
+  const [newExtension, setNewExtension] = useState('rtf');
+  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
+  const { settings: options, change: changeOptions } = useWordPadOptions();
+  const pageSetup = usePageStore((state) => state.settings);
   const closeDialog = () => setDialog(null);
 
-  const { name, newDocument, openDocument, save, saveAs, showMessage, dialogs } = useFileDocument({
+  const { name, recent, openRecent, newDocument, openDocument, save, saveAs, showMessage, dialogs } = useFileDocument({
     windowId,
     program: 'WordPad',
     untitled: t('untitled'),
-    extension: 'rtf',
+    extension: newExtension,
     filters: [
       { label: t('filter.rtf'), extensions: ['rtf', 'doc'] },
       { label: t('filter.text'), extensions: ['txt'] },
@@ -88,6 +100,14 @@ export const WordPadMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> 
       setIsModified(false);
     },
   });
+
+  // Un document pas encore enregistré n'a pas d'extension : c'est celle choisie dans « Nouveau... ».
+  const kind = kindOf(name.includes('.') ? name : `x.${newExtension}`);
+  const bars = options.kinds[kind];
+  const toggleBar = (bar: Bar) => changeOptions({ kinds: { ...options.kinds, [kind]: { ...bars, [bar]: !bars[bar] } } });
+  const textWidth = pageBox(pageSetup).innerWidth;
+
+  const printing = usePrinting({ windowId, name, getHtml: () => pageRef.current?.innerHTML ?? '' });
 
   const showMessageRef = useRef(showMessage);
   showMessageRef.current = showMessage;
@@ -189,9 +209,10 @@ export const WordPadMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> 
     const isControl = event.ctrlKey || event.metaKey;
     const shortcut = `${isControl ? 'ctrl+' : ''}${event.key.toLowerCase()}`;
     const action = {
-      'ctrl+n': newDocument,
+      'ctrl+n': () => setDialog('new'),
       'ctrl+o': openDocument,
       'ctrl+s': () => save(),
+      'ctrl+p': printing.print,
       'ctrl+f': () => openSearch('find'),
       'ctrl+h': () => openSearch('replace'),
       'ctrl+b': () => run('bold'),
@@ -210,23 +231,29 @@ export const WordPadMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> 
 
   const now = systemDate();
   const dates = DATE_FORMATS.map((options) => new Intl.DateTimeFormat(i18n.language, options).format(now));
-  const barItem = (bar: keyof typeof bars) => (
-    <MenuItem label={t(`menu.view.${bar}`)} mark={bars[bar] && 'check'} onClick={() => setBars({ ...bars, [bar]: !bars[bar] })} />
+  const barItem = (bar: Bar) => (
+    <MenuItem label={t(`menu.view.${bar}`)} mark={bars[bar] && 'check'} onClick={() => toggleBar(bar)} />
   );
 
   return (
     <div className={styles.wordpad} onKeyDown={handleKeyDown}>
+      {printing.view}
       <WindowToolbar variant="plain">
         <WindowToolbarMenuButton label={t('menu.file.label')}>
           <FloatingMenu>
-            <MenuItem label={t('menu.file.new')} info="Ctrl+N" onClick={newDocument} />
+            <MenuItem label={t('menu.file.new')} info="Ctrl+N" onClick={() => setDialog('new')} />
             <MenuItem label={t('menu.file.open')} info="Ctrl+O" onClick={openDocument} />
             <MenuItem label={t('menu.file.save')} info="Ctrl+S" onClick={() => save()} />
             <MenuItem label={t('menu.file.saveAs')} onClick={saveAs} />
             <MenuSeparator />
-            <MenuItem label={t('menu.file.print')} info="Ctrl+P" disabled />
-            <MenuItem label={t('menu.file.preview')} disabled />
-            <MenuItem label={t('menu.file.pageSetup')} disabled />
+            <MenuItem label={t('menu.file.print')} info="Ctrl+P" onClick={printing.print} />
+            <MenuItem label={t('menu.file.preview')} onClick={printing.preview} />
+            <MenuItem label={t('menu.file.pageSetup')} onClick={printing.setup} />
+            <MenuSeparator />
+            {recent.length === 0 && <MenuItem label={t('menu.file.recent')} disabled />}
+            {recent.map((path, index) => (
+              <MenuItem key={path} label={`${index + 1} ${path.split('\\').pop()}`} onClick={() => openRecent(path)} />
+            ))}
             <MenuSeparator />
             <MenuItem label={t('menu.file.send')} disabled />
             <MenuSeparator />
@@ -241,12 +268,16 @@ export const WordPadMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> 
             <MenuItem label={t('menu.edit.cut')} info="Ctrl+X" disabled={!editor.hasSelection} onClick={() => run('cut')} />
             <MenuItem label={t('menu.edit.copy')} info="Ctrl+C" disabled={!editor.hasSelection} onClick={() => run('copy')} />
             <MenuItem label={t('menu.edit.paste')} info="Ctrl+V" onClick={() => void paste()} />
+            <MenuItem label={t('menu.edit.pasteSpecial')} disabled />
             <MenuItem label={t('menu.edit.clear')} info={t('menu.edit.clearKey')} disabled={!editor.hasSelection} onClick={() => run('delete')} />
             <MenuItem label={t('menu.edit.selectAll')} info="Ctrl+A" onClick={() => run('selectAll')} />
             <MenuSeparator />
             <MenuItem label={t('menu.edit.find')} info="Ctrl+F" onClick={() => openSearch('find')} />
             <MenuItem label={t('menu.edit.findNext')} info="F3" onClick={() => goToNext()} />
             <MenuItem label={t('menu.edit.replace')} info="Ctrl+H" onClick={() => openSearch('replace')} />
+            <MenuSeparator />
+            <MenuItem label={t('menu.edit.links')} disabled />
+            <MenuItem label={t('menu.edit.objectProperties')} info={t('menu.edit.objectKey')} disabled />
           </FloatingMenu>
         </WindowToolbarMenuButton>
         <WindowToolbarMenuButton label={t('menu.view.label')}>
@@ -255,6 +286,8 @@ export const WordPadMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> 
             {barItem('formatBar')}
             {barItem('ruler')}
             {barItem('statusBar')}
+            <MenuSeparator />
+            <MenuItem label={t('menu.view.options')} onClick={() => setDialog('options')} />
           </FloatingMenu>
         </WindowToolbarMenuButton>
         <WindowToolbarMenuButton label={t('menu.insert.label')}>
@@ -267,6 +300,8 @@ export const WordPadMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> 
           <FloatingMenu>
             <MenuItem label={t('menu.format.font')} onClick={() => setDialog('font')} />
             <MenuItem label={t('menu.format.bullets')} mark={format.bullet && 'check'} onClick={() => run('insertUnorderedList')} />
+            <MenuItem label={t('menu.format.paragraph')} onClick={() => setDialog('paragraph')} />
+            <MenuItem label={t('menu.format.tabs')} onClick={() => setDialog('tabs')} />
           </FloatingMenu>
         </WindowToolbarMenuButton>
         <WindowToolbarMenuButton label={tCommon('helpMenu')}>
@@ -280,12 +315,12 @@ export const WordPadMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> 
 
       {bars.toolbar && (
         <WindowToolbar className={styles.bar} role="toolbar" aria-label={t('menu.view.toolbar')}>
-          <ToolButton name="new" label={t('tool.new')} onClick={newDocument} />
+          <ToolButton name="new" label={t('tool.new')} onClick={() => setDialog('new')} />
           <ToolButton name="open" label={t('tool.open')} onClick={openDocument} />
           <ToolButton name="save" label={t('tool.save')} onClick={() => save()} />
           <span className={styles.separator} />
-          <ToolButton name="print" label={t('tool.print')} disabled onClick={() => undefined} />
-          <ToolButton name="preview" label={t('tool.preview')} disabled onClick={() => undefined} />
+          <ToolButton name="print" label={t('tool.print')} onClick={printing.print} />
+          <ToolButton name="preview" label={t('tool.preview')} onClick={printing.preview} />
           <span className={styles.separator} />
           <ToolButton name="find" label={t('tool.find')} onClick={() => openSearch('find')} />
           <span className={styles.separator} />
@@ -299,12 +334,29 @@ export const WordPadMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> 
         </WindowToolbar>
       )}
       {bars.formatBar && <FormatBar editor={editor} />}
-      {bars.ruler && <Ruler />}
+      {bars.ruler && (
+        <Ruler
+          unit={options.unit}
+          indent={format.indent}
+          tabs={format.tabs}
+          width={bars.wrap === 'ruler' ? (textWidth * 72) / 96 : null}
+          onIndent={(indent) => editor.setParagraph({ indent })}
+          onTabs={(tabs) => editor.setParagraph({ tabs })}
+        />
+      )}
 
-      <div className={styles.sheet}>
+      <div
+        className={styles.sheet}
+        onContextMenu={(event) => {
+          event.preventDefault();
+          setMenu({ x: event.clientX, y: event.clientY });
+        }}
+      >
       <div
         ref={pageRef}
         className={styles.page}
+        data-wrap={bars.wrap}
+        style={{ '--text-width': `${textWidth}px` } as React.CSSProperties}
         contentEditable
         suppressContentEditableWarning
         role="textbox"
@@ -324,6 +376,7 @@ export const WordPadMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> 
       )}
 
       {dialogs}
+      {printing.dialogs}
       {(dialog === 'find' || dialog === 'replace') && (
         <SearchDialog
           windowId={windowId}
@@ -362,20 +415,54 @@ export const WordPadMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> 
           onClose={closeDialog}
         />
       )}
-      {dialog === 'date' && (
-        <FormDialog windowId={windowId} title={t('date.title')} onSubmit={() => run('insertText', dates[dateFormat])} onClose={closeDialog}>
-          <label className={styles.dates}>
-            {t('date.formats')}
-            <Select size={dates.length} value={dateFormat} onChange={(event) => setDateFormat(Number(event.target.value))}>
-              {dates.map((date, index) => (
-                <option key={index} value={index}>
-                  {date}
-                </option>
-              ))}
-            </Select>
-          </label>
-        </FormDialog>
+      {menu && (
+        <ContextMenu {...menu} onClose={() => setMenu(null)}>
+          <MenuItem label={t('menu.edit.cut')} disabled={!editor.hasSelection} onClick={() => run('cut')} />
+          <MenuItem label={t('menu.edit.copy')} disabled={!editor.hasSelection} onClick={() => run('copy')} />
+          <MenuItem label={t('menu.edit.paste')} onClick={() => void paste()} />
+          <MenuSeparator />
+          <MenuItem label={t('menu.format.font')} onClick={() => setDialog('font')} />
+          <MenuItem label={t('menu.format.bullets')} mark={format.bullet && 'check'} onClick={() => run('insertUnorderedList')} />
+          <MenuItem label={t('menu.format.paragraph')} onClick={() => setDialog('paragraph')} />
+        </ContextMenu>
       )}
+      {dialog === 'new' && (
+        <ListDialog
+          windowId={windowId}
+          title={t('newDocument.title')}
+          label={t('newDocument.kind')}
+          items={NEW_KINDS.map(([id]) => t(`newDocument.${id}`))}
+          onSubmit={(index) => {
+            setNewExtension(NEW_KINDS[index][1]);
+            newDocument();
+          }}
+          onClose={closeDialog}
+        />
+      )}
+      {dialog === 'date' && (
+        <ListDialog
+          windowId={windowId}
+          title={t('date.title')}
+          label={t('date.formats')}
+          items={dates}
+          onSubmit={(index) => run('insertText', dates[index])}
+          onClose={closeDialog}
+        />
+      )}
+      {dialog === 'paragraph' && (
+        <ParagraphDialog
+          windowId={windowId}
+          indent={format.indent}
+          align={format.align}
+          onSubmit={(indent, align) => {
+            editor.setParagraph({ indent });
+            if (align !== format.align) run({ left: 'justifyLeft', center: 'justifyCenter', right: 'justifyRight' }[align]);
+          }}
+          onClose={closeDialog}
+        />
+      )}
+      {dialog === 'tabs' && <TabsDialog windowId={windowId} tabs={format.tabs} onSubmit={(tabs) => editor.setParagraph({ tabs })} onClose={closeDialog} />}
+      {dialog === 'options' && <OptionsDialog windowId={windowId} kind={kind} onClose={closeDialog} />}
       {dialog === 'about' && (
         <AboutDialog windowId={windowId} title={t('menu.help.about')} program={tCommon('apps.wordPad')} icon={WordPadIcon} onClose={closeDialog} />
       )}

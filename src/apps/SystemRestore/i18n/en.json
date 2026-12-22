@@ -1,0 +1,112 @@
+{
+    "help": "Help",
+    "back": "< &Back",
+    "next": "&Next >",
+    "cancel": "&Cancel",
+    "ok": "&OK",
+    "home": "&Home",
+    "close": "C&lose",
+    "main": {
+        "title": "Welcome to System Restore",
+        "text": "You can use System Restore to undo harmful changes to your computer and restore its settings and performance. System Restore returns your computer to an earlier time (called a restore point) without causing you to lose recent work, such as saved documents, e-mail, or history and favorites lists.\n\nAny changes that System Restore makes to your computer are completely reversible.\n\nYour computer automatically creates restore points (called system checkpoints), but you can also use System Restore to create your own restore points. This is useful if you are about to make a major change to your system, such as installing a new program or changing your registry.",
+        "settings": "System Restore Settings",
+        "choose": "To begin, select the task that you want to perform:",
+        "restore": "&Restore my computer to an earlier time",
+        "create": "Cr&eate a restore point",
+        "undo": "&Undo my last restoration",
+        "instruction": "To continue, select an option, and then click Next."
+    },
+    "pick": {
+        "title": "Select a Restore Point",
+        "text": "The following calendar displays in bold all of the dates that have restore points available. The list displays the restore points that are available for the selected date.\n\nPossible types of restore points are: system checkpoints (scheduled restore points created by your computer), manual restore points (restore points created by you), and installation restore points (automatic restore points created when certain programs are installed).",
+        "step1": "1. On this calendar, click a bold date.",
+        "step2": "2. On this list, click a restore point.",
+        "previousMonth": "Shows the previous month.",
+        "nextMonth": "Shows the next month.",
+        "previousDay": "Shows the previous day.",
+        "nextDay": "Shows the next day.",
+        "calendar": "Calendar",
+        "points": "Restore points",
+        "noneOnDay": "No restore points have been created for this day. To restore now, choose another day and restore point, and then try again.",
+        "none": "No restore points are currently available.",
+        "noneSelected": "Select the point to restore your computer to, and then click Next.",
+        "tip": {
+            "manual": "Restores your computer to this time",
+            "checkpoint": "Restores your computer to this time",
+            "restore": "Restores your computer to the state it was in before this restoration was performed"
+        }
+    },
+    "kind": {
+        "checkpoint": "System Checkpoint",
+        "restore": "Restore Operation"
+    },
+    "create": {
+        "title": "Create a Restore Point",
+        "text": "Your computer automatically creates restore points at regularly scheduled times or before certain programs are installed. However, you can use System Restore to create your own restore points at times other than those scheduled by your computer.",
+        "text2": "Type a description for your restore point in the following text box. Ensure that you choose a description that is easy to identify in case you need to restore your computer later.",
+        "description": "Restore point description:",
+        "note": "The current date and time are automatically added to your restore point.",
+        "note2": "This restore point cannot be changed after it is created. Before continuing, ensure that you have typed the correct name.",
+        "create": "C&reate"
+    },
+    "created": {
+        "title": "Restore Point Created",
+        "new": "New restore point:",
+        "instruction": "To perform another task, click Home."
+    },
+    "confirm": {
+        "title": "Confirm Restore Point Selection",
+        "titleUndo": "Confirm Restoration Undo",
+        "point": "Selected restore point:",
+        "pointUndo": "System Restore will undo the following restoration:",
+        "text": "This process does not cause you to lose recent work, such as saved documents or e-mail, and is completely reversible.",
+        "warning": "During the restoration, System Restore shuts down Windows. After the restoration is complete, Windows restarts using the settings from the date and time listed above.",
+        "important": "Important: Before you continue, save your changes and close any open programs.",
+        "wait": "System Restore may take a moment to collect information about the selected restore point before your computer is shut down.",
+        "instruction": "To restore your computer to this date and time, click Next.",
+        "instructionUndo": "To undo this restoration, click Next."
+    },
+    "progress": {
+        "title": "Restoration in Progress",
+        "titleUndo": "Undoing Your Last Restoration",
+        "text": "Restoring your computer may take a moment. Your computer restarts automatically when the restoration is complete.",
+        "textUndo": "Undoing your last restoration may take a moment. Your computer restarts automatically when the operation is complete.",
+        "point": "Selected restore point:",
+        "pointUndo": "Undoing the following restoration:",
+        "warning": "Do not change, open, or delete any files or programs until the restoration is complete."
+    },
+    "success": {
+        "title": "Restoration Complete",
+        "titleUndo": "Undo Complete",
+        "point": "Your computer has been successfully restored to:",
+        "pointUndo": "System Restore successfully undid the following restoration:",
+        "otherwise": "If this restoration does not correct the problem, you can:",
+        "otherwiseUndo": "If undoing this restoration does not correct your problem, you can select another restore point.",
+        "another": "Choose another restore point",
+        "undo": "Undo this restoration",
+        "renamed": "Some folders were renamed to preserve the files in them. To view a list of the renamed folders, click the following link.",
+        "renamedLink": "Renamed files/folders"
+    },
+    "renamed": {
+        "title": "Renamed files/folders",
+        "before": "Old name",
+        "after": "New name",
+        "folder": "Location"
+    },
+    "failed": {
+        "title": "Restoration Incomplete",
+        "titleUndo": "Undo Unsuccessful",
+        "point": "Your computer cannot be restored to:",
+        "pointUndo": "System Restore could not undo the following restoration:",
+        "unchanged": "No changes have been made to your computer.",
+        "retry": "To choose another restore point, restart System Restore.",
+        "instruction": "To restart System Restore, click Home."
+    },
+    "message": {
+        "title": "System Restore",
+        "quit": "Are you sure you want to quit System Restore?",
+        "off": "System Restore has been turned off.\n\nDo you want to turn on System Restore now?",
+        "offSafeMode": "System Restore has been turned off and cannot be turned on in safe mode.\nTo turn on System Restore, restart your computer in normal mode and run System Restore again.",
+        "full": "There is not enough free disk space to perform the restoration. Free some space on the drive, and then try again.\n\nClick OK to quit System Restore."
+    }
+}

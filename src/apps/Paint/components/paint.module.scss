@@ -1,6 +1,7 @@
 // Paint de Windows XP : boîte à outils à gauche, feuille sur fond gris, palette en bas.
 
 .paint {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -13,6 +14,7 @@
 }
 
 .workspace {
+  position: relative;
   display: flex;
   flex: 1;
   min-height: 0;
@@ -186,8 +188,6 @@
   outline: none;
   resize: none;
   overflow: hidden;
-  font-family: Arial, sans-serif;
-  line-height: 1.25;
 }
 
 .resizing {
@@ -282,19 +282,109 @@
   }
 }
 
-.angles {
-  display: flex;
-  gap: 8px;
-  margin-left: 22px;
-}
-
-.numberField.numberField {
-  display: grid;
-  grid-template-columns: 80px 60px 1fr;
-  align-items: center;
-  gap: 8px;
-}
-
 .measure {
   flex: 0 0 110px;
+}
+
+// --- Petites fenêtres : miniature, polices ----------------------------------------
+
+.floating {
+  position: absolute;
+  z-index: 5;
+  top: 12px;
+  right: 24px;
+  border: 1px solid var(--title-end, #0054e3);
+  border-radius: 4px 4px 0 0;
+  background: var(--face);
+  box-shadow: 1px 1px 3px rgb(0 0 0 / 40%);
+}
+
+.floatingTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 17px;
+  padding: 0 2px 0 5px;
+  border-radius: 3px 3px 0 0;
+  background: var(--palette-title, linear-gradient(#3c8cf3, #0058e6));
+  color: #fff;
+  font-weight: bold;
+  touch-action: none;
+
+  button {
+    position: relative;
+    width: 13px;
+    height: 13px;
+    padding: 0;
+    border: 1px solid #fff;
+    border-radius: 2px;
+    background: #d9502a;
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      content: '×';
+      color: #fff;
+      font: bold 12px/10px Arial, sans-serif;
+      text-align: center;
+    }
+  }
+}
+
+.thumbnailView {
+  width: 130px;
+  height: 104px;
+  margin: 2px;
+  overflow: auto;
+  border: 1px solid;
+  border-color: #716f64 #fff #fff #716f64;
+  background: #808080;
+
+  canvas {
+    display: block;
+  }
+}
+
+.fonts {
+  top: 6px;
+  right: auto;
+  left: 70px;
+}
+
+.fontsBar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px;
+
+  button {
+    width: 23px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid transparent;
+    background: none;
+
+    &:hover {
+      border-color: #fff #aca899 #aca899 #fff;
+    }
+
+    &[aria-pressed='true'] {
+      border-color: #aca899 #fff #fff #aca899;
+      background: #f8f7f0;
+    }
+  }
+}
+
+.fullImage {
+  position: fixed;
+  z-index: 100000;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  background: #808080;
+  cursor: default;
+
+  canvas {
+    margin: auto;
+  }
 }

@@ -1,0 +1,290 @@
+.monitor {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  padding: 4px;
+  font: 11px var(--font-ui);
+
+  &[data-border] {
+    border: 1px solid #000;
+  }
+}
+
+.tools {
+  flex-shrink: 0;
+  align-self: center;
+  max-width: 100%;
+  border: 0;
+  background: none;
+  overflow: hidden;
+
+  // Images d'origine : 16 sur 15, jamais étirées.
+  img {
+    width: 16px;
+    height: 15px;
+  }
+
+  button {
+    height: 22px;
+
+    > span {
+      margin: 0 3px;
+    }
+
+    &[aria-pressed='true'] {
+      border-color: var(--face-shadow, #aca899);
+      background: rgb(255 255 255 / 55%);
+    }
+  }
+
+  i {
+    flex-shrink: 0;
+    align-self: center;
+    width: 1px;
+    height: 18px;
+    margin: 0 3px;
+    background: var(--face-shadow, #aca899);
+  }
+}
+
+// Le cadre en creux du contrôle, plat si on le demande.
+@mixin sunken {
+  border: 1px solid;
+  border-color: var(--face-shadow, #aca899) #fff #fff var(--face-shadow, #aca899);
+
+  .monitor[data-flat] & {
+    border-color: var(--face-shadow, #aca899);
+  }
+}
+
+.chart {
+  display: block;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 40px;
+  outline: 1px solid var(--face-shadow, #aca899);
+  outline-offset: -1px;
+}
+
+.values {
+  display: grid;
+  flex-shrink: 0;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 3px 6px;
+  margin: 0;
+
+  div {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+  }
+
+  dd {
+    @include sunken;
+
+    width: 78px;
+    margin: 0;
+    padding: 1px 4px;
+    text-align: right;
+  }
+}
+
+.legend {
+  @include sunken;
+
+  display: flex;
+  flex: 0 0 86px;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+
+  > .legendRow {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    border-bottom: 1px solid var(--face-shadow, #aca899);
+    background: var(--header-face, #ebeadb);
+    color: #000;
+
+    span {
+      border-right: 1px solid var(--header-shade-dark, #c7c5b2);
+    }
+  }
+
+  .listBox {
+    flex: 1;
+    min-width: 446px;
+    height: auto;
+    border: 0;
+    background: none;
+    overflow: visible;
+  }
+
+  li {
+    padding: 0;
+  }
+}
+
+.legendRow {
+  display: grid;
+  grid-template-columns: 44px 58px minmax(124px, 3fr) minmax(54px, 1fr) minmax(42px, 1fr) minmax(66px, 1fr) minmax(58px, 1fr);
+  min-width: 446px;
+  line-height: 15px;
+
+  span {
+    padding: 0 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  svg {
+    display: block;
+    margin-top: 3px;
+  }
+}
+
+.report {
+  @include sunken;
+
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 8px 10px;
+  overflow: auto;
+
+  table {
+    margin: 10px 0 0 12px;
+    border-collapse: collapse;
+  }
+
+  th {
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  th,
+  td {
+    padding: 1px 8px;
+    text-align: right;
+  }
+
+  :is(th, td):first-child {
+    min-width: 190px;
+    text-align: left;
+  }
+
+  tbody td:first-child {
+    padding-left: 22px;
+  }
+
+  [data-selected] {
+    background: var(--selection, #316ac5);
+    color: var(--selection-text, #fff);
+  }
+}
+
+// --- Listes des boîtes de dialogue -----------------------------------------------
+
+.listBox {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--field-edge, #7f9db9);
+  background: #fff;
+  list-style: none;
+  outline: none;
+  overflow: auto;
+
+  li {
+    padding: 0 3px;
+    line-height: 13px;
+    white-space: nowrap;
+  }
+
+  li[aria-selected='true'] {
+    background: var(--selection, #316ac5);
+    color: var(--selection-text, #fff);
+  }
+
+  &[aria-disabled='true'] {
+    border-color: #c9c7ba;
+    background: var(--face, #ece9d8);
+    color: #aca899;
+  }
+}
+
+.explanation {
+  width: 100%;
+  height: 100%;
+  padding: 2px 3px;
+  border: 1px solid var(--field-edge, #7f9db9);
+  background: var(--face, #ece9d8);
+  font: 11px var(--font-dialog);
+  resize: none;
+}
+
+.off {
+  color: #aca899;
+}
+
+.colorSample {
+  display: block;
+  height: 100%;
+  border: 1px solid #000;
+}
+
+.fontSample {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--field-edge, #7f9db9);
+  background: #fff;
+  overflow: hidden;
+}
+
+// --- Journaux et alertes ------------------------------------------------------------
+
+.folder {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+
+  table {
+    min-width: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    height: 17px;
+    padding: 0 6px;
+    border-right: 1px solid var(--header-shade-dark, #c7c5b2);
+    border-bottom: 2px solid var(--header-shade, #d6d2c2);
+    background: var(--header-face, #ebeadb);
+    font-weight: normal;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  td {
+    height: 17px;
+    padding: 0 6px;
+    white-space: nowrap;
+  }
+
+  img {
+    display: inline;
+    width: auto;
+    max-width: 16px;
+    margin-right: 4px;
+    vertical-align: -4px;
+  }
+
+  p {
+    margin: 18px;
+    text-align: center;
+  }
+}

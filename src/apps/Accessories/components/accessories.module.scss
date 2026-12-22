@@ -42,7 +42,7 @@
     border-radius: 2px;
     background: #fff;
     color: #000;
-    font: bold 11px/13px var(--font-dialog);
+    font: var(--key-font, bold 11px/13px var(--font-dialog));
     overflow: hidden;
 
     &[data-tall] {
@@ -53,6 +53,12 @@
       background: #000;
       color: #fff;
     }
+  }
+
+  // Balayage : rangée ou touche en cours.
+  button[data-lit] {
+    background: #ffff80;
+    color: #000;
   }
 
   .pale {

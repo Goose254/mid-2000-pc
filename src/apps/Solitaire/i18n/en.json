@@ -38,7 +38,7 @@
     "score": "Score: {{score}}",
     "time": "Time: {{seconds}}",
     "bonus": "Bonus: {{points}}",
-    "dealAgain": "Do you want to deal again?",
+    "dealAgain": "Deal Again?",
     "deck": {
         "title": "Select Card Back",
         "back": "Card back {{number}}"
@@ -55,6 +55,9 @@
         "isTimed": "Timed game",
         "showStatusBar": "Status bar",
         "outlineDragging": "Outline dragging",
-        "keepScore": "Cumulative Score"
-    }
+        "keepScore": "Cumulative",
+        "keepScoreMore": "Score"
+    },
+    "credit": "Developed for Microsoft by Wes Cherry",
+    "stopCascade": "Press Esc or a mouse button to stop..."
 }

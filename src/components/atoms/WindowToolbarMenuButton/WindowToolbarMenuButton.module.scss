@@ -20,3 +20,8 @@ $hover-background: var(--selection, #316ac5);
   background-color: $hover-background;
   outline: none;
 }
+
+.xpWindowToolbarMenuButton:disabled {
+  color: #aca899;
+  background: none;
+}

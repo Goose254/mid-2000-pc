@@ -11,7 +11,12 @@
         "hint": "Show An Available Move",
         "level": "Difficulty...",
         "exit": "Exit",
-        "about": "About Spider Solitaire"
+        "about": "About Spider...",
+        "restart": "Restart This Game",
+        "statistics": "Statistics...",
+        "options": "Options...",
+        "save": "Save This Game",
+        "open": "Open Last Saved Game"
     },
     "level": {
         "title": "Difficulty",
@@ -21,5 +26,42 @@
         "4": "Difficult: Four Suits"
     },
     "emptyColumn": "You are not allowed to deal a new row while there are any empty columns.",
-    "won": "Congratulations, you won!\nDo you want to start another game?"
+    "won": "Congratulations, you won!",
+    "levels": {
+        "1": "Easy",
+        "2": "Medium",
+        "4": "Difficult"
+    },
+    "wonTitle": "Game Over",
+    "again": "Do you want to start another game?",
+    "confirm": {
+        "new": "Are you sure you want to start a new game?",
+        "restart": "Are you sure you want to restart this game from the beginning?",
+        "save": "Another game has already been saved. Are you sure you want to replace it with the current game?",
+        "open": "Are you sure you want to cancel the current game and load the previously saved game?",
+        "exit": "Do you want to save this game before exiting?",
+        "reset": "Are you sure you want to reset all game statistics?"
+    },
+    "options": {
+        "title": "Spider Options",
+        "isAnimated": "Animate when dealing cards",
+        "savesOnExit": "Automatically save game on exit",
+        "opensLast": "Automatically open last saved game on startup",
+        "confirmsSave": "Prompt before saving games",
+        "confirmsOpen": "Prompt before opening saved games",
+        "hasSound": "Use sound effects"
+    },
+    "statistics": {
+        "title": "Spider Statistics",
+        "best": "High Score",
+        "percentage": "Percentage",
+        "streaks": "Streaks",
+        "wins": "Wins:",
+        "losses": "Losses:",
+        "rate": "Win Rate:",
+        "current": "Current:",
+        "currentWins": "{{count}} win(s)",
+        "currentLosses": "{{count}} loss(es)",
+        "reset": "Reset"
+    }
 }

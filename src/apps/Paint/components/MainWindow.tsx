@@ -5,6 +5,7 @@ import styles from './paint.module.scss';
 import { openHelp } from '@/apps/HelpCenter/openHelp';
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
+import { useFsStore } from '@/common/fs';
 import { useDisplayStore, WallpaperPosition } from '@/common/stores/displayStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { StatusBarItem } from '@/components/atoms/StatusBarItem/StatusBarItem';
@@ -14,25 +15,38 @@ import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { WindowToolbar } from '@/components/atoms/WindowToolbar/WindowToolbar';
 import { WindowToolbarMenuButton } from '@/components/atoms/WindowToolbarMenuButton/WindowToolbarMenuButton';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
+import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
 import { ColorDialog } from '@/components/organisms/ColorDialog/ColorDialog';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
+import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
+import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
 import { DocumentLaunchArgs, useFileDocument } from '@/components/organisms/FileDialog/useFileDocument';
+import { usePrinting } from '@/components/organisms/Printing/usePrinting';
 import PaintIcon from '@/assets/icons/paint.svg';
 
-import { parseColor, Point, skewBitmap, stretchBitmap } from '../bitmap';
+import { Bitmap, monochromeOf, parseColor, Point, skewBitmap, stretchBitmap, toMonochrome } from '../bitmap';
 import { blankSheet, decodeImage, readImageFile, toCanvas, writeImageFile } from '../imageFile';
 import { PaintDocument } from '../paintDocument';
+import { DEFAULT_TEXT_FONT } from '../textTool';
 import { DEFAULT_SETTINGS, PALETTE, Tool } from '../tools';
 import { ColorBox } from './ColorBox';
 import { PaintCanvas } from './PaintCanvas';
 import { AttributesDialog, FlipDialog, StretchDialog, ZoomDialog } from './PaintDialogs';
+import { FullImage, TextToolbar, Thumbnail } from './PaintPanels';
 import { Toolbox } from './Toolbox';
 
-type OpenDialog = 'attributes' | 'flip' | 'stretch' | 'zoom' | 'about';
+type OpenDialog = 'attributes' | 'flip' | 'stretch' | 'zoom' | 'about' | 'copyTo' | 'pasteFrom';
+
+/** Question posée avant d'agrandir la feuille ou de perdre ses couleurs. */
+interface Question {
+  text: string;
+  onYes: () => void;
+  onNo?: () => void;
+}
 
 /** Paint de Windows XP. */
 export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = ({ windowId, args }) => {
-  const { t } = useTranslation('Paint');
+  const { t, i18n } = useTranslation('Paint');
   const { t: tCommon } = useTranslation();
   const [doc] = useState(() => new PaintDocument(blankSheet()));
   useSyncExternalStore(doc.subscribe, doc.getVersion);
@@ -43,7 +57,13 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
   const [background, setBackground] = useState('#ffffff');
   const [palette, setPalette] = useState(PALETTE);
   const [zoom, setZoom] = useState(1);
-  const [bars, setBars] = useState({ toolbox: true, colorBox: true, statusBar: true, grid: false });
+  const [bars, setBars] = useState({ toolbox: true, colorBox: true, statusBar: true, grid: false, thumbnail: false, textToolbar: true });
+  const [textFont, setTextFont] = useState(DEFAULT_TEXT_FONT);
+  const [hasTextBox, setHasTextBox] = useState(false);
+  const [isFullImage, setIsFullImage] = useState(false);
+  const [isMonochrome, setIsMonochrome] = useState(false);
+  const [question, setQuestion] = useState<Question | null>(null);
+  const [selectionMenu, setSelectionMenu] = useState<Point | null>(null);
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
   const [pointer, setPointer] = useState<{ point: Point | null; size: { width: number; height: number } | null }>({
     point: null,
@@ -52,28 +72,41 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
   /** Couleur à choisir : le premier plan, ou une case de la palette. */
   const [editedColor, setEditedColor] = useState<'foreground' | number | null>(null);
 
+  const filters = [
+    { label: t('filter.bitmap'), extensions: ['bmp'] },
+    { label: t('filter.jpeg'), extensions: ['jpg', 'jpeg'] },
+    { label: t('filter.gif'), extensions: ['gif'] },
+    { label: t('filter.png'), extensions: ['png'] },
+    { label: t('filter.images'), extensions: ['bmp', 'jpg', 'jpeg', 'gif', 'png'] },
+  ];
   const file = useFileDocument({
     windowId,
     program: tCommon('apps.paint'),
     untitled: t('untitled'),
     extension: 'bmp',
-    filters: [
-      { label: t('filter.bitmap'), extensions: ['bmp'] },
-      { label: t('filter.jpeg'), extensions: ['jpg', 'jpeg'] },
-      { label: t('filter.gif'), extensions: ['gif'] },
-      { label: t('filter.png'), extensions: ['png'] },
-      { label: t('filter.images'), extensions: ['bmp', 'jpg', 'jpeg', 'gif', 'png'] },
-    ],
+    filters,
     openFilter: 4,
     initialPath: args?.path ?? null,
     initialDirectory: SPECIAL_PATHS.myPictures,
     isModified: doc.isModified,
     unsavedMessage: (name) => t('unsaved', { name }),
-    load: async (path) => doc.open(path === null ? blankSheet() : await readImageFile(path)),
+    load: async (path) => {
+      doc.open(path === null ? blankSheet() : await readImageFile(path));
+      setIsMonochrome(false);
+    },
     write: (path) => {
       doc.deselect();
       writeImageFile(path, doc.bitmap);
       doc.markSaved();
+    },
+  });
+
+  const printing = usePrinting({
+    windowId,
+    name: file.name,
+    getHtml: () => {
+      doc.deselect();
+      return `<img alt="" src="${toCanvas(doc.bitmap).toDataURL()}">`;
     },
   });
 
@@ -116,9 +149,48 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
     doc.deleteSelection();
   };
 
-  const paste = () => {
+  /** Colle une image ; plus grande que la feuille, Paint demande s'il faut l'agrandir. */
+  const pasteBitmap = (pixels?: Bitmap) => {
     setTool('select');
-    doc.pasteImage();
+    const put = (canGrow: boolean) => doc.pasteImage(pixels, undefined, canGrow);
+    if (doc.outgrows(pixels)) setQuestion({ text: t('grow'), onYes: () => put(true), onNo: () => put(false) });
+    else put(true);
+  };
+  const paste = () => pasteBitmap();
+  const pasteRef = useRef(pasteBitmap);
+  pasteRef.current = pasteBitmap;
+
+  /** « Copier vers… » : la sélection, dans un fichier à part. */
+  const copyTo = (path: string) => {
+    closeDialog();
+    if (doc.selection) writeImageFile(path, doc.selection.pixels);
+  };
+
+  const pasteFrom = (path: string) => {
+    closeDialog();
+    readImageFile(path).then(pasteBitmap, () => showMessage(t('unreadable', { path }), 'error'));
+  };
+
+  const changeAttributes = (width: number, height: number, toMono: boolean) => {
+    const resize = () => {
+      if (width !== doc.bitmap.width || height !== doc.bitmap.height) doc.resize(width, height);
+    };
+    if (!toMono || isMonochrome) {
+      setIsMonochrome(toMono);
+      resize();
+      return;
+    }
+    setQuestion({
+      text: t('toMono'),
+      onYes: () => {
+        doc.deselect();
+        doc.apply(toMonochrome);
+        setForeground(monochromeOf(foreground));
+        changeBackground(monochromeOf(background));
+        setIsMonochrome(true);
+        resize();
+      },
+    });
   };
 
   // Ctrl+V : une image copiée hors de Windows passe avant le Presse-papiers de Paint.
@@ -128,19 +200,18 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
       if (!windows.some((window) => window.id === windowId && window.isActive)) return;
       if (event.target instanceof HTMLElement && event.target.closest('input, textarea')) return;
       const image = Array.from(event.clipboardData?.files ?? []).find(({ type }) => type.startsWith('image/'));
-      setTool('select');
       if (!image || PaintDocument.hasClipboard) {
-        doc.pasteImage();
+        pasteRef.current();
         return;
       }
       const url = URL.createObjectURL(image);
       decodeImage(url)
-        .then((bitmap) => doc.pasteImage(bitmap))
+        .then((bitmap) => pasteRef.current(bitmap))
         .finally(() => URL.revokeObjectURL(url));
     };
     window.addEventListener('paste', handlePaste);
     return () => window.removeEventListener('paste', handlePaste);
-  }, [windowId, doc]);
+  }, [windowId]);
 
   const setAsWallpaper = (position: WallpaperPosition) => {
     const apply = (path: string) => useDisplayStore.getState().change({ wallpaper: path, position });
@@ -152,11 +223,12 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
     if ((event.target as HTMLElement).closest('input, textarea, [role="dialog"]')) return;
     const { selection } = doc;
     const move = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
-    const shortcut = `${event.ctrlKey || event.metaKey ? 'ctrl+' : ''}${event.key.toLowerCase()}`;
+    const shortcut = `${event.ctrlKey || event.metaKey ? 'ctrl+' : ''}${event.shiftKey ? 'shift+' : ''}${event.key.toLowerCase()}`;
     const action = {
       'ctrl+n': file.newDocument,
       'ctrl+o': file.openDocument,
       'ctrl+s': () => file.save(),
+      'ctrl+p': printing.print,
       'ctrl+z': () => doc.undo(),
       'ctrl+y': () => doc.redo(),
       'ctrl+x': cut,
@@ -169,7 +241,13 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
       'ctrl+w': () => setDialog('stretch'),
       'ctrl+i': () => doc.transform('invert'),
       'ctrl+e': () => setDialog('attributes'),
-      'ctrl+g': () => toggle('grid'),
+      'ctrl+g': () => zoom >= 4 && toggle('grid'),
+      'ctrl+t': () => toggle('toolbox'),
+      'ctrl+l': () => toggle('colorBox'),
+      'ctrl+f': () => setIsFullImage(true),
+      'ctrl+pageup': () => setZoom(1),
+      'ctrl+pagedown': () => setZoom(4),
+      'ctrl+shift+n': () => !hasSelection && doc.clear(),
       delete: () => doc.deleteSelection(),
       escape: () => doc.deselect(),
       ...(selection && move && {
@@ -184,6 +262,9 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
   const hasSelection = doc.selection !== null;
   const closeDialog = () => setDialog(null);
   const { bitmap } = doc;
+  const stat = file.path === null ? null : useFsStore.getState().stat(file.path);
+  const colors = isMonochrome ? palette.map(monochromeOf) : palette;
+  const openAttributes = () => setDialog('attributes');
 
   return (
     <div className={styles.paint} onKeyDown={handleKeyDown} tabIndex={-1}>
@@ -197,12 +278,21 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
             <MenuSeparator />
             <MenuItem label={t('menu.file.scan')} disabled />
             <MenuSeparator />
-            <MenuItem label={t('menu.file.print')} info="Ctrl+P" disabled />
+            <MenuItem label={t('menu.file.preview')} onClick={printing.preview} />
+            <MenuItem label={t('menu.file.pageSetup')} onClick={printing.setup} />
+            <MenuItem label={t('menu.file.print')} info="Ctrl+P" onClick={printing.print} />
+            <MenuSeparator />
+            <MenuItem label={t('menu.file.send')} disabled />
             <MenuSeparator />
             <MenuItem label={t('menu.file.wallpaperTiled')} onClick={() => setAsWallpaper('tile')} />
             <MenuItem label={t('menu.file.wallpaperCentered')} onClick={() => setAsWallpaper('center')} />
             <MenuSeparator />
-            <MenuItem label={t('menu.file.exit')} onClick={() => useWindowsStore.getState().requestCloseWindow(windowId)} />
+            {file.recent.length === 0 && <MenuItem label={t('menu.file.recent')} disabled />}
+            {file.recent.map((path, index) => (
+              <MenuItem key={path} label={`${index + 1} ${path.split('\\').pop()}`} onClick={() => file.openRecent(path)} />
+            ))}
+            <MenuSeparator />
+            <MenuItem label={t('menu.file.exit')} info="Alt+F4" onClick={() => useWindowsStore.getState().requestCloseWindow(windowId)} />
           </FloatingMenu>
         </WindowToolbarMenuButton>
         <WindowToolbarMenuButton label={t('menu.edit.label')}>
@@ -222,23 +312,29 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
                 doc.selectAll();
               }}
             />
+            <MenuSeparator />
+            <MenuItem label={t('menu.edit.copyTo')} disabled={!hasSelection} onClick={() => setDialog('copyTo')} />
+            <MenuItem label={t('menu.edit.pasteFrom')} onClick={() => setDialog('pasteFrom')} />
           </FloatingMenu>
         </WindowToolbarMenuButton>
         <WindowToolbarMenuButton label={t('menu.view.label')}>
           <FloatingMenu>
-            <MenuItem label={t('toolbox')} mark={bars.toolbox && 'check'} onClick={() => toggle('toolbox')} />
-            <MenuItem label={t('color.palette')} mark={bars.colorBox && 'check'} onClick={() => toggle('colorBox')} />
+            <MenuItem label={t('toolbox')} info="Ctrl+T" mark={bars.toolbox && 'check'} onClick={() => toggle('toolbox')} />
+            <MenuItem label={t('color.palette')} info="Ctrl+L" mark={bars.colorBox && 'check'} onClick={() => toggle('colorBox')} />
             <MenuItem label={t('menu.view.statusBar')} mark={bars.statusBar && 'check'} onClick={() => toggle('statusBar')} />
+            <MenuItem label={t('menu.view.textToolbar')} mark={hasTextBox && bars.textToolbar && 'check'} disabled={!hasTextBox} onClick={() => toggle('textToolbar')} />
             <MenuSeparator />
             <MenuItem label={t('menu.view.zoom')}>
               <FloatingMenu>
-                <MenuItem label={t('menu.view.normal')} mark={zoom === 1 && 'bullet'} onClick={() => setZoom(1)} />
-                <MenuItem label={t('menu.view.large')} mark={zoom === 4 && 'bullet'} onClick={() => setZoom(4)} />
+                <MenuItem label={t('menu.view.normal')} info={t('menu.view.normalKey')} disabled={zoom === 1} onClick={() => setZoom(1)} />
+                <MenuItem label={t('menu.view.large')} info={t('menu.view.largeKey')} disabled={zoom === 4} onClick={() => setZoom(4)} />
                 <MenuItem label={t('menu.view.custom')} onClick={() => setDialog('zoom')} />
                 <MenuSeparator />
                 <MenuItem label={t('menu.view.grid')} info="Ctrl+G" mark={bars.grid && 'check'} disabled={zoom < 4} onClick={() => toggle('grid')} />
+                <MenuItem label={t('menu.view.thumbnail')} mark={bars.thumbnail && 'check'} disabled={zoom === 1} onClick={() => toggle('thumbnail')} />
               </FloatingMenu>
             </MenuItem>
+            <MenuItem label={t('menu.view.bitmap')} info="Ctrl+F" onClick={() => setIsFullImage(true)} />
           </FloatingMenu>
         </WindowToolbarMenuButton>
         <WindowToolbarMenuButton label={t('menu.image.label')}>
@@ -246,8 +342,8 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
             <MenuItem label={t('menu.image.flip')} info="Ctrl+R" onClick={() => setDialog('flip')} />
             <MenuItem label={t('menu.image.stretch')} info="Ctrl+W" onClick={() => setDialog('stretch')} />
             <MenuItem label={t('menu.image.invert')} info="Ctrl+I" onClick={() => doc.transform('invert')} />
-            <MenuItem label={t('menu.image.attributes')} info="Ctrl+E" onClick={() => setDialog('attributes')} />
-            <MenuItem label={t('menu.image.clear')} disabled={hasSelection} onClick={() => doc.clear()} />
+            <MenuItem label={t('menu.image.attributes')} info="Ctrl+E" onClick={openAttributes} />
+            <MenuItem label={t('menu.image.clear')} info={t('menu.image.clearKey')} disabled={hasSelection} onClick={() => doc.clear()} />
             <MenuItem
               label={t('menu.image.opaque')}
               mark={!doc.isTransparent && 'check'}
@@ -296,17 +392,22 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
             foreground={foreground}
             background={background}
             zoom={zoom}
+            textFont={textFont}
+            onTextBox={setHasTextBox}
+            onSelectionMenu={setSelectionMenu}
             showGrid={bars.grid}
             onPickColor={(color, isBackground) => (isBackground ? changeBackground(color) : setForeground(color))}
             onMagnify={() => setZoom(zoom === 1 ? 4 : 1)}
             onPointer={(point, size) => setPointer({ point, size })}
           />
         </div>
+        {bars.thumbnail && zoom > 1 && <Thumbnail bitmap={doc.render()} onClose={() => toggle('thumbnail')} />}
+        {hasTextBox && bars.textToolbar && <TextToolbar font={textFont} onChange={setTextFont} onClose={() => toggle('textToolbar')} />}
       </div>
 
       {bars.colorBox && (
         <ColorBox
-          palette={palette}
+          palette={colors}
           foreground={foreground}
           background={background}
           onForeground={setForeground}
@@ -340,7 +441,10 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
           windowId={windowId}
           width={bitmap.width}
           height={bitmap.height}
-          onSubmit={(width, height) => doc.resize(width, height)}
+          isMonochrome={isMonochrome}
+          saved={stat ? new Date(stat.modifiedAt).toLocaleString(i18n.language, { dateStyle: 'short', timeStyle: 'short' }) : undefined}
+          diskSize={stat ? t('attributes.size', { size: stat.size.toLocaleString(i18n.language) }) : undefined}
+          onSubmit={changeAttributes}
           onClose={closeDialog}
         />
       )}
@@ -365,6 +469,55 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
       {dialog === 'about' && (
         <AboutDialog windowId={windowId} title={t('menu.help.about')} program={tCommon('apps.paint')} icon={PaintIcon} onClose={closeDialog} />
       )}
+      {(dialog === 'copyTo' || dialog === 'pasteFrom') && (
+        <FileDialog
+          windowId={windowId}
+          mode={dialog === 'copyTo' ? 'save' : 'open'}
+          initialName={dialog === 'copyTo' ? `${t('untitled')}.bmp` : ''}
+          initialDirectory={SPECIAL_PATHS.myPictures}
+          filters={filters}
+          initialFilter={dialog === 'copyTo' ? 0 : 4}
+          onSelect={dialog === 'copyTo' ? copyTo : pasteFrom}
+          onClose={closeDialog}
+        />
+      )}
+      {question && (
+        <MessageBox
+          windowId={windowId}
+          title={tCommon('apps.paint')}
+          icon="warning"
+          message={question.text}
+          confirmLabel={tCommon('dialog.yes')}
+          onConfirm={() => {
+            setQuestion(null);
+            question.onYes();
+          }}
+          denyLabel={tCommon('dialog.no')}
+          onDeny={() => {
+            setQuestion(null);
+            question.onNo?.();
+          }}
+        />
+      )}
+      {selectionMenu && (
+        <ContextMenu x={selectionMenu.x} y={selectionMenu.y} onClose={() => setSelectionMenu(null)}>
+          <MenuItem label={t('menu.edit.cut')} onClick={cut} />
+          <MenuItem label={t('menu.edit.copy')} onClick={copy} />
+          <MenuItem label={t('menu.edit.paste')} disabled={!PaintDocument.hasClipboard} onClick={paste} />
+          <MenuItem label={t('menu.edit.clearSelection')} onClick={() => doc.deleteSelection()} />
+          <MenuItem label={t('menu.edit.selectAll')} onClick={() => doc.selectAll()} />
+          <MenuSeparator />
+          <MenuItem label={t('menu.edit.copyTo')} onClick={() => setDialog('copyTo')} />
+          <MenuItem label={t('menu.edit.pasteFrom')} onClick={() => setDialog('pasteFrom')} />
+          <MenuSeparator />
+          <MenuItem label={t('menu.image.flip')} onClick={() => setDialog('flip')} />
+          <MenuItem label={t('menu.image.stretch')} onClick={() => setDialog('stretch')} />
+          <MenuItem label={t('menu.image.invert')} onClick={() => doc.transform('invert')} />
+        </ContextMenu>
+      )}
+      {isFullImage && <FullImage bitmap={doc.render()} onClose={() => setIsFullImage(false)} />}
+      {printing.view}
+      {printing.dialogs}
       {file.dialogs}
     </div>
   );

@@ -1,0 +1,27 @@
+{
+    "title": "Magnifier Settings",
+    "level": "Magnification level:",
+    "tracking": "Tracking",
+    "followsMouse": "Follow mouse cursor",
+    "followsKeyboard": "Follow keyboard focus",
+    "followsText": "Follow text editing",
+    "presentation": "Presentation",
+    "isInverted": "Invert colors",
+    "startsMinimized": "Start minimized",
+    "isShown": "Show Magnifier",
+    "help": "Help",
+    "exit": "Exit",
+    "lens": "Magnifier",
+    "options": "Options",
+    "hide": "Hide",
+    "dockHint": "Click on the window and drag to dock.",
+    "floatHint": "Click on the window and drag to float.",
+    "welcome": {
+        "title": "Microsoft Magnifier",
+        "notice": "Magnifier is intended to provide a minimum level of functionality for users with slight visual impairments. Most users with visual impairments will need a magnification utility with higher functionality for daily use.",
+        "more": "For a list of Windows-based magnification utilities, see the",
+        "link": "Microsoft Web site",
+        "off": "Do not show this message again",
+        "ok": "OK"
+    }
+}

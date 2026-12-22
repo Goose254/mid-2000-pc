@@ -1,3 +1,4 @@
+import { openHelp, openHelpIndex } from '@/apps/HelpCenter/openHelp'
 import React, { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import styles from './styles.module.scss'
@@ -237,8 +238,8 @@ export const MinesweeperMainWindow: React.FC<MinesweeperMainWindowProps> = ({ wi
                               <WindowToolbarMenuButton label={t('menu.help')}>
                                     <FloatingMenu>
                                           <MenuItem label={t('menu.helpContents')} info="F1" onClick={() => openDialog('help')} />
-                                          <MenuItem label={t('menu.helpSearch')} disabled />
-                                          <MenuItem label={t('menu.helpUse')} disabled />
+                                          <MenuItem label={t('menu.helpSearch')} onClick={openHelpIndex} />
+                                          <MenuItem label={t('menu.helpUse')} onClick={() => openHelp()} />
                                           <MenuSeparator />
                                           <MenuItem label={t('menu.about')} onClick={() => openDialog('about')} />
                                     </FloatingMenu>

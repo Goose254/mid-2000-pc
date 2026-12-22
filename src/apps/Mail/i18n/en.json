@@ -210,6 +210,27 @@
         "print": "Print",
         "shared": "Shared Contacts",
         "identity": "Main Identity's Contacts",
-        "mainIdentity": "Main Identity"
+        "mainIdentity": "Main Identity",
+        "import": "Import...",
+        "export": "Export...",
+        "printMenu": "Print...",
+        "copy": "Copy",
+        "toolbar": "Toolbar",
+        "statusBar": "Status Bar",
+        "views": {
+            "large": "Large Icons",
+            "small": "Small Icons",
+            "list": "List",
+            "details": "Details"
+        },
+        "sortBy": "Sort By",
+        "ascending": "Ascending",
+        "descending": "Descending",
+        "helpTopics": "Help Topics",
+        "csv": "Text File (Separated Values)",
+        "imported_one": "{{count}} contact imported from {{file}}.",
+        "imported_other": "{{count}} contacts imported from {{file}}.",
+        "exported_one": "{{count}} contact exported to {{file}}.",
+        "exported_other": "{{count}} contacts exported to {{file}}."
     }
 }

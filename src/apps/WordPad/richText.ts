@@ -17,9 +17,22 @@ export interface TextRun extends TextStyle {
 
 export type Alignment = 'left' | 'center' | 'right';
 
+/** Retraits, en points ; `first` s'ajoute à gauche pour la première ligne, et peut être négatif. */
+export interface Indent {
+  left: number;
+  right: number;
+  first: number;
+}
+
+export const NO_INDENT: Indent = { left: 0, right: 0, first: 0 };
+
 export interface Paragraph {
   align: Alignment;
   bullet: boolean;
+  /** Absent sans retrait. */
+  indent?: Indent;
+  /** Taquets de tabulation, en points depuis la marge ; absent s'il n'y en a pas. */
+  tabs?: number[];
   runs: TextRun[];
 }
 
@@ -53,3 +66,9 @@ export const appendText = (paragraph: Paragraph, text: string, style: TextStyle)
   if (last && isSameStyle(last, style)) last.text += text;
   else paragraph.runs.push({ ...style, text });
 };
+
+/** Retraits et taquets d'un paragraphe, sans ceux qui ne changent rien. */
+export const layoutOf = (indent: Indent, tabs: number[]): Pick<Paragraph, 'indent' | 'tabs'> => ({
+  ...((indent.left || indent.right || indent.first) && { indent }),
+  ...(tabs.length > 0 && { tabs }),
+});

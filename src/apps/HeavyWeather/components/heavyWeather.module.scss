@@ -1,0 +1,319 @@
+.heavyWeather {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  container-type: inline-size;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  background: #0f1b2f;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+  user-select: none;
+
+  canvas {
+    display: block;
+    flex: none;
+    touch-action: none;
+  }
+}
+
+.paused {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  padding: 10px 24px;
+  border: 2px solid #d9a441;
+  background: #101c30;
+  color: #efe3c2;
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+
+  strong {
+    display: block;
+    font: bold 20px Georgia, serif;
+  }
+}
+
+/* Une page du livre de bord : papier réglé, encre et cuivre. */
+.panel {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 190px;
+  padding: 12px;
+  border-left: 3px solid #7d5517;
+  background: #efe3c2;
+  color: #24364a;
+
+  h2,
+  h3,
+  p,
+  ol,
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  h3 {
+    margin-top: 14px;
+    border-bottom: 1px solid rgb(36 54 74 / 35%);
+    font: bold 11px Tahoma, sans-serif;
+  }
+}
+
+.title {
+  padding-bottom: 6px !important;
+  border-bottom: 3px double #c8352b;
+  color: #a3261d;
+  font: bold italic 25px Georgia, serif;
+  text-align: center;
+}
+
+.players {
+  margin-top: 8px !important;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 2px 4px;
+  }
+
+  output {
+    font: bold 14px Georgia, serif;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .current {
+    background: #24364a;
+    color: #ffe6a3;
+
+    output {
+      font-size: 19px;
+    }
+  }
+}
+
+.ball {
+  padding: 4px !important;
+  text-align: right;
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 74px;
+  margin-top: 6px !important;
+  padding: 6px !important;
+  border: 1px solid #7d5517;
+  background: #fbf5e2;
+  font: 14px/1.3 Georgia, serif;
+  text-align: center;
+
+  &.alert {
+    background: #a3261d;
+    color: #fff;
+    font-weight: bold;
+  }
+}
+
+.rescue {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  min-height: 34px;
+  margin-top: 8px;
+
+  strong {
+    width: 100%;
+    color: #a3261d;
+    font: bold 14px Georgia, serif;
+  }
+}
+
+.harbour {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px 0;
+  justify-items: center;
+  padding: 8px 0 !important;
+
+  svg {
+    display: block;
+    fill: none;
+    stroke: rgb(36 54 74 / 35%);
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+  }
+
+  .safe svg {
+    fill: #1f7f5c;
+    stroke: #0f4030;
+  }
+
+  .lost svg {
+    fill: #f0a08f;
+    stroke: #a3261d;
+  }
+}
+
+.wind {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: 26px;
+  margin-top: 6px;
+
+  span {
+    flex: 1;
+    background: rgb(36 54 74 / 18%);
+  }
+
+  .blowing {
+    background: #2f7d92;
+
+    &:nth-child(n + 6) {
+      background: #d9a441;
+    }
+
+    &:nth-child(n + 10) {
+      background: #c8352b;
+    }
+  }
+}
+
+.windName {
+  margin-top: 4px !important;
+  font: italic 13px Georgia, serif;
+}
+
+.sheet {
+  box-sizing: border-box;
+  width: 330px;
+  max-width: calc(100vw - 30px);
+  padding: 12px;
+
+  p {
+    margin: 0 0 10px;
+  }
+}
+
+.buttons {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.hint {
+  max-width: 250px;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: 1fr 96px;
+  gap: 5px 12px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.scores {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+
+  th,
+  td {
+    padding: 3px 8px;
+    text-align: left;
+  }
+
+  th {
+    border-bottom: 1px solid #000;
+  }
+
+  th:last-child,
+  td:last-child {
+    text-align: right;
+  }
+}
+
+.rules {
+  margin: 0;
+  padding-left: 16px;
+
+  li {
+    margin-bottom: 6px;
+  }
+}
+
+.aboutName {
+  margin: 0 0 10px;
+  color: #a3261d;
+  font: bold italic 25px Georgia, serif;
+}
+
+/* Téléphone : le livre de bord se réduit à un bandeau au-dessus de la table. */
+@container (max-width: 480px) {
+  .body {
+    flex-direction: column-reverse;
+  }
+
+  .panel {
+    flex-flow: row wrap;
+    gap: 2px 8px;
+    align-items: center;
+    width: 100%;
+    padding: 5px 8px;
+    border-bottom: 3px solid #7d5517;
+    border-left: 0;
+
+    h3,
+    .title,
+    .harbour,
+    .wind,
+    .windName {
+      display: none;
+    }
+  }
+
+  .players {
+    flex: 1;
+    margin: 0 !important;
+  }
+
+  .message {
+    order: 1;
+    width: 100%;
+    min-height: 36px;
+    margin: 0 !important;
+    padding: 2px 6px !important;
+    font-size: 12px;
+  }
+
+  .rescue {
+    gap: 0 8px;
+    min-height: 0;
+    margin: 0;
+
+    strong {
+      width: auto;
+    }
+  }
+}

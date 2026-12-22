@@ -4,7 +4,11 @@
         "new": "New Game",
         "score": "Score...",
         "exit": "Exit",
-        "about": "About Hearts"
+        "about": "About Hearts",
+        "options": "Options...",
+        "sound": "Sound",
+        "help": "Help Topics",
+        "quote": "Quote..."
     },
     "pass": {
         "1": "Pass Left",
@@ -15,15 +19,42 @@
         "pass": "Select three cards to pass to {{name}}.",
         "play": "Select a card to play.",
         "wait": "Waiting for {{name}} to move...",
-        "trick": "{{name}} takes the trick."
+        "trick": "{{name}} takes the trick.",
+        "accept": "Press OK to accept the cards you were passed."
     },
     "illegal": {
         "first": "You must lead the two of clubs.",
-        "follow": "You cannot play that card.",
-        "hearts": "Hearts have not been broken yet; you cannot lead a heart."
+        "follow": "You must follow suit if possible. Play a card from {{suit}}.",
+        "hearts": "Hearts have not been broken yet. Choose another suit.",
+        "points": "You cannot play a point card in the first round. Try again."
     },
     "score": {
         "title": "Score Sheet",
-        "winner": "Game over. {{name}} wins."
+        "over": "Game Over",
+        "won": "The game is over. You win!",
+        "place": {
+            "0": "In first place",
+            "1": "In second place",
+            "2": "In third place",
+            "3": "In last place"
+        }
+    },
+    "opponents": {
+        "1": "Pauline",
+        "2": "Michele",
+        "3": "Ben"
+    },
+    "options": {
+        "title": "Hearts Options",
+        "speed": "Animation Speed",
+        "slow": "Slow",
+        "normal": "Normal",
+        "fast": "Fast",
+        "names": "Computer Player Names"
+    },
+    "quote": {
+        "title": "Hearts Quote",
+        "text": "The fault, dear Brutus, is not in our stars, but in ourselves...",
+        "author": "- Shakespeare, Julius Caesar"
     }
 }

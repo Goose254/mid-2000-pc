@@ -146,6 +146,18 @@ def build_games(kit):
     for number, name in (('KINGBITMAP', 'right'), ('KINGLEFT', 'left')):
         kit.write(out / f'king-{name}.png', kit.png(bitmap('freecell.exe', number)))
     kit.write(out / 'spider-felt.png', kit.png(bitmap('spider.exe', 'FELT')))
+    kit.write(out / 'king-smile.png', kit.png(bitmap('freecell.exe', 'KINGSMILE')))
+    # Cartes de la boîte « Difficulté » du Spider, et sons de deux jeux de cartes.
+    for number, name in ((120, 'club'), (121, 'diamond'), (122, 'heart'), (123, 'spade')):
+        suit = Image.new('RGB', (10, 10), MAGENTA)
+        icon = kit.icon(f'spider.exe:{number}@32')[32]
+        suit.paste(icon, (0, 0), icon)
+        kit.write(out / f'spider-{name}.png', kit.png(keyed(suit, MAGENTA)))
+    for file, number, name in (
+            ('spider.exe', 124, 'spider-move'), ('spider.exe', 127, 'spider-deal'), ('spider.exe', 126, 'spider-run'),
+            ('osk.exe', 180, 'osk-click'),
+            ('mshearts.exe', 401, 'hearts-broken'), ('mshearts.exe', 402, 'hearts-queen')):
+        kit.write(kit.assets / 'sounds' / f'{name}.wav', kit.disc.resources(file).data['WAVE'][number])
 
 
 def build_messenger(kit):

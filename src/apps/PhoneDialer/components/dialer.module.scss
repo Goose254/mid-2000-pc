@@ -1,0 +1,236 @@
+.dialer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--face);
+}
+
+// Microsoft Sans Serif, comme toutes les boîtes à part.
+.dialog,
+.call {
+  --font-ui: var(--font-dialog);
+
+  font-family: var(--font-ui);
+  font-size: 11px;
+}
+
+.tool {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 23px;
+  padding: 0 5px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: none;
+  color: #000;
+  font: 11px var(--font-ui);
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    border-color: #cecebe;
+    background: linear-gradient(#fdfdfb, #eeeee6);
+  }
+
+  &:active:not(:disabled),
+  &.pressed {
+    border-color: #9d9d92;
+    background: #dcdcd4;
+  }
+
+  &:disabled {
+    color: #aca899;
+    text-shadow: 1px 1px #fff;
+
+    > span[aria-hidden] {
+      filter: grayscale(1);
+      opacity: 0.45;
+    }
+  }
+}
+
+.arrow {
+  border: 3px solid transparent;
+  border-top-color: #000;
+  border-bottom: 0;
+}
+
+.separator {
+  align-self: stretch;
+  width: 1px;
+  margin: 2px 4px;
+  background: #cecebe;
+}
+
+.panes {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.side,
+.pane {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid;
+  border-color: #aca899 #fff #fff #aca899;
+  background: #fff;
+  overflow: auto;
+}
+
+.side {
+  flex-shrink: 0;
+}
+
+.splitter {
+  width: 4px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.pane {
+  flex: 1;
+
+  > p {
+    margin: 0;
+    padding: 12px;
+    white-space: pre-line;
+  }
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.details {
+  padding: 10px 12px;
+
+  > h2 {
+    margin: 0 0 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #aca899;
+    font-size: 13px;
+  }
+}
+
+.detail {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tree {
+  min-height: 100%;
+  margin: 0;
+  padding: 3px;
+  box-sizing: border-box;
+  outline: none;
+
+  &,
+  ul {
+    list-style: none;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0 0 0 19px;
+  }
+
+  li > div {
+    display: flex;
+    align-items: center;
+    height: 16px;
+    white-space: nowrap;
+
+    > span:last-child {
+      margin-left: 2px;
+      padding: 1px 2px;
+    }
+
+    // Place de la case « + » d'une branche.
+    > i,
+    > button {
+      flex-shrink: 0;
+      box-sizing: border-box;
+      width: 9px;
+      height: 9px;
+      margin: 0 5px 0 0;
+      padding: 0;
+    }
+
+    > button {
+      border: 1px solid #7b9ebd;
+      border-radius: 1px;
+      background:
+        linear-gradient(#000, #000) center / 5px 1px no-repeat,
+        linear-gradient(#000, #000) center / 1px 5px no-repeat,
+        linear-gradient(135deg, #fff 40%, #d2cec0);
+
+      &[data-open] {
+        background:
+          linear-gradient(#000, #000) center / 5px 1px no-repeat,
+          linear-gradient(135deg, #fff 40%, #d2cec0);
+      }
+    }
+  }
+
+  li[aria-selected='true'] > div > span:last-child {
+    background: var(--face);
+  }
+
+  &:focus li[aria-selected='true'] > div > span:last-child {
+    background: var(--selection, #316ac5);
+    color: var(--selection-text, #fff);
+  }
+}
+
+.keypad {
+  display: flex;
+
+  button {
+    display: grid;
+    place-content: center;
+    width: 18px;
+    height: 20px;
+    padding: 0;
+    border: 1px solid;
+    border-color: #fff #aca899 #aca899 #fff;
+    background: var(--face);
+
+    &:active {
+      border-color: #aca899 #fff #fff #aca899;
+    }
+  }
+}
+
+.call {
+  height: 100%;
+  background: var(--face);
+}
+
+.callName {
+  overflow: hidden;
+  font-weight: bold;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.message {
+  margin-top: 2px;
+}
+
+// Dix images de 24 pixels, huit par seconde, comme la séquence d'origine.
+.clip {
+  display: block;
+  width: 24px;
+  height: 24px;
+  animation: clip 1.25s steps(10) infinite;
+}
+
+@keyframes clip {
+  to {
+    background-position-x: -240px;
+  }
+}

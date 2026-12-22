@@ -85,7 +85,8 @@ const TaskLink: React.FC<{ text: string; onClick: () => void }> = ({ text, onCli
   </li>
 );
 
-const pageOf = (args?: HelpLaunchArgs): Page => (args?.topic ? { kind: 'topic', id: args.topic } : { kind: 'home' });
+const pageOf = (args?: HelpLaunchArgs): Page =>
+  args?.topic ? { kind: 'topic', id: args.topic } : { kind: args?.index ? 'index' : 'home' };
 
 const TopicList: React.FC<{ topics: HelpTopic[]; selectedId?: string; onOpen: (topic: HelpTopic) => void }> = ({
   topics,

@@ -2,6 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './browser.module.scss';
 
+import { openHelp } from '@/apps/HelpCenter/openHelp';
+import type { MailLaunchArgs } from '@/apps/Mail/main';
+import { SearchDialog } from '@/apps/Notepad/components/SearchDialog';
+import type { SearchOptions } from '@/apps/Notepad/textSearch';
 import type { ExplorerLaunchArgs } from '@/apps/Explorer/locations';
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
@@ -21,7 +25,7 @@ import ForwardIcon from '@/assets/explorer-icons/forward.png';
 import SearchIcon from '@/assets/explorer-icons/search.png';
 import IEIcon from '@/assets/icons/internet-explorer.svg';
 import { WEB_SITES } from '@/common/constants/webSites';
-import { useFsStore } from '@/common/fs';
+import { childPath, useFsStore } from '@/common/fs';
 import { useFocusWhenActive } from '@/common/utils/useFocusWhenActive';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
@@ -36,20 +40,24 @@ import { WindowToolbarMenuButton } from '@/components/atoms/WindowToolbarMenuBut
 import { AddressBar } from '@/components/molecules/AddressBar/AddressBar';
 import { MenuBand } from '@/components/molecules/MenuBand/MenuBand';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
+import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
+import { usePrinting } from '@/components/organisms/Printing/usePrinting';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { FormDialog } from '@/components/organisms/Dialog/FormDialog';
 import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
 import type { DocumentLaunchArgs } from '@/components/organisms/FileDialog/useFileDocument';
-import { HOME_URL, pathOfUrl, readShortcut, urlOfInput, urlOfPath } from '../address';
+import { HOME_URL, pathOfUrl, readShortcut, shortcutContent, urlOfInput, urlOfPath } from '../address';
 import { addFavorite, favoriteName } from '../favorites';
 import type { InternetExplorerLaunchArgs } from '../main';
+import { findInPage, printableHtml } from '../pageText';
 import { useBrowser } from '../useBrowser';
 import { SECURITY_LEVELS, useWebOptions } from '../webOptions';
 import { useWebStore } from '../webStore';
 import { DownloadDialogs } from './DownloadDialogs';
 import { ErrorPage } from './ErrorPage';
 import { FavoriteItems } from './FavoriteItems';
+import { PageProperties } from './PageDialogs';
 import { PageView } from './PageView';
 import { SidePanel } from './SidePanel';
 
@@ -75,7 +83,12 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
   const { url, content, isLoading, back, forward, download, navigate, travel } = browser;
   const { homePage, typed } = useWebStore();
   const [panel, setPanel] = useState<'favorites' | 'history' | null>(null);
-  const [dialog, setDialog] = useState<'about' | 'favorite' | 'open' | null>(null);
+  const [dialog, setDialog] = useState<'about' | 'favorite' | 'open' | 'save' | 'find' | 'notFound' | 'properties' | null>(null);
+  const [menu, setMenu] = useState<{ x: number; y: number; link: string | null } | null>(null);
+  /** Lien dont on demande les propriétés ou qu'on ajoute aux Favoris, au lieu de la page. */
+  const [target, setTarget] = useState<string | null>(null);
+  const [searchOptions, setSearchOptions] = useState<SearchOptions>({ query: '', matchCase: false, direction: 'down' });
+  const foundRef = useRef<Range | null>(null);
   const [newFavorite, setNewFavorite] = useState('');
   const [hovered, setHovered] = useState<string | null>(null);
   const [textSize, setTextSize] = useState<TextSize>('medium');
@@ -94,8 +107,9 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
   const { launchApp } = useAppsStore.getState();
   const search = () => navigate(`${HOME_URL}recherche?q=`);
 
-  const openFavoriteDialog = () => {
-    setNewFavorite(favoriteName(title) || url);
+  const openFavoriteDialog = (link: string | null = null) => {
+    setTarget(link);
+    setNewFavorite(link ? favoriteName(link) : favoriteName(title) || url);
     setDialog('favorite');
   };
 
@@ -110,8 +124,34 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
     launchApp('notepad.exe', { path } satisfies DocumentLaunchArgs);
   };
 
+  const pageBody = () => browserRef.current?.querySelector('[data-page]')?.shadowRoot?.querySelector<HTMLElement>('.page-body') ?? null;
+  const isPage = content?.kind === 'page';
+  const printing = usePrinting({ windowId, name: title || url, getHtml: () => (content?.kind === 'page' ? printableHtml(content.page.root) : '') });
+
+  const find = () => {
+    const page = pageBody();
+    if (!page) return;
+    const range = findInPage(page, searchOptions, foundRef.current);
+    foundRef.current = range;
+    if (!range) setDialog('notFound');
+  };
+  const openFind = () => {
+    if (!isPage) return;
+    foundRef.current = null;
+    setDialog('find');
+  };
+  const sendMail = (args: MailLaunchArgs) => launchApp('msimn.exe', args);
+  const sendLink = () => sendMail({ subject: title, body: url });
+  const sendPage = () => sendMail({ subject: title, body: `${pageBody()?.innerText.trim() ?? ''}\n\n${url}` });
+  const createShortcut = () =>
+    useFsStore.getState().writeFile(childPath(SPECIAL_PATHS.desktop, `${favoriteName(title) || 'Internet'}.url`), shortcutContent(url));
+  const openProperties = (link: string | null = null) => {
+    setTarget(link);
+    setDialog('properties');
+  };
+
   const selectAll = () => {
-    const page = browserRef.current?.querySelector('[data-page]')?.shadowRoot?.querySelector('.page-body');
+    const page = pageBody();
     if (page) window.getSelection()?.selectAllChildren(page);
   };
 
@@ -124,7 +164,10 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
     const actions: Record<string, () => void> = {
       f5: browser.refresh,
       'ctrl+o': () => setDialog('open'),
-      'ctrl+d': openFavoriteDialog,
+      'ctrl+d': () => openFavoriteDialog(),
+      'ctrl+f': openFind,
+      ...(isPage && { 'ctrl+p': printing.print }),
+      f1: () => openHelp('internet'),
       'ctrl+i': () => setPanel(panel === 'favorites' ? null : 'favorites'),
       'ctrl+h': () => setPanel(panel === 'history' ? null : 'history'),
       'alt+arrowleft': () => travel(-1),
@@ -170,23 +213,39 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
 
   return (
     <div className={styles.browser} ref={browserRef} tabIndex={-1} onKeyDown={handleKeyDown}>
+      {printing.view}
       <MenuBand isLoading={isLoading}>
         <WindowToolbarMenuButton label={t('menu.file')}>
           <FloatingMenu>
             <MenuItem label={t('menu.newWindow')} info="Ctrl+N" onClick={() => launchApp('iexplore.exe', { url } satisfies InternetExplorerLaunchArgs)} />
             <MenuItem label={t('menu.open')} info="Ctrl+O" onClick={() => setDialog('open')} />
-            <MenuItem label={t('menu.saveAs')} disabled />
+            <MenuItem label={t('menu.saveAs')} disabled={!isPage} onClick={() => setDialog('save')} />
             <MenuSeparator />
-            <MenuItem label={t('menu.print')} info="Ctrl+P" disabled />
+            <MenuItem label={t('menu.pageSetup')} onClick={printing.setup} />
+            <MenuItem label={t('menu.print')} info="Ctrl+P" disabled={!isPage} onClick={printing.print} />
+            <MenuItem label={t('menu.preview')} disabled={!isPage} onClick={printing.preview} />
             <MenuSeparator />
+            <MenuItem label={t('menu.send')}>
+              <FloatingMenu>
+                <MenuItem label={t('menu.sendPage')} disabled={!isPage} onClick={sendPage} />
+                <MenuItem label={t('menu.sendLink')} onClick={sendLink} />
+                <MenuItem label={t('menu.sendShortcut')} onClick={createShortcut} />
+              </FloatingMenu>
+            </MenuItem>
+            <MenuSeparator />
+            <MenuItem label={t('menu.properties')} disabled={!isPage} onClick={() => openProperties()} />
             <MenuItem label={t('menu.workOffline')} disabled />
             <MenuItem label={t('menu.close')} onClick={() => useWindowsStore.getState().requestCloseWindow(windowId)} />
           </FloatingMenu>
         </WindowToolbarMenuButton>
         <WindowToolbarMenuButton label={t('menu.edit')}>
           <FloatingMenu>
+            <MenuItem label={t('menu.cut')} info="Ctrl+X" disabled />
             <MenuItem label={t('menu.copy')} info="Ctrl+C" onClick={() => void document.execCommand('copy')} />
+            <MenuSeparator />
             <MenuItem label={t('menu.selectAll')} info="Ctrl+A" onClick={selectAll} />
+            <MenuSeparator />
+            <MenuItem label={t('menu.find')} info="Ctrl+F" disabled={!isPage} onClick={openFind} />
           </FloatingMenu>
         </WindowToolbarMenuButton>
         <WindowToolbarMenuButton label={t('menu.view')}>
@@ -201,6 +260,20 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
               </FloatingMenu>
             </MenuItem>
             <MenuSeparator />
+            <MenuItem label={t('menu.goTo')}>
+              <FloatingMenu>
+                <MenuItem label={t('toolbar.back')} info={t('menu.altLeft')} disabled={back.length === 0} onClick={() => travel(-1)} />
+                <MenuItem label={t('toolbar.forward')} info={t('menu.altRight')} disabled={forward.length === 0} onClick={() => travel(1)} />
+                <MenuSeparator />
+                <MenuItem label={t('menu.homePage')} info={t('menu.altHome')} onClick={() => navigate(homePage)} />
+                {back.length + forward.length > 0 && <MenuSeparator />}
+                {[...forward.map((entry, index) => ({ ...entry, steps: index + 1 })).reverse(), ...back.map((entry, index) => ({ ...entry, steps: -index - 1 }))]
+                  .slice(0, MAX_HISTORY)
+                  .map((entry) => (
+                    <MenuItem key={entry.steps} label={entry.title} onClick={() => travel(entry.steps)} />
+                  ))}
+              </FloatingMenu>
+            </MenuItem>
             <MenuItem label={t('toolbar.stop')} info={t('menu.escape')} disabled={!isLoading} onClick={browser.stop} />
             <MenuItem label={t('toolbar.refresh')} info="F5" onClick={browser.refresh} />
             <MenuSeparator />
@@ -216,7 +289,7 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
         </WindowToolbarMenuButton>
         <WindowToolbarMenuButton label={t('menu.favorites')}>
           <FloatingMenu>
-            <MenuItem label={t('favorites.add')} onClick={openFavoriteDialog} />
+            <MenuItem label={t('favorites.add')} onClick={() => openFavoriteDialog()} />
             <MenuItem
               label={t('favorites.organize')}
               onClick={() =>
@@ -228,6 +301,14 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
         </WindowToolbarMenuButton>
         <WindowToolbarMenuButton label={t('menu.tools')}>
           <FloatingMenu>
+            <MenuItem label={t('menu.mailAndNews')}>
+              <FloatingMenu>
+                <MenuItem label={t('toolbar.readMail')} onClick={() => launchApp('msimn.exe')} />
+                <MenuItem label={t('menu.sendLinkTo')} onClick={sendLink} />
+                <MenuItem label={t('menu.sendPageTo')} disabled={!isPage} onClick={sendPage} />
+              </FloatingMenu>
+            </MenuItem>
+            <MenuItem label={t('menu.synchronize')} disabled />
             <MenuItem label="Windows Update" onClick={() => navigate(WEB_SITES.windowsUpdate)} />
             <MenuSeparator />
             <MenuItem label={t('menu.options')} onClick={() => launchApp('inetcpl.cpl')} />
@@ -235,6 +316,8 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
         </WindowToolbarMenuButton>
         <WindowToolbarMenuButton label={tCommon('helpMenu')}>
           <FloatingMenu>
+            <MenuItem label={t('menu.contents')} info="F1" onClick={() => openHelp('internet')} />
+            <MenuSeparator />
             <MenuItem label={t('menu.about')} onClick={() => setDialog('about')} />
           </FloatingMenu>
         </WindowToolbarMenuButton>
@@ -267,9 +350,11 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
           <WindowToolbarButton icon={MailIcon} title={t('toolbar.mail')} aria-label={t('toolbar.mail')}>
             <FloatingMenu>
               <MenuItem label={t('toolbar.readMail')} onClick={() => launchApp('msimn.exe')} />
+              <MenuItem label={t('menu.sendLinkTo')} onClick={sendLink} />
+              <MenuItem label={t('menu.sendPageTo')} disabled={!isPage} onClick={sendPage} />
             </FloatingMenu>
           </WindowToolbarButton>
-          <WindowToolbarButton icon={PrintIcon} title={t('toolbar.print')} aria-label={t('toolbar.print')} disabled />
+          <WindowToolbarButton icon={PrintIcon} title={t('toolbar.print')} aria-label={t('toolbar.print')} disabled={!isPage} onClick={printing.print} />
           <WindowToolbarButton icon={EditIcon} title={t('toolbar.edit')} aria-label={t('toolbar.edit')} disabled={content?.kind !== 'page'} onClick={viewSource} />
         </WindowToolbar>
       )}
@@ -283,9 +368,9 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
       )}
 
       <div className={styles.body}>
-        {panel && <SidePanel kind={panel} onNavigate={navigate} onAddFavorite={openFavoriteDialog} onClose={() => setPanel(null)} />}
+        {panel && <SidePanel kind={panel} onNavigate={navigate} onAddFavorite={() => openFavoriteDialog()} onClose={() => setPanel(null)} />}
         {content?.kind === 'page' && (
-          <PageView page={content.page} url={url} zoom={TEXT_SIZES[textSize]} onNavigate={navigate} onHover={setHovered} />
+          <PageView page={content.page} url={url} zoom={TEXT_SIZES[textSize]} onNavigate={navigate} onHover={setHovered} onMenu={setMenu} />
         )}
         {content?.kind === 'unreachable' && <ErrorPage url={url} onRefresh={browser.refresh} onBack={back.length > 0 ? () => travel(-1) : undefined} />}
         {content === null && <div className={styles.view} />}
@@ -329,7 +414,7 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
           windowId={windowId}
           title={t('favorites.title')}
           isValid={favoriteName(newFavorite) !== ''}
-          onSubmit={() => addFavorite(newFavorite, url)}
+          onSubmit={() => addFavorite(newFavorite, target ?? url)}
           onClose={() => setDialog(null)}
         >
           <p>{t('favorites.explain')}</p>
@@ -338,6 +423,79 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
             <Input value={newFavorite} autoFocus onFocus={(event) => event.target.select()} onChange={(event) => setNewFavorite(event.target.value)} />
           </label>
         </FormDialog>
+      )}
+      {printing.dialogs}
+      {menu && (
+        <ContextMenu x={menu.x} y={menu.y} onClose={() => setMenu(null)}>
+          {menu.link ? (
+            <>
+              <MenuItem label={t('context.open')} primary onClick={() => navigate(menu.link!)} />
+              <MenuItem label={t('context.openNew')} onClick={() => launchApp('iexplore.exe', { url: menu.link! } satisfies InternetExplorerLaunchArgs)} />
+              <MenuSeparator />
+              <MenuItem label={t('context.copyLink')} onClick={() => void navigator.clipboard.writeText(menu.link!).catch(() => undefined)} />
+              <MenuSeparator />
+              <MenuItem label={t('favorites.add')} onClick={() => openFavoriteDialog(menu.link)} />
+              <MenuSeparator />
+              <MenuItem label={t('menu.properties')} onClick={() => openProperties(menu.link)} />
+            </>
+          ) : (
+            <>
+              <MenuItem label={t('toolbar.back')} disabled={back.length === 0} onClick={() => travel(-1)} />
+              <MenuItem label={t('toolbar.forward')} disabled={forward.length === 0} onClick={() => travel(1)} />
+              <MenuSeparator />
+              <MenuItem label={t('menu.copy')} onClick={() => void document.execCommand('copy')} />
+              <MenuItem label={t('menu.selectAll')} onClick={selectAll} />
+              <MenuSeparator />
+              <MenuItem label={t('context.shortcut')} onClick={createShortcut} />
+              <MenuItem label={t('favorites.add')} onClick={() => openFavoriteDialog()} />
+              <MenuItem label={t('context.source')} onClick={viewSource} />
+              <MenuSeparator />
+              <MenuItem label={t('menu.print')} onClick={printing.print} />
+              <MenuItem label={t('toolbar.refresh')} onClick={browser.refresh} />
+              <MenuSeparator />
+              <MenuItem label={t('menu.properties')} onClick={() => openProperties()} />
+            </>
+          )}
+        </ContextMenu>
+      )}
+      {dialog === 'save' && content?.kind === 'page' && (
+        <FileDialog
+          windowId={windowId}
+          mode="save"
+          initialName={`${favoriteName(title) || 'page'}.htm`}
+          filters={[{ label: t('filter.html'), extensions: ['htm', 'html'] }]}
+          onSelect={(path) => {
+            setDialog(null);
+            useFsStore.getState().writeFile(path, content.html);
+          }}
+          onClose={() => setDialog(null)}
+        />
+      )}
+      {(dialog === 'find' || dialog === 'notFound') && (
+        <SearchDialog
+          windowId={windowId}
+          mode="find"
+          options={searchOptions}
+          replacement=""
+          onChange={setSearchOptions}
+          onReplacementChange={() => undefined}
+          onFindNext={find}
+          onReplace={() => undefined}
+          onReplaceAll={() => undefined}
+          onClose={() => setDialog(null)}
+        />
+      )}
+      {dialog === 'notFound' && (
+        <MessageBox windowId={windowId} title={program} icon="info" message={t('findDone')} confirmLabel={tCommon('dialog.ok')} onConfirm={() => setDialog('find')} />
+      )}
+      {dialog === 'properties' && (
+        <PageProperties
+          windowId={windowId}
+          title={target ?? title}
+          url={target ?? address}
+          size={target === null && content?.kind === 'page' ? new Blob([content.html]).size : undefined}
+          onClose={() => setDialog(null)}
+        />
       )}
       {dialog === 'about' && (
         <AboutDialog windowId={windowId} title={t('menu.about')} program="Internet Explorer 6" icon={IEIcon} onClose={() => setDialog(null)} />

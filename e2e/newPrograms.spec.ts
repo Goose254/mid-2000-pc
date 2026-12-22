@@ -26,6 +26,13 @@ const PROGRAMS: Record<string, string> = {
   'firewall.cpl': 'Pare-feu Windows',
   'wscui.cpl': 'Centre de sécurité',
   'inetcpl.cpl': 'Propriétés de Internet',
+  'mstask': 'Tâches planifiées',
+  'perfmon.msc': 'Performances',
+  'dxdiag': 'Outil de diagnostic DirectX',
+  'pinball': 'Gros Temps',
+  'mstsc': 'Connexion Bureau à distance',
+  'dialer': 'Numéroteur téléphonique',
+  'clipbrd': "Gestionnaire de l'Album",
 };
 
 const entries = Object.entries(PROGRAMS);
@@ -36,9 +43,10 @@ for (let start = 0; start < entries.length; start += 6) {
       await xp.run(command);
       const window = xp.window(title).first();
       await expect(window, command).toBeVisible();
-      // Spider demande d'abord sa difficulté.
-      if (command === 'spider') await page.keyboard.press('Escape');
+      // Ceux-ci posent une question ou présentent leurs limites avant tout.
+      if (['spider', 'osk', 'dxdiag'].includes(command)) await page.keyboard.press('Escape');
       await xp.close(window);
+      if (command === 'dialer') await xp.dialog('Confirmation de sortie du Numéroteur téléphonique').getByRole('button', { name: 'Oui' }).click();
       await expect(window, command).toHaveCount(0);
     }
   });

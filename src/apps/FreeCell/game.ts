@@ -79,6 +79,17 @@ export const movable = (game: FreeCellGame, from: Spot, to: Spot): number => {
   return follows(source[source.length - count], target) ? count : 0;
 };
 
+/** Cartes qu'il faudrait déplacer, et combien les places vides en permettent ; `null` si l'obstacle est ailleurs. */
+export const shortage = (game: FreeCellGame, from: Spot, to: Spot): { needed: number; most: number } | null => {
+  if (from.kind !== 'column' || to.kind !== 'column' || from.index === to.index) return null;
+  const [source, target] = [game.columns[from.index], game.columns[to.index].at(-1)];
+  if (source.length === 0 || target === undefined) return null;
+  const needed = rankOf(target) - rankOf(source[source.length - 1]);
+  const most = capacity(game, to);
+  if (needed <= most || needed > runLength(source) || !follows(source[source.length - needed], target)) return null;
+  return { needed, most };
+};
+
 export const move = (game: FreeCellGame, from: Spot, to: Spot, count = movable(game, from, to)): FreeCellGame | null => {
   if (count < 1 || count > movable(game, from, to)) return null;
   const next: FreeCellGame = {

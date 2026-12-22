@@ -1,0 +1,99 @@
+// Boîtes à part : Microsoft Sans Serif, comme `DialogPage` le fait pour les siennes.
+.settings,
+.dialog {
+  --font-ui: var(--font-dialog);
+
+  font-family: var(--font-ui);
+}
+
+.settings {
+  height: 100%;
+  background: var(--face);
+}
+
+// Au-dessus des fenêtres « Toujours visible », sous la barre des tâches : le menu Démarrer passe devant.
+.lens {
+  position: fixed;
+  z-index: 9995;
+  box-sizing: border-box;
+  background: var(--face);
+  box-shadow:
+    inset 1px 1px #f1efe2,
+    inset -1px -1px var(--face-dark-shadow, #716f64),
+    inset 2px 2px #fff,
+    inset -2px -2px var(--face-shadow, #aca899);
+  user-select: none;
+  touch-action: none;
+
+  > i {
+    position: absolute;
+  }
+
+  > [data-pole='n'],
+  > [data-pole='s'] {
+    left: 0;
+    right: 0;
+    height: 5px;
+    cursor: var(--cursor-ns-resize);
+  }
+
+  > [data-pole='e'],
+  > [data-pole='w'] {
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    cursor: var(--cursor-ew-resize);
+  }
+
+  > [data-pole*='n'] {
+    top: 0;
+  }
+
+  > [data-pole*='s'] {
+    bottom: 0;
+  }
+
+  > [data-pole*='w'] {
+    left: 0;
+  }
+
+  > [data-pole*='e'] {
+    right: 0;
+  }
+
+  > [data-pole='ne'],
+  > [data-pole='nw'],
+  > [data-pole='se'],
+  > [data-pole='sw'] {
+    width: 12px;
+    height: 12px;
+  }
+
+  > [data-pole='ne'],
+  > [data-pole='sw'] {
+    cursor: var(--cursor-nesw-resize);
+  }
+
+  > [data-pole='nw'],
+  > [data-pole='se'] {
+    cursor: var(--cursor-nwse-resize);
+  }
+}
+
+.caption {
+  position: absolute;
+  inset: 4px 4px auto;
+  height: 18px;
+  padding: 0 5px;
+  overflow: hidden;
+  background: var(--title-face-inactive, #7a96df);
+  background-size: 100% 100%;
+  color: #fff;
+  font: bold 11px/18px var(--font-ui);
+  white-space: nowrap;
+}
+
+.view {
+  position: absolute;
+  overflow: hidden;
+}

@@ -1,0 +1,230 @@
+{
+    "title": "Phone Dialer",
+    "aboutTitle": "About Phone Dialer",
+    "ready": "For Help, press F1",
+    "placeCall": "Place Call",
+    "cancel": "Cancel",
+    "close": "Close",
+    "yes": "Yes",
+    "no": "No",
+    "emptyList": "{list is empty}",
+    "duration": "Duration: {{time}}",
+    "removeServer": "Remove '{{name}}' from the list of directories?",
+    "menu": {
+        "file": "File",
+        "properties": "Properties...",
+        "hide": "Hide Phone Dialer Window",
+        "quit": "Exit Phone Dialer",
+        "edit": "Edit",
+        "keep": "Add to Speed Dial List...",
+        "speedDialList": "Speed Dial List...",
+        "addUser": "Add User...",
+        "addServer": "Add Directory...",
+        "remove": "Delete",
+        "deleteKey": "Del",
+        "options": "Options...",
+        "view": "View",
+        "log": "Call Log...",
+        "toolbar": "Toolbars",
+        "labels": "Text Labels",
+        "statusBar": "Status Bar",
+        "hideMinimized": "Hide When Minimized",
+        "names": "Show Names with Video Conference",
+        "fullScreen": "Full Size Video Conference",
+        "videoScale": "Scale Selected Conference Video",
+        "refresh": "Refresh",
+        "phone": "Phone",
+        "dial": "Dial...",
+        "redial": "Redial",
+        "speedDial": "Speed Dial",
+        "more": "More...",
+        "editSpeedDial": "Edit Speed Dial List...",
+        "newConference": "New Conference...",
+        "joinConference": "Join Conference...",
+        "leaveConference": "Leave Conference",
+        "window": "Window",
+        "hideCalls": "Hide Current Calls",
+        "showCalls": "Show Current Calls",
+        "callWindows": "Call Windows",
+        "onTop": "Always on Top",
+        "autoClose": "Close Automatically",
+        "left": "Slide from Left",
+        "right": "Slide from Right",
+        "windows": "Windows",
+        "help": "Help Topics",
+        "about": "About Phone Dialer...",
+        "call": "Dial",
+        "newSpeedDial": "New Speed Dial..."
+    },
+    "tool": {
+        "dial": "Dial",
+        "redial": "Redial",
+        "speedDial": "Speed Dial",
+        "newConference": "New",
+        "join": "Join",
+        "leave": "Disconnect"
+    },
+    "tip": {
+        "dial": "Dial",
+        "redial": "Redial",
+        "speedDial": "Speed Dial",
+        "newConference": "New Conference",
+        "join": "Join Conference",
+        "leave": "Disconnect from Conference"
+    },
+    "tray": {
+        "waiting": "Phone Dialer - waiting for a call",
+        "active": "Phone Dialer - call in progress",
+        "open": "Open...",
+        "about": "About..."
+    },
+    "tree": {
+        "directories": "Directories",
+        "internet": "Internet Directories",
+        "network": "My Network Directory",
+        "speedDial": "Speed Dial",
+        "conferences": "Conference Room"
+    },
+    "column": {
+        "name": "Name",
+        "address": "Number Dialed",
+        "phone": "Phone"
+    },
+    "detail": {
+        "homePhone": "Home Phone",
+        "workPhone": "Business Phone",
+        "email": "E-mail Address"
+    },
+    "pane": {
+        "directories": "This folder contains subfolders that list people and conferences that can be called. To view the items listed in a subfolder, click it.",
+        "internet": "To add a new directory, click Edit and then click Add Directory. Directories contain a list of people and conferences that can receive Internet calls.",
+        "network": "There are no items to show in this view. To add people to the network directory, click Edit, and then click Add User.",
+        "speedDial": "There are no Speed Dial items to show. To add an entry to the Speed Dial list, click Edit and then click Add to Speed Dial List.",
+        "conferences": "Not participating in a conference",
+        "asking": "The selected server is currently being queried for information.",
+        "noServer": "The selected server is not responding. It may be out of service or temporarily overloaded.\nClick Refresh to try again."
+    },
+    "kind": {
+        "phone": "Phone call",
+        "internet": "Internet call",
+        "conference": "Internet conference"
+    },
+    "state": {
+        "connecting": "Connecting...",
+        "ringing": "Ringing",
+        "connected": "Connected",
+        "busy": "Busy",
+        "unavailable": "Unavailable",
+        "disconnected": "Disconnected"
+    },
+    "log": {
+        "outgoing": "Outgoing"
+    },
+    "call": {
+        "hangUp": "Disconnect",
+        "redial": "Redial",
+        "hide": "Hide Calls",
+        "onTop": "Always on Top",
+        "keys": "Keypad",
+        "keep": "Add to Speed Dial"
+    },
+    "keys": {
+        "label": "Keypad",
+        "key1": "1",
+        "key2": "2 - ABC",
+        "key3": "3 - DEF",
+        "key4": "4 - GHI",
+        "key5": "5 - JKL",
+        "key6": "6 - MNO",
+        "key7": "7 - PRS",
+        "key8": "8 - TUV",
+        "key9": "9 - WXY",
+        "key10": "* (star)",
+        "key11": "0 - Operator",
+        "key12": "# (pound)"
+    },
+    "dial": {
+        "title": "Dial",
+        "text": "Enter a phone number. The number will be translated using the settings in the Phone and Modem Options control panel.",
+        "address": "Connect to:",
+        "as": "Dial as",
+        "keep": "Add number to speed dial list"
+    },
+    "speedDial": {
+        "title": "Speed Dial",
+        "text": "Enter a display name and a phone number or network address",
+        "name": "Display name:",
+        "address": "Number or address:"
+    },
+    "speedDialList": {
+        "title": "Edit Speed Dial List",
+        "entries": "Entries",
+        "up": "Move Up",
+        "down": "Move Down",
+        "add": "Add...",
+        "edit": "Edit...",
+        "remove": "Remove"
+    },
+    "moreEntries": {
+        "title": "More Speed Dial Entries",
+        "text": "Select the entry to dial",
+        "edit": "Edit..."
+    },
+    "addUser": {
+        "title": "Add User",
+        "text": "Type the name of the user to add. You must verify that this user exists in the network directory.",
+        "user": "User:",
+        "search": "Search",
+        "results": "Search results:",
+        "none": "No matches found.",
+        "add": "Add",
+        "cancel": "Cancel",
+        "duplicate": "Unable to add a duplicate user. '{{name}}' is already listed in the network directory."
+    },
+    "addServer": {
+        "title": "Add Directory Server",
+        "text": "Select the name of the directory you want to add:",
+        "add": "Add",
+        "cancel": "Cancel",
+        "duplicate": "The directory '{{name}}' is already in the list."
+    },
+    "options": {
+        "title": "Options",
+        "linesTab": "Lines",
+        "devicesTab": "Audio / Video",
+        "telephony": "Phone and Modem Options...",
+        "defaultLine": "Preferred line for calling",
+        "phone": "Phone",
+        "internet": "Internet",
+        "lines": "Line used for",
+        "phoneLine": "Phone calls:",
+        "internetLine": "Internet calls:",
+        "conferenceLine": "Internet conferences:",
+        "audioSettings": "Audio Settings",
+        "usbPhone": "Use phone attached to this computer for all calls",
+        "echo": "Enable acoustic echo cancellation",
+        "devices": "Devices used for calling",
+        "line": "Line:",
+        "recording": "Audio record:",
+        "playback": "Audio playback:",
+        "camera": "Video record:",
+        "noDevice": "<None>",
+        "video": "Video playback",
+        "windows": "Maximum number of video windows:"
+    },
+    "quit": {
+        "title": "Confirm Phone Dialer Exit",
+        "text": "If you close Phone Dialer, you will not be notified of incoming calls and will no longer be able to accept Internet calls.",
+        "question": "Are you sure you want to close Phone Dialer?",
+        "never": "Don't show this message again",
+        "inCall": "You currently have a call in progress. Are you sure you want to exit?"
+    },
+    "answers": {
+        "clock": "“At the fourth stroke, the time will be exactly {{time}}.”",
+        "kevin": "“Yeah, hello? Make it quick, I'm in the middle of a LAN game!”",
+        "josette": "“Hello? Oh, it's you, my dear! Speak up, I can hardly hear you.”",
+        "sophie": "“Hello? Hi there! I'm on the train, we might get cut o...”",
+        "julien": "“Julien speaking. Have you tried turning it off and on again?”",
+        "other": "“Hello, {{name}} speaking. How can I help?”"
+    }
+}

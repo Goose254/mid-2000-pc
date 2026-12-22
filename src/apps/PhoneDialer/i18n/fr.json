@@ -1,0 +1,230 @@
+{
+    "title": "Numéroteur téléphonique",
+    "aboutTitle": "À propos du Numéroteur téléphonique",
+    "ready": "Appuyez sur F1 pour obtenir de l'aide",
+    "placeCall": "Effectuer l'appel",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "yes": "Oui",
+    "no": "Non",
+    "emptyList": "{la liste est vide}",
+    "duration": "Durée : {{time}}",
+    "removeServer": "Supprimer '{{name}}' de la liste des annuaires ?",
+    "menu": {
+        "file": "Fichier",
+        "properties": "Propriétés...",
+        "hide": "Masquer la fenêtre du Numéroteur téléphonique",
+        "quit": "Quitter le Numéroteur téléphonique",
+        "edit": "Edition",
+        "keep": "Ajouter à la liste de numérotation rapide...",
+        "speedDialList": "Liste de numérotation rapide...",
+        "addUser": "Ajouter un utilisateur...",
+        "addServer": "Ajouter un annuaire...",
+        "remove": "Supprimer",
+        "deleteKey": "Suppr",
+        "options": "Options...",
+        "view": "Affichage",
+        "log": "Journal des appels...",
+        "toolbar": "Barres d'outils",
+        "labels": "Texte",
+        "statusBar": "Barre d'état",
+        "hideMinimized": "Masquer l'icône réduite",
+        "names": "Affiche les noms avec la vidéoconférence",
+        "fullScreen": "Vidéoconférence en plein écran",
+        "videoScale": "Échelle de vidéoconférence sélectionnée",
+        "refresh": "Actualiser",
+        "phone": "Téléphone",
+        "dial": "Numéroter...",
+        "redial": "Rappeler",
+        "speedDial": "Numérotation rapide",
+        "more": "Plus...",
+        "editSpeedDial": "Modifier la liste de numérotation rapide...",
+        "newConference": "Nouvelle conférence...",
+        "joinConference": "Joindre une conférence...",
+        "leaveConference": "Quitter la conférence",
+        "window": "Fenêtre",
+        "hideCalls": "Masquer les appels en cours",
+        "showCalls": "Afficher les appels en cours",
+        "callWindows": "Fenêtres d'appel",
+        "onTop": "Toujours visible",
+        "autoClose": "Fermer automatiquement",
+        "left": "Glisser à partir de la gauche",
+        "right": "Glisser à partir de la droite",
+        "windows": "Fenêtres",
+        "help": "Rubriques d'aide",
+        "about": "À propos du Numéroteur téléphonique...",
+        "call": "Numéroter",
+        "newSpeedDial": "Nouvelle numérotation rapide..."
+    },
+    "tool": {
+        "dial": "Numéroter",
+        "redial": "Renuméroter",
+        "speedDial": "Numérotation rapide",
+        "newConference": "Nouveau",
+        "join": "Joindre",
+        "leave": "Se déconnecter"
+    },
+    "tip": {
+        "dial": "Numéroter",
+        "redial": "Renuméroter",
+        "speedDial": "Numérotation rapide",
+        "newConference": "Nouvelle conférence",
+        "join": "Joindre la conférence",
+        "leave": "Se déconnecter de la conférence"
+    },
+    "tray": {
+        "waiting": "Numéroteur téléphonique - en attente d'un appel",
+        "active": "Numéroteur téléphonique - appel en cours",
+        "open": "Ouvrir...",
+        "about": "À propos de..."
+    },
+    "tree": {
+        "directories": "Répertoires",
+        "internet": "Annuaires Internet",
+        "network": "Mon annuaire réseau",
+        "speedDial": "Numérotation rapide",
+        "conferences": "Salle de conférence"
+    },
+    "column": {
+        "name": "Nom",
+        "address": "Numéro composé",
+        "phone": "Téléphone"
+    },
+    "detail": {
+        "homePhone": "Téléphone personnel",
+        "workPhone": "Téléphone bureau",
+        "email": "Adresse de messagerie"
+    },
+    "pane": {
+        "directories": "Ce dossier contient des sous-dossiers listant les personnes et les conférences qui peuvent être appelées. Pour voir les éléments listés dans un sous-dossier, cliquez dessus.",
+        "internet": "Pour ajouter un nouvel annuaire, cliquez sur Édition puis sur Ajouter un annuaire. Les annuaires contiennent une liste de personnes et de conférences qui peuvent recevoir des appels Internet.",
+        "network": "Il n'y a pas d'éléments à présenter dans cet affichage. Pour ajouter des personnes dans l'annuaire réseau, cliquez sur Édition, puis cliquez sur Ajouter un utilisateur.",
+        "speedDial": "Il n'y a aucun élément Numéro abrégé à afficher. Pour ajouter une entrée à la liste de numérotation rapide, cliquez sur Édition puis cliquez sur Ajouter à la liste de numérotation rapide.",
+        "conferences": "Pas de participation à une conférence",
+        "asking": "Le serveur sélectionné est actuellement en cours d'interrogation d'informations.",
+        "noServer": "Le serveur sélectionné ne répond pas. Il peut être hors service ou temporairement surchargé.\nCliquez sur Actualiser pour essayer à nouveau."
+    },
+    "kind": {
+        "phone": "Appel téléphonique",
+        "internet": "Appel Internet",
+        "conference": "Conférence Internet"
+    },
+    "state": {
+        "connecting": "Connexion en cours...",
+        "ringing": "Sonnerie",
+        "connected": "Connecté",
+        "busy": "Occupé",
+        "unavailable": "Non disponible",
+        "disconnected": "Déconnecté"
+    },
+    "log": {
+        "outgoing": "Sortant"
+    },
+    "call": {
+        "hangUp": "Déconnecter",
+        "redial": "Rappeler",
+        "hide": "Masquer les appels",
+        "onTop": "Toujours au premier plan",
+        "keys": "Clavier à touches",
+        "keep": "Ajouter à la Numérotation rapide"
+    },
+    "keys": {
+        "label": "Clavier à touches",
+        "key1": "1",
+        "key2": "2 - ABC",
+        "key3": "3 - DEF",
+        "key4": "4 - GHI",
+        "key5": "5 - JKL",
+        "key6": "6 - MNO",
+        "key7": "7 - PRS",
+        "key8": "8 - TUV",
+        "key9": "9 - WXY",
+        "key10": "* (astérisque)",
+        "key11": "0 - Opérateur",
+        "key12": "# (dièse)"
+    },
+    "dial": {
+        "title": "Numéroter",
+        "text": "Entrez un numéro de téléphone. Le numéro sera traduit en utilisant les paramètres du Panneau de configuration Options de modems et téléphonie.",
+        "address": "Connexion à :",
+        "as": "Numéroter en tant que",
+        "keep": "Ajouter le numéro à la liste de numérotation rapide"
+    },
+    "speedDial": {
+        "title": "Numérotation rapide",
+        "text": "Entrez un nom à afficher et un numéro de téléphone ou une adresse réseau",
+        "name": "Nom complet :",
+        "address": "Numéro ou adresse :"
+    },
+    "speedDialList": {
+        "title": "Modifier la liste de numérotation rapide",
+        "entries": "Entrées",
+        "up": "Monter",
+        "down": "Descendre",
+        "add": "Ajouter...",
+        "edit": "Modifier...",
+        "remove": "Supprimer"
+    },
+    "moreEntries": {
+        "title": "Autres entrées de Numérotation rapide",
+        "text": "Sélectionnez l'entrée à numéroter",
+        "edit": "Modifier..."
+    },
+    "addUser": {
+        "title": "Ajouter un utilisateur",
+        "text": "Entrez le nom de l'utilisateur à ajouter. Vous devez vérifier si cet utilisateur existe dans l'annuaire réseau.",
+        "user": "Utilisateur :",
+        "search": "Rechercher",
+        "results": "Résultats de la recherche :",
+        "none": "Aucune correspondance trouvée.",
+        "add": "Ajouter",
+        "cancel": "Annuler",
+        "duplicate": "Impossible d'ajouter un utilisateur en double. '{{name}}' est déjà listé dans l'annuaire du réseau."
+    },
+    "addServer": {
+        "title": "Ajouter un serveur d'annuaire",
+        "text": "Sélectionnez le nom de l'annuaire que vous voulez ajouter :",
+        "add": "Ajouter",
+        "cancel": "Annuler",
+        "duplicate": "L'annuaire '{{name}}' est déjà dans la liste."
+    },
+    "options": {
+        "title": "Options",
+        "linesTab": "Lignes",
+        "devicesTab": "Audio / Vidéo",
+        "telephony": "Options de modems et téléphonie...",
+        "defaultLine": "Ligne par défaut utilisée pour les appels",
+        "phone": "Téléphone",
+        "internet": "Internet",
+        "lines": "Ligne utilisée pour",
+        "phoneLine": "Appels téléphoniques :",
+        "internetLine": "Appels Internet :",
+        "conferenceLine": "Conférences Internet :",
+        "audioSettings": "Paramètres audio",
+        "usbPhone": "Utiliser le téléphone connecté à cet ordinateur pour tous les appels",
+        "echo": "Activer l'annulation de l'écho acoustique",
+        "devices": "Périphériques utilisés pour effectuer les appels",
+        "line": "Ligne :",
+        "recording": "Enregistrement audio :",
+        "playback": "Lecture audio :",
+        "camera": "Enregistrement vidéo :",
+        "noDevice": "<Aucun>",
+        "video": "Lecture vidéo",
+        "windows": "Nombre maximal de fenêtres vidéo :"
+    },
+    "quit": {
+        "title": "Confirmation de sortie du Numéroteur téléphonique",
+        "text": "Si vous fermez le Numéroteur téléphonique, vous ne serez pas averti des appels entrants et vous ne pourrez plus accepter des appels Internet.",
+        "question": "Voulez-vous vraiment fermer le Numéroteur téléphonique ?",
+        "never": "Ne plus afficher ce message",
+        "inCall": "Vous avez actuellement un appel en cours. Voulez-vous vraiment quitter ?"
+    },
+    "answers": {
+        "clock": "« Au quatrième top, il sera exactement {{time}}. »",
+        "kevin": "« Ouais allô ? Fais vite, je suis en pleine partie en réseau ! »",
+        "josette": "« Allô ? Ah, c'est toi, mon petit ! Parle plus fort, je t'entends mal. »",
+        "sophie": "« Allô ? Coucou ! Je suis dans le train, ça va cou... »",
+        "julien": "« Julien, bonjour. Tu as essayé de le redémarrer ? »",
+        "other": "« Allô, {{name}} à l'appareil. J'écoute ? »"
+    }
+}
