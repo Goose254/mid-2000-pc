@@ -1,6 +1,6 @@
 // Boîte de dialogue commune. Le chrome réutilise les bordures de fenêtre du
 // shell (pas d'ombre portée : XP n'en a pas).
-$dialog-face: #ece9d8;
+$dialog-face: var(--face);
 $dialog-min-width: 240px;
 $dialog-border-width: 3px;
 

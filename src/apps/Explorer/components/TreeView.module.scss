@@ -24,13 +24,13 @@
   }
 
   &[aria-selected='true'] .label {
-    background: #ece9d8;
+    background: var(--face);
   }
 }
 
 .tree:focus .row[aria-selected='true'] .label {
   background: var(--selection, #316ac5);
-  color: #fff;
+  color: var(--selection-text, #fff);
 }
 
 .tree:focus-visible .row[aria-selected='true'] .label {

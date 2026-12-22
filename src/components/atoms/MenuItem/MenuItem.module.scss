@@ -76,7 +76,7 @@
   }
 
   &:focus-within {
-    color: white;
+    color: var(--selection-text, #fff);
     background-color: var(--selection, #316ac5);
 
     > div {
@@ -87,7 +87,7 @@
     }
 
     & svg path {
-      stroke: white;
+      stroke: var(--selection-text, #fff);
     }
   }
 
@@ -215,7 +215,7 @@
     background-color: var(--selection, #316ac5);
 
     & > .label, & > .info {
-      color: white;
+      color: var(--selection-text, #fff);
     }
 
     > div {
@@ -286,7 +286,7 @@
     background-color: var(--selection, #316ac5);
 
     > .label {
-      color: white;
+      color: var(--selection-text, #fff);
     }
 
     > div {

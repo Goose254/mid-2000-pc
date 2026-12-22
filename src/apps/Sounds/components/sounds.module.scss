@@ -70,7 +70,7 @@
 
     &[aria-selected='true'] {
       background: var(--selection, #316ac5);
-      color: #fff;
+      color: var(--selection-text, #fff);
     }
   }
 

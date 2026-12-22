@@ -9,7 +9,7 @@
   border-top: 1px solid #959385;
   background:
     var(--size-grip, none) right 1px bottom 1px no-repeat,
-    linear-gradient(180deg, #bfbdb0 1px, #d7d4c5 1px 2px, #e8e5d4 2px 3px, #eeebd9 3px 4px, #ece9d8 4px, #ebe8d4 11px, #e7e4d1 13px, #dddbc7 15px, #d9d6c0 16px, #dfdcca 17px);
+    var(--face-status);
   color: #000;
   font-family: var(--font-ui);
   font-size: 11px;

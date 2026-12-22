@@ -29,7 +29,7 @@
 
   // La valeur choisie est surlignée tant que la liste a le clavier.
   &:focus-visible {
-    color: #fff;
+    color: var(--selection-text, #fff);
     // Le bleu s'arrête à deux pixels du cadre et avant le bouton.
     background:
       var(--combo-arrow) right calc(var(--combo-inset) + 4px) center / 9px 6px no-repeat,

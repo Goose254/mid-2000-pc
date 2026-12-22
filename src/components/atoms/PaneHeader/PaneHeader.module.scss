@@ -7,8 +7,8 @@
   padding: 0 5px 0 6px;
   box-sizing: border-box;
   border-bottom: 1px solid #fff;
-  background: linear-gradient(90deg, #f3f4ed, #ece9d8);
-  box-shadow: inset 0 -1px #aca899;
+  background: linear-gradient(90deg, var(--face-light), var(--face));
+  box-shadow: inset 0 -1px var(--face-shadow);
 
   button {
     display: flex;
@@ -19,7 +19,7 @@
     background: none;
 
     &:hover {
-      border-color: #aca899;
+      border-color: var(--face-shadow);
       background: #fff;
     }
   }

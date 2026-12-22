@@ -84,7 +84,7 @@ $sel: var(--selection, #316ac5);
 
   .name {
     background: $sel;
-    color: #fff;
+    color: var(--selection-text, #fff);
   }
 }
 
@@ -96,13 +96,13 @@ $sel: var(--selection, #316ac5);
   }
 
   .name {
-    background: #ece9d8;
+    background: var(--face);
     color: #000;
   }
 
   .thumbFrame {
-    border-color: #ece9d8;
-    box-shadow: 0 0 0 2px #ece9d8;
+    border-color: var(--face);
+    box-shadow: 0 0 0 2px var(--face);
   }
 }
 
@@ -195,13 +195,13 @@ $sel: var(--selection, #316ac5);
     margin-left: 8px;
     border: solid transparent;
     border-width: 0 4px 4px;
-    border-bottom-color: #aca899;
+    border-bottom-color: var(--face-shadow);
     vertical-align: middle;
   }
 
   .descending {
     border-width: 4px 4px 0;
-    border-top-color: #aca899;
+    border-top-color: var(--face-shadow);
   }
 
   /* Colonne du tri : légèrement ombrée sur toute sa hauteur. */

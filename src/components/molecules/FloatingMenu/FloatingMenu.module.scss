@@ -29,7 +29,7 @@ $menu-box-shadow: 2px 2px 1px rgba(0, 0, 0, 0.4);
   background-color: $menu-background;
   font-family: $menu-font-family;
   font-size: $menu-font-size;
-  border: 1px solid #aca899;
+  border: 1px solid var(--face-shadow);
   box-shadow: $menu-box-shadow;
   z-index: 1;
   outline: none;

@@ -6,7 +6,7 @@
   flex-shrink: 0;
   width: 204px;
   box-sizing: border-box;
-  border-right: 4px solid #ece9d8;
+  border-right: 4px solid var(--face);
   min-height: 0;
   background: linear-gradient(180deg, var(--explorer-pane-top, #7a99dd) 0%, var(--explorer-pane-bottom, #637fd2) 100%);
 }

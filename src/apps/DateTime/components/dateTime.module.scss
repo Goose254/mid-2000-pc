@@ -61,7 +61,7 @@
   width: 161px;
   height: 128px;
   border: 1px solid;
-  border-color: #aca899 #f1efe2 #f1efe2 #aca899;
+  border-color: var(--face-shadow) #f1efe2 #f1efe2 var(--face-shadow);
   box-shadow: inset 1px 1px #716f64;
   border-spacing: 0;
   background: #fff;
@@ -159,7 +159,7 @@
   img {
     width: 100%;
     height: 170px;
-    border: 1px solid #aca899;
+    border: 1px solid var(--face-shadow);
     object-fit: cover;
   }
 }

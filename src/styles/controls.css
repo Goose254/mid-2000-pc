@@ -145,7 +145,7 @@ input[type='time']::-webkit-calendar-picker-indicator {
 }
 
 #root ::-webkit-scrollbar-corner {
-  background: var(--size-grip) right 1px bottom 1px no-repeat #ece9d8;
+  background: var(--size-grip) right 1px bottom 1px no-repeat var(--face);
 }
 
 /* Le contour vient d'une image étirée par le milieu, la face d'un dégradé, avec

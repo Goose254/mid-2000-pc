@@ -1,4 +1,4 @@
-$inactive-color: #aca899;
+$inactive-color: var(--face-shadow);
 $hover-background: var(--selection, #316ac5);
 
 .xpWindowToolbarMenuButton {
@@ -16,7 +16,7 @@ $hover-background: var(--selection, #316ac5);
 .xpWindowToolbarMenuButton:hover,
 .xpWindowToolbarMenuButton:focus-visible,
 .xpWindowToolbarMenuButton.open {
-  color: white;
+  color: var(--selection-text, #fff);
   background-color: $hover-background;
   outline: none;
 }

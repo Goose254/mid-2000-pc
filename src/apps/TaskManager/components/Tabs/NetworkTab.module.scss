@@ -3,7 +3,7 @@
     flex-direction: column;
     gap: 10px;
     padding: 10px;
-    background-color: #ece9d8;
+    background-color: var(--face);
     flex: 1 1 auto;
     box-sizing: border-box;
     overflow: hidden;
@@ -14,7 +14,7 @@
 }
 
 .box {
-    border: 1px solid #aca899;
+    border: 1px solid var(--face-shadow);
     padding: 6px 8px 8px;
     margin: 0;
     min-width: 0;

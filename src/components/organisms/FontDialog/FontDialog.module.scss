@@ -90,7 +90,7 @@
 
     &[aria-selected='true'] {
       background: var(--selection, #316ac5);
-      color: #fff;
+      color: var(--selection-text, #fff);
     }
   }
 }
@@ -171,7 +171,7 @@
     align-items: center;
     justify-content: center;
     border: 1px solid;
-    border-color: #aca899 #fff #fff #aca899;
+    border-color: var(--face-shadow) #fff #fff var(--face-shadow);
     box-shadow: inset 1px 1px #716f64, inset -1px -1px #f1efe2;
     overflow: hidden;
   }

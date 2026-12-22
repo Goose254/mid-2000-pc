@@ -29,7 +29,7 @@
   bottom: -4px;
   border-radius: 7px;
   background: var(--selection, #316ac5);
-  color: #fff;
+  color: var(--selection-text, #fff);
 }
 
 .copy {

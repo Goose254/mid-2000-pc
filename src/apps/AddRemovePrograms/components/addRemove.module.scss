@@ -14,7 +14,7 @@
   flex-shrink: 0;
   box-sizing: border-box;
   padding: 8px 6px;
-  background: linear-gradient(180deg, #ece9d8, #d8d4bf);
+  background: linear-gradient(180deg, var(--face), #d8d4bf);
 
   button {
     display: flex;
@@ -39,7 +39,7 @@
     }
 
     &[aria-pressed='true'] {
-      border-color: #aca899;
+      border-color: var(--face-shadow);
       background: #fff;
     }
   }
@@ -121,7 +121,7 @@
 
 .selected {
   background: var(--selection, #316ac5);
-  color: #fff;
+  color: var(--selection-text, #fff);
 
   .programName {
     font-weight: bold;
@@ -154,7 +154,7 @@
   justify-content: flex-end;
   gap: 8px;
   padding: 8px;
-  background: #ece9d8;
+  background: var(--face);
 }
 
 .defaults {

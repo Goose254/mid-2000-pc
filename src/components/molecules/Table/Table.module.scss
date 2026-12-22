@@ -9,14 +9,14 @@
   width: fit-content;
 
   &.selected {
-    color: white;
+    color: var(--selection-text, #fff);
     background-color: var(--selection, #316ac5);
   }
 }
 
 .divTable:not(:focus-within) .tr.selected {
   color: #000;
-  background-color: #ece9d8;
+  background-color: var(--face);
 }
 
 .th,

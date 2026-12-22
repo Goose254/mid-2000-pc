@@ -3,7 +3,7 @@
   position: relative;
   overflow-y: scroll;
   border: 2px solid;
-  border-color: #aca899 #fff #fff #716f64;
+  border-color: var(--face-shadow) #fff #fff #716f64;
   box-sizing: border-box;
   font: 12px/12px 'XP Console 12', var(--font-mono);
   cursor: var(--cursor-default);

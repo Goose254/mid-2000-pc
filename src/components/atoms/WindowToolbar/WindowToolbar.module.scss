@@ -1,4 +1,4 @@
-$face: #ece9d8;
+$face: var(--face);
 
 .xpWindowToolbar {
   font-family: var(--font-ui);
@@ -13,11 +13,11 @@ $face: #ece9d8;
 // gravé entre deux bandes.
 .gradient {
   border-bottom: 1px solid #fff;
-  background: linear-gradient(90deg, #f3f4ed 0%, $face 70%);
+  background: linear-gradient(90deg, var(--face-light) 0%, $face 70%);
 
   .innerContainer {
     min-height: 23px;
-    border-bottom: 1px solid #d8d2bd;
+    border-bottom: 1px solid var(--face-edge);
   }
 }
 

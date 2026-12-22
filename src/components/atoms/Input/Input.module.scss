@@ -23,7 +23,7 @@
 .xpInput:disabled {
   border-color: #c9c7ba;
   color: #aca899;
-  background: #ece9d8;
+  background: var(--face);
 }
 
 .withDropdown .xpInput {
@@ -83,7 +83,7 @@
 
 .dropdownOption:hover,
 .dropdownOption:focus-visible {
-  color: #fff;
+  color: var(--selection-text, #fff);
   background: var(--selection, #316ac5);
   outline: none;
 }

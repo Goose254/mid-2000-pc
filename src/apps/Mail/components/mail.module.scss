@@ -85,7 +85,7 @@
   height: 23px;
   margin: 3px 2px 4px 0;
   padding: 0 5px;
-  background: #aca899;
+  background: var(--face-shadow);
   color: #fff;
   font: 17px var(--font-smooth);
 
@@ -111,7 +111,7 @@
   flex-direction: column;
   flex: 0 0 197px;
   min-height: 0;
-  border: 1px solid #aca899;
+  border: 1px solid var(--face-shadow);
   background: #fff;
 }
 
@@ -120,13 +120,13 @@
   height: 19px;
   padding: 0 4px;
   border: 0;
-  background: #ece9d8;
-  box-shadow: inset 0 -1px #aca899, inset 1px 1px #fff;
+  background: var(--face);
+  box-shadow: inset 0 -1px var(--face-shadow), inset 1px 1px #fff;
 
   &:not(:first-child) {
     height: 23px;
-    border-top: 4px solid #ece9d8;
-    box-shadow: inset 0 -1px #aca899, inset 0 1px #aca899, inset 1px 2px #fff;
+    border-top: 4px solid var(--face);
+    box-shadow: inset 0 -1px var(--face-shadow), inset 0 1px var(--face-shadow), inset 1px 2px #fff;
   }
 
   button {
@@ -164,14 +164,14 @@
       left: -11px;
       width: 1px;
       height: 100%;
-      background: linear-gradient(#aca899 1px, transparent 1px) 0 0 / 1px 2px;
+      background: linear-gradient(var(--face-shadow) 1px, transparent 1px) 0 0 / 1px 2px;
     }
 
     &::after {
       top: 9px;
       width: 10px;
       height: 1px;
-      background: linear-gradient(90deg, #aca899 1px, transparent 1px) 0 0 / 2px 1px;
+      background: linear-gradient(90deg, var(--face-shadow) 1px, transparent 1px) 0 0 / 2px 1px;
     }
 
     &:last-child::before {
@@ -208,12 +208,12 @@
   }
 
   li[aria-selected='true'] > button span {
-    background: #ece9d8;
+    background: var(--face);
   }
 
   li[aria-selected='true'] > button:focus span {
     background: var(--selection, #316ac5);
-    color: #fff;
+    color: var(--selection-text, #fff);
   }
 }
 
@@ -242,7 +242,7 @@
     &:focus {
       outline: none;
       background: var(--selection, #316ac5);
-      color: #fff;
+      color: var(--selection-text, #fff);
     }
   }
 
@@ -263,7 +263,7 @@
 .list {
   flex: 1 1 45%;
   min-height: 0;
-  border: 1px solid #aca899;
+  border: 1px solid var(--face-shadow);
   background: #fff;
   outline: none;
   overflow: auto;
@@ -331,13 +331,13 @@
   }
 
   tr[aria-selected='true'] td {
-    background: #ece9d8;
+    background: var(--face);
   }
 
   &:focus tr[aria-selected='true'] td,
   &:focus-within tr[aria-selected='true'] td {
     background: var(--selection, #316ac5);
-    color: #fff;
+    color: var(--selection-text, #fff);
   }
 }
 
@@ -357,7 +357,7 @@
   flex: 1 1 55%;
   flex-direction: column;
   min-height: 0;
-  border: 1px solid #aca899;
+  border: 1px solid var(--face-shadow);
   background: #fff;
 }
 
@@ -367,8 +367,8 @@
   justify-content: space-between;
   gap: 8px;
   padding: 4px 8px;
-  border-bottom: 1px solid #aca899;
-  background: #ece9d8;
+  border-bottom: 1px solid var(--face-shadow);
+  background: var(--face);
 }
 
 .fields {
@@ -399,7 +399,7 @@
     }
 
     &:hover {
-      border-color: #aca899;
+      border-color: var(--face-shadow);
     }
 
     &:focus {
@@ -444,7 +444,7 @@
   flex: 1;
   min-width: 0;
   border: 1px solid;
-  border-color: #aca899 #fff #fff #aca899;
+  border-color: var(--face-shadow) #fff #fff var(--face-shadow);
   box-shadow: inset 1px 1px #716f64;
   padding: 1px 0 0 1px;
   background: #fff;
@@ -635,7 +635,7 @@
     &[aria-selected='true'],
     &[aria-selected='true'] small {
       background: var(--selection, #316ac5);
-      color: #fff;
+      color: var(--selection-text, #fff);
     }
   }
 }
@@ -656,7 +656,7 @@
   flex-shrink: 0;
   height: 43px;
   border: 1px solid;
-  border-color: #aca899 #fff #aca899 #aca899;
+  border-color: var(--face-shadow) #fff var(--face-shadow) var(--face-shadow);
   box-shadow: inset 1px 1px #fff, 0 1px #fff;
   overflow: hidden;
 

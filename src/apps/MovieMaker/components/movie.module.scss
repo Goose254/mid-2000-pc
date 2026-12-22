@@ -121,7 +121,7 @@
   display: flex;
   flex: 1;
   min-height: 0;
-  border-top: 1px solid #aca899;
+  border-top: 1px solid var(--face-shadow);
 }
 
 .tasks {
@@ -192,8 +192,8 @@
     flex-shrink: 0;
     gap: 2px;
     padding: 5px 8px;
-    border-bottom: 1px solid #aca899;
-    background: #ece9d8;
+    border-bottom: 1px solid var(--face-shadow);
+    background: var(--face);
 
     span {
       color: #5a574a;
@@ -306,7 +306,7 @@
   display: flex;
   flex: 0 0 256px;
   flex-direction: column;
-  border-left: 1px solid #aca899;
+  border-left: 1px solid var(--face-shadow);
 
   @media (max-width: 640px) {
     flex-basis: 170px;
@@ -322,8 +322,8 @@
   height: 25px;
   padding: 0 8px;
   border-top: 1px solid #fff;
-  border-bottom: 1px solid #aca899;
-  background: #ece9d8;
+  border-bottom: 1px solid var(--face-shadow);
+  background: var(--face);
   white-space: nowrap;
 
   button {

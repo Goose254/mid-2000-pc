@@ -1,6 +1,6 @@
 // Variables pour factoriser les bordures
-$sep-horiz-border: 1px solid #aca899;
-$sep-vert-border: 1px solid #d8d2bd;
+$sep-horiz-border: 1px solid var(--face-shadow);
+$sep-vert-border: 1px solid var(--face-edge);
 
 .contextual {
   &.horizontal {

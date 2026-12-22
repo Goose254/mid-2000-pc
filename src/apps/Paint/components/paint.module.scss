@@ -6,7 +6,7 @@
   height: 100%;
   min-height: 0;
   overflow: hidden;
-  background: #ece9d8;
+  background: var(--face);
   outline: none;
   font-family: var(--font-ui);
   font-size: 11px;
@@ -38,7 +38,7 @@
     padding: 0;
     border: 1px solid;
     border-color: #fff #716f64 #716f64 #fff;
-    background: #ece9d8;
+    background: var(--face);
 
     &.activeTool {
       border-color: #716f64 #fff #fff #716f64;
@@ -80,7 +80,7 @@
 
     &.activeOption {
       background: var(--selection, #316ac5);
-      color: #fff;
+      color: var(--selection-text, #fff);
       fill: #fff;
 
       path {

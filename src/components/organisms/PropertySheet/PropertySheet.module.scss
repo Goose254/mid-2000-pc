@@ -29,13 +29,13 @@
   padding: 12px 12px 14px 14px;
   border: 1px solid #fcfcfe;
   border-top-width: 2px;
-  background: linear-gradient(180deg, #fcfcfe, #f4f3ee) padding-box;
+  background: var(--face-sheet) padding-box;
 
   hr {
     height: 0;
     margin: 8px 0;
     border: 0;
-    border-top: 1px solid #aca899;
+    border-top: 1px solid var(--face-shadow);
   }
 
   :where(fieldset) {

@@ -9,7 +9,14 @@
   --frame-right-inactive: linear-gradient(90deg, #c9c9d7 0px 1px, #fdfffc 1px 2px, #fdfffc 2px 3px, #c9c9d7 3px 4px);
   --frame-bottom-inactive: linear-gradient(180deg, #c9c9d7 0px 1px, #fdfffc 1px 2px, #fdfffc 2px 3px, #c9c9d7 3px 4px);
   --frame-bottom-fixed-inactive: linear-gradient(180deg, #c9c9d7 0px 1px, #fdfffc 1px 2px, #c9c9d7 2px 3px);
-  --selection: #8e90a8;
+  --face: #e0dfe3;
+  --face-light: #f3f4fa;
+  --face-edge: #c9c8d0;
+  --face-shadow: #9d9da1;
+  --face-status: linear-gradient(180deg, #b0afb5 1px, #c9c8ce 1px 2px, #dbdade 2px 3px, #e3e2e6 3px 4px, #e0dfe3 4px, #dedde1 11px, #d9d8dd 13px, #d0cfd5 15px, #cccbd1 16px, #d3d2d7 17px);
+  --face-sheet: linear-gradient(180deg, #fff, #f4f4ef);
+  --selection: #b2b4bf;
+  --selection-text: #000;
   --selection-inactive: #c9cad6;
   --explorer-pane-top: #c4c8d4;
   --explorer-pane-bottom: #b1b3c8;
@@ -25,7 +32,7 @@
   --title-color: #0e1010;
   --title-shadow: 1px 1px #c7c2d1;
   --title-color-inactive: #a2a1a1;
-  --taskbar-color: #37363b;
+  --taskbar-color: #404040;
   --taskbar-shadow: none;
   --chrome-start-menu-background: url(../../assets/schemes/silver/start-menu-background.png);
 }

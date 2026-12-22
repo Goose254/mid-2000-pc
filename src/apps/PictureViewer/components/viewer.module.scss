@@ -41,8 +41,8 @@
   align-items: center;
   gap: 2px;
   min-height: 36px;
-  border-top: 1px solid #aca899;
-  background: linear-gradient(180deg, #fafbfd, #ece9d8);
+  border-top: 1px solid var(--face-shadow);
+  background: linear-gradient(180deg, #fafbfd, var(--face));
 
   button {
     display: flex;
@@ -71,7 +71,7 @@
   width: 1px;
   height: 22px;
   margin: 0 4px;
-  background: #aca899;
+  background: var(--face-shadow);
   box-shadow: 1px 0 #fff;
 }
 
@@ -94,7 +94,7 @@
   top: 0;
   right: 0;
   display: flex;
-  background: #ece9d8;
+  background: var(--face);
 
   button {
     display: flex;

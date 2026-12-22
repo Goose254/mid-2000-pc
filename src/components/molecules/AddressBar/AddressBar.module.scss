@@ -76,7 +76,7 @@
   }
 
   &:hover {
-    border-color: #d8d2bd;
+    border-color: var(--face-edge);
     background: linear-gradient(180deg, #fbfaf8, #f0f0e9);
 
     img {

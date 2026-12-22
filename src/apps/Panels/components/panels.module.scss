@@ -212,7 +212,7 @@
 
     &[aria-selected='true'] {
       background: var(--selection, #316ac5);
-      color: #fff;
+      color: var(--selection-text, #fff);
 
       label {
         color: inherit;
@@ -245,7 +245,7 @@
   margin-right: 2px;
   padding: 0;
   border: 1px solid;
-  border-color: #aca899 #fff #fff #aca899;
+  border-color: var(--face-shadow) #fff #fff var(--face-shadow);
   background: none;
 
   img {
@@ -520,8 +520,8 @@
   flex-shrink: 0;
   gap: 6px;
   padding: 6px 8px;
-  border-bottom: 1px solid #aca899;
-  background: #ece9d8;
+  border-bottom: 1px solid var(--face-shadow);
+  background: var(--face);
 }
 
 .sample {

@@ -1,7 +1,7 @@
 .tabContent {
     display: flex;
     flex: 1 1;
-    background-color: #ece9d8;
+    background-color: var(--face);
     margin: 0 3px 1px;
     padding: 16px 11px 15px 14px;
     flex-direction: column;
@@ -55,7 +55,7 @@
 
         .taskCell span {
             background: var(--selection, #316ac5);
-            color: #fff;
+            color: var(--selection-text, #fff);
         }
     }
 

@@ -362,9 +362,9 @@
     position: sticky;
     top: 0;
     padding: 3px 6px;
-    border-right: 1px solid #aca899;
-    border-bottom: 1px solid #aca899;
-    background: #ece9d8;
+    border-right: 1px solid var(--face-shadow);
+    border-bottom: 1px solid var(--face-shadow);
+    background: var(--face);
     font-weight: normal;
     text-align: left;
   }
