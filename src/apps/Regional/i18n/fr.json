@@ -8,5 +8,11 @@
     "currency": "Symbole monétaire :",
     "time": "Heure :",
     "shortDate": "Date courte :",
-    "longDate": "Date longue :"
+    "longDate": "Date longue :",
+    "languages": "Langues",
+    "textServices": "Services de texte et langues de saisie",
+    "textServicesNote": "Windows utilise la disposition du clavier de votre vrai ordinateur.",
+    "details": "Clavier...",
+    "display": "Langue d'affichage",
+    "displayNote": "La langue de Windows suit celle choisie dans l'onglet Options régionales."
 }

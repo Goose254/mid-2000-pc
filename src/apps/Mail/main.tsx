@@ -2,8 +2,6 @@ import type { AppImplementation, AppInstanceControl } from '@/common/types/appTe
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { getWindowIdForInstance } from '@/common/utils/windowId';
 import { getAppName } from '@/apps/registry';
-import { singleWindowApp } from '@/apps/singleWindowApp';
-import { AddressBookMainWindow } from './components/AddressBook';
 import { MailMainWindow } from './components/MainWindow';
 import { openMail } from './openMail';
 
@@ -28,6 +26,3 @@ export const OutlookExpressApp: AppImplementation<{ windowId: string; pid: strin
     return { killInstance: () => {}, reopen: (next) => compose(next as MailLaunchArgs) };
   },
 };
-
-/** Carnet d'adresses (`wab.exe`). */
-export const AddressBookApp = singleWindowApp(AddressBookMainWindow);

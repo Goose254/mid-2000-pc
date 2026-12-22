@@ -406,7 +406,10 @@
         "pickTask": "Pick a task...",
         "pickIcon": "or pick a Control Panel icon",
         "toClassic": "Switch to Classic View",
-        "toCategories": "Switch to Category View"
+        "toCategories": "Switch to Category View",
+        "seeAlso": "See Also",
+        "update": "Windows Update",
+        "help": "Help and Support"
     },
     "search": {
         "results": "Search Results",

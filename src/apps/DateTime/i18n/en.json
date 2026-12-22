@@ -6,5 +6,13 @@
     "month": "Month",
     "year": "Year",
     "currentZone": "Current time zone: {{zone}}",
-    "zoneNote": "The time zone is the browser's."
+    "zoneNote": "The time zone is the browser's.",
+    "internetTime": "Internet Time",
+    "sync": "Automatically synchronize with an Internet time server",
+    "server": "Server:",
+    "update": "Update Now",
+    "syncing": "Please wait while Windows synchronizes with {{server}}...",
+    "synced": "The time has been successfully synchronized with {{server}} on {{time}}.",
+    "syncFailed": "An error occurred while Windows was synchronizing with {{server}}.",
+    "syncNote": "Synchronization can occur only when your computer is connected to the Internet."
 }

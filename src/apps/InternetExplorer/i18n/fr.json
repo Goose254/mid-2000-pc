@@ -115,7 +115,81 @@
         "history": "Historique",
         "historyHint_one": "L'historique contient un lien vers {{count}} page visitée.",
         "historyHint_other": "L'historique contient des liens vers {{count}} pages visitées.",
-        "clearHistory": "Effacer l'historique"
+        "clearHistory": "Effacer l'historique",
+        "security": "Sécurité",
+        "privacy": "Confidentialité",
+        "content": "Contenu",
+        "connections": "Connexions",
+        "programs": "Programmes",
+        "advanced": "Avancé",
+        "settings": "Paramètres",
+        "zone": "Internet",
+        "zoneNote": "Cette zone contient tous les sites Web que vous n'avez pas placés dans d'autres zones.",
+        "zoneLevel": "Niveau de sécurité pour cette zone",
+        "defaultLevel": "Niveau par défaut",
+        "securityLevel": {
+            "low": {
+                "name": "Faible",
+                "note": "Garanties minimales : le contenu s'exécute sans rien demander."
+            },
+            "medium": {
+                "name": "Moyenne",
+                "note": "Exploration sûre et toujours fonctionnelle. Une confirmation est demandée avant de télécharger un fichier."
+            },
+            "high": {
+                "name": "Haute",
+                "note": "Le moyen le plus sûr d'explorer, mais aussi le moins fonctionnel. Les téléchargements sont refusés."
+            }
+        },
+        "privacyNote": "Déplacez le curseur pour choisir un niveau de confidentialité pour la zone Internet.",
+        "privacyLevel": {
+            "acceptAll": {
+                "name": "Accepter tous les cookies",
+                "note": "Tous les cookies sont enregistrés sur cet ordinateur."
+            },
+            "medium": {
+                "name": "Moyenne",
+                "note": "Bloque les cookies tiers qui n'ont pas de stratégie de confidentialité compacte."
+            },
+            "blockAll": {
+                "name": "Bloquer tous les cookies",
+                "note": "Les cookies de tous les sites Web sont bloqués."
+            }
+        },
+        "popups": "Bloqueur de fenêtres publicitaires",
+        "blockPopups": "Bloquer les fenêtres publicitaires intempestives",
+        "personal": "Informations personnelles",
+        "personalNote": "La saisie semi-automatique retient les adresses déjà tapées et vous en propose d'autres. Vos contacts sont dans le Carnet d'adresses.",
+        "clearTyped": "Effacer les adresses",
+        "addressBook": "Carnet d'adresses",
+        "connectionsNote": "Cet ordinateur accède à Internet par le réseau local. Aucune connexion d'accès à distance n'est configurée.",
+        "lan": "Paramètres du réseau local",
+        "lanNote": "Activez, désactivez ou réparez votre connexion dans le dossier Connexions réseau.",
+        "lanSettings": "Paramètres réseau...",
+        "internetPrograms": "Programmes Internet",
+        "programsNote": "Windows utilise automatiquement ces programmes pour les services Internet.",
+        "program": {
+            "editor": "Éditeur HTML :",
+            "editorName": "Bloc-notes",
+            "mail": "Courrier électronique :",
+            "mailName": "Outlook Express",
+            "calls": "Appel Internet :",
+            "callsName": "Windows Messenger",
+            "contacts": "Liste des contacts :",
+            "contactsName": "Carnet d'adresses"
+        },
+        "reset": "Rétablir les paramètres Web...",
+        "resetNote": "Rétablit la page de démarrage et les options d'origine d'Internet Explorer.",
+        "multimedia": "Multimédia",
+        "showPictures": "Afficher les images",
+        "browsing": "Navigation",
+        "underline": "Souligner les liens",
+        "underlined": {
+            "always": "Toujours",
+            "hover": "Par pointage",
+            "never": "Jamais"
+        },
+        "restoreDefaults": "Paramètres par défaut"
     },
     "update": {
         "kb": "Ko",
@@ -159,5 +233,7 @@
             "KB904942": "Améliore le basculement entre utilisateurs quand le son est en cours de lecture.",
             "nForce": "Pilote réseau publié par NVIDIA."
         }
-    }
+    },
+    "downloadRefused": "Vos paramètres de sécurité actuels ne permettent pas le téléchargement de ce fichier.",
+    "securityAlert": "Alerte de sécurité"
 }

@@ -2,15 +2,19 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './sounds.module.scss';
 
+import { HardwareTab } from '@/apps/Panels/components/HardwareTab';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { playSound, SOUND_NAMES, SoundName } from '@/common/sound/playSound';
 import { SoundSettings, useSoundStore } from '@/common/sound/soundStore';
+import { useAppsStore } from '@/common/stores/appsStore';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { Select } from '@/components/atoms/Select/Select';
 import { SheetWindow } from '@/components/organisms/PropertySheet/SheetWindow';
 import SoundIcon from '@/assets/icons/sound.svg';
 import DeviceIcon from '@/assets/program-icons/WMM2RES.dll_14_411.png';
+import MicrophoneIcon from '@/assets/icons/recorder.svg';
+import MidiIcon from '@/assets/icons/keyboard.svg';
 import MutedIcon from '@/assets/icons/sound-muted.svg';
 
 /** « Propriétés de Sons et périphériques audio ». */
@@ -82,6 +86,35 @@ export const SoundsMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
               </Button>
             </div>
           ),
+        },
+        {
+          label: t('audio'),
+          content: (
+            <div className={styles.panel}>
+              {[
+                { kind: 'playback', icon: DeviceIcon, device: "Realtek AC'97 Audio", app: 'sndvol32.exe' },
+                { kind: 'recording', icon: MicrophoneIcon, device: "Realtek AC'97 Audio", app: 'sndrec32.exe' },
+                { kind: 'midi', icon: MidiIcon, device: 'Microsoft GS Wavetable SW Synth', app: 'sndvol32.exe' },
+              ].map(({ kind, icon, device, app }) => (
+                <fieldset key={kind}>
+                  <legend>{t(kind)}</legend>
+                  <div className={styles.device}>
+                    <img src={icon} alt="" />
+                    <span>
+                      {t('defaultDevice')}
+                      <br />
+                      <strong>{device}</strong>
+                    </span>
+                    <Button onClick={() => void useAppsStore.getState().launchApp(app)}>{t('volumeButton')}</Button>
+                  </div>
+                </fieldset>
+              ))}
+            </div>
+          ),
+        },
+        {
+          label: t('hardware'),
+          content: <HardwareTab icon={DeviceIcon} device="Realtek AC'97 Audio" kind={t('deviceKind')} />,
         },
       ]}
     />

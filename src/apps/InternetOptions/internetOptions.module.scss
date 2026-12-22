@@ -1,0 +1,105 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  p {
+    line-height: 1.4;
+  }
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+
+  img {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  button {
+    flex-shrink: 0;
+  }
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.zone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid #7f9db9;
+  background: #fff;
+
+  img {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.level {
+  display: flex;
+  gap: 14px;
+  min-height: 112px;
+
+  input {
+    width: 22px;
+    height: 104px;
+    writing-mode: vertical-lr;
+    direction: rtl;
+  }
+
+  p {
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+}
+
+.programs {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 7px 12px;
+  margin: 0;
+
+  dd {
+    margin: 0;
+    padding: 3px 6px;
+    border: 1px solid #7f9db9;
+    background: #fff;
+  }
+}
+
+.advanced {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  height: 190px;
+  padding: 8px;
+  border: 1px solid #7f9db9;
+  background: #fff;
+  overflow: auto;
+
+  > :not(strong) {
+    margin-left: 16px;
+  }
+
+  > label:nth-last-child(-n + 3) {
+    margin-left: 32px;
+  }
+}

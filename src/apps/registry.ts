@@ -332,7 +332,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     nameKey: 'apps.internetOptions',
     icons: sameIcon(InternetExplorerIcon32),
     multiInstance: false,
-    defaultWindowSize: { width: 400, height: 360 },
+    defaultWindowSize: { width: 456, height: 430 },
     load: () => import('./InternetOptions/main').then((module) => module.InternetOptionsApp),
   }),
   defineApp<MediaPlayerLaunchArgs>({
@@ -690,7 +690,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     icons: twoIcons(AddressBookIcon32, AddressBookIcon16),
     multiInstance: false,
     defaultWindowSize: { width: 600, height: 380 },
-    load: () => import('./Mail/main').then((module) => module.AddressBookApp),
+    load: () => import('./Mail/addressBook').then((module) => module.AddressBookApp),
   }),
   defineApp({
     id: 'msmsgs.exe',

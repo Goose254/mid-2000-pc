@@ -47,8 +47,8 @@ import {
   deleteMessages, FOLDERS, formatMailDate, MailFolder, Message, seedMailbox, sendAndReceive, updateMessages, useMailStore,
 } from '../mailStore';
 import { openMail, readMail } from '../openMail';
-import { addSender, openAddressBook } from './Compose';
 import { MessageView } from './MessageView';
+import { addSender, openAddressBook } from '../addresses';
 import { ToolButton } from './ToolButton';
 
 const FOLDER_ICONS: Record<MailFolder, string> = { inbox: InboxIcon, outbox: OutboxIcon, sent: SentIcon, deleted: RECYCLE_ICONS[16], drafts: DraftsIcon };

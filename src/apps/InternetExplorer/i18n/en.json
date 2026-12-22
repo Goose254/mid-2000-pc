@@ -115,7 +115,81 @@
         "history": "History",
         "historyHint_one": "The History folder contains a link to {{count}} page you have visited.",
         "historyHint_other": "The History folder contains links to {{count}} pages you have visited.",
-        "clearHistory": "Clear History"
+        "clearHistory": "Clear History",
+        "security": "Security",
+        "privacy": "Privacy",
+        "content": "Content",
+        "connections": "Connections",
+        "programs": "Programs",
+        "advanced": "Advanced",
+        "settings": "Settings",
+        "zone": "Internet",
+        "zoneNote": "This zone contains all Web sites you haven't placed in other zones.",
+        "zoneLevel": "Security level for this zone",
+        "defaultLevel": "Default Level",
+        "securityLevel": {
+            "low": {
+                "name": "Low",
+                "note": "Minimal safeguards: content runs without prompts."
+            },
+            "medium": {
+                "name": "Medium",
+                "note": "Safe browsing and still functional. Prompts before downloading a file."
+            },
+            "high": {
+                "name": "High",
+                "note": "The safest way to browse, but also the least functional. Downloads are refused."
+            }
+        },
+        "privacyNote": "Move the slider to select a privacy setting for the Internet zone.",
+        "privacyLevel": {
+            "acceptAll": {
+                "name": "Accept All Cookies",
+                "note": "All cookies are saved on this computer."
+            },
+            "medium": {
+                "name": "Medium",
+                "note": "Blocks third-party cookies that do not have a compact privacy policy."
+            },
+            "blockAll": {
+                "name": "Block All Cookies",
+                "note": "Cookies from all Web sites are blocked."
+            }
+        },
+        "popups": "Pop-up Blocker",
+        "blockPopups": "Block pop-ups",
+        "personal": "Personal information",
+        "personalNote": "AutoComplete stores previous addresses and suggests matches for you. Your contacts are in the Address Book.",
+        "clearTyped": "Clear Addresses",
+        "addressBook": "Address Book",
+        "connectionsNote": "This computer reaches the Internet through the local network. No dial-up connection is set up.",
+        "lan": "Local Area Network (LAN) settings",
+        "lanNote": "Enable, disable or repair your connection in the Network Connections folder.",
+        "lanSettings": "LAN Settings...",
+        "internetPrograms": "Internet programs",
+        "programsNote": "Windows automatically uses these programs for Internet services.",
+        "program": {
+            "editor": "HTML editor:",
+            "editorName": "Notepad",
+            "mail": "E-mail:",
+            "mailName": "Outlook Express",
+            "calls": "Internet call:",
+            "callsName": "Windows Messenger",
+            "contacts": "Contact list:",
+            "contactsName": "Address Book"
+        },
+        "reset": "Reset Web Settings...",
+        "resetNote": "Resets Internet Explorer to its default home page and options.",
+        "multimedia": "Multimedia",
+        "showPictures": "Show pictures",
+        "browsing": "Browsing",
+        "underline": "Underline links",
+        "underlined": {
+            "always": "Always",
+            "hover": "Hover",
+            "never": "Never"
+        },
+        "restoreDefaults": "Restore Defaults"
     },
     "update": {
         "kb": "KB",
@@ -159,5 +233,7 @@
             "KB904942": "Improves Fast User Switching while a sound is playing.",
             "nForce": "Network driver update released by NVIDIA."
         }
-    }
+    },
+    "downloadRefused": "Your current security settings do not allow this file to be downloaded.",
+    "securityAlert": "Security Alert"
 }

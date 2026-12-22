@@ -8,5 +8,11 @@
     "currency": "Currency:",
     "time": "Time:",
     "shortDate": "Short date:",
-    "longDate": "Long date:"
+    "longDate": "Long date:",
+    "languages": "Languages",
+    "textServices": "Text services and input languages",
+    "textServicesNote": "Windows uses the keyboard layout of your real computer.",
+    "details": "Keyboard...",
+    "display": "Display language",
+    "displayNote": "The Windows language follows the one selected on the Regional Options tab."
 }

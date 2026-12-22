@@ -406,7 +406,10 @@
         "pickTask": "Choisissez une tâche...",
         "pickIcon": "ou une icône du Panneau de configuration",
         "toClassic": "Basculer vers l'affichage classique",
-        "toCategories": "Basculer vers l'affichage des catégories"
+        "toCategories": "Basculer vers l'affichage des catégories",
+        "seeAlso": "Voir aussi",
+        "update": "Windows Update",
+        "help": "Aide et support"
     },
     "search": {
         "results": "Résultats de la recherche",

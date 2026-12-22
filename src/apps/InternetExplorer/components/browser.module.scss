@@ -334,24 +334,3 @@
   gap: 6px;
   margin-top: 12px;
 }
-
-.options {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-
-  fieldset {
-    margin: 0;
-    padding: 8px 10px;
-    border: 1px solid #d0d0bf;
-    border-radius: 4px;
-  }
-
-  legend {
-    color: #0046d5;
-  }
-
-  p {
-    margin: 0 0 8px;
-  }
-}

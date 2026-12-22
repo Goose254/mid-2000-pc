@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next';
 import styles from './regional.module.scss';
 
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
+import { useAppsStore } from '@/common/stores/appsStore';
 import { systemDate } from '@/common/utils/systemClock';
+import { Button } from '@/components/atoms/Button/Button';
 import { Select } from '@/components/atoms/Select/Select';
 import { SheetWindow } from '@/components/organisms/PropertySheet/SheetWindow';
 
@@ -55,6 +57,23 @@ export const RegionalMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =>
                 </div>
               ))}
             </fieldset>
+          ),
+        },
+        {
+          label: t('languages'),
+          content: (
+            <>
+              <fieldset className={styles.panel}>
+                <legend>{t('textServices')}</legend>
+                <p>{t('textServicesNote')}</p>
+                <Button onClick={() => void useAppsStore.getState().launchApp('keyboard.cpl')}>{t('details')}</Button>
+              </fieldset>
+              <br />
+              <fieldset className={styles.panel}>
+                <legend>{t('display')}</legend>
+                <p>{t('displayNote')}</p>
+              </fieldset>
+            </>
           ),
         },
       ]}

@@ -6,5 +6,13 @@
     "month": "Mois",
     "year": "Année",
     "currentZone": "Fuseau horaire en cours : {{zone}}",
-    "zoneNote": "Le fuseau horaire est celui du navigateur."
+    "zoneNote": "Le fuseau horaire est celui du navigateur.",
+    "internetTime": "Temps Internet",
+    "sync": "Synchroniser automatiquement avec un serveur de temps Internet",
+    "server": "Serveur :",
+    "update": "Mettre à jour",
+    "syncing": "Synchronisation avec {{server}} en cours...",
+    "synced": "L'heure a été correctement synchronisée avec {{server}} le {{time}}.",
+    "syncFailed": "Une erreur s'est produite lors de la synchronisation avec {{server}}.",
+    "syncNote": "La synchronisation ne peut se faire que si votre ordinateur est connecté à Internet."
 }

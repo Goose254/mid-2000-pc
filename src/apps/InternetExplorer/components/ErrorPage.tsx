@@ -16,9 +16,20 @@ export const ErrorPage: React.FC<ErrorPageProps> = ({ url, onRefresh, onBack }) 
     <div className={styles.error}>
       <h1>
         <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-          <circle cx="16" cy="16" r="14" fill="#fff" stroke="#b0b0b0" strokeWidth="2" />
-          <rect x="14" y="7" width="4" height="11" fill="#4a78c8" />
-          <rect x="14" y="21" width="4" height="4" fill="#4a78c8" />
+          <defs>
+            <linearGradient id="error-rim" x2="1" y2="1">
+              <stop offset="0" stopColor="#f4f6fa" />
+              <stop offset="1" stopColor="#8f9cb5" />
+            </linearGradient>
+            <radialGradient id="error-face" cx=".4" cy=".3" r=".8">
+              <stop offset="0" stopColor="#fff" />
+              <stop offset="1" stopColor="#d5e0f4" />
+            </radialGradient>
+          </defs>
+          <circle cx="16" cy="16" r="14.500" fill="url(#error-rim)" stroke="#7683a0" />
+          <circle cx="16" cy="16" r="11.500" fill="url(#error-face)" stroke="#a4b1ca" />
+          <path d="M14 7.500h4L17.300 18h-2.600z" fill="#2f62c0" stroke="#1c4590" strokeWidth=".7" strokeLinejoin="round" />
+          <circle cx="16" cy="22.500" r="2.100" fill="#2f62c0" stroke="#1c4590" strokeWidth=".7" />
         </svg>
         {t('title')}
       </h1>

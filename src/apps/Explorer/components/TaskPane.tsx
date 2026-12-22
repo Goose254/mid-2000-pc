@@ -2,12 +2,17 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './chrome.module.scss';
 
+import { openHelp } from '@/apps/HelpCenter/openHelp';
+import { openPath } from '@/apps/openPath';
 import type { MediaPlayerLaunchArgs } from '@/apps/MediaPlayer/main';
 import type { PictureViewerLaunchArgs } from '@/apps/PictureViewer/main';
 import { getAppById } from '@/apps/registry';
+import { WEB_SITES } from '@/common/constants/webSites';
 import { fileKind } from '@/common/fs';
 import { useFolderOptionsStore } from '@/common/stores/folderOptionsStore';
 import { useAppsStore } from '@/common/stores/appsStore';
+import HelpIcon from '@/assets/windows-icons/shell32.dll_14_263-10.png';
+import WindowsUpdateIcon from '@/assets/windows-icons/shell32.dll_14_47-8.png';
 import AddRemoveIcon from '@/assets/windows-icons/appwiz.cpl_14_1503.png';
 import ChangeSettingsIcon from '@/assets/windows-icons/desk.cpl_14_40-6.png';
 import PictureTaskIcon from '@/assets/icons/image-file.svg';
@@ -247,12 +252,25 @@ export const TaskPane: React.FC = () => {
       {list.length > 0 && <Section title={title} isPrimary={location.kind !== 'folder' && location.kind !== 'control'}>
         <TaskList tasks={list} />
       </Section>}
-      <Section title={t('task.otherPlaces')}>
-        <TaskList tasks={otherPlaces} />
-      </Section>
-      <Section title={t('task.details')}>
-        <Details />
-      </Section>
+      {location.kind === 'control' ? (
+        <Section title={t('controlPanel.seeAlso')}>
+          <TaskList
+            tasks={[
+              { label: t('controlPanel.update'), icon: WindowsUpdateIcon, onClick: () => openPath(WEB_SITES.windowsUpdate) },
+              { label: t('controlPanel.help'), icon: HelpIcon, onClick: () => openHelp() },
+            ]}
+          />
+        </Section>
+      ) : (
+        <>
+          <Section title={t('task.otherPlaces')}>
+            <TaskList tasks={otherPlaces} />
+          </Section>
+          <Section title={t('task.details')}>
+            <Details />
+          </Section>
+        </>
+      )}
     </div>
   );
 };

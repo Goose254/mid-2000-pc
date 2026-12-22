@@ -21,5 +21,13 @@
         "navigate": "Start Navigation",
         "recycle": "Empty Recycle Bin",
         "balloon": "System Notification"
-    }
+    },
+    "audio": "Audio",
+    "playback": "Sound playback",
+    "recording": "Sound recording",
+    "midi": "MIDI music playback",
+    "defaultDevice": "Default device:",
+    "volumeButton": "Volume...",
+    "hardware": "Hardware",
+    "deviceKind": "Sound, video and game controllers"
 }

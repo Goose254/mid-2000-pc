@@ -8,6 +8,7 @@ import { Select } from '@/components/atoms/Select/Select';
 import { SheetWindow } from '@/components/organisms/PropertySheet/SheetWindow';
 import { monthWeeks, withDate } from '../calendar';
 import { AnalogClock } from './AnalogClock';
+import { InternetTime } from './InternetTime';
 
 const MONTHS = Array.from({ length: 12 }, (_, month) => month);
 const YEARS = { min: 1980, max: 2099 };
@@ -140,6 +141,17 @@ export const DateTimeMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =>
               <div>{timeZone}</div>
               <p>{t('zoneNote')}</p>
             </div>
+          ),
+        },
+        {
+          label: t('internetTime'),
+          content: (
+            <InternetTime
+              onSync={() => {
+                setDraft(null);
+                setNow(new Date(systemNow()));
+              }}
+            />
           ),
         },
       ]}

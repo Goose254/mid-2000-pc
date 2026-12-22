@@ -30,6 +30,7 @@ import { WindowToolbarMenuButton } from '@/components/atoms/WindowToolbarMenuBut
 import { AddressBar } from '@/components/molecules/AddressBar/AddressBar';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
+import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { FormDialog } from '@/components/organisms/Dialog/FormDialog';
 import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
 import type { DocumentLaunchArgs } from '@/components/organisms/FileDialog/useFileDocument';
@@ -37,6 +38,7 @@ import { HOME_URL, pathOfUrl, readShortcut, urlOfInput, urlOfPath } from '../add
 import { addFavorite, favoriteName } from '../favorites';
 import type { InternetExplorerLaunchArgs } from '../main';
 import { useBrowser } from '../useBrowser';
+import { SECURITY_LEVELS, useWebOptions } from '../webOptions';
 import { useWebStore } from '../webStore';
 import { DownloadDialogs } from './DownloadDialogs';
 import { ErrorPage } from './ErrorPage';
@@ -61,6 +63,8 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
   const { t: tCommon } = useTranslation();
   const [startUrl] = useState(() => initialUrl(args));
   const browser = useBrowser(startUrl);
+  /** Au niveau de sécurité « Haute », rien ne se télécharge. */
+  const isRefused = useWebOptions((state) => SECURITY_LEVELS[state.settings.security] === 'high');
   const { url, content, isLoading, back, forward, download, navigate, travel } = browser;
   const { homePage, typed } = useWebStore();
   const [panel, setPanel] = useState<'favorites' | 'history' | null>(null);
@@ -283,7 +287,10 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
         </div>
       )}
 
-      {download && <DownloadDialogs windowId={windowId} file={download} host="www.telecharge.pc" onClose={browser.closeDownload} />}
+      {download && isRefused && (
+        <MessageBox windowId={windowId} title={t('securityAlert')} icon="warning" message={t('downloadRefused')} confirmLabel={tCommon('dialog.ok')} onConfirm={browser.closeDownload} />
+      )}
+      {download && !isRefused && <DownloadDialogs windowId={windowId} file={download} host="www.telecharge.pc" onClose={browser.closeDownload} />}
       {dialog === 'open' && (
         <FileDialog
           windowId={windowId}

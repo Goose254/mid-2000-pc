@@ -26,6 +26,7 @@ interface WebState extends BrowserData {
   addVisit: (url: string, title: string) => void;
   addTyped: (address: string) => void;
   setHomePage: (url: string) => void;
+  clearTyped: () => void;
   clearHistory: () => void;
 }
 
@@ -46,6 +47,7 @@ export const useWebStore = create<WebState>((set, get) => {
     addTyped: (address) =>
       change({ typed: [address, ...get().typed.filter((typed) => typed !== address)].slice(0, MAX_TYPED) }),
     setHomePage: (homePage) => change({ homePage }),
+    clearTyped: () => change({ typed: [] }),
     clearHistory: () => change({ visits: [], typed: [] }),
   };
 });

@@ -21,5 +21,13 @@
         "navigate": "Démarrer la navigation",
         "recycle": "Vider la Corbeille",
         "balloon": "Notification système"
-    }
+    },
+    "audio": "Audio",
+    "playback": "Lecture audio",
+    "recording": "Enregistrement audio",
+    "midi": "Lecture de musique MIDI",
+    "defaultDevice": "Périphérique par défaut :",
+    "volumeButton": "Volume...",
+    "hardware": "Matériel",
+    "deviceKind": "Contrôleurs audio, vidéo et jeu"
 }
