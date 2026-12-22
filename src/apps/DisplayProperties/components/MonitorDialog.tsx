@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import styles from './display.module.scss';
 
 import { SheetDialog } from '@/components/organisms/PropertySheet/SheetDialog';
-import MonitorIcon from '@/assets/windows-icons/desk.cpl_14_40-6.png';
-import AdapterIcon from '@/assets/icons/device-display.svg';
+import MonitorIcon from '@/assets/icons/display.svg';
+import AdapterIcon from '@/assets/icons/device-display.png';
 
 const ADAPTER = [
   ['chip', 'GeForce 7800 GTX'],

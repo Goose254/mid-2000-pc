@@ -36,6 +36,9 @@ $menu-box-shadow: 2px 2px 1px rgba(0, 0, 0, 0.4);
 }
 
 .startMenu {
+  // La colonne des icônes, large de 34 px, fait déjà l'écart.
+  --menu-icon-gap: 0;
+
   display: $menu-display;
   grid-template-columns: $grid-template-start-menu;
   position: $menu-position;

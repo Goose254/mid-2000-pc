@@ -7,7 +7,7 @@
  * `deserializeFs` sont pures et directement testables.
  */
 import { createInitialRoot } from './initialTree';
-import { addSampleFavorites, addSampleMusic, addSamplePictures, restoreSystemFiles } from './systemFiles';
+import { addSampleFavorites, addSampleMusic, addSamplePictures, removeFormerSamples, restoreSystemFiles } from './systemFiles';
 import { FsFolderNode, FsNode, PersistedFs, TrashItem } from './types';
 
 /** Clé de stockage versionnée (convention kebab-case du projet). */
@@ -68,7 +68,7 @@ export const deserializeFs = (raw: string): PersistedFs | null => {
 };
 
 /** Version du contenu fourni ; à augmenter quand de nouveaux exemples s'ajoutent. */
-const CONTENT_VERSION = 4;
+const CONTENT_VERSION = 5;
 
 /** Construit un état de FS neuf (arborescence initiale + corbeille vide). */
 export const createInitialFs = (): PersistedFs => {
@@ -85,7 +85,9 @@ export const createInitialFs = (): PersistedFs => {
 export const upgradeFs = (fs: PersistedFs): PersistedFs => {
   const now = Date.now();
   restoreSystemFiles(fs.root, now);
-  if ((fs.version ?? 1) < 2) addSamplePictures(fs.root, now);
+  // Les images d'origine remplacent les dessins ; qui les avait supprimés ne les revoit pas.
+  const hadSamples = (fs.version ?? 1) < 5 && removeFormerSamples(fs.root);
+  if (hadSamples || (fs.version ?? 1) < 2) addSamplePictures(fs.root, now);
   if ((fs.version ?? 1) < 3) addSampleMusic(fs.root, now);
   if ((fs.version ?? 1) < 4) addSampleFavorites(fs.root, now);
   return { ...fs, version: CONTENT_VERSION };

@@ -1,4 +1,4 @@
-// « Arrêter l'ordinateur » : 314 × 200, au tiers de la hauteur de l'écran.
+// « Arrêter l'ordinateur » : 315 × 200, au tiers de la hauteur de l'écran.
 .overlay {
   position: fixed;
   z-index: 100000;
@@ -13,12 +13,12 @@
 .box {
   position: absolute;
   top: calc((100vh - 200px) / 3);
-  left: calc((100vw - 314px) / 2);
+  left: calc((100vw - 315px) / 2);
   box-sizing: border-box;
-  width: 314px;
+  width: 315px;
   height: 200px;
   border: 1px solid #000;
-  background: #003399;
+  background: #003399 url('../../../assets/pictures/shutdown-background.png') no-repeat;
   color: #fff;
 }
 
@@ -33,11 +33,11 @@
   // Le drapeau du logo, sans son texte.
   i {
     position: absolute;
-    top: 5px;
-    right: 6px;
-    width: 37px;
-    height: 33px;
-    background: url('../../../assets/xp-logon-logo.png') -31px 0 / 79px auto no-repeat;
+    top: 1px;
+    right: 3px;
+    width: 48px;
+    height: 40px;
+    background: url('../../../assets/pictures/shutdown-flag.png');
   }
 }
 
@@ -47,10 +47,6 @@
   box-sizing: border-box;
   height: 113px;
   padding: 37px 0 0 1px;
-  background:
-    linear-gradient(90deg, #3c64b6, #d8e6fa 45%, #d5e4f8 52%, #6285c4) top / 100% 2px no-repeat,
-    linear-gradient(#1444a6, #1444a6) bottom / 100% 1px no-repeat,
-    linear-gradient(90deg, #5a7dde, #99b8f6 58%, #6e8fe6);
 }
 
 .action {
@@ -74,20 +70,21 @@
     flex-basis: 115px;
   }
 
-  img {
-    width: 33px;
-    height: 33px;
+  i {
     display: block;
-    margin: 0 0 7px round(down, 50% - 16.5px, 1px);
+    width: 32px;
+    height: 32px;
+    margin: 0 0 8px round(down, 50% - 16px, 1px);
+    background: 0 0 no-repeat;
   }
 
-  &:hover img,
-  &:focus-visible img {
-    filter: brightness(1.18);
+  &:hover i,
+  &:focus-visible i {
+    background-position: 0 -64px;
   }
 
-  &:active img {
-    filter: brightness(0.8);
+  &:active i {
+    background-position: 0 -32px;
   }
 
   &:disabled {

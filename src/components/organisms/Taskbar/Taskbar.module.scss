@@ -95,7 +95,8 @@ $taskbar-bg: var(--chrome-taskbar-gradient, url(../../../assets/taskbar-gradient
   gap: 2px;
   height: $taskbar-height;
   margin-left: 4px;
-  padding-right: 6px;
+  // À hauteur des boutons de fenêtre, un pixel sous le milieu de la barre.
+  padding: 2px 6px 0 0;
   border-right: 1px solid rgba(0, 0, 0, 0.25);
   box-shadow: 1px 0 rgba(255, 255, 255, 0.25);
 
@@ -169,7 +170,8 @@ $taskbar-bg: var(--chrome-taskbar-gradient, url(../../../assets/taskbar-gradient
 
 // Styles pour la zone des outils de la Taskbar
 $taskbar-tools-height: $taskbar-height;
-$taskbar-tools-padding: 6px 14px;
+// Marges de TrayNotify dans le thème : 10 px après le trait, 7 au bord de l'écran.
+$taskbar-tools-padding: 6px 7px 6px 10px;
 $taskbar-tools-color: var(--tray-color, var(--taskbar-color, white));
 $taskbar-tools-font-family: var(--font-ui);
 $taskbar-tools-font-size: 11px;

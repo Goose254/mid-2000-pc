@@ -451,22 +451,9 @@
     margin: 0;
     height: 50px;
     background: linear-gradient(#fff 25px, #000 25px);
-    font: bold 28px/28px Verdana, 'DejaVu Sans', sans-serif;
-    letter-spacing: -2px;
 
-    strong {
+    img {
       display: block;
-      height: 23px;
-      line-height: 26px;
-    }
-
-    em {
-      display: block;
-      padding-left: 26px;
-      color: #1b8cff;
-      font-size: 24px;
-      font-style: normal;
-      line-height: 25px;
     }
   }
 
@@ -516,16 +503,17 @@
   display: flex;
   min-height: calc(100% - 73px);
 
+  // Enveloppe, stylo et lunettes, à droite de la colonne.
   > div {
     flex: 1;
     min-width: 0;
     padding-right: 9px;
+    background: url('../../../assets/pictures/oe-background.jpg') right top no-repeat;
   }
 
   section {
     min-height: 74px;
     padding-bottom: 14px;
-    background: right -9px top / 115px auto no-repeat;
 
     // Le titre sur gris, prolongé par un filet.
     h2 {
@@ -664,8 +652,8 @@
     padding-top: 2px;
 
     img {
-      width: 22px;
-      height: 22px;
+      width: 26px;
+      height: 20px;
     }
   }
 }

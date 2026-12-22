@@ -7,6 +7,8 @@ test('les fenêtres tiennent sur un téléphone', async ({ xp, page }) => {
     ['desk.cpl', 'Propriétés de Affichage'],
     ['control', 'Panneau de configuration'],
     ['notepad', 'Bloc-notes'],
+    ['appwiz.cpl', 'Ajouter ou supprimer des programmes'],
+    ['wscui.cpl', 'Centre de sécurité'],
   ]) {
     await xp.run(command);
     const box = (await xp.window(title).boundingBox())!;

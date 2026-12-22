@@ -24,29 +24,28 @@ import { FormDialog } from '@/components/organisms/Dialog/FormDialog';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { TrayIcon } from '@/components/organisms/Taskbar/TrayIcon';
 import AddressesIcon from '@/assets/icons/mail-addresses.svg';
-import AttachmentIcon from '@/assets/icons/mail-attachment.svg';
-import ContactIcon from '@/assets/icons/contact.svg';
+import AttachmentIcon from '@/assets/icons/mail-attachment.png';
+import ContactIcon from '@/assets/icons/contact.png';
 import DeleteIcon from '@/assets/icons/mail-delete.svg';
-import DraftsIcon from '@/assets/icons/mail-drafts.svg';
+import DraftsIcon from '@/assets/icons/mail-drafts.png';
 import FindIcon from '@/assets/icons/mail-find.svg';
-import FlagIcon from '@/assets/icons/mail-flag.svg';
+import FlagIcon from '@/assets/icons/mail-flag.png';
 import ForwardIcon from '@/assets/icons/mail-forward.svg';
-import InboxIcon from '@/assets/icons/mail-inbox.svg';
-import LocalIcon from '@/assets/icons/mail-local.svg';
+import InboxIcon from '@/assets/icons/mail-inbox.png';
+import LocalIcon from '@/assets/icons/mail-local.png';
 import NewIcon from '@/assets/icons/mail-new.svg';
-import AddressBookIcon from '@/assets/program-icons/wab.exe_14_IDI_ICON_ABOOK-7.png';
-import LettersArt from '@/assets/icons/oe-letters.svg';
-import PenArt from '@/assets/icons/oe-pen.svg';
-import OnlineIcon from '@/assets/icons/tray-network.svg';
-import OutboxIcon from '@/assets/icons/mail-outbox.svg';
-import OutlookIcon from '@/assets/program-icons/msoeres.dll_14_52-6.png';
-import OutlookSmallIcon from '@/assets/program-icons/msoeres.dll_14_52-8.png';
-import ReadIcon from '@/assets/icons/mail-read.svg';
+import AddressBookIcon from '@/assets/icons/address-book.svg';
+import ExpressLogo from '@/assets/pictures/oe-logo-express.gif';
+import OutlookLogo from '@/assets/pictures/oe-logo-outlook.gif';
+import OnlineIcon from '@/assets/icons/tray-network.png';
+import OutboxIcon from '@/assets/icons/mail-outbox.png';
+import OutlookIcon from '@/assets/icons/outlook-express.svg';
+import ReadIcon from '@/assets/icons/mail-read.png';
 import ReplyAllIcon from '@/assets/icons/mail-reply-all.svg';
 import ReplyIcon from '@/assets/icons/mail-reply.svg';
 import SendReceiveIcon from '@/assets/icons/mail-sendreceive.svg';
-import SentIcon from '@/assets/icons/mail-sent.svg';
-import UnreadIcon from '@/assets/icons/mail-unread.svg';
+import SentIcon from '@/assets/icons/mail-sent.png';
+import UnreadIcon from '@/assets/icons/mail-unread.png';
 import { answer, ReplyKind } from '../actions';
 import {
   deleteMessages, FOLDERS, formatMailDate, MailFolder, Message, seedMailbox, sendAndReceive, updateMessages, useMailStore,
@@ -94,7 +93,7 @@ export const MailMainWindow: React.FC<{ windowId: string; pid: string }> = ({ wi
         setWork(null);
         setStatus(received > 0 ? t('status.received', { count: received }) : t('status.none'));
         if (received === 0) return;
-        playSound('balloon');
+        playSound('mail');
         useTaskbarStore.getState().addToolIcon(
           pid,
           <TrayIcon id="mail" icon={UnreadIcon} title={t('status.received', { count: received })} onOpen={() => useWindowsStore.getState().restoreWindow(windowId)} />
@@ -301,7 +300,7 @@ export const MailMainWindow: React.FC<{ windowId: string; pid: string }> = ({ wi
         <ToolButton icon={FindIcon} label={t('tool.find')} hasArrow onClick={() => setDialog('find')} />
       </WindowToolbar>
       <div className={styles.folderBar}>
-        <img src={folder === 'home' ? OutlookSmallIcon : FOLDER_ICONS[folder]} alt="" />
+        <img src={folder === 'home' ? OutlookIcon : FOLDER_ICONS[folder]} alt="" />
         {folder === 'home' ? 'Outlook Express' : t(`folder.${folder}`)}
         {query && <small>{t('filtered', { query })}</small>}
       </div>
@@ -315,7 +314,7 @@ export const MailMainWindow: React.FC<{ windowId: string; pid: string }> = ({ wi
           <ul className={styles.folders} role="tree">
             <li role="treeitem" aria-selected={folder === 'home'}>
               <button type="button" onClick={() => openFolder('home')}>
-                <img src={OutlookSmallIcon} alt="" />
+                <img src={OutlookIcon} alt="" />
                 <span>Outlook Express</span>
               </button>
               <ul role="group">
@@ -362,16 +361,16 @@ export const MailMainWindow: React.FC<{ windowId: string; pid: string }> = ({ wi
 
         {folder === 'home' ? (
           <div className={styles.home}>
-            <h1>
-              <strong>Outlook</strong>
-              <em>Express</em>
+            <h1 aria-label="Outlook Express">
+              <img src={OutlookLogo} alt="" />
+              <img src={ExpressLogo} alt="" />
             </h1>
             <div className={styles.homeBar}>
               <button type="button" onClick={() => setDialog('find')}>{t('home.find')}</button>
             </div>
             <div className={styles.homeBody}>
               <div>
-                <section style={{ backgroundImage: `url("${LettersArt}")` }}>
+                <section>
                   <h2>{t('home.mail')}</h2>
                   <p>
                     <img src={UnreadIcon} alt="" />
@@ -386,7 +385,7 @@ export const MailMainWindow: React.FC<{ windowId: string; pid: string }> = ({ wi
                   <button type="button" onClick={create}>{t('home.create')}</button>
                   <button type="button" onClick={() => openFolder('inbox')}>{t('home.read')}</button>
                 </section>
-                <section style={{ backgroundImage: `url("${PenArt}")` }}>
+                <section>
                   <h2>{t('contacts')}</h2>
                   <p>
                     <img src={AddressBookIcon} alt="" />
@@ -474,7 +473,7 @@ export const MailMainWindow: React.FC<{ windowId: string; pid: string }> = ({ wi
           {t(isOnline() ? 'status.online' : 'status.offline')}
         </StatusBarItem>
         <StatusBarItem className={styles.news}>
-          <img src={OutlookSmallIcon} alt="" />
+          <img src={OutlookIcon} alt="" />
           {work || status || t('status.none')}
         </StatusBarItem>
       </WindowStatusBar>

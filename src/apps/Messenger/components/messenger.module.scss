@@ -18,8 +18,8 @@
   font: 16px var(--font-heading);
 
   img {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
   }
 }
 
@@ -203,10 +203,6 @@
 
 // --- Conversation -----------------------------------------------------------------
 
-.withStatus {
-  padding-bottom: 22px;
-}
-
 .talk {
   display: flex;
   flex: 1;
@@ -288,8 +284,6 @@
 }
 
 .tools {
-  position: relative;
-
   > button {
     display: flex;
     align-items: center;
@@ -309,9 +303,6 @@
 }
 
 .picker {
-  position: absolute;
-  bottom: 100%;
-  left: 0;
   display: grid;
   grid-template-columns: repeat(5, 25px);
   padding: 3px;

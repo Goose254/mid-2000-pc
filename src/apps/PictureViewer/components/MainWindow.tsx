@@ -14,7 +14,7 @@ import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
 import type { DocumentLaunchArgs } from '@/components/organisms/FileDialog/useFileDocument';
 import type { PictureViewerLaunchArgs } from '../main';
-import { ViewerIcon, ViewerIconName } from './ViewerIcon';
+import { SlideshowIcon, SlideshowIconName, ViewerIcon, ViewerIconName } from './ViewerIcon';
 
 const SLIDE_DELAY = 5000;
 const ZOOM_STEP = 1.25;
@@ -233,7 +233,7 @@ const Slideshow: React.FC<SlideshowProps> = ({ source, canStep, onStep, onClose 
     return () => window.removeEventListener('keydown', handleKeyDown, true);
   }, []);
 
-  const button = (name: ViewerIconName, onClick: () => void) => (
+  const button = (name: SlideshowIconName, onClick: () => void) => (
     <button
       type="button"
       title={t(name)}
@@ -243,7 +243,7 @@ const Slideshow: React.FC<SlideshowProps> = ({ source, canStep, onStep, onClose 
         onClick();
       }}
     >
-      <ViewerIcon name={name} />
+      <SlideshowIcon name={name} />
     </button>
   );
 

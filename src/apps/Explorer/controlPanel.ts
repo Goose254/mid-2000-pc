@@ -6,10 +6,10 @@ import type { AddRemoveLaunchArgs } from '@/apps/AddRemovePrograms/main';
 import type { DisplayLaunchArgs } from '@/apps/DisplayProperties/main';
 
 import AddRemoveIcon from '@/assets/icons/category-add-remove.svg';
-import DisplayIcon from '@/assets/windows-icons/desk.cpl_14_40-6.png';
-import SystemIcon from '@/assets/windows-icons/mycomputer-48.png';
-import UsersIcon from '@/assets/windows-icons/nusrmgr.cpl_14_200-6.png';
-import InternetIcon from '@/assets/program-icons/IEXPLORE.EXE_14_32528-6.png';
+import DisplayIcon from '@/assets/icons/display.svg';
+import SystemIcon from '@/assets/icons/my-computer.svg';
+import UsersIcon from '@/assets/icons/user-accounts.svg';
+import InternetIcon from '@/assets/icons/internet-explorer.svg';
 import AccessibilityIcon from '@/assets/icons/category-accessibility.svg';
 import AppearanceIcon from '@/assets/icons/category-appearance.svg';
 import HardwareIcon from '@/assets/icons/category-printers.svg';
@@ -21,6 +21,7 @@ import ClockIcon from '@/assets/icons/clock.svg';
 import FolderOptionsIcon from '@/assets/icons/folder-options.svg';
 import PrinterIcon from '@/assets/icons/printer.svg';
 import RegionIcon from '@/assets/icons/region.svg';
+import FirewallIcon from '@/assets/icons/firewall.svg';
 import SecurityIcon from '@/assets/icons/security.svg';
 import SoundIcon from '@/assets/program-icons/WMM2RES.dll_14_411.png';
 import TaskbarIcon from '@/assets/icons/taskbar.svg';
@@ -30,7 +31,7 @@ import KeyboardIcon from '@/assets/icons/keyboard.svg';
 import MouseIcon from '@/assets/icons/mouse.svg';
 import PowerIcon from '@/assets/icons/power.svg';
 import ShieldIcon from '@/assets/icons/shield-green.svg';
-import SpeechIcon from '@/assets/program-icons/sapi.cpl_14_138-6.png';
+import SpeechIcon from '@/assets/icons/speech.svg';
 import { SYSTEM_ICONS } from './systemFolders';
 import type { ExplorerLaunchArgs, SystemPlace } from './locations';
 
@@ -66,7 +67,7 @@ export const APPLETS: Applet[] = [
   { id: 'access', icon: AccessibilityIcon, action: launch('access.cpl') },
   { id: 'power', icon: PowerIcon, action: launch('powercfg.cpl') },
   { id: 'security', icon: SecurityIcon, action: launch('wscui.cpl') },
-  { id: 'firewall', icon: SecurityIcon, action: launch('firewall.cpl') },
+  { id: 'firewall', icon: FirewallIcon, action: launch('firewall.cpl') },
   { id: 'updates', icon: ShieldIcon, action: launch('wuaucpl.cpl') },
   { id: 'network', icon: SYSTEM_ICONS.network, action: openPlace('network') },
   { id: 'fonts', icon: FontsIcon, action: openPlace('fonts') },

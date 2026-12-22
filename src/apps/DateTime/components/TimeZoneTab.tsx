@@ -4,7 +4,7 @@ import styles from './dateTime.module.scss';
 
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { Select } from '@/components/atoms/Select/Select';
-import WorldMap from '@/assets/pictures/world-map.svg';
+import WorldMap from '@/assets/pictures/world-map.png';
 import { TIME_ZONES, zonePrefix } from '../timeZones';
 
 /** « Fuseau horaire » : la liste, et la carte du monde. */

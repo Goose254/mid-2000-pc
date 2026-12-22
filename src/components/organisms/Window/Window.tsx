@@ -1,12 +1,14 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, useCallback, useMemo } from 'react';
 import { TitleBar } from '../../molecules/TitleBar/TitleBar';
+import { CaptionFlight } from './CaptionFlight';
+import { CAPTION_FLIGHT_MS, flightOf } from './captionPath';
 import styles from './Window.module.scss';
 import { useEffectsStore } from '@/common/stores/effectsStore';
 import { useTaskbarSettingsStore } from '@/common/stores/taskbarSettingsStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { WindowInfo } from '@/common/types/window';
 import { ResizePole, resizeGeometry } from '@/common/utils/windowGeometry';
-import { getWindowRect, getWindowZIndex, getWorkArea } from '@/common/utils/workArea';
+import { getWindowRect, getWindowZIndex } from '@/common/utils/workArea';
 
 export interface TitleBarButtonOptions {
   visible: boolean;
@@ -21,13 +23,6 @@ interface WindowProps {
 
 /** Redimensionnement en cours : le bord ou le coin tiré, ou `none`. */
 type ResizeState = ResizePole | 'none';
-
-/**
- * Délai après lequel une animation est considérée comme finie même sans
- * `transitionend` (géométrie identique avant et après, onglet masqué...).
- * Volontairement plus long que la plus longue transition de la feuille SCSS.
- */
-const ANIMATION_TIMEOUT_MS = 400;
 
 /**
  * Complète un bouton de barre de titre par son action par défaut.
@@ -64,7 +59,6 @@ export const Window: React.FC<WindowProps> = ({
     isMaximized,
     isMinimized,
     animationState,
-    taskbarButtonRect,
     preMaximizePosition,
     preMaximizeSize,
   } = useWindowsStore((state) => state.windows.find((w) => id === w.id) || {} as WindowInfo)
@@ -92,6 +86,9 @@ export const Window: React.FC<WindowProps> = ({
   const windowRef = useRef<HTMLDivElement>(null);
   /** Dernier élément de la fenêtre à avoir eu le focus. */
   const lastFocused = useRef<HTMLElement | null>(null);
+
+  /** Réduite, ou en chemin : seule sa barre de titre se voit. */
+  const isHidden = isMinimized || animationState === 'minimizing' || animationState === 'restoring';
 
   const setWindowActive = () => {
     useWindowsStore.getState().bringToFront(id);
@@ -206,12 +203,12 @@ export const Window: React.FC<WindowProps> = ({
   useEffect(() => {
     const element = windowRef.current;
     const focused = document.activeElement;
-    if (!isActive || isMinimized || !element) return;
+    if (!isActive || isHidden || !element) return;
     if (element.contains(focused) || focused?.closest('[data-popup]')) return;
 
     const target = lastFocused.current && element.contains(lastFocused.current) ? lastFocused.current : element;
     target.focus({ preventScroll: true });
-  }, [isActive, isMinimized]);
+  }, [isActive, isHidden]);
 
   // Gestion du clic en dehors de la fenêtre pour la rendre inactive
   useEffect(() => {
@@ -235,161 +232,53 @@ export const Window: React.FC<WindowProps> = ({
     };
   }, [id]);
 
-  // Update taskbar button position for animations
-  useEffect(() => {
-    // Find the taskbar button by looking for elements with both data-window-id and data-taskbar-button
-    const taskbarButton = document.querySelector(`[data-window-id="${id}"][data-taskbar-button="true"]`);
+  // Une fenêtre agrandie occupe tout l'écran au-dessus de la barre des tâches.
+  const rect = getWindowRect({ isMaximized, position, size });
+  const isMoving = Boolean(animationState && animationState !== 'none');
+  const isAnimated = useEffectsStore((state) => !state.settings.off.includes('animations'));
+  const flight =
+    isMoving && isAnimated
+      ? flightOf(
+          id,
+          animationState,
+          rect,
+          getWindowRect({ isMaximized: !isMaximized, position: preMaximizePosition ?? position, size: preMaximizeSize ?? size })
+        )
+      : null;
+  const flightTime = flight ? CAPTION_FLIGHT_MS : 0;
 
-    if (taskbarButton) {
-      const rect = taskbarButton.getBoundingClientRect();
-      useWindowsStore.getState().updateWindow(id, { taskbarButtonRect: rect });
-    }
-  }, [id, isMinimized, animationState]); // Re-run when animation state changes
-
-  // State to track if we need to start restore from taskbar position
-  const [startRestoreFromTaskbar, setStartRestoreFromTaskbar] = useState(false);
-
-  // Restauration : la fenêtre part du bouton de la barre des tâches. L'effet
-  // est synchrone (avant l'affichage), sans quoi elle apparaîtrait d'abord un
-  // instant à sa place finale. Deux images sont nécessaires pour que le
-  // navigateur ait dessiné le point de départ avant l'arrivée.
+  // La fenêtre change d'un coup, une fois sa barre de titre arrivée.
   useLayoutEffect(() => {
-    if (animationState !== 'restoring' || !taskbarButtonRect) return;
+    const store = useWindowsStore.getState();
+    const complete = {
+      minimizing: store.completeMinimizeAnimation,
+      restoring: store.completeRestoreAnimation,
+      maximizing: store.completeMaximizeAnimation,
+      unmaximizing: store.completeUnmaximizeAnimation,
+      none: undefined,
+    }[animationState ?? 'none'];
+    if (!complete) return;
 
-    setStartRestoreFromTaskbar(true);
-    let frame = requestAnimationFrame(() => {
-      frame = requestAnimationFrame(() => setStartRestoreFromTaskbar(false));
-    });
-    return () => {
-      cancelAnimationFrame(frame);
-      setStartRestoreFromTaskbar(false);
-    };
-  }, [animationState, taskbarButtonRect]);
-
-  // Handle transitionend events to complete animations
-  useEffect(() => {
-    const windowElement = windowRef.current;
-    if (!windowElement || !animationState || animationState === 'none') return;
-
-    let completed = false;
-
-    const complete = () => {
-      // `transitionend` est émis pour chaque propriété CSS : une seule suffit.
-      if (completed) return;
-      completed = true;
-
-      const store = useWindowsStore.getState();
-      switch (animationState) {
-        case 'minimizing':
-          store.completeMinimizeAnimation(id);
-          break;
-        case 'restoring':
-          store.completeRestoreAnimation(id);
-          break;
-        case 'maximizing':
-          store.completeMaximizeAnimation(id);
-          break;
-        case 'unmaximizing':
-          store.completeUnmaximizeAnimation(id);
-          break;
-      }
-    };
-
-    const handleTransitionEnd = (e: TransitionEvent) => {
-      // Seules comptent les transitions de la fenêtre, pas celles de son contenu.
-      if (e.target !== windowElement) return;
-      if (['opacity', 'width', 'height', 'top', 'left'].includes(e.propertyName)) complete();
-    };
-
-    windowElement.addEventListener('transitionend', handleTransitionEnd);
-    const timeout = setTimeout(complete, ANIMATION_TIMEOUT_MS);
-
-    return () => {
-      windowElement.removeEventListener('transitionend', handleTransitionEnd);
-      clearTimeout(timeout);
-    };
+    if (flightTime === 0) {
+      complete(id);
+      return;
+    }
+    const timeout = setTimeout(() => complete(id), flightTime);
+    return () => clearTimeout(timeout);
+    // La durée est celle du départ : un changement de réglage attend la prochaine animation.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, animationState]);
-
-  // Calculate position and size for animations
-  const getAnimatedPositionAndSize = () => {
-    // Une fenêtre agrandie occupe tout l'écran au-dessus de la barre des tâches.
-    const rect = getWindowRect({ isMaximized, position, size });
-    let animatedPosition = { x: rect.x, y: rect.y };
-    let animatedSize = { width: rect.width, height: rect.height };
-    let animatedOpacity = 1;
-
-    if (animationState === 'minimizing' && taskbarButtonRect) {
-      // Animate to taskbar button position
-      animatedPosition = {
-        x: taskbarButtonRect.left,
-        y: taskbarButtonRect.top,
-      };
-      animatedSize = {
-        width: taskbarButtonRect.width,
-        height: taskbarButtonRect.height,
-      };
-      animatedOpacity = 0;
-    } else if (animationState === 'restoring') {
-      // If we need to start from taskbar, use taskbar position
-      if (startRestoreFromTaskbar && taskbarButtonRect) {
-        animatedPosition = {
-          x: taskbarButtonRect.left,
-          y: taskbarButtonRect.top,
-        };
-        animatedSize = {
-          width: taskbarButtonRect.width,
-          height: taskbarButtonRect.height,
-        };
-        animatedOpacity = 0;
-      } else {
-        // Otherwise animate to normal position
-        animatedOpacity = 1;
-      }
-    } else if (animationState === 'maximizing') {
-      // Will animate to maximized state
-      animatedPosition = { x: 0, y: 0 };
-      animatedSize = getWorkArea();
-    } else if (animationState === 'unmaximizing' && preMaximizePosition && preMaximizeSize) {
-      // Will animate to previous position and size
-      animatedPosition = preMaximizePosition;
-      animatedSize = preMaximizeSize;
-    }
-
-    return { animatedPosition, animatedSize, animatedOpacity };
-  };
-
-  // Get animation class based on state
-  const getAnimationClass = () => {
-    if (!animationState || animationState === 'none') return '';
-
-    switch (animationState) {
-      case 'minimizing':
-        return styles['animating-minimize'];
-      case 'restoring':
-        return styles['animating-restore'];
-      case 'maximizing':
-        return styles['animating-maximize'];
-      case 'unmaximizing':
-        return styles['animating-unmaximize'];
-      default:
-        return '';
-    }
-  };
-
-  // Calculate animated position and size
-  const { animatedPosition, animatedSize, animatedOpacity } = getAnimatedPositionAndSize();
 
   // Style inline pour positionner la fenêtre
   const style = {
-    top: `${animatedPosition.y}px`,
-    left: `${animatedPosition.x}px`,
-    width: `${animatedSize.width}px`,
-    height: `${animatedSize.height}px`,
+    top: `${rect.y}px`,
+    left: `${rect.x}px`,
+    width: `${rect.width}px`,
+    height: `${rect.height}px`,
     zIndex: getWindowZIndex({ zIndex, alwaysOnTop }),
-    opacity: animatedOpacity,
     // Réduite, la fenêtre reste montée mais masquée : son contenu (texte non
     // enregistré, partie en cours, dossier affiché) est retrouvé tel quel.
-    display: (isMinimized && animationState !== 'restoring' && animationState !== 'minimizing') ? 'none' : 'flex',
+    display: isHidden ? 'none' : 'flex',
   };
 
   // Affiche-t-on les poignées de redimensionnement ?
@@ -405,8 +294,6 @@ export const Window: React.FC<WindowProps> = ({
         ${fixedSize ? styles.fixed : ''}
         ${isFrameless ? styles.frameless : ''}
         ${!isActive ? styles.inactive + " inactive" : ''}
-        ${getAnimationClass()}
-        ${(isDragging || isResizing !== 'none' || startRestoreFromTaskbar) ? styles['no-transition'] : ''}
       `}
       style={style}
       tabIndex={-1}
@@ -426,6 +313,8 @@ export const Window: React.FC<WindowProps> = ({
           <div className={`${styles["window-corner-resize"]} ${styles.ne}`} onPointerDown={(e) => handleResizing(e, 'ne')} />
         </>
       )}
+
+      {flight && <CaptionFlight key={animationState} title={title} icon={hideTitleIcon ? undefined : icon} {...flight} />}
 
       {outline && <div className={styles.outline} style={{ left: outline.x, top: outline.y, width: size.width, height: size.height }} />}
 

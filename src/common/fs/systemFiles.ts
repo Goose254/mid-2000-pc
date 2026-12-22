@@ -59,18 +59,44 @@ const SYSTEM32 = {
 
 const DRIVER_FILES = { hosts: 734, services: 7116 };
 
-/** Sons de `C:\WINDOWS\Media` et leur nom dans `playSound`. */
-const SYSTEM_SOUNDS = {
-  'Arrêt critique de Windows XP.wav': 'error',
-  'Corbeille de Windows XP.wav': 'recycle',
-  'Démarrage de Windows XP.wav': 'startup',
-  'ding.wav': 'ding',
-  'Exclamation de Windows XP.wav': 'exclamation',
-  'Fermeture de session Windows XP.wav': 'logoff',
-  'Info-bulle de Windows XP.wav': 'balloon',
-  'Navigation dans Windows.wav': 'navigate',
+/** Sons de `C:\WINDOWS\Media` : leur nom dans `playSound`, et leur taille. */
+const SYSTEM_SOUNDS: Record<string, [sound: string, size: number]> = {
+  'chimes.wav': ['chimes', 55776],
+  'chord.wav': ['chord', 97016],
+  'ding.wav': ['ding-classic', 80856],
+  'notify.wav': ['notify-classic', 119384],
+  'recycle.wav': ['recycle-classic', 25434],
+  'ringin.wav': ['ring-in-classic', 10026],
+  'ringout.wav': ['ring-out-classic', 5212],
+  'tada.wav': ['tada', 171100],
+  'Windows XP Alarme batterie.wav': ['criticalBattery', 36910],
+  'Windows XP Appel entrant.wav': ['ring-in', 38930],
+  'Windows XP Appel sortant.wav': ['ring-out', 22070],
+  'Windows XP Arrêt critique.wav': ['error', 39382],
+  'Windows XP Arrêt du système.wav': ['shutdown', 282608],
+  'Windows XP Avertir.wav': ['mail', 48988],
+  'Windows XP Barre d\'informations.wav': ['information-bar', 20336],
+  'Windows XP Batterie déchargée.wav': ['lowBattery', 53864],
+  'Windows XP Commande de menu.wav': ['menu-command', 1404],
+  'Windows XP Corbeille.wav': ['recycle', 22816],
+  'Windows XP Démarrage.wav': ['startup', 424644],
+  'Windows XP Ding.wav': ['ding', 17132],
+  'Windows XP Échec d\'un matériel.wav': ['deviceFail', 36614],
+  'Windows XP Erreur.wav': ['asterisk', 44136],
+  'Windows XP Exclamation.wav': ['exclamation', 42576],
+  'Windows XP Fenêtre publicitaire intempestive bloquée.wav': ['pop-up-blocked', 29444],
+  'Windows XP Fermeture de session.wav': ['logoff', 179704],
+  'Windows XP Impression terminée.wav': ['print-complete', 43762],
+  'Windows XP Infobulle.wav': ['balloon', 6400],
+  'Windows XP Insertion d\'un matériel.wav': ['deviceConnect', 36636],
+  'Windows XP Menu Démarrer.wav': ['navigate', 2202],
+  'Windows XP Ouverture de session.wav': ['logon', 190208],
+  'Windows XP Réduire.wav': ['minimize', 22580],
+  'Windows XP Restaurer.wav': ['restore', 19458],
+  'Windows XP Son par défaut.wav': ['default', 24530],
+  'Windows XP Suppression d\'un matériel.wav': ['deviceDisconnect', 36538],
 };
-const MEDIA_FILES = Object.fromEntries(Object.keys(SYSTEM_SOUNDS).map((name, index) => [name, 25600 + index * 21170]));
+const MEDIA_FILES = Object.fromEntries(Object.entries(SYSTEM_SOUNDS).map(([name, [, size]]) => [name, size]));
 
 const HOSTS = [
   '# Copyright (c) 1993-1999 Microsoft Corp.',
@@ -121,7 +147,7 @@ const SYSTEM_TREE: FolderSpec = {
 
 const CONTENTS: Record<string, string> = {
   hosts: HOSTS,
-  ...Object.fromEntries(Object.entries(SYSTEM_SOUNDS).map(([name, sound]) => [name, `builtin:${sound}`])),
+  ...Object.fromEntries(Object.entries(SYSTEM_SOUNDS).map(([name, [sound]]) => [name, `builtin:${sound}`])),
 };
 
 const systemFile = (name: string, size: number, now: number): FsNode => {
@@ -150,7 +176,7 @@ export const restoreSystemFiles = (root: FsFolderNode, now: number): void => {
 };
 
 /** Images de « Échantillons d'images », le nom de leur papier peint pour contenu. */
-const SAMPLE_PICTURES = { 'Crépuscule.jpg': 'dusk', 'Lagon.jpg': 'lagoon', 'Nuit étoilée.jpg': 'night' };
+const SAMPLE_PICTURES = { 'Collines.jpg': 'blue-hills', 'Coucher de soleil.jpg': 'sunset', 'Hiver.jpg': 'winter', 'Nénuphars.jpg': 'water-lilies' };
 
 /** « Échantillons de musique », la partition pour contenu (voir `sound/score.ts`). */
 const SAMPLE_MUSIC = {
@@ -193,6 +219,28 @@ export const addSampleFavorites = (root: FsFolderNode, now: number): void => {
   for (const [name, url] of Object.entries(SAMPLE_FAVORITES)) {
     if (!findChild(folder, name)) folder.children.push(createFileNode(name, `[InternetShortcut]\r\nURL=${url}\r\n`, now));
   }
+};
+
+/** Contenus des premières versions du site, dessinés ou composés avant d'avoir les originaux. */
+const FORMER_SAMPLES: Record<string, string> = { 'Crépuscule.jpg': 'dusk', 'Lagon.jpg': 'lagoon', 'Nuit étoilée.jpg': 'night' };
+const FORMER_SOUNDS = [
+  'Arrêt critique de Windows XP.wav',
+  'Corbeille de Windows XP.wav',
+  'Démarrage de Windows XP.wav',
+  'Exclamation de Windows XP.wav',
+  'Fermeture de session Windows XP.wav',
+  'Info-bulle de Windows XP.wav',
+  'Navigation dans Windows.wav',
+];
+
+/** Retire les anciens exemples restés à leur place et intacts ; `true` s'il y avait encore des images. */
+export const removeFormerSamples = (root: FsFolderNode): boolean => {
+  const pictures = findFolder(root, ['Mes documents', 'Mes images']);
+  const media = findFolder(root, ['WINDOWS', 'Media']);
+  const before = pictures?.children.length ?? 0;
+  if (pictures) pictures.children = pictures.children.filter((node) => node.type === 'folder' || node.content !== `builtin:${FORMER_SAMPLES[node.name]}`);
+  if (media) media.children = media.children.filter(({ name }) => !FORMER_SOUNDS.includes(name));
+  return (pictures?.children.length ?? 0) < before;
 };
 
 export const addSamplePictures = (root: FsFolderNode, now: number): void =>

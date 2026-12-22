@@ -120,17 +120,17 @@ input[type='time']::-webkit-calendar-picker-indicator {
 }
 
 :where(progress)::-webkit-progress-value {
-  background: var(--progress-blocks);
+  background: var(--progress-art) 0 0 / 10px 100% repeat-x;
 }
 
 :where(progress)::-moz-progress-bar {
-  background: var(--progress-blocks);
+  background: var(--progress-art) 0 0 / 10px 100% repeat-x;
 }
 
 :root {
   /* Poignée des barres d'état ; les fenêtres de taille fixe ou agrandies n'en ont pas. */
   --size-grip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M9 1h2v2H9zM5 5h2v2H5zM9 5h2v2H9zM1 9h2v2H1zM5 9h2v2H5zM9 9h2v2H9z' fill='%23fff'/%3E%3Cpath d='M8 0h2v2H8zM4 4h2v2H4zM8 4h2v2H8zM0 8h2v2H0zM4 8h2v2H4zM8 8h2v2H8z' fill='%23b8b4a2'/%3E%3C/svg%3E");
-  --progress-blocks:
-    repeating-linear-gradient(90deg, transparent 0 8px, #fff 8px 10px),
-    linear-gradient(180deg, #b6ecb2, #4fd04a 45%, #2fb82b 60%, #9fe59b);
+  /* Place des flèches d'une liste et d'un compteur dans leur champ. */
+  --combo-inset: 1px;
+  --spin-width: 15px;
 }

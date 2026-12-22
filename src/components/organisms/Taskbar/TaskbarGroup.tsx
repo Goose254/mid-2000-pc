@@ -20,11 +20,7 @@ export const TaskbarGroup: React.FC<TaskbarGroupProps> = ({ appId, windows }) =>
   const buttonRef = useRef<HTMLButtonElement>(null);
   const app = getAppById(appId);
 
-  const show = (window: WindowInfo) => {
-    const store = useWindowsStore.getState();
-    if (window.isMinimized) store.restoreWindow(window.id);
-    else store.bringToFront(window.id);
-  };
+  const show = (window: WindowInfo) => useWindowsStore.getState().restoreWindow(window.id);
 
   return (
     <>
@@ -34,6 +30,7 @@ export const TaskbarGroup: React.FC<TaskbarGroupProps> = ({ appId, windows }) =>
         aria-haspopup="menu"
         className={`${styles.taskbarButton} ${menu || windows.some((window) => window.isActive) ? styles.active : ''}`}
         data-popup=""
+        data-window-group={windows.map((window) => window.id).join(' ')}
         onClick={() => {
           const { left, top } = buttonRef.current!.getBoundingClientRect();
           setMenu(menu ? null : { x: left, y: top, isContext: false });

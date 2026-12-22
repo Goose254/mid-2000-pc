@@ -11,21 +11,20 @@ interface CascadeProps {
   table: Table;
   width: number;
   height: number;
-  letters: string;
   onEnd: () => void;
 }
 
 /** Les cartes rebondissent hors du tapis en laissant leur trace, rois en tête. Un clic l'arrête. */
-export const Cascade: React.FC<CascadeProps> = ({ table, width, height, letters, onEnd }) => {
+export const Cascade: React.FC<CascadeProps> = ({ table, width, height, onEnd }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const startRef = useRef({ table, width, height, letters });
+  const startRef = useRef({ table, width, height });
   const onEndRef = useRef(onEnd);
   onEndRef.current = onEnd;
 
   useEffect(() => {
     const context = canvasRef.current?.getContext('2d');
     if (!context) return;
-    const { table, width, height, letters } = startRef.current;
+    const { table, width, height } = startRef.current;
     context.scale(table.scale, table.scale);
     const floor = height / table.scale - CARD_HEIGHT;
     const right = width / table.scale;
@@ -67,7 +66,7 @@ export const Cascade: React.FC<CascadeProps> = ({ table, width, height, letters,
         };
         step();
       };
-      image.src = faceUrl(next.card, letters);
+      image.src = faceUrl(next.card);
     };
     launch();
     return () => {

@@ -55,3 +55,20 @@ test('créer, renommer et supprimer un compte', async ({ xp, page }) => {
   await button('Modifier le type').click();
   await expect(accounts.getByRole('radio', { name: 'Compte limité' })).toBeDisabled();
 });
+
+test('le trait vertical et le compte ne bougent pas quand « Bienvenue » remplace le logo', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/');
+  const account = page.locator('[class*=accountTile]').first();
+  for (let second = 0; second < 60 && !(await account.isVisible()); second += 1) await page.clock.runFor(1000);
+
+  const places = async () => ({
+    divider: await page.locator('[class*=divider]').boundingBox(),
+    picture: await page.locator('[class*=framed]').first().boundingBox(),
+  });
+  const before = await places();
+  expect(before.divider?.width).toBe(1);
+  await account.click();
+  await expect(page.getByText('Bienvenue', { exact: true })).toBeVisible();
+  expect(await places()).toEqual(before);
+});

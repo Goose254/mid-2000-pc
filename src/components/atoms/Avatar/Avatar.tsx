@@ -6,7 +6,7 @@ interface AvatarProps {
   /** Identifiant de l'image (voir `common/utils/avatars`). */
   avatar: string;
   name: string;
-  /** Côté du carré, cadre compris, en pixels. */
+  /** Côté de l'image, sans son cadre, en pixels. */
   size?: number;
   /** Cadre clair de la photo de compte. */
   framed?: boolean;

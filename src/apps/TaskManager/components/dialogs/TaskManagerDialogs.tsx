@@ -7,7 +7,7 @@ import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { Dialog } from '@/components/organisms/Dialog/Dialog';
 import { PROCESS_COLUMNS, ProcessColumn, useTaskManagerStore } from '../../stores/taskManagerStore';
 
-import taskmgrIcon from '@/assets/windows-icons/taskmgr-icon-32.png';
+import taskmgrIcon from '@/assets/icons/task-manager.svg';
 
 interface BaseDialogProps {
   windowId: string;

@@ -207,7 +207,7 @@ export const Dialog: React.FC<DialogProps> = ({ windowId, title, modeless = fals
         height: parentRect.height,
         zIndex: parentWindow ? getWindowZIndex(parentWindow, 1) : DESKTOP_DIALOG_Z_INDEX,
         // Masquée avec sa fenêtre, mais toujours montée : la saisie est gardée.
-        display: parentWindow?.isMinimized || parentWindow?.animationState === 'minimizing' ? 'none' : undefined,
+        display: parentWindow?.isMinimized || ['minimizing', 'restoring'].includes(parentWindow?.animationState ?? '') ? 'none' : undefined,
       }}
       onMouseDown={(event) => {
         event.stopPropagation();

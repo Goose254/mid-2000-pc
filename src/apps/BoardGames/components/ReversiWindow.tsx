@@ -4,7 +4,7 @@ import styles from './board.module.scss';
 
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { playSound } from '@/common/sound/playSound';
-import ReversiIcon from '@/assets/program-icons/Rvsezm.exe_14_IDI_ICON-6.png';
+import ReversiIcon from '@/assets/icons/reversi.svg';
 import { bestMove, Board, count, flips, legalSquares, play, Side, startBoard } from '../reversi';
 import { LEVELS, squareName, THINK_MS } from '../board';
 import { BoardGameWindow } from './BoardGameWindow';
@@ -76,7 +76,7 @@ export const ReversiMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => 
       squares={board.map((piece, square) => ({
         label: `${squareName(square)}${piece ? `, ${t(piece === 1 ? 'black' : 'white')}` : ''}`,
         className: showsMoves && turn === 1 && legal.includes(square) ? styles.hint : '',
-        content: piece !== 0 && <span className={`${styles.piece} ${piece === 1 ? styles.black : styles.white} ${square === last ? styles.last : ''}`} />,
+        content: piece !== 0 && <span className={`${styles.piece} ${piece === 1 ? styles.blackDisc : styles.whiteDisc} ${square === last ? styles.last : ''}`} />,
       }))}
       onSquare={click}
     />

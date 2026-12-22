@@ -5,7 +5,7 @@ import styles from './calculator.module.scss';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { readStored, writeStored } from '@/common/utils/storage';
-import CalculatorIcon from '@/assets/windows-icons/calc.exe_14_SC-6.png';
+import CalculatorIcon from '@/assets/icons/calculator.svg';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';

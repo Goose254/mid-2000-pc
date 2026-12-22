@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import styles from './player.module.scss';
 
 import WindowsFlag from '@/assets/start-button-logo.png';
-import WMPIcon from '@/assets/program-icons/wmplayer.exe_14_IDR_MAINFRAME-6.png';
+import WMPIcon from '@/assets/icons/media-player.svg';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { extensionOf, fileKind, getBaseName, useFsStore } from '@/common/fs';
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';

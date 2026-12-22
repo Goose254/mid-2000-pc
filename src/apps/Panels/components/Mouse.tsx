@@ -12,9 +12,9 @@ import { Select } from '@/components/atoms/Select/Select';
 import { FormDialog } from '@/components/organisms/Dialog/FormDialog';
 import { SheetWindow } from '@/components/organisms/PropertySheet/SheetWindow';
 import { POINTER_NAMES, POINTER_SCHEMES, pointerImage, PointerScheme } from '@/styles/cursors';
-import FolderIcon from '@/assets/icons/folder-closed.svg';
-import FolderOpenIcon from '@/assets/icons/folder-open.svg';
-import MouseImage from '@/assets/pictures/mouse-buttons.svg';
+import FolderIcon from '@/assets/icons/folder-closed.png';
+import FolderOpenIcon from '@/assets/icons/folder-open.png';
+import MouseImage from '@/assets/pictures/mouse-buttons.png';
 import MouseIcon from '@/assets/icons/mouse.svg';
 import { HardwareTab } from './HardwareTab';
 

@@ -125,7 +125,7 @@ export interface WindowsState {
   restoreWindow: (id: string) => void;
   toggleMaximizeWindow: (id: string) => void;
 
-  // Animation completion methods (called from Window component after transitionend)
+  // Animation completion methods (called from Window component once its caption has arrived)
   completeMinimizeAnimation: (id: string) => void;
   completeRestoreAnimation: (id: string) => void;
   completeMaximizeAnimation: (id: string) => void;
@@ -169,7 +169,7 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
         // Puis on la "bringToFront".
         const updated = prev.windows.map((w) =>
           w.id === id
-            ? { ...w, isMinimized: false, animationState: 'restoring' as WindowAnimationState }
+            ? { ...w, isMinimized: false, animationState: w.isMinimized ? ('restoring' as WindowAnimationState) : w.animationState }
             : w
         );
 
@@ -378,7 +378,8 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
       if (!target) return prev;
 
       const isMinimisable = target.buttons?.minimize?.visible && target.buttons?.minimize?.enabled;
-      const isMinimized = target.isMinimized;
+      // En chemin vers la barre des tâches, elle compte déjà comme réduite.
+      const isMinimized = target.isMinimized || target.animationState === 'minimizing';
       const isActive = target.isActive;
 
       // Règles d'exemple :
@@ -439,7 +440,7 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
     }));
   },
 
-  // Complete minimize animation (called from Window component after transitionend)
+  // Complete minimize animation (called from Window component once its caption has arrived)
   completeMinimizeAnimation: (id: string) => {
     set((prev) => ({
       ...prev,
@@ -451,7 +452,7 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
     }));
   },
 
-  // Complete restore animation (called from Window component after transitionend)
+  // Complete restore animation (called from Window component once its caption has arrived)
   completeRestoreAnimation: (id: string) => {
     set((prev) => ({
       ...prev,
@@ -496,7 +497,7 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
     });
   },
 
-  // Complete maximize animation (called from Window component after transitionend)
+  // Complete maximize animation (called from Window component once its caption has arrived)
   completeMaximizeAnimation: (id: string) => {
     set((prev) => ({
       ...prev,
@@ -508,7 +509,7 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
     }));
   },
 
-  // Complete unmaximize animation (called from Window component after transitionend)
+  // Complete unmaximize animation (called from Window component once its caption has arrived)
   completeUnmaximizeAnimation: (id: string) => {
     set((prev) => ({
       ...prev,

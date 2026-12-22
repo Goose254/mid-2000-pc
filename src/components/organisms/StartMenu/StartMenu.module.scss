@@ -63,12 +63,20 @@ $start-menu-bg: var(--chrome-start-menu-background, url(../../../assets/start-me
   flex-direction: column;
   width: 50%;
   height: 100%;
-  padding: 6px 5px 0;
+}
+
+// Marges de StartPanel.ProgList et StartPanel.PlacesList dans le thème.
+.startMenuLeftList {
+  padding: 9px 4px 0 6px;
+}
+
+.startMenuRightList {
+  padding: 9px 6px 5px 4px;
 }
 
 // « Tous les programmes » et son trait restent en bas de la colonne.
 .startMenuLeftList > :nth-last-child(2) {
-  margin: auto 13px 1px 17px;
+  margin: auto 13px 0 17px;
 }
 
 .startMenuActions {
@@ -76,11 +84,11 @@ $start-menu-bg: var(--chrome-start-menu-background, url(../../../assets/start-me
   color: var(--start-actions, white);
   font-family: var(--font-ui);
   font-size: 11px;
-  padding-right: 3px;
+  padding-right: 6px;
   text-align: end;
 
   button {
-    margin: 4px 3px 4px 0;
+    margin: 4px 0 4px 6px;
     padding: 4px;
     line-height: 22px;
 
@@ -94,7 +102,7 @@ $start-menu-bg: var(--chrome-start-menu-background, url(../../../assets/start-me
     }
 
     img {
-      margin-right: 1px;
+      margin-right: 5px;
       vertical-align: top;
     }
   }

@@ -11,21 +11,21 @@ import { WEB_SITES } from '@/common/constants/webSites';
 import { fileKind } from '@/common/fs';
 import { useFolderOptionsStore } from '@/common/stores/folderOptionsStore';
 import { useAppsStore } from '@/common/stores/appsStore';
-import HelpIcon from '@/assets/windows-icons/shell32.dll_14_263-10.png';
-import WindowsUpdateIcon from '@/assets/windows-icons/shell32.dll_14_47-8.png';
+import HelpIcon from '@/assets/icons/help.svg';
+import WindowsUpdateIcon from '@/assets/icons/windows-update.svg';
 import PictureTaskIcon from '@/assets/icons/image-file.svg';
-import CopyIcon from '@/assets/icons/task-copy.svg';
-import MoveIcon from '@/assets/icons/task-move.svg';
-import NewFolderIcon from '@/assets/icons/task-new-folder.svg';
-import RenameIcon from '@/assets/icons/task-rename.svg';
-import PublishIcon from '@/assets/program-icons/icwconn1.exe_14_200-8.png';
+import CopyIcon from '@/assets/icons/task-copy.png';
+import MoveIcon from '@/assets/icons/task-move.png';
+import NewFolderIcon from '@/assets/icons/task-new-folder.png';
+import RenameIcon from '@/assets/icons/task-rename.png';
+import PublishIcon from '@/assets/icons/connection-wizard.svg';
 import DeleteIcon from '@/assets/program-icons/WMM2RES.dll_14_424.png';
-import PrinterIcon from '@/assets/windows-icons/shell32.dll_14_138-9.png';
-import MediaPlayerIcon from '@/assets/program-icons/wmplayer.exe_14_IDR_MAINFRAME-8.png';
-import ChecklistIcon from '@/assets/icons/task-checklist.svg';
-import DocumentsIcon from '@/assets/icons/task-documents.svg';
-import NetworkIcon from '@/assets/icons/task-network.svg';
-import SoftwareIcon from '@/assets/icons/task-software.svg';
+import PrinterIcon from '@/assets/icons/printers.svg';
+import MediaPlayerIcon from '@/assets/icons/media-player.svg';
+import ChecklistIcon from '@/assets/icons/task-checklist.png';
+import DocumentsIcon from '@/assets/icons/task-documents.png';
+import NetworkIcon from '@/assets/icons/task-network.png';
+import SoftwareIcon from '@/assets/icons/task-software.png';
 
 import {
   COMPUTER,

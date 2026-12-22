@@ -4,7 +4,7 @@ import { startWhatsThis } from '@/common/utils/whatsThis';
 import { TASKBAR_HEIGHT } from '@/common/constants/layout';
 import { RunDialog } from './RunDialog';
 
-import RunDialogTitleIcon from '@/assets/windows-icons/shell32.dll_14_160-10.png';
+import RunDialogTitleIcon from '@/assets/icons/run.svg';
 
 const RUN_DIALOG_SIZE = { width: 347, height: 186 };
 /** Espace laissé entre la boîte de dialogue et la barre des tâches. */

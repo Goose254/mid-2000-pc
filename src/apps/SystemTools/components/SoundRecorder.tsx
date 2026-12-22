@@ -11,7 +11,9 @@ import { useWindowsStore } from '@/common/stores/windowsStore';
 import { MenuBar } from '@/components/molecules/MenuBar/MenuBar';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { DocumentLaunchArgs, useFileDocument } from '@/components/organisms/FileDialog/useFileDocument';
+import { StripIcon } from '@/components/atoms/StripIcon/StripIcon';
 import RecorderIcon from '@/assets/icons/recorder.svg';
+import RecorderIcons from '@/assets/toolbars/recorder.png';
 import { addEcho, amplify, changeSpeed, encodeWave, reverse, SAMPLE_RATE, toDataUrl } from '../wave';
 
 /** Le Magnétophone de Windows s'arrête au bout d'une minute. */
@@ -47,13 +49,8 @@ const decode = async (source: ArrayBuffer): Promise<Float32Array> => {
   return (await offline.startRendering()).getChannelData(0);
 };
 
-const ICONS: Record<string, React.ReactNode> = {
-  start: <path d="M12 1v11L1 6.5zM23 1v11L12 6.5z" />,
-  end: <path d="M1 1v11l11-5.5zM12 1v11l11-5.5z" />,
-  play: <path d="M7 1v11l12-5.5z" />,
-  stop: <path d="M6 2h13v10H6z" />,
-  record: <circle cx="12" cy="6.5" r="6" fill="#800000" />,
-};
+/** Les boutons, dans l'ordre de la bande d'icônes. */
+const BUTTONS = ['start', 'end', 'play', 'stop', 'record'];
 
 /** Magnétophone (`sndrec32.exe`) : enregistre le vrai micro, en fichiers `.wav` du disque virtuel. */
 export const SoundRecorderMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = ({ windowId, args }) => {
@@ -199,7 +196,7 @@ export const SoundRecorderMainWindow: React.FC<SingleWindowProps<DocumentLaunchA
   const isEmpty = samples.length === 0;
   const button = (name: string, isEnabled: boolean, onClick: () => void) => (
     <button type="button" aria-label={t(name)} title={t(name)} disabled={!isEnabled} onClick={onClick}>
-      <svg viewBox="0 0 24 13">{ICONS[name]}</svg>
+      <StripIcon strip={RecorderIcons} index={BUTTONS.indexOf(name)} width={25} height={17} disabled={!isEnabled} />
     </button>
   );
 

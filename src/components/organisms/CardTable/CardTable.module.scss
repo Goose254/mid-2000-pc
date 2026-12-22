@@ -3,7 +3,7 @@
   flex: 1;
   min-height: 0;
   overflow: hidden;
-  background: #008000;
+  background: var(--felt, #008000);
   touch-action: none;
   user-select: none;
 }

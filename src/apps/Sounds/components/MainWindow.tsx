@@ -4,7 +4,7 @@ import styles from './sounds.module.scss';
 
 import { HardwareTab } from '@/apps/Panels/components/HardwareTab';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
-import { playSound, SOUND_NAMES, SoundName } from '@/common/sound/playSound';
+import { EVENT_SOUNDS, playSound, SOUND_EVENTS, SoundEvent } from '@/common/sound/playSound';
 import { SoundSettings, useSoundStore } from '@/common/sound/soundStore';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { Button } from '@/components/atoms/Button/Button';
@@ -22,7 +22,7 @@ export const SoundsMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
   const { t } = useTranslation('Sounds');
   const { settings, change } = useSoundStore();
   const [draft, setDraft] = useState<SoundSettings>(settings);
-  const [event, setEvent] = useState<SoundName>('startup');
+  const [event, setEvent] = useState<SoundEvent>('startup');
   const edit = (changes: Partial<SoundSettings>) => setDraft((current) => ({ ...current, ...changes }));
   const hasChanges = (Object.keys(draft) as (keyof SoundSettings)[]).some((key) => draft[key] !== settings[key]);
 
@@ -74,14 +74,14 @@ export const SoundsMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
               </label>
               <div>{t('events')}</div>
               <div className={styles.events} role="listbox" aria-label={t('events')}>
-                {SOUND_NAMES.map((name) => (
+                {SOUND_EVENTS.map((name) => (
                   <button key={name} type="button" role="option" aria-selected={name === event} onClick={() => setEvent(name)}>
-                    {draft.scheme === 'windows' && <img src={SoundIcon} alt="" />}
+                    {draft.scheme === 'windows' && EVENT_SOUNDS[name] && <img src={SoundIcon} alt="" />}
                     {t(`event.${name}`)}
                   </button>
                 ))}
               </div>
-              <Button disabled={draft.scheme === 'none'} onClick={() => playSound(event)}>
+              <Button disabled={draft.scheme === 'none' || !EVENT_SOUNDS[event]} onClick={() => playSound(event)}>
                 {t('play')}
               </Button>
             </div>

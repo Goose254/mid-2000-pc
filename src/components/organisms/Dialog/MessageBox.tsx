@@ -49,7 +49,7 @@ export const MessageBox: React.FC<MessageBoxProps> = ({
 
   useEffect(() => {
     // Sous XP, une simple question est muette.
-    if (icon !== 'question') playSound(({ warning: 'exclamation', error: 'error', info: 'ding' } as const)[icon]);
+    if (icon !== 'question') playSound(({ warning: 'exclamation', error: 'error', info: 'asterisk' } as const)[icon]);
   }, [icon]);
   return (
     <Dialog windowId={windowId} title={title} onClose={close} onEnter={onConfirm}>

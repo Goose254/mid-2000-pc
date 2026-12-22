@@ -15,11 +15,11 @@ import { PaneHeader } from '@/components/atoms/PaneHeader/PaneHeader';
 import { Input } from '@/components/atoms/Input/Input';
 import { Radio } from '@/components/atoms/Radio/Radio';
 import { Select } from '@/components/atoms/Select/Select';
-import GoIcon from '@/assets/icons/address-go.svg';
-import PreferencesIcon from '@/assets/icons/task-checklist.svg';
-import CharacterIcon from '@/assets/icons/task-network.svg';
-import InternetSearchIcon from '@/assets/icons/task-web-search.svg';
-import HelpIcon from '@/assets/windows-icons/shell32.dll_14_263-10.png';
+import GoIcon from '@/assets/icons/address-go.png';
+import PreferencesIcon from '@/assets/icons/task-checklist.png';
+import CharacterIcon from '@/assets/icons/task-network.png';
+import InternetSearchIcon from '@/assets/icons/task-web-search.png';
+import HelpIcon from '@/assets/icons/help.svg';
 import { SearchQuery } from '../locations';
 import { folderDisplayName, SPECIAL_PATHS } from '../model';
 import { useExplorer } from '../useExplorer';
@@ -28,7 +28,7 @@ import { SearchCharacter } from './SearchCharacter';
 type FormStep = 'media' | 'documents' | 'all';
 type Step = 'menu' | 'preferences' | 'results' | FormStep;
 const isForm = (step: Step): step is FormStep => step === 'media' || step === 'documents' || step === 'all';
-const CHARACTERS: (SearchCharacterId | null)[] = ['dog', 'wizard', null];
+const CHARACTERS: (SearchCharacterId | null)[] = ['dog', 'wizard', 'courtney', 'earl', null];
 
 const AGES: SearchQuery['modified'][] = ['any', 'week', 'month', 'year'];
 /** Le temps que le chien fasse son travail. */

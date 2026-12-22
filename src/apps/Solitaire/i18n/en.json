@@ -24,7 +24,6 @@
         "name": "{{rank}} of {{suit}}",
         "faceDown": "Face-down card"
     },
-    "letters": "JQK",
     "currency": "USD",
     "stock": "Deck",
     "menu": {

@@ -16,48 +16,34 @@
   pointer-events: none;
 }
 
+// Une bande de huit cases : vide puis choisie, chaque fois normale, survolée, enfoncée, éteinte.
 .radioIndicator {
-  position: relative;
+  --radio-row: 0;
   width: 13px;
   height: 13px;
   flex-shrink: 0;
-  border: 1px solid #1c5180;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #dcdcd7, #fff);
+  background: var(--radio-art) 0 calc((var(--radio-row) + var(--radio-state, 0)) * -13px) no-repeat;
 }
 
-.radioInput:checked + .radioIndicator::after {
-  content: '';
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #7fd57f, #21a121 70%);
+.radioInput:checked + .radioIndicator {
+  --radio-row: 4;
 }
 
 .radioRoot:hover .radioInput:not(:disabled) + .radioIndicator {
-  box-shadow: inset 0 0 0 2px #fbc761;
+  --radio-state: 1;
 }
 
 .radioRoot:active .radioInput:not(:disabled) + .radioIndicator {
-  background: linear-gradient(135deg, #b0b0a7, #e3e1d2);
-  box-shadow: none;
+  --radio-state: 2;
+}
+
+.radioInput:disabled + .radioIndicator {
+  --radio-state: 3;
 }
 
 .radioInput:focus-visible ~ .radioLabel {
   outline: 1px dotted #000;
   outline-offset: 1px;
-}
-
-.radioInput:disabled + .radioIndicator {
-  border-color: var(--off-edge, #cac8bb);
-  background: #fff;
-}
-
-.radioInput:disabled + .radioIndicator::after {
-  background: var(--off-edge, #cac8bb);
 }
 
 .radioInput:disabled ~ .radioLabel {

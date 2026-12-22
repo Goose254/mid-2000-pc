@@ -8,9 +8,9 @@ import { useAppsStore } from '@/common/stores/appsStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import XPLogo from '@/assets/xp-logon-logo.png';
 import SpiderIcon from '@/assets/icons/spider.svg';
-import MediaIcon from '@/assets/program-icons/setup_wm.exe_14_71-7.png';
-import InternetIcon from '@/assets/program-icons/IEXPLORE.EXE_14_32528-7.png';
-import ComputerIcon from '@/assets/windows-icons/mycomputer-48.png';
+import MediaIcon from '@/assets/icons/media-player-setup.svg';
+import InternetIcon from '@/assets/icons/internet-explorer.svg';
+import ComputerIcon from '@/assets/icons/my-computer.svg';
 import SecurityIcon from '@/assets/icons/security.svg';
 
 interface Topic {

@@ -14,6 +14,7 @@ import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { FormDialog } from '@/components/organisms/Dialog/FormDialog';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import SpiderIcon from '@/assets/icons/spider.svg';
+import { SPIDER_BACK } from '@/apps/Solitaire/cardArt';
 import { canDeal, deal, dealRow, Hint, hints, isWon, move, runLength, SpiderGame, SuitCount } from '../game';
 import { Fireworks } from './Fireworks';
 
@@ -22,7 +23,6 @@ const TABLE_WIDTH = 830;
 const MARGIN = 10;
 const COLUMN_STEP = 82;
 /** Dos rouge, comme dans le jeu d'origine. */
-const BACK = 1;
 const HINT_MS = 450;
 
 const isSuitCount = (value: unknown): value is SuitCount => value === 1 || value === 2 || value === 4;
@@ -144,7 +144,7 @@ export const SpiderMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
         cards={cards}
         piles={piles}
         width={TABLE_WIDTH}
-        back={BACK}
+        back={SPIDER_BACK}
         onResize={setSize}
         onMove={(from, count, to) => play(move(game, Number(from), count, Number(to)))}
         onPileClick={(pile) => pile === 'stock' && dealNext()}

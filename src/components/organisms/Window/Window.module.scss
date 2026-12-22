@@ -12,8 +12,6 @@ $resizer-height: 4px;
   position: fixed;
   display: flex;
   flex-direction: column;
-  // Smooth transitions for position and size changes
-  transition: top 0.05s ease-in-out, left 0.05s ease-in-out, width 0.05s ease-in-out, height 0.05s ease-in-out, opacity 0.15s ease-in-out;
 
   &.maximized,
   &.fixed {
@@ -62,27 +60,35 @@ $resizer-height: 4px;
       pointer-events: auto;
     }
   }
+}
 
-  // Animation states - fading for minimize/restore
-  &.animating-minimize {
-    opacity: 0;
+// Barre de titre qui file vers la barre des tâches ou la nouvelle place de la
+// fenêtre : plate et sans boutons, aux couleurs classiques du thème.
+.captionFlight {
+  position: fixed;
+  z-index: 10001; // Par-dessus la barre des tâches.
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  height: 26px;
+  padding: 0 4px;
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--caption), var(--caption-end));
+  color: var(--caption-text);
+  font: bold 13px/26px var(--font-title);
+  white-space: nowrap;
+  pointer-events: none;
+
+  > :first-child:not(span) {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
   }
 
-  &.animating-restore {
-    // Opacity will transition from 0 to 1
-  }
-
-  &.animating-maximize {
-    // Position and size will transition smoothly
-  }
-
-  &.animating-unmaximize {
-    // Position and size will transition smoothly
-  }
-
-  // Disable transitions when dragging or resizing
-  &.no-transition {
-    transition: none;
+  > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 

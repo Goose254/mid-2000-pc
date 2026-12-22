@@ -20,7 +20,7 @@ import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
 import { DocumentLaunchArgs, useFileDocument } from '@/components/organisms/FileDialog/useFileDocument';
-import MovieIcon from '@/assets/program-icons/moviemk.exe_14_128-6.png';
+import MovieIcon from '@/assets/icons/movie-maker.svg';
 import {
   clampSeconds,
   Clip,

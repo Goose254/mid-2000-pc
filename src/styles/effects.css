@@ -1,6 +1,6 @@
 /* « Options de performances » : effets que l'utilisateur a retirés (voir `common/stores/effectsStore.ts`). */
 
-/* Une durée infime, et non nulle : les fenêtres attendent la fin de leur transition. */
+/* Une durée infime, et non nulle : la fin d'une transition reste signalée. */
 html[data-no-animations] *,
 html[data-no-animations] *::before,
 html[data-no-animations] *::after {

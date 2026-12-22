@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 
-import HtmlIcon from '@/assets/program-icons/IEXPLORE.EXE_14_32529-8.png';
+import HtmlIcon from '@/assets/icons/html-file.svg';
 import { useFsStore } from '@/common/fs';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';

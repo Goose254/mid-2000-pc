@@ -27,6 +27,8 @@ export const Defaults: React.FC<DefaultsProps> = ({ removed, onApply, onClose })
   const { t: tDialog } = useTranslation('common', { keyPrefix: 'dialog' });
   const [hidden, setHidden] = useState(() => ACCESS_APPS.filter((id) => removed.includes(id)));
   const [configuration, setConfiguration] = useState(() => configurationOf(hidden));
+  const [open, setOpen] = useState<Configuration | null>(null);
+  const names = ACCESS_APPS.map((id) => getAppById(id)).flatMap((app) => (app ? [getAppName(app)] : []));
 
   const confirm = () => {
     const chosen = { microsoft: [], other: ACCESS_APPS, custom: hidden }[configuration];
@@ -35,39 +37,63 @@ export const Defaults: React.FC<DefaultsProps> = ({ removed, onApply, onClose })
 
   return (
     <>
-      <div className={`${styles.list} ${styles.defaults}`}>
+      <div className={styles.intro}>
         <p>{t('intro')}</p>
+        <p>{t('choose')}</p>
+      </div>
+      <div className={styles.configurations}>
         {CONFIGURATIONS.map((id) => (
-          <div key={id} className={styles.configuration}>
-            <Radio name="configuration" label={<b>{t(id)}</b>} checked={configuration === id} onChange={() => setConfiguration(id)} />
-            {configuration === id && (
+          <section key={id} data-chosen={configuration === id || undefined}>
+            <div>
+              <Radio
+                name="configuration"
+                label={t(id)}
+                checked={configuration === id}
+                onChange={() => {
+                  setConfiguration(id);
+                  setOpen(id);
+                }}
+              />
+              <button type="button" aria-label={t(open === id ? 'collapse' : 'expand', { name: t(id) })} aria-expanded={open === id} onClick={() => setOpen(open === id ? null : id)} />
+            </div>
+            {open === id && id !== 'custom' && (
               <div>
                 <p>{t(`${id}Text`)}</p>
+                <dl>
+                  <dt>{t(id === 'microsoft' ? 'show' : 'hide')}</dt>
+                  <dd>{names.join(', ')}</dd>
+                </dl>
+              </div>
+            )}
+            {open === 'custom' && id === 'custom' && (
+              <div>
                 {ACCESS_APPS.map((appId) => {
                   const app = getAppById(appId);
                   if (!app) return null;
-                  const isHidden = { microsoft: false, other: true, custom: hidden.includes(appId) }[id];
+                  const name = getAppName(app);
                   return (
                     <div key={appId} className={styles.access}>
-                      {id === 'custom' && <span>{t(`use.${appId.replace('.exe', '')}`)}</span>}
+                      <b>{t(`use.${appId.replace('.exe', '')}`)}</b>
+                      <Radio name={`use-${appId}`} label={t(`keep.${appId.replace('.exe', '')}`)} checked={hidden.includes(appId)} onChange={() => setHidden([...hidden.filter((other) => other !== appId), appId])} />
                       <span>
-                        <img src={app.icons.xsmall} alt="" /> {getAppName(app)}
+                        <Radio name={`use-${appId}`} label={name} checked={!hidden.includes(appId)} onChange={() => setHidden(hidden.filter((other) => other !== appId))} />
+                        <Checkbox
+                          label={t('access')}
+                          aria-label={`${t('access')} : ${name}`}
+                          checked={!hidden.includes(appId)}
+                          onChange={({ target }) => setHidden(target.checked ? hidden.filter((other) => other !== appId) : [...hidden, appId])}
+                        />
                       </span>
-                      <Checkbox
-                        label={t('access')}
-                        checked={!isHidden}
-                        disabled={id !== 'custom'}
-                        onChange={({ target }) => setHidden(target.checked ? hidden.filter((other) => other !== appId) : [...hidden, appId])}
-                      />
                     </div>
                   );
                 })}
+                <p>{t('customNote')}</p>
               </div>
             )}
-          </div>
+          </section>
         ))}
       </div>
-      <div className={styles.buttons}>
+      <div className={styles.confirm}>
         <Button onClick={confirm}>{tDialog('ok')}</Button>
         <Button onClick={onClose}>{tDialog('cancel')}</Button>
       </div>

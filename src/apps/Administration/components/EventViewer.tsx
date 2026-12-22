@@ -7,10 +7,10 @@ import { clearLog, EventLog, EventType, LoggedEvent, useEventLogStore } from '@/
 import { useCurrentUser } from '@/common/stores/usersStore';
 import { Button } from '@/components/atoms/Button/Button';
 import { Dialog } from '@/components/organisms/Dialog/Dialog';
-import ErrorIcon from '@/assets/icons/event-error.svg';
-import InfoIcon from '@/assets/icons/event-info.svg';
-import SuccessIcon from '@/assets/icons/event-success.svg';
-import WarningIcon from '@/assets/icons/event-warning.svg';
+import ErrorIcon from '@/assets/icons/event-error.png';
+import InfoIcon from '@/assets/icons/event-info.png';
+import SuccessIcon from '@/assets/icons/event-success.png';
+import WarningIcon from '@/assets/icons/event-warning.png';
 import PropertiesIcon from '@/assets/icons/task-properties.svg';
 import { ConsoleFrame, SnapInProps } from './ConsoleFrame';
 

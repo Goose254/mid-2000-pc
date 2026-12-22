@@ -15,7 +15,8 @@ import { Dialog } from '@/components/organisms/Dialog/Dialog';
 import { FormDialog } from '@/components/organisms/Dialog/FormDialog';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import FreeCellIcon from '@/assets/icons/freecell.svg';
-import KingIcon from '@/assets/icons/freecell-king.svg';
+import KingLeft from '@/assets/games/king-left.png';
+import KingRight from '@/assets/games/king-right.png';
 import { cardsLeft, dealNumber, FreeCellGame, isStuck, isWon, LAST_GAME, movable, move, runLength, sendHome, Spot } from '../game';
 
 const STORAGE_KEY = 'mid-2000-pc-freecell-v1';
@@ -209,7 +210,7 @@ export const FreeCellMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =>
         onPileClick={click}
         onPileDoubleClick={park}
       >
-        <img src={KingIcon} alt="" className={`${styles.king} ${looksLeft ? styles.left : ''}`} />
+        <img src={looksLeft ? KingLeft : KingRight} alt="" className={styles.king} />
       </CardTable>
 
       {dialog === 'about' && (

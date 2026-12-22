@@ -12,14 +12,14 @@ import { SPECIAL_PATHS } from './locations';
 import ConnectionIcon from '@/assets/icons/lan.svg';
 import ConnectionOffIcon from '@/assets/icons/lan-off.svg';
 import DeleteIcon from '@/assets/program-icons/WMM2RES.dll_14_424.png';
-import FirewallIcon from '@/assets/icons/security.svg';
+import FirewallIcon from '@/assets/icons/firewall.svg';
 import AdministrativeIcon from '@/assets/icons/admin-tools.svg';
 import FontsIcon from '@/assets/icons/fonts.svg';
 import FontFileIcon from '@/assets/icons/font-file.svg';
 import NetworkIcon from '@/assets/icons/network.svg';
 import PrinterIcon from '@/assets/icons/printer.svg';
 import PropertiesIcon from '@/assets/icons/task-properties.svg';
-import SharedFolderIcon from '@/assets/windows-icons/shell32.dll_14_267-6.png';
+import SharedFolderIcon from '@/assets/icons/shared-folder.svg';
 
 /** Action d'un élément : dans son menu contextuel, et dans le volet des tâches quand il est sélectionné. */
 export interface ItemCommand {

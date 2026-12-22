@@ -2,6 +2,7 @@
 
     pip install fonttools brotli
     python3 tools/pixel-fonts/build.py <dossier des .sfd de Wine>
+    node tools/pixel-fonts/sharpen.mjs
 
 Windows XP n'adoucit pas ses petits caractères : chaque lettre est dessinée au point près.
 - Tahoma et MS Sans Serif : les dessins en points du projet Wine (LGPL 2.1), fichiers

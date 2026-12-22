@@ -38,7 +38,7 @@ export const LogonTile: React.FC<LogonTileProps> = ({ user, isSelected, isDimmed
   return (
     <div className={`${styles.accountTile} ${isSelected ? styles.selected : ''} ${isDimmed ? styles.dimmed : ''}`}>
       <button type="button" data-logon-account="" onClick={user.password ? onSelect : onLogin}>
-        <Avatar avatar={user.avatar} name={user.name} size={52} framed />
+        <Avatar avatar={user.avatar} name={user.name} size={48} framed />
         <span className={styles.accountName}>
           {user.name}
           {status && <span className={styles.accountStatus}>{status}</span>}

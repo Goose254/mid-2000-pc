@@ -19,10 +19,10 @@ import { FormDialog } from '@/components/organisms/Dialog/FormDialog';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
 import RegeditIcon from '@/assets/icons/regedit.svg';
-import NumberIcon from '@/assets/icons/reg-number.svg';
-import TextIcon from '@/assets/icons/reg-string.svg';
-import FolderIcon from '@/assets/windows-icons/folder-16.png';
-import ComputerIcon from '@/assets/windows-icons/mycomputer-16.png';
+import NumberIcon from '@/assets/icons/reg-number.png';
+import TextIcon from '@/assets/icons/reg-string.png';
+import FolderIcon from '@/assets/icons/folder.svg';
+import ComputerIcon from '@/assets/icons/my-computer.svg';
 import {
   addKey, childKeys, deleteKey, deleteValue, exportKey, findNext, formatData, freeName, HIVES, isCustomKey, isCustomValue,
   REGISTRY_SOURCES, RegistryValue, renameKey, ValueType, valuesOf, writeValue,

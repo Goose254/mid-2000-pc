@@ -47,8 +47,8 @@ for (let start = 0; start < entries.length; start += 6) {
 test('monter un film, l’enregistrer et le regarder', async ({ xp, page }) => {
   await xp.run('moviemk');
   const maker = xp.window('Windows Movie Maker');
-  await maker.getByRole('option', { name: 'Crépuscule' }).dblclick();
-  await maker.getByRole('option', { name: 'Lagon' }).dblclick();
+  await maker.getByRole('option', { name: 'Collines' }).dblclick();
+  await maker.getByRole('option', { name: 'Coucher de soleil' }).dblclick();
   const board = maker.getByRole('listbox', { name: 'Table de montage séquentiel' });
   await expect(board.getByRole('option')).toHaveCount(2);
 
@@ -58,7 +58,7 @@ test('monter un film, l’enregistrer et le regarder', async ({ xp, page }) => {
   await expect(board.getByRole('option').first()).toContainText('Mes vacances');
 
   await maker.getByRole('button', { name: 'Afficher les transitions vidéo' }).click();
-  await maker.getByRole('option', { name: 'Cercle' }).dragTo(board.getByRole('option', { name: 'Crépuscule' }));
+  await maker.getByRole('option', { name: 'Cercle' }).dragTo(board.getByRole('option', { name: 'Collines' }));
   await expect(board.getByTitle('Cercle')).toBeVisible();
   await page.keyboard.press('Control+z');
   await expect(board.getByTitle('Cercle')).toHaveCount(0);
@@ -78,6 +78,15 @@ test('un contact de Messenger répond', async ({ xp, page }) => {
   await page.getByLabel('Votre message').fill('salut');
   await page.keyboard.press('Enter');
   await expect(page.getByRole('log')).toContainText('salut');
+
+  // Le panneau des émoticônes n'est pas rogné par une fenêtre trop basse.
+  const conversation = xp.windows.filter({ has: page.getByLabel('Votre message') });
+  await conversation.getByRole('button', { name: 'Émoticônes' }).click();
+  const faces = page.getByRole('menu', { name: 'Émoticônes' });
+  expect(await conversation.evaluate((window, menu) => window.contains(menu), await faces.elementHandle())).toBe(false);
+  await faces.getByRole('menuitem').first().click();
+  await expect(faces).toHaveCount(0);
+  await expect(page.getByLabel('Votre message')).not.toHaveValue('');
 });
 
 test('désactiver la carte son coupe le volume', async ({ xp, page }) => {
@@ -99,6 +108,8 @@ test('le compagnon de recherche change et se tait', async ({ xp }) => {
   await expect(dog).toBeVisible();
   await dog.click();
   await pane.getByRole('button', { name: 'Modifier les préférences' }).click();
+  await pane.getByText('Courtney').click();
+  await expect(pane.getByRole('button', { name: 'Courtney' })).toBeVisible();
   await pane.getByText(/pas de personnage animé/).click();
   await expect(dog).toHaveCount(0);
 });

@@ -1,0 +1,13 @@
+/* Posé par `pixelText.ts` sur les textes qui tombent entre deux pixels. */
+[data-pixel-text='left'] {
+  position: relative;
+  left: var(--pixel-shift);
+}
+
+[data-pixel-text='translate'] {
+  translate: var(--pixel-shift);
+}
+
+[data-pixel-indent] {
+  text-indent: var(--pixel-indent);
+}

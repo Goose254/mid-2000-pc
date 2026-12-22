@@ -89,6 +89,8 @@ $active-hover: (
   
   .taskbarButtonCount {
     margin-right: 4px;
+    color: var(--taskbar-count-color, #ffcc6d);
+    font-weight: bold;
   }
 
   .taskbarButtonArrow {

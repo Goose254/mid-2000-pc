@@ -15,16 +15,15 @@ import { MenuBar } from '@/components/molecules/MenuBar/MenuBar';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { FormDialog } from '@/components/organisms/Dialog/FormDialog';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
-import BookIcon from '@/assets/program-icons/wab.exe_14_IDI_ICON_ABOOK-6.png';
-import BookSmallIcon from '@/assets/program-icons/wab.exe_14_IDI_ICON_ABOOK-7.png';
+import BookIcon from '@/assets/icons/address-book.svg';
 import { FOLDER_ICONS } from '@/apps/Explorer/model';
-import FindIcon from '@/assets/icons/mail-find.svg';
-import PrintIcon from '@/assets/icons/web-print.svg';
-import CardIcon from '@/assets/program-icons/wab.exe_14_IDI_ICON_VCARD.png';
-import ContactIcon from '@/assets/icons/contact.svg';
-import DeleteIcon from '@/assets/icons/mail-delete.svg';
-import MailIcon from '@/assets/icons/mail-new.svg';
-import PropertiesIcon from '@/assets/icons/task-properties.svg';
+import FindIcon from '@/assets/toolbars/contacts-find.png';
+import PrintIcon from '@/assets/toolbars/contacts-print.png';
+import CardIcon from '@/assets/toolbars/contacts-new.png';
+import ContactIcon from '@/assets/icons/contact.png';
+import DeleteIcon from '@/assets/toolbars/contacts-delete.png';
+import MailIcon from '@/assets/toolbars/contacts-action.png';
+import PropertiesIcon from '@/assets/toolbars/contacts-properties.png';
 import type { MailLaunchArgs } from '../main';
 import { ToolButton } from './ToolButton';
 
@@ -102,7 +101,7 @@ export const AddressBookMainWindow: React.FC<SingleWindowProps> = ({ windowId })
             <ul role="group">
               <li role="treeitem" aria-selected={isShared}>
                 <button type="button" onClick={() => setIsShared(true)}>
-                  <img src={BookSmallIcon} alt="" />
+                  <img src={BookIcon} alt="" />
                   <span>{t('shared')}</span>
                 </button>
               </li>

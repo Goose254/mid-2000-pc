@@ -9,22 +9,29 @@
 }
 
 .brand {
-  display: flex;
-  align-items: center;
   align-self: stretch;
-  justify-content: center;
   width: 38px;
   margin-left: auto;
   border-left: 1px solid var(--face-edge);
   background: #fff;
+
+  // Le drapeau : cinquante images de 22 pixels, l'une sous l'autre.
+  &::before {
+    content: '';
+    display: block;
+    width: 22px;
+    height: 22px;
+    margin: 0 auto;
+    background: url('../../../assets/toolbars/throbber.png');
+  }
 }
 
-.loading img {
-  animation: wave 0.9s ease-in-out infinite;
+.loading::before {
+  animation: wave 2.5s steps(50) infinite;
 }
 
 @keyframes wave {
-  50% {
-    transform: perspective(60px) rotateY(50deg) scale(1.1);
+  to {
+    background-position-y: -1100px;
   }
 }

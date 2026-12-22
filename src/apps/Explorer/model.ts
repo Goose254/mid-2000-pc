@@ -33,57 +33,32 @@ import { findAppByExecutable } from '@/apps/registry';
 import CommandFile from '@/assets/icons/cmd.svg';
 import FontsFolder from '@/assets/icons/fonts.svg';
 import BlankFile from '@/assets/icons/file-blank.svg';
-import MovieFile16 from '@/assets/program-icons/wmplayer.exe_14_IDR_MAINFRAME-8.png';
-import MovieFile32 from '@/assets/program-icons/wmplayer.exe_14_IDR_MAINFRAME-7.png';
-import MovieFile48 from '@/assets/program-icons/wmplayer.exe_14_IDR_MAINFRAME-6.png';
-import MovieProject16 from '@/assets/program-icons/WMM2RES.dll_14_63098-8.png';
-import MovieProject32 from '@/assets/program-icons/WMM2RES.dll_14_63098-7.png';
-import MovieProject48 from '@/assets/program-icons/WMM2RES.dll_14_63098-6.png';
-import OpenFolder from '@/assets/icons/folder-open.svg';
+import MovieFile from '@/assets/icons/media-player.svg';
+import MovieProject from '@/assets/icons/movie-project.svg';
+import OpenFolder from '@/assets/icons/folder-open.png';
 import ImageFile from '@/assets/icons/image-file.svg';
 import ProgramFile from '@/assets/icons/program.svg';
 import SystemFile from '@/assets/icons/system-file.svg';
-import HtmlFile16 from '@/assets/program-icons/IEXPLORE.EXE_14_32529-8.png';
-import HtmlFile32 from '@/assets/program-icons/IEXPLORE.EXE_14_32529-7.png';
-import HtmlFile48 from '@/assets/program-icons/IEXPLORE.EXE_14_32529-6.png';
-import AudioFile16 from '@/assets/program-icons/wmplayer.exe_14_120-8.png';
-import AudioFile32 from '@/assets/program-icons/wmplayer.exe_14_120-7.png';
-import AudioFile48 from '@/assets/program-icons/wmplayer.exe_14_120-6.png';
-import RichText16 from '@/assets/program-icons/wordpad.exe_14_128-7.png';
-import RichText32 from '@/assets/program-icons/wordpad.exe_14_128-6.png';
-import MyDocs16 from '@/assets/icons/my-documents-16.svg';
-import MyDocs24 from '@/assets/windows-icons/mydocs.dll_14_100-10.png';
-import Computer16 from '@/assets/windows-icons/mycomputer-16.png';
-import Computer24 from '@/assets/windows-icons/mycomputer-24.png';
-import Computer32 from '@/assets/windows-icons/mycomputer-32.png';
-import Computer48 from '@/assets/windows-icons/mycomputer-48.png';
-import Folder16 from '@/assets/windows-icons/folder-16.png';
-import Folder24 from '@/assets/windows-icons/folder-24.png';
-import Folder32 from '@/assets/windows-icons/folder-32.png';
-import Folder48 from '@/assets/windows-icons/folder-48.png';
-import MyPictures16 from '@/assets/icons/my-pictures-16.svg';
+import HtmlFile from '@/assets/icons/html-file.svg';
+import AudioFile from '@/assets/icons/audio-file.svg';
+import RichText from '@/assets/icons/wordpad.svg';
+import MyDocs from '@/assets/icons/my-documents.svg';
+import MyDocs24 from '@/assets/icons/documents-menu.svg';
+import Computer from '@/assets/icons/my-computer.svg';
+import Folder from '@/assets/icons/folder.svg';
 import MyPictures from '@/assets/icons/my-pictures.svg';
-import Music16 from '@/assets/windows-icons/folder-music-16.png';
-import Music24 from '@/assets/windows-icons/folder-music-24.png';
-import Music32 from '@/assets/windows-icons/folder-music-32.png';
-import Music48 from '@/assets/windows-icons/folder-music-48.png';
-import Favoris16 from '@/assets/windows-icons/favoris-16.png';
-import Favoris24 from '@/assets/windows-icons/favoris-24.png';
-import Favoris32 from '@/assets/windows-icons/favoris-32.png';
-import Favoris48 from '@/assets/windows-icons/favoris-48.png';
-import MyDocs32 from '@/assets/windows-icons/shell32.dll_14_235-9.png';
-import MyDocs48 from '@/assets/windows-icons/shell32.dll_14_235-8.png';
-import LocalDisk48 from '@/assets/windows-icons/shell32.dll_14_9-6.png';
-import Floppy48 from '@/assets/windows-icons/shell32.dll_14_7-6.png';
-import Cd48 from '@/assets/windows-icons/shell32.dll_14_12-6.png';
+import Music from '@/assets/icons/my-music.svg';
+import Favoris from '@/assets/icons/favorites.svg';
+import LocalDisk from '@/assets/icons/local-disk.svg';
+import Floppy from '@/assets/icons/floppy-drive.svg';
+import Cd from '@/assets/icons/cd-drive.svg';
 import DesktopPlace from '@/assets/icons/desktop-place.svg';
-import Recycle32 from '@/assets/windows-icons/shell32.dll_14_254-7.png';
-import ControlPanel32 from '@/assets/windows-icons/shell32.dll_14_137-8.png';
+import Recycle from '@/assets/icons/recycle-bin.svg';
+import ControlPanel from '@/assets/icons/control-panel.svg';
 import NetworkPlaces from '@/assets/icons/network-places.svg';
 import SearchResults from '@/assets/icons/search-results.svg';
-import SharedFolder48 from '@/assets/windows-icons/shell32.dll_14_267-6.png';
-import FileText16 from '@/assets/icons/text-document-16.svg';
-import FileText32 from '@/assets/icons/text-document.svg';
+import SharedFolder from '@/assets/icons/shared-folder.svg';
+import FileText from '@/assets/icons/text-document.svg';
 
 /** Jeu d'icônes d'une entité, indexé par taille (px). */
 export interface IconSet {
@@ -108,39 +83,39 @@ export type IconSize = 16 | 24 | 32 | 48;
 export const pickIcon = (set: IconSet, size: IconSize): string => set[size];
 
 // Jeux d'icônes.
-export const COMPUTER_ICONS = iconSet(Computer16, Computer24, Computer32, Computer48);
-export const FOLDER_ICONS = iconSet(Folder16, Folder24, Folder32, Folder48);
-export const PICS_ICONS = iconSet(MyPictures16, MyPictures, MyPictures, MyPictures);
-export const MUSIC_ICONS = iconSet(Music16, Music24, Music32, Music48);
-export const SHARED_ICONS = uniform(SharedFolder48);
-export const FAVORIS_ICONS = iconSet(Favoris16, Favoris24, Favoris32, Favoris48);
-export const MYDOCS_ICONS = iconSet(MyDocs16, MyDocs24, MyDocs32, MyDocs48);
-export const FILE_TEXT_ICONS = iconSet(FileText16, FileText16, FileText32, FileText32);
+export const COMPUTER_ICONS = uniform(Computer);
+export const FOLDER_ICONS = uniform(Folder);
+export const PICS_ICONS = uniform(MyPictures);
+export const MUSIC_ICONS = uniform(Music);
+export const SHARED_ICONS = uniform(SharedFolder);
+export const FAVORIS_ICONS = uniform(Favoris);
+export const MYDOCS_ICONS = iconSet(MyDocs, MyDocs24, MyDocs, MyDocs);
+export const FILE_TEXT_ICONS = uniform(FileText);
 export const FILE_GENERIC_ICONS = uniform(BlankFile);
-export const HTML_ICONS = iconSet(HtmlFile16, HtmlFile32, HtmlFile32, HtmlFile48);
-const AUDIO_ICONS = iconSet(AudioFile16, AudioFile32, AudioFile32, AudioFile48);
-const RICH_TEXT_ICONS = iconSet(RichText16, RichText32, RichText32, RichText32);
-export const LOCALDISK_ICONS = uniform(LocalDisk48);
-export const FLOPPY_ICONS = uniform(Floppy48);
-export const CD_ICONS = uniform(Cd48);
-export const RECYCLE_ICONS = uniform(Recycle32);
+export const HTML_ICONS = uniform(HtmlFile);
+const AUDIO_ICONS = uniform(AudioFile);
+const RICH_TEXT_ICONS = uniform(RichText);
+export const LOCALDISK_ICONS = uniform(LocalDisk);
+export const FLOPPY_ICONS = uniform(Floppy);
+export const CD_ICONS = uniform(Cd);
+export const RECYCLE_ICONS = uniform(Recycle);
 const SEARCH_RESULTS_ICONS = uniform(SearchResults);
-export const CONTROL_PANEL_ICONS = uniform(ControlPanel32);
+export const CONTROL_PANEL_ICONS = uniform(ControlPanel);
 
 // Icônes uniques (16px) pour le volet des tâches / l'arborescence / les dialogues.
-export const MyComputerIcon = Computer16;
-export const SharedFolderIcon = SharedFolder48;
-export const FolderIcon = Folder16;
+export const MyComputerIcon = Computer;
+export const SharedFolderIcon = SharedFolder;
+export const FolderIcon = Folder;
 export const OpenFolderIcon = OpenFolder;
-export const MyDocumentsIcon = MyDocs32;
+export const MyDocumentsIcon = MyDocs;
 export const DesktopFolderIcon = DesktopPlace;
-export const RecycleIcon = Recycle32;
-export const ControlPanelIcon = ControlPanel32;
+export const RecycleIcon = Recycle;
+export const ControlPanelIcon = ControlPanel;
 export const NetworkPlacesIcon = NetworkPlaces;
-export const FileTextIcon = FileText32;
-export const LocalDiskIcon = LocalDisk48;
-export const FloppyIcon = Floppy48;
-export const CdDriveIcon = Cd48;
+export const FileTextIcon = FileText;
+export const LocalDiskIcon = LocalDisk;
+export const FloppyIcon = Floppy;
+export const CdDriveIcon = Cd;
 
 // ---------------------------------------------------------------------------
 // Emplacements
@@ -316,8 +291,8 @@ const EXTENSION_ICONS: Record<string, IconSet> = {
   bat: uniform(CommandFile),
   cmd: uniform(CommandFile),
   ttf: uniform(FontsFolder),
-  mswmm: iconSet(MovieProject16, MovieProject32, MovieProject32, MovieProject48),
-  wmv: iconSet(MovieFile16, MovieFile32, MovieFile32, MovieFile48),
+  mswmm: uniform(MovieProject),
+  wmv: uniform(MovieFile),
 };
 
 /** Jeu d'icônes d'un fichier selon son extension. */

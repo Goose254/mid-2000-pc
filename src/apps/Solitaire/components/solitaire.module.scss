@@ -36,6 +36,11 @@
     background: none;
   }
 
+  &.exhausted {
+    border: 0;
+    background: none;
+  }
+
   button#{&}:focus-visible {
     outline: 1px dotted #fff;
   }

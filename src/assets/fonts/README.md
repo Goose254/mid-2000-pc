@@ -4,8 +4,10 @@ Tahoma, Trebuchet MS et MS Sans Serif appartiennent à Microsoft : elles ne sont
 le projet.
 
 Windows XP n'adoucissait pas ses petites tailles. Les polices `xp-*.woff2` reproduisent ces lettres
-au point près : chacune ne sert qu'à la taille de son nom, et `tools/pixel-fonts/build.py` les
-reconstruit.
+au point près : chacune ne sert qu'à la taille de son nom. `tools/pixel-fonts/build.py` les
+reconstruit, puis `node tools/pixel-fonts/sharpen.mjs` les déclare « en couleurs » : c'est ce qui
+empêche Edge et Chrome d'en adoucir les bords. `src/common/pixelText/` tient enfin chaque texte sur la
+grille de l'écran : entre deux pixels, il redeviendrait flou.
 
 | Fichier | Remplace | Licence |
 | --- | --- | --- |

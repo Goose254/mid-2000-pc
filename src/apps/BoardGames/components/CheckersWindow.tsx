@@ -4,7 +4,7 @@ import styles from './board.module.scss';
 
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { playSound } from '@/common/sound/playSound';
-import CheckersIcon from '@/assets/program-icons/chkrzm.exe_14_IDI_ICON-6.png';
+import CheckersIcon from '@/assets/icons/checkers.svg';
 import { bestMove, Board, count, legalMoves, Move, play, Side, startBoard } from '../checkers';
 import { LEVELS, squareName, THINK_MS } from '../board';
 import { BoardGameWindow } from './BoardGameWindow';
@@ -23,12 +23,6 @@ const advance = ({ board, turn }: State, move: Move): State => {
   const next = play(board, move);
   return { board: next.board, chain: next.chain, turn: next.chain === undefined ? (-turn as Side) : turn, last: move.to };
 };
-
-const Crown = () => (
-  <svg viewBox="0 0 20 16" aria-hidden="true">
-    <path d="M2 14L1 4l5 4 4-7 4 7 5-4-1 10z" fill="#ffd83a" stroke="#6b4a00" strokeLinejoin="round" />
-  </svg>
-);
 
 /** Dames : l'utilisateur a les rouges, en bas, et commence. */
 export const CheckersMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
@@ -83,13 +77,12 @@ export const CheckersMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =>
       status={status}
       score={t('checkersScore', { red: count(board, 1), white: count(board, -1) })}
       squares={board.map((piece, square) => {
-        const isDark = (square + Math.floor(square / 8)) % 2 === 1;
         const isTarget = showsMoves && turn === 1 && legal.some(({ from, to }) => from === origin && to === square);
         return {
           label: `${squareName(square)}${piece ? `, ${t(piece > 0 ? 'red' : 'white')}${Math.abs(piece) === 2 ? `, ${t('king')}` : ''}` : ''}`,
-          className: [isDark && styles.dark, square === origin && styles.selected, isTarget && styles.hint].filter(Boolean).join(' '),
+          className: [square === origin && styles.selected, isTarget && styles.hint].filter(Boolean).join(' '),
           content: piece !== 0 && (
-            <span className={`${styles.piece} ${piece > 0 ? styles.red : styles.white} ${square === last ? styles.last : ''}`}>{Math.abs(piece) === 2 && <Crown />}</span>
+            <span className={`${styles.piece} ${piece > 0 ? styles.red : styles.white} ${Math.abs(piece) === 2 ? styles.king : ''} ${square === last ? styles.last : ''}`} />
           ),
         };
       })}

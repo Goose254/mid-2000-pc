@@ -12,9 +12,9 @@ import { Dialog } from '@/components/organisms/Dialog/Dialog';
 import { FormDialog } from '@/components/organisms/Dialog/FormDialog';
 import PropertiesIcon from '@/assets/icons/task-properties.svg';
 import ServiceIcon from '@/assets/icons/services.svg';
-import PauseIcon from '@/assets/icons/service-stop.svg';
-import RestartIcon from '@/assets/icons/service-restart.svg';
-import StartIcon from '@/assets/icons/service-start.svg';
+import PauseIcon from '@/assets/icons/service-stop.png';
+import RestartIcon from '@/assets/icons/service-restart.png';
+import StartIcon from '@/assets/icons/service-start.png';
 import { ConsoleFrame, SnapInProps } from './ConsoleFrame';
 
 const STARTUP_TYPES: StartupType[] = ['auto', 'manual', 'disabled'];

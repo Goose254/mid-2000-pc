@@ -44,6 +44,11 @@
   border-top-width: 2px;
   background: var(--face-sheet) padding-box;
 
+  // Une page aux positions d'origine a déjà ses marges.
+  &:has(> [data-page]) {
+    padding: 0;
+  }
+
   // Un groupe en tête de page remonte plus près des onglets qu'un texte.
   &:has(> * > fieldset:first-child) {
     padding-top: 8px;

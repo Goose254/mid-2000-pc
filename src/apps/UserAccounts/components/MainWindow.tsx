@@ -4,10 +4,9 @@ import styles from './styles.module.scss';
 
 import { isLastAdmin, UserAccount, useUsersStore, validateUserName } from '@/common/stores/usersStore';
 import { Avatar } from '@/components/atoms/Avatar/Avatar';
-import AccountsIcon from '@/assets/windows-icons/nusrmgr.cpl_14_200-6.png';
-import AccountIcon from '@/assets/windows-icons/nusrmgr.cpl_14_200-7.png';
-import LogonIcon from '@/assets/windows-icons/shell32.dll_14_45-10.png';
-import HomeIcon from '@/assets/windows-icons/shell32.dll_14_137-10.png';
+import AccountsIcon from '@/assets/icons/user-accounts.svg';
+import LogonIcon from '@/assets/icons/log-off.svg';
+import HomeIcon from '@/assets/icons/control-panel.svg';
 import { NamePage, Page, PasswordPage, PicturePage, TypePage } from './pages';
 
 type View =
@@ -251,8 +250,8 @@ export const UserAccountsMainWindow: React.FC = () => {
           </div>
           <div className={styles.sidebarPanel}>
             <h3>{t('detail.relatedTasks')}</h3>
-            {canManage && <TaskLink icon={AccountIcon} label={t('detail.relManageOther')} onClick={() => go({ page: 'pick' })} />}
-            {canManage && <TaskLink icon={AccountIcon} label={t('home.taskCreate')} onClick={() => go({ page: 'createName' })} />}
+            {canManage && <TaskLink icon={AccountsIcon} label={t('detail.relManageOther')} onClick={() => go({ page: 'pick' })} />}
+            {canManage && <TaskLink icon={AccountsIcon} label={t('home.taskCreate')} onClick={() => go({ page: 'createName' })} />}
             <TaskLink icon={LogonIcon} label={t('home.seeAlsoManagePasswords')} />
           </div>
         </aside>

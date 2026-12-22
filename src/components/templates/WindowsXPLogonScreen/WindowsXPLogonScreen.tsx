@@ -3,8 +3,8 @@ import styles from './WindowsXPLogonScreen.module.scss';
 import { useTranslation } from 'react-i18next';
 import { useUsersStore } from '@/common/stores/usersStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
-import ShutdownIcon from '@/assets/windows-icons/shell32.dll_14_28-10.png';
-import { WelcomeBrand, WelcomeFrame } from '../WelcomeFrame/WelcomeFrame';
+import ShutdownIcon from '@/assets/icons/shut-down.svg';
+import { WelcomeBrand, WelcomeDivider, WelcomeFrame } from '../WelcomeFrame/WelcomeFrame';
 import { LogonTile } from './LogonTile';
 
 interface WindowsXPLogonScreenProps {
@@ -56,7 +56,7 @@ export const WindowsXPLogonScreen: React.FC<WindowsXPLogonScreenProps> = ({ onLo
       <div className={styles.brandSide}>
         <WelcomeBrand message={t('logon.instruction')} />
       </div>
-      <div className={styles.divider} />
+      <WelcomeDivider />
       <div className={styles.accounts} onKeyDown={handleKeyDown}>
         {users.map((user) => (
           <LogonTile

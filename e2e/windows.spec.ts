@@ -83,3 +83,35 @@ test('fermer la session vide le bureau', async ({ xp, page }) => {
   // Sécurité, réseau et volume : plus celle du Gestionnaire des tâches.
   await expect(page.locator('[class*=taskbarTools] img')).toHaveCount(3);
 });
+
+test('seule la barre de titre file vers la barre des tâches et la nouvelle place', async ({ xp, page }) => {
+  await xp.run('notepad');
+  const notepad = xp.window('Bloc-notes');
+  await expect(notepad).toBeVisible();
+  // Chaque trajet est noté : il est trop court pour être attrapé à coup sûr.
+  await page.evaluate(() => {
+    const flights: string[] = [];
+    Object.assign(window, { flights });
+    new MutationObserver((records) => {
+      for (const node of records.flatMap(({ addedNodes }) => [...addedNodes])) {
+        if (!(node instanceof HTMLElement) || !node.className.includes?.('captionFlight')) continue;
+        const shown = document.querySelector<HTMLElement>('div[data-window-id]:not([data-taskbar-button])')!;
+        const { width, height } = shown.getBoundingClientRect();
+        flights.push(`${node.textContent} ${width}x${height}`);
+      }
+    }).observe(document.body, { childList: true });
+  });
+  const flights = () => page.evaluate(() => (window as unknown as { flights: string[] }).flights);
+  const { width, height } = (await notepad.boundingBox())!;
+
+  await xp.titleBar(notepad).dblclick();
+  await expect.poll(async () => (await notepad.boundingBox())!.width).toBe(page.viewportSize()!.width);
+  await xp.minimize(notepad);
+  await xp.taskbarButton('Bloc-notes').click();
+  await expect(notepad).toBeVisible();
+
+  const title = await xp.titleBar(notepad).innerText();
+  // La fenêtre garde sa taille pendant qu'elle s'agrandit, et disparaît d'emblée quand elle se réduit.
+  expect(await flights()).toEqual([`${title} ${width}x${height}`, `${title} 0x0`, `${title} 0x0`]);
+  await expect(page.locator('[class*=captionFlight]')).toHaveCount(0);
+});

@@ -20,6 +20,9 @@ export const WelcomeFrame: React.FC<WelcomeFrameProps> = ({ footer, children, cl
   </div>
 );
 
+/** Trait vertical au milieu de l'écran : il reste quand « Bienvenue » remplace le logo. */
+export const WelcomeDivider: React.FC = () => <div className={styles.divider} />;
+
 /** Logo et phrase dessous, alignés à droite. */
 export const WelcomeBrand: React.FC<{ message: string }> = ({ message }) => {
   const { t } = useTranslation('common', { keyPrefix: 'session.logon' });

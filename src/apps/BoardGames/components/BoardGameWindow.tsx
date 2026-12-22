@@ -70,8 +70,8 @@ export const BoardGameWindow: React.FC<BoardGameWindowProps> = ({ windowId, name
           { label: tCommon('helpMenu'), items: [{ label: t('menu.about', { name }), onClick: () => setShowsAbout(true) }] },
         ]}
       />
-      <div className={styles.table}>
-        <div className={`${styles.board} ${styles[theme]}`} role="group" aria-label={name} onKeyDown={handleKeyDown}>
+      <div className={`${styles.table} ${styles[theme]}`}>
+        <div className={styles.board} role="group" aria-label={name} onKeyDown={handleKeyDown}>
           {squares.map(({ label, className = '', content }, square) => (
             <button
               key={square}

@@ -4,14 +4,14 @@
   position: relative;
   flex-shrink: 0;
   align-self: center;
-  width: 177px;
-  height: 159px;
+  width: 185px;
+  height: 163px;
 }
 
 .screen {
   position: absolute;
-  top: 15px;
-  left: 11px;
+  top: 17px;
+  left: 16px;
   width: 152px;
   height: 112px;
   overflow: hidden;
@@ -125,7 +125,10 @@
   }
 
   span:nth-child(2) {
-    background: var(--scroll-thumb);
+    box-sizing: border-box;
+    border: 5px solid transparent;
+    border-image: var(--scroll-thumb-v) 5 fill stretch;
+    background: none;
   }
 
   span:last-child {

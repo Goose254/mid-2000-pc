@@ -24,7 +24,6 @@
         "name": "{{rank}} de {{suit}}",
         "faceDown": "Carte retournée"
     },
-    "letters": "VDR",
     "currency": "EUR",
     "stock": "Talon",
     "menu": {

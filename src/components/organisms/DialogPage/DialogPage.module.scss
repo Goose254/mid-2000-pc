@@ -1,0 +1,166 @@
+.page {
+  position: relative;
+  flex-shrink: 0;
+  line-height: 13px;
+}
+
+// Les boîtes à part sont écrites en Microsoft Sans Serif, les feuilles en Tahoma.
+.dialog {
+  --font-ui: var(--font-dialog);
+
+  font-family: var(--font-ui);
+  // Sur un téléphone, la boîte défile dans son cadre.
+  max-width: calc(100vw - 6px);
+  max-height: calc(100vh - 70px);
+  overflow: auto;
+}
+
+.at {
+  position: absolute;
+
+  p {
+    margin: 0;
+  }
+
+  > :global(button) {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    min-width: 0;
+    padding: 0 2px;
+    text-align: center;
+  }
+
+  > label {
+    width: 100%;
+    min-height: 100%;
+  }
+
+  > div:has(> input),
+  > div:has(> input) > input {
+    height: 100%;
+  }
+
+  > [data-select] {
+    width: 100%;
+  }
+
+  > img {
+    display: block;
+  }
+
+  > input[type='range'] {
+    width: 100%;
+  }
+}
+
+.group {
+  position: absolute;
+
+  > fieldset {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #d0d0bf;
+    border-radius: 3px;
+    pointer-events: none;
+  }
+
+  legend {
+    margin-left: 6px;
+    padding: 0 3px;
+    color: #0046d5;
+  }
+}
+
+.link {
+  color: var(--link, #00f);
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 1px dotted #000;
+  }
+}
+
+.list {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--field-edge, #7f9db9);
+  background: #fff;
+  outline: none;
+  overflow: auto;
+
+  img {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  th {
+    height: 16px;
+    padding: 0 6px;
+    border-right: 1px solid var(--face-shadow);
+    border-bottom: 1px solid var(--face-shadow);
+    background: var(--header-face, #ebeadb);
+    font-weight: normal;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  td {
+    padding: 0 6px 0 4px;
+
+    > span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 17px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+  }
+
+  tr[aria-selected='true'] td {
+    background: var(--face);
+  }
+
+  &:focus tr[aria-selected='true'] td {
+    background: var(--selection, #316ac5);
+    color: var(--selection-text, #fff);
+  }
+}
+
+.checkRow {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 17px;
+  padding: 0 4px;
+
+  > span {
+    padding: 1px 3px 2px;
+    white-space: nowrap;
+  }
+
+  &[data-selected] > span {
+    background: var(--face);
+  }
+
+  &[data-selected]:has(:focus) > span {
+    background: var(--selection, #316ac5);
+    color: var(--selection-text, #fff);
+  }
+}

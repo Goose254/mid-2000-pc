@@ -1,5 +1,5 @@
 /* Ascenseurs de Windows XP, posés par `scrollbars.ts`. Les images viennent du
-   modèle de couleurs (voir `tools/controls/build.py`). */
+   modèle de couleurs (voir `tools/xp-assets/theme.py`). */
 [data-scrollable] {
   scrollbar-width: none;
 }
@@ -71,8 +71,7 @@
   flex: 1 0 0;
 }
 
-/* Le contour vient d'une image étirée par le milieu, la face d'un dégradé, avec
-   les quatre rainures au centre. */
+/* Seul le milieu de l'image s'étire ; les rainures sont au centre. */
 #root xp-scrollbar [data-part='thumb'] {
   position: absolute;
   top: 0;
@@ -80,33 +79,50 @@
   box-sizing: border-box;
   width: 17px;
   height: 17px;
-  border-style: solid;
-  border-width: var(--scroll-slice-px);
-  border-image: var(--scroll-thumb) var(--scroll-slice) stretch;
-  background:
-    var(--scroll-grip-v) center / 7px 8px no-repeat padding-box,
-    linear-gradient(90deg, var(--scroll-face)) padding-box;
+  border: 5px solid transparent;
+  border-image: var(--thumb) 5 fill stretch;
+  background: none;
+}
+
+#root xp-scrollbar [data-part='thumb']::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  background: var(--grip) center no-repeat;
+}
+
+#root xp-scrollbar[data-axis='y'] [data-part='thumb'] {
+  --thumb: var(--scroll-thumb-v);
+  --grip: var(--scroll-grip-v);
 }
 
 #root xp-scrollbar[data-axis='x'] [data-part='thumb'] {
-  background:
-    var(--scroll-grip-h) center / 8px 7px no-repeat padding-box,
-    linear-gradient(180deg, var(--scroll-face)) padding-box;
+  --thumb: var(--scroll-thumb-h);
+  --grip: var(--scroll-grip-h);
 }
 
 #root xp-scrollbar [data-part='thumb'][hidden] {
   display: none;
 }
 
-#root xp-scrollbar [data-part='thumb']:hover {
-  --scroll-thumb: var(--scroll-thumb-hot);
-  --scroll-face: var(--scroll-face-hot);
+#root xp-scrollbar[data-axis='y'] [data-part='thumb']:hover {
+  --thumb: var(--scroll-thumb-v-hot);
+  --grip: var(--scroll-grip-v-hot);
 }
 
-#root xp-scrollbar [data-part='thumb'][data-held],
-#root xp-scrollbar [data-part='thumb']:active {
-  --scroll-thumb: var(--scroll-thumb-down);
-  --scroll-face: var(--scroll-face-down);
+#root xp-scrollbar[data-axis='x'] [data-part='thumb']:hover {
+  --thumb: var(--scroll-thumb-h-hot);
+  --grip: var(--scroll-grip-h-hot);
+}
+
+#root xp-scrollbar[data-axis='y'] [data-part='thumb']:is([data-held], :active) {
+  --thumb: var(--scroll-thumb-v-down);
+  --grip: var(--scroll-grip-v-down);
+}
+
+#root xp-scrollbar[data-axis='x'] [data-part='thumb']:is([data-held], :active) {
+  --thumb: var(--scroll-thumb-h-down);
+  --grip: var(--scroll-grip-h-down);
 }
 
 #root xp-scrollbar[data-axis='y'] [data-part='back'] {

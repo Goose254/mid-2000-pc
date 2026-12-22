@@ -4,7 +4,7 @@ import styles from './browser.module.scss';
 
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import { openPath } from '@/apps/openPath';
-import HtmlIcon from '@/assets/program-icons/IEXPLORE.EXE_14_32529-8.png';
+import HtmlIcon from '@/assets/icons/html-file.svg';
 import { childPath, getBaseName, getParentPath, useFsStore } from '@/common/fs';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';

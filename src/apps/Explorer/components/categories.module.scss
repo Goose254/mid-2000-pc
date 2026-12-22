@@ -2,7 +2,7 @@
   flex: 1;
   min-width: 0;
   padding: 24px 0 20px 21px;
-  background: var(--explorer-category, #6375d6) url('../../../assets/icons/control-panel-watermark.svg') right bottom / 290px no-repeat local;
+  background: var(--explorer-category, #6375d6) var(--explorer-category-art, url('../../../assets/pictures/control-panel-blue.png')) right bottom no-repeat local;
   color: #fff;
   overflow-y: auto;
 
@@ -101,7 +101,7 @@
       width: 16px;
       height: 16px;
       flex-shrink: 0;
-      background: url('../../../assets/icons/address-go.svg') center / 16px no-repeat;
+      background: url('../../../assets/icons/address-go.png') center / 16px no-repeat;
     }
   }
 }

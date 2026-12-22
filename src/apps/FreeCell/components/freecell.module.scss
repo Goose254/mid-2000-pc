@@ -8,15 +8,13 @@
   position: absolute;
   top: 24px;
   left: 297px;
+  box-sizing: border-box;
   width: 38px;
   height: 38px;
+  padding: 2px;
   border: 1px solid;
   border-color: #00c000 #004000 #004000 #00c000;
   background: #008000;
-}
-
-.left {
-  transform: scaleX(-1);
 }
 
 .bar {

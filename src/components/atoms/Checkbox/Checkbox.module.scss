@@ -16,44 +16,34 @@
   pointer-events: none;
 }
 
+// Une bande de huit cases : vide puis cochée, chaque fois normale, survolée, enfoncée, éteinte.
 .checkboxIndicator {
-  position: relative;
+  --checkbox-row: 0;
   width: 13px;
   height: 13px;
   flex-shrink: 0;
-  border: 1px solid #1c5180;
-  box-sizing: border-box;
-  background: linear-gradient(135deg, #dcdcd7 10%, #fff 90%);
+  background: var(--check-art) 0 calc((var(--checkbox-row) + var(--checkbox-state, 0)) * -13px) no-repeat;
 }
 
-.checkboxInput:checked + .checkboxIndicator::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--check-mark) 2px 2px / 7px 7px no-repeat;
+.checkboxInput:checked + .checkboxIndicator {
+  --checkbox-row: 4;
 }
 
 .checkboxRoot:hover .checkboxInput:not(:disabled) + .checkboxIndicator {
-  box-shadow: inset 1px 1px #fff0cf, inset -1px -1px #f8b330, inset 2px 2px #fdd889, inset -2px -2px #fbc761;
+  --checkbox-state: 1;
 }
 
 .checkboxRoot:active .checkboxInput:not(:disabled) + .checkboxIndicator {
-  background: linear-gradient(135deg, #b0b0a7, #e3e1d2);
-  box-shadow: none;
+  --checkbox-state: 2;
+}
+
+.checkboxInput:disabled + .checkboxIndicator {
+  --checkbox-state: 3;
 }
 
 .checkboxInput:focus-visible ~ .checkboxLabel {
   outline: 1px dotted #000;
   outline-offset: 1px;
-}
-
-.checkboxInput:disabled + .checkboxIndicator {
-  border-color: var(--off-edge, #cac8bb);
-  background: #fff;
-}
-
-.checkboxInput:disabled + .checkboxIndicator::after {
-  background-image: var(--check-mark-off);
 }
 
 .checkboxInput:disabled ~ .checkboxLabel {

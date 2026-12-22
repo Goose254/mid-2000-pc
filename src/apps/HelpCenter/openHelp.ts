@@ -35,6 +35,9 @@ const TOPICS: Record<string, string | null> = {
   'eventvwr.msc': 'maintenance',
   'msconfig.exe': 'maintenance',
   'taskmgr.exe': 'taskmgr',
+  'wscui.cpl': 'security',
+  'firewall.cpl': 'firewall',
+  'wuaucpl.cpl': 'maintenance',
   'winmine.exe': null,
 };
 

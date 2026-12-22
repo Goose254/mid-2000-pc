@@ -48,6 +48,7 @@
   --explorer-pane-bottom: #b1b3c8;
   --explorer-primary-group: #f0f1f5;
   --explorer-category: #b1b3c8;
+  --explorer-category-art: url('../../assets/pictures/control-panel-silver.png');
   --explorer-group: #f0f1f5;
   --explorer-group-end: #d6d7e0;
   --explorer-link: #3f3d3d;
@@ -55,11 +56,17 @@
   --explorer-primary: #77788f;
   --explorer-primary-end: #a2a4b8;
   --explorer-primary-hover: #e6e6e6;
+  --caption: #c0c0c0;
+  --caption-end: #c8c8c8;
+  --caption-text: #0e1010;
   --title-color: #0e1010;
   --title-shadow: 1px 1px #c7c2d1;
   --title-color-inactive: #a2a1a1;
   --taskbar-color: #404040;
+  --taskbar-color-active: #fff;
+  --taskbar-count-color: #ff7442;
+  --tray-color: #000;
   --taskbar-shadow: none;
   --size-grip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M9 1h2v2H9zM5 5h2v2H5zM9 5h2v2H9zM1 9h2v2H1zM5 9h2v2H5zM9 9h2v2H9z' fill='%23fff'/%3E%3Cpath d='M8 0h2v2H8zM4 4h2v2H4zM8 4h2v2H8zM0 8h2v2H0zM4 8h2v2H4zM8 8h2v2H8z' fill='%23a5a5ad'/%3E%3C/svg%3E");
-  --start-actions: #1c1c28;
+  --start-actions: #000;
 }

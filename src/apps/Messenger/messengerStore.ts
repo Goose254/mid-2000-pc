@@ -98,7 +98,7 @@ export const useMessengerStore = create<MessengerState>((set, get) => {
     later(() => {
       edit(friend, () => ({ isTyping: false }));
       addLine(friend, friend, text);
-      playSound('balloon');
+      playSound('messengerMessage');
       if (!isConversationActive(friend)) announce({ friend, kind: 'message', text });
     }, read + type);
   };
@@ -113,13 +113,13 @@ export const useMessengerStore = create<MessengerState>((set, get) => {
       set({ status: 'connecting' });
       later(() => {
         set({ status: 'online' });
-        playSound('ding');
+        playSound('messengerOnline');
       }, 1800);
       later(() => !get().conversations.sophie && receive('sophie', 'first'), SOPHIE_MS);
       later(() => {
         set({ presence: { ...get().presence, josette: 'online' } });
         announce({ friend: 'josette', kind: 'online', text: '' });
-        playSound('ding');
+        playSound('messengerOnline');
       }, JOSETTE_MS);
     },
     signOut: () => {

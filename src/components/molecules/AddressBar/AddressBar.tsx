@@ -4,7 +4,7 @@ import styles from './AddressBar.module.scss';
 
 import { Input } from '@/components/atoms/Input/Input';
 import { WindowToolbar } from '@/components/atoms/WindowToolbar/WindowToolbar';
-import GoIcon from '@/assets/icons/address-go.svg';
+import GoIcon from '@/assets/icons/address-go.png';
 
 interface AddressBarProps {
   label: string;

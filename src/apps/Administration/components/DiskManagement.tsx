@@ -4,8 +4,8 @@ import styles from './administration.module.scss';
 
 import { formatDiskSize, LocalDiskIcon, VIRTUAL_DRIVES } from '@/apps/Explorer/model';
 import { openPath } from '@/apps/openPath';
-import OpticalIcon from '@/assets/icons/device-optical.svg';
-import DiskIcon from '@/assets/icons/device-disk.svg';
+import OpticalIcon from '@/assets/icons/device-optical.png';
+import DiskIcon from '@/assets/icons/device-disk.png';
 import { ConsoleFrame, SnapInProps } from './ConsoleFrame';
 
 /** Gestion des disques : les volumes, puis chaque disque en barre. */

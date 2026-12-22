@@ -12,6 +12,7 @@ import { Button } from '@/components/atoms/Button/Button';
 import { StatusBarItem } from '@/components/atoms/StatusBarItem/StatusBarItem';
 import { WindowStatusBar } from '@/components/atoms/WindowStatusBar/WindowStatusBar';
 import { MenuBar } from '@/components/molecules/MenuBar/MenuBar';
+import { PopupMenu } from '@/components/molecules/PopupMenu/PopupMenu';
 import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
 import MailIcon from '@/assets/icons/mail-new.svg';
 import { EMOTICONS, Emoticon as EmoticonName, parseMessage } from '../conversation';
@@ -51,6 +52,7 @@ export const ConversationWindow: React.FC<{ windowId: string; friend: Friend }> 
   const [isSaving, setIsSaving] = useState(false);
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const pickerButtonRef = useRef<HTMLButtonElement>(null);
   const lines = conversation?.lines ?? [];
   const name = tContact(friend);
   const isBlocked = settings.blocked.includes(friend);
@@ -66,6 +68,11 @@ export const ConversationWindow: React.FC<{ windowId: string; friend: Friend }> 
     useMessengerStore.getState().send(friend, text.trim());
     setText('');
     inputRef.current?.focus();
+  };
+  /** Le panneau s'ouvre vers le haut, et peut dépasser de la fenêtre. */
+  const abovePicker = () => {
+    const { left = 0, top = 0 } = pickerButtonRef.current?.getBoundingClientRect() ?? {};
+    return { left, top, bottom: window.innerHeight };
   };
   const insert = (name: EmoticonName) => {
     setText(`${text}${text && !text.endsWith(' ') ? ' ' : ''}${EMOTICONS[name][0]} `);
@@ -83,7 +90,7 @@ export const ConversationWindow: React.FC<{ windowId: string; friend: Friend }> 
   const lastTime = last && new Intl.DateTimeFormat(i18n.language, { dateStyle: 'short', timeStyle: 'short' }).format(last.time);
 
   return (
-    <div className={`${styles.window} ${styles.withStatus}`}>
+    <div className={styles.window}>
       <MenuBar
         menus={[
           {
@@ -122,17 +129,19 @@ export const ConversationWindow: React.FC<{ windowId: string; friend: Friend }> 
             )}
           </div>
           <div className={styles.tools}>
-            <button type="button" aria-expanded={showsPicker} onClick={() => setShowsPicker(!showsPicker)}>
+            <button ref={pickerButtonRef} type="button" aria-expanded={showsPicker} onClick={() => setShowsPicker(!showsPicker)}>
               <Emoticon name="smile" code="" /> {t('emoticons')}
             </button>
             {showsPicker && (
-              <div className={styles.picker}>
-                {(Object.keys(EMOTICONS) as EmoticonName[]).map((emoticon) => (
-                  <button key={emoticon} type="button" title={EMOTICONS[emoticon][0]} onClick={() => insert(emoticon)}>
-                    <Emoticon name={emoticon} code={EMOTICONS[emoticon][0]} />
-                  </button>
-                ))}
-              </div>
+              <PopupMenu anchor={abovePicker()} triggerRef={pickerButtonRef} onClose={() => setShowsPicker(false)}>
+                <div className={styles.picker} role="menu" aria-label={t('emoticons')}>
+                  {(Object.keys(EMOTICONS) as EmoticonName[]).map((emoticon) => (
+                    <button key={emoticon} type="button" role="menuitem" title={EMOTICONS[emoticon][0]} onClick={() => insert(emoticon)}>
+                      <Emoticon name={emoticon} code={EMOTICONS[emoticon][0]} />
+                    </button>
+                  ))}
+                </div>
+              </PopupMenu>
             )}
           </div>
           <div className={styles.entry}>

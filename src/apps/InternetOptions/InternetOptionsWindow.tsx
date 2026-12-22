@@ -14,14 +14,14 @@ import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { Input } from '@/components/atoms/Input/Input';
 import { Radio } from '@/components/atoms/Radio/Radio';
 import { SheetWindow } from '@/components/organisms/PropertySheet/SheetWindow';
-import HomeIcon from '@/assets/icons/browser-home.svg';
-import HistoryIcon from '@/assets/icons/browser-history.svg';
-import ConnectionIcon from '@/assets/icons/network.svg';
-import GlobeIcon from '@/assets/icons/region.svg';
+import HomeIcon from '@/assets/icons/inet-home.png';
+import HistoryIcon from '@/assets/icons/inet-history.svg';
+import ConnectionIcon from '@/assets/icons/inet-connection.png';
+import GlobeIcon from '@/assets/icons/inet-zone.svg';
 import LanIcon from '@/assets/icons/lan.svg';
-import PrivacyIcon from '@/assets/icons/security.svg';
-import AddressesIcon from '@/assets/icons/mail-addresses.svg';
-import ProgramsIcon from '@/assets/icons/program.svg';
+import PrivacyIcon from '@/assets/icons/inet-privacy.png';
+import AddressesIcon from '@/assets/icons/inet-personal.png';
+import ProgramsIcon from '@/assets/icons/inet-programs.png';
 
 const UNDERLINES: Underline[] = ['always', 'hover', 'never'];
 

@@ -124,6 +124,22 @@ built site in a real browser, on desktop and phone.
 **What is kept in the browser.** Everything is local, in `localStorage`: the
 file system, the user accounts, the settings, the history and the scores. There is no server and no online account.
 
+**Original images and sounds.** Icons, the Luna theme, cards, sounds and
+characters come from a Windows XP CD, read by `tools/xp-assets/` (Python)
+without installing or running anything from it:
+
+```bash
+pip install pefile pillow
+# E:/I386: the CD, or the mounted ISO image. ffmpeg converts the long sounds.
+python tools/xp-assets/build.py E:/I386
+# Only some of them
+python tools/xp-assets/build.py E:/I386 --only icons,theme
+```
+
+The output goes to `src/assets` and to the `*-art.css` sheets in `src/styles`;
+it is versioned, so the tool is only needed to rebuild it. Neither the ISO
+image nor Microsoft's fonts are in the repository.
+
 ## Tech stack
 
 - [React 18](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
@@ -172,7 +188,7 @@ npm run preview
 This project is a nostalgic tribute to Windows XP, made for fun. It is
 **not affiliated with, sponsored by, or endorsed by Microsoft Corporation**.
 Windows XP and its visual and audio elements (icons, the Bliss wallpaper,
-system sounds, boot screens) are trademarks and works of Microsoft
+the Luna theme, system sounds, characters, boot screens) are trademarks and works of Microsoft
 Corporation, used here solely as a tribute/parody. The project's source code
 is released under the [MIT licence](LICENSE); the assets evoking Windows XP
 are excluded from it.

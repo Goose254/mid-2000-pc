@@ -18,9 +18,8 @@ import { systemNow } from '@/common/utils/systemClock';
 import { MenuBar } from '@/components/molecules/MenuBar/MenuBar';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
-import InfoIcon from '@/assets/program-icons/msinfo32.exe_14_128-6.png';
-import InfoSmallIcon from '@/assets/program-icons/msinfo32.exe_14_128-7.png';
-import FolderIcon from '@/assets/windows-icons/folder-16.png';
+import InfoIcon from '@/assets/icons/system-information.svg';
+import FolderIcon from '@/assets/icons/folder.svg';
 import { Tree } from './Tree';
 
 const CHILDREN: Record<string, string[]> = {
@@ -139,7 +138,7 @@ export const SystemInformationMainWindow: React.FC<SingleWindowProps> = ({ windo
           nodes={['summary']}
           childrenOf={(id) => CHILDREN[id] ?? []}
           labelOf={(id) => t(`category.${id}`)}
-          iconOf={(id) => (CHILDREN[id] ? InfoSmallIcon : FolderIcon)}
+          iconOf={(id) => (CHILDREN[id] ? InfoIcon : FolderIcon)}
           open={open}
           selected={selected}
           onSelect={setSelected}

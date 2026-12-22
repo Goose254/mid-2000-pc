@@ -1,74 +1,26 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { PixelIcon } from '@/components/atoms/PixelIcon/PixelIcon';
+import { StripIcon } from '@/components/atoms/StripIcon/StripIcon';
+import Icons from '@/assets/toolbars/wordpad.png';
 
-/** Dessins de la barre d'outils, dans la palette de seize couleurs de WordPad. */
-const ICONS = {
-  new: [
-    '.............', '.########....', '.#oooooo##...', '.#oooooo#o#..', '.#oooooo####.', '.#ooooooooo#.', '.#ooooooooo#.', '.#ooooooooo#.',
-    '.#ooooooooo#.', '.#ooooooooo#.', '.#ooooooooo#.', '.#ooooooooo#.', '.#ooooooooo#.', '.###########.',
-  ],
-  open: [
-    '................', '..........###...', '.........#...#.#', '..............##', '..####.......###', '.#yoyo#######...', '.#oyoyoyoyoy#...', '.#yoyoyoyoyo#...',
-    '.#oyoy##########', '.#yoy#vvvvvvvv#.', '.#oy#vvvvvvvv#..', '.#y#vvvvvvvv#...', '.##vvvvvvvv#....', '.##########.....',
-  ],
-  save: [
-    '................', '.##############.', '.#v#oooooooo#v#.', '.#v#oooooooo###.', '.#v#oooooooo#v#.', '.#v#oooooooo#v#.', '.#v#oooooooo#v#.', '.#vv########vv#.',
-    '.#vvvvvvvvvvvv#.', '.#vv#########v#.', '.#vv#####oo##v#.', '.#vv#####oo##v#.', '.#vv#####oo##v#.', '..#############.',
-  ],
-  print: [
-    '................', '.....#########..', '....#oooooooo#..', '....#o####oo#...', '...#oooooooo#...', '...#o####oo###..', '..#oooooooo#s#..', '.###########s##.',
-    '#ssssssssss#s#s#', '#############ss#', '#ssssssyyys#s#s#', '#ssssssssss###..', '#############s#.', '.#sssssssss#s#..', '..###########...',
-  ],
-  preview: [
-    '#########.......', '#ooooooo##......', '#ooooooo#o#.....', '#ooooooo####....', '#oooooooooo#....', '#oooooo####.....', '#ooooo#cooc#....', '#oooo#cooooo#...',
-    '#oooo#ooooos#...', '#oooo#oooosc#...', '#ooooo#cosc#o...', '#oooooo#####....', '#oooooooooo###..', '#oooooooooo#.##.', '############..#.',
-  ],
-  find: [
-    '................', '...###....###...', '...#o#....#o#...', '...###....###...', '..#####..#####..', '..#o###..#o###..', '.#############..', '.#o####..#o####.',
-    '.#o####..#o####.', '.#o##########o#.', '.######..######.', '.#o###....#o##..', '.#####....#####.', '.#####....#####.',
-  ],
-  cut: [
-    '................', '....#.....#.....', '....#.....#.....', '....##...##.....', '.....#...#......', '.....##.##......', '......###.......', '......###.......',
-    '.....nn.nn......', '...nnn...nnn....', '..n..n...n..n...', '..n..n...n..n...', '..n..n...n..n...', '...nn.....nn....',
-  ],
-  copy: [
-    '................', '.#######........', '.#ooooo##.......', '.#o###o#o#......', '.#ooooo####.....', '.#o####nnnnnn...', '.#ooooonoooonn..', '.#o####no##ono..',
-    '.#ooooonoooonnn.', '.#o####no####on.', '.#ooooonoooooon.', '.######no####on.', '.......noooooon.', '.......nnnnnnnn.',
-  ],
-  paste: [
-    '................', '......####......', '..#####yy#####..', '.#vsv#yyyy#vsv#.', '.#sv########sv#.', '.#vsvsvsvsvsvs#.', '.#svsvnnnnnnnv#.', '.#vsvsnooooonn..',
-    '.#svsvnooooonon.', '.#vsvsno###onnnn', '.#svsvnoooooooon', '.#vsvsno#####oon', '..####noooooooon', '......nnnnnnnnnn',
-  ],
-  undo: [
-    '................', '................', '................', '................', '.......nnnn.....', '.n...nn....n....', '.nn.n.......n...', '.nnn........n...',
-    '.nnnn.......n...', '.nnnnn.....n....', '...........n....', '..........n.....', '................', '................',
-  ],
-  date: [
-    '.nnnnnnnnn......', '.nbbbnbbbn#.....', '.nnnnnnnnn#.....', '.nooooooon#.....', '.nommommon#.....', '.noommoomn#.....', '.noomomoo####...', '.noomommo#yoy#..',
-    '.nooooo##yoooy#.', '.nnnnnn#yooo#oy#', '..#####yoo##ooo#', '......##yooooy#.', '.......#yyoyy#..', '........#####...',
-  ],
+/** Les outils, dans l'ordre de la bande. */
+const TOOLS = [
+  'new', 'open', 'save', 'print', 'preview', 'find', 'cut', 'copy', 'paste', 'undo', 'date',
+  'bold', 'italic', 'underline', 'color', 'left', 'center', 'right', 'bullets',
+] as const;
+
+export type ToolName = (typeof TOOLS)[number];
+
+/** Sur le CD français, « Gras » et « Souligné » ont leur initiale : en anglais, il faut un B et un U. */
+const ENGLISH: Partial<Record<ToolName, string[]>> = {
   bold: ['.######...', '..##..##..', '..##..##..', '..##..##..', '..#####...', '..##..##..', '..##..##..', '..##..##..', '.######...'],
-  italic: ['......#####.', '.......###..', '......###...', '.....###....', '.....###....', '....###.....', '...###......', '...###......', '.#####......'],
   underline: ['####.####', '.##...##.', '.##...##.', '.##...##.', '.##...##.', '.##...##.', '.##...##.', '..#####..', '.........', '#########'],
-  color: [
-    '......######....', '....##oyoyo##...', '...#oy##oyoyo#..', '...#y#pp#y##y#..', '..#yo#pp#o#c#o#.', '..#oyo##oy##yo#.', '..##yoyoyoyoyo#.', '...##oy##oyoy#..',
-    '...###o#r#oyo#..', '..#.##y##yoy#...', '..#.#.#yoyo#....', '..####.####.....', '.#...#..........', '###.###.........',
-  ],
-  left: ['###########', '...........', '########...', '...........', '###########', '...........', '#######....', '...........', '###########', '...........', '########...'],
-  center: ['###########', '...........', '..#######..', '...........', '###########', '...........', '...#####...', '...........', '###########', '...........', '..#######..'],
-  right: ['###########', '...........', '...########', '...........', '###########', '...........', '....#######', '...........', '###########', '...........', '...########'],
-  bullets: [
-    'nnn...........', 'nnn..########.', 'nnn...........', '..............', '..............', 'nnn...........', 'nnn..########.', 'nnn...........',
-    '..............', '..............', 'nnn...........', 'nnn..########.', 'nnn...........',
-  ],
-} satisfies Record<string, string[]>;
+};
 
-export type ToolName = keyof typeof ICONS;
-
-/** Un outil grisé : un seul gris, et son reflet blanc un point plus bas. */
-const GREYED = Object.fromEntries([...'#nybvcrmgpls'].map((key) => [key, '#aca899']));
-
-export const ToolIcon: React.FC<{ name: ToolName; disabled?: boolean }> = ({ name, disabled }) => (
-  <PixelIcon rows={ICONS[name].map((row) => (disabled ? row.replace(/o/g, '.') : row))} colors={disabled ? GREYED : undefined} />
-);
+export const ToolIcon: React.FC<{ name: ToolName; disabled?: boolean }> = ({ name, disabled }) => {
+  const { i18n } = useTranslation();
+  const letter = i18n.language.startsWith('fr') ? undefined : ENGLISH[name];
+  return letter ? <PixelIcon rows={letter} /> : <StripIcon strip={Icons} index={TOOLS.indexOf(name)} disabled={disabled} />;
+};

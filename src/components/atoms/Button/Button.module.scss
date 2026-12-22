@@ -1,12 +1,7 @@
-// Les dégradés, relevés sur Windows XP, viennent du modèle de couleurs.
-$face: var(--button-face);
-$face-pressed: var(--button-face-down);
-$ring: var(--button-ring);
-$ring-hot: var(--button-ring-hot);
-
-// Liseré de deux pixels (bouton par défaut ou survolé) autour de la face.
-@mixin ring($colors) {
-  background: $face 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat padding-box, $colors padding-box;
+// Boutons de Windows XP : une image par état, dont seuls les coins gardent leur
+// taille. Elle déborde d'un pixel, pour le relief autour du bouton.
+@mixin face($state: '') {
+  border-image-source: var(--button-art#{$state});
 }
 
 .xpButton {
@@ -20,23 +15,21 @@ $ring-hot: var(--button-ring-hot);
   line-height: 13px;
   box-sizing: border-box;
   text-align: left;
-  border: 1px solid var(--button-edge, #003c74);
-  border-radius: 3px;
-  background: $face padding-box;
-  // Léger relief autour du bouton : creux au-dessus, reflet dessous.
-  box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.05), 0 1px 0 rgba(255, 255, 255, 0.6);
+  border: 1px solid transparent;
+  border-image: var(--button-art) 9 8 fill / 9px 8px / 1px stretch;
+  background: none;
 
   &:focus,
   &[data-autofocus]:not(:disabled) {
-    @include ring($ring);
+    @include face('-default');
   }
 
   &:not(:disabled):hover {
-    @include ring($ring-hot);
+    @include face('-hot');
   }
 
   &:not(:disabled):active {
-    background: $face-pressed padding-box;
+    @include face('-down');
   }
 
   &:focus-visible {
@@ -46,11 +39,9 @@ $ring-hot: var(--button-ring-hot);
 
   &:disabled {
     color: #a1a192;
-    border-color: var(--off-edge, #c9c7ba);
-    background: var(--off-face, #f5f4ea);
-    box-shadow: none;
+    @include face('-off');
   }
-  
+
   &.small {
     min-width: 59px;
     min-height: 19px;

@@ -1,6 +1,6 @@
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { getWindowIdForInstance } from '@/common/utils/windowId';
-import MessageIcon from '@/assets/icons/mail-unread.svg';
+import MessageIcon from '@/assets/icons/mail-unread.png';
 import { Compose } from './components/Compose';
 import { ReadMessage } from './components/ReadMessage';
 import type { Draft, Message } from './mailStore';

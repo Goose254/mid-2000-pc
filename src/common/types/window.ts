@@ -47,6 +47,4 @@ export interface WindowInfo {
   // Position and size before maximize (for restoration animation)
   preMaximizePosition?: { x: number; y: number };
   preMaximizeSize?: { width: number; height: number };
-  // Taskbar button position (for minimize/restore animation)
-  taskbarButtonRect?: DOMRect;
 }

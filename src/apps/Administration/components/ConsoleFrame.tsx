@@ -8,8 +8,8 @@ import { WindowToolbar } from '@/components/atoms/WindowToolbar/WindowToolbar';
 import { WindowToolbarButton } from '@/components/atoms/WindowToolbarButton/WindowToolbarButton';
 import { MenuBar, MenuEntry } from '@/components/molecules/MenuBar/MenuBar';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
-import FolderIcon from '@/assets/windows-icons/folder-16.png';
-import HelpIcon from '@/assets/windows-icons/shell32.dll_14_263-10.png';
+import FolderIcon from '@/assets/icons/folder.svg';
+import HelpIcon from '@/assets/icons/help.svg';
 import ConsoleIcon from '@/assets/icons/computer-management.svg';
 
 export interface ConsoleAction extends MenuEntry {

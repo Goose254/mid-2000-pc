@@ -37,6 +37,9 @@ test("les menus restent entiers à l'écran", async ({ xp, page }) => {
 test('le menu Démarrer se parcourt au clavier', async ({ xp, page }) => {
   await xp.startButton.click();
   await expect(xp.menuItem('Internet')).toBeVisible();
+  for (const [label, width] of [['Internet', 32], ['Mes images', 24], ['Ma musique', 24], ['Poste de travail', 24], ['Configurer les programmes par défaut', 24], ['Exécuter...', 24]] as const) {
+    expect(await xp.menuItem(label).locator('img').first().boundingBox(), label).toMatchObject({ width, height: width });
+  }
   await page.keyboard.press('b');
   await expect(xp.window('Bloc-notes')).toBeVisible();
   await expect(xp.menuItem('Internet')).toHaveCount(0);

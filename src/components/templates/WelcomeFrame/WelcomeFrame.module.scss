@@ -35,6 +35,11 @@
     linear-gradient(90deg, #3934ad, #00309c);
 }
 
+.divider {
+  flex: 0 0 1px;
+  background: linear-gradient(rgba(148, 176, 239, 0) 1%, #91aeee 50%, rgba(148, 176, 239, 0) 99%);
+}
+
 .brand {
   display: flex;
   flex-direction: column;

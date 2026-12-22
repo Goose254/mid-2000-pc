@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './WindowsXPLogoffScreen.module.scss';
 
-import { playSound } from '@/common/sound/playSound';
+import { playGoodbye } from '@/common/sound/playSound';
 import { WelcomeBrand, WelcomeFrame } from '../WelcomeFrame/WelcomeFrame';
 
 interface WindowsXPLogoffScreenProps {
@@ -21,14 +21,14 @@ export const WindowsXPLogoffScreen: React.FC<WindowsXPLogoffScreenProps> = ({ va
   const stepCount = steps.length;
 
   useEffect(() => {
-    playSound('logoff');
+    playGoodbye(variant);
     const timer = setTimeout(onComplete, duration);
     const stepTimer = setInterval(() => setStep((current) => Math.min(current + 1, stepCount - 1)), duration / 4);
     return () => {
       clearTimeout(timer);
       clearInterval(stepTimer);
     };
-  }, [onComplete, duration, stepCount]);
+  }, [onComplete, duration, stepCount, variant]);
 
   return (
     <WelcomeFrame className={styles.logoff}>

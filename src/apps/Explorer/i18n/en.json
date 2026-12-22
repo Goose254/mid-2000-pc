@@ -463,6 +463,8 @@
         "character": {
             "dog": "The dog",
             "wizard": "The wizard",
+            "courtney": "Courtney",
+            "earl": "Earl",
             "none": "No one: no animated character"
         },
         "hint": "To start your search, follow the instructions in the left pane."

@@ -15,7 +15,7 @@ import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { FormDialog } from '@/components/organisms/Dialog/FormDialog';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
-import AddIcon from '@/assets/icons/contact.svg';
+import AddIcon from '@/assets/icons/contact.png';
 import MailIcon from '@/assets/icons/mail-new.svg';
 import MessengerIcon from '@/assets/icons/messenger.svg';
 import { isFriend, nicknameOf, Status, STATUSES, useMessengerSettings, useMessengerStore } from '../messengerStore';

@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { readStored, writeStored } from '../utils/storage';
+import { currentWallpaper } from '../wallpapers';
 
 const STORAGE_KEY = 'mid-2000-pc-display-v1';
 
@@ -53,9 +54,14 @@ interface DisplayState {
   change: (changes: Partial<DisplaySettings>) => void;
 }
 
+const readSettings = (): DisplaySettings => {
+  const settings = { ...DEFAULT_DISPLAY, ...(readStored(STORAGE_KEY) as Partial<DisplaySettings> | null) };
+  return { ...settings, wallpaper: currentWallpaper(settings.wallpaper) };
+};
+
 /** Réglages de « Propriétés de Affichage », conservés d'une visite à l'autre. */
 export const useDisplayStore = create<DisplayState>((set, get) => ({
-  settings: { ...DEFAULT_DISPLAY, ...(readStored(STORAGE_KEY) as Partial<DisplaySettings> | null) },
+  settings: readSettings(),
   change: (changes) => {
     const settings = { ...get().settings, ...changes };
     writeStored(STORAGE_KEY, settings);

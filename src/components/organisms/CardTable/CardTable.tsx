@@ -158,7 +158,7 @@ export const CardTable: React.FC<CardTableProps> = ({ cards, piles, width, back 
           return (
             <img
               key={card.id}
-              src={card.isUp ? faceUrl(card.face, t('letters')) : backUrl(back)}
+              src={card.isUp ? faceUrl(card.face) : backUrl(back)}
               alt={nameOf(card)}
               data-pile={card.pile}
               draggable={false}

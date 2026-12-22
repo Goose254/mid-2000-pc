@@ -131,6 +131,22 @@ ordinateur et sur téléphone.
 réglages, l'historique et les scores. Il n'y a ni
 serveur ni compte en ligne.
 
+**Images et sons d'origine.** Icônes, thème Luna, cartes, sons et personnages
+viennent d'un CD de Windows XP, lus par `tools/xp-assets/` (Python) sans rien
+installer ni exécuter du CD :
+
+```bash
+pip install pefile pillow
+# E:/I386 : le CD, ou l'image ISO montée. ffmpeg convertit les sons longs.
+python tools/xp-assets/build.py E:/I386
+# Une partie seulement
+python tools/xp-assets/build.py E:/I386 --only icons,theme
+```
+
+Le résultat est dans `src/assets` et dans les feuilles `*-art.css` de
+`src/styles` ; il est versionné, l'outil ne sert qu'à le refaire. L'image ISO
+et les polices de Microsoft ne sont pas dans le dépôt.
+
 ## Stack technique
 
 - [React 18](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
@@ -179,7 +195,7 @@ npm run preview
 Ce projet est un hommage nostalgique à Windows XP, réalisé pour le plaisir. Il
 n'est **ni affilié à, ni sponsorisé, ni approuvé par Microsoft Corporation**.
 Windows XP ainsi que ses éléments visuels et sonores (icônes, fond d'écran
-Bliss, sons système, écrans de démarrage) sont des marques et des œuvres de
+Bliss, thème Luna, sons système, personnages, écrans de démarrage) sont des marques et des œuvres de
 Microsoft Corporation, utilisés ici uniquement à titre d'hommage/parodie. Le
 code source du projet est publié sous [licence MIT](LICENSE) ; les assets
 évoquant Windows XP en sont exclus.

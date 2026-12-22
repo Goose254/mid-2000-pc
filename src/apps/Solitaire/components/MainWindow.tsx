@@ -12,6 +12,8 @@ import { WindowToolbarMenuButton } from '@/components/atoms/WindowToolbarMenuBut
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
+import RecycleStock from '@/assets/cards/stock-recycle.png';
+import EmptyStock from '@/assets/cards/stock-empty.png';
 import { backUrl, CARD_HEIGHT, CARD_WIDTH, faceUrl } from '../cardArt';
 import { canRecycle, Card, deal, draw, Game, isWon, move, Pile, sendAllHome, sendHome, tick, timeBonus, turnUp } from '../game';
 import { layoutTable, pileAt, PlacedCard } from '../layout';
@@ -49,7 +51,6 @@ export const SolitaireMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =
   const [size, setSize] = useState({ width: 573, height: 330 });
   const tableRef = useRef<HTMLDivElement>(null);
 
-  const letters = t('letters');
   const isActive = useWindowsStore((state) => state.windows.some((window) => window.id === windowId && window.isActive));
   const isMinimized = useWindowsStore((state) => state.windows.some((window) => window.id === windowId && window.isMinimized));
   const hasWon = isWon(game);
@@ -238,20 +239,12 @@ export const SolitaireMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =
               <button
                 key="stock"
                 type="button"
-                className={styles.slot}
+                className={`${styles.slot} ${game.stock.length > 0 ? '' : styles.exhausted}`}
                 aria-label={t('stock')}
                 style={{ left: x, top: y }}
                 onClick={() => play(draw(game))}
               >
-                {game.stock.length === 0 && (
-                  <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
-                    {canRecycle(game) ? (
-                      <circle cx="20" cy="20" r="16" fill="none" stroke="#00ff00" strokeWidth="5" />
-                    ) : (
-                      <path d="M6 6l28 28M34 6L6 34" stroke="#ff0000" strokeWidth="5" />
-                    )}
-                  </svg>
-                )}
+                {game.stock.length === 0 && <img src={canRecycle(game) ? RecycleStock : EmptyStock} alt="" draggable={false} />}
               </button>
             ) : (
               <div
@@ -268,7 +261,7 @@ export const SolitaireMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =
             return (
               <img
                 key={card}
-                src={isUp ? faceUrl(card, letters) : backUrl(settings.back)}
+                src={isUp ? faceUrl(card) : backUrl(settings.back)}
                 alt={cardName(placed)}
                 data-pile={'index' in pile ? `${pile.kind}-${pile.index}` : pile.kind}
                 className={`${styles.card} ${count > 0 ? styles.playable : ''}`}
@@ -294,7 +287,7 @@ export const SolitaireMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =
             />
           )}
         </div>
-        {isCascading && <Cascade table={table} width={size.width} height={size.height} letters={letters} onEnd={endCascade} />}
+        {isCascading && <Cascade table={table} width={size.width} height={size.height} onEnd={endCascade} />}
       </div>
 
       {settings.showStatusBar && (

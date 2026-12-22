@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { AppTemplate, AppInstance, AppInstanceControl } from '../types/appTemplate';
 import { getAppById } from '@/apps/registry';
 import { generatePid } from '../utils/pidGenerator';
+import { recordUse } from './programUseStore';
 import { useWindowsStore } from './windowsStore';
 import { getWindowIdForInstance } from '../utils/windowId';
 
@@ -57,6 +58,7 @@ export const useAppsStore = create<AppsState>((set, get) => ({
     const definition = getAppById(appId);
     if (!definition) return false;
 
+    recordUse(appId);
     set((state) => ({ pendingLaunches: state.pendingLaunches + 1 }));
     definition
       .load()

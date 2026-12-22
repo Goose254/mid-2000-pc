@@ -17,8 +17,8 @@ import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { SheetWindow } from '@/components/organisms/PropertySheet/SheetWindow';
 import CleanupIcon from '@/assets/icons/cleanup.svg';
-import FileIcon from '@/assets/windows-icons/file-generic-16.png';
-import InternetIcon from '@/assets/program-icons/IEXPLORE.EXE_14_32528-8.png';
+import FileIcon from '@/assets/icons/file-blank.svg';
+import InternetIcon from '@/assets/icons/internet-explorer.svg';
 import panel from '@/apps/Panels/components/panels.module.scss';
 
 /** Taille moyenne d'une page du Web de l'époque, images comprises. */

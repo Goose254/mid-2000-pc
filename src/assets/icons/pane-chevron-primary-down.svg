@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 22">
-<defs><radialGradient id="b" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".8" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></radialGradient></defs>
-<circle cx="10.500" cy="10.500" r="8.500" fill="url(#b)" stroke="#7ba8e5"/>
-<path d="M7 6.500h2l1.500 1.500 1.500-1.500h2l-3.500 3.500zM7 11.500h2l1.500 1.500 1.500-1.500h2l-3.500 3.500z" fill="#fff" shape-rendering="crispEdges"/>
-</svg>

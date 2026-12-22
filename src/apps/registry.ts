@@ -16,28 +16,19 @@
  */
 import i18n from 'i18next';
 import type { AppImplementation, AppManifest } from '@/common/types/appTemplate';
-import WordPadIcon16 from '@/assets/program-icons/wordpad.exe_14_128-7.png';
-import WordPadIcon32 from '@/assets/program-icons/wordpad.exe_14_128-6.png';
+import WordPadIcon from '@/assets/icons/wordpad.svg';
 import CommandPromptIcon from '@/assets/icons/cmd.svg';
-import InternetExplorerIcon48 from '@/assets/program-icons/IEXPLORE.EXE_14_32528-6.png';
-import InternetExplorerIcon32 from '@/assets/program-icons/IEXPLORE.EXE_14_32528-7.png';
-import InternetExplorerIcon16 from '@/assets/program-icons/IEXPLORE.EXE_14_32528-8.png';
-import MediaPlayerIcon48 from '@/assets/program-icons/wmplayer.exe_14_IDR_MAINFRAME-6.png';
-import MediaPlayerIcon32 from '@/assets/program-icons/wmplayer.exe_14_IDR_MAINFRAME-7.png';
-import MediaPlayerIcon16 from '@/assets/program-icons/wmplayer.exe_14_IDR_MAINFRAME-8.png';
+import InternetExplorerIcon from '@/assets/icons/internet-explorer.svg';
+import MediaPlayerIcon from '@/assets/icons/media-player.svg';
 import ImageFileIcon from '@/assets/icons/image-file.svg';
 import SolitaireIcon from '@/assets/icons/solitaire.svg';
 import FreeCellIcon from '@/assets/icons/freecell.svg';
 import SpiderIcon from '@/assets/icons/spider.svg';
-import HeartsIcon32 from '@/assets/program-icons/hrtzzm.exe_14_IDI_ICON-6.png';
-import HeartsIcon16 from '@/assets/program-icons/hrtzzm.exe_14_IDI_ICON-7.png';
-import ReversiIcon32 from '@/assets/program-icons/Rvsezm.exe_14_IDI_ICON-6.png';
-import ReversiIcon16 from '@/assets/program-icons/Rvsezm.exe_14_IDI_ICON-7.png';
-import CheckersIcon32 from '@/assets/program-icons/chkrzm.exe_14_IDI_ICON-6.png';
-import CheckersIcon16 from '@/assets/program-icons/chkrzm.exe_14_IDI_ICON-7.png';
-import CommandPromptSmallIcon from '@/assets/icons/command-prompt-small.svg';
-import VolumeMixerSmallIcon from '@/assets/icons/mixer-small.svg';
-import SoundRecorderSmallIcon from '@/assets/icons/recorder-small.svg';
+import HeartsIcon from '@/assets/icons/hearts.svg';
+import ReversiIcon from '@/assets/icons/reversi.svg';
+import CheckersIcon from '@/assets/icons/checkers.svg';
+import VolumeMixerIcon from '@/assets/icons/mixer.svg';
+import SoundRecorderIcon from '@/assets/icons/recorder.svg';
 import OnScreenKeyboardIcon from '@/assets/icons/on-screen-keyboard.svg';
 import KeyboardIcon from '@/assets/icons/keyboard.svg';
 import MouseIcon from '@/assets/icons/mouse.svg';
@@ -48,38 +39,31 @@ import SecurityIcon from '@/assets/icons/security.svg';
 import LanIcon from '@/assets/icons/lan.svg';
 import PrinterIcon from '@/assets/icons/printer.svg';
 import FontFileIcon from '@/assets/icons/font-file.svg';
-import SpeechIcon from '@/assets/program-icons/sapi.cpl_14_138-6.png';
-import WindowsUpdateIcon from '@/assets/windows-icons/shell32.dll_14_47-8.png';
+import SpeechIcon from '@/assets/icons/speech.svg';
+import AutomaticUpdatesIcon from '@/assets/icons/automatic-updates.svg';
+import FirewallIcon from '@/assets/icons/firewall.svg';
 import type { FontViewerLaunchArgs, NetworkStatusLaunchArgs, PrintQueueLaunchArgs } from './Panels/main';
 import CharacterMapIcon from '@/assets/icons/charmap.svg';
 import DefragmenterIcon from '@/assets/icons/defrag.svg';
 import DiskCleanupIcon from '@/assets/icons/cleanup.svg';
-import SystemInformationIcon from '@/assets/program-icons/msinfo32.exe_14_128-6.png';
-import SystemInformationSmallIcon from '@/assets/program-icons/msinfo32.exe_14_128-7.png';
-import VolumeMixerIcon from '@/assets/icons/mixer.svg';
+import SystemInformationIcon from '@/assets/icons/system-information.svg';
 import RegistryEditorIcon from '@/assets/icons/regedit.svg';
-import SoundRecorderIcon from '@/assets/icons/recorder.svg';
-import OutlookIcon48 from '@/assets/program-icons/msoeres.dll_14_52-6.png';
-import OutlookIcon32 from '@/assets/program-icons/msoeres.dll_14_52-7.png';
-import OutlookIcon16 from '@/assets/program-icons/msoeres.dll_14_52-8.png';
-import AddressBookIcon32 from '@/assets/program-icons/wab.exe_14_IDI_ICON_ABOOK-6.png';
-import AddressBookIcon16 from '@/assets/program-icons/wab.exe_14_IDI_ICON_ABOOK-7.png';
+import OutlookIcon from '@/assets/icons/outlook-express.svg';
+import AddressBookIcon from '@/assets/icons/address-book.svg';
 import type { MailLaunchArgs } from './Mail/main';
 import MessengerIcon from '@/assets/icons/messenger.svg';
-import ActivationIcon16 from '@/assets/windows-icons/migpwd.exe_14_103-6.png';
-import TourIcon32 from '@/assets/windows-icons/tourstrt.exe_14_100-7.png';
+import ActivationIcon from '@/assets/icons/activation.svg';
+import TourIcon from '@/assets/icons/tour.svg';
 import ManagementIcon from '@/assets/icons/computer-management.svg';
 import DeviceManagerIcon from '@/assets/icons/device-manager.svg';
-import EventViewerIcon from '@/assets/icons/event-viewer.svg';
+import EventViewerIcon from '@/assets/icons/event-viewer.png';
 import ServicesIcon from '@/assets/icons/services.svg';
 import MsconfigIcon from '@/assets/icons/msconfig.svg';
-import MovieMakerIcon48 from '@/assets/program-icons/moviemk.exe_14_128-6.png';
-import MovieMakerIcon32 from '@/assets/program-icons/moviemk.exe_14_128-7.png';
-import MovieMakerIcon16 from '@/assets/program-icons/moviemk.exe_14_128-8.png';
+import MovieMakerIcon from '@/assets/icons/movie-maker.svg';
 import PaintIcon from '@/assets/icons/paint.svg';
 import type { PictureViewerLaunchArgs } from './PictureViewer/main';
 import type { CommandPromptLaunchArgs } from './CommandPrompt/main';
-import HelpIcon from '@/assets/windows-icons/shell32.dll_14_263-10.png';
+import HelpIcon from '@/assets/icons/help.svg';
 import type { HelpLaunchArgs } from './HelpCenter/openHelp';
 import type { InternetExplorerLaunchArgs } from './InternetExplorer/main';
 import type { MediaPlayerLaunchArgs } from './MediaPlayer/main';
@@ -90,45 +74,30 @@ import type { DocumentLaunchArgs } from '@/components/organisms/FileDialog/useFi
 import type { AddRemoveLaunchArgs } from './AddRemovePrograms/main';
 import type { DisplayLaunchArgs } from './DisplayProperties/main';
 
-// Explorateur : icône « Poste de travail » multi-tailles (16/24/32/48), pour
-// éviter le débordement dans la barre des tâches et le Gestionnaire (16px).
-import ExplorerIcon48 from '@/assets/windows-icons/mycomputer-48.png';
-import ExplorerIcon32 from '@/assets/windows-icons/mycomputer-32.png';
-import ExplorerIcon24 from '@/assets/windows-icons/mycomputer-24.png';
-import ExplorerIcon16 from '@/assets/windows-icons/mycomputer-16.png';
-import DesktopMyComputerIcon from '@/assets/windows-icons/explorer.exe_14_100-9.png';
-import DesktopMyDocumentsIcon from '@/assets/windows-icons/shell32.dll_14_235-9.png';
+import ExplorerIcon from '@/assets/icons/my-computer.svg';
+import DesktopMyDocumentsIcon from '@/assets/icons/my-documents.svg';
 import DesktopNetworkIcon from '@/assets/icons/network-places.svg';
-import DesktopRecycleBinIcon from '@/assets/windows-icons/shell32.dll_14_254-7.png';
-import StartMyDocumentsIcon from '@/assets/windows-icons/mydocs.dll_14_100-10.png';
-import StartMyPicturesIcon from '@/assets/windows-icons/mydocs.dll_14_101-10.png';
-import StartMyMusicIcon from '@/assets/windows-icons/shell32.dll_14_237-10.png';
-import StartMyComputerIcon from '@/assets/windows-icons/explorer.exe_14_100-10.png';
+import DesktopRecycleBinIcon from '@/assets/icons/recycle-bin.svg';
+import StartMyDocumentsIcon from '@/assets/icons/documents-menu.svg';
+import StartMyPicturesIcon from '@/assets/icons/pictures-menu.svg';
+import StartMyMusicIcon from '@/assets/icons/my-music.svg';
 
-import NotepadIcon32 from '@/assets/icons/notepad.svg';
-import NotepadIcon16 from '@/assets/icons/notepad-16.svg';
+import NotepadIcon from '@/assets/icons/notepad.svg';
 
-import TaskManagerIcon32 from '@/assets/windows-icons/taskmgr-icon-32.png';
-import TaskManagerIcon16 from '@/assets/windows-icons/taskmgr-icon-16.png';
+import TaskManagerIcon from '@/assets/icons/task-manager.svg';
 
-// Icône authentique « Comptes d'utilisateurs » (nusrmgr.cpl) aux bonnes tailles :
-// -6 = 48×48, -7 = 32×32, -8 = 16×16. Le xsmall DOIT être un vrai 16×16, sans quoi
-// la taskbar / barre de titre / gestionnaire des tâches l'affichent sur-dimensionné.
-import UserAccountsIcon48 from '@/assets/windows-icons/nusrmgr.cpl_14_200-6.png';
-import UserAccountsIcon32 from '@/assets/windows-icons/nusrmgr.cpl_14_200-7.png';
-import UserAccountsIcon16 from '@/assets/windows-icons/nusrmgr.cpl_14_200-8.png';
-import StartControlPanelIcon from '@/assets/windows-icons/shell32.dll_14_137-10.png';
+import UserAccountsIcon from '@/assets/icons/user-accounts.svg';
+import StartControlPanelIcon from '@/assets/icons/control-panel.svg';
 
-import CalculatorIcon32 from '@/assets/windows-icons/calc.exe_14_SC-6.png';
-import DisplayIcon from '@/assets/windows-icons/desk.cpl_14_40-6.png';
+import CalculatorIcon from '@/assets/icons/calculator.svg';
+import DisplayIcon from '@/assets/icons/display.svg';
 import AddRemoveIcon from '@/assets/windows-icons/appwiz.cpl_14_1503.png';
-import SystemIcon16 from '@/assets/windows-icons/sysdm.cpl_14_9-9.png';
+import SystemIcon from '@/assets/icons/system.svg';
 import ClockIcon from '@/assets/icons/clock.svg';
 import SoundIcon from '@/assets/icons/sound.svg';
 import RegionIcon from '@/assets/icons/region.svg';
 
-import MinesweeperIcon32 from '@/assets/windows-icons/winmine.exe_14_100-6.png';
-import MinesweeperIcon16 from '@/assets/windows-icons/winmine.exe_14_100-7.png';
+import MinesweeperIcon from '@/assets/icons/minesweeper.svg';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -209,9 +178,6 @@ export interface ResolvedShortcut {
 /** Une seule image pour toutes les tailles : elle est vectorielle, ou seule de son espèce. */
 const sameIcon = (icon: string): AppManifest['icons'] => ({ large: icon, medium: icon, small: icon, xsmall: icon });
 
-/** Un dessin 32×32 et un 16×16 : ce que contiennent la plupart des programmes. */
-const twoIcons = (medium: string, xsmall: string): AppManifest['icons'] => ({ large: medium, medium, small: medium, xsmall });
-
 /**
  * Déclare une application en vérifiant que les arguments de ses raccourcis
  * correspondent bien à ceux que son code accepte (`Args`). Le registre, lui,
@@ -231,16 +197,11 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     executables: ['explorer.exe'],
     programFolder: 'accessories',
     nameKey: 'apps.explorer',
-    icons: {
-      large: ExplorerIcon48,
-      medium: ExplorerIcon32,
-      small: ExplorerIcon24,
-      xsmall: ExplorerIcon16,
-    },
+    icons: sameIcon(ExplorerIcon),
     multiInstance: true,
     defaultWindowSize: { width: 760, height: 540 },
     desktop: [
-      { id: 'my-computer', labelKey: 'places.myComputer', icon: DesktopMyComputerIcon, args: { location: COMPUTER } },
+      { id: 'my-computer', labelKey: 'places.myComputer', icon: ExplorerIcon, args: { location: COMPUTER } },
       {
         id: 'my-documents',
         labelKey: 'places.myDocuments',
@@ -269,7 +230,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
         icon: StartMyMusicIcon,
         args: { location: { kind: 'folder', path: SPECIAL_PATHS.myMusic } },
       },
-      { id: 'my-computer', labelKey: 'places.myComputer', icon: StartMyComputerIcon, args: { location: COMPUTER } },
+      { id: 'my-computer', labelKey: 'places.myComputer', icon: ExplorerIcon, args: { location: COMPUTER } },
       { id: 'control-panel', labelKey: 'apps.controlPanel', icon: StartControlPanelIcon, args: { location: CONTROL_PANEL } },
     ],
     load: () => import('./Explorer/main').then((module) => module.ExplorerApp),
@@ -279,12 +240,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     executables: ['taskmgr.exe'],
     programFolder: 'accessories',
     nameKey: 'apps.taskManager',
-    icons: {
-      large: TaskManagerIcon32,
-      medium: TaskManagerIcon32,
-      small: TaskManagerIcon32,
-      xsmall: TaskManagerIcon16,
-    },
+    icons: sameIcon(TaskManagerIcon),
     multiInstance: false,
     defaultWindowSize: { width: 404, height: 455 },
     desktop: [{ id: 'task-manager', labelKey: 'apps.taskManagerShort' }],
@@ -294,12 +250,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     id: 'nusrmgr.cpl',
     executables: ['nusrmgr.cpl'],
     nameKey: 'apps.userAccounts',
-    icons: {
-      large: UserAccountsIcon48,
-      medium: UserAccountsIcon32,
-      small: UserAccountsIcon32,
-      xsmall: UserAccountsIcon16,
-    },
+    icons: sameIcon(UserAccountsIcon),
     multiInstance: false,
     defaultWindowSize: { width: 640, height: 480 },
     load: () => import('./UserAccounts/main').then((module) => module.UserAccountsApp),
@@ -310,7 +261,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     programFolder: 'accessories',
     installedSize: 0.11,
     nameKey: 'apps.calculator',
-    icons: sameIcon(CalculatorIcon32),
+    icons: sameIcon(CalculatorIcon),
     multiInstance: true,
     load: () => import('./Calculator/main').then((module) => module.CalculatorApp),
   }),
@@ -319,7 +270,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     executables: ['cmd.exe', 'command.com'],
     programFolder: 'accessories',
     nameKey: 'apps.commandPrompt',
-    icons: twoIcons(CommandPromptIcon, CommandPromptSmallIcon),
+    icons: sameIcon(CommandPromptIcon),
     opens: ['bat', 'cmd'],
     multiInstance: true,
     defaultWindowSize: { width: 669, height: 338 },
@@ -329,7 +280,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     id: 'iexplore.exe',
     executables: ['iexplore.exe'],
     nameKey: 'apps.internetExplorer',
-    icons: { large: InternetExplorerIcon48, medium: InternetExplorerIcon32, small: InternetExplorerIcon32, xsmall: InternetExplorerIcon16 },
+    icons: sameIcon(InternetExplorerIcon),
     desktop: [{ id: 'internet-explorer' }],
     opens: ['htm', 'html', 'url'],
     multiInstance: true,
@@ -340,7 +291,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     id: 'inetcpl.cpl',
     executables: ['inetcpl.cpl'],
     nameKey: 'apps.internetOptions',
-    icons: sameIcon(InternetExplorerIcon32),
+    icons: sameIcon(InternetExplorerIcon),
     multiInstance: false,
     defaultWindowSize: { width: 456, height: 430 },
     load: () => import('./InternetOptions/main').then((module) => module.InternetOptionsApp),
@@ -349,7 +300,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     id: 'wmplayer.exe',
     executables: ['wmplayer.exe'],
     nameKey: 'apps.mediaPlayer',
-    icons: { large: MediaPlayerIcon48, medium: MediaPlayerIcon32, small: MediaPlayerIcon32, xsmall: MediaPlayerIcon16 },
+    icons: sameIcon(MediaPlayerIcon),
     opens: AUDIO_EXTENSIONS,
     multiInstance: false,
     defaultWindowSize: { width: 670, height: 482 },
@@ -382,12 +333,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     executables: ['notepad.exe'],
     programFolder: 'accessories',
     nameKey: 'apps.notepad',
-    icons: {
-      large: NotepadIcon32,
-      medium: NotepadIcon32,
-      small: NotepadIcon16,
-      xsmall: NotepadIcon16,
-    },
+    icons: sameIcon(NotepadIcon),
     opens: TEXT_EXTENSIONS,
     multiInstance: true,
     defaultWindowSize: { width: 600, height: 440 },
@@ -398,7 +344,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     executables: ['wordpad.exe', 'write.exe'],
     programFolder: 'accessories',
     nameKey: 'apps.wordPad',
-    icons: { large: WordPadIcon32, medium: WordPadIcon32, small: WordPadIcon32, xsmall: WordPadIcon16 },
+    icons: sameIcon(WordPadIcon),
     opens: ['rtf', 'doc', 'wri', ...TEXT_EXTENSIONS],
     multiInstance: true,
     defaultWindowSize: { width: 600, height: 460 },
@@ -417,7 +363,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     id: 'winver.exe',
     executables: ['winver.exe'],
     nameKey: 'apps.aboutWindows',
-    icons: { large: ExplorerIcon48, medium: ExplorerIcon32, small: ExplorerIcon24, xsmall: SystemIcon16 },
+    icons: { large: ExplorerIcon, medium: ExplorerIcon, small: ExplorerIcon, xsmall: SystemIcon },
     multiInstance: false,
     defaultWindowSize: { width: 419, height: 354 },
     load: () => import('./WinVer/main').then((module) => module.WinVerApp),
@@ -463,9 +409,9 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     id: 'sysdm.cpl',
     executables: ['sysdm.cpl'],
     nameKey: 'apps.system',
-    icons: { large: ExplorerIcon48, medium: ExplorerIcon32, small: ExplorerIcon24, xsmall: SystemIcon16 },
+    icons: { large: ExplorerIcon, medium: ExplorerIcon, small: ExplorerIcon, xsmall: SystemIcon },
     multiInstance: false,
-    defaultWindowSize: { width: 410, height: 430 },
+    defaultWindowSize: { width: 457, height: 518 },
     load: () => import('./SystemProperties/main').then((module) => module.SystemPropertiesApp),
   }),
   defineApp<AddRemoveLaunchArgs>({
@@ -535,18 +481,18 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     id: 'firewall.cpl',
     executables: ['firewall.cpl'],
     nameKey: 'apps.firewall',
-    icons: sameIcon(SecurityIcon),
+    icons: sameIcon(FirewallIcon),
     multiInstance: false,
-    defaultWindowSize: { width: 420, height: 460 },
+    defaultWindowSize: { width: 488, height: 516 },
     load: () => import('./Panels/main').then((module) => module.FirewallApp),
   }),
   defineApp({
     id: 'wuaucpl.cpl',
     executables: ['wuaucpl.cpl'],
     nameKey: 'apps.automaticUpdates',
-    icons: sameIcon(WindowsUpdateIcon),
+    icons: sameIcon(AutomaticUpdatesIcon),
     multiInstance: false,
-    defaultWindowSize: { width: 430, height: 430 },
+    defaultWindowSize: { width: 457, height: 489 },
     load: () => import('./Panels/main').then((module) => module.UpdatesApp),
   }),
   defineApp({
@@ -639,7 +585,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     executables: ['msinfo32.exe'],
     programFolder: 'systemTools',
     nameKey: 'apps.systemInformation',
-    icons: twoIcons(SystemInformationIcon, SystemInformationSmallIcon),
+    icons: sameIcon(SystemInformationIcon),
     multiInstance: false,
     defaultWindowSize: { width: 680, height: 440 },
     load: () => import('./SystemTools/main').then((module) => module.SystemInformationApp),
@@ -659,7 +605,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     executables: ['sndvol32.exe'],
     programFolder: 'entertainment',
     nameKey: 'apps.volumeControl',
-    icons: twoIcons(VolumeMixerIcon, VolumeMixerSmallIcon),
+    icons: sameIcon(VolumeMixerIcon),
     multiInstance: false,
     defaultWindowSize: { width: 561, height: 300 },
     load: () => import('./SystemTools/main').then((module) => module.VolumeMixerApp),
@@ -669,7 +615,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     executables: ['sndrec32.exe'],
     programFolder: 'entertainment',
     nameKey: 'apps.soundRecorder',
-    icons: twoIcons(SoundRecorderIcon, SoundRecorderSmallIcon),
+    icons: sameIcon(SoundRecorderIcon),
     multiInstance: false,
     defaultWindowSize: { width: 276, height: 159 },
     load: () => import('./SystemTools/main').then((module) => module.SoundRecorderApp),
@@ -687,7 +633,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     id: 'msimn.exe',
     executables: ['msimn.exe'],
     nameKey: 'apps.outlookExpress',
-    icons: { large: OutlookIcon48, medium: OutlookIcon32, small: OutlookIcon32, xsmall: OutlookIcon16 },
+    icons: sameIcon(OutlookIcon),
     multiInstance: false,
     defaultWindowSize: { width: 780, height: 540 },
     load: () => import('./Mail/main').then((module) => module.OutlookExpressApp),
@@ -697,7 +643,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     executables: ['wab.exe'],
     programFolder: 'accessories',
     nameKey: 'apps.addressBook',
-    icons: twoIcons(AddressBookIcon32, AddressBookIcon16),
+    icons: sameIcon(AddressBookIcon),
     multiInstance: false,
     defaultWindowSize: { width: 720, height: 375 },
     load: () => import('./Mail/addressBook').then((module) => module.AddressBookApp),
@@ -715,7 +661,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     id: 'msoobe.exe',
     executables: ['msoobe.exe'],
     nameKey: 'apps.activation',
-    icons: sameIcon(ActivationIcon16),
+    icons: sameIcon(ActivationIcon),
     multiInstance: false,
     defaultWindowSize: { width: 500, height: 360 },
     load: () => import('./Welcome/main').then((module) => module.ActivationApp),
@@ -725,7 +671,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     executables: ['tourstart.exe'],
     programFolder: 'accessories',
     nameKey: 'apps.tour',
-    icons: sameIcon(TourIcon32),
+    icons: sameIcon(TourIcon),
     multiInstance: false,
     defaultWindowSize: { width: 700, height: 480 },
     load: () => import('./Welcome/main').then((module) => module.TourApp),
@@ -780,7 +726,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     executables: ['moviemk.exe'],
     installedSize: 6.2,
     nameKey: 'apps.movieMaker',
-    icons: { large: MovieMakerIcon48, medium: MovieMakerIcon32, small: MovieMakerIcon32, xsmall: MovieMakerIcon16 },
+    icons: sameIcon(MovieMakerIcon),
     opens: ['mswmm'],
     multiInstance: true,
     defaultWindowSize: { width: 800, height: 560 },
@@ -790,7 +736,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     id: 'mplayer2.exe',
     executables: ['mplayer2.exe'],
     nameKey: 'apps.moviePlayer',
-    icons: { large: MediaPlayerIcon48, medium: MediaPlayerIcon32, small: MediaPlayerIcon32, xsmall: MediaPlayerIcon16 },
+    icons: sameIcon(MediaPlayerIcon),
     opens: ['wmv'],
     multiInstance: true,
     defaultWindowSize: { width: 420, height: 410 },
@@ -835,7 +781,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     programFolder: 'games',
     installedSize: 0.12,
     nameKey: 'apps.hearts',
-    icons: twoIcons(HeartsIcon32, HeartsIcon16),
+    icons: sameIcon(HeartsIcon),
     multiInstance: true,
     defaultWindowSize: { width: 548, height: 516 },
     load: () => import('./Hearts/main').then((module) => module.HeartsApp),
@@ -846,7 +792,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     programFolder: 'games',
     installedSize: 0.04,
     nameKey: 'apps.reversi',
-    icons: twoIcons(ReversiIcon32, ReversiIcon16),
+    icons: sameIcon(ReversiIcon),
     multiInstance: true,
     defaultWindowSize: { width: 400, height: 470 },
     load: () => import('./BoardGames/main').then((module) => module.ReversiApp),
@@ -857,7 +803,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     programFolder: 'games',
     installedSize: 0.04,
     nameKey: 'apps.checkers',
-    icons: twoIcons(CheckersIcon32, CheckersIcon16),
+    icons: sameIcon(CheckersIcon),
     multiInstance: true,
     defaultWindowSize: { width: 400, height: 470 },
     load: () => import('./BoardGames/main').then((module) => module.CheckersApp),
@@ -870,12 +816,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     programFolder: 'games',
     installedSize: 0.12,
     nameKey: 'apps.minesweeper',
-    icons: {
-      large: MinesweeperIcon32,
-      medium: MinesweeperIcon32,
-      small: MinesweeperIcon32,
-      xsmall: MinesweeperIcon16,
-    },
+    icons: sameIcon(MinesweeperIcon),
     multiInstance: false,
     desktop: [{ id: 'minesweeper' }],
     load: () => import('./Minesweeper/main').then((module) => module.MinesweeperApp),

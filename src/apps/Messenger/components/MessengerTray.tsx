@@ -8,7 +8,7 @@ import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { TrayIcon } from '@/components/organisms/Taskbar/TrayIcon';
 import MessengerIcon from '@/assets/icons/messenger.svg';
-import OfflineIcon from '@/assets/icons/status-offline.svg';
+import OfflineIcon from '@/assets/icons/status-offline.png';
 import { useMessengerStore } from '../messengerStore';
 import { openConversation } from '../openConversation';
 

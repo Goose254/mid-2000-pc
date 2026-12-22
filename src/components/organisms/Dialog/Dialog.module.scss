@@ -69,6 +69,10 @@ $dialog-border-width: 3px;
     flex: 1;
     padding: 14px 12px 12px;
     background-color: $dialog-face;
+
+    &:has(> [data-page]) {
+        padding: 0;
+    }
 }
 
 // --- Boîte de message (avertissement / accès refusé) ---------------------

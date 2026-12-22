@@ -5,7 +5,7 @@ import styles from './styles.module.scss'
 import { Button } from '@/components/atoms/Button/Button'
 import { Dialog } from '@/components/organisms/Dialog/Dialog'
 
-import minesweeperIcon from '@/assets/windows-icons/winmine.exe_14_100-6.png'
+import minesweeperIcon from '@/assets/icons/minesweeper.svg'
 
 interface AboutDialogProps {
       windowId: string

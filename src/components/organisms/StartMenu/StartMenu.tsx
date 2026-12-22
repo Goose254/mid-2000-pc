@@ -24,32 +24,29 @@ import { MenuCloseContext } from '@/components/molecules/PopupMenu/menuContext';
 import { useMenuBehavior } from '@/components/molecules/PopupMenu/useMenuBehavior';
 import { openRunDialog } from '@/components/organisms/RunDialog/openRunDialog';
 
-import CloseSessionIcon from '@/assets/windows-icons/shell32.dll_14_45-10.png';
-import ShutdownComputerIcon from '@/assets/windows-icons/shell32.dll_14_28-10.png';
-import IEIcon from '@/assets/program-icons/IEXPLORE.EXE_14_32528-7.png';
-import OEIcon from '@/assets/program-icons/msoeres.dll_14_52-7.png';
-import WMPIcon from '@/assets/program-icons/setup_wm.exe_14_71-7.png';
-import TourIcon from '@/assets/windows-icons/tourstrt.exe_14_100-7.png';
+import CloseSessionIcon from '@/assets/icons/log-off.svg';
+import ShutdownComputerIcon from '@/assets/icons/shut-down.svg';
+import IEIcon from '@/assets/icons/internet-explorer.svg';
+import OEIcon from '@/assets/icons/outlook-express.svg';
+import WMPIcon from '@/assets/icons/media-player-setup.svg';
+import TourIcon from '@/assets/icons/tour.svg';
 
-import MyRecentDocumentsIcon from '@/assets/windows-icons/shell32.dll_14_21-9.png';
-import DefaultProgramsIcon from '@/assets/windows-icons/moricons.dll_14_114-10.png';
-import PrintersIcon from '@/assets/windows-icons/shell32.dll_14_138-9.png';
-import HelpAndSupportIcon from '@/assets/windows-icons/shell32.dll_14_263-10.png';
-import SearchIcon from '@/assets/windows-icons/shell32.dll_14_23-10.png';
-import RunIcon from '@/assets/windows-icons/shell32.dll_14_160-9.png';
+import MyRecentDocumentsIcon from '@/assets/icons/recent-documents.svg';
+import DefaultProgramsIcon from '@/assets/icons/default-programs.svg';
+import PrintersIcon from '@/assets/icons/printers.svg';
+import HelpAndSupportIcon from '@/assets/icons/help.svg';
+import SearchIcon from '@/assets/icons/search.svg';
+import RunIcon from '@/assets/icons/run.svg';
 
-import WindowsActivationSmallIcon from '@/assets/windows-icons/migpwd.exe_14_103-6.png';
-import WindowsCatalogSmallIcon from '@/assets/windows-icons/moricons.dll_14_108-8.png';
-import DefaultProgramsSmallIcon from '@/assets/windows-icons/moricons.dll_14_114-11.png';
-import WindowsUpdateSmallIcon from '@/assets/windows-icons/shell32.dll_14_47-8.png';
+import WindowsActivationIcon from '@/assets/icons/activation.svg';
+import WindowsCatalogIcon from '@/assets/icons/windows-catalog.svg';
+import WindowsUpdateIcon from '@/assets/icons/windows-update.svg';
 
 import MessengerIcon from '@/assets/icons/messenger.svg';
-import ProgramFolderSmallIcon from '@/assets/windows-icons/shell32.dll_14_20-8.png';
-import IESmallIcon from '@/assets/windows-icons/iexplore.exe_14_32528-8.png';
-import WMPSmallIcon from '@/assets/windows-icons/wmplayer.exe_14_IDR_MAINFRAME-8.png';
-import OESmallIcon from '@/assets/windows-icons/msoeres.dll_14_52-8.png';
-import MSNSmallIcon from '@/assets/windows-icons/shell32.dll_14_239-8.png';
-import WMMSmallIcon from '@/assets/windows-icons/wmm2res.dll_14_128-8.png';
+import ProgramFolderIcon from '@/assets/icons/program-folder.svg';
+import WMPSmallIcon from '@/assets/icons/media-player.svg';
+import MSNIcon from '@/assets/icons/msn.svg';
+import WMMIcon from '@/assets/icons/movie-maker.svg';
 
 /** Programmes de la colonne de gauche, sous Internet et le courrier. */
 const FREQUENT_APPS = ['notepad.exe', 'calc.exe', 'winmine.exe', 'taskmgr.exe'];
@@ -80,11 +77,11 @@ const StartupItem: React.FC = () => {
   const fs = useFsStore.getState();
   const entries = fs.exists(SPECIAL_PATHS.startup) ? fs.readDir(SPECIAL_PATHS.startup) : [];
   return (
-    <MenuItem label={t('startMenu.startup')} icon={ProgramFolderSmallIcon}>
+    <MenuItem label={t('startMenu.startup')} icon={ProgramFolderIcon}>
       <FloatingMenu variant="startMenu">
         {entries.length === 0 && <MenuItem label={t('startMenu.recentEmpty')} disabled />}
         {entries.map(({ name, path, type }) => (
-          <MenuItem key={path} label={name.replace(/\.lnk$/i, '')} icon={type === 'folder' ? ProgramFolderSmallIcon : pickIcon(fileIconSet(path), 16)} onClick={() => openPath(path)} />
+          <MenuItem key={path} label={name.replace(/\.lnk$/i, '')} icon={type === 'folder' ? ProgramFolderIcon : pickIcon(fileIconSet(path), 16)} onClick={() => openPath(path)} />
         ))}
       </FloatingMenu>
     </MenuItem>
@@ -160,7 +157,7 @@ export const StartMenu: React.FC<StartMenuProps> = ({ triggerRef }) => {
     const shortcuts = getProgramShortcuts(folder).filter(({ appId }) => isInstalled(appId));
     const subfolders = folder === 'accessories' ? ACCESSORY_FOLDERS : [];
     return (
-      <MenuItem key={folder} label={t(`startMenu.${folder}`)} icon={ProgramFolderSmallIcon}>
+      <MenuItem key={folder} label={t(`startMenu.${folder}`)} icon={ProgramFolderIcon}>
         <FloatingMenu variant="startMenu">
           {subfolders.map(renderProgramFolder)}
           {shortcuts.length === 0 && subfolders.length === 0 && <MenuItem label={t('startMenu.recentEmpty')} disabled />}
@@ -205,20 +202,20 @@ export const StartMenu: React.FC<StartMenuProps> = ({ triggerRef }) => {
             <MenuSeparator variant="startPrimary" />
             <MenuItem variant="startPrimary" label={t('startMenu.allPrograms')}>
               <FloatingMenu variant="startMenu">
-                <MenuItem label={t('startMenu.activation')} icon={WindowsActivationSmallIcon} onClick={() => launchApp('msoobe.exe')} />
-                <MenuItem label={t('startMenu.catalog')} icon={WindowsCatalogSmallIcon} disabled={!hasBrowser} onClick={() => openPath(WEB_SITES.catalog)} />
-                <MenuItem label={t('startMenu.defaultPrograms')} icon={DefaultProgramsSmallIcon} onClick={openDefaults} />
-                <MenuItem label="Windows Update" icon={WindowsUpdateSmallIcon} disabled={!hasBrowser} onClick={() => openPath(WEB_SITES.windowsUpdate)} />
+                <MenuItem label={t('startMenu.activation')} icon={WindowsActivationIcon} onClick={() => launchApp('msoobe.exe')} />
+                <MenuItem label={t('startMenu.catalog')} icon={WindowsCatalogIcon} disabled={!hasBrowser} onClick={() => openPath(WEB_SITES.catalog)} />
+                <MenuItem label={t('startMenu.defaultPrograms')} icon={DefaultProgramsIcon} onClick={openDefaults} />
+                <MenuItem label="Windows Update" icon={WindowsUpdateIcon} disabled={!hasBrowser} onClick={() => openPath(WEB_SITES.windowsUpdate)} />
                 <MenuSeparator variant="startPrimaryContextual" />
                 {renderProgramFolder('accessories')}
                 {renderProgramFolder('games')}
                 <StartupItem />
-                {renderProgram('iexplore.exe', IESmallIcon)}
+                {renderProgram('iexplore.exe', IEIcon)}
                 {renderProgram('wmplayer.exe', WMPSmallIcon)}
-                {renderProgram('msimn.exe', OESmallIcon)}
+                {renderProgram('msimn.exe', OEIcon)}
                 {renderProgram('msmsgs.exe', MessengerIcon)}
-                <MenuItem label="MSN" icon={MSNSmallIcon} disabled={!hasBrowser} onClick={() => openPath(WEB_SITES.msn)} />
-                {renderProgram('moviemk.exe', WMMSmallIcon)}
+                <MenuItem label="MSN" icon={MSNIcon} disabled={!hasBrowser} onClick={() => openPath(WEB_SITES.msn)} />
+                {renderProgram('moviemk.exe', WMMIcon)}
               </FloatingMenu>
             </MenuItem>
           </div>

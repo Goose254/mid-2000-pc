@@ -26,21 +26,60 @@ export const delaysOf = (friend: Friend, reply: string): { read: number; type: n
   return { read: 900, type: Math.min(7000, 600 + reply.length * perLetter) };
 };
 
+/** Émoticônes et leurs codes, dans l'ordre de `assets/emoticons.png`. */
 export const EMOTICONS = {
   smile: [':)', ':-)'],
-  grin: [':D', ':-D'],
+  grin: [':D', ':-D', ':d', ':-d'],
   wink: [';)', ';-)'],
-  tongue: [':p', ':-p', ':P', ':-P'],
-  sad: [':(', ':-('],
-  surprised: [':o', ':-o', ':O', ':-O'],
+  surprised: [':O', ':-O', ':o', ':-o'],
+  tongue: [':P', ':-P', ':p', ':-p'],
   cool: ['(H)', '(h)'],
+  angry: [':@', ':-@'],
+  embarrassed: [':$', ':-$'],
+  confused: [':S', ':-S', ':s', ':-s'],
+  sad: [':(', ':-('],
+  crying: [":'("],
+  disappointed: [':|', ':-|'],
+  devil: ['(6)'],
+  angel: ['(A)', '(a)'],
   heart: ['(L)', '(l)'],
+  brokenHeart: ['(U)', '(u)'],
+  messenger: ['(M)', '(m)'],
+  cat: ['(@)'],
+  dog: ['(&)'],
+  moon: ['(S)', '(s)'],
+  star: ['(*)'],
+  film: ['(~)'],
+  note: ['(8)'],
+  mail: ['(E)', '(e)'],
+  rose: ['(F)', '(f)'],
+  wiltedRose: ['(W)', '(w)'],
+  clock: ['(O)', '(o)'],
+  kiss: ['(K)', '(k)'],
+  gift: ['(G)', '(g)'],
+  cake: ['(^)'],
+  camera: ['(P)', '(p)'],
+  idea: ['(I)', '(i)'],
+  coffee: ['(C)', '(c)'],
+  phone: ['(T)', '(t)'],
+  hugLeft: ['({)'],
+  hugRight: ['(})'],
+  beer: ['(B)', '(b)'],
+  cocktail: ['(D)', '(d)'],
+  boy: ['(Z)', '(z)'],
+  girl: ['(X)', '(x)'],
   yes: ['(Y)', '(y)'],
+  no: ['(N)', '(n)'],
+  bat: [':[', ':-['],
+  question: ['(?)'],
+  handcuffs: ['(%)'],
+  sun: ['(#)'],
+  rainbow: ['(R)', '(r)'],
 } as const;
 export type Emoticon = keyof typeof EMOTICONS;
 
 const CODES = Object.entries(EMOTICONS).flatMap(([name, codes]) => codes.map((code) => [code, name as Emoticon] as const));
-const PATTERN = new RegExp(`(${CODES.map(([code]) => code.replace(/[()]/g, '\\$&')).sort((a, b) => b.length - a.length).join('|')})`, 'g');
+const PATTERN = new RegExp(`(${CODES.map(([code]) => code.replace(/[()[\]{}*?|^$]/g, '\\$&')).sort((a, b) => b.length - a.length).join('|')})`, 'g');
 
 /** Découpe un message en textes et émoticônes. Une adresse Web n'en contient pas. */
 export const parseMessage = (text: string): (string | { emoticon: Emoticon; code: string })[] =>

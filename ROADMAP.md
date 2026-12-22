@@ -53,6 +53,8 @@ ferait Windows.
 - [x] Passe au pixel près sur de vraies captures : lettres en points, cadres, barres, menus,
   Explorateur, boîtes Ouvrir, Police et Couleurs, accueil, arrêt, Lecteur 8, Outlook Express,
   Centre d'aide, matière grise du modèle Argent.
+- [x] Netteté : chaque icône à une taille qui existe sur le CD, lettres jamais à cheval sur deux
+  pixels, fenêtres animées par leur seule barre de titre.
 
 ### Simulé, par nature
 
@@ -73,7 +75,7 @@ du PC simulé.
 **Bureau et fenêtres** (`src/components/`, `src/common/stores/`)
 
 - Fenêtres : déplacement borné à la zone de travail, 8 poignées, réduction et
-  agrandissement animés, cascade et mosaïque, clavier.
+  agrandissement animés comme sous XP (la barre de titre file, la fenêtre suit d'un coup), cascade et mosaïque, clavier.
 - Barre des tâches : lancement rapide, boutons groupés, volume, horloge,
   masquage automatique, propriétés.
 - Bureau : sélection au rectangle, glisser-déposer, clavier, annulation,
@@ -86,11 +88,13 @@ nouvelle version ajoute des fichiers.
 **Apparence** : états de survol, d'appui, de focus et désactivés de XP sur les
 contrôles partagés (`src/styles/controls.css`), info-bulles jaunes, trois modèles de
 couleurs jusqu'aux ascenseurs, cadres et matière des fenêtres en variables
-(`src/styles/frames.css`, `src/styles/schemes/`), dessins refaits par
-`tools/controls/build.py`. Listes déroulantes de XP
+(`src/styles/frames.css`, `src/styles/schemes/`), images de Luna, icônes et sons
+lus sur un CD de Windows XP par `tools/xp-assets/`. Listes déroulantes de XP
 (`src/components/atoms/Select/`) et ascenseurs de XP dans tous les navigateurs
 (`src/common/scrollbars/`) à la place de ceux du navigateur. Marges des fenêtres de
-réglages relevées au pixel sur des captures. Petites lettres en points, comme sous XP, et polices douces
+réglages relevées au pixel sur des captures ; Propriétés système, Pare-feu, Mises à jour
+automatiques et Ajout/Suppression de programmes placés d'après les ressources du CD
+(`src/components/organisms/DialogPage/`). Petites lettres en points, comme sous XP, et polices douces
 avec ClearType (`src/assets/fonts/README.md`).
 
 **Applications** (`src/apps/`)

@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './WindowsShutdownOverlay.module.scss';
-import StandbyComputerIcon from '@/assets/icons/power-standby.svg';
-import ShutdownComputerIcon from '@/assets/windows-icons/shell32.dll_14_28-9.png';
-import RestartComputerIcon from '@/assets/windows-icons/shell32.dll_14_27-9.png';
-import LogoffIcon from '@/assets/icons/power-log-off.svg';
-import SwitchUserIcon from '@/assets/icons/power-switch-user.svg';
+import StandbyComputerIcon from '@/assets/pictures/power-standby.png';
+import ShutdownComputerIcon from '@/assets/pictures/power-off.png';
+import RestartComputerIcon from '@/assets/pictures/power-restart.png';
+import LogoffIcon from '@/assets/pictures/power-log-off.png';
+import SwitchUserIcon from '@/assets/pictures/power-switch-user.png';
 import { Button } from '../../atoms/Button/Button';
 import { useOverlaysStore } from '@/common/stores/overlaysStore';
 import { usePowerStore } from '@/common/stores/powerStore';
@@ -19,9 +19,10 @@ interface ActionProps {
   onClick?: () => void;
 }
 
+/** Bouton d'arrêt ; `icon` en réunit les trois états : au repos, enfoncé, survolé. */
 const Action: React.FC<ActionProps> = ({ icon, label, ...button }) => (
   <button type="button" className={styles.action} {...button}>
-    <img src={icon} alt="" />
+    <i style={{ backgroundImage: `url("${icon}")` }} />
     <span className="pixel-center">{label}</span>
   </button>
 );

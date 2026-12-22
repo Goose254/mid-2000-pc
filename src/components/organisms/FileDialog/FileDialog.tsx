@@ -20,13 +20,12 @@ import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 
 import BackIcon from '@/assets/explorer-icons/back.png';
 import ViewsIcon from '@/assets/explorer-icons/views.png';
-import CreateFolderIcon from '@/assets/icons/task-new-folder.svg';
+import CreateFolderIcon from '@/assets/icons/task-new-folder.png';
 import DesktopIcon from '@/assets/icons/desktop-place.svg';
-import DriveIcon from '@/assets/windows-icons/shell32.dll_14_9-6.png';
+import DriveIcon from '@/assets/icons/local-disk.svg';
 import NetworkIcon from '@/assets/icons/network-places.svg';
-import RecentIcon from '@/assets/windows-icons/shell32.dll_14_21-9.png';
-import FolderIcon from '@/assets/windows-icons/folder-32.png';
-import NewFolderIcon from '@/assets/windows-icons/folder-16.png';
+import RecentIcon from '@/assets/icons/recent-documents.svg';
+import FolderIcon from '@/assets/icons/folder.svg';
 import UpIcon from '@/assets/explorer-icons/up.png';
 
 export interface FileFilter {
@@ -140,7 +139,7 @@ export const FileDialog: React.FC<FileDialogProps> = ({
     : path === SPECIAL_PATHS.desktop ? DesktopIcon
     : path === SPECIAL_PATHS.myDocuments ? MYDOCS_ICONS[16]
     : path === ROOT_PATH ? DriveIcon
-    : NewFolderIcon;
+    : FolderIcon;
 
   const goTo = (path: string) => {
     setDirectory(path);

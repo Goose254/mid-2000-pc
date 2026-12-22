@@ -3,9 +3,9 @@ import { PaneHeader } from '@/components/atoms/PaneHeader/PaneHeader';
 import { useTranslation } from 'react-i18next';
 import styles from './browser.module.scss';
 
-import HtmlIcon from '@/assets/program-icons/IEXPLORE.EXE_14_32529-8.png';
+import HtmlIcon from '@/assets/icons/html-file.svg';
 import ClockIcon from '@/assets/icons/clock.svg';
-import FolderIcon from '@/assets/windows-icons/favoris-16.png';
+import FolderIcon from '@/assets/icons/favorites.svg';
 import { useFsStore } from '@/common/fs';
 import { systemNow } from '@/common/utils/systemClock';
 import { Favorite, listFavorites } from '../favorites';

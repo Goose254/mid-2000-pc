@@ -4,9 +4,9 @@
 
 .welcome {
   align-self: center;
-  flex: 0 0 50%;
+  flex: 0 0 calc(50% - 2px);
   box-sizing: border-box;
-  padding-right: 43px;
+  padding-right: 41px;
   font: italic 46px/56px var(--font-heading);
   text-align: right;
   text-shadow: 3px 3px 0 #3b5cb8;
@@ -18,7 +18,9 @@
   display: flex;
   align-self: center;
   gap: 13px;
-  padding-left: 35px;
+  // À la hauteur du compte sur lequel on vient de cliquer.
+  margin-bottom: 7px;
+  padding-left: 36px;
   font: 19px/21px var(--font-arial);
   white-space: nowrap;
   -webkit-text-stroke: 0.3px;
@@ -34,12 +36,14 @@
 
 @media (max-width: 600px) {
   .welcome {
-    flex-basis: 42%;
+    flex-basis: 36%;
     padding-right: 10px;
     font-size: 28px;
   }
 
   .account {
-    padding-left: 10px;
+    min-width: 0;
+    padding-left: 22px;
+    white-space: normal;
   }
 }

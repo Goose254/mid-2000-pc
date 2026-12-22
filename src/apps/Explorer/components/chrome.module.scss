@@ -131,12 +131,20 @@
   width: 21px;
   height: 22px;
   margin-top: -2px;
-  background: url('../../../assets/icons/pane-chevron.svg') center / 21px 22px no-repeat;
+  background: var(--pane-collapse) center no-repeat;
+}
+
+.taskSectionHeader:hover .collapseButton {
+  background-image: var(--pane-collapse-hot);
 }
 
 /* Le chevron pointe vers le haut quand la section est ouverte, vers le bas repliée. */
-.collapsed {
-  background-image: url('../../../assets/icons/pane-chevron-down.svg');
+.taskSectionHeader .collapsed {
+  background-image: var(--pane-expand);
+}
+
+.taskSectionHeader:hover .collapsed {
+  background-image: var(--pane-expand-hot);
 }
 
 /* Tâches propres à l'emplacement (Panneau de configuration, Mes images…) : titre blanc sur fond foncé. */
@@ -152,12 +160,20 @@
     }
   }
 
-  .collapseButton {
-    background-image: url('../../../assets/icons/pane-chevron-primary.svg');
+  .taskSectionHeader .collapseButton {
+    background-image: var(--pane-primary-collapse);
   }
 
-  .collapsed {
-    background-image: url('../../../assets/icons/pane-chevron-primary-down.svg');
+  .taskSectionHeader:hover .collapseButton {
+    background-image: var(--pane-primary-collapse-hot);
+  }
+
+  .taskSectionHeader .collapsed {
+    background-image: var(--pane-primary-expand);
+  }
+
+  .taskSectionHeader:hover .collapsed {
+    background-image: var(--pane-primary-expand-hot);
   }
 
   .taskList {

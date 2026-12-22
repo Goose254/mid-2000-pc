@@ -13,7 +13,8 @@ import { WindowStatusBar } from '@/components/atoms/WindowStatusBar/WindowStatus
 import { MenuBar } from '@/components/molecules/MenuBar/MenuBar';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import MixerIcon from '@/assets/icons/mixer.svg';
-import SpeakerIcon from '@/assets/icons/mixer-speaker.svg';
+import SpeakerLeftIcon from '@/assets/pictures/mixer-left.png';
+import SpeakerRightIcon from '@/assets/pictures/mixer-right.png';
 
 const CHANNELS: SoundChannel[] = ['wave', 'synth', 'line', 'cd'];
 
@@ -33,8 +34,8 @@ const Strip: React.FC<StripProps> = ({ name, muteLabel, volume, balance, isMuted
     <div role="group" aria-label={name}>
       <strong>{name}</strong>
       <span className={styles.volumeLabel}>{t('balance')}</span>
-      <img className={styles.left} src={SpeakerIcon} alt="" />
-      <img className={styles.right} src={SpeakerIcon} alt="" />
+      <img className={styles.left} src={SpeakerLeftIcon} alt="" />
+      <img className={styles.right} src={SpeakerRightIcon} alt="" />
       <input
         type="range"
         className={styles.balance}

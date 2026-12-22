@@ -396,7 +396,6 @@
 
   .right {
     left: 78px;
-    transform: scaleX(-1);
   }
 
   .balance {
@@ -556,20 +555,6 @@
     &:focus {
       outline: 1px dotted #000;
       outline-offset: -4px;
-    }
-  }
-
-  svg {
-    width: 24px;
-    height: 13px;
-    fill: #000;
-  }
-
-  :disabled svg {
-    filter: drop-shadow(1px 1px #fff);
-
-    * {
-      fill: #aca899;
     }
   }
 }

@@ -8,7 +8,7 @@ import { Button } from '@/components/atoms/Button/Button';
 import { Input } from '@/components/atoms/Input/Input';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
-import RunDialogIcon from '@/assets/windows-icons/shell32.dll_14_160-8.png';
+import RunDialogIcon from '@/assets/icons/run.svg';
 import { runCommand } from './runCommand';
 
 interface RunDialogProps {

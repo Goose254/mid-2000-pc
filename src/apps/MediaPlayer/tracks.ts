@@ -1,6 +1,6 @@
 /** Morceaux du disque : leur fiche et leur son. */
 import { extensionOf, fileKind, FsFolderNode, getBaseName, ROOT_PATH, SEPARATOR, useFsStore } from '@/common/fs';
-import { renderNotes, SoundName, SOUND_NAMES, STARTUP_SOUND } from '@/common/sound/playSound';
+import { soundFile } from '@/common/sound/playSound';
 import { renderScore, scoreLength } from '@/common/sound/render';
 import { COMPOSITIONS } from '@/common/sound/score';
 
@@ -31,9 +31,6 @@ const builtInName = (path: string): string | null => {
   return content?.startsWith('builtin:') ? content.slice('builtin:'.length) : null;
 };
 
-const isSound = (name: string): name is Exclude<SoundName, 'startup'> =>
-  name !== 'startup' && (SOUND_NAMES as string[]).includes(name);
-
 const decode = async (context: BaseAudioContext, source: string): Promise<AudioBuffer> => {
   const response = await fetch(source);
   return context.decodeAudioData(await response.arrayBuffer());
@@ -50,8 +47,8 @@ export const loadTrack = (context: BaseAudioContext, path: string): Promise<Audi
   const load = async (): Promise<AudioBuffer> => {
     const name = builtInName(path);
     if (name && COMPOSITIONS[name]) return renderScore(context, COMPOSITIONS[name].notes());
-    if (name === 'startup') return decode(context, STARTUP_SOUND);
-    if (name && isSound(name)) return renderNotes(name);
+    const sound = name && soundFile(name);
+    if (sound) return decode(context, sound);
     if (path.startsWith('blob:')) return decode(context, path);
     const source = useFsStore.getState().readImage(path);
     if (!source?.startsWith('data:')) throw new Error(`Fichier audio illisible : ${path}`);

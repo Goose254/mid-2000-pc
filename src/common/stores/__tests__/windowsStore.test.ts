@@ -210,6 +210,15 @@ describe('réduction et restauration', () => {
     expect(win('a').animationState).toBe('none');
   });
 
+  it('restaure une fenêtre encore en train de se réduire', () => {
+    open('a');
+    store().toggleMinimizeWindow('a');
+    expect(win('a').animationState).toBe('minimizing');
+
+    store().toggleMinimizeWindow('a');
+    expect(win('a')).toMatchObject({ animationState: 'restoring', isMinimized: false, isActive: true });
+  });
+
   it('conserve la position et la taille à travers une réduction', () => {
     open('a', { position: { x: 40, y: 50 }, size: { width: 300, height: 200 } });
     minimize('a');

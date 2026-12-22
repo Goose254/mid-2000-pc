@@ -15,7 +15,7 @@ import { Button } from '@/components/atoms/Button/Button';
 import { MenuBar } from '@/components/molecules/MenuBar/MenuBar';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { Dialog } from '@/components/organisms/Dialog/Dialog';
-import HeartsIcon from '@/assets/program-icons/hrtzzm.exe_14_IDI_ICON-6.png';
+import HeartsIcon from '@/assets/icons/hearts.svg';
 import { chooseCard, collect, dealRound, HeartsGame, legalCards, pass, PASS_OFFSETS, PASSED, play, trickWinner } from '../game';
 
 const WIDTH = 540;
@@ -163,13 +163,13 @@ export const HeartsMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
               style={{ left: handLeft + order * handStep, top: chosen.includes(card) && game.phase === 'passing' ? 300 : 318, zIndex: order }}
               onClick={() => click(card)}
             >
-              <img src={faceUrl(card, tCards('letters'))} alt={cardName(card)} draggable={false} />
+              <img src={faceUrl(card)} alt={cardName(card)} draggable={false} />
             </button>
           ))}
           {game.trick.map(({ player, card }) => (
             <img
               key={card}
-              src={faceUrl(card, tCards('letters'))}
+              src={faceUrl(card)}
               alt={cardName(card)}
               data-trick={player}
               draggable={false}

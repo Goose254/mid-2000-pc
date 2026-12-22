@@ -7,8 +7,8 @@ import { wallpaperImage } from '@/common/wallpapers';
 import { Button } from '@/components/atoms/Button/Button';
 import { TitleBar } from '@/components/molecules/TitleBar/TitleBar';
 import { loadColorScheme } from '@/styles/colorScheme';
-import MonitorImage from '@/assets/pictures/monitor.svg';
-import RecycleBinIcon from '@/assets/windows-icons/shell32.dll_14_254-7.png';
+import MonitorImage from '@/assets/pictures/monitor.png';
+import RecycleBinIcon from '@/assets/icons/recycle-bin.svg';
 
 /** L'aperçu montre de vraies fenêtres, que ni la souris ni le clavier n'atteignent. */
 const INERT = { inert: '', 'aria-hidden': true } as React.HTMLAttributes<HTMLDivElement>;

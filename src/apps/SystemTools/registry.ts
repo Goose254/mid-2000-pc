@@ -92,8 +92,7 @@ const LIVE: LiveValue[] = [
   flag(EXPLORER, 'TaskbarSizeMove', () => !taskbar().settings.locked, (isOn) => taskbar().change({ locked: !isOn })),
   text(`${HKLM}\\SYSTEM\\CurrentControlSet\\Control\\ComputerName\\ComputerName`, 'ComputerName', () => useComputerStore.getState().name, (name) => {
     if (!/^[A-Z0-9-]{1,15}$/.test(name)) return false;
-    const { description, change } = useComputerStore.getState();
-    change({ name, description });
+    useComputerStore.getState().change({ name });
   }),
   flag(`${HKLM}\\SYSTEM\\CurrentControlSet\\Control\\Power`, 'HibernateEnabled', () => usePowerStore.getState().settings.hibernation, (hibernation) => usePowerStore.getState().change({ hibernation })),
   flag(`${HKLM}\\SYSTEM\\CurrentControlSet\\Control\\Network\\Connection`, 'ShowIcon', () => useNetworkStore.getState().settings.showTrayIcon, (showTrayIcon) => useNetworkStore.getState().change({ showTrayIcon })),

@@ -25,7 +25,7 @@ test("dessiner, enregistrer, revoir dans l'aperçu et poser en papier peint", as
   const viewer = xp.window('cadre.bmp - Aperçu des images');
   await expect(viewer.getByRole('img', { name: 'cadre.bmp' })).toBeVisible();
   await page.keyboard.press('ArrowRight');
-  await expect(xp.window('Crépuscule.jpg')).toBeVisible();
+  await expect(xp.window('Collines.jpg')).toBeVisible();
 });
 
 test('quitter Paint sans enregistrer demande confirmation', async ({ xp, page }) => {

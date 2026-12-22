@@ -22,7 +22,7 @@ import {
   withScheme,
 } from '@/common/stores/displayStore';
 import { useSystemStore } from '@/common/stores/systemStore';
-import { imageSource, WALLPAPERS } from '@/common/wallpapers';
+import { imageSource, isTile, WALLPAPERS } from '@/common/wallpapers';
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
@@ -33,8 +33,8 @@ import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
 import { SheetWindow } from '@/components/organisms/PropertySheet/SheetWindow';
 import { SCREENSAVERS } from '@/components/templates/Screensaver/savers';
 import { ScreensaverCanvas } from '@/components/templates/Screensaver/ScreensaverCanvas';
-import EnergyImage from '@/assets/pictures/energy.svg';
-import NoWallpaperIcon from '@/assets/icons/wallpaper-none.svg';
+import EnergyImage from '@/assets/pictures/energy.png';
+import NoWallpaperIcon from '@/assets/icons/wallpaper-none.png';
 import ImageIcon from '@/assets/icons/image-file.svg';
 
 export interface DisplayLaunchArgs {
@@ -60,6 +60,10 @@ export const DisplayMainWindow = ({ windowId, args }: SingleWindowProps<DisplayL
   const edit = (changes: Partial<DisplaySettings>) => setDraft((current) => ({ ...current, ...changes }));
   const hasChanges = (Object.keys(draft) as (keyof DisplaySettings)[]).some((key) => draft[key] !== settings[key]);
 
+  const wallpapers = useMemo(() => {
+    const nameOf = (id: string) => t(`wallpaper.${id}`);
+    return WALLPAPERS.map(({ id }) => id).sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
+  }, [t]);
   const isCustomWallpaper = draft.wallpaper !== null && !WALLPAPERS.some(({ id }) => id === draft.wallpaper);
   const theme = [{ path: 'xp', settings: DEFAULT_DISPLAY }, ...themes].find(({ settings: saved }) =>
     THEME_KEYS.every((key) => saved[key] === draft[key])
@@ -109,13 +113,13 @@ export const DisplayMainWindow = ({ windowId, args }: SingleWindowProps<DisplayL
           <label className={styles.listLabel}>
             {t('desktop.background')}
             <div className={styles.list} role="listbox" aria-label={t('desktop.background')}>
-              {[null, ...WALLPAPERS.map(({ id }) => id), ...(isCustomWallpaper ? [draft.wallpaper] : [])].map((id) => (
+              {[null, ...wallpapers, ...(isCustomWallpaper ? [draft.wallpaper] : [])].map((id) => (
                 <button
                   key={id ?? 'none'}
                   type="button"
                   role="option"
                   aria-selected={draft.wallpaper === id}
-                  onClick={() => edit({ wallpaper: id })}
+                  onClick={() => edit(id === null || !WALLPAPERS.some((known) => known.id === id) ? { wallpaper: id } : { wallpaper: id, position: isTile(id) ? 'tile' : 'stretch' })}
                 >
                   <img src={id === null ? NoWallpaperIcon : ImageIcon} alt="" />
                   <span>{id === null ? t('none') : isCustomWallpaper && id === draft.wallpaper ? getBaseName(id) : t(`wallpaper.${id}`)}</span>

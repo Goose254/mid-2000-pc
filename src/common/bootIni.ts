@@ -9,6 +9,9 @@ export const bootTimeout = (content: string): number => Number(content.match(/^t
 export const setBootTimeout = (content: string, seconds: number): string =>
   content.replace(/^timeout=\d*/im, `timeout=${Math.min(999, Math.max(3, Math.round(seconds) || 3))}`);
 
+/** Zéro seconde : Windows démarre sans montrer la liste des systèmes. */
+export const hideBootList = (content: string): string => content.replace(/^timeout=\d*/im, 'timeout=0');
+
 /** Ligne du système d'exploitation, celle qui porte les options. */
 const osLine = (content: string): string | undefined => content.split(/\r?\n/).find((line) => /^multi.*=".*"/i.test(line));
 

@@ -14,7 +14,7 @@ import { MenuBar } from '@/components/molecules/MenuBar/MenuBar';
 import { FormDialog } from '@/components/organisms/Dialog/FormDialog';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
-import AttachIcon from '@/assets/icons/mail-attachment.svg';
+import AttachIcon from '@/assets/icons/mail-attachment.png';
 import AddressesIcon from '@/assets/icons/mail-addresses.svg';
 import SendIcon from '@/assets/icons/mail-forward.svg';
 import { Draft, recipientsOf, storeDraft } from '../mailStore';

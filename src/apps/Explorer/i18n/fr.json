@@ -463,6 +463,8 @@
         "character": {
             "dog": "Le chien",
             "wizard": "L'enchanteur",
+            "courtney": "Courtney",
+            "earl": "Earl",
             "none": "Personne : pas de personnage animé"
         },
         "hint": "Pour commencer votre recherche, suivez les instructions dans le volet gauche."

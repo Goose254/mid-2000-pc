@@ -7,19 +7,25 @@ interface ComputerIdentity {
   /** Nom NetBIOS : 15 caractères au plus, en capitales. */
   name: string;
   description: string;
+  workgroup: string;
+  /** Suffixe DNS, vide sur un ordinateur de maison. */
+  dnsSuffix: string;
 }
 
 interface ComputerState extends ComputerIdentity {
-  change: (identity: ComputerIdentity) => void;
+  change: (changes: Partial<ComputerIdentity>) => void;
 }
 
 /** Nom de l'ordinateur, choisi dans « Propriétés système ». */
-export const useComputerStore = create<ComputerState>((set) => ({
+export const useComputerStore = create<ComputerState>((set, get) => ({
   name: 'PC-2005',
   description: '',
+  workgroup: 'MSHOME',
+  dnsSuffix: '',
   ...(readStored(STORAGE_KEY) as Partial<ComputerIdentity> | null),
-  change: (identity) => {
-    writeStored(STORAGE_KEY, identity);
-    set(identity);
+  change: (changes) => {
+    set(changes);
+    const { name, description, workgroup, dnsSuffix } = get();
+    writeStored(STORAGE_KEY, { name, description, workgroup, dnsSuffix });
   },
 }));

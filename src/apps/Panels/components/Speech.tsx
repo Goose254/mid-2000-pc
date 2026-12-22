@@ -9,7 +9,7 @@ import { Button } from '@/components/atoms/Button/Button';
 import { Input } from '@/components/atoms/Input/Input';
 import { Select } from '@/components/atoms/Select/Select';
 import { SheetWindow } from '@/components/organisms/PropertySheet/SheetWindow';
-import SpeechIcon from '@/assets/program-icons/sapi.cpl_14_138-6.png';
+import SpeechIcon from '@/assets/icons/speech.svg';
 
 /** « Propriétés de Voix » (`sapi.cpl`) : la synthèse vocale du navigateur. */
 export const SpeechMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {

@@ -12,7 +12,7 @@ import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
 import type { DocumentLaunchArgs } from '@/components/organisms/FileDialog/useFileDocument';
-import PlayerIcon from '@/assets/program-icons/WMM2RES.dll_14_128-7.png';
+import PlayerIcon from '@/assets/icons/movie-maker.svg';
 import { EMPTY_MOVIE, Movie, MOVIE_EXTENSION, readMovie } from '../movie';
 import { usePlayback } from '../usePlayback';
 import { Controls } from './Controls';

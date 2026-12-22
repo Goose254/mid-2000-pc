@@ -1,53 +1,61 @@
-/**
- * Sons du système. Ceux de Windows XP appartiennent à Microsoft : seul celui du
- * démarrage est dans le dépôt, les autres sont recomposés ici, note par note,
- * avec la Web Audio API.
- */
-import StartupSound from '@/assets/sounds/windows-xp-startup.mp3';
+/** Sons de Windows XP : les fichiers d'origine, joués aux mêmes événements. */
 import { masterBalance, masterVolume, useSoundStore } from './soundStore';
 
-/** Note : fréquence (Hz), début et durée (s), force (0 à 1), forme d'onde. */
-interface Note {
-  frequency: number;
-  at: number;
-  length: number;
-  gain: number;
-  wave?: OscillatorType;
-}
+const FILES = Object.fromEntries(
+  Object.entries(import.meta.glob<string>('/src/assets/sounds/*.{wav,mp3}', { eager: true, query: '?url', import: 'default' })).map(
+    ([path, url]) => [path.replace(/^.*\/|\.\w+$/g, ''), url],
+  ),
+);
 
-const chord = (frequencies: number[], at: number, length: number, gain: number): Note[] =>
-  frequencies.map((frequency) => ({ frequency, at, length, gain: gain / frequencies.length }));
+/** Événements du modèle « Windows par défaut » et leur son ; `null` : aucun, comme dans Windows XP. */
+export const EVENT_SOUNDS = {
+  maximize: null,
+  lowBattery: 'battery-low',
+  criticalBattery: 'battery-critical',
+  error: 'critical-stop',
+  asterisk: 'error',
+  mail: 'notify',
+  menuCommand: null,
+  deviceConnect: 'hardware-insert',
+  deviceDisconnect: 'hardware-remove',
+  startup: 'startup',
+  programError: null,
+  exclamation: 'exclamation',
+  logoff: 'logoff',
+  closeProgram: null,
+  print: null,
+  deviceFail: 'hardware-fail',
+  menuPopup: null,
+  restoreDown: null,
+  restoreUp: null,
+  balloon: 'balloon',
+  openProgram: null,
+  logon: 'logon',
+  question: null,
+  shutdown: 'shutdown',
+  minimize: null,
+  ding: 'ding',
+  navigate: 'start',
+  recycle: 'recycle',
+} as const;
 
-const SOUNDS = {
-  /** Information, question. */
-  ding: chord([1046, 2093, 3140], 0, 0.7, 0.5),
-  /** Avertissement. */
-  exclamation: [...chord([392, 784], 0, 0.35, 0.6), ...chord([523, 1046], 0.13, 0.6, 0.6)],
-  /** Erreur. */
-  error: [...chord([330, 415, 494], 0, 0.5, 0.8), ...chord([165, 208], 0, 0.6, 0.5)],
-  /** Dossier ouvert : le petit clic de l'Explorateur. */
-  navigate: [{ frequency: 1900, at: 0, length: 0.025, gain: 0.18, wave: 'square' as const }],
-  /** Corbeille vidée. */
-  recycle: [0, 0.06, 0.11, 0.17, 0.24].map((at, index) => ({
-    frequency: 2400 - index * 330,
-    at,
-    length: 0.07,
-    gain: 0.16,
-    wave: 'sawtooth' as const,
-  })),
-  /** Fermeture de session : l'accord redescend. */
-  logoff: [
-    ...chord([622, 932], 0, 0.9, 0.5),
-    ...chord([466, 698], 0.28, 0.9, 0.5),
-    ...chord([311, 466, 622], 0.6, 1.5, 0.7),
-  ],
-  /** Zone de notification. */
-  balloon: chord([1568, 2349], 0, 0.3, 0.3),
-};
+/** Sons des programmes, absents du panneau de configuration. */
+const PROGRAM_SOUNDS = {
+  messengerAlert: 'messenger-alert',
+  messengerEmail: 'messenger-email',
+  messengerMessage: 'messenger-message',
+  messengerOnline: 'messenger-online',
+} as const;
 
-export type SoundName = keyof typeof SOUNDS | 'startup';
+const SOUNDS: Record<string, string | null> = { ...EVENT_SOUNDS, ...PROGRAM_SOUNDS };
 
-export const SOUND_NAMES: SoundName[] = ['startup', 'logoff', 'ding', 'exclamation', 'error', 'navigate', 'recycle', 'balloon'];
+export type SoundEvent = keyof typeof EVENT_SOUNDS;
+export type SoundName = SoundEvent | keyof typeof PROGRAM_SOUNDS;
+
+export const SOUND_EVENTS = Object.keys(EVENT_SOUNDS) as SoundEvent[];
+
+/** Adresse d'un son, par son événement ou par le nom de son fichier (`builtin:<nom>` du disque virtuel). */
+export const soundFile = (name: string): string | null => FILES[SOUNDS[name] ?? name] ?? null;
 
 let context: AudioContext | null = null;
 
@@ -67,44 +75,32 @@ export const playFile = (source: string): HTMLAudioElement => {
   return audio;
 };
 
-const scheduleNotes = (audio: BaseAudioContext, output: AudioNode, notes: Note[], start: number): void => {
-  for (const { frequency, at, length, gain, wave = 'sine' } of notes) {
-    const oscillator = audio.createOscillator();
-    const envelope = audio.createGain();
-    oscillator.type = wave;
-    oscillator.frequency.value = frequency;
-    // Attaque franche puis extinction, comme une note frappée.
-    envelope.gain.setValueAtTime(0, start + at);
-    envelope.gain.linearRampToValueAtTime(gain, start + at + 0.005);
-    envelope.gain.exponentialRampToValueAtTime(0.0001, start + at + length);
-    oscillator.connect(envelope).connect(output);
-    oscillator.start(start + at);
-    oscillator.stop(start + at + length);
+/** Sons déjà décodés : le clic de l'Explorateur doit partir sans attendre. */
+const buffers = new Map<string, Promise<AudioBuffer>>();
+
+const load = (audio: BaseAudioContext, source: string): Promise<AudioBuffer> => {
+  let buffer = buffers.get(source);
+  if (!buffer) {
+    buffer = fetch(source).then(async (response) => audio.decodeAudioData(await response.arrayBuffer()));
+    buffer.catch(() => buffers.delete(source));
+    buffers.set(source, buffer);
   }
+  return buffer;
 };
 
-const notesLength = (notes: Note[]): number => Math.max(...notes.map(({ at, length }) => at + length));
-
-const playNotes = (notes: Note[]): void => {
+const playBuffer = async (source: string): Promise<void> => {
   const audio = getAudioContext();
   if (!audio) return;
+  const buffer = await load(audio, source);
+  const node = audio.createBufferSource();
   const master = audio.createGain();
-  master.gain.value = masterVolume() * 0.5;
   const panner = audio.createStereoPanner();
+  node.buffer = buffer;
+  master.gain.value = masterVolume();
   panner.pan.value = masterBalance();
-  master.connect(panner).connect(audio.destination);
-  scheduleNotes(audio, master, notes, audio.currentTime);
-  setTimeout(() => panner.disconnect(), (notesLength(notes) + 0.2) * 1000);
-};
-
-export const STARTUP_SOUND = StartupSound;
-
-/** Un son du système dans un tampon, pour le Lecteur Windows Media. */
-export const renderNotes = (name: Exclude<SoundName, 'startup'>): Promise<AudioBuffer> => {
-  const notes = SOUNDS[name];
-  const audio = new OfflineAudioContext(1, Math.ceil((notesLength(notes) + 0.1) * 44100), 44100);
-  scheduleNotes(audio, audio.destination, notes, 0);
-  return audio.startRendering();
+  node.connect(master).connect(panner).connect(audio.destination);
+  node.onended = () => panner.disconnect();
+  node.start();
 };
 
 /** Émis à chaque son du système, même coupé : la « sentinelle sonore » le montre. */
@@ -112,8 +108,24 @@ export const SOUND_EVENT = 'mid2000:sound';
 
 /** Joue un son du système, sauf si l'utilisateur a choisi « Aucun son ». */
 export const playSound = (name: SoundName): void => {
+  const source = soundFile(name);
+  if (!source || SOUNDS[name] === null) return;
   if (typeof window !== 'undefined' && name !== 'navigate') window.dispatchEvent(new Event(SOUND_EVENT));
   if (useSoundStore.getState().settings.scheme === 'none' || masterVolume() === 0) return;
-  if (name === 'startup') playFile(StartupSound);
-  else playNotes(SOUNDS[name]);
+  // Au démarrage, la page n'a pas encore été touchée : seul un élément audio peut être autorisé à jouer.
+  if (name === 'startup') playFile(source);
+  else playBuffer(source).catch(() => undefined);
+};
+
+/** L'ordinateur vient de démarrer : la première session s'ouvre sur « Démarrage de Windows », les suivantes sur « Ouverture de session ». */
+let isFreshBoot = true;
+
+export const playWelcome = (): void => {
+  playSound(isFreshBoot ? 'startup' : 'logon');
+  isFreshBoot = false;
+};
+
+export const playGoodbye = (variant: 'logoff' | 'shutdown'): void => {
+  playSound(variant);
+  if (variant === 'shutdown') isFreshBoot = true;
 };

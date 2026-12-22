@@ -142,7 +142,8 @@ html[data-clear-type] {
   --font-title: var(--font-title-smooth);
 }
 
-/* Un calque à part : sans lui, le navigateur borde les lettres de couleurs sous Windows. */
-html:not([data-clear-type]) #root {
-  will-change: transform;
+/* Sous Windows, le navigateur borde de couleurs le texte de certains calques et pas des autres. Un
+   filtre, même sans effet visible, l'en empêche dans toute la page ; nul, il serait ignoré. */
+html:not([data-clear-type]) {
+  filter: brightness(0.99999);
 }
