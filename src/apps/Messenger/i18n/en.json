@@ -1,0 +1,125 @@
+{
+    "conversation": "Conversation",
+    "to": "To:",
+    "says": "{{name}} says:",
+    "never": "Never give out your password or credit card number in an instant message conversation.",
+    "presence": {
+        "offline": "{{name}} appears to be offline: your messages will not be delivered.",
+        "busy": "{{name}} may not reply because his or her status is set to Busy."
+    },
+    "undelivered": "The following message could not be delivered to all recipients:\n{{text}}",
+    "emoticons": "Emoticons",
+    "yourMessage": "Your message",
+    "send": "Send",
+    "typing": "{{name}} is typing a message...",
+    "lastMessage": "Last message received at {{time}}",
+    "textFiles": "Text Files (*.txt)",
+    "connecting": "Signing in...",
+    "clickToSignIn": "Click here to sign in",
+    "notConnected": "Not signed in",
+    "group": {
+        "online": "Online",
+        "offline": "Not Online"
+    },
+    "status": {
+        "online": "Online",
+        "busy": "Busy",
+        "brb": "Be Right Back",
+        "away": "Away",
+        "phone": "On The Phone",
+        "lunch": "Out To Lunch",
+        "invisible": "Appear Offline",
+        "offline": "Offline"
+    },
+    "wish": {
+        "title": "I want to...",
+        "add": "Add a Contact",
+        "message": "Send an Instant Message",
+        "mail": "Send E-mail"
+    },
+    "menu": {
+        "file": "File",
+        "actions": "Actions",
+        "tools": "Tools",
+        "open": "Open",
+        "signIn": "Sign In",
+        "signOut": "Sign Out",
+        "myStatus": "My Status",
+        "close": "Close",
+        "exit": "Exit",
+        "sendMessage": "Send an Instant Message...",
+        "sendMail": "Send E-mail...",
+        "addContact": "Add a Contact...",
+        "options": "Options...",
+        "about": "About Windows Messenger",
+        "saveText": "Save As...",
+        "block": "Block this Contact",
+        "unblock": "Unblock this Contact"
+    },
+    "addTitle": "Add a Contact",
+    "addPrompt": "Your contact's e-mail address:",
+    "addExample": "Example: name@toile2000.pc",
+    "optionsTitle": "Options",
+    "nickname": "Type your name as you want other users to see it:",
+    "autoSignIn": "Sign in automatically when this program starts",
+    "offlineError": "We were unable to sign you in to Windows Messenger because you are not connected to the Internet. Check your network connection.",
+    "toast": {
+        "online": "{{name}} has just signed in",
+        "message": "{{name}} says:"
+    },
+    "reply": {
+        "kevin": {
+            "greeting": "yo {{user}}!! sup :D",
+            "how": "great, im redoing my site in Flash ;)",
+            "bye": "ok cya my sister wants the phone anyway",
+            "laugh": "rofl :D",
+            "game": "im at 98 seconds on intermediate minesweeper, beat that (H)",
+            "computer": "did you try turning it off and on? i tuned my xp with a black theme",
+            "question": "no idea lol, ask Julien",
+            "chat1": "yeah totally",
+            "chat2": "btw did you sign my guestbook? http://membres.toile2000.pc/kevin/",
+            "chat3": "wait im burning a cd, i must not touch the mouse",
+            "chat4": "awesome (Y)"
+        },
+        "sophie": {
+            "first": "heyyy {{user}}! you there? :)",
+            "greeting": "hey youuu :)",
+            "how": "im great and you? :D",
+            "bye": "xoxo bye (L)",
+            "laugh": "omg lol :D",
+            "game": "i suck at games :p except solitaire",
+            "computer": "ooh me and computers... my brother put another toolbar in internet explorer :(",
+            "question": "mmmh pass ;)",
+            "chat1": "oh reallyyy?",
+            "chat2": "listening to a great cd, ill burn it for you",
+            "chat3": "lol youre silly :p",
+            "chat4": "wait im changing my nickname"
+        },
+        "julien": {
+            "greeting": "Hello. I am busy, but go ahead.",
+            "how": "Fine. 41 °C idle, fan at 2400 rpm.",
+            "bye": "See you. Remember to shut down properly.",
+            "laugh": ":)",
+            "game": "I do not play, I compile.",
+            "computer": "Empty Temp, defragment, restart. In that order. Otherwise: http://www.bidouille.pc/",
+            "question": "The answer is in the FAQ.",
+            "chat1": "I see.",
+            "chat2": "How much RAM do you have?",
+            "chat3": "Interesting. Open a topic on the forum.",
+            "chat4": "Back in a minute, a member wrote in red."
+        },
+        "josette": {
+            "greeting": "HELLO DEAR IT IS GRANDMA",
+            "how": "THE KNEE IS BETTER THANK YOU ARE YOU EATING WELL",
+            "bye": "GOODBYE BIG KISSES HOW DO I HANG UP",
+            "laugh": "WHAT DOES LOL MEAN",
+            "game": "I AM PLAYING SOLITAIRE I HAVE ONE KING LEFT",
+            "computer": "YOUR GRANDFATHER UNPLUGGED EVERYTHING FOR THE STORM",
+            "question": "I DO NOT KNOW DEAR ASK YOUR MOTHER",
+            "chat1": "THAT IS NICE",
+            "chat2": "ARE YOU WEARING A SWEATER",
+            "chat3": "WAIT THE CAT IS ON THE KEYBOARDdddddddd",
+            "chat4": ":) I FOUND THE LITTLE MAN"
+        }
+    }
+}

@@ -82,7 +82,7 @@ export const useAppsStore = create<AppsState>((set, get) => ({
     if (existing && !app.multiInstance) {
       // `restoreWindow` et non `bringToFront` : la fenêtre peut être réduite.
       useWindowsStore.getState().restoreWindow(getWindowIdForInstance(existing.pid, 'main'));
-      if (args !== undefined) existing.control.reopen?.(args);
+      if (args !== undefined || existing.control.staysInTray) existing.control.reopen?.(args);
       return;
     }
     const pid = generatePid(app.id);

@@ -61,6 +61,7 @@ import OutlookIcon16 from '@/assets/program-icons/msoeres.dll_14_52-8.png';
 import AddressBookIcon32 from '@/assets/program-icons/wab.exe_14_IDI_ICON_ABOOK-6.png';
 import AddressBookIcon16 from '@/assets/program-icons/wab.exe_14_IDI_ICON_ABOOK-7.png';
 import type { MailLaunchArgs } from './Mail/main';
+import MessengerIcon from '@/assets/icons/messenger.svg';
 import PaintIcon from '@/assets/icons/paint.svg';
 import type { PictureViewerLaunchArgs } from './PictureViewer/main';
 import type { CommandPromptLaunchArgs } from './CommandPrompt/main';
@@ -683,6 +684,15 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     multiInstance: false,
     defaultWindowSize: { width: 600, height: 380 },
     load: () => import('./Mail/main').then((module) => module.AddressBookApp),
+  }),
+  defineApp({
+    id: 'msmsgs.exe',
+    executables: ['msmsgs.exe'],
+    nameKey: 'apps.windowsMessenger',
+    icons: sameIcon(MessengerIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 250, height: 430 },
+    load: () => import('./Messenger/main').then((module) => module.MessengerApp),
   }),
   defineApp({
     id: 'sol.exe',

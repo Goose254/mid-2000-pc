@@ -12,6 +12,8 @@ export interface AppInstanceControl {
   killInstance: () => void;
   /** Application à fenêtre unique relancée avec d'autres arguments (un autre morceau à lire...). */
   reopen?: (args: unknown) => void;
+  /** L'application survit à la fermeture de ses fenêtres (Windows Messenger) ; `reopen` les rouvre. */
+  staysInTray?: boolean;
 }
 
 /**

@@ -284,7 +284,8 @@
         "registryEditor": "Registry Editor",
         "soundRecorder": "Sound Recorder",
         "outlookExpress": "Outlook Express",
-        "addressBook": "Address Book"
+        "addressBook": "Address Book",
+        "windowsMessenger": "Windows Messenger"
     },
     "places": {
         "myComputer": "My Computer",

@@ -41,6 +41,7 @@ import WindowsCatalogSmallIcon from '@/assets/windows-icons/moricons.dll_14_108-
 import DefaultProgramsSmallIcon from '@/assets/windows-icons/moricons.dll_14_114-11.png';
 import WindowsUpdateSmallIcon from '@/assets/windows-icons/shell32.dll_14_47-8.png';
 
+import MessengerIcon from '@/assets/icons/messenger.svg';
 import ProgramFolderSmallIcon from '@/assets/windows-icons/shell32.dll_14_20-8.png';
 import IESmallIcon from '@/assets/windows-icons/iexplore.exe_14_32528-8.png';
 import WMPSmallIcon from '@/assets/windows-icons/wmplayer.exe_14_IDR_MAINFRAME-8.png';
@@ -196,6 +197,7 @@ export const StartMenu: React.FC<StartMenuProps> = ({ triggerRef }) => {
                 {renderProgram('iexplore.exe', IESmallIcon)}
                 {renderProgram('wmplayer.exe', WMPSmallIcon)}
                 {renderProgram('msimn.exe', OESmallIcon)}
+                {renderProgram('msmsgs.exe', MessengerIcon)}
                 <MenuItem label="MSN" icon={MSNSmallIcon} disabled />
                 <MenuItem label="Windows Movie Maker" icon={WMMSmallIcon} disabled />
               </FloatingMenu>

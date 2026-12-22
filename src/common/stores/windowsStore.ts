@@ -4,7 +4,7 @@ import { bringToFrontPreservingZOrder } from '../utils/bringWindowToFront';
 import { Arrangement, arrangeWindows } from '../utils/arrangeWindows';
 import { clampWindowPosition, fitWindow } from '../utils/windowGeometry';
 import { getWorkArea } from '../utils/workArea';
-import { getAppIdFromPid } from '../utils/windowId';
+import { getWindowKind } from '../utils/windowId';
 import { useAppsStore } from './appsStore';
 
 const DEFAULT_WINDOW_POSITION: WindowInfo['position'] = { x: 100, y: 100 };
@@ -182,8 +182,7 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
           0
         );
 
-        const appId = getAppIdFromPid(appPid);
-        const rememberedPlacement = windowPlacementMemory[appId];
+        const rememberedPlacement = windowPlacementMemory[getWindowKind(id, appPid)];
 
         const basePosition = rememberedPlacement?.position ?? options.position ?? DEFAULT_WINDOW_POSITION;
         const baseSize = rememberedPlacement?.size ?? options.size ?? DEFAULT_WINDOW_SIZE;
@@ -258,7 +257,6 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
       const windowToClose = prev.windows.find((w) => w.id === id);
 
       if (windowToClose) {
-        const appId = getAppIdFromPid(windowToClose.appPid);
         const rememberedPosition =
           windowToClose.isMaximized && windowToClose.preMaximizePosition
             ? windowToClose.preMaximizePosition
@@ -268,7 +266,7 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
             ? windowToClose.preMaximizeSize
             : windowToClose.size;
 
-        windowPlacementMemory[appId] = {
+        windowPlacementMemory[getWindowKind(id, windowToClose.appPid)] = {
           position: { ...rememberedPosition },
           size: { ...rememberedSize },
         };
@@ -284,8 +282,9 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
       };
     });
 
-    // Dernière fenêtre de l'instance : l'application se termine avec elle.
-    if (closing && !get().windows.some((w) => w.appPid === closing.appPid)) {
+    // Dernière fenêtre de l'instance : l'application se termine avec elle, sauf si elle reste près de l'horloge.
+    const instance = useAppsStore.getState().instances.find(({ pid }) => pid === closing?.appPid);
+    if (closing && !instance?.control.staysInTray && !get().windows.some((w) => w.appPid === closing.appPid)) {
       useAppsStore.getState().killInstance(closing.appPid);
     }
   },

@@ -1,0 +1,125 @@
+{
+    "conversation": "Conversation",
+    "to": "À :",
+    "says": "{{name}} dit :",
+    "never": "Ne communiquez jamais votre mot de passe ni votre numéro de carte bancaire dans une conversation.",
+    "presence": {
+        "offline": "{{name}} semble être hors connexion : vos messages n'arriveront pas.",
+        "busy": "{{name}} ne répondra peut-être pas : son statut est « Occupé(e) »."
+    },
+    "undelivered": "Le message suivant n'a pas pu être remis à tous les destinataires :\n{{text}}",
+    "emoticons": "Émoticônes",
+    "yourMessage": "Votre message",
+    "send": "Envoyer",
+    "typing": "{{name}} écrit un message...",
+    "lastMessage": "Dernier message reçu le {{time}}",
+    "textFiles": "Fichiers texte (*.txt)",
+    "connecting": "Connexion en cours...",
+    "clickToSignIn": "Cliquez ici pour vous connecter",
+    "notConnected": "Non connecté",
+    "group": {
+        "online": "En ligne",
+        "offline": "Hors connexion"
+    },
+    "status": {
+        "online": "En ligne",
+        "busy": "Occupé(e)",
+        "brb": "De retour dans une minute",
+        "away": "Absent(e)",
+        "phone": "Au téléphone",
+        "lunch": "Parti(e) manger",
+        "invisible": "Apparaître hors connexion",
+        "offline": "Hors connexion"
+    },
+    "wish": {
+        "title": "Je souhaite...",
+        "add": "Ajouter un contact",
+        "message": "Envoyer un message instantané",
+        "mail": "Envoyer un courrier"
+    },
+    "menu": {
+        "file": "Fichier",
+        "actions": "Actions",
+        "tools": "Outils",
+        "open": "Ouvrir",
+        "signIn": "Se connecter",
+        "signOut": "Se déconnecter",
+        "myStatus": "Mon statut",
+        "close": "Fermer",
+        "exit": "Quitter",
+        "sendMessage": "Envoyer un message instantané...",
+        "sendMail": "Envoyer un courrier électronique...",
+        "addContact": "Ajouter un contact...",
+        "options": "Options...",
+        "about": "À propos de Windows Messenger",
+        "saveText": "Enregistrer sous...",
+        "block": "Bloquer ce contact",
+        "unblock": "Débloquer ce contact"
+    },
+    "addTitle": "Ajouter un contact",
+    "addPrompt": "Adresse de messagerie de votre contact :",
+    "addExample": "Exemple : nom@toile2000.pc",
+    "optionsTitle": "Options",
+    "nickname": "Mon pseudonyme, tel que les autres le voient :",
+    "autoSignIn": "Me connecter automatiquement au démarrage du programme",
+    "offlineError": "Impossible de vous connecter à Windows Messenger car vous n'êtes pas connecté à Internet. Vérifiez la connexion réseau.",
+    "toast": {
+        "online": "{{name}} vient de se connecter",
+        "message": "{{name}} dit :"
+    },
+    "reply": {
+        "kevin": {
+            "greeting": "yo {{user}} !! bien ou koi :D",
+            "how": "nickel, je refais mon site en Flash ;)",
+            "bye": "ok @++ ma soeur veut le téléphone de tte façon",
+            "laugh": "mdr :D",
+            "game": "jsuis a 98 secondes au demineur en intermediaire, qui dit mieux (H)",
+            "computer": "t'as essayé d'éteindre et de rallumer ? moi j'ai tuné mon xp avec un theme noir",
+            "question": "aucune idée lol, demande a Julien",
+            "chat1": "ouais grave",
+            "chat2": "au fait tu l'as signé mon livre d'or ? http://membres.toile2000.pc/kevin/",
+            "chat3": "attends je grave un cd, faut pas que je touche a la souris",
+            "chat4": "trop fort (Y)"
+        },
+        "sophie": {
+            "first": "coucouuu {{user}} ! t là ? :)",
+            "greeting": "coucou toiii :)",
+            "how": "ça va super et toi ? :D",
+            "bye": "bisous a+ (L)",
+            "laugh": "ptdr trop :D",
+            "game": "j'suis nulle aux jeux :p a part le solitaire",
+            "computer": "oula moi et les ordis... mon frere a encore mis une barre dans internet explorer :(",
+            "question": "mmmh joker ;)",
+            "chat1": "ah ouiii ?",
+            "chat2": "jecoute un cd trop bien la, faut que je te le grave",
+            "chat3": "lol t bete :p",
+            "chat4": "attends je change mon pseudo"
+        },
+        "julien": {
+            "greeting": "Bonjour. Je suis occupé, mais je t'écoute.",
+            "how": "Ça va. 41 °C au repos, ventilateur à 2400 tr/min.",
+            "bye": "À plus. Pense à éteindre proprement.",
+            "laugh": ":)",
+            "game": "Je ne joue pas, je compile.",
+            "computer": "Vide Temp, défragmente, redémarre. Dans cet ordre. Sinon : http://www.bidouille.pc/",
+            "question": "La réponse est dans la FAQ.",
+            "chat1": "Je vois.",
+            "chat2": "Tu as combien de RAM ?",
+            "chat3": "Intéressant. Ouvre un sujet sur le forum.",
+            "chat4": "Je reviens, un membre a écrit en rouge."
+        },
+        "josette": {
+            "greeting": "BONJOUR MON GRAND C EST MAMIE",
+            "how": "LE GENOU VA MIEUX MERCI ET TOI TU MANGES BIEN",
+            "bye": "AU REVOIR GROS BISOUS COMMENT ON RACCROCHE",
+            "laugh": "QU EST CE QUE CA VEUT DIRE LOL",
+            "game": "JE SUIS SUR LE SOLITAIRE IL ME RESTE UN ROI",
+            "computer": "TON GRAND PERE A TOUT DEBRANCHE POUR L ORAGE",
+            "question": "JE NE SAIS PAS MON GRAND DEMANDE A TA MERE",
+            "chat1": "C EST BIEN",
+            "chat2": "TU AS UN PULL",
+            "chat3": "ATTENDS LE CHAT EST SUR LE CLAVIERrrrrrrrrrrr",
+            "chat4": ":) J AI TROUVE LE BONHOMME"
+        }
+    }
+}

@@ -284,7 +284,8 @@
         "registryEditor": "Éditeur du Registre",
         "soundRecorder": "Magnétophone",
         "outlookExpress": "Outlook Express",
-        "addressBook": "Carnet d'adresses"
+        "addressBook": "Carnet d'adresses",
+        "windowsMessenger": "Windows Messenger"
     },
     "places": {
         "myComputer": "Poste de travail",
