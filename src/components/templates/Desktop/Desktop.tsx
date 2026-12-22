@@ -1,6 +1,7 @@
 import React, { CSSProperties, useEffect } from 'react';
 import styles from './Desktop.module.scss';
 
+import { openHelpOfActiveWindow } from '@/apps/HelpCenter/openHelp';
 import { TASKBAR_HEIGHT, TASKBAR_HEIGHT_CSS_VAR } from '@/common/constants/layout';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useDisplayStore } from '@/common/stores/displayStore';
@@ -31,6 +32,17 @@ export const Desktop: React.FC = () => {
     const { keepWindowsInWorkArea } = useWindowsStore.getState();
     window.addEventListener('resize', keepWindowsInWorkArea);
     return () => window.removeEventListener('resize', keepWindowsInWorkArea);
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'F1') return;
+      // Le navigateur ouvrirait sa propre aide.
+      event.preventDefault();
+      if (!event.repeat) openHelpOfActiveWindow();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
   return (

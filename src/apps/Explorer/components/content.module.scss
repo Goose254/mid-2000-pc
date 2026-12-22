@@ -191,8 +191,8 @@ td.colSize {
   width: 23%;
 }
 .detailsName {
-  display: inline-block;
-  vertical-align: middle;
+  // Pas `inline-block` : trop long, le nom entier céderait la place aux points de suspension.
+  display: inline;
   line-height: 15px;
   padding: 0 2px;
 }
