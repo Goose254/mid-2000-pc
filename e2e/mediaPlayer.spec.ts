@@ -5,7 +5,8 @@ test('lire tout un dossier de musique, avancer, mettre en pause', async ({ xp })
   await xp.window('Ma musique').getByRole('button', { name: 'Lire tout' }).click();
   const player = xp.window('Lecteur Windows Media');
   const status = player.getByRole('status');
-  await expect(status).toContainText('Morceau : Autoroute 2001');
+  // Le premier morceau se charge pendant que la visualisation démarre.
+  await expect(status).toContainText('Morceau : Autoroute 2001', { timeout: 15_000 });
   await expect(status).toContainText(/00:0[1-9]/);
   await expect(player.getByRole('listitem')).toHaveCount(4);
 

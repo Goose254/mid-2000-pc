@@ -12,6 +12,7 @@ reconstruit.
 | `xp-tahoma-*.woff2` | Tahoma, dessins en points du projet Wine | LGPL 2.1 (`WineTahoma-LICENSE.txt`) |
 | `xp-sans-11*.woff2` | MS Sans Serif (boîtes de dialogue), projet Wine | LGPL 2.1 (`WineTahoma-LICENSE.txt`) |
 | `xp-title-13-bold.woff2` | Trebuchet MS gras (barres de titre), dessin du projet | MIT, comme le reste |
+| `xp-console-12.woff2` | Lucida Console de l'invite de commandes, tirée de Perfect DOS VGA 437 | Celle de Perfect DOS VGA 437 (Zeh Fernando) |
 
 Aux grandes tailles, et partout avec ClearType (Affichage > Apparence > Effets), les vraies polices
 s'affichent quand le système les a. Sinon, `src/styles/fonts.css` se rabat sur :

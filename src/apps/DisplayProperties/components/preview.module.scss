@@ -148,3 +148,10 @@
   width: 150px;
   height: 100px;
 }
+
+// Sur un téléphone, le texte passe à la ligne : l'aperçu cède la place.
+@media (max-width: 420px) {
+  .theme {
+    height: 190px;
+  }
+}

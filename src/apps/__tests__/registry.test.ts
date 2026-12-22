@@ -108,8 +108,10 @@ describe('raccourcis', () => {
     expect(getDesktopShortcuts().map((shortcut) => [shortcut.id, shortcut.appId, shortcut.labelKey])).toEqual([
       ['my-computer', 'explorer.exe', 'places.myComputer'],
       ['my-documents', 'explorer.exe', 'places.myDocuments'],
+      ['network-places', 'explorer.exe', 'places.networkPlaces'],
       ['recycle-bin', 'explorer.exe', 'places.recycleBin'],
       ['task-manager', 'taskmgr.exe', 'apps.taskManagerShort'],
+      ['internet-explorer', 'iexplore.exe', 'apps.internetExplorer'],
       ['minesweeper', 'winmine.exe', 'apps.minesweeper'],
     ]);
   });

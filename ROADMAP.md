@@ -50,6 +50,9 @@ ferait Windows.
 
 - [x] Assistant Recherche : le chien ou l'enchanteur, que l'on peut renvoyer.
 - [x] Icônes redessinées avec le relief de XP là où il n'en existait pas de fichier.
+- [x] Passe au pixel près sur de vraies captures : lettres en points, cadres, barres, menus,
+  Explorateur, boîtes Ouvrir, Police et Couleurs, accueil, arrêt, Lecteur 8, Outlook Express,
+  Centre d'aide, matière grise du modèle Argent.
 
 ### Simulé, par nature
 
@@ -82,8 +85,10 @@ nouvelle version ajoute des fichiers.
 
 **Apparence** : états de survol, d'appui, de focus et désactivés de XP sur les
 contrôles partagés (`src/styles/controls.css`), info-bulles jaunes, trois modèles de
-couleurs jusqu'aux ascenseurs. Tahoma et Trebuchet MS du système quand il les a,
-sinon des polices libres de même allure (`src/assets/fonts/README.md`).
+couleurs jusqu'aux ascenseurs, cadres et matière des fenêtres en variables
+(`src/styles/frames.css`, `src/styles/schemes/`), dessins refaits par
+`tools/controls/build.py`. Petites lettres en points, comme sous XP, et polices douces
+avec ClearType (`src/assets/fonts/README.md`).
 
 **Applications** (`src/apps/`)
 

@@ -5,15 +5,15 @@ test("une section du volet de l'Explorateur se replie et sa flèche se retourne"
   const explorer = xp.window('Poste de travail');
   const toggle = explorer.getByRole('button', { name: 'Autres emplacements' });
   const arrow = toggle.locator('[class*=collapseButton]');
-  const transform = () => arrow.evaluate((element) => getComputedStyle(element, '::before').transform);
+  const image = () => arrow.evaluate((element) => getComputedStyle(element).backgroundImage);
 
-  // Le chevron remplit le rond : rogné, il se réduisait à quelques points.
-  const chevron = await arrow.evaluate((element) => getComputedStyle(element, '::before').height);
-  expect(parseFloat(chevron)).toBeGreaterThanOrEqual(16);
-  expect(await transform()).toBe('none');
+  // Le dessin tient en entier dans son bouton : rogné, il se réduisait à quelques points.
+  expect(await arrow.boundingBox()).toMatchObject({ width: 21, height: 22 });
+  const opened = await image();
+  expect(opened).toContain('svg');
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-  expect(await transform()).toMatch(/^matrix\(-1/);
+  expect(await image()).not.toBe(opened);
 });
 
 test("une info-bulle s'affiche au survol, sans priver le bouton de son nom", async ({ xp, page }) => {

@@ -45,7 +45,8 @@ export class XpDesktop {
   }
 
   titleBar(window: Locator): Locator {
-    return window.locator('[class*=titleBarContainer]');
+    // Un aperçu dans la fenêtre peut avoir la sienne.
+    return window.locator('[class*=titleBarContainer]').first();
   }
 
   taskbarButton(title: string): Locator {
