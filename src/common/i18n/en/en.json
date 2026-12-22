@@ -254,7 +254,12 @@
         "internetOptions": "Internet Properties",
         "wordPad": "WordPad",
         "aboutWindows": "About Windows",
-        "helpCenter": "Help and Support Center"
+        "helpCenter": "Help and Support Center",
+        "freecell": "FreeCell",
+        "spider": "Spider Solitaire",
+        "hearts": "Hearts",
+        "reversi": "Reversi",
+        "checkers": "Checkers"
     },
     "places": {
         "myComputer": "My Computer",
@@ -324,7 +329,11 @@
         "logOff": "Log Off",
         "turnOff": "Turn Off Computer",
         "recentEmpty": "(Empty)",
-        "recentClear": "Clear List"
+        "recentClear": "Clear List",
+        "systemTools": "System Tools",
+        "accessibility": "Accessibility",
+        "communications": "Communications",
+        "entertainment": "Entertainment"
     },
     "shutdown": {
         "title": "Turn off computer",

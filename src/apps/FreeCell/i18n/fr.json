@@ -1,0 +1,43 @@
+{
+    "title": "FreeCell - Partie n° {{number}}",
+    "left": "Cartes restantes : {{cards}}",
+    "menu": {
+        "game": "Jeu",
+        "new": "Nouvelle partie",
+        "select": "Choisir une partie...",
+        "restart": "Recommencer la partie",
+        "statistics": "Statistiques...",
+        "undo": "Annuler",
+        "exit": "Quitter",
+        "about": "À propos de FreeCell"
+    },
+    "select": {
+        "title": "Numéro de la partie",
+        "label": "Choisissez un numéro de partie de 1 à {{last}} :"
+    },
+    "statistics": {
+        "title": "Statistiques de FreeCell",
+        "total": "Total : {{percent}} %",
+        "won": "gagnées :",
+        "lost": "perdues :",
+        "streaks": "Séries",
+        "current": "en cours :",
+        "wins": "victoires",
+        "losses": "défaites",
+        "clear": "Effacer"
+    },
+    "column": {
+        "title": "Déplacer vers une colonne vide...",
+        "all": "Déplacer la colonne",
+        "one": "Déplacer une seule carte"
+    },
+    "resign": "Voulez-vous abandonner cette partie ?",
+    "won": {
+        "title": "Partie terminée",
+        "message": "Félicitations, vous avez gagné !\nVoulez-vous rejouer ?"
+    },
+    "stuck": {
+        "title": "Partie terminée",
+        "message": "Désolé, vous avez perdu : il n'y a plus de coup possible.\nVoulez-vous rejouer ?"
+    }
+}

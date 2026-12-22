@@ -27,6 +27,14 @@ import MediaPlayerIcon32 from '@/assets/program-icons/wmplayer.exe_14_IDR_MAINFR
 import MediaPlayerIcon16 from '@/assets/program-icons/wmplayer.exe_14_IDR_MAINFRAME-8.png';
 import ImageFileIcon from '@/assets/icons/image-file.svg';
 import SolitaireIcon from '@/assets/icons/solitaire.svg';
+import FreeCellIcon from '@/assets/icons/freecell.svg';
+import SpiderIcon from '@/assets/icons/spider.svg';
+import HeartsIcon32 from '@/assets/program-icons/hrtzzm.exe_14_IDI_ICON-6.png';
+import HeartsIcon16 from '@/assets/program-icons/hrtzzm.exe_14_IDI_ICON-7.png';
+import ReversiIcon32 from '@/assets/program-icons/Rvsezm.exe_14_IDI_ICON-6.png';
+import ReversiIcon16 from '@/assets/program-icons/Rvsezm.exe_14_IDI_ICON-7.png';
+import CheckersIcon32 from '@/assets/program-icons/chkrzm.exe_14_IDI_ICON-6.png';
+import CheckersIcon16 from '@/assets/program-icons/chkrzm.exe_14_IDI_ICON-7.png';
 import PaintIcon from '@/assets/icons/paint.svg';
 import type { PictureViewerLaunchArgs } from './PictureViewer/main';
 import type { CommandPromptLaunchArgs } from './CommandPrompt/main';
@@ -116,7 +124,10 @@ export interface StartMenuShortcut<Args = unknown> extends AppShortcut<Args> {
 }
 
 /** Dossiers de « Tous les programmes ». */
-export type ProgramFolder = 'accessories' | 'games';
+export type ProgramFolder = 'accessories' | 'games' | AccessoryFolder;
+/** Dossiers rangés dans « Accessoires ». */
+export const ACCESSORY_FOLDERS = ['accessibility', 'communications', 'entertainment', 'systemTools'] as const;
+export type AccessoryFolder = (typeof ACCESSORY_FOLDERS)[number];
 
 /** Entrée du registre : la fiche d'une application et là où elle apparaît. */
 export interface AppDefinition<Args = unknown> extends AppManifest {
@@ -155,6 +166,9 @@ export interface ResolvedShortcut {
 
 /** Une seule image pour toutes les tailles : elle est vectorielle, ou seule de son espèce. */
 const sameIcon = (icon: string): AppManifest['icons'] => ({ large: icon, medium: icon, small: icon, xsmall: icon });
+
+/** Un dessin 32×32 et un 16×16 : ce que contiennent la plupart des programmes. */
+const twoIcons = (medium: string, xsmall: string): AppManifest['icons'] => ({ large: medium, medium, small: medium, xsmall });
 
 /**
  * Déclare une application en vérifiant que les arguments de ses raccourcis
@@ -429,6 +443,61 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     multiInstance: true,
     defaultWindowSize: { width: 585, height: 396 },
     load: () => import('./Solitaire/main').then((module) => module.SolitaireApp),
+  }),
+  defineApp({
+    id: 'freecell.exe',
+    executables: ['freecell.exe'],
+    programFolder: 'games',
+    installedSize: 0.05,
+    nameKey: 'apps.freecell',
+    icons: sameIcon(FreeCellIcon),
+    multiInstance: true,
+    defaultWindowSize: { width: 640, height: 452 },
+    load: () => import('./FreeCell/main').then((module) => module.FreeCellApp),
+  }),
+  defineApp({
+    id: 'spider.exe',
+    executables: ['spider.exe'],
+    programFolder: 'games',
+    installedSize: 0.51,
+    nameKey: 'apps.spider',
+    icons: sameIcon(SpiderIcon),
+    multiInstance: true,
+    defaultWindowSize: { width: 840, height: 600 },
+    load: () => import('./Spider/main').then((module) => module.SpiderApp),
+  }),
+  defineApp({
+    id: 'mshearts.exe',
+    executables: ['mshearts.exe'],
+    programFolder: 'games',
+    installedSize: 0.12,
+    nameKey: 'apps.hearts',
+    icons: twoIcons(HeartsIcon32, HeartsIcon16),
+    multiInstance: true,
+    defaultWindowSize: { width: 548, height: 516 },
+    load: () => import('./Hearts/main').then((module) => module.HeartsApp),
+  }),
+  defineApp({
+    id: 'reversi.exe',
+    executables: ['reversi.exe', 'rvsezm.exe'],
+    programFolder: 'games',
+    installedSize: 0.04,
+    nameKey: 'apps.reversi',
+    icons: twoIcons(ReversiIcon32, ReversiIcon16),
+    multiInstance: true,
+    defaultWindowSize: { width: 400, height: 470 },
+    load: () => import('./BoardGames/main').then((module) => module.ReversiApp),
+  }),
+  defineApp({
+    id: 'checkers.exe',
+    executables: ['checkers.exe', 'chkrzm.exe'],
+    programFolder: 'games',
+    installedSize: 0.04,
+    nameKey: 'apps.checkers',
+    icons: twoIcons(CheckersIcon32, CheckersIcon16),
+    multiInstance: true,
+    defaultWindowSize: { width: 400, height: 470 },
+    load: () => import('./BoardGames/main').then((module) => module.CheckersApp),
   }),
   defineApp({
     // Pas de `defaultWindowSize` : le Démineur déduit la taille de sa fenêtre

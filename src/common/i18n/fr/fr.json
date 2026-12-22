@@ -254,7 +254,12 @@
         "internetOptions": "Propriétés de Internet",
         "wordPad": "WordPad",
         "aboutWindows": "À propos de Windows",
-        "helpCenter": "Centre d'aide et de support"
+        "helpCenter": "Centre d'aide et de support",
+        "freecell": "FreeCell",
+        "spider": "Spider Solitaire",
+        "hearts": "Dame de Pique",
+        "reversi": "Reversi",
+        "checkers": "Dames"
     },
     "places": {
         "myComputer": "Poste de travail",
@@ -324,7 +329,11 @@
         "logOff": "Fermer la session",
         "turnOff": "Arrêter l'ordinateur",
         "recentEmpty": "(Vide)",
-        "recentClear": "Effacer la liste"
+        "recentClear": "Effacer la liste",
+        "systemTools": "Outils système",
+        "accessibility": "Accessibilité",
+        "communications": "Communications",
+        "entertainment": "Divertissement"
     },
     "shutdown": {
         "title": "Arrêter l'ordinateur",

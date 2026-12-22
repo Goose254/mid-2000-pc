@@ -1,0 +1,37 @@
+.table {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #008000;
+  touch-action: none;
+  user-select: none;
+}
+
+.scaled {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.slot,
+.card {
+  position: absolute;
+  width: 71px;
+  height: 96px;
+  box-sizing: border-box;
+}
+
+.slot {
+  border: 1px solid;
+  border-color: #004000 #00c000 #00c000 #004000;
+}
+
+.card {
+  -webkit-touch-callout: none;
+}
+
+.selected {
+  filter: invert(1);
+}

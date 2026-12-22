@@ -1,0 +1,25 @@
+{
+    "score": "Score: {{score}}",
+    "moves": "Moves: {{moves}}",
+    "hintTip": "Show an available move",
+    "menu": {
+        "game": "Game",
+        "new": "New Game",
+        "undo": "Undo",
+        "deal": "Deal Next Row",
+        "dealBar": "Deal!",
+        "hint": "Show An Available Move",
+        "level": "Difficulty...",
+        "exit": "Exit",
+        "about": "About Spider Solitaire"
+    },
+    "level": {
+        "title": "Difficulty",
+        "question": "Select the game difficulty level that you want:",
+        "1": "Easy: One Suit",
+        "2": "Medium: Two Suits",
+        "4": "Difficult: Four Suits"
+    },
+    "emptyColumn": "You are not allowed to deal a new row while there are any empty columns.",
+    "won": "Congratulations, you won!\nDo you want to start another game?"
+}

@@ -1,0 +1,29 @@
+{
+    "menu": {
+        "game": "Jeu",
+        "new": "Nouvelle partie",
+        "score": "Score...",
+        "exit": "Quitter",
+        "about": "À propos de la Dame de Pique"
+    },
+    "pass": {
+        "1": "Passer à gauche",
+        "2": "Passer en face",
+        "3": "Passer à droite"
+    },
+    "status": {
+        "pass": "Choisissez trois cartes à passer à {{name}}.",
+        "play": "Choisissez une carte à jouer.",
+        "wait": "C'est à {{name}} de jouer.",
+        "trick": "{{name}} ramasse le pli."
+    },
+    "illegal": {
+        "first": "Vous devez commencer par le deux de trèfle.",
+        "follow": "Vous ne pouvez pas jouer cette carte.",
+        "hearts": "Vous ne pouvez pas entamer à cœur tant qu'un cœur n'a pas été joué."
+    },
+    "score": {
+        "title": "Score",
+        "winner": "Partie terminée : {{name}} gagne."
+    }
+}

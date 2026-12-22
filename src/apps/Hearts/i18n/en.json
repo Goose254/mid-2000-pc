@@ -1,0 +1,29 @@
+{
+    "menu": {
+        "game": "Game",
+        "new": "New Game",
+        "score": "Score...",
+        "exit": "Exit",
+        "about": "About Hearts"
+    },
+    "pass": {
+        "1": "Pass Left",
+        "2": "Pass Across",
+        "3": "Pass Right"
+    },
+    "status": {
+        "pass": "Select three cards to pass to {{name}}.",
+        "play": "Select a card to play.",
+        "wait": "Waiting for {{name}} to move...",
+        "trick": "{{name}} takes the trick."
+    },
+    "illegal": {
+        "first": "You must lead the two of clubs.",
+        "follow": "You cannot play that card.",
+        "hearts": "Hearts have not been broken yet; you cannot lead a heart."
+    },
+    "score": {
+        "title": "Score Sheet",
+        "winner": "Game over. {{name}} wins."
+    }
+}

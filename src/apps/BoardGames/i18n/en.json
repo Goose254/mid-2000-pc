@@ -1,0 +1,31 @@
+{
+    "menu": {
+        "game": "Game",
+        "new": "New Game",
+        "undo": "Undo Move",
+        "exit": "Exit",
+        "options": "Options",
+        "about": "About {{name}}"
+    },
+    "level": {
+        "0": "Beginner",
+        "1": "Intermediate",
+        "2": "Expert"
+    },
+    "showMoves": "Show Valid Moves",
+    "yourTurn": "Your turn.",
+    "thinking": "The computer is thinking...",
+    "youPass": "You have no move and must pass.",
+    "computerPasses": "The computer passes. Play again.",
+    "mustCapture": "You must jump.",
+    "keepCapturing": "Keep jumping.",
+    "win": "You win!",
+    "lose": "You lose.",
+    "draw": "It is a draw.",
+    "black": "black",
+    "white": "white",
+    "red": "red",
+    "king": "king",
+    "reversiScore": "Black: {{black}}   White: {{white}}",
+    "checkersScore": "Red: {{red}}   White: {{white}}"
+}

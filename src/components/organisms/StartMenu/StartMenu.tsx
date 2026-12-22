@@ -7,7 +7,7 @@ import { useOverlaysStore } from '@/common/stores/overlaysStore';
 import { useStartMenuStore } from '@/common/stores/startMenuStore';
 import { useCurrentUser } from '@/common/stores/usersStore';
 import { useAppsStore } from '@/common/stores/appsStore';
-import { getAppById, getProgramShortcuts, getStartMenuShortcut, ProgramFolder, StartMenuSlot } from '@/apps/registry';
+import { ACCESSORY_FOLDERS, getAppById, getProgramShortcuts, getStartMenuShortcut, ProgramFolder, StartMenuSlot } from '@/apps/registry';
 import type { ExplorerLaunchArgs } from '@/apps/Explorer/locations';
 import { openHelp } from '@/apps/HelpCenter/openHelp';
 import { fileIconSet, pickIcon } from '@/apps/Explorer/model';
@@ -133,20 +133,21 @@ export const StartMenu: React.FC<StartMenuProps> = ({ triggerRef }) => {
     );
   };
 
-  const renderProgramFolder = (folder: ProgramFolder) => (
-    <MenuItem label={t(`startMenu.${folder}`)} icon={ProgramFolderSmallIcon}>
-      <FloatingMenu variant="startMenu">
-        {getProgramShortcuts(folder).filter(({ appId }) => isInstalled(appId)).map((shortcut) => (
-          <MenuItem
-            key={shortcut.id}
-            label={t(shortcut.labelKey)}
-            icon={shortcut.icon}
-            onClick={() => launchApp(shortcut.appId)}
-          />
-        ))}
-      </FloatingMenu>
-    </MenuItem>
-  );
+  const renderProgramFolder = (folder: ProgramFolder) => {
+    const shortcuts = getProgramShortcuts(folder).filter(({ appId }) => isInstalled(appId));
+    const subfolders = folder === 'accessories' ? ACCESSORY_FOLDERS : [];
+    return (
+      <MenuItem key={folder} label={t(`startMenu.${folder}`)} icon={ProgramFolderSmallIcon}>
+        <FloatingMenu variant="startMenu">
+          {subfolders.map(renderProgramFolder)}
+          {shortcuts.length === 0 && subfolders.length === 0 && <MenuItem label={t('startMenu.recentEmpty')} disabled />}
+          {shortcuts.map((shortcut) => (
+            <MenuItem key={shortcut.id} label={t(shortcut.labelKey)} icon={shortcut.icon} onClick={() => launchApp(shortcut.appId)} />
+          ))}
+        </FloatingMenu>
+      </MenuItem>
+    );
+  };
 
   return (
     <MenuCloseContext.Provider value={close}>

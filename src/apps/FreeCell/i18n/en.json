@@ -1,0 +1,43 @@
+{
+    "title": "FreeCell Game #{{number}}",
+    "left": "Cards Left: {{cards}}",
+    "menu": {
+        "game": "Game",
+        "new": "New Game",
+        "select": "Select Game...",
+        "restart": "Restart Game",
+        "statistics": "Statistics...",
+        "undo": "Undo",
+        "exit": "Exit",
+        "about": "About FreeCell"
+    },
+    "select": {
+        "title": "Game Number",
+        "label": "Select a game number from 1 to {{last}}:"
+    },
+    "statistics": {
+        "title": "FreeCell Statistics",
+        "total": "Total: {{percent}}%",
+        "won": "won:",
+        "lost": "lost:",
+        "streaks": "Streaks",
+        "current": "current:",
+        "wins": "wins",
+        "losses": "losses",
+        "clear": "Clear"
+    },
+    "column": {
+        "title": "Move to Empty Column...",
+        "all": "Move column",
+        "one": "Move single card"
+    },
+    "resign": "Do you want to resign this game?",
+    "won": {
+        "title": "Game Over",
+        "message": "Congratulations, you win!\nDo you want to play again?"
+    },
+    "stuck": {
+        "title": "Game Over",
+        "message": "Sorry, you lose. There are no more legal moves.\nDo you want to play again?"
+    }
+}

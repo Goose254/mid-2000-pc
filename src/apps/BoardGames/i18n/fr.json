@@ -1,0 +1,31 @@
+{
+    "menu": {
+        "game": "Jeu",
+        "new": "Nouvelle partie",
+        "undo": "Annuler le coup",
+        "exit": "Quitter",
+        "options": "Options",
+        "about": "À propos de {{name}}"
+    },
+    "level": {
+        "0": "Débutant",
+        "1": "Intermédiaire",
+        "2": "Expert"
+    },
+    "showMoves": "Montrer les coups possibles",
+    "yourTurn": "C'est à vous de jouer.",
+    "thinking": "L'ordinateur réfléchit...",
+    "youPass": "Vous ne pouvez pas jouer : vous passez.",
+    "computerPasses": "L'ordinateur passe : rejouez.",
+    "mustCapture": "Vous devez prendre un pion.",
+    "keepCapturing": "Continuez la prise.",
+    "win": "Vous avez gagné !",
+    "lose": "Vous avez perdu.",
+    "draw": "Partie nulle.",
+    "black": "noir",
+    "white": "blanc",
+    "red": "rouge",
+    "king": "dame",
+    "reversiScore": "Noirs : {{black}}   Blancs : {{white}}",
+    "checkersScore": "Rouges : {{red}}   Blancs : {{white}}"
+}

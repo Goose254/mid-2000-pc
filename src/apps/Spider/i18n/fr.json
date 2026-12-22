@@ -1,0 +1,25 @@
+{
+    "score": "Score : {{score}}",
+    "moves": "Coups : {{moves}}",
+    "hintTip": "Afficher un coup possible",
+    "menu": {
+        "game": "Jeu",
+        "new": "Nouvelle partie",
+        "undo": "Annuler",
+        "deal": "Distribuer une rangée",
+        "dealBar": "Distribuer !",
+        "hint": "Afficher un coup possible",
+        "level": "Difficulté...",
+        "exit": "Quitter",
+        "about": "À propos de Spider Solitaire"
+    },
+    "level": {
+        "title": "Difficulté",
+        "question": "Choisissez le niveau de difficulté :",
+        "1": "Facile : une couleur",
+        "2": "Moyen : deux couleurs",
+        "4": "Difficile : quatre couleurs"
+    },
+    "emptyColumn": "Vous ne pouvez pas distribuer une nouvelle rangée tant qu'une colonne est vide.",
+    "won": "Félicitations, vous avez gagné !\nVoulez-vous commencer une autre partie ?"
+}
