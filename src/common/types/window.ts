@@ -22,6 +22,11 @@ export interface WindowInfo {
   taskbarButton?: boolean;
   /** Sans icône dans la barre de titre (feuille de propriétés) ; celle de la barre des tâches reste. */
   hideTitleIcon?: boolean;
+  /**
+   * Sans barre de titre ni bordures : le contenu dessine sa forme, et la
+   * fenêtre se tire par ses éléments `data-drag-window`.
+   */
+  isFrameless?: boolean;
   /** Réduite, la fenêtre n'a pas de bouton dans la barre des tâches. */
   hideWhenMinimized?: boolean;
   /**

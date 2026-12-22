@@ -16,6 +16,9 @@ interface PlayerSettings {
   isShuffled: boolean;
   isRepeated: boolean;
   visualization: number;
+  showsPlaylist: boolean;
+  /** Barre de titre et menus affichés, au lieu de la seule coque du lecteur. */
+  showsMenuBar: boolean;
 }
 
 interface PlayerState {
@@ -117,6 +120,8 @@ export const usePlayerStore = create<PlayerState>((set, get) => {
       isShuffled: false,
       isRepeated: false,
       visualization: 0,
+      showsPlaylist: true,
+      showsMenuBar: false,
       ...(readStored(STORAGE_KEY) as Partial<PlayerSettings> | null),
     },
     setTracks: (tracks, index = 0) => {

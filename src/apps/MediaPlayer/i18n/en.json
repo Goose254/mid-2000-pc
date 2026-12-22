@@ -41,9 +41,9 @@
     },
     "status": {
         "ready": "Ready",
-        "loading": "Opening media: {{track}}",
-        "playing": "Playing: {{track}}",
-        "paused": "Paused: {{track}}",
+        "loading": "Opening media...",
+        "playing": "Song: {{title}}",
+        "paused": "Paused",
         "failed": "Windows Media Player cannot play {{track}}."
     },
     "playlist": "Playlist",
@@ -60,5 +60,29 @@
     "filter": {
         "audio": "Audio files",
         "all": "All Files"
+    },
+    "artist": "Artist: {{artist}}",
+    "album": "Album: {{album}}",
+    "allMusic": "All Audio",
+    "button": {
+        "menuBar": "Show or hide the menu bar",
+        "equalizer": "Show Equalizer and Settings",
+        "playlist": "Show Playlist",
+        "visualizations": "Select visualization or album art",
+        "fullScreen": "View full screen",
+        "skinMode": "Switch to skin mode",
+        "minimize": "Minimize",
+        "close": "Close",
+        "rewind": "Rewind",
+        "fastForward": "Fast Forward"
+    },
+    "tab": {
+        "nowPlaying": "Now\nPlaying",
+        "guide": "Media\nGuide",
+        "rip": "Copy\nfrom CD",
+        "library": "Media\nLibrary",
+        "radio": "Radio\nTuner",
+        "burn": "Copy to CD\nor Device",
+        "skins": "Skin\nChooser"
     }
 }

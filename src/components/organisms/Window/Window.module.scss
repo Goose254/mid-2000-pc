@@ -33,6 +33,29 @@ $resizer-height: 4px;
     --frame-bottom-inactive: var(--frame-bottom-fixed-inactive);
   }
 
+  // Le contenu dessine lui-même la fenêtre ; ce qui l'entoure laisse passer la souris.
+  &.frameless {
+    pointer-events: none;
+
+    .window-content-wrapper {
+      height: 100%;
+      background: none;
+      overflow: visible;
+    }
+
+    .titleBarTitleLabel {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .window-corner-resize {
+      pointer-events: auto;
+    }
+  }
+
   &.inactive {
     --frame-left: var(--frame-left-inactive);
     --frame-right: var(--frame-right-inactive);

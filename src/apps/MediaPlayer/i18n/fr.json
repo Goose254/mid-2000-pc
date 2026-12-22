@@ -41,9 +41,9 @@
     },
     "status": {
         "ready": "Prêt",
-        "loading": "Ouverture du média : {{track}}",
-        "playing": "Lecture : {{track}}",
-        "paused": "En pause : {{track}}",
+        "loading": "Ouverture du média...",
+        "playing": "Morceau : {{title}}",
+        "paused": "En pause",
         "failed": "Le Lecteur Windows Media ne peut pas lire {{track}}."
     },
     "playlist": "Liste de lecture",
@@ -60,5 +60,29 @@
     "filter": {
         "audio": "Fichiers audio",
         "all": "Tous les fichiers"
+    },
+    "artist": "Artiste : {{artist}}",
+    "album": "Album : {{album}}",
+    "allMusic": "Toute la musique",
+    "button": {
+        "menuBar": "Afficher ou masquer la barre de menus",
+        "equalizer": "Afficher l'égaliseur et les paramètres",
+        "playlist": "Afficher la liste de lecture",
+        "visualizations": "Sélectionner une visualisation",
+        "fullScreen": "Plein écran",
+        "skinMode": "Passer en mode Apparence",
+        "minimize": "Réduire",
+        "close": "Fermer",
+        "rewind": "Reculer",
+        "fastForward": "Avancer"
+    },
+    "tab": {
+        "nowPlaying": "Lecture\nen cours",
+        "guide": "Guide\nmultimédia",
+        "rip": "Copier à\npartir du CD",
+        "library": "Bibliothèque\nmultimédia",
+        "radio": "Tuner\nradio",
+        "burn": "Copier\nsur CD",
+        "skins": "Sélecteur\nd'apparence"
     }
 }

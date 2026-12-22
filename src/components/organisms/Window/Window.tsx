@@ -56,6 +56,7 @@ export const Window: React.FC<WindowProps> = ({
     alwaysOnTop,
     fixedSize,
     hideTitleIcon,
+    isFrameless,
     size,
     position,
     buttons,
@@ -393,6 +394,7 @@ export const Window: React.FC<WindowProps> = ({
 
   // Affiche-t-on les poignées de redimensionnement ?
   const showResizeHandles = !fixedSize && !isMaximized;
+  const showsBorders = !isMaximized && !isFrameless;
 
   return (
     <div
@@ -401,6 +403,7 @@ export const Window: React.FC<WindowProps> = ({
         ${styles.window}
         ${isMaximized ? styles.maximized : ''}
         ${fixedSize ? styles.fixed : ''}
+        ${isFrameless ? styles.frameless : ''}
         ${!isActive ? styles.inactive + " inactive" : ''}
         ${getAnimationClass()}
         ${(isDragging || isResizing !== 'none' || startRestoreFromTaskbar) ? styles['no-transition'] : ''}
@@ -416,7 +419,7 @@ export const Window: React.FC<WindowProps> = ({
       }}
       data-window-id={id} // pour distinguer le clic "outside"
     >
-      {showResizeHandles && (
+      {showResizeHandles && !isFrameless && (
         <>
           <div className={styles["window-top-resize"]} onPointerDown={(e) => handleResizing(e, 'n')} />
           <div className={`${styles["window-corner-resize"]} ${styles.nw}`} onPointerDown={(e) => handleResizing(e, 'nw')} />
@@ -427,6 +430,9 @@ export const Window: React.FC<WindowProps> = ({
       {outline && <div className={styles.outline} style={{ left: outline.x, top: outline.y, width: size.width, height: size.height }} />}
 
       {/* Barre de titre */}
+      {isFrameless ? (
+        <span className={styles.titleBarTitleLabel}>{title}</span>
+      ) : (
       <div
         className={styles["window-title-bar"]}
         onPointerDown={handleDragging}
@@ -444,10 +450,14 @@ export const Window: React.FC<WindowProps> = ({
           }}
         />
       </div>
+      )}
 
       {/* Contenu principal */}
-      <div className={styles["window-content-wrapper"]}>
-        {!isMaximized && (
+      <div
+        className={styles["window-content-wrapper"]}
+        onPointerDown={(event) => isFrameless && (event.target as Element).closest('[data-drag-window]') && handleDragging(event)}
+      >
+        {showsBorders && (
           <div
             className={`${styles["window-left-border"]} ${!showResizeHandles ? styles["no-resize-cursor"] : ""}`}
             onPointerDown={(e) => handleResizing(e, 'w')}
@@ -458,7 +468,7 @@ export const Window: React.FC<WindowProps> = ({
           {children}
         </div>
 
-        {!isMaximized && (
+        {showsBorders && (
           <div
             className={`${styles["window-right-border"]} ${!showResizeHandles ? styles["no-resize-cursor"] : ""}`}
             onPointerDown={(e) => handleResizing(e, 'e')}
@@ -466,7 +476,7 @@ export const Window: React.FC<WindowProps> = ({
         )}
       </div>
 
-      {!isMaximized && (
+      {showsBorders && (
         <div
           className={`${styles["window-bottom-border"]} ${!showResizeHandles ? styles["no-resize-cursor"] : ""}`}
           onPointerDown={(e) => handleResizing(e, 's')}

@@ -352,7 +352,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     icons: { large: MediaPlayerIcon48, medium: MediaPlayerIcon32, small: MediaPlayerIcon32, xsmall: MediaPlayerIcon16 },
     opens: AUDIO_EXTENSIONS,
     multiInstance: false,
-    defaultWindowSize: { width: 660, height: 480 },
+    defaultWindowSize: { width: 670, height: 482 },
     load: () => import('./MediaPlayer/main').then((module) => module.MediaPlayerApp),
   }),
   defineApp<PictureViewerLaunchArgs>({

@@ -17,7 +17,7 @@ const open = (args?: MediaPlayerLaunchArgs): void => {
   usePlayerStore.getState().play(0);
 };
 
-const app = singleWindowApp<MediaPlayerLaunchArgs>(MediaPlayerMainWindow);
+const app = singleWindowApp<MediaPlayerLaunchArgs>(MediaPlayerMainWindow, { isFrameless: !usePlayerStore.getState().settings.showsMenuBar });
 
 /** Lecteur Windows Media (`wmplayer.exe`). */
 export const MediaPlayerApp: typeof app = {

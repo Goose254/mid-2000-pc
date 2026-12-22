@@ -97,6 +97,7 @@ export interface WindowsState {
       | 'fixedSize'
       | 'taskbarButton'
       | 'hideTitleIcon'
+      | 'isFrameless'
       | 'buttons'
     >>
   ) => void;

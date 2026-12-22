@@ -1,100 +1,251 @@
+// Le lecteur est posé sur sa coque (`PlayerFrame`) : tout y est placé au pixel.
 .player {
   display: flex;
   flex-direction: column;
   height: 100%;
   outline: none;
-  background: linear-gradient(180deg, #6f93dc, #3f66bd 60%, #2b4d9e);
 }
 
-.body {
-  display: flex;
+.framed {
+  background: #7b8fc4;
+}
+
+.frame {
+  position: relative;
   flex: 1;
   min-height: 0;
-  gap: 4px;
-  padding: 6px 6px 0 0;
   color: #fff;
-  container-type: inline-size;
+
+  > :not(.shell) {
+    pointer-events: auto;
+  }
+
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+  }
 }
 
-.features {
+.shell {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  path {
+    pointer-events: visiblePainted;
+  }
+}
+
+// --- Petits boutons ronds -------------------------------------------------------
+.round {
   display: flex;
-  flex-direction: column;
   flex-shrink: 0;
-  width: 104px;
+  align-items: center;
+  justify-content: center;
+  width: 17px !important;
+  height: 17px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 50% 30%, #c9c9d0 20%, #8d8d96 65%, #6c6c75) !important;
+  box-shadow: inset 0 0 0 1px rgba(90, 90, 100, 0.7);
+  color: #fff !important;
+
+  svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.15);
+  }
+
+  &.active {
+    background: radial-gradient(circle at 50% 75%, #3f74ea, #0c2f9c 60%, #041a63) !important;
+  }
+}
+
+.menuToggle {
+  position: absolute;
+  top: 17px;
+  left: 98px;
+}
+
+.toggles {
+  position: absolute;
+  top: 17px;
+  right: 236px;
+  display: flex;
+  gap: 4px;
+}
+
+.picker {
+  position: absolute !important;
+  top: 7px;
+  right: 34px;
+  width: 175px;
+}
+
+.windowButtons {
+  position: absolute;
+  top: 8px;
+  right: 6px;
+  display: flex;
+  gap: 4px;
+
+  button {
+    width: 9px;
+    height: 10px;
+  }
+
+  svg {
+    display: block;
+    fill: #93b2f2;
+    filter: drop-shadow(1px 1px #2d3370);
+  }
+
+  button:hover svg {
+    fill: #fff;
+  }
+}
+
+// --- Colonne de gauche --------------------------------------------------------------
+.features {
+  position: absolute;
+  top: 58px;
+  bottom: 122px;
+  left: 6px;
+  width: 73px;
   overflow: hidden auto;
   scrollbar-width: none;
 
   button {
-    padding: 5px 6px 5px 10px;
-    line-height: 13px;
-    border: 0;
-    border-radius: 0 6px 6px 0;
-    background: none;
-    color: #fff;
-    font: inherit;
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 40px;
+    padding: 0 0 2px 1px;
+    font: bold 12px/15px Arial, 'Liberation Sans', sans-serif;
     text-align: left;
 
+    span {
+      display: block;
+      white-space: pre;
+    }
+
+    // Filet clair qui s'efface vers la droite.
+    &::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #c2ccea, rgba(194, 204, 234, 0));
+    }
+
     &:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.2);
+      background: linear-gradient(90deg, rgba(18, 32, 118, 0.55), rgba(18, 32, 118, 0));
     }
 
     &[aria-pressed='true'] {
-      background: linear-gradient(180deg, #17254f, #000);
-      font-weight: bold;
-    }
+      background: linear-gradient(90deg, #13247c, rgba(20, 48, 150, 0));
 
-    &:disabled {
-      color: #a9bfec;
+      &::after {
+        height: 3px;
+        background: linear-gradient(90deg, #d78947, rgba(215, 137, 71, 0));
+      }
     }
   }
 }
 
+.flag {
+  position: absolute;
+  bottom: 92px;
+  left: 30px;
+  width: 28px;
+  pointer-events: none !important;
+}
+
+// --- Lecture en cours -----------------------------------------------------------------
 .stage {
+  position: absolute;
+  inset: 37px 209px 80px 91px;
   display: flex;
-  flex: 1;
   flex-direction: column;
-  min-width: 0;
-  border: 1px solid #14265a;
   background: #000;
+  font-family: Arial, 'Liberation Sans', sans-serif;
+
+  .withoutPlaylist & {
+    right: 9px;
+  }
 
   header {
-    display: flex;
-    flex-direction: column;
-    padding: 4px 8px;
-    background: linear-gradient(180deg, #2a3f7c, #0b1534);
+    flex-shrink: 0;
+    height: 51px;
+    padding: 4px 4px 0;
+    box-sizing: border-box;
+    white-space: nowrap;
+    overflow: hidden;
+
+    span,
+    strong {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    span {
+      height: 20px;
+      font-size: 16px;
+      line-height: 20px;
+    }
 
     strong {
-      min-height: 15px;
-      font-family: var(--font-ui-13);
-      font-size: 13px;
+      font-size: 20px;
+      font-weight: normal;
+      line-height: 25px;
     }
   }
 
   footer {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
-    gap: 4px;
-    padding: 2px 6px;
-    background: linear-gradient(180deg, #2a3f7c, #0b1534);
+    gap: 2px;
+    height: 27px;
+    padding: 0 1px;
+    font-size: 12px;
+    font-weight: bold;
 
-    button {
-      width: 18px;
-      height: 16px;
-      padding: 0;
-      border: 1px solid #7f9be0;
-      border-radius: 8px;
-      background: linear-gradient(180deg, #7fa2f0, #3558b4);
-      color: #fff;
-      font-size: 8px;
-      line-height: 12px;
-    }
-
-    span {
-      margin-left: 4px;
+    > span {
+      flex: 1;
+      margin-left: 6px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+  }
+}
+
+// L'étoile des visualisations, et sa petite flèche.
+.star {
+  position: relative;
+  margin-right: 12px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    background: #fff;
+    clip-path: polygon(45% 0, 55% 0, 55% 40%, 85% 8%, 92% 15%, 60% 45%, 100% 45%, 100% 55%, 60% 55%, 92% 85%, 85% 92%, 55% 60%, 55% 100%, 45% 100%, 45% 60%, 15% 92%, 8% 85%, 40% 55%, 0 55%, 0 45%, 40% 45%, 8% 15%, 15% 8%, 45% 40%);
+  }
+
+  span {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    margin: 0;
   }
 }
 
@@ -105,28 +256,73 @@
 }
 
 .playlist {
+  position: absolute;
+  inset: 37px 9px 80px auto;
+  width: 194px;
   display: flex;
   flex-direction: column;
-  flex-shrink: 0;
-  width: 190px;
-  border: 1px solid #14265a;
-  background: #0b1534;
+  background: #000;
+  font-family: var(--font-ui-12);
+  font-size: 12px;
+  line-height: 15px;
+
+  // Séparation entre l'image et la liste.
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: -1px;
+    left: -3px;
+    width: 3px;
+    background: linear-gradient(90deg, #3b3b40 1px, #5f5f69 1px 2px, #3b3b40 2px);
+  }
+
+  > strong {
+    position: relative;
+    padding: 1px 6px 0 20px;
+    overflow: hidden;
+    font-weight: normal;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      width: 8px;
+      height: 2px;
+      background: #d6d6dc;
+    }
+  }
 
   ol {
     flex: 1;
     margin: 0;
-    padding: 4px 0;
+    padding: 0;
     overflow: auto;
     list-style: none;
   }
 
   li {
+    position: relative;
     display: flex;
     justify-content: space-between;
     gap: 8px;
-    padding: 2px 8px;
+    margin-left: 34px;
+    padding: 0 6px 0 2px;
     outline: none;
-    color: #cfdcff;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: -10px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #d6d6dc;
+    }
 
     span:first-child {
       overflow: hidden;
@@ -135,27 +331,25 @@
     }
 
     &[aria-selected='true'] {
-      background: #35549f;
+      background: #222;
     }
 
     &.current {
-      color: #7dff5a;
+      color: #0f0;
     }
   }
 
   footer {
-    padding: 3px 8px;
-    border-top: 1px solid #2a3f7c;
-    color: #cfdcff;
+    padding: 2px 3px;
+    font: 11px var(--font-ui);
     text-align: right;
   }
 }
 
 .library {
-  flex: 1;
-  min-width: 0;
+  position: absolute;
+  inset: 37px 9px 80px 91px;
   overflow: auto;
-  border: 1px solid #14265a;
   background: #fff;
   color: #000;
 
@@ -193,166 +387,267 @@
   }
 }
 
+// --- Bandeau d'état -------------------------------------------------------------------------
 .status {
+  position: absolute;
+  right: 9px;
+  bottom: 60px;
+  left: 89px;
   display: flex;
-  flex-shrink: 0;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 4px 6px 0;
-  padding: 2px 8px;
-  border-radius: 3px;
-  background: #0b1534;
-  color: #7dff5a;
+  align-items: center;
+  height: 17px;
+  padding: 0 11px 0 25px;
+  box-sizing: border-box;
+  color: #0f0;
+  font: bold 12px Arial, 'Liberation Sans', sans-serif;
 
-  span:first-child {
+  &::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 17px;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(#c1c1c8 50%, #9e9ea7 50%);
+  }
+
+  // Ce que fait le lecteur : triangle, deux barres ou carré.
+  i {
+    flex-shrink: 0;
+    width: 13px;
+    height: 11px;
+    margin-right: 17px;
+    background: linear-gradient(135deg, #a5a3e0, #514f94);
+    clip-path: polygon(20% 10%, 90% 10%, 90% 90%, 20% 90%);
+  }
+
+  &[data-status='playing'] i {
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  &[data-status='paused'] i {
+    clip-path: polygon(15% 0, 40% 0, 40% 100%, 60% 100%, 60% 0, 85% 0, 85% 100%, 15% 100%);
+  }
+
+  span:first-of-type {
+    flex: 1;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-
-  span:last-child {
-    flex-shrink: 0;
-  }
 }
 
-@mixin slider($track) {
-  height: 16px;
-  margin: 0;
-  appearance: none;
-  background: none;
-
-  &::-webkit-slider-runnable-track {
-    height: 6px;
-    border: 1px solid #14265a;
-    border-radius: 3px;
-    background: $track;
-  }
-
-  &::-moz-range-track {
-    height: 6px;
-    border: 1px solid #14265a;
-    border-radius: 3px;
-    background: $track;
-  }
-
-  &::-webkit-slider-thumb {
-    width: 12px;
-    height: 12px;
-    margin-top: -4px;
-    border: 1px solid #14265a;
-    border-radius: 50%;
-    appearance: none;
-    background: radial-gradient(circle at 35% 30%, #fff, #9db7ee 60%, #4a6fc4);
-  }
-
-  &::-moz-range-thumb {
-    width: 10px;
-    height: 10px;
-    border: 1px solid #14265a;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #fff, #9db7ee 60%, #4a6fc4);
-  }
-
-  &:disabled {
-    opacity: 0.5;
-  }
-}
-
-.seek {
-  flex-shrink: 0;
-  margin: 4px 6px 0 !important;
-  @include slider(#1b2f69);
-}
-
+// --- Commandes --------------------------------------------------------------------------------
 .controls {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px 8px;
+  position: absolute;
+  bottom: 0;
+  left: 133px;
+  width: 243px;
+  height: 58px;
+  pointer-events: none !important;
+
+  > * {
+    position: absolute;
+    pointer-events: auto;
+  }
 
   button {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 26px;
-    height: 26px;
-    padding: 0;
-    border: 1px solid #1b3478;
-    border-radius: 50%;
-    background: radial-gradient(circle at 40% 25%, #f4f8ff, #a9c0f0 55%, #6487d6);
-    color: #14265a;
+    background: radial-gradient(ellipse at 50% 15%, #fff 25%, #dfe4f4 60%, #a9b4d8);
+    box-shadow: 0 0 0 1px rgba(40, 50, 110, 0.55), 1px 2px 2px rgba(20, 25, 70, 0.6);
+    color: #0b2a8c;
 
     &:hover:not(:disabled) {
-      background: radial-gradient(circle at 40% 25%, #fff, #c9dafc 55%, #7fa0ea);
-    }
-
-    &:active:not(:disabled),
-    &[aria-pressed='true'] {
-      background: radial-gradient(circle at 40% 25%, #a9c0f0, #6487d6);
-    }
-
-    &:disabled {
-      color: #7c93c8;
-    }
-
-    svg {
-      width: 12px;
-      height: 12px;
-    }
-  }
-
-  .playButton {
-    width: 38px;
-    height: 38px;
-    background: radial-gradient(circle at 40% 25%, #bfe0ff, #3f86f0 45%, #0f3fb4);
-    color: #fff;
-
-    &:hover:not(:disabled) {
-      background: radial-gradient(circle at 40% 25%, #dff0ff, #5c9cff 45%, #1c52d0);
+      background: radial-gradient(ellipse at 50% 15%, #fff 35%, #eaf1ff 65%, #b9cbf6);
+      color: #1f57e6;
     }
 
     &:active:not(:disabled) {
-      background: radial-gradient(circle at 40% 25%, #3f86f0, #0f3fb4);
+      background: radial-gradient(ellipse at 50% 85%, #fff 25%, #dfe4f4 60%, #a9b4d8);
     }
 
     &:disabled {
-      color: #a9bfec;
+      color: #a5add0;
     }
+  }
+}
 
-    svg {
-      width: 18px;
-      height: 18px;
-    }
+.playButton {
+  bottom: 12px;
+  left: 1px;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+
+  svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+.stopButton {
+  bottom: 13px;
+  left: 42px;
+  width: 17px;
+  height: 27px;
+  border-radius: 50%;
+  rotate: -22deg;
+
+  svg {
+    width: 9px;
+    height: 9px;
+    rotate: 22deg;
+  }
+}
+
+.controls .rewind,
+.controls .fastForward {
+  bottom: 37px;
+  width: 17px;
+  height: 13px;
+  background: none;
+  box-shadow: none;
+  color: #a5b9e6;
+
+  &:hover:not(:disabled) {
+    background: none;
+    color: #fff;
+  }
+
+  &:disabled {
+    color: #8ba2d6;
+  }
+}
+
+.rewind {
+  left: 65px;
+}
+
+.fastForward {
+  left: 221px;
+}
+
+.previous,
+.next,
+.mute {
+  bottom: 13px;
+  width: 24px;
+  height: 13px;
+  border-radius: 7px;
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+.previous {
+  left: 65px;
+}
+
+.next {
+  left: 94px;
+}
+
+.mute {
+  left: 128px;
+}
+
+@mixin slider($track) {
+  height: 14px;
+  margin: 0;
+  appearance: none;
+  background: none;
+
+  &::-webkit-slider-runnable-track {
+    height: 5px;
+    border-radius: 2px;
+    background: $track;
+    box-shadow: 0 0 0 1px rgba(40, 50, 110, 0.5);
+  }
+
+  &::-moz-range-track {
+    height: 5px;
+    border-radius: 2px;
+    background: $track;
+    box-shadow: 0 0 0 1px rgba(40, 50, 110, 0.5);
+  }
+
+  &::-webkit-slider-thumb {
+    width: 9px;
+    height: 13px;
+    margin-top: -4px;
+    border: 1px solid #5d648c;
+    border-radius: 2px 2px 4px 4px;
+    appearance: none;
+    background: linear-gradient(90deg, #fff, #c5cbe0);
+  }
+
+  &::-moz-range-thumb {
+    width: 7px;
+    height: 11px;
+    border: 1px solid #5d648c;
+    border-radius: 2px 2px 4px 4px;
+    background: linear-gradient(90deg, #fff, #c5cbe0);
+  }
+}
+
+.seek {
+  bottom: 37px;
+  left: 86px;
+  width: 132px;
+  @include slider(linear-gradient(#8ff08f, #2fc52f 60%, #1c8f28));
+
+  &:disabled {
+    @include slider(#3f4d92);
   }
 }
 
 .volume {
-  width: 90px;
-  @include slider(linear-gradient(90deg, #2f8f3a, #b8f060));
+  bottom: 12px;
+  left: 158px;
+  width: 52px;
+  @include slider(linear-gradient(90deg, #35cf35 var(--level), #3c4488 var(--level)));
 }
 
-// Fenêtre étroite : la liste de lecture passe avant la colonne des rubriques.
-@container (max-width: 480px) {
-  .features {
-    display: none;
+.skinMode {
+  position: absolute;
+  bottom: 36px;
+  left: 384px;
+}
+
+// Fenêtre étroite : la liste passe sous l'image.
+.narrow {
+  .stage {
+    right: 9px;
+    bottom: 45%;
+  }
+
+  &.withoutPlaylist .stage {
+    bottom: 80px;
   }
 
   .playlist {
-    width: 140px;
+    top: 56%;
+    left: 91px;
+    width: auto;
+
+    &::before {
+      display: none;
+    }
   }
-}
 
-.previousArrow,
-.nextArrow {
-  display: block;
-  width: 0;
-  margin: 0 auto;
-  border: solid transparent;
-  border-width: 3px 0 3px 5px;
-  border-left-color: currentColor;
-}
+  .picker {
+    width: 130px;
+  }
 
-.previousArrow {
-  transform: rotate(180deg);
+  .toggles {
+    display: none;
+  }
+
+  .skinMode {
+    display: none;
+  }
 }
