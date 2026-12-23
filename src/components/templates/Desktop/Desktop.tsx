@@ -47,6 +47,10 @@ export const Desktop: React.FC = () => {
   // Une application est en cours de chargement : curseur « flèche + sablier ».
   const isLaunchingApp = useAppsStore((state) => state.pendingLaunches > 0);
 
+  useEffect(() => {
+    if (useSystemStore.getState().isPromptShell) void useAppsStore.getState().launchApp('cmd.exe');
+  }, []);
+
   // L'écran rétrécit : aucune fenêtre ne doit rester hors de portée.
   useEffect(() => {
     const { keepWindowsInWorkArea } = useWindowsStore.getState();

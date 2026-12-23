@@ -1,0 +1,33 @@
+{
+    "screen": "Computer startup",
+    "pressKeyForDisc": "Press any key to boot from CD..",
+    "failure": {
+        "ntldrNtfs": "NTLDR is missing\nPress Ctrl+Alt+Del to restart",
+        "ntldrFat": "NTLDR is missing\nPress any key to restart",
+        "ntdetect": "NTDETECT failed",
+        "missing": "Windows could not start because the following file is missing\nor corrupt:\n{{file}}\n\n{{advice}}",
+        "reinstall": "Please re-install a copy of the above file.",
+        "repair": "You can attempt to repair this file by starting Windows\nSetup using the original Setup CD-ROM.\nSelect 'r' at the first screen to start repair.",
+        "windowsRoot": "<Windows root>"
+    },
+    "invalidBootIni": "Invalid BOOT.INI file\nBooting from {{path}}.",
+    "chooseSystem": "Please select the operating system to start:",
+    "chooseHelp": "Use the up and down arrow keys to move the highlight to your choice.\nPress ENTER to choose.",
+    "countdown": "Seconds until highlighted choice will be started automatically:",
+    "f8": "For troubleshooting and advanced startup options for Windows, press F8.",
+    "advanced": {
+        "title": "Windows Advanced Options Menu",
+        "select": "Please select an option:",
+        "safe": "Safe Mode",
+        "safeNetwork": "Safe Mode with Networking",
+        "safeCommand": "Safe Mode with Command Prompt",
+        "bootLog": "Enable Boot Logging",
+        "vga": "Enable VGA Mode",
+        "lastGood": "Last Known Good Configuration (your most recent settings that worked)",
+        "debug": "Debugging Mode",
+        "noRestart": "Disable automatic restart on system failure",
+        "normal": "Start Windows Normally",
+        "reboot": "Reboot",
+        "back": "Return to OS Choices Menu"
+    }
+}

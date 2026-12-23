@@ -1,14 +1,14 @@
 /**
  * Fichiers de Windows : les programmes de la simulation et quelques fichiers
- * que l'on s'attend à trouver dans `C:\WINDOWS`. Comme la « protection des
- * fichiers Windows », le chargement du disque remet ceux qui manquent, ce qui
- * complète aussi les disques créés par une version plus ancienne du site.
+ * que l'on s'attend à trouver dans `C:\WINDOWS`. Supprimés, ils manquent pour
+ * de bon : l'ordinateur peut ne plus démarrer (`common/boot`), et c'est le CD de
+ * Windows qui les remet.
  */
 import { createFileNode, createFolderNode, findChild } from './tree';
 import { FsFolderNode, FsNode } from './types';
 
 /** Taille vraisemblable de chaque fichier, en octets : leur contenu n'est pas reproduit. */
-const SYSTEM32 = {
+export const SYSTEM32: Record<string, number> = {
   'access.cpl': 68608,
   'appwiz.cpl': 549888,
   'calc.exe': 115200,
@@ -19,6 +19,7 @@ const SYSTEM32 = {
   'cmd.exe': 402944,
   'compmgmt.msc': 38509,
   'control.exe': 8192,
+  'csrss.exe': 6144,
   'desk.cpl': 135168,
   'devmgmt.msc': 33464,
   'dfrg.msc': 41397,
@@ -32,6 +33,7 @@ const SYSTEM32 = {
   'intl.cpl': 129536,
   'joy.cpl': 68608,
   'kernel32.dll': 989696,
+  'lsass.exe': 13312,
   'magnify.exe': 72704,
   'main.cpl': 187904,
   'mmsys.cpl': 618496,
@@ -40,15 +42,18 @@ const SYSTEM32 = {
   'mstsc.exe': 677888,
   'narrator.exe': 53760,
   'notepad.exe': 70656,
+  'ntdll.dll': 712704,
   'ntoskrnl.exe': 2188928,
   'nusrmgr.cpl': 257024,
   'osk.exe': 215552,
   'perfmon.msc': 34871,
   'powercfg.cpl': 114688,
   'reversi.exe': 64000,
+  'services.exe': 110592,
   'services.msc': 33464,
   'shell32.dll': 8461312,
   'shimgvw.dll': 1085440,
+  'smss.exe': 50688,
   'sndrec32.exe': 138752,
   'sndvol32.exe': 146432,
   'sol.exe': 56832,
@@ -57,11 +62,26 @@ const SYSTEM32 = {
   'taskmgr.exe': 139264,
   'timedate.cpl': 94208,
   'user32.dll': 578560,
+  'winlogon.exe': 512000,
   'winmine.exe': 119808,
   'winver.exe': 5632,
   'wscui.cpl': 148480,
   'wuaucpl.cpl': 162304,
 };
+
+/** Le Registre : une ruche par fichier. */
+const REGISTRY_FILES = { default: 262144, SAM: 262144, SECURITY: 262144, software: 9437184, system: 2621440 };
+
+/** À la racine de `C:`, cachés : ce que lit l'ordinateur avant Windows. */
+export const BOOT_FILES: Record<string, number> = { NTLDR: 252240, 'NTDETECT.COM': 47564 };
+
+/** Fichiers sans lesquels Windows ne démarre plus, en minuscules. */
+const VITAL = new Set([
+  ...[...Object.keys(BOOT_FILES), 'boot.ini'].map((name) => `c:\\${name}`),
+  ...Object.keys(SYSTEM32).map((name) => `c:\\windows\\system32\\${name}`),
+  ...Object.keys(REGISTRY_FILES).map((name) => `c:\\windows\\system32\\config\\${name}`),
+].map((path) => path.toLowerCase()));
+export const isSystemFile = (path: string): boolean => VITAL.has(path.toLowerCase());
 
 const DRIVER_FILES = { hosts: 734, services: 7116 };
 
@@ -112,7 +132,7 @@ const HOSTS = [
   '127.0.0.1       localhost',
 ].join('\r\n');
 
-const BOOT_INI = [
+export const BOOT_INI = [
   '[boot loader]',
   'timeout=30',
   'default=multi(0)disk(0)rdisk(0)partition(1)\\WINDOWS',
@@ -144,7 +164,8 @@ const SYSTEM_TREE: FolderSpec = {
       folders: {
         Fonts: { files: { 'arial.ttf': 367112, 'comic.ttf': 126364, 'tahoma.ttf': 383140, 'times.ttf': 409280 } },
         Media: { files: MEDIA_FILES },
-        system32: { folders: { drivers: { folders: { etc: { files: DRIVER_FILES } } } }, files: SYSTEM32 },
+        repair: { files: REGISTRY_FILES },
+        system32: { folders: { config: { files: REGISTRY_FILES }, drivers: { folders: { etc: { files: DRIVER_FILES } } } }, files: SYSTEM32 },
       },
       files: { 'explorer.exe': 1036288, 'regedit.exe': 153600 },
     },
@@ -175,9 +196,15 @@ const complete = (folder: FsFolderNode, spec: FolderSpec, now: number): void => 
   }
 };
 
-/** Remet dans l'arbre (modifié sur place) les fichiers de Windows absents. */
+/**
+ * Remet dans l'arbre (modifié sur place) les fichiers de Windows absents : à
+ * l'installation, à la réparation, ou quand le site en apporte de nouveaux.
+ */
 export const restoreSystemFiles = (root: FsFolderNode, now: number): void => {
   complete(root, SYSTEM_TREE, now);
+  for (const [name, size] of Object.entries(BOOT_FILES)) {
+    if (!findChild(root, name)) root.children.push({ ...systemFile(name, size, now), hidden: true, readOnly: true });
+  }
   if (!findChild(root, 'boot.ini')) root.children.push({ ...createFileNode('boot.ini', BOOT_INI, now), hidden: true });
 };
 

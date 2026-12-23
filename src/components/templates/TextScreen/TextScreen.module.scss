@@ -1,0 +1,67 @@
+/* Écran VGA : caractères de 9 × 16, étirés aux proportions 4:3 du moniteur. */
+.screen {
+  position: relative;
+  width: 720px;
+  height: 400px;
+  overflow: hidden;
+  background: #000;
+  color: #aaa;
+  font: 16px/16px 'PerfectDOS', 'Consolas', monospace;
+  transform: scaleY(1.35);
+  transform-origin: top;
+  cursor: none;
+  user-select: none;
+}
+
+.row {
+  display: flex;
+  height: 16px;
+  white-space: pre;
+
+  // Chaque case déborde d'un pixel sous la suivante : l'étirement ne laisse pas de jour.
+  span {
+    flex: none;
+    box-sizing: content-box;
+    height: 17px;
+    margin-right: -1px;
+    padding-right: 1px;
+    overflow: hidden;
+  }
+}
+
+:where(.row span) { background: #000; }
+
+.white { color: #fff; }
+.inverse { background: #aaa; color: #000; }
+.setup { background: #00a; }
+.setupWhite { background: #00a; color: #fff; }
+.setupInverse { background: #aaa; color: #00a; }
+.bar { background: #aaa; color: #000; }
+.setupYellow { background: #00a; color: #ff5; }
+
+.clickable { cursor: var(--cursor-pointer); }
+
+.caret {
+  position: absolute;
+  width: 9px;
+  height: 2px;
+  margin-top: 13px;
+  background: #aaa;
+  animation: blink 0.53s steps(1) infinite alternate;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Reçoit la saisie ; sur un téléphone, il fait apparaître le clavier. */
+.input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+}

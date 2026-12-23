@@ -1,4 +1,4 @@
-import { FS_STORAGE_KEY, useFsStore } from '@/common/fs';
+import { flushFs, useFsStore } from '@/common/fs';
 import { serviceState } from '@/common/stores/servicesStore';
 import { createSettingsStore } from '@/common/stores/settingsStore';
 import { useSystemSettingsStore } from '@/common/stores/systemSettingsStore';
@@ -72,26 +72,28 @@ export const createPoint = (kind: PointKind, name?: string, protectedId?: number
 /**
  * Remet un point en place dans le stockage, une fois la session fermée. Les
  * programmes gardent leurs réglages en mémoire : la page doit être rechargée
- * aussitôt, avant que l'un d'eux ne les réécrive.
+ * sitôt la promesse tenue, avant que l'un d'eux ne les réécrive.
  */
-export const applyPoint = (id: number, target: Pick<DoneRestore, 'time' | 'name'>, before: RestorePoint | null): void => {
+export const applyPoint = async (id: number, target: Pick<DoneRestore, 'time' | 'name'>, before: RestorePoint | null): Promise<void> => {
   const { change } = useRestoreStore.getState();
   const isUndo = before === null;
   const snapshot = readStored(pointKey(id)) as Snapshot | null;
-  const disk = readStored(FS_STORAGE_KEY) as { root: Snapshot['files'] } | null;
-  if (!snapshot || !disk) {
+  if (!snapshot) {
     change({ result: { ...target, isUndo, renamed: [], hasFailed: true } });
     return;
   }
   const stored: Settings = { ...window.localStorage };
-  const { files, settings, removed, renamed } = applySnapshot(snapshot, stored, disk.root);
+  const { root, replaceRoot } = useFsStore.getState();
+  const { files, settings, removed, renamed } = applySnapshot(snapshot, stored, root);
   try {
     removed.forEach((key) => window.localStorage.removeItem(key));
     Object.entries(settings).forEach(([key, value]) => window.localStorage.setItem(key, value));
-    window.localStorage.setItem(FS_STORAGE_KEY, JSON.stringify({ ...disk, root: files }));
+    replaceRoot(files, true);
+    if (!(await flushFs())) throw new Error('Disque plein');
     change({ undo: before && { ...target, pointId: before.id }, result: { ...target, isUndo, renamed } });
   } catch {
     // Plus de place : tout redevient comme avant, et la page de résultat le dit.
+    replaceRoot(root, true);
     Object.keys(settings).forEach((key) => window.localStorage.removeItem(key));
     Object.entries(stored).forEach(([key, value]) => window.localStorage.setItem(key, value));
     change({ result: { ...target, isUndo, renamed: [], hasFailed: true } });

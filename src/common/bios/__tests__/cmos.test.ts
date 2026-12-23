@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canBootWindows, defaultValues, isPasswordValid, parseCmos, passwordRequired, replaceValues, valueKey } from '../cmos';
+import { bootOrder, defaultValues, isPasswordValid, parseCmos, passwordRequired, replaceValues, valueKey } from '../cmos';
 
 const factory = parseCmos(null);
 const withValues = (values: Record<string, number>) => ({ ...factory, values: { ...factory.values, ...values } });
@@ -21,11 +21,11 @@ describe('mémoire CMOS', () => {
     expect(replaceValues(changed, defaultValues('fail'), 'standard')[halt]).toBe(0);
   });
 
-  it('ne démarre que si le disque dur est dans l’ordre d’amorçage', () => {
-    expect(canBootWindows(factory)).toBe(true);
+  it('suit l’ordre d’amorçage du Setup', () => {
+    expect(bootOrder(factory)).toEqual(['Floppy', 'HDD-0', 'CD-ROM']);
     const noDisk = { [valueKey('advbios', 'boot2')]: 8, [valueKey('advbios', 'bootother')]: 1 };
-    expect(canBootWindows(withValues(noDisk))).toBe(false);
-    expect(canBootWindows(withValues({ ...noDisk, [valueKey('advbios', 'bootother')]: 0 }))).toBe(true);
+    expect(bootOrder(withValues(noDisk))).toEqual(['Floppy', 'CD-ROM']);
+    expect(bootOrder(withValues({ ...noDisk, [valueKey('advbios', 'bootother')]: 0 }))).toEqual(['Floppy', 'CD-ROM', 'HDD-0']);
   });
 
   it('demande le mot de passe pour le Setup, ou à chaque démarrage', () => {

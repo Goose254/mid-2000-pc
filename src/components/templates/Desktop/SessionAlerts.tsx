@@ -7,6 +7,7 @@ import { startScheduler } from '@/apps/ScheduledTasks/scheduler';
 import { startSystemRestore } from '@/apps/SystemRestore/session';
 import { useFsStore } from '@/common/fs';
 import { useAppsStore } from '@/common/stores/appsStore';
+import { useDiskSpaceStore } from '@/common/stores/diskSpaceStore';
 import { useBalloonStore } from '@/common/stores/balloonStore';
 import { useLanStatus, useNetworkStore } from '@/common/stores/networkStore';
 import { isAtRisk, useSecurityStore } from '@/common/stores/securityStore';
@@ -25,6 +26,7 @@ const SECURITY_MS = 25_000;
 export const SessionAlerts: React.FC = () => {
   const { t } = useTranslation('common', { keyPrefix: 'balloon' });
   const status = useLanStatus();
+  const isDiskFull = useDiskSpaceStore((state) => state.isFull);
   const previousStatus = useRef(status);
   const latest = useRef(t);
   latest.current = t;
@@ -46,6 +48,21 @@ export const SessionAlerts: React.FC = () => {
       window.clearTimeout(security);
     };
   }, []);
+
+  // Le navigateur ne laisse plus de place : ce qui suit ne serait gardé qu'en mémoire.
+  useEffect(() => {
+    if (!isDiskFull) return;
+    useBalloonStore.getState().show({
+      anchor: 'clock',
+      title: latest.current('diskFull.title'),
+      text: latest.current('diskFull.text'),
+      icon: 'warning',
+      onClick: () => void useAppsStore.getState().launchApp('cleanmgr.exe'),
+    });
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [isDiskFull]);
 
   useEffect(startScheduler, []);
   useEffect(startSystemRestore, []);

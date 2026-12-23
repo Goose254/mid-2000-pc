@@ -86,7 +86,15 @@ export const passwordRequired = (cmos: Cmos, entersSetup: boolean): boolean =>
 export const isPasswordValid = (cmos: Cmos, password: string): boolean =>
   password !== '' && [cmos.supervisorPassword, cmos.userPassword].includes(password);
 
-/** Windows est sur HDD-0 : le PC démarre s'il est dans l'ordre d'amorçage. */
-export const canBootWindows = (cmos: Cmos): boolean =>
-  cmosOption(cmos, 'advbios', 'bootother') === 'Enabled' ||
-  ['boot1', 'boot2', 'boot3'].some((device) => cmosOption(cmos, 'advbios', device) === 'HDD-0');
+/** Périphériques de ce PC sur lesquels il sait démarrer. */
+export const BOOT_DEVICES = ['Floppy', 'HDD-0', 'CD-ROM'] as const;
+export type BootDevice = (typeof BOOT_DEVICES)[number];
+
+const isBootDevice = (name: string): name is BootDevice => (BOOT_DEVICES as readonly string[]).includes(name);
+
+/** Ordre d'amorçage : les trois choix du Setup, puis les autres si « Boot Other Device » le permet. */
+export const bootOrder = (cmos: Cmos): BootDevice[] => {
+  const chosen = ['boot1', 'boot2', 'boot3'].map((field) => cmosOption(cmos, 'advbios', field)).filter(isBootDevice);
+  const others = cmosOption(cmos, 'advbios', 'bootother') === 'Enabled' ? BOOT_DEVICES : [];
+  return [...new Set([...chosen, ...others])];
+};

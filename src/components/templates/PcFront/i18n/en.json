@@ -1,0 +1,17 @@
+{
+    "title": "PC front panel",
+    "discDrive": "CD drive",
+    "floppyDrive": "Floppy drive",
+    "empty": "empty",
+    "eject": "Eject {{name}}",
+    "powerOn": "Power on",
+    "powerOff": "Power off",
+    "reset": "Reset",
+    "keys": "Keyboard keys",
+    "key": {
+        "delete": "Del",
+        "escape": "Esc",
+        "enter": "Enter"
+    },
+    "hint": "During the BIOS tests: Del opens Setup, F12 picks the boot device, F8 the Windows options."
+}

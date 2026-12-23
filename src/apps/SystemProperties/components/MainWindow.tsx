@@ -25,6 +25,7 @@ const useRemoteStore = createSettingsStore<{ allowsRemote: boolean }>('mid-2000-
 const GeneralPage: React.FC = () => {
   const { t } = useTranslation('SystemProperties', { keyPrefix: 'about' });
   const user = useCurrentUser();
+  const { owner, organization } = useComputerStore();
   const column = (title: string, top: number, first: number, lines: (string | undefined)[]) => (
     <>
       <At box={[194, top, 180]}>{title}</At>
@@ -37,7 +38,7 @@ const GeneralPage: React.FC = () => {
     <DialogPage size={[384, 354]}>
       <At box={[41, 41, 118, 113]}><img src={ComputerPicture} alt="" /></At>
       {column(t('system'), 18, 36, ['Microsoft Windows XP', t('edition'), 'Version 2002', 'Service Pack 3'])}
-      {column(t('registeredTo'), 115, 133, [user?.name, '55274-640-1011873-23081'])}
+      {column(t('registeredTo'), 115, 133, [owner || user?.name, ...(organization ? [organization] : []), '55274-640-1011873-23081'])}
       {column(t('computer'), 205, 223, ['AMD Athlon(tm) 64', 'Processor 4000+', t('speed'), t('memory'), t('addressExtension')])}
     </DialogPage>
   );

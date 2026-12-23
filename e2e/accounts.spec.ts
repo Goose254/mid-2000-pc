@@ -59,6 +59,7 @@ test('créer, renommer et supprimer un compte', async ({ xp, page }) => {
 test('le trait vertical et le compte ne bougent pas quand « Bienvenue » remplace le logo', async ({ page }) => {
   await page.clock.install();
   await page.goto('/');
+  await expect(page.getByRole('img', { name: 'BIOS' })).toBeVisible();
   const account = page.locator('[class*=accountTile]').first();
   for (let second = 0; second < 60 && !(await account.isVisible()); second += 1) await page.clock.runFor(1000);
 

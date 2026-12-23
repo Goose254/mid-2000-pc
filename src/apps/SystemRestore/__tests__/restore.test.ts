@@ -106,7 +106,7 @@ describe('points dans le stockage', () => {
     useFsStore.getState().reset();
   });
 
-  it('restaure puis annule', () => {
+  it('restaure puis annule', async () => {
     window.localStorage.setItem('mid-2000-pc-display-v1', '"bleu"');
     const point = createPoint('manual', 'Avant')!;
     window.localStorage.setItem('mid-2000-pc-display-v1', '"vert"');
@@ -114,13 +114,13 @@ describe('points dans le stockage', () => {
     useFsStore.getState().writeFile('C:\\Mes documents\\lettre.txt', 'chère');
 
     const safety = createPoint('restore', undefined, point.id)!;
-    applyPoint(point.id, { time: point.time, name: 'Avant' }, safety);
+    await applyPoint(point.id, { time: point.time, name: 'Avant' }, safety);
     expect(window.localStorage.getItem('mid-2000-pc-display-v1')).toBe('"bleu"');
     expect(window.localStorage.getItem(FS_STORAGE_KEY)).not.toContain('intrus.exe');
     expect(window.localStorage.getItem(FS_STORAGE_KEY)).toContain('lettre.txt');
     expect(useRestoreStore.getState().settings).toMatchObject({ undo: { pointId: safety.id }, result: { isUndo: false } });
 
-    applyPoint(safety.id, { time: point.time, name: 'Avant' }, null);
+    await applyPoint(safety.id, { time: point.time, name: 'Avant' }, null);
     expect(window.localStorage.getItem('mid-2000-pc-display-v1')).toBe('"vert"');
     expect(window.localStorage.getItem(FS_STORAGE_KEY)).toContain('intrus.exe');
     expect(useRestoreStore.getState().settings).toMatchObject({ undo: null, result: { isUndo: true } });

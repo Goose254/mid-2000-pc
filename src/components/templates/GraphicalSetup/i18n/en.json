@@ -1,0 +1,109 @@
+{
+    "title": "Windows XP Professional Setup",
+    "label": "Windows Setup",
+    "steps": [
+        "Collecting information",
+        "Dynamic Update",
+        "Preparing installation",
+        "Installing Windows",
+        "Finalizing installation"
+    ],
+    "remaining": "Setup will complete in approximately:",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "task": {
+        "devices": "Installing Devices",
+        "network": "Installing Network",
+        "copy": "Copying files",
+        "startMenu": "Installing Start menu items",
+        "components": "Registering components",
+        "settings": "Saving settings",
+        "cleanup": "Removing any temporary files used",
+        "check": "Checking Windows files"
+    },
+    "slides": [
+        {
+            "title": "Make yourself comfortable",
+            "text": "The computer works on its own for a little while. It will ask you five or six questions, then carry on without you.\n\nLeave the CD in the drive until the end."
+        },
+        {
+            "title": "A Start menu in two columns",
+            "text": "On the left, the programs you open most often. On the right, your documents, pictures and music.\n\nThe taskbar groups the windows of one program when room runs short."
+        },
+        {
+            "title": "Your disks, your floppies, your key",
+            "text": "Windows recognizes what you insert and asks what to do with it. It can burn a CD too: copy files to it as you would to a folder."
+        },
+        {
+            "title": "Several people, one computer",
+            "text": "Everyone has a name and a picture on the Welcome screen. You will create your accounts the first time Windows starts."
+        },
+        {
+            "title": "Stay in touch",
+            "text": "Windows Messenger, Outlook Express and Internet Explorer are installed with Windows. Only the sound of the modem is missing."
+        },
+        {
+            "title": "And if something breaks",
+            "text": "System Restore goes back to a day when all was well. If Windows no longer starts at all, this CD holds the Recovery Console."
+        }
+    ],
+    "page": {
+        "region": {
+            "title": "Regional and Language Options",
+            "subtitle": "You can customize Windows XP for different regions and languages.",
+            "text": "Regional and Language Options allow you to change the way numbers, dates, currencies and the time are displayed.",
+            "language": "Language and format:",
+            "languages": "The language you choose is also that of Windows. You can change it later in Control Panel."
+        },
+        "name": {
+            "title": "Personalize Your Software",
+            "subtitle": "Setup uses the information you provide about yourself to personalize your Windows XP software.",
+            "text": "Type your full name and the name of your company or organization.",
+            "name": "Name:",
+            "organization": "Organization:"
+        },
+        "key": {
+            "title": "Your Product Key",
+            "subtitle": "Your Product Key uniquely identifies your copy of Windows XP.",
+            "text": "The 25-character Product Key appears on the yellow sticker on the back of your Windows CD folder.",
+            "note": "Any characters will do here: do not type a real key.",
+            "key": "Product Key:",
+            "part": "Key group {{index}}"
+        },
+        "computer": {
+            "title": "Computer Name and Administrator Password",
+            "subtitle": "You must provide a name and an Administrator password for your computer.",
+            "text": "Setup has suggested a name for your computer. If your computer is on a network, your network administrator can tell you what name to use.",
+            "name": "Computer name:",
+            "account": "Setup creates a user account called Administrator. You use this account when you need full access to your computer: the Recovery Console will ask you for this password.",
+            "password": "Administrator password:",
+            "confirm": "Confirm password:"
+        },
+        "date": {
+            "title": "Date and Time Settings",
+            "subtitle": "Set the correct date and time for your Windows computer.",
+            "date": "Date & Time",
+            "time": "Time",
+            "zone": "Time Zone"
+        },
+        "network": {
+            "title": "Networking Settings",
+            "subtitle": "Install networking software that allows you to connect to other computers, networks, and the Internet.",
+            "text": "Choose whether to use typical or custom settings:",
+            "typical": "Typical settings",
+            "typicalText": "Creates network connections using the Client for Microsoft Networks, QoS Packet Scheduler, File and Print Sharing for Microsoft Networks, and the TCP/IP transport protocol with automatic addressing.",
+            "workgroup": "Workgroup:",
+            "workgroupText": "Your computer is a member of the following workgroup:"
+        }
+    },
+    "error": {
+        "name": "You must enter a name to continue.",
+        "key": "The Product Key you entered is not valid. Please type all 25 characters.",
+        "computer": "The computer name is not valid: 15 characters at most, with no spaces or punctuation.",
+        "password": "The passwords you entered do not match. Please retype them.",
+        "date": "The date or time is not valid."
+    },
+    "back": "< Back",
+    "next": "Next >",
+    "ok": "OK"
+}

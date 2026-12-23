@@ -17,6 +17,12 @@ complet avec ses fenêtres, sa barre des tâches et son menu Démarrer.
   de bienvenue avec le son de démarrage.
 - **BIOS Setup** : accessible avec la touche `Suppr` pendant le POST, au
   clavier et à la souris ; ses réglages sont conservés.
+- **Une machine qui tombe en panne et se répare** : supprimer `hal.dll` ou
+  `NTLDR` empêche Windows de démarrer. On choisit le lecteur avec `F12` et les
+  options de Windows avec `F8` ; la façade du PC reçoit la disquette ou le CD.
+  Une disquette MS-DOS ouvre un vrai `A:\>` ; le CD de Windows contient la
+  Console de récupération et l'installation complète, du partitionnement en
+  mode texte à « Qui va utiliser cet ordinateur ? ».
 - **Bureau Windows XP** : icônes à glisser, fenêtres redimensionnables,
   réduction animée, cascade et mosaïque, barre des tâches qui se regroupe et se
   masque, menu Démarrer avec les documents récents, thèmes bleu, olive et
@@ -69,6 +75,7 @@ src/
 │   │                  InternetExplorer, Solitaire...)
 │   └── registry.ts    registre central : la fiche de chaque application
 ├── common/
+│   ├── boot/          amorçage, pannes et installation de Windows
 │   ├── stores/        état global Zustand (fenêtres, applications, session, comptes...)
 │   ├── fs/            système de fichiers virtuel et ses tests
 │   ├── types/         types partagés (AppTemplate, WindowInfo)
@@ -79,8 +86,12 @@ src/
 ```
 
 **Du démarrage au bureau.** `src/App.tsx` tient une machine à états
-(`BootStage`) : `bios` → `windows-boot` → `logon` → `windows-splash-screen` →
+(`BootStage`) : `bios` → `boot` → `windows-boot` → `logon` → `windows-splash-screen` →
 `desktop`, plus `bios-setup`, `logoff`, `shutting-down`, `poweroff` et `bsod`.
+`boot` suit l'ordre des lecteurs du BIOS (`src/common/boot/bootTarget.ts`) : une
+disquette mène à `dos`, le CD à `setup` puis `recovery`, le disque à Windows ou à
+un message de panne. L'installation (`src/common/boot/install.ts`) écrit le nouveau
+disque, recharge la page et reprend par `graphical-setup` et `first-run`.
 Chaque écran est un composant de `src/components/templates/` ; ceux du
 démarrage signalent leur fin par un callback. Les écrans BIOS, BIOS Setup, boot et écran bleu sont dessinés
 sur un `<canvas>` 2D, mis à l'échelle de la fenêtre par
@@ -134,9 +145,9 @@ fenêtres, registre, commandes, formats de documents, règles des jeux.
 Playwright (`e2e/`) vérifie le site construit dans un vrai navigateur, sur
 ordinateur et sur téléphone.
 
-**Ce qui est conservé dans le navigateur.** Tout est local, dans le
-`localStorage` : le système de fichiers, les comptes d'utilisateurs, les
-réglages, l'historique et les scores. Il n'y a ni
+**Ce qui est conservé dans le navigateur.** Tout est local : le système de
+fichiers dans une base IndexedDB (`src/common/fs/diskStorage.ts`), les comptes
+d'utilisateurs, les réglages, l'historique et les scores dans le `localStorage`. Il n'y a ni
 serveur ni compte en ligne.
 
 **Images et sons d'origine.** Icônes, thème Luna, cartes, sons et personnages
@@ -151,6 +162,7 @@ python tools/xp-assets/build.py E:/I386
 python tools/xp-assets/build.py E:/I386 --only icons,theme
 # Les programmes qui ont leur propre script
 python tools/xp-assets/clipbook.py E:/I386
+python tools/xp-assets/setup.py E:/I386
 ```
 
 Le résultat est dans `src/assets` et dans les feuilles `*-art.css` de

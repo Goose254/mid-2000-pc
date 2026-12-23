@@ -2,8 +2,8 @@
  * Store Zustand du système de fichiers virtuel.
  *
  * L'état porte l'arbre du disque dur (`root`), les disques amovibles (`media`)
- * et la Corbeille (`trash`), persistés dans le
- * localStorage à chaque mutation. Les lectures (`stat`, `readDir`, `readFile`)
+ * et la Corbeille (`trash`), enregistrés
+ * à chaque mutation (`persistence.ts`). Les lectures (`stat`, `readDir`, `readFile`)
  * sont sans effet de bord ; les écritures travaillent sur un CLONE de l'arbre
  * puis remplacent l'état (immutabilité à la frontière du store), ce qui rend les
  * mutations d'un arbre profondément imbriqué à la fois simples et sûres.
@@ -183,6 +183,8 @@ export interface FsState {
   // --- Maintenance ---
   /** Réinitialise le FS à l'arborescence initiale (corbeille vidée). */
   reset: () => void;
+  /** Remplace tout le disque dur : restauration, formatage, installation. */
+  replaceRoot: (root: FsFolderNode, keepsTrash?: boolean) => void;
 }
 
 export const useFsStore = create<FsState>((set, get) => {
@@ -609,6 +611,12 @@ export const useFsStore = create<FsState>((set, get) => {
       const fresh = createInitialFs();
       saveFs(fresh);
       set({ root: fresh.root, trash: fresh.trash, media: fresh.media });
+    },
+
+    replaceRoot: (root, keepsTrash = false) => {
+      const next = { root, media: get().media, trash: keepsTrash ? get().trash : [] };
+      saveFs(next);
+      set(next);
     },
   };
 });

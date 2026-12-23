@@ -2,12 +2,12 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './BiosScreen.module.scss';
 
-import { canBootWindows, clearCmos, cmosOption, isPasswordValid, loadCmos, passwordRequired } from '@/common/bios/cmos';
+import { clearCmos, cmosOption, isPasswordValid, loadCmos, passwordRequired } from '@/common/bios/cmos';
 import BiosLogo from '@/assets/bios-logo.png';
 import BiosEnergyStarLogo from '@/assets/bios-energy-star-logo.png';
 import { playFile } from '@/common/sound/playSound';
 import PostBeep from '@/assets/sounds/post-beep.mp3';
-import type { BootStage } from '@/App';
+import type { BootMenu } from '../BootLoader/BootLoader';
 
 const WIDTH = 800;
 const HEIGHT = 600;
@@ -45,8 +45,7 @@ const SETUP_KEYS = ['Delete', 'Backspace', 'F2'];
 type Phase =
   | { kind: 'post' }
   | { kind: 'password'; buffer: string; attempts: number }
-  | { kind: 'cleared' }
-  | { kind: 'bootFailure' };
+  | { kind: 'cleared' };
 
 const memoryText = (tested: number): string =>
   tested < TOTAL_MEMORY
@@ -60,13 +59,14 @@ const loadImage = (source: string): HTMLImageElement => {
 };
 
 interface BiosScreenCanvasProps {
-  onComplete: (stage: BootStage) => void;
+  /** Fin des tests : le Setup, ou l'amorçage, avec le menu demandé par F8 ou F12. */
+  onComplete: (stage: 'bios-setup' | 'boot', menu?: BootMenu | null) => void;
 }
 
 /**
  * Démarrage du PC (POST) : test de la mémoire et liste des lecteurs, puis le
- * Setup ou Windows. Échap passe le test de la mémoire ; Entrée, Espace ou un
- * clic passent tout l'écran.
+ * Setup ou l'amorçage. Échap passe le test de la mémoire ; Entrée, Espace ou un
+ * clic passent tout l'écran. F12 fait choisir le lecteur, F8 l'option de Windows.
  */
 const BiosScreenCanvas: React.FC<BiosScreenCanvasProps> = ({ onComplete }) => {
   const { t } = useTranslation('common', { keyPrefix: 'boot' });
@@ -77,6 +77,7 @@ const BiosScreenCanvas: React.FC<BiosScreenCanvasProps> = ({ onComplete }) => {
   const [lineCount, setLineCount] = useState(0);
   const [memory, setMemory] = useState(0);
   const [entersSetup, setEntersSetup] = useState(false);
+  const [menu, setMenu] = useState<BootMenu | null>(null);
   const [phase, setPhase] = useState<Phase>({ kind: 'post' });
 
   const isTestingMemory = lineCount === MEMORY_LINE + 1 && memory < TOTAL_MEMORY;
@@ -108,10 +109,9 @@ const BiosScreenCanvas: React.FC<BiosScreenCanvasProps> = ({ onComplete }) => {
     (isUnlocked: boolean) => {
       if (!isUnlocked && passwordRequired(cmos, entersSetup)) setPhase({ kind: 'password', buffer: '', attempts: 0 });
       else if (entersSetup) onComplete('bios-setup');
-      else if (canBootWindows(cmos)) onComplete('windows-boot');
-      else setPhase({ kind: 'bootFailure' });
+      else onComplete('boot', menu);
     },
-    [cmos, entersSetup, onComplete]
+    [cmos, entersSetup, menu, onComplete]
   );
 
   useEffect(() => {
@@ -133,6 +133,7 @@ const BiosScreenCanvas: React.FC<BiosScreenCanvasProps> = ({ onComplete }) => {
     setLineCount(0);
     setMemory(0);
     setEntersSetup(false);
+    setMenu(null);
     setPhase({ kind: 'post' });
   };
 
@@ -165,6 +166,8 @@ const BiosScreenCanvas: React.FC<BiosScreenCanvasProps> = ({ onComplete }) => {
       return true;
     }
     if (SETUP_KEYS.includes(key)) setEntersSetup(true);
+    else if (key === 'F12') setMenu('device');
+    else if (key === 'F8') setMenu('advanced');
     else if (key === 'Escape') skipMemory();
     else if (key === 'Enter' || key === ' ') skip();
     else return false;
@@ -199,10 +202,6 @@ const BiosScreenCanvas: React.FC<BiosScreenCanvasProps> = ({ onComplete }) => {
       });
     };
 
-    if (phase.kind === 'bootFailure') {
-      write('DISK BOOT FAILURE, INSERT SYSTEM DISK AND PRESS ENTER', 20, 20);
-      return;
-    }
     if (phase.kind === 'cleared') {
       write('CMOS checksum error - Defaults loaded', 20, 20);
       write('The password has been cleared. Press *ENTER* to restart.', 20, 56);
@@ -216,6 +215,7 @@ const BiosScreenCanvas: React.FC<BiosScreenCanvasProps> = ({ onComplete }) => {
     POST_LINES.slice(0, lineCount).forEach((line, index) => {
       write(index === MEMORY_LINE ? memoryText(memory) : line, 20, 94 + index * 18);
     });
+    if (!entersSetup) write(menu === 'device' ? '*Entering Boot Menu...*' : 'Press *F12* to select boot device', 20, HEIGHT - 74);
     write(
       entersSetup ? '*Entering SETUP...*' : 'Press *DEL* to enter SETUP, *ESC* to skip memory test, *ENTER* to skip all',
       20,
@@ -233,7 +233,7 @@ const BiosScreenCanvas: React.FC<BiosScreenCanvasProps> = ({ onComplete }) => {
       ctx.fillStyle = WHITE;
       ctx.fillText(`${'*'.repeat(phase.buffer.length)}_`, 276, 300);
     }
-  }, [images, lineCount, memory, entersSetup, phase]);
+  }, [images, lineCount, memory, entersSetup, menu, phase]);
 
   useEffect(() => {
     draw();

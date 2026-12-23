@@ -258,12 +258,18 @@ export const letterOf = ({ id }: Pick<VirtualDrive, 'id'>): DriveLetter => `${id
 
 export const mediumIcon = ({ kind }: FsMedium): string => DISC_ICONS[kind] ?? (kind === 'usb' ? RemovableDrive : Floppy);
 
+/** Place que Windows prend sur le disque dur. */
+const WINDOWS_BYTES = 1.4 * 1024 ** 3;
+
 /** Les lecteurs tels qu'ils sont : disque inséré, nom de volume, espace libre. Une clé retirée n'a plus de lecteur. */
 export const drives = (): VirtualDrive[] => {
   const { media, root } = useFsStore.getState();
   return VIRTUAL_DRIVES.flatMap((drive): VirtualDrive[] => {
     const letter = letterOf(drive);
-    if (letter === 'C:') return [{ ...drive, volume: root.label }];
+    if (letter === 'C:') {
+      const { capacity } = root;
+      return [{ ...drive, volume: root.label, ...(capacity && { totalBytes: capacity, freeBytes: Math.max(0, capacity - WINDOWS_BYTES) }) }];
+    }
     const medium = mediumIn(media, letter);
     if (!medium) return drive.id === 'E' ? [] : [drive];
     const used = medium.root ? occupiedBytes(medium.root) : 0;
@@ -288,9 +294,12 @@ export const driveAt = (path: string): VirtualDrive | undefined => {
   return drives().find(({ id }) => id === letter) ?? VIRTUAL_DRIVES.find(({ id }) => id === letter);
 };
 
+/** Système de fichiers de C:, choisi à l'installation de Windows. */
+export const systemFileSystem = (): string => useFsStore.getState().root.fileSystem ?? 'NTFS';
+
 /** Système de fichiers d'un lecteur ; `RAW` s'il est vide ou jamais formaté. */
 export const fileSystemOf = ({ id, medium }: VirtualDrive): string =>
-  id === 'C' ? 'NTFS' : !medium?.root ? 'RAW' : id === 'D' ? 'CDFS' : 'FAT';
+  id === 'C' ? systemFileSystem() : !medium?.root ? 'RAW' : id === 'D' ? 'CDFS' : 'FAT';
 
 /** Le nom de volume remplace le nom du lecteur, sauf pour une disquette. */
 export const driveLabel = (drive: VirtualDrive): string => {

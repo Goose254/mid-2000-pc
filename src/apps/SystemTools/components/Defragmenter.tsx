@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './tools.module.scss';
 
-import { formatDiskSize, LocalDiskIcon, VIRTUAL_DRIVES } from '@/apps/Explorer/model';
+import { formatDiskSize, LocalDiskIcon, systemFileSystem, VIRTUAL_DRIVES } from '@/apps/Explorer/model';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { createSettingsStore } from '@/common/stores/settingsStore';
 import { systemNow } from '@/common/utils/systemClock';
@@ -116,7 +116,7 @@ export const DefragmenterMainWindow: React.FC<SingleWindowProps> = ({ windowId }
                   (C:)
                 </td>
                 <td>{status}</td>
-                <td>NTFS</td>
+                <td>{systemFileSystem()}</td>
                 <td>{formatDiskSize(totalBytes)}</td>
                 <td>{formatDiskSize(freeBytes)}</td>
                 <td>{(freeBytes / totalBytes).toLocaleString(i18n.language, { style: 'percent' })}</td>

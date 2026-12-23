@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import i18n from '@/i18n';
-import { DEFAULT_AVATAR_ID } from '../utils/avatars';
+import { AVATARS, DEFAULT_AVATAR_ID } from '../utils/avatars';
 
 /**
  * Store des comptes utilisateurs, persisté dans le localStorage.
@@ -112,6 +112,8 @@ export interface UsersState {
   addUser: (name: string, avatar?: string, isAdmin?: boolean) => void;
   renameUser: (id: string, name: string) => void;
   removeUser: (id: string) => void;
+  /** Premier démarrage : les comptes d'un Windows neuf, tous administrateurs. */
+  replaceUsers: (names: string[]) => void;
   setAvatar: (id: string, avatar: string) => void;
   setAccountType: (id: string, isAdmin: boolean) => void;
   /** Mot de passe cosmétique : chaîne vide = suppression du mot de passe. */
@@ -164,6 +166,17 @@ export const useUsersStore = create<UsersState>((set, get) => {
         saveUsers(users);
         return { users };
       });
+    },
+
+    replaceUsers: (names) => {
+      const users = names
+        .map((name) => name.trim())
+        .filter((name) => name !== '')
+        .sort((first, second) => first.localeCompare(second))
+        .map((name, index): UserAccount => ({ id: generateUserId(), name, avatar: AVATARS[index % AVATARS.length].id, isAdmin: true }));
+      if (users.length === 0) return;
+      saveUsers(users);
+      set({ users, currentUserId: null });
     },
 
     removeUser: (id) => {

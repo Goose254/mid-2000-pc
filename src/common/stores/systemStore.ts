@@ -29,6 +29,8 @@ export interface SystemState {
   isHibernating: boolean;
   /** Démarrage avec `/SAFEBOOT` : Bureau noir, « Mode sans échec » dans les coins. */
   isSafeMode: boolean;
+  /** « Invite de commandes en mode sans échec » : elle s'ouvre avec le Bureau. */
+  isPromptShell: boolean;
   previewScreensaver: (id: ScreensaverId | null) => void;
   lock: () => void;
   unlock: () => void;
@@ -65,6 +67,7 @@ export const useSystemStore = create<SystemState>((set) => ({
   isStandby: false,
   isHibernating: false,
   isSafeMode: false,
+  isPromptShell: false,
   previewScreensaver: (screensaverPreview) => set({ screensaverPreview }),
   lock: () => set({ isLocked: true }),
   unlock: () => set({ isLocked: false }),

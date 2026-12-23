@@ -1,22 +1,6 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import App from './App.tsx';
-import { I18nextProvider } from 'react-i18next';
-import i18n from './i18n';
-import './index.css';
-import { watchClipboard } from './apps/ClipBook/clipboard';
-import { installPixelText } from './common/pixelText/pixelText';
-import { installScrollbars } from './common/scrollbars/scrollbars';
+import { openDisk } from './common/fs/persistence';
 
-const root = document.getElementById('root')!;
-
-installScrollbars(root);
-installPixelText();
-watchClipboard();
-createRoot(root).render(
-  <StrictMode>
-    <I18nextProvider i18n={i18n}>
-      <App />
-    </I18nextProvider>
-  </StrictMode>
-);
+// Les stores lisent le disque dès qu'ils sont chargés : l'application attend qu'il soit ouvert.
+void openDisk()
+  .then(() => import('./start'))
+  .then(({ start }) => start());

@@ -1,0 +1,33 @@
+{
+    "screen": "Démarrage de l'ordinateur",
+    "pressKeyForDisc": "Appuyez sur n'importe quelle touche pour démarrer du CD-ROM.  .",
+    "failure": {
+        "ntldrNtfs": "NTLDR manque\nEntrez Ctrl+Alt+Suppr pour redémarrer",
+        "ntldrFat": "NTLDR manque\nPressez une touche pour redémarrer",
+        "ntdetect": "NTDETECT a échoué",
+        "missing": "Windows n'a pas pu démarrer car le fichier suivant\nest manquant ou endommagé :\n{{file}}\n\n{{advice}}",
+        "reinstall": "Veuillez réinstaller une copie du fichier ci-dessus.",
+        "repair": "Vous pouvez tenter de réparer ce fichier en démarrant le\nprogramme d'installation de Windows avec le CD-ROM\noriginal d'installation. Choisissez \"R\" dans le\npremier écran pour démarrer la réparation.",
+        "windowsRoot": "<Racine Windows>"
+    },
+    "invalidBootIni": "Fichier BOOT.INI non valide\nDémarrage à partir de {{path}}.",
+    "chooseSystem": "Choisissez le système d'exploitation à démarrer :",
+    "chooseHelp": "Utilisez les flèches HAUT et BAS pour mettre votre choix en surbrillance.\nAppuyez sur ENTREE lorsque votre choix est fait.",
+    "countdown": "Secondes avant le démarrage automatique du choix en surbrillance :",
+    "f8": "Appuyez sur F8 pour afficher les options de démarrage avancées.",
+    "advanced": {
+        "title": "Menu d'options avancées de Windows",
+        "select": "Sélectionnez une option :",
+        "safe": "Mode sans échec",
+        "safeNetwork": "Mode sans échec avec prise en charge réseau",
+        "safeCommand": "Invite de commandes en mode sans échec",
+        "bootLog": "Inscrire les événements de démarrage dans le journal",
+        "vga": "Démarrage en mode VGA",
+        "lastGood": "Dernière bonne configuration connue (vos derniers paramètres fonctionnels)",
+        "debug": "Mode débogage",
+        "noRestart": "Désactiver le redémarrage automatique en cas d'échec système",
+        "normal": "Démarrer Windows normalement",
+        "reboot": "Redémarrer",
+        "back": "Revenir au menu de sélection du système d'exploitation"
+    }
+}

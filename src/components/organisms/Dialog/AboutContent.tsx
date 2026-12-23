@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './AboutDialog.module.scss';
 
+import { useComputerStore } from '@/common/stores/computerStore';
 import { useCurrentUser } from '@/common/stores/usersStore';
 import XPLogo from '@/assets/xp-logon-logo.png';
 import { Button } from '@/components/atoms/Button/Button';
@@ -20,6 +21,7 @@ interface AboutContentProps {
 export const AboutContent: React.FC<AboutContentProps> = ({ program, icon, credit, onClose }) => {
   const { t, i18n } = useTranslation('common', { keyPrefix: 'about' });
   const user = useCurrentUser();
+  const { owner, organization } = useComputerStore();
   return (
     <>
       <div className={styles.banner}>
@@ -55,7 +57,8 @@ export const AboutContent: React.FC<AboutContentProps> = ({ program, icon, credi
           <p>{t('notice')}</p>
           <p className={styles.licensed}>
             {t('licensed')}
-            <span>{user?.name}</span>
+            <span>{owner || user?.name}</span>
+            {organization && <span>{organization}</span>}
           </p>
           <hr />
           <div className={styles.memory}>

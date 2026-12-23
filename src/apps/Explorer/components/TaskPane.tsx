@@ -38,6 +38,7 @@ import {
   ControlPanelIcon,
   driveAt,
   fileSystemOf,
+  systemFileSystem,
   FolderIcon,
   folderLocation,
   folderTypeLabel,
@@ -358,7 +359,7 @@ const Details: React.FC = () => {
     lines = [item.comment ?? item.typeLabel];
     if (item.freeBytes !== undefined && item.totalBytes !== undefined) {
       lines.push(
-        t('details.fileSystem', { value: item.drive ? fileSystemOf(item.drive) : 'NTFS' }),
+        t('details.fileSystem', { value: item.drive ? fileSystemOf(item.drive) : systemFileSystem() }),
         t('details.free', { value: formatDiskSize(item.freeBytes) }),
         t('details.total', { value: formatDiskSize(item.totalBytes) })
       );

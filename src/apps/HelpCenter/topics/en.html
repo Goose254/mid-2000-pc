@@ -122,6 +122,16 @@
 <article id="bluescreen" data-group="fix" title="A blue screen appeared">
 <p>Windows stops on a blue screen when an essential process ends. Press any key to restart the computer. Files you saved are safe; changes in progress are lost.</p>
 </article>
+<article id="reinstall" data-group="fix" title="Windows no longer starts: repair or reinstall">
+<p>If a system file is missing, the computer stops on a message that names it. The Windows CD can put it back.</p>
+<ul><li>During the startup tests, open <b>PC front panel</b>, at the bottom right, and insert the <b>Windows XP Professional CD</b>.</li><li>Press <b>F12</b>, choose <b>CD-ROM</b>, then press a key when the screen asks you to.</li><li>To repair without losing anything: <b>Enter</b>, <b>F8</b>, then <b>R</b>.</li><li>To put back a single file, press <b>R</b> on the first blue screen: this is the Recovery Console. For example: <b>cd system32</b>, then <b>expand d:\i386\hal.dl_</b>. <b>fixboot</b> puts NTLDR back, <b>bootcfg /rebuild</b> rebuilds boot.ini, <b>exit</b> restarts.</li></ul>
+<p><b>Caution:</b> deleting or formatting the partition erases your documents. Leaving the current file system intact keeps them, but resets accounts and settings.</p>
+<p>A setting that keeps Windows from opening can often be fixed in <b>Safe Mode</b>: press <b>F8</b> during the startup tests.</p>
+</article>
+<article id="bootfloppy" data-group="hardware" title="Start from an MS-DOS floppy disk">
+<p>Insert a new floppy disk, right-click drive A:, click <b>Format...</b> and select <b>Create an MS-DOS startup disk</b>. Leave it in the drive and restart: the computer stops at <b>A:\&gt;</b>.</p>
+<p>MS-DOS cannot read NTFS disks: drive C: only appears if Windows was installed on a FAT partition. The commands in an <b>AUTOEXEC.BAT</b> file run at every start.</p>
+</article>
 <article id="programs" data-group="fix" title="A program is missing from the Start menu">
 <p>It was probably removed. <b>Add or Remove Programs</b> puts it back.</p>
 <p><a href="run:appwiz.cpl">Open Add or Remove Programs</a></p>

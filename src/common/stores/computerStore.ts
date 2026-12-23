@@ -10,6 +10,9 @@ interface ComputerIdentity {
   workgroup: string;
   /** Suffixe DNS, vide sur un ordinateur de maison. */
   dnsSuffix: string;
+  /** À qui Windows est concédé ; vide, c'est le compte qui a ouvert la session. */
+  owner: string;
+  organization: string;
 }
 
 interface ComputerState extends ComputerIdentity {
@@ -22,10 +25,12 @@ export const useComputerStore = create<ComputerState>((set, get) => ({
   description: '',
   workgroup: 'MSHOME',
   dnsSuffix: '',
+  owner: '',
+  organization: '',
   ...(readStored(STORAGE_KEY) as Partial<ComputerIdentity> | null),
   change: (changes) => {
     set(changes);
-    const { name, description, workgroup, dnsSuffix } = get();
-    writeStored(STORAGE_KEY, { name, description, workgroup, dnsSuffix });
+    const { name, description, workgroup, dnsSuffix, owner, organization } = get();
+    writeStored(STORAGE_KEY, { name, description, workgroup, dnsSuffix, owner, organization });
   },
 }));

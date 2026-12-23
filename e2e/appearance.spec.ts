@@ -30,6 +30,7 @@ test("une info-bulle s'affiche au survol, sans priver le bouton de son nom", asy
 
 test('les polices de repli sont livrées avec le site', async ({ page }) => {
   await page.goto('/');
+  await expect(page.getByRole('img', { name: 'BIOS' })).toBeVisible();
   const loaded = await page.evaluate(async () => {
     const fonts = ["11px 'Wine Tahoma'", "bold 11px 'Wine Tahoma'", "bold 13px 'Fira Sans'"];
     return (await Promise.all(fonts.map((font) => document.fonts.load(font)))).map((faces) => faces.length);

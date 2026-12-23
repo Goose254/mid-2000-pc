@@ -1,0 +1,147 @@
+/* Accueil du premier démarrage : bandeaux et fond pris sur le CD. */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #5a7edc url('../../../assets/setup/oobe-back.jpg') center / 100% 100%;
+  color: #fff;
+  font: 13px/18px var(--font-ui-13);
+  cursor: var(--cursor-default);
+
+  header,
+  footer {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    height: 58px;
+    padding: 0 32px;
+    background: url('../../../assets/setup/oobe-top.jpg') bottom / 100% 100%;
+  }
+
+  header img {
+    height: 44px;
+  }
+
+  footer {
+    background-image: url('../../../assets/setup/oobe-bottom.jpg');
+  }
+
+  main {
+    flex: 1;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 720px;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 7vh 32px 20px;
+    overflow: auto;
+    animation: arrive 0.5s ease-out both;
+  }
+
+  h1 {
+    margin: 0 0 22px;
+    font: 28px/34px var(--font-heading);
+  }
+
+  p {
+    margin: 0 0 14px;
+  }
+
+  input:not([type='radio']) {
+    flex: 1;
+    box-sizing: border-box;
+    min-width: 0;
+    height: 24px;
+    padding: 2px 5px;
+    border: 1px solid #1c3f94;
+    border-radius: 0;
+    background: #fff;
+    color: #000;
+    font: inherit;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen main {
+    animation: none;
+  }
+}
+
+.lead {
+  font: 16px/22px var(--font-ui-13);
+}
+
+.choices {
+  margin: 22px 0;
+
+  label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+}
+
+.names {
+  max-width: 430px;
+  margin: 20px 0;
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 9px;
+  }
+
+  span {
+    flex: 0 0 110px;
+  }
+
+  p {
+    color: #ffe08a;
+    font-weight: 700;
+  }
+}
+
+.back,
+.next {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 700 14px/20px var(--font-ui-13);
+  cursor: var(--cursor-pointer);
+
+  i {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid #fff;
+    border-radius: 4px;
+    background: linear-gradient(#6fd07a, #23892f);
+    font-style: normal;
+  }
+
+  &:hover i,
+  &:focus-visible i {
+    background: linear-gradient(#93e79c, #2ea33b);
+  }
+}
+
+.back i {
+  background: linear-gradient(#7aa3f0, #2653b8);
+}

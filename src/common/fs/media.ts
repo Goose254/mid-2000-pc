@@ -4,6 +4,7 @@
  * ce qui est inséré.
  */
 import { DRIVE, DriveLetter, splitPath } from './paths';
+import { BOOT_FILES, SYSTEM32 } from './systemFiles';
 import { byteLength, createFileNode, createFolderNode } from './tree';
 import type { FsFolderNode, FsMedium, FsNode, MediumKind } from './types';
 
@@ -52,9 +53,13 @@ const stub = (name: string, size: number, now: number): FsNode => ({ ...createFi
 const README = `<html><head><title>Windows XP</title></head><body>
 <h1>Notes de publication</h1>
 <p>Ce CD contient les fichiers d'installation de Windows XP Professionnel, Service Pack 3.</p>
-<p>Windows est déjà installé sur cet ordinateur. Pour ajouter ou retirer des composants, ouvrez
-Ajout/Suppression de programmes dans le Panneau de configuration.</p>
+<p>Pour installer Windows ou réparer un ordinateur qui ne démarre plus, démarrez l'ordinateur à partir
+de ce CD. Pour ajouter ou retirer des composants, ouvrez Ajout/Suppression de programmes dans le
+Panneau de configuration.</p>
 </body></html>`;
+
+/** `hal.dll` est rangé sur le CD, compressé, sous le nom `HAL.DL_`. */
+export const compressedName = (name: string): string => name.toUpperCase().replace(/.$/, '_');
 
 /** Le CD d'installation, tel que l'Explorateur le montre. */
 const systemDisc = (now: number): FsFolderNode => ({
@@ -62,7 +67,11 @@ const systemDisc = (now: number): FsFolderNode => ({
   children: [
     folder('DOCS', now, []),
     folder('DOTNETFX', now, [stub('DOTNETFX.EXE', 24_265_736, now)]),
-    folder('I386', now, [stub('NTLDR', 252_240, now), stub('NTDETECT.COM', 47_564, now), stub('TXTSETUP.SIF', 461_178, now), stub('DRIVER.CAB', 63_580_612, now), stub('SP3.CAB', 20_056_462, now)]),
+    folder('I386', now, [
+      ...Object.entries(SYSTEM32).map(([name, size]) => stub(compressedName(name), Math.round(size * 0.45), now)),
+      ...Object.entries(BOOT_FILES).map(([name, size]) => stub(name, size, now)),
+      stub('TXTSETUP.SIF', 461_178, now), stub('DRIVER.CAB', 63_580_612, now), stub('SP3.CAB', 20_056_462, now),
+    ]),
     folder('SUPPORT', now, [folder('TOOLS', now, [stub('SUPTOOLS.MSI', 1_054_208, now), stub('SUPPORT.CAB', 4_286_542, now)])]),
     folder('VALUEADD', now, [folder('3RDPARTY', now, []), folder('MSFT', now, [])]),
     createFileNode('AUTORUN.INF', '[AutoRun]\r\nopen=setup.exe\r\nicon=setup.exe,0\r\n', now),
@@ -73,6 +82,10 @@ const systemDisc = (now: number): FsFolderNode => ({
     createFileNode('WIN51IP.SP3', 'Windows', now),
   ],
 });
+
+/** Le CD de Windows ne se modifie pas : une nouvelle version du site le remplace. */
+export const refreshSystemDisc = (medium: FsMedium, now: number): FsMedium =>
+  medium.kind === 'system' ? { ...medium, root: systemDisc(now) } : medium;
 
 const audioDisc = (tracks: string[], now: number): FsFolderNode => ({
   ...emptyVolume(now),

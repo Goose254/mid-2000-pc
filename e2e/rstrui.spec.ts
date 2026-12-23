@@ -1,4 +1,4 @@
-import { expect, test } from './fixtures';
+import { expect, readDisk, test } from './fixtures';
 
 test('un point de restauration remet les réglages et garde les documents', async ({ xp, page }) => {
   await xp.run('rstrui');
@@ -17,7 +17,7 @@ test('un point de restauration remet les réglages et garde les documents', asyn
   await expect(prompt).toBeVisible();
   await page.keyboard.type('echo bonjour> C:\\Apres.txt');
   await page.keyboard.press('Enter');
-  await expect.poll(() => page.evaluate(() => localStorage.getItem('mid-2000-pc-fs-v1'))).toContain('"Apres.txt"');
+  await expect.poll(() => readDisk(page)).toContain('"Apres.txt"');
   await xp.close(prompt);
 
   await wizard.getByRole('button', { name: 'Démarrage' }).click();
@@ -29,7 +29,7 @@ test('un point de restauration remet les réglages et garde les documents', asyn
 
   // Windows s'arrête, puis la page se recharge : le BIOS revient.
   await page.waitForEvent('load', { timeout: 30_000 });
-  const stored = await page.evaluate(() => ({ setting: localStorage.getItem('mid-2000-pc-essai-v1'), disk: localStorage.getItem('mid-2000-pc-fs-v1') }));
+  const stored = { setting: await page.evaluate(() => localStorage.getItem('mid-2000-pc-essai-v1')), disk: await readDisk(page) };
   expect(stored.setting).toBeNull();
   expect(stored.disk).toContain('"Apres.txt"');
 });

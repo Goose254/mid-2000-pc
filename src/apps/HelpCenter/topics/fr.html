@@ -122,6 +122,16 @@
 <article id="bluescreen" data-group="fix" title="Un écran bleu est apparu">
 <p>Windows s'arrête sur un écran bleu quand un processus indispensable se termine. Appuyez sur une touche : l'ordinateur redémarre. Vos fichiers enregistrés sont intacts, pas ceux qui étaient en cours de modification.</p>
 </article>
+<article id="reinstall" data-group="fix" title="Windows ne démarre plus : réparer ou réinstaller">
+<p>Si un fichier du système manque, l'ordinateur s'arrête sur un message qui le nomme. Le CD de Windows sait le remettre.</p>
+<ul><li>Pendant les tests du démarrage, ouvrez <b>Façade du PC</b>, en bas à droite, et insérez le <b>CD de Windows XP Professionnel</b>.</li><li>Appuyez sur <b>F12</b>, choisissez <b>CD-ROM</b>, puis appuyez sur une touche quand l'écran le demande.</li><li>Pour réparer sans rien perdre : <b>Entrée</b>, <b>F8</b>, puis <b>R</b>.</li><li>Pour remettre un seul fichier, appuyez sur <b>R</b> dès le premier écran bleu : c'est la Console de récupération. Par exemple : <b>cd system32</b>, puis <b>expand d:\i386\hal.dl_</b>. <b>fixboot</b> remet NTLDR, <b>bootcfg /rebuild</b> refait boot.ini, <b>exit</b> redémarre.</li></ul>
+<p><b>Attention :</b> supprimer ou formater la partition efface vos documents. Conserver le système de fichiers actuel les garde, mais remet les comptes et les réglages à neuf.</p>
+<p>Un réglage qui empêche Windows de s'ouvrir se corrige souvent en <b>mode sans échec</b> : appuyez sur <b>F8</b> pendant les tests du démarrage.</p>
+</article>
+<article id="bootfloppy" data-group="hardware" title="Démarrer sur une disquette MS-DOS">
+<p>Insérez une disquette neuve, cliquez du bouton droit sur le lecteur A:, puis sur <b>Formater...</b> et cochez <b>Créer une disquette de démarrage MS-DOS</b>. Laissez-la dans le lecteur et redémarrez : l'ordinateur s'arrête sur <b>A:\&gt;</b>.</p>
+<p>MS-DOS ne lit pas les disques NTFS : le lecteur C: ne lui apparaît que si Windows a été installé sur une partition FAT. Les commandes d'un fichier <b>AUTOEXEC.BAT</b> sont exécutées à chaque démarrage.</p>
+</article>
 <article id="programs" data-group="fix" title="Un programme a disparu du menu Démarrer">
 <p>Il a sans doute été retiré. <b>Ajouter ou supprimer des programmes</b> le remet en place.</p>
 <p><a href="run:appwiz.cpl">Ouvrir Ajouter ou supprimer des programmes</a></p>

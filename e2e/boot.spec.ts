@@ -18,8 +18,10 @@ test('Entrée passe les écrans de démarrage jusqu’à l’écran d’accueil'
   await expect(page.getByRole('img', { name: 'BIOS' })).toBeVisible();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('img', { name: 'BIOS' })).toHaveCount(0);
-  await page.keyboard.press('Enter');
-  await expect(page.locator('[data-logon-account]')).toBeVisible();
+  await expect(async () => {
+    await page.keyboard.press('Enter');
+    await expect(page.locator('[data-logon-account]')).toBeVisible({ timeout: 300 });
+  }).toPass({ timeout: 5000 });
 });
 
 test('le Setup garde les réglages et le mot de passe, qu’il redemande', async ({ page }) => {

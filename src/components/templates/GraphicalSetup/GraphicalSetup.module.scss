@@ -1,0 +1,369 @@
+/* Écran de l'installation graphique : le fond et les images viennent du CD. */
+.setup {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #5a7edc url('../../../assets/setup/background.jpg') center / 100% 100%;
+  color: #fff;
+  font: 11px/14px var(--font-ui-11);
+  cursor: var(--cursor-default);
+  user-select: none;
+}
+
+.panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 28%;
+  padding: 0 14px 9% 22px;
+
+  ol {
+    margin: 6vh 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    gap: 9px;
+    margin-bottom: 15px;
+    font-weight: 700;
+    line-height: 18px;
+  }
+
+  li img {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+  }
+
+  // L'étape en cours se détache.
+  li[aria-current] {
+    color: #ffd8a8;
+  }
+
+  p {
+    margin: 12px 0 0;
+    font-weight: 700;
+  }
+
+  p strong {
+    display: block;
+    margin-top: 2px;
+  }
+
+  @media (max-width: 640px) {
+    width: 100%;
+    padding-inline: 22px;
+  }
+}
+
+.logo {
+  align-self: flex-start;
+  width: min(180px, 100%);
+  height: 7.03vh;
+  object-fit: contain;
+  object-position: left;
+}
+
+.task {
+  margin-top: auto;
+  font-weight: 700;
+}
+
+.bar {
+  height: 14px;
+  margin-top: 5px;
+  border: 1px solid;
+  border-color: #1c3f94 #cfdcff #cfdcff #1c3f94;
+  background: #fff;
+
+  i {
+    display: block;
+    height: 100%;
+    background: repeating-linear-gradient(90deg, #2bd12b 0 8px, #fff 8px 10px);
+  }
+}
+
+.slide {
+  position: absolute;
+  top: 16vh;
+  right: 8%;
+  left: 36%;
+  max-width: 560px;
+  animation: appear 1.2s ease-out both;
+
+  h1 {
+    margin: 0 0 18px;
+    font: 22px/28px var(--font-heading);
+  }
+
+  p {
+    margin: 0;
+    font: 13px/19px var(--font-ui-13);
+    white-space: pre-line;
+  }
+
+  @media (max-width: 640px) {
+    display: none;
+  }
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+}
+
+.lights {
+  position: absolute;
+  right: 120px;
+  bottom: 2.6vh;
+  display: flex;
+  gap: 7px;
+
+  img {
+    width: 9px;
+    height: 9px;
+  }
+}
+
+// --- Fenêtres au style classique ------------------------------------------------
+
+.veil {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+
+  // Sous la fenêtre, le bouton de la façade du PC garde sa place.
+  @media (max-width: 640px) {
+    padding-bottom: 44px;
+  }
+}
+
+.window {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 497px;
+  max-width: 100%;
+  max-height: 100%;
+  padding: 3px;
+  border: 1px solid;
+  border-color: #d4d0c8 #404040 #404040 #d4d0c8;
+  background: #d4d0c8;
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080;
+  color: #000;
+
+  header {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 12px 9px 20px;
+    border-bottom: 1px solid #808080;
+    background: #fff;
+    box-shadow: 0 1px 0 #fff;
+  }
+
+  header strong,
+  header span {
+    display: block;
+  }
+
+  header span {
+    padding: 2px 0 0 20px;
+  }
+
+  header img {
+    width: 32px;
+    height: 32px;
+  }
+
+  p {
+    margin: 0 0 11px;
+  }
+
+  footer {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: flex-end;
+    padding: 10px 11px;
+    border-top: 1px solid #808080;
+    box-shadow: inset 0 1px 0 #fff;
+  }
+
+  button {
+    min-width: 75px;
+    height: 23px;
+    padding: 0 8px;
+    border: 1px solid;
+    border-color: #fff #404040 #404040 #fff;
+    background: #d4d0c8;
+    box-shadow: inset -1px -1px 0 #808080;
+    color: inherit;
+    font: inherit;
+
+    &:active:not(:disabled) {
+      border-color: #404040 #fff #fff #404040;
+      box-shadow: inset 1px 1px 0 #808080;
+    }
+
+    &:focus-visible {
+      outline: 1px dotted #000;
+      outline-offset: -4px;
+    }
+
+    &:disabled {
+      color: #808080;
+      text-shadow: 1px 1px 0 #fff;
+    }
+  }
+
+  input:not([type='radio']),
+  select {
+    box-sizing: border-box;
+    min-width: 0;
+    height: 21px;
+    padding: 1px 3px;
+    border: 1px solid;
+    border-color: #808080 #fff #fff #808080;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: inset 1px 1px 0 #404040, inset -1px -1px 0 #d4d0c8;
+    color: #000;
+    font: inherit;
+  }
+
+  select {
+    width: 100%;
+    padding: 0 1px;
+  }
+
+  fieldset {
+    min-width: 0;
+    margin: 0 0 12px;
+    padding: 6px 12px 12px;
+    border: 1px solid #808080;
+    box-shadow: inset 1px 1px 0 #fff, 1px 1px 0 #fff;
+
+    input + input {
+      margin-left: 12px;
+    }
+  }
+}
+
+.caption {
+  flex-shrink: 0;
+  padding: 2px 4px;
+  background: linear-gradient(90deg, #0a246a, #a6caf0);
+  color: #fff;
+  font-weight: 700;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  gap: 16px;
+  min-height: 236px;
+  padding: 14px 20px;
+  overflow: auto;
+
+  > img {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+
+    @media (max-width: 480px) {
+      display: none;
+    }
+  }
+
+  > div {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+
+  > span {
+    flex: 0 0 38%;
+  }
+
+  > input,
+  > select {
+    flex: 1;
+  }
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+
+  input {
+    margin: 0;
+  }
+}
+
+.indented {
+  padding-left: 19px;
+}
+
+.sticker {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 12px;
+
+  img {
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+
+  @media (max-width: 480px) {
+    flex-direction: column;
+  }
+}
+
+.key {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+
+  input {
+    flex: 1;
+    padding-inline: 1px;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  input + input {
+    margin-left: 0;
+  }
+}
+
+.message {
+  width: 340px;
+
+  p {
+    padding: 16px 14px 6px;
+  }
+
+  footer {
+    justify-content: center;
+    border: 0;
+    box-shadow: none;
+  }
+}

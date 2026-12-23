@@ -1,0 +1,119 @@
+{
+    "dos": "MS-DOS",
+    "recovery": {
+        "title": "Recovery Console",
+        "banner": "Microsoft Windows XP(TM) Recovery Console.\n\nThe Recovery Console provides system repair and recovery functionality.\n\nType EXIT to quit the Recovery Console and restart the computer.\n",
+        "more": "More:  ENTER=Scroll (Line)   SPACE=Scroll (Page)   ESC=Stop",
+        "whichInstallation": "Which Windows installation would you like to log onto\n(To cancel, press ENTER)? ",
+        "badInstallation": "\nInvalid selection. Please select a valid installation number.",
+        "password": "Type the Administrator password: ",
+        "badPassword": "The password is not valid. Please retype the password.",
+        "tooManyAttempts": "You have typed an invalid password three times.",
+        "pressEnter": "To restart your computer, press ENTER.",
+        "error": {
+            "unknown": "The command is not recognized. Type HELP for a list of supported commands.",
+            "parameter": "The parameter is not valid. Try /? for help.",
+            "badDrive": "The specified drive is not valid, or there is no disk in the drive.",
+            "badPath": "The path or file specified is not valid.",
+            "denied": "Access is denied.",
+            "noMatch": "No matching files were found.",
+            "noDisk": "There is no floppy disk or CD in the drive.",
+            "notFound": "The system cannot find the file or directory specified.",
+            "fileNotFound": "The specified file cannot be found.",
+            "notDirectory": "The specified name is not a directory.",
+            "notEmpty": "The directory is not empty.",
+            "exists": "A directory or file named {{name}} already exists.",
+            "syntax": "The file name, directory name, or volume label syntax is incorrect.",
+            "noWildcards": "COPY does not support wildcards or directory copies.",
+            "noWildcardsDelete": "DELETE does not support wildcards.",
+            "setDisabled": "The SET command is currently disabled.",
+            "removableFormat": "You cannot format removable media.",
+            "noService": "The registry entry for the {{name}} service cannot be located.\nCheck that the name of the service is specified correctly.",
+            "startType": "The start type specified is not valid.\n\nValid start types are:\n\n                SERVICE_BOOT_START\n                SERVICE_SYSTEM_START\n                SERVICE_AUTO_START\n                SERVICE_DEMAND_START"
+        },
+        "volume": " The volume in drive {{drive}} is {{label}}",
+        "volumeNoName": " The volume in drive {{drive}} has no label",
+        "serial": " The volume Serial Number is 7c3a-1be2",
+        "directoryOf": " Directory of {{path}}",
+        "files": "       {{count}} file(s)   {{bytes}} bytes",
+        "free": "       {{bytes}} bytes free",
+        "overwrite": "Overwrite {{name}}? (Yes/No/All): ",
+        "copied": "        {{count}} file(s) copied.",
+        "expanded": "        {{count}} file(s) expanded.",
+        "megabytes": "MB",
+        "startup": {
+            "auto": "Auto",
+            "manual": "Manual",
+            "disabled": "Disabled"
+        },
+        "fixboot": {
+            "target": "\nThe target partition is C:.",
+            "sure": "Are you sure you want to write a new bootsector to the partition C: ? ",
+            "done": "\nFIXBOOT is writing a new boot sector.\nThe file system on the startup partition is {{fileSystem}}.\n\nThe new bootsector was successfully written.\n"
+        },
+        "fixmbr": {
+            "warning": "\n** CAUTION **\n\nThis computer appears to have a non-standard or invalid master boot record.\n\nFIXMBR may damage your partition tables if you proceed.\nThis could cause all the partitions on the current hard disk to become\ninaccessible.\n\nIf you are not having problems accessing your drive, do not continue.\n",
+            "sure": "Are you sure you want to write a new MBR? ",
+            "done": "\nWriting new master boot record on physical drive\n\\Device\\Harddisk0\\Partition0.\n\nThe new master boot record has been successfully written.\n",
+            "cancelled": "\nThe MBR write operation was cancelled.\n"
+        },
+        "chkdsk": {
+            "header": "The volume serial number is 7c3a-1be2",
+            "clean": "\nThe volume appears to be in good condition and was not checked (use /p if you\nwant to check the volume anyway).",
+            "checking": "CHKDSK is checking the volume...",
+            "percent": "{{percent}}% completed.",
+            "done": "CHKDSK is finished checking the volume.",
+            "report": "\n{{total}} kilobytes total disk space.\n{{free}} kilobytes are available.\n\n     4096 bytes in each allocation unit.\n{{units}} total allocation units on disk.\n{{freeUnits}} allocation units available on disk.\n"
+        },
+        "format": {
+            "warning": "CAUTION: All data on non-removable disk\ndrive {{drive}} will be lost!",
+            "sure": "Proceed with Format (Y/N)? ",
+            "working": "Formatting the volume..."
+        },
+        "bootcfg": {
+            "empty": "\nThere are currently no boot entries available to display.\n",
+            "count": "\nTotal entries in boot list: {{count}}\n",
+            "entry": "[{{index}}] {{name}}\nOS Load Options: {{flags}}\nOS Location: C:{{folder}}\n",
+            "found": "\nThe Windows installation scan was successful.\n\nTotal identified Windows installs: 1\n",
+            "add": "Add installation to boot list? (Yes/No/All): ",
+            "name": "Enter Load Identifier: ",
+            "options": "Enter OS Load Options: ",
+            "defaultSet": "\nThe selected boot entry is now the default entry.\n"
+        },
+        "service": {
+            "found": "The registry entry for the {{name}} service was found.",
+            "current": "The service currently has start_type {{type}}.\nPlease record this value.",
+            "changed": "\nThe new start_type for the service has been set to {{type}}.\n\nThe computer must be restarted for the changes to take effect.\nType EXIT if you want to restart the computer now.",
+            "already": "The service is already set to {{type}}."
+        },
+        "helpIntro": "For more information on a specific command, type command-name /? or HELP\ncommand-name.",
+        "help": {
+            "attrib": "Changes attributes on one file or directory.\n\nATTRIB -R|+R|-S|+S|-H|+H|-C|+C filename\n\n  +   Sets an attribute.       -   Clears an attribute.\n  R   Read-only.               S   System file.\n  H   Hidden file.             C   Compressed file.",
+            "batch": "Executes commands specified in a text file.\n\nBATCH inputfile [outputfile]",
+            "bootcfg": "Configures startup: the list NTLDR reads from BOOT.INI.\n\nBOOTCFG /LIST      Lists the boot entries.\nBOOTCFG /SCAN      Looks for Windows installations.\nBOOTCFG /REBUILD   Looks for installations and offers to add them.\nBOOTCFG /ADD       Adds an installation to the list.\nBOOTCFG /DEFAULT   Sets the default entry.",
+            "cd": "Displays the name of the current directory, or switches to a new one.\n\nCD [path]\nCD ..\n\nOnly the root of each disk, the Windows folder and removable media can be\nopened.",
+            "chkdsk": "Checks a disk and displays a status report.\n\nCHKDSK [drive:] [/P] [/R]\n\n  /P   Checks even if the drive is not flagged dirty.\n  /R   Locates bad sectors (implies /P).",
+            "cls": "Clears the screen.\n\nCLS",
+            "copy": "Copies a single file to another location.\n\nCOPY source [destination]\n\nThe destination cannot be removable media. Compressed files from the Windows CD\nare expanded as they are copied.\n\nExample: COPY D:\\I386\\NTLDR C:\\",
+            "del": "Deletes one file.\n\nDEL [drive:][path]filename",
+            "dir": "Displays a list of files and subdirectories in a directory.\n\nDIR [drive:][path][filename]\n\nSystem and hidden files are listed too.",
+            "disable": "Disables a system service or a device driver.\n\nDISABLE servicename\n\nWrite down the old start type shown, so you can set it back.",
+            "enable": "Enables a system service or a device driver.\n\nENABLE servicename [start_type]\n\n  SERVICE_BOOT_START     SERVICE_SYSTEM_START\n  SERVICE_AUTO_START     SERVICE_DEMAND_START",
+            "exit": "Quits the Recovery Console and restarts the computer.\n\nEXIT",
+            "expand": "Expands a compressed file.\n\nEXPAND source [destination] [/Y]\n\nExample: EXPAND D:\\I386\\HAL.DL_ C:\\WINDOWS\\SYSTEM32",
+            "fixboot": "Writes a new boot sector onto the system partition.\n\nFIXBOOT [drive:]",
+            "fixmbr": "Repairs the master boot record of the startup disk.\n\nFIXMBR [device-name]",
+            "format": "Formats a disk for use with Windows.\n\nFORMAT [drive:] [/Q] [/FS:file-system]\n\n  /Q    Performs a quick format.\n  /FS   FAT32 or NTFS.",
+            "help": "Displays the list of commands, or help on one of them.\n\nHELP [command]",
+            "listsvc": "Lists the services and drivers available on the computer.\n\nLISTSVC",
+            "logon": "Lists the detected Windows installations and asks for the local administrator\npassword.\n\nLOGON",
+            "map": "Displays the drive letters and their devices.\n\nMAP",
+            "md": "Creates a directory.\n\nMD [drive:]path",
+            "rd": "Removes an empty directory.\n\nRD [drive:]path",
+            "ren": "Renames a single file.\n\nREN [drive:][path]filename1 filename2",
+            "set": "Displays and sets the console's environment variables.\n\nSET [variable = parameter]",
+            "systemroot": "Goes to the Windows folder.\n\nSYSTEMROOT",
+            "type": "Displays a text file.\n\nTYPE filename\nMORE filename"
+        }
+    }
+}

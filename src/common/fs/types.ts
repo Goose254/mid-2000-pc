@@ -74,6 +74,10 @@ export interface FsFileNode extends FsAttributes {
 export interface FsFolderNode extends FsAttributes {
   /** Nom de volume, à la racine d'un disque. */
   label?: string;
+  /** À la racine de `C:` seulement ; absent, le disque est en NTFS. `none` : ni partition, ni formatage. */
+  fileSystem?: 'FAT32' | 'none';
+  /** Taille de la partition `C:`, en octets ; absente, tout le disque. */
+  capacity?: number;
   /** Onglet « Personnaliser » des propriétés. */
   look?: FolderLook;
   id: string;

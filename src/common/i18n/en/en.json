@@ -370,7 +370,8 @@
         "newBitmap": "New Bitmap Image",
         "newWave": "New Wave Sound",
         "newArchive": "New Compressed (zipped) Folder",
-        "deleteErrorTitle": "Error Deleting File or Folder"
+        "deleteErrorTitle": "Error Deleting File or Folder",
+        "deleteSystem": "The file \"{{name}}\" is a system file. If you remove it, your computer or one of your programs may no longer work correctly. Are you sure you want to delete it?"
     },
     "dialog": {
         "ok": "OK",
@@ -501,6 +502,10 @@
         "unplugged": {
             "title": "Local Area Connection",
             "text": "A network cable is unplugged."
+        },
+        "diskFull": {
+            "title": "Low Disk Space",
+            "text": "You are running out of disk space on Local Disk (C:). Your latest changes are not saved.\nTo free space, click here."
         }
     },
     "wizard": {

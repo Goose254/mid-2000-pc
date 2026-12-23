@@ -1,0 +1,119 @@
+{
+    "dos": "MS-DOS",
+    "recovery": {
+        "title": "Console de récupération",
+        "banner": "Console de récupération Microsoft Windows XP(TM).\n\nLa console de récupération fournit une réparation du système et des\nfonctionnalités de récupération.\n\nEntrez 'exit' pour quitter l'invite de commandes et redémarrer le système.\n",
+        "more": "Plus :  ENTREE=Défiler (ligne)   ESPACE=Défiler (page)   ECHAP=Arrêter",
+        "whichInstallation": "Sur quelle installation de Windows XP voulez-vous ouvrir une session\n(Appuyez sur ENTREE pour annuler) ? ",
+        "badInstallation": "\nSélection non valide. Sélectionnez un numéro d'installation valide.",
+        "password": "Entrez le mot de passe Administrateur : ",
+        "badPassword": "Le mot de passe n'est pas valide. Entrez le mot de passe à nouveau.",
+        "tooManyAttempts": "Vous avez entré un mot de passe non valide trois fois.",
+        "pressEnter": "Pour redémarrer votre ordinateur, appuyez sur ENTREE.",
+        "error": {
+            "unknown": "La commande n'est pas reconnue. Entrez HELP pour obtenir une liste des\ncommandes prises en charge",
+            "parameter": "Le paramètre n'est pas valide. Essayez /? pour obtenir de l'aide.",
+            "badDrive": "Le lecteur spécifié n'est pas valide ou aucun disque n'est présent dans le\nlecteur.",
+            "badPath": "Le chemin d'accès ou le fichier n'est pas valide.",
+            "denied": "Accès refusé.",
+            "noMatch": "Aucun fichier correspondant n'a été trouvé.",
+            "noDisk": "Il n'y a pas de disquette ou de CD-ROM dans le lecteur.",
+            "notFound": "Le système n'a pas pu trouver le fichier ou le répertoire spécifié.",
+            "fileNotFound": "Le fichier spécifié est introuvable.",
+            "notDirectory": "Le nom spécifié n'est pas un répertoire.",
+            "notEmpty": "Le répertoire n'est pas vide.",
+            "exists": "Un répertoire ou un fichier nommé {{name}} existe déjà.",
+            "syntax": "Syntaxe du nom de fichier, de répertoire ou de volume incorrecte.",
+            "noWildcards": "COPY ne prend pas en charge les caractères génériques ou les copies de\nrépertoires.",
+            "noWildcardsDelete": "DELETE ne prend pas en charge les caractères génériques.",
+            "setDisabled": "La commande SET est pour l'instant désactivée.",
+            "removableFormat": "Vous ne pouvez pas formater un média amovible.",
+            "noService": "L'entrée de Registre du service {{name}} n'a pas pu être trouvée.\nVérifiez que le nom du service est spécifié correctement.",
+            "startType": "Le type de démarrage spécifié n'est pas valide.\n\nLes types de démarrage valides sont :\n\n                SERVICE_BOOT_START\n                SERVICE_SYSTEM_START\n                SERVICE_AUTO_START\n                SERVICE_DEMAND_START"
+        },
+        "volume": " Le volume dans le lecteur {{drive}} est {{label}}",
+        "volumeNoName": " Le volume dans le lecteur {{drive}} n'a pas de nom",
+        "serial": " Le numéro de série du volume est 7c3a-1be2",
+        "directoryOf": " Répertoire de {{path}}",
+        "files": "       {{count}} Fichier(s)   {{bytes}} octets",
+        "free": "       {{bytes}} octets libres",
+        "overwrite": "Remplacer {{name}} (Oui/Non/Tous) : ",
+        "copied": "        {{count}} fichier(s) copié(s).",
+        "expanded": "        {{count}} fichier(s) décompressé(s).",
+        "megabytes": "Mo",
+        "startup": {
+            "auto": "Auto",
+            "manual": "Manuel",
+            "disabled": "Désactivé"
+        },
+        "fixboot": {
+            "target": "\nLa partition de destination est C:.",
+            "sure": "Voulez-vous vraiment écrire un nouveau secteur de démarrage sur la partition C: ? ",
+            "done": "\nFIXBOOT écrit un nouveau secteur de démarrage.\nLa partition utilise le système de fichiers {{fileSystem}}.\n\nLe nouveau secteur de démarrage a été correctement écrit.\n"
+        },
+        "fixmbr": {
+            "warning": "\n** AVERTISSEMENT **\n\nLe secteur de démarrage principal de votre ordinateur ne semble pas\nstandard ou endommagé.\n\nFIXMBR peut endommager vos tables de partition si vous continuez.\nCela peut empêcher l'accès à toutes les partitions du disque dur en cours.\n\nSi vous n'avez pas actuellement de problème d'accès au disque, arrêtez-vous là.\n",
+            "sure": "Voulez-vous vraiment écrire un nouveau secteur de démarrage (MBR) ? ",
+            "done": "\nÉcriture du secteur de démarrage principal sur le lecteur physique\n\\Device\\Harddisk0\\Partition0.\n\nLe nouvel enregistrement de démarrage principal a été écrit correctement.\n",
+            "cancelled": "\nL'opération d'écriture de l'enregistrement de démarrage principal a été annulée.\n"
+        },
+        "chkdsk": {
+            "header": "Le numéro de série du volume est 7c3a-1be2",
+            "clean": "\nLe volume semble en bon état et n'a pas été vérifié (utilisez /p si vous voulez\ntout de même vérifier le volume).",
+            "checking": "CHKDSK vérifie le volume...",
+            "percent": "{{percent}}% effectué.",
+            "done": "CHKDSK a terminé la vérification du volume.",
+            "report": "\n{{total}} kilo-octets d'espace disque.\n{{free}} kilo-octets sont disponibles.\n\n     4096 octets dans chaque unité d'allocation.\n{{units}} unités d'allocation sur le disque.\n{{freeUnits}} unités d'allocation disponibles sur le disque.\n"
+        },
+        "format": {
+            "warning": "AVERTISSEMENT : toutes les données sur le lecteur {{drive}}\nnon amovibles seront perdues !",
+            "sure": "Voulez-vous continuer le formatage (O/N) ?",
+            "working": "Le formatage du volume est en cours..."
+        },
+        "bootcfg": {
+            "empty": "\nAucune entrée de démarrage n'est actuellement disponible pour affichage.\n",
+            "count": "\nNombre d'entrées dans la liste de démarrage : {{count}}\n",
+            "entry": "[{{index}}] {{name}}\nOptions de chargement du système d'exploitation : {{flags}}\nEmplacement du système d'exploitation : C:{{folder}}\n",
+            "found": "\nL'analyse de l'installation de Windows s'est bien déroulée.\n\nNombre d'installations de Windows reconnues : 1\n",
+            "add": "Ajouter l'installation à la liste des options de démarrage ? (Oui/Non/Tout) : ",
+            "name": "Entrez l'identificateur de chargement : ",
+            "options": "Entrez les options de chargement du système d'exploitation : ",
+            "defaultSet": "\nL'entrée de démarrage sélectionnée est désormais l'entrée par défaut.\n"
+        },
+        "service": {
+            "found": "L'entrée de Registre du service {{name}} a été trouvée.",
+            "current": "Le type de démarrage du service est actuellement {{type}}.\nConservez cette valeur.",
+            "changed": "\nLe nouveau type de démarrage (start_type) du service a été défini à {{type}}.\n\nLe système doit redémarrer pour que les modifications prennent effet.\nEntrez 'exit' si vous voulez redémarrer le système maintenant.",
+            "already": "Le service est déjà défini à {{type}}."
+        },
+        "helpIntro": "Pour obtenir plus d'informations sur une commande spécifique,\nentrez NomCommande /? ou HELP NomCommande.",
+        "help": {
+            "attrib": "Modifie les attributs d'un fichier ou d'un répertoire.\n\nATTRIB -R|+R|-S|+S|-H|+H|-C|+C nom-fichier\n\n  +   Active un attribut.      -   Désactive un attribut.\n  R   Lecture seulement.       S   Fichier système.\n  H   Fichier caché.           C   Fichier compressé.",
+            "batch": "Exécute les commandes spécifiées dans un fichier texte.\n\nBATCH FichierEntrée [FichierSortie]",
+            "bootcfg": "Configure le démarrage : la liste que lit NTLDR dans BOOT.INI.\n\nBOOTCFG /LIST      Liste les entrées de démarrage.\nBOOTCFG /SCAN      Recherche les installations de Windows.\nBOOTCFG /REBUILD   Recherche les installations et propose de les ajouter.\nBOOTCFG /ADD       Ajoute une installation à la liste.\nBOOTCFG /DEFAULT   Définit l'entrée par défaut.",
+            "cd": "Affiche le nom du répertoire courant ou passe à un nouveau répertoire.\n\nCD [chemin]\nCD ..\n\nSeuls s'ouvrent la racine de chaque disque, le dossier de Windows et les\nmédias amovibles.",
+            "chkdsk": "Vérifie un disque et affiche un rapport d'état.\n\nCHKDSK [Lecteur:] [/P] [/R]\n\n  /P   Vérifie même si le lecteur n'est pas marqué impropre.\n  /R   Recherche les secteurs défectueux (/P implicite).",
+            "cls": "Efface l'écran.\n\nCLS",
+            "copy": "Copie un fichier unique vers un autre emplacement.\n\nCOPY source [destination]\n\nLa destination ne peut pas être un média amovible. Les fichiers compressés du\nCD-ROM de Windows sont automatiquement décompressés lors de la copie.\n\nExemple : COPY D:\\I386\\NTLDR C:\\",
+            "del": "Supprime un fichier.\n\nDEL [lecteur:][chemin]nomfichier",
+            "dir": "Affiche une liste de fichiers et de sous-répertoires dans un répertoire.\n\nDIR [lecteur:][chemin][nomfichier]\n\nLes fichiers système et les fichiers cachés sont affichés aussi.",
+            "disable": "Désactive un service système ou un pilote.\n\nDISABLE NomService\n\nNotez l'ancien type de démarrage affiché, pour pouvoir le rétablir.",
+            "enable": "Active un service système ou un pilote.\n\nENABLE NomService [TypeDémarrage]\n\n  SERVICE_BOOT_START     SERVICE_SYSTEM_START\n  SERVICE_AUTO_START     SERVICE_DEMAND_START",
+            "exit": "Quitte la console de récupération et redémarre l'ordinateur.\n\nEXIT",
+            "expand": "Décompresse un fichier compressé.\n\nEXPAND source [destination] [/Y]\n\nExemple : EXPAND D:\\I386\\HAL.DL_ C:\\WINDOWS\\SYSTEM32",
+            "fixboot": "Écrit un nouveau secteur de démarrage sur la partition système.\n\nFIXBOOT [lecteur:]",
+            "fixmbr": "Répare le secteur de démarrage principal du disque de démarrage.\n\nFIXMBR [NomPériph]",
+            "format": "Formate un disque pour une utilisation avec Windows.\n\nFORMAT [lecteur:] [/Q] [/FS:système-de-fichiers]\n\n  /Q    Effectue un formatage rapide.\n  /FS   FAT32 ou NTFS.",
+            "help": "Affiche la liste des commandes, ou l'aide de l'une d'elles.\n\nHELP [NomCommande]",
+            "listsvc": "Liste les services et pilotes disponibles sur l'ordinateur.\n\nLISTSVC",
+            "logon": "Affiche les installations de Windows détectées et demande le mot de passe de\nl'administrateur local.\n\nLOGON",
+            "map": "Affiche les lettres de lecteur et les périphériques correspondants.\n\nMAP",
+            "md": "Crée un répertoire.\n\nMD [lecteur:]chemin",
+            "rd": "Supprime un répertoire vide.\n\nRD [lecteur:]chemin",
+            "ren": "Renomme un seul fichier.\n\nREN [lecteur:][chemin]nomfichier1 nomfichier2",
+            "set": "Affiche et définit les variables d'environnement de la console.\n\nSET [variable = paramètre]",
+            "systemroot": "Va dans le dossier de Windows.\n\nSYSTEMROOT",
+            "type": "Affiche un fichier texte à l'écran.\n\nTYPE nomfichier\nMORE nomfichier"
+        }
+    }
+}

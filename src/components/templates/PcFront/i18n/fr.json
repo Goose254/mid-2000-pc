@@ -1,0 +1,17 @@
+{
+    "title": "Façade du PC",
+    "discDrive": "Lecteur de CD",
+    "floppyDrive": "Lecteur de disquettes",
+    "empty": "vide",
+    "eject": "Éjecter {{name}}",
+    "powerOn": "Marche",
+    "powerOff": "Arrêt",
+    "reset": "Reset",
+    "keys": "Touches du clavier",
+    "key": {
+        "delete": "Suppr",
+        "escape": "Échap",
+        "enter": "Entrée"
+    },
+    "hint": "Pendant les tests du BIOS : Suppr ouvre le Setup, F12 choisit le lecteur de démarrage, F8 les options de Windows."
+}

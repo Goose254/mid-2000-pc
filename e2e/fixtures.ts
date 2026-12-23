@@ -9,6 +9,8 @@ export class XpDesktop {
     const { page } = this;
     await page.clock.install();
     await page.goto('/');
+    // L'application se charge une fois le disque ouvert.
+    await expect(page.getByRole('img', { name: 'BIOS' })).toBeVisible();
     const account = page.locator('[class*=accountTile]').first();
     for (let second = 0; second < 60 && !(await account.isVisible()); second += 1) {
       await page.clock.runFor(1000);
@@ -122,3 +124,20 @@ export const test = base.extend<{ xp: XpDesktop }>({
 });
 
 export { expect };
+
+/** Le disque virtuel tel qu'enregistré, en texte. */
+export const readDisk = (page: Page): Promise<string> =>
+  page.evaluate(
+    () =>
+      new Promise<string>((resolve, reject) => {
+        const opening = indexedDB.open('mid-2000-pc', 1);
+        opening.onerror = () => reject(opening.error);
+        opening.onsuccess = () => {
+          const reading = opening.result.transaction('disk').objectStore('disk').get('disk');
+          reading.onsuccess = () => {
+            opening.result.close();
+            resolve(JSON.stringify(reading.result ?? null));
+          };
+        };
+      })
+  );

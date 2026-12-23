@@ -1,15 +1,17 @@
 /**
- * Persistance du système de fichiers dans le localStorage.
+ * Persistance du système de fichiers.
  *
- * Le projet n'a pas de helper de persistance dédié : on suit la même approche
- * que `usersStore.ts` (lecture / écriture encapsulées dans des try/catch
- * tolérants au mode privé et au quota dépassé). Les fonctions `serializeFs` /
- * `deserializeFs` sont pures et directement testables.
+ * Le disque vit dans IndexedDB (`diskStorage.ts`), que `openDisk` ouvre avant
+ * le démarrage de l'application. Sans elle, il se rabat sur le localStorage, où
+ * les premières versions du site le gardaient ; un disque trouvé là-bas est
+ * repris, puis effacé une fois recopié.
  */
 import { COMPOSITIONS } from '../sound/score';
+import { useDiskSpaceStore } from '../stores/diskSpaceStore';
+import { DiskStorage, openDiskStorage } from './diskStorage';
 import { createInitialRoot } from './initialTree';
 import { addSampleFavorites, addSampleMusic, addSamplePictures, removeFormerSamples, restoreSystemFiles } from './systemFiles';
-import { createMedia, DRIVE_OF } from './media';
+import { createMedia, DRIVE_OF, refreshSystemDisc } from './media';
 import { FsFolderNode, FsMedium, FsNode, PersistedFs, TrashItem } from './types';
 
 /** Un disque chargé a toujours sa boîte de disques. */
@@ -83,7 +85,7 @@ export const deserializeFs = (raw: string): PersistedFs | null => {
 };
 
 /** Version du contenu fourni ; à augmenter quand de nouveaux exemples s'ajoutent. */
-const CONTENT_VERSION = 5;
+const CONTENT_VERSION = 6;
 
 /** Pistes du CD audio, composées par le projet (`common/sound/score.ts`). */
 const DISC_TRACKS = Object.keys(COMPOSITIONS);
@@ -102,41 +104,73 @@ export const createInitialFs = (): LoadedFs => {
 /** Complète un disque enregistré par une version précédente du site. */
 export const upgradeFs = (fs: PersistedFs): LoadedFs => {
   const now = Date.now();
-  restoreSystemFiles(fs.root, now);
+  const isOutdated = (fs.version ?? 1) < CONTENT_VERSION;
+  if (isOutdated && fs.root.fileSystem !== 'none') restoreSystemFiles(fs.root, now);
   // Les images d'origine remplacent les dessins ; qui les avait supprimés ne les revoit pas.
   const hadSamples = (fs.version ?? 1) < 5 && removeFormerSamples(fs.root);
   if (hadSamples || (fs.version ?? 1) < 2) addSamplePictures(fs.root, now);
   if ((fs.version ?? 1) < 3) addSampleMusic(fs.root, now);
   if ((fs.version ?? 1) < 4) addSampleFavorites(fs.root, now);
-  return { ...fs, media: fs.media ?? createMedia(now, DISC_TRACKS), version: CONTENT_VERSION };
+  const media = fs.media ?? createMedia(now, DISC_TRACKS);
+  return { ...fs, media: isOutdated ? media.map((medium) => refreshSystemDisc(medium, now)) : media, version: CONTENT_VERSION };
 };
 
-/** Charge le FS depuis le localStorage, avec repli tolérant sur le seed. */
-export const loadFs = (): LoadedFs => {
-  if (typeof window === 'undefined') {
-    return createInitialFs();
-  }
+let storage: DiskStorage | null = null;
+
+const formerDisk = (): PersistedFs | null => {
   try {
     const raw = window.localStorage.getItem(FS_STORAGE_KEY);
-    if (!raw) {
-      return createInitialFs();
-    }
-    const parsed = deserializeFs(raw);
-    return parsed ? upgradeFs(parsed) : createInitialFs();
+    return raw === null ? null : deserializeFs(raw);
   } catch {
-    // Mode privé / accès localStorage refusé : on repart d'un FS neuf.
-    return createInitialFs();
+    // Mode privé / accès localStorage refusé.
+    return null;
   }
 };
 
-/** Sauvegarde le FS dans le localStorage (silencieux en cas d'échec). */
-export const saveFs = (state: PersistedFs): void => {
-  if (typeof window === 'undefined') {
+/** Un enregistrement vient de réussir ou d'échouer. */
+const report = (isSaved: boolean): void => {
+  if (useDiskSpaceStore.getState().isFull === isSaved) useDiskSpaceStore.setState({ isFull: !isSaved });
+};
+
+/** Ouvre le disque ; à attendre avant de charger l'application, qui le lit aussitôt. */
+export const openDisk = async (): Promise<void> => {
+  try {
+    storage = await openDiskStorage(report);
+  } catch {
+    // Pas d'IndexedDB ici : le localStorage, plus petit, prend le relais.
+    storage = null;
+  }
+};
+
+/** Charge le disque enregistré, ou en crée un neuf. */
+export const loadFs = (): LoadedFs => {
+  if (typeof window === 'undefined') return createInitialFs();
+  if (storage && isPersistedFs(storage.stored)) return upgradeFs(storage.stored);
+  const former = formerDisk();
+  const disk = former ? upgradeFs(former) : createInitialFs();
+  if (storage) {
+    storage.save(disk);
+    // L'ancienne copie ne part qu'une fois la nouvelle bien écrite.
+    void storage.flush().then((isSaved) => isSaved && window.localStorage.removeItem(FS_STORAGE_KEY));
+  }
+  return disk;
+};
+
+/** Enregistre le disque ; un échec se voit dans `diskSpaceStore`. */
+export const saveFs = (disk: PersistedFs): void => {
+  if (typeof window === 'undefined') return;
+  const state = { ...disk, version: CONTENT_VERSION };
+  if (storage) {
+    storage.save(state);
     return;
   }
   try {
     window.localStorage.setItem(FS_STORAGE_KEY, serializeFs(state));
+    report(true);
   } catch {
-    // Ignore silencieusement les erreurs de stockage (mode privé / quota).
+    report(false);
   }
 };
+
+/** Attend que le disque soit écrit, avant de recharger la page. */
+export const flushFs = async (): Promise<boolean> => (storage ? storage.flush() : !useDiskSpaceStore.getState().isFull);

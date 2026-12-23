@@ -370,7 +370,8 @@
         "newBitmap": "Nouveau Image bitmap",
         "newWave": "Nouveau Son Wave",
         "newArchive": "Nouveau Dossier compressé",
-        "deleteErrorTitle": "Erreur lors de la suppression du fichier ou du dossier"
+        "deleteErrorTitle": "Erreur lors de la suppression du fichier ou du dossier",
+        "deleteSystem": "Le fichier « {{name}} » est un fichier système. Si vous le supprimez, votre ordinateur ou un de vos programmes pourraient ne plus fonctionner correctement. Voulez-vous vraiment le supprimer ?"
     },
     "dialog": {
         "ok": "OK",
@@ -501,6 +502,10 @@
         "unplugged": {
             "title": "Connexion au réseau local",
             "text": "Un câble réseau est débranché."
+        },
+        "diskFull": {
+            "title": "Espace disque faible",
+            "text": "L'espace devient insuffisant sur Disque local (C:). Vos derniers changements ne sont pas enregistrés.\nPour libérer de l'espace, cliquez ici."
         }
     },
     "wizard": {

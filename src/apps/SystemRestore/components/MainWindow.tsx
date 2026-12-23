@@ -121,8 +121,7 @@ export const SystemRestoreMainWindow: React.FC<SingleWindowProps> = ({ windowId 
       const unsubscribe = useSystemStore.subscribe(({ sessionRequest }) => {
         if (sessionRequest !== null) return;
         unsubscribe();
-        applyPoint(target.pointId, { time: target.time, name: target.name }, before);
-        window.location.reload();
+        void applyPoint(target.pointId, { time: target.time, name: target.name }, before).then(() => window.location.reload());
       });
       useSystemStore.setState({ sessionRequest: 'restart' });
     }, WORK_MS + 300);

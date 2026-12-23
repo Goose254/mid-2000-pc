@@ -1,0 +1,109 @@
+{
+    "title": "Installation de Windows XP Professionnel",
+    "label": "Installation de Windows",
+    "steps": [
+        "Collecte d'informations",
+        "Mise à jour dynamique",
+        "Préparation de l'installation",
+        "Installation de Windows XP",
+        "Fin de l'installation"
+    ],
+    "remaining": "L'installation se terminera dans environ :",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "task": {
+        "devices": "Installation des périphériques",
+        "network": "Installation du réseau",
+        "copy": "Copie des fichiers",
+        "startMenu": "Installe les éléments du menu Démarrer",
+        "components": "Inscrit les composants",
+        "settings": "Enregistre les paramètres",
+        "cleanup": "Supprime les fichiers temporaires",
+        "check": "Vérification des fichiers de Windows"
+    },
+    "slides": [
+        {
+            "title": "Installez-vous confortablement",
+            "text": "L'ordinateur travaille tout seul pendant quelques instants. Il vous posera cinq ou six questions, puis il continuera sans vous.\n\nLaissez le CD dans le lecteur jusqu'à la fin."
+        },
+        {
+            "title": "Un menu Démarrer sur deux colonnes",
+            "text": "À gauche, les programmes que vous ouvrez le plus souvent. À droite, vos documents, vos images et votre musique.\n\nLa Barre des tâches regroupe les fenêtres d'un même programme quand la place vient à manquer."
+        },
+        {
+            "title": "Vos disques, vos disquettes, votre clé",
+            "text": "Windows reconnaît ce que vous insérez et vous demande quoi en faire. Il sait aussi graver un CD : copiez-y des fichiers comme dans un dossier."
+        },
+        {
+            "title": "À plusieurs sur le même ordinateur",
+            "text": "Chacun a son nom et son image sur l'écran d'accueil. Vous créerez vos comptes au premier démarrage."
+        },
+        {
+            "title": "Restez en contact",
+            "text": "Windows Messenger, Outlook Express et Internet Explorer sont installés avec Windows. Il ne manque que la sonnerie du modem."
+        },
+        {
+            "title": "Et si quelque chose se casse",
+            "text": "La Restauration du système revient à un jour où tout allait bien. Si Windows ne démarre plus du tout, ce CD contient la Console de récupération."
+        }
+    ],
+    "page": {
+        "region": {
+            "title": "Options régionales et linguistiques",
+            "subtitle": "Vous pouvez personnaliser Windows pour différentes régions et langues.",
+            "text": "Les options régionales et linguistiques vous permettent de modifier l'affichage des nombres, des dates, des monnaies et des heures.",
+            "language": "Langue et format :",
+            "languages": "La langue choisie est aussi celle de Windows. Vous pourrez la changer dans le Panneau de configuration."
+        },
+        "name": {
+            "title": "Personnalisez votre logiciel",
+            "subtitle": "Le programme d'installation utilise les informations que vous fournissez pour personnaliser votre logiciel Windows XP.",
+            "text": "Entrez votre nom complet et celui de votre société ou organisation.",
+            "name": "Nom :",
+            "organization": "Organisation :"
+        },
+        "key": {
+            "title": "Votre clé de produit",
+            "subtitle": "Votre clé de produit identifie de façon unique votre copie de Windows XP.",
+            "text": "La clé du produit comporte 25 caractères. Elle est située sur l'autocollant jaune au dos du boîtier du CD de Windows.",
+            "note": "N'importe quels caractères conviennent ici : n'entrez pas de vraie clé.",
+            "key": "Clé du produit :",
+            "part": "Groupe {{index}} de la clé"
+        },
+        "computer": {
+            "title": "Nom de l'ordinateur et mot de passe Administrateur",
+            "subtitle": "Vous devez fournir un nom et un mot de passe Administrateur pour votre ordinateur.",
+            "text": "Le programme d'installation a suggéré un nom pour votre ordinateur. Si votre ordinateur est connecté à un réseau, votre administrateur réseau peut vous dire quel nom utiliser.",
+            "name": "Nom de l'ordinateur :",
+            "account": "Le programme d'installation crée un compte d'utilisateur nommé Administrateur. Vous utilisez ce compte lorsque vous avez besoin d'un accès total à votre ordinateur : la Console de récupération vous demandera ce mot de passe.",
+            "password": "Mot de passe Administrateur :",
+            "confirm": "Confirmer le mot de passe :"
+        },
+        "date": {
+            "title": "Valeurs de la date et de l'heure",
+            "subtitle": "Entrez la date et l'heure de votre ordinateur sous Windows.",
+            "date": "Date et heure",
+            "time": "Heure",
+            "zone": "Fuseau horaire"
+        },
+        "network": {
+            "title": "Paramètres de gestion de réseau",
+            "subtitle": "Installez les logiciels réseau vous permettant de vous connecter à d'autres ordinateurs, réseaux ou à Internet.",
+            "text": "Choisissez si vous voulez utiliser des paramètres par défaut ou personnalisés :",
+            "typical": "Paramètres par défaut",
+            "typicalText": "Crée des connexions réseau en utilisant le Client pour les réseaux Microsoft, le Planificateur de paquets QoS, le Partage de fichiers et d'imprimantes et le protocole TCP/IP avec un adressage automatique.",
+            "workgroup": "Groupe de travail :",
+            "workgroupText": "Votre ordinateur fait partie du groupe de travail suivant :"
+        }
+    },
+    "error": {
+        "name": "Vous devez entrer un nom pour continuer.",
+        "key": "La clé du produit que vous avez entrée n'est pas valide. Entrez les 25 caractères de la clé.",
+        "computer": "Le nom de l'ordinateur n'est pas valide : 15 caractères au plus, sans espace ni signe de ponctuation.",
+        "password": "Les mots de passe que vous avez entrés ne correspondent pas. Entrez-les à nouveau.",
+        "date": "La date ou l'heure n'est pas valide."
+    },
+    "back": "< Précédent",
+    "next": "Suivant >",
+    "ok": "OK"
+}

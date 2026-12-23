@@ -11,6 +11,7 @@ import { FsError } from './errors';
 import { useFsStore } from './fsStore';
 import { isRemovable } from './media';
 import { childPath, getBaseName, getParentPath, normalizePath } from './paths';
+import { isSystemFile } from './systemFiles';
 import { useUndoStore } from './undoStore';
 
 const samePath = (a: string, b: string): boolean => normalizePath(a).toLowerCase() === normalizePath(b).toLowerCase();
@@ -121,7 +122,12 @@ export const requestDeletion = (
     }
   };
   if (!confirmDelete) run();
-  else ask({ ...deleteQuestion(paths.map(getBaseName), isPermanent), icon: 'warning', onConfirm: run });
+  else {
+    const question = deleteQuestion(paths.map(getBaseName), isPermanent);
+    const vital = paths.find(isSystemFile);
+    if (vital) question.text = i18n.t('common:files.deleteSystem', { name: getBaseName(vital) });
+    ask({ ...question, icon: 'warning', onConfirm: run });
+  }
 };
 
 /** Envoie des éléments à la Corbeille. */

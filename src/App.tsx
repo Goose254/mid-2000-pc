@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Desktop } from './components/templates/Desktop/Desktop';
 import DisplayProvider from './contexts/Display/DisplayProvider';
@@ -6,11 +7,23 @@ import Display from './components/wrapper/Display';
 import WindowsXPBootScreenCanvas from './components/templates/WindowsXPBootScreen/WindowsXPBootScreenCanvas';
 import BiosScreenCanvas from './components/templates/BiosScreen/BiosScreenCanvas';
 import BiosSetupCanvas from './components/templates/BiosSetup/BiosSetupCanvas';
+import { BootLoader, BootMenu, BootTarget } from './components/templates/BootLoader/BootLoader';
+import { FirstRun } from './components/templates/FirstRun/FirstRun';
+import { GraphicalSetup } from './components/templates/GraphicalSetup/GraphicalSetup';
+import { PcFront } from './components/templates/PcFront/PcFront';
+import { DosShell } from './components/templates/TextConsole/dosShell';
+import { RecoveryShell } from './components/templates/TextConsole/recoveryShell';
+import type { ConsoleProgram } from './components/templates/TextConsole/program';
+import { TextConsole } from './components/templates/TextConsole/TextConsole';
+import { TextSetup } from './components/templates/TextSetup/TextSetup';
 import { WindowsXPSplashScreen } from './components/templates/WindowsXPSplashScreen/WindowsXPSplashScreen';
 import { WindowsXPLogonScreen } from './components/templates/WindowsXPLogonScreen/WindowsXPLogonScreen';
 import { WindowsXPLogoffScreen } from './components/templates/WindowsXPLogoffScreen/WindowsXPLogoffScreen';
 import { WindowsXPShutdownScreen } from './components/templates/WindowsXPShutdownScreen/WindowsXPShutdownScreen';
 import { WindowsBSODCanvas } from './components/templates/WindowsBSOD/WindowsBSODCanvas';
+import { missingProcess } from './common/boot/bootTarget';
+import { finishSetup, isFirstRun, pendingSetup } from './common/boot/install';
+import { useFsStore } from './common/fs';
 import { useSystemStore } from './common/stores/systemStore';
 import { useDisplayStore } from './common/stores/displayStore';
 import { useUsersStore } from './common/stores/usersStore';
@@ -30,7 +43,13 @@ OverlayScrollbars.plugin(WindowsXpArrowsPlugin);
 export type BootStage =
   | 'bios'
   | 'bios-setup'
+  | 'boot'
+  | 'dos'
+  | 'setup'
+  | 'recovery'
   | 'windows-boot'
+  | 'graphical-setup'
+  | 'first-run'
   | 'logon'
   | 'windows-splash-screen'
   | 'desktop'
@@ -39,10 +58,24 @@ export type BootStage =
   | 'bsod'
   | 'poweroff';
 
+/** Écrans où Windows n'est pas là : on se sert du PC par sa façade. */
+const FRONT_STAGES: BootStage[] = ['bios', 'bios-setup', 'boot', 'dos', 'setup', 'recovery', 'graphical-setup', 'poweroff'];
+
 const userName = (userId: string): string => useUsersStore.getState().users.find(({ id }) => id === userId)?.name ?? '';
 
+/** Le programme d'une console vit autant qu'elle. */
+const ConsoleStage: React.FC<{ create: () => ConsoleProgram; label: string; onExit: () => void }> = ({ create, label, onExit }) => {
+  const [program] = useState(create);
+  return <TextConsole program={program} label={label} onExit={onExit} />;
+};
+
 function App() {
+  const { t } = useTranslation('TextConsole');
   const [bootStage, setBootStage] = useState<BootStage>('bios');
+  const [bootMenu, setBootMenu] = useState<BootMenu | null>(null);
+  const [bootFlags, setBootFlags] = useState<string[]>([]);
+  /** Un « Reset » pendant les tests du BIOS les recommence. */
+  const [resetCount, setResetCount] = useState(0);
 
   const sessionRequest = useSystemStore((state) => state.sessionRequest);
   const clearSessionRequest = useSystemStore((state) => state.clearSessionRequest);
@@ -102,19 +135,71 @@ function App() {
     setBootStage('windows-splash-screen');
   };
 
+  const restart = useCallback(() => {
+    setResetCount((count) => count + 1);
+    setBootStage('bios');
+  }, []);
+
+  /** Windows est chargé : son logo s'efface devant ce qui l'attend. */
+  const enterWindows = useCallback((flags: string[]) => {
+    const { root } = useFsStore.getState();
+    const missing = missingProcess(root);
+    if (missing) {
+      useSystemStore.getState().triggerBsod(missing);
+      return;
+    }
+    if (pendingSetup(root)) {
+      setBootStage('graphical-setup');
+      return;
+    }
+    onWindowsStarted(flags);
+    setBootStage(isFirstRun() ? 'first-run' : 'logon');
+  }, []);
+
+  const boot = useCallback((target: BootTarget) => {
+    if (target.kind === 'restart') restart();
+    else if (target.kind !== 'windows') setBootStage(target.kind);
+    // La liste des pilotes, ou `/NOGUIBOOT`, tient lieu de logo.
+    else if (target.flags.some((flag) => flag === '/SOS' || flag === '/NOGUIBOOT')) enterWindows(target.flags);
+    else {
+      setBootFlags(target.flags);
+      setBootStage('windows-boot');
+    }
+  }, [restart, enterWindows]);
+
+  const leaveBios = useCallback((stage: BootStage, menu: BootMenu | null = null) => {
+    setBootMenu(menu);
+    setBootStage(stage);
+  }, []);
+
   const renderStage = () => {
     switch (bootStage) {
       case 'bios':
-        return <Display width={800} height={600}><BiosScreenCanvas onComplete={setBootStage} /></Display>;
+        return <Display width={800} height={600}><BiosScreenCanvas key={resetCount} onComplete={leaveBios} /></Display>;
       case 'bios-setup':
         return <Display width={640} height={400}><BiosSetupCanvas onExit={() => setBootStage('bios')} /></Display>;
+      case 'boot':
+        return <BootLoader menu={bootMenu} onBoot={boot} />;
+      case 'dos':
+        return <ConsoleStage create={() => new DosShell()} label={t('dos')} onExit={restart} />;
+      case 'setup':
+        return <TextSetup onConsole={() => setBootStage('recovery')} onQuit={restart} />;
+      case 'recovery':
+        return <ConsoleStage key="recovery" create={() => new RecoveryShell()} label={t('recovery.title')} onExit={restart} />;
       case 'windows-boot':
-        // Après le boot Windows, on arrive sur l'écran de logon (et non plus
-        // directement sur le splash + bureau).
-        return <Display><WindowsXPBootScreenCanvas onComplete={() => {
-          onWindowsStarted();
-          setBootStage('logon');
-        }} /></Display>;
+        return <Display><WindowsXPBootScreenCanvas onComplete={() => enterWindows(bootFlags)} /></Display>;
+      case 'graphical-setup':
+        return (
+          <GraphicalSetup
+            mode={pendingSetup(useFsStore.getState().root) ?? 'fresh'}
+            onComplete={(mode) => {
+              finishSetup(mode);
+              restart();
+            }}
+          />
+        );
+      case 'first-run':
+        return <FirstRun onComplete={() => setBootStage('logon')} />;
       case 'logon':
         return (
           <WindowsXPLogonScreen
@@ -186,6 +271,9 @@ function App() {
     <div style={{ minHeight: '100vh' }}>
       <DisplayProvider>
         {renderStage()}
+        {FRONT_STAGES.includes(bootStage) && (
+          <PcFront isOn={bootStage !== 'poweroff'} onReset={restart} onPower={() => (bootStage === 'poweroff' ? restart() : setBootStage('poweroff'))} />
+        )}
       </DisplayProvider>
     </div>
   );

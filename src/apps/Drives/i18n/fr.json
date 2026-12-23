@@ -165,7 +165,7 @@
         "check": "Vérifier mon système automatiquement",
         "back": "Précédent",
         "exit": "Quitter",
-        "alreadyInstalled": "Windows XP Professionnel Service Pack 3 est déjà installé sur cet ordinateur.\n\nCe CD contient la même version : il n'y a rien à mettre à niveau.",
+        "alreadyInstalled": "Windows XP Professionnel Service Pack 3 est déjà installé sur cet ordinateur.\n\nPour le réparer ou le réinstaller, laissez le CD dans le lecteur, redémarrez l'ordinateur, appuyez sur F12 pendant les tests du BIOS, puis choisissez CD-ROM.",
         "compatible": "La vérification est terminée. Votre ordinateur est compatible avec Windows XP."
     }
 }

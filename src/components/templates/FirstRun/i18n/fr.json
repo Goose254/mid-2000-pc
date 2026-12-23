@@ -1,0 +1,39 @@
+{
+    "label": "Premier démarrage de Windows",
+    "back": "Précédent",
+    "next": "Suivant",
+    "skip": "Ignorer",
+    "finish": "Terminer",
+    "welcome": {
+        "title": "Bienvenue dans Microsoft Windows",
+        "text": "Merci d'avoir installé Windows XP !",
+        "more": "Prenons quelques instants pour préparer votre ordinateur. Deux questions, et il est à vous.",
+        "hint": "Pour continuer, cliquez sur Suivant."
+    },
+    "protect": {
+        "title": "Contribuez à protéger votre ordinateur",
+        "text": "Windows peut télécharger et installer les mises à jour importantes sans que vous ayez à y penser.",
+        "on": "Contribuer à protéger mon ordinateur en activant les mises à jour automatiques maintenant",
+        "off": "Pas maintenant",
+        "note": "Vous changerez d'avis quand vous voudrez dans le Centre de sécurité."
+    },
+    "users": {
+        "title": "Qui va utiliser cet ordinateur ?",
+        "text": "Entrez le nom de chaque personne qui va utiliser cet ordinateur. Windows crée un compte séparé pour chacune, avec son bureau et ses réglages.",
+        "user": "Votre nom :",
+        "second": "2e utilisateur :",
+        "third": "3e utilisateur :",
+        "fourth": "4e utilisateur :",
+        "fifth": "5e utilisateur :",
+        "note": "Ces noms apparaîtront sur l'écran d'accueil, par ordre alphabétique. Pour ajouter un mot de passe, ouvrez Comptes d'utilisateurs dans le Panneau de configuration.",
+        "empty": "Entrez au moins un nom.",
+        "invalid": "Un nom ne peut pas contenir ces caractères : \" / \\ [ ] : ; | = , + * ? < > @",
+        "exists": "Deux personnes ne peuvent pas porter le même nom."
+    },
+    "done": {
+        "title": "Merci !",
+        "text": "Félicitations, vous êtes prêt !",
+        "more": "Votre ordinateur est installé. Tout ce qu'il contenait de réglages est neuf ; à vous de le remplir.",
+        "hint": "Cliquez sur Terminer pour commencer."
+    }
+}

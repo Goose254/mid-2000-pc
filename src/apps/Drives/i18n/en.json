@@ -165,7 +165,7 @@
         "check": "Check my system automatically",
         "back": "Back",
         "exit": "Exit",
-        "alreadyInstalled": "Windows XP Professional Service Pack 3 is already installed on this computer.\n\nThis CD contains the same version: there is nothing to upgrade.",
+        "alreadyInstalled": "Windows XP Professional Service Pack 3 is already installed on this computer.\n\nTo repair or reinstall it, leave the CD in the drive, restart the computer, press F12 during the BIOS tests, then choose CD-ROM.",
         "compatible": "The check is complete. Your computer is compatible with Windows XP."
     }
 }

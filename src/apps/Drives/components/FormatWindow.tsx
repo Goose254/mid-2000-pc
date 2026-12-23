@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { driveAt, driveLabel } from '@/apps/Explorer/model';
+import { driveAt, driveLabel, systemFileSystem } from '@/apps/Explorer/model';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { DriveLetter, FsError, isValidLabel, mediumIn, useFsStore } from '@/common/fs';
 import { playDriveNoise } from '@/common/sound/driveNoise';
@@ -94,7 +94,7 @@ export const FormatWindow: React.FC<SingleWindowProps<DriveLaunchArgs>> = ({ win
         <At box={[12, 58, 243]}>{t('fileSystem')}</At>
         <At box={[12, 75, 243, 21]}>
           <Select aria-label={t('fileSystem')} disabled={isRunning}>
-            <option>{drive === 'C:' ? 'NTFS' : 'FAT'}</option>
+            <option>{drive === 'C:' ? systemFileSystem() : 'FAT'}</option>
           </Select>
         </At>
         <At box={[12, 105, 243]}>{t('unit')}</At>

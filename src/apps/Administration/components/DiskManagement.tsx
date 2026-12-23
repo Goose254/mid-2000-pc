@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './administration.module.scss';
 
-import { formatDiskSize, LocalDiskIcon, VIRTUAL_DRIVES } from '@/apps/Explorer/model';
+import { formatDiskSize, LocalDiskIcon, systemFileSystem, VIRTUAL_DRIVES } from '@/apps/Explorer/model';
 import { openPath } from '@/apps/openPath';
 import OpticalIcon from '@/assets/icons/device-optical.png';
 import DiskIcon from '@/assets/icons/device-disk.png';
@@ -30,7 +30,7 @@ export const DiskManagement: React.FC<SnapInProps> = ({ windowId, tree }) => {
               <td><img src={LocalDiskIcon} alt="" />(C:)</td>
               <td>{t('partition')}</td>
               <td>{t('basic')}</td>
-              <td>NTFS</td>
+              <td>{systemFileSystem()}</td>
               <td>{t('healthySystem')}</td>
               <td>{formatDiskSize(totalBytes)}</td>
               <td>{formatDiskSize(freeBytes)}</td>
@@ -47,7 +47,7 @@ export const DiskManagement: React.FC<SnapInProps> = ({ windowId, tree }) => {
           </div>
           <div>
             <i />
-            <p><b>(C:)</b><br />{formatDiskSize(totalBytes)} NTFS<br />{t('healthySystem')}</p>
+            <p><b>(C:)</b><br />{formatDiskSize(totalBytes)} {systemFileSystem()}<br />{t('healthySystem')}</p>
           </div>
         </div>
         {optical.map(({ id }, index) => (

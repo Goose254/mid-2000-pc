@@ -1,0 +1,104 @@
+import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import styles from './PcFront.module.scss';
+
+import { DriveLetter, DRIVE_OF, mediumIn, useFsStore } from '@/common/fs';
+import type { FsMedium } from '@/common/fs';
+
+/** Touches du démarrage, pour la souris et le doigt. */
+const KEYS: [key: string, label: string][] = [
+  ['Delete', 'delete'], ['F8', 'F8'], ['F12', 'F12'], ['F3', 'F3'], ['Escape', 'escape'], ['ArrowUp', '▲'], ['ArrowDown', '▼'], ['Enter', 'enter'],
+];
+const BAYS: DriveLetter[] = ['D:', 'A:'];
+
+const pressKey = (key: string) => window.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+
+/** Après un clic, le clavier revient à l'écran ; au clavier, le bouton garde le focus. */
+const releaseKeyboard = ({ detail }: React.MouseEvent) => {
+  if (detail > 0 && document.activeElement instanceof HTMLElement) document.activeElement.blur();
+};
+
+interface PcFrontProps {
+  isOn: boolean;
+  onReset: () => void;
+  /** Bouton de mise en marche : allume, ou coupe le courant. */
+  onPower: () => void;
+}
+
+/**
+ * La façade du boîtier, tant que Windows n'est pas là pour ouvrir ses propres
+ * fenêtres : on y change la disquette et le CD, et on y redémarre.
+ */
+export const PcFront: React.FC<PcFrontProps> = ({ isOn, onReset, onPower }) => {
+  const { t } = useTranslation('PcFront');
+  const { t: tDrives } = useTranslation('Drives', { keyPrefix: 'media' });
+  const media = useFsStore((state) => state.media);
+  const { insertMedium, ejectDrive } = useFsStore.getState();
+  const [isOpen, setIsOpen] = useState(false);
+  const [bay, setBay] = useState<DriveLetter | null>(null);
+
+  const nameOf = ({ id }: FsMedium) => tDrives(id.replace(/-\d+$/, ''));
+
+  const renderBay = (drive: DriveLetter) => {
+    const inserted = mediumIn(media, drive);
+    const isFloppy = drive === 'A:';
+    const isChoosing = bay === drive;
+    return (
+      <div key={drive} className={styles.bay}>
+        <button
+          type="button"
+          className={isFloppy ? styles.floppy : styles.disc}
+          aria-expanded={isChoosing}
+          aria-label={t(isFloppy ? 'floppyDrive' : 'discDrive')}
+          onClick={() => setBay(isChoosing ? null : drive)}
+        >
+          <span className={styles.slot} />
+          <em>{inserted ? nameOf(inserted) : t('empty')}</em>
+          <i data-lit={inserted ? '' : undefined} />
+        </button>
+        {isChoosing && (
+          <ul>
+            {media.filter(({ kind }) => DRIVE_OF[kind] === drive).map((medium) => (
+              <li key={medium.id}>
+                <button
+                  type="button"
+                  aria-pressed={medium.isInserted}
+                  onClick={() => {
+                    if (medium.isInserted) ejectDrive(drive);
+                    else insertMedium(medium.id);
+                    setBay(null);
+                  }}
+                >
+                  {medium.isInserted ? t('eject', { name: nameOf(medium) }) : nameOf(medium)}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    );
+  };
+
+  return (
+    <aside className={styles.front} data-pc-front="" aria-label={t('title')} onClick={releaseKeyboard}>
+      {isOpen && (
+        <div className={styles.case}>
+          {BAYS.map(renderBay)}
+          <div className={styles.buttons}>
+            <button type="button" className={styles.power} data-lit={isOn ? '' : undefined} onClick={onPower}>{t(isOn ? 'powerOff' : 'powerOn')}</button>
+            <button type="button" className={styles.reset} disabled={!isOn} onClick={onReset}>{t('reset')}</button>
+          </div>
+          <div className={styles.keys} role="group" aria-label={t('keys')}>
+            {KEYS.map(([key, label]) => (
+              <button key={key} type="button" disabled={!isOn} onClick={() => pressKey(key)}>
+                {/^[a-z]/.test(label) ? t(`key.${label}`) : label}
+              </button>
+            ))}
+          </div>
+          <p>{t('hint')}</p>
+        </div>
+      )}
+      <button type="button" className={styles.toggle} aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>{t('title')}</button>
+    </aside>
+  );
+};

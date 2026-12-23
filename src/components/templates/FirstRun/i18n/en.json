@@ -1,0 +1,39 @@
+{
+    "label": "Windows first run",
+    "back": "Back",
+    "next": "Next",
+    "skip": "Skip",
+    "finish": "Finish",
+    "welcome": {
+        "title": "Welcome to Microsoft Windows",
+        "text": "Thank you for installing Windows XP!",
+        "more": "Let's spend a few moments setting up your computer. Two questions, and it's yours.",
+        "hint": "To continue, click Next."
+    },
+    "protect": {
+        "title": "Help protect your PC",
+        "text": "Windows can download and install important updates without you having to think about it.",
+        "on": "Help protect my PC by turning on Automatic Updates now",
+        "off": "Not right now",
+        "note": "You can change your mind any time in the Security Center."
+    },
+    "users": {
+        "title": "Who will use this computer?",
+        "text": "Type the name of each person who will use this computer. Windows creates a separate account for each one, with their own desktop and settings.",
+        "user": "Your name:",
+        "second": "2nd user:",
+        "third": "3rd user:",
+        "fourth": "4th user:",
+        "fifth": "5th user:",
+        "note": "These names will appear on the Welcome screen in alphabetical order. To add a password, open User Accounts in Control Panel.",
+        "empty": "Type at least one name.",
+        "invalid": "A name cannot contain these characters: \" / \\ [ ] : ; | = , + * ? < > @",
+        "exists": "Two people cannot have the same name."
+    },
+    "done": {
+        "title": "Thank you!",
+        "text": "Congratulations, you're ready to go!",
+        "more": "Your computer is set up. All of its settings are new; it is up to you to fill it.",
+        "hint": "Click Finish to begin."
+    }
+}

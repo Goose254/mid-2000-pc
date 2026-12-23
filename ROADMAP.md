@@ -48,6 +48,15 @@ ferait Windows.
 - [x] **Panneaux** : Souris, Clavier, Alimentation, Accessibilité, Sécurité,
   Pare-feu, Réseau, Imprimantes, Polices, Voix ; tous les onglets d'Options Internet.
 
+### Démarrage, pannes et réinstallation
+
+- [x] Ordre de démarrage du BIOS suivi, menus `F12` et `F8`, façade du PC.
+- [x] Fichiers système qui comptent : messages de `NTLDR`, `hal.dll`, `boot.ini`
+  et du Registre, écran bleu quand un processus manque.
+- [x] Disquette MS-DOS, Console de récupération, installation depuis le CD
+  (partition, formatage, copie, installation graphique, premier démarrage).
+- [x] Disque virtuel dans IndexedDB et bulle « Espace disque insuffisant ».
+
 ### Bureau et Explorateur
 
 - [x] Rechercher : volet de recherche dans l'Explorateur, F3, menu Démarrer.
@@ -103,7 +112,7 @@ du PC simulé.
   modèles de couleurs bleu, olive et argent, papiers peints, écrans de veille.
 
 **Disque virtuel** (`src/common/fs/`) : fichiers texte et images, Corbeille,
-attributs, annulation, conservé dans le `localStorage` et complété quand une
+attributs, annulation, conservé dans une base IndexedDB et complété quand une
 nouvelle version ajoute des fichiers.
 
 **Apparence** : états de survol, d'appui, de focus et désactivés de XP sur les

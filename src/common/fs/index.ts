@@ -38,9 +38,12 @@ export {
 } from './paths';
 export type { DriveLetter } from './paths';
 export { DRIVE_OF, isRecordable, isRemovable, isValidLabel, mediumIn, occupiedBytes, pendingFiles, volumeRoot } from './media';
-export { resolveNode } from './tree';
+export { cloneNode, createFileNode, createFolderNode, findChild, resolveNode } from './tree';
+export { compressedName } from './media';
+export { BOOT_INI, restoreSystemFiles, SYSTEM32 } from './systemFiles';
+export { createInitialFs } from './persistence';
 export { AUDIO_EXTENSIONS, extensionOf, fileKind, IMAGE_EXTENSIONS, TEXT_EXTENSIONS } from './fileTypes';
 export type { FileKind } from './fileTypes';
-export { FS_STORAGE_KEY } from './persistence';
+export { flushFs, FS_STORAGE_KEY, openDisk } from './persistence';
 export { useFsStore } from './fsStore';
 export type { FsState } from './fsStore';
