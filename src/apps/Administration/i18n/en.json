@@ -233,7 +233,8 @@
         "security": "The Windows Security Center Service has started.",
         "updates": "Installation Successful: Windows successfully installed {{count}} update(s).",
         "lanDown": "The system detected that network adapter NVIDIA nForce Networking Controller was disconnected from the network.",
-        "lanUp": "The system detected that network adapter NVIDIA nForce Networking Controller was connected to the network."
+        "lanUp": "The system detected that network adapter NVIDIA nForce Networking Controller was connected to the network.",
+        "usbKey": "The device \"USB Mass Storage Device\" was installed."
     },
     "disks": {
         "open": "Open",

@@ -1,13 +1,17 @@
 /** Entrées communes à la barre de menus, à la barre d'outils et au menu contextuel. */
 import React from 'react';
+import { askMedium, ejectMedium, openBurnWizard, openFormat } from '@/apps/Drives/actions';
+import { autoPlay } from '@/apps/Drives/autoPlay';
+import { isRecordable, pendingFiles } from '@/common/fs';
 import { useTranslation } from 'react-i18next';
 
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
 import { NewFileMenu } from '@/components/organisms/FileMenu/NewFileMenu';
+import { SendToMenu as SendToFileMenu } from '@/components/organisms/FileMenu/SendToMenu';
 import { columnLabelKey, columnsFor } from '../items';
-import { VIEW_MODES } from '../model';
+import { letterOf, VIEW_MODES, VirtualDrive } from '../model';
 import { useExplorer } from '../useExplorer';
 
 export const ViewModeItems: React.FC = () => {
@@ -51,23 +55,37 @@ export const ArrangeMenu: React.FC = () => {
   );
 };
 
+/** Ce que l'on fait à un lecteur : le lancer, le graver, l'éjecter, le formater ou y mettre un disque. */
+export const DriveItems: React.FC<{ drive: VirtualDrive }> = ({ drive }) => {
+  const { t } = useTranslation('Explorer');
+  const { medium } = drive;
+  const letter = letterOf(drive);
+  const isDisc = drive.id === 'D';
+  return (
+    <>
+      {medium && drive.id !== 'A' && <MenuItem label={t('menu.file.autoPlay')} onClick={() => autoPlay(medium)} />}
+      <MenuSeparator />
+      {medium && isRecordable(medium) && (
+        <>
+          <MenuItem label={t('menu.file.burn')} disabled={pendingFiles(medium).length === 0} onClick={() => openBurnWizard()} />
+          {medium.kind === 'cdrw' && <MenuItem label={t('menu.file.eraseDisc')} disabled={medium.root?.children.length === 0} onClick={() => openBurnWizard({ erase: true })} />}
+          <MenuSeparator />
+        </>
+      )}
+      {!isDisc && <MenuItem label={t('menu.file.format')} onClick={() => openFormat(letter)} />}
+      {drive.id !== 'C' && <MenuItem label={t('menu.file.eject')} disabled={!medium} onClick={() => ejectMedium(letter)} />}
+      {drive.id !== 'C' && drive.id !== 'E' && <MenuItem label={t('menu.file.insert')} onClick={() => askMedium(letter)} />}
+      <MenuSeparator />
+    </>
+  );
+};
+
 export const NewMenu: React.FC = () => {
   const { create, currentFolderPath } = useExplorer();
-  return <NewFileMenu disabled={currentFolderPath === null} onCreate={create} />;
+  return <NewFileMenu dir={currentFolderPath} onCreate={create} />;
 };
 
 export const SendToMenu: React.FC = () => {
-  const { t } = useTranslation('Explorer');
-  const { t: tCommon } = useTranslation();
-  const { sendTo } = useExplorer();
-  return (
-    <MenuItem label={t('menu.file.sendTo')}>
-      <FloatingMenu>
-        <MenuItem label={t('menu.file.sendToDesktop')} onClick={() => sendTo('desktop')} />
-        <MenuItem label={t('menu.file.sendToMail')} disabled />
-        <MenuItem label={t('menu.file.sendToZip')} disabled />
-        <MenuItem label={tCommon('places.myDocuments')} onClick={() => sendTo('myDocuments')} />
-      </FloatingMenu>
-    </MenuItem>
-  );
+  const { copyablePaths, showTransferError } = useExplorer();
+  return <SendToFileMenu paths={copyablePaths} onDone={showTransferError} />;
 };

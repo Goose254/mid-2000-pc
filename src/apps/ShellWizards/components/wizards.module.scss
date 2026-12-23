@@ -1,0 +1,39 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: stretch;
+}
+
+.row {
+  display: flex;
+  gap: 6px;
+
+  > :first-child {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.browse {
+  align-self: flex-end;
+}
+
+.bottom {
+  margin-top: auto !important;
+}
+
+.path {
+  overflow-wrap: anywhere;
+}
+
+.list {
+  display: flex;
+  flex: 1;
+  min-height: 110px;
+
+  > * {
+    flex: 1;
+    min-width: 0;
+  }
+}

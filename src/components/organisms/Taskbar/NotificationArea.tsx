@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useAppsStore } from '@/common/stores/appsStore';
@@ -15,6 +15,10 @@ import ShieldIcon from '@/assets/icons/shield-red.svg';
 import PowerIcon from '@/assets/icons/power.svg';
 import PrinterIcon from '@/assets/icons/printer.svg';
 import KeyboardIcon from '@/assets/icons/keyboard.svg';
+import SafeRemovalIcon from '@/assets/icons/safe-removal.svg';
+import { removeSafely } from '@/apps/Drives/actions';
+import { mediumIn, useFsStore } from '@/common/fs';
+import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
 import { TrayIcon } from './TrayIcon';
 
 /** Icônes du système dans la zone de notification : sécurité, touches rémanentes, alimentation, réseau. */
@@ -26,6 +30,9 @@ export const NotificationArea: React.FC = () => {
   const hasStickyKeys = useInputStore((state) => state.settings.stickyKeys);
   const jobs = usePrintJobs((state) => state.jobs);
   const status = useLanStatus();
+  const { t: tDrives } = useTranslation('Drives');
+  const hasUsbKey = useFsStore((state) => mediumIn(state.media, 'E:') !== null);
+  const [removalMenu, setRemovalMenu] = useState<{ x: number; y: number } | null>(null);
   const { launchApp } = useAppsStore.getState();
   const open = (appId: string) => () => void launchApp(appId);
   const openQueues = () => new Set(jobs.map(({ printerId }) => printerId)).forEach((printerId) => void launchApp('prnqueue.exe', { printerId }));
@@ -56,6 +63,21 @@ export const NotificationArea: React.FC = () => {
           onOpen={open('wscui.cpl')}
           menu={<MenuItem label={t('openSecurity')} primary onClick={open('wscui.cpl')} />}
         />
+      )}
+      {hasUsbKey && (
+        <TrayIcon
+          id="safeRemoval"
+          icon={SafeRemovalIcon}
+          title={tDrives('usb.tray')}
+          onOpen={open('hotplug.dll')}
+          onClick={(position) => setRemovalMenu(position)}
+          menu={<MenuItem label={tDrives('usb.tray')} primary onClick={open('hotplug.dll')} />}
+        />
+      )}
+      {hasUsbKey && removalMenu && (
+        <ContextMenu {...removalMenu} onClose={() => setRemovalMenu(null)}>
+          <MenuItem label={tDrives('usb.trayRemove', { name: tDrives('usb.name') })} onClick={removeSafely} />
+        </ContextMenu>
       )}
       {hasStickyKeys && <TrayIcon id="stickyKeys" icon={KeyboardIcon} title={t('stickyKeys')} onOpen={open('access.cpl')} />}
       {showsPower && (

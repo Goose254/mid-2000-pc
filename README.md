@@ -22,8 +22,11 @@ complet avec ses fenêtres, sa barre des tâches et son menu Démarrer.
   masque, menu Démarrer avec les documents récents, thèmes bleu, olive et
   argent, papiers peints et écrans de veille.
 - **Explorateur** : cinq vues, arborescence, volet des tâches, glisser-déposer,
-  annulation, Corbeille, propriétés, options des dossiers et Assistant
-  Recherche, le tout sur un disque virtuel conservé dans le navigateur.
+  annulation, Corbeille, propriétés, options des dossiers, « Personnaliser ce
+  dossier », dossiers compressés et Assistant Recherche, le tout sur un disque
+  virtuel conservé dans le navigateur.
+- **Disquette, CD et clé USB** : des disques à insérer et à éjecter, formatage,
+  exécution automatique, gravure de CD, retrait en toute sécurité.
 - **Accessoires** : Bloc-notes, WordPad (documents RTF), Paint, Calculatrice
   standard et scientifique, Aperçu des images, Lecteur Windows Media et ses
   visualisations, Windows Movie Maker, Magnétophone, Table des caractères,
@@ -117,7 +120,8 @@ n'est ouverte qu'une fois le code et ses styles arrivés ; en attendant, le
 bureau affiche le curseur « flèche + sablier » de Windows XP.
 
 **Système de fichiers virtuel.** `src/common/fs/` modélise le lecteur `C:`
-comme un arbre de dossiers et de fichiers, avec une Corbeille. Le store
+comme un arbre de dossiers et de fichiers, avec une Corbeille, et les lecteurs
+`A:`, `D:` et `E:` comme des disques que l'on insère (`media.ts`). Le store
 `useFsStore` expose une API proche d'un vrai système de fichiers (`stat`,
 `readDir`, `readFile`, `writeFile`, `mkdir`, `rename`, `move`, `copy`,
 `remove`...). Chaque modification est appliquée sur une copie puis enregistrée

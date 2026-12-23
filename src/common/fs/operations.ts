@@ -9,6 +9,7 @@ import { useFileClipboardStore } from '../stores/fileClipboardStore';
 import { useRecycleBinStore } from '../stores/recycleBinStore';
 import { FsError } from './errors';
 import { useFsStore } from './fsStore';
+import { isRemovable } from './media';
 import { childPath, getBaseName, getParentPath, normalizePath } from './paths';
 import { useUndoStore } from './undoStore';
 
@@ -22,7 +23,7 @@ const firstFreeName = (dir: string, candidate: (attempt: number) => string): str
   return candidate(attempt);
 };
 
-export type NewEntryKind = 'folder' | 'text' | 'richText' | 'document' | 'bitmap';
+export type NewEntryKind = 'folder' | 'text' | 'richText' | 'document' | 'bitmap' | 'wave' | 'archive';
 
 /** Nom et extension de ce que crée le menu « Nouveau ». */
 const NEW_ENTRIES: Record<NewEntryKind, { key: string; extension: string }> = {
@@ -31,6 +32,8 @@ const NEW_ENTRIES: Record<NewEntryKind, { key: string; extension: string }> = {
   richText: { key: 'newRichText', extension: '.rtf' },
   document: { key: 'newDocument', extension: '.doc' },
   bitmap: { key: 'newBitmap', extension: '.bmp' },
+  wave: { key: 'newWave', extension: '.wav' },
+  archive: { key: 'newArchive', extension: '.zip' },
 };
 
 /** Crée un élément au nom libre (« Nouveau dossier (2) ») et retourne son chemin. */
@@ -41,7 +44,7 @@ export const createEntry = (dir: string, kind: NewEntryKind): string => {
   const path = childPath(dir, name);
 
   const fs = useFsStore.getState();
-  if (kind === 'folder') fs.mkdir(path);
+  if (kind === 'folder' || kind === 'archive') fs.mkdir(path);
   else fs.writeFile(path, '');
   useUndoStore.getState().push('create', () => fs.deletePermanently(path));
   return path;
@@ -55,7 +58,7 @@ export const createShortcuts = (targets: string[], dir: string): string | null =
   const fs = useFsStore.getState();
   try {
     const created = targets.map((target) => {
-      const base = i18n.t('common:files.shortcutTo', { name: getBaseName(target).replace(/\.lnk$/i, '') });
+      const base = i18n.t('common:files.shortcutTo', { name: getBaseName(target).replace(/\.lnk$/i, '') || `(${target[0]})` });
       const name = firstFreeName(dir, (n) => (n === 1 ? `${base}.lnk` : `${base} (${n}).lnk`));
       const path = childPath(dir, name);
       fs.writeFile(path, /\.lnk$/i.test(target) ? fs.readFile(target) : normalizePath(target));
@@ -70,7 +73,7 @@ export const createShortcuts = (targets: string[], dir: string): string | null =
 
 /** Message lisible pour une erreur du système de fichiers. */
 export const fsErrorMessage = (error: unknown): string => {
-  const known = ['EEXIST', 'EINVAL', 'EPERM', 'ENOENT', 'EREADONLY'];
+  const known = ['EEXIST', 'EINVAL', 'EPERM', 'ENOENT', 'EREADONLY', 'ENOTREADY', 'EUNFORMATTED', 'EREADONLYDISK', 'ENOSPC'];
   const code = error instanceof FsError && known.includes(error.code) ? error.code : 'unknown';
   return i18n.t(`common:files.error.${code}`);
 };
@@ -85,12 +88,13 @@ export const deleteQuestion = (names: string[], permanently = false): { title: s
   };
 };
 
-/** Une question Oui / Non à poser à l'utilisateur. */
+/** Une question Oui / Non à poser à l'utilisateur, ou une erreur à lui montrer. */
 export interface FileQuestion {
   title: string;
   text: string;
-  icon: 'warning';
-  onConfirm: () => void;
+  icon: 'warning' | 'error';
+  /** Absent d'un simple message. */
+  onConfirm?: () => void;
 }
 
 /**
@@ -105,11 +109,16 @@ export const requestDeletion = (
 ): void => {
   if (paths.length === 0) return;
   const { confirmDelete, bypassRecycleBin } = useRecycleBinStore.getState().options;
-  const isPermanent = permanently || bypassRecycleBin;
+  // Disquette, CD et clé USB n'ont pas de Corbeille.
+  const isPermanent = permanently || bypassRecycleBin || paths.some(isRemovable);
   const run = () => {
-    if (isPermanent) paths.forEach(useFsStore.getState().deletePermanently);
-    else trashFiles(paths);
-    onDone();
+    try {
+      if (isPermanent) paths.forEach(useFsStore.getState().deletePermanently);
+      else trashFiles(paths);
+      onDone();
+    } catch (error) {
+      ask({ title: i18n.t('common:files.deleteErrorTitle'), text: fsErrorMessage(error), icon: 'error' });
+    }
   };
   if (!confirmDelete) run();
   else ask({ ...deleteQuestion(paths.map(getBaseName), isPermanent), icon: 'warning', onConfirm: run });
@@ -127,10 +136,11 @@ export const trashFiles = (paths: string[]): void => {
 
 /**
  * Copie ou déplace des éléments dans un dossier. Une copie sur place devient
- * « Copie de... » ; un déplacement sur place ne change rien. Retourne un message
- * d'erreur, ou `null` si tout est passé.
+ * « Copie de... » ; un déplacement sur place ne change rien. Les éléments de
+ * `replacing` prennent la place de leur homonyme ; deux dossiers se mélangent.
+ * Retourne un message d'erreur, ou `null` si tout est passé.
  */
-export const transferFiles = (paths: string[], dir: string, op: 'copy' | 'move'): string | null => {
+export const transferFiles = (paths: string[], dir: string, op: 'copy' | 'move', replacing: string[] = []): string | null => {
   const fs = useFsStore.getState();
   const errors: string[] = [];
   const undos: (() => void)[] = [];
@@ -139,6 +149,20 @@ export const transferFiles = (paths: string[], dir: string, op: 'copy' | 'move')
     const name = getBaseName(source);
     const parent = getParentPath(source);
     try {
+      const isReplacing = replacing.includes(source) && !(parent !== null && samePath(parent, dir));
+      if (isReplacing && fs.node(source)?.type === 'folder' && fs.node(childPath(dir, name))?.type === 'folder') {
+        const children = fs.readDir(source).map(({ path }) => path);
+        const failure = transferFiles(children, childPath(dir, name), op, children);
+        if (failure) errors.push(failure);
+        else if (op === 'move') fs.deletePermanently(source);
+        continue;
+      }
+      if (isReplacing) {
+        // Le fichier remplacé est perdu : Windows ne sait pas l'annuler.
+        if (op === 'move') fs.move(source, dir, true);
+        else fs.copy(source, dir, name, true);
+        continue;
+      }
       if (op === 'move') {
         if (parent === null || samePath(parent, dir)) continue;
         fs.move(source, dir);
@@ -160,6 +184,35 @@ export const transferFiles = (paths: string[], dir: string, op: 'copy' | 'move')
 
   if (undos.length > 0) useUndoStore.getState().push(op, () => undos.reverse().forEach((undo) => undo()));
   return errors.length > 0 ? errors.join('\n') : null;
+};
+
+/** Éléments dont le nom est déjà pris dans `dir` par un élément de même nature. */
+export const conflictsIn = (paths: string[], dir: string): string[] => {
+  const fs = useFsStore.getState();
+  return paths.filter((source) => {
+    const parent = getParentPath(source);
+    if (parent === null || samePath(parent, dir)) return false;
+    const existing = fs.node(childPath(dir, getBaseName(source)));
+    return existing !== null && existing.type === fs.node(source)?.type;
+  });
+};
+
+/** Range des copies de ces éléments dans un nouveau dossier compressé, à côté du premier ; retourne son chemin. Lève une `FsError`. */
+export const compressFiles = (paths: string[]): string => {
+  const fs = useFsStore.getState();
+  const dir = getParentPath(paths[0]) ?? paths[0];
+  const base = getBaseName(paths[0]);
+  const stem = fs.stat(paths[0])?.type === 'file' ? base.replace(/\.[^.]+$/, '') || base : base.replace(/\.zip$/i, '');
+  const archive = childPath(dir, firstFreeName(dir, (n) => (n === 1 ? `${stem}.zip` : `${stem} (${n}).zip`)));
+  fs.mkdir(archive);
+  try {
+    paths.forEach((path) => fs.copy(path, archive));
+  } catch (error) {
+    fs.deletePermanently(archive);
+    throw error;
+  }
+  useUndoStore.getState().push('create', () => fs.deletePermanently(archive));
+  return archive;
 };
 
 /** Colle le presse-papiers dans un dossier ; même retour que `transferFiles`. */

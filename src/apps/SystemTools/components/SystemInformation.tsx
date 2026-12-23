@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './tools.module.scss';
 
-import { formatDiskSize, VIRTUAL_DRIVES } from '@/apps/Explorer/model';
+import { formatDiskSize, drives, fileSystemOf } from '@/apps/Explorer/model';
 import { getAppById, getAppName } from '@/apps/registry';
 import { TOTAL_PHYSICAL_MEMORY_KB } from '@/apps/TaskManager/utils/processMetrics';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
@@ -83,10 +83,13 @@ export const SystemInformationMainWindow: React.FC<SingleWindowProps> = ({ windo
     ],
     disks: [
       ITEM,
-      ...VIRTUAL_DRIVES.flatMap(({ id, totalBytes, freeBytes }) => [
+      ...drives().flatMap((drive) => {
+        const { id, totalBytes, freeBytes } = drive;
+        return [
         [t('drive'), `${id}:`],
-        ...(totalBytes ? [[t('fileSystem'), 'NTFS'], [t('size'), formatDiskSize(totalBytes)], [t('free'), formatDiskSize(freeBytes ?? 0)]] : [[t('state'), t('notReady')]]),
-      ]),
+        ...(totalBytes ? [[t('fileSystem'), fileSystemOf(drive)], [t('size'), formatDiskSize(totalBytes)], [t('free'), formatDiskSize(freeBytes ?? 0)]] : [[t('state'), t('notReady')]]),
+        ];
+      }),
     ],
     printing: [[t('name'), t('driver'), t('port'), t('default')], ...printers.map(({ id, name, model, port }) => [name, model, port, t(id === defaultId ? 'yes' : 'no')])],
     software: [ITEM],

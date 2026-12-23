@@ -1,18 +1,17 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ROOT_PATH } from '@/common/fs';
 import { AddressBar as AddressField } from '@/components/molecules/AddressBar/AddressBar';
 
-import { COMPUTER, CONTROL_PANEL, folderLocation, locationIcon, locationTitle, SPECIAL_PATHS, TRASH } from '../model';
+import { COMPUTER, CONTROL_PANEL, drives, folderLocation, locationIcon, locationTitle, SPECIAL_PATHS, TRASH } from '../model';
 import { useExplorer } from '../useExplorer';
 
 /** Emplacements proposés dans la liste déroulante. */
-const PLACES = [
+const places = () => [
   folderLocation(SPECIAL_PATHS.desktop),
   folderLocation(SPECIAL_PATHS.myDocuments),
   COMPUTER,
-  folderLocation(ROOT_PATH),
+  ...drives().flatMap(({ location }) => location ?? []),
   CONTROL_PANEL,
   folderLocation(SPECIAL_PATHS.sharedDocuments),
   TRASH,
@@ -28,7 +27,7 @@ export const AddressBar: React.FC = () => {
       label={t('address.label')}
       icon={locationIcon(location)}
       address={location.kind === 'folder' && options.pathInAddressBar ? location.path : locationTitle(location)}
-      suggestions={PLACES.map(locationTitle)}
+      suggestions={places().map(locationTitle)}
       onNavigate={navigatePath}
     />
   );

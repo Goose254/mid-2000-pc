@@ -12,7 +12,11 @@ export type FsErrorCode =
   | 'EISDIR' // le nœud est un dossier (opération fichier attendue)
   | 'EINVAL' // chemin ou nom invalide
   | 'EPERM' // opération interdite
-  | 'EREADONLY'; // fichier en lecture seule
+  | 'EREADONLY' // fichier en lecture seule
+  | 'ENOTREADY' // lecteur vide
+  | 'EUNFORMATTED' // disque jamais formaté
+  | 'EREADONLYDISK' // CD : rien ne s'y change
+  | 'ENOSPC'; // plus de place sur le disque
 
 /** Erreur porteuse d'un code et, si pertinent, du chemin fautif. */
 export class FsError extends Error {

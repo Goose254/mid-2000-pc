@@ -12,9 +12,10 @@
  */
 import i18n from 'i18next';
 import { SYSTEM_ICONS, systemPlaceName } from './systemFolders';
-import { DRIVE, ROOT_PATH, extensionOf, fileKind, getBaseName, getParentPath, normalizePath } from '@/common/fs';
-import type { FsDirEntry, FsNodeType } from '@/common/fs';
+import { extensionOf, fileKind, getBaseName, getParentPath, isRoot, mediumIn, normalizePath, occupiedBytes, ROOT_PATH, splitPath, useFsStore } from '@/common/fs';
+import type { DriveLetter, FolderTemplate, FsDirEntry, FsMedium, FsNodeType } from '@/common/fs';
 import { useFolderOptionsStore } from '@/common/stores/folderOptionsStore';
+import { FOLDER_ICON_CHOICES } from './folderIcons';
 import { COMPUTER, CONTROL_PANEL, NETWORK_PLACES, SPECIAL_PATHS, TRASH } from './locations';
 import type { Location } from './locations';
 
@@ -52,6 +53,12 @@ import Favoris from '@/assets/icons/favorites.svg';
 import LocalDisk from '@/assets/icons/local-disk.svg';
 import Floppy from '@/assets/icons/floppy-drive.svg';
 import Cd from '@/assets/icons/cd-drive.svg';
+import CdAudio from '@/assets/icons/cd-audio.svg';
+import CdRom from '@/assets/icons/cd-rom.svg';
+import CdR from '@/assets/icons/cd-r.svg';
+import CdRw from '@/assets/icons/cd-rw.svg';
+import RemovableDrive from '@/assets/icons/removable-drive.svg';
+import CompressedFolder from '@/assets/icons/compressed-folder.svg';
 import DesktopPlace from '@/assets/icons/desktop-place.svg';
 import Recycle from '@/assets/icons/recycle-bin.svg';
 import ControlPanel from '@/assets/icons/control-panel.svg';
@@ -99,6 +106,7 @@ export const LOCALDISK_ICONS = uniform(LocalDisk);
 export const FLOPPY_ICONS = uniform(Floppy);
 export const CD_ICONS = uniform(Cd);
 export const RECYCLE_ICONS = uniform(Recycle);
+export const COMPRESSED_ICONS = uniform(CompressedFolder);
 const SEARCH_RESULTS_ICONS = uniform(SearchResults);
 export const CONTROL_PANEL_ICONS = uniform(ControlPanel);
 
@@ -147,13 +155,31 @@ const SYSTEM_FOLDERS = [
 export const isSystemFolder = (path: string): boolean =>
   SYSTEM_FOLDERS.includes(normalizePath(path).toLowerCase());
 
+/** Un lecteur, un dossier de Windows, un CD gravé ou un dossier compressé gardent leur apparence. */
+export const canCustomize = (path: string): boolean =>
+  !isDriveRoot(path) && !isSystemFolder(path) && !isArchive(path) && !path.toLowerCase().startsWith('d:');
+
+/** Apparence choisie dans l'onglet « Personnaliser » ; `undefined` pour un dossier ordinaire. */
+export const folderLook = (path: string) => {
+  const node = useFsStore.getState().node(path);
+  return node?.type === 'folder' ? node.look : undefined;
+};
+
+/** Modèle d'un dossier : celui qu'on lui a donné, ou celui de son emplacement. */
+export const folderTemplate = (path: string): FolderTemplate => {
+  const chosen = folderLook(path)?.template;
+  if (chosen) return chosen;
+  const normalized = normalizePath(path).toLowerCase();
+  if (normalized === SPECIAL_PATHS.myPictures.toLowerCase()) return 'pictures';
+  if (normalized === SPECIAL_PATHS.myMusic.toLowerCase()) return 'music';
+  return useFsStore.getState().media.some((medium) => medium.isInserted && medium.kind === 'audio') && normalized === 'd:\\' ? 'musicAlbum' : 'documents';
+};
+
 /** Un dossier « images » (vue Miniatures + tâches « Gestion des images » par défaut). */
-export const isPictureFolder = (path: string): boolean =>
-  normalizePath(path).toLowerCase() === SPECIAL_PATHS.myPictures.toLowerCase();
+export const isPictureFolder = (path: string): boolean => ['pictures', 'photoAlbum'].includes(folderTemplate(path));
 
 /** Un dossier « musique ». */
-export const isMusicFolder = (path: string): boolean =>
-  normalizePath(path).toLowerCase() === SPECIAL_PATHS.myMusic.toLowerCase();
+export const isMusicFolder = (path: string): boolean => folderTemplate(path).startsWith('music');
 
 // ---------------------------------------------------------------------------
 // Lecteurs virtuels du Poste de travail
@@ -168,6 +194,10 @@ export interface VirtualDrive {
   icon: string;
   icons: IconSet;
   group: DriveGroup;
+  /** Disque inséré. */
+  medium?: FsMedium;
+  /** Nom de volume. */
+  volume?: string;
   /** Emplacement ouvert au double-clic (null = lecteur non prêt). */
   location: Location | null;
   /** Clé du libellé de type (colonne Type / volet Détails). */
@@ -178,7 +208,7 @@ export interface VirtualDrive {
   freeBytes?: number;
 }
 
-/** Lecteurs présentés dans « Poste de travail ». Seul C: est « prêt ». */
+/** Lecteurs du PC, vides : ce qu'ils contiennent vient de `drives()`. */
 export const VIRTUAL_DRIVES: VirtualDrive[] = [
   {
     id: 'C',
@@ -209,13 +239,68 @@ export const VIRTUAL_DRIVES: VirtualDrive[] = [
     location: null,
     typeKey: 'drive.cd',
   },
+  {
+    id: 'E',
+    labelKey: 'drive.E',
+    icon: RemovableDrive,
+    icons: uniform(RemovableDrive),
+    group: 'removable',
+    location: null,
+    typeKey: 'drive.removable',
+  },
 ];
 
-export const driveLabel = (drive: VirtualDrive): string => text(drive.labelKey);
+/** Un CD change l'icône de son lecteur. */
+const DISC_ICONS: Partial<Record<FsMedium['kind'], string>> = { audio: CdAudio, system: CdRom, cdr: CdR, cdrw: CdRw };
+
+/** `A` → `A:`. */
+export const letterOf = ({ id }: Pick<VirtualDrive, 'id'>): DriveLetter => `${id}:` as DriveLetter;
+
+export const mediumIcon = ({ kind }: FsMedium): string => DISC_ICONS[kind] ?? (kind === 'usb' ? RemovableDrive : Floppy);
+
+/** Les lecteurs tels qu'ils sont : disque inséré, nom de volume, espace libre. Une clé retirée n'a plus de lecteur. */
+export const drives = (): VirtualDrive[] => {
+  const { media, root } = useFsStore.getState();
+  return VIRTUAL_DRIVES.flatMap((drive): VirtualDrive[] => {
+    const letter = letterOf(drive);
+    if (letter === 'C:') return [{ ...drive, volume: root.label }];
+    const medium = mediumIn(media, letter);
+    if (!medium) return drive.id === 'E' ? [] : [drive];
+    const used = medium.root ? occupiedBytes(medium.root) : 0;
+    const isPressed = medium.kind === 'system' || medium.kind === 'audio';
+    const icon = drive.id === 'D' ? mediumIcon(medium) : drive.icon;
+    return [{
+      ...drive,
+      icon,
+      icons: uniform(icon),
+      medium,
+      volume: medium.root?.label,
+      location: medium.root && folderLocation(`${letter}\\`),
+      totalBytes: medium.root ? (isPressed ? used : medium.capacity) : undefined,
+      freeBytes: medium.root ? (isPressed ? 0 : medium.capacity - used) : undefined,
+    }];
+  });
+};
+
+/** Lecteur qui porte un chemin. */
+export const driveAt = (path: string): VirtualDrive | undefined => {
+  const letter = splitPath(path).drive[0];
+  return drives().find(({ id }) => id === letter) ?? VIRTUAL_DRIVES.find(({ id }) => id === letter);
+};
+
+/** Système de fichiers d'un lecteur ; `RAW` s'il est vide ou jamais formaté. */
+export const fileSystemOf = ({ id, medium }: VirtualDrive): string =>
+  id === 'C' ? 'NTFS' : !medium?.root ? 'RAW' : id === 'D' ? 'CDFS' : 'FAT';
+
+/** Le nom de volume remplace le nom du lecteur, sauf pour une disquette. */
+export const driveLabel = (drive: VirtualDrive): string => {
+  if (drive.medium?.kind === 'audio') return text('drive.audio');
+  return drive.volume && drive.id !== 'A' ? `${drive.volume} (${drive.id}:)` : text(drive.labelKey);
+};
 export const driveTypeLabel = (drive: VirtualDrive): string => text(drive.typeKey);
 
-/** Un chemin C:\… correspond-il à un lecteur (racine C:\) ? */
-export const isDriveRoot = (path: string): boolean => normalizePath(path) === ROOT_PATH;
+/** Le chemin est-il la racine d'un lecteur ? */
+export const isDriveRoot = isRoot;
 
 // ---------------------------------------------------------------------------
 // Résolution d'icône / type / nom affiché
@@ -239,6 +324,7 @@ const KNOWN_TYPES: Record<string, string> = {
   mswmm: 'movieProject',
   wmv: 'movie',
   wav: 'wave',
+  cda: 'cdTrack',
   mid: 'midi',
   exe: 'application',
   dll: 'library',
@@ -262,7 +348,13 @@ export const fileTypeLabel = (name: string): string => {
 };
 
 /** Libellé de type d'un dossier (racine d'un lecteur, ou dossier). */
-export const folderTypeLabel = (path: string): string => text(isDriveRoot(path) ? 'drive.localDisk' : 'type.folder');
+export const folderTypeLabel = (path: string): string => {
+  if (isDriveRoot(path)) return text(driveAt(path)?.typeKey ?? 'drive.localDisk');
+  return text(isArchive(path) ? 'type.compressed' : 'type.folder');
+};
+
+/** Un dossier compressé est un dossier dont le nom finit par `.zip`. */
+export const isArchive = (path: string): boolean => extensionOf(getBaseName(path)) === 'zip';
 
 /** Nom montré pour un fichier : sans son extension si les options la masquent. */
 export const fileDisplayName = (name: string): string => {
@@ -324,6 +416,10 @@ export const folderIconSet = (path: string): IconSet => {
   if (p === SPECIAL_PATHS.myMusic.toLowerCase()) return MUSIC_ICONS;
   if (p === SPECIAL_PATHS.favoris.toLowerCase()) return FAVORIS_ICONS;
   if (p === SPECIAL_PATHS.sharedDocuments.toLowerCase()) return SHARED_ICONS;
+  if (isDriveRoot(p)) return driveAt(p)?.icons ?? LOCALDISK_ICONS;
+  if (isArchive(p)) return COMPRESSED_ICONS;
+  const icon = folderLook(path)?.icon;
+  if (icon && FOLDER_ICON_CHOICES[icon]) return uniform(FOLDER_ICON_CHOICES[icon]);
   return FOLDER_ICONS;
 };
 
@@ -356,9 +452,14 @@ const SPECIAL_NAMES: Record<string, string> = {
 /** Nom affiché d'un dossier (dossiers spéciaux → nom convivial, racine → lecteur). */
 export const folderDisplayName = (path: string): string => {
   const normalized = normalizePath(path);
-  if (isDriveRoot(normalized)) return text('drive.C');
+  if (isDriveRoot(normalized)) {
+    const drive = driveAt(normalized);
+    return drive ? driveLabel(drive) : normalized;
+  }
   const special = SPECIAL_NAMES[normalized];
-  return special ? i18n.t(`common:places.${special}`) : getBaseName(normalized) || DRIVE;
+  if (special) return i18n.t(`common:places.${special}`);
+  const name = getBaseName(normalized);
+  return isArchive(normalized) && useFolderOptionsStore.getState().options.hideExtensions ? name.slice(0, -'.zip'.length) : name;
 };
 
 /** Nom affiché d'un emplacement (barre de titre, barre d'adresse, onglet…). */
@@ -395,7 +496,7 @@ export const locationIconSet = (loc: Location): IconSet => {
       return { 16: icon, 24: icon, 32: icon, 48: icon };
     }
     case 'folder':
-      return isDriveRoot(loc.path) ? LOCALDISK_ICONS : folderIconSet(loc.path);
+      return folderIconSet(loc.path);
   }
 };
 
@@ -471,7 +572,7 @@ export type ViewMode = 'thumbnails' | 'tiles' | 'icons' | 'list' | 'details';
 
 export const VIEW_MODES: ViewMode[] = ['thumbnails', 'tiles', 'icons', 'list', 'details'];
 
-/** Vue par défaut d'un emplacement (Miniatures pour les dossiers d'images). */
+/** Vue par défaut d'un emplacement (Miniatures pour les dossiers d'images). Le modèle du dossier en décide. */
 export const defaultViewMode = (loc: Location): ViewMode => {
   if (loc.kind === 'control' || (loc.kind === 'system' && loc.place === 'fonts')) return 'icons';
   if (loc.kind === 'search') return 'details';

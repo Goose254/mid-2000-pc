@@ -22,8 +22,10 @@ its windows, taskbar and Start menu.
   menu with recent documents, blue, olive and silver themes, wallpapers and
   screen savers.
 - **Explorer**: five views, folder tree, task pane, drag and drop, undo,
-  Recycle Bin, properties, folder options and the Search Companion, all on a
-  virtual disk kept in the browser.
+  Recycle Bin, properties, folder options, "Customize This Folder", compressed
+  folders and the Search Companion, all on a virtual disk kept in the browser.
+- **Floppy, CD and USB key**: disks to insert and eject, formatting, AutoPlay,
+  CD burning, safe removal.
 - **Accessories**: Notepad, WordPad (RTF documents), Paint, standard and
   scientific Calculator, Picture Viewer, Windows Media Player with
   visualizations, Windows Movie Maker, Sound Recorder, Character Map,
@@ -115,7 +117,8 @@ styles have arrived; meanwhile the desktop shows the Windows XP "arrow +
 hourglass" cursor.
 
 **Virtual file system.** `src/common/fs/` models the `C:` drive as a tree of
-folders and text files, with a Recycle Bin. The `useFsStore` store exposes an
+folders and text files, with a Recycle Bin, and the `A:`, `D:` and `E:` drives as
+disks you insert (`media.ts`). The `useFsStore` store exposes an
 API close to a real file system (`stat`, `readDir`, `readFile`, `writeFile`,
 `mkdir`, `rename`, `move`, `copy`, `remove`...). Every change is applied to a
 copy and then saved to `localStorage` (key `mid-2000-pc-fs-v1`); on first

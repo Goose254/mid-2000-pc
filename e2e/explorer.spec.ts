@@ -10,11 +10,11 @@ const openFolder = async (xp: XpDesktop, path: string, title: string): Promise<L
   return window;
 };
 
-test('F2 ne fait rien sur un lecteur, un dossier système ou la Corbeille', async ({ xp, page }) => {
+test('F2 ne fait rien sur un lecteur vide, un dossier système ou la Corbeille', async ({ xp, page }) => {
   await xp.openIcon('Poste de travail');
   const explorer = xp.windows.first();
 
-  await item(explorer, 'Disque local (C:)').click();
+  await item(explorer, 'Lecteur CD (D:)').click();
   await page.keyboard.press('F2');
   await expect(explorer.locator('[data-itemkey] input')).toHaveCount(0);
 

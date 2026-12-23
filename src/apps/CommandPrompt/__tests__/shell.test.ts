@@ -24,7 +24,8 @@ describe('chemins', () => {
     expect(resolvePath('C:\\WINDOWS', '..\\essai\\.')).toBe('C:\\essai');
     expect(resolvePath('C:\\WINDOWS', '..\\..\\..')).toBe('C:\\');
     expect(resolvePath('C:\\WINDOWS', '\\Program Files')).toBe('C:\\Program Files');
-    expect(resolvePath('C:\\', 'D:\\x')).toBeNull();
+    expect(resolvePath('C:\\', 'Z:\\x')).toBeNull();
+    expect(resolvePath('C:\\essai', 'A:un.txt')).toBe('A:\\un.txt');
   });
 
   it('acceptent guillemets et jokers', () => {
@@ -118,5 +119,31 @@ describe('commandes', () => {
   it('dessine l\'arborescence', () => {
     shell.run('md a\\b');
     expect(run('tree')).toContain('└───a\n    └───b');
+  });
+});
+
+describe('lecteurs', () => {
+  it('change de lecteur et retrouve le dossier quitté', () => {
+    expect(run('a:')).toContain('pas prêt');
+    fs().insertMedium('usb-key');
+    run('e:');
+    expect(shell.cwd).toBe('E:\\');
+    run('c:');
+    expect(shell.cwd).toBe('C:\\essai');
+    run('copy un.txt e:');
+    expect(fs().readFile('E:\\un.txt')).toBe('première\r\nseconde');
+  });
+
+  it('formate une disquette après confirmation, avec son nom', () => {
+    expect(run('format c:')).toContain('utilisé');
+    fs().insertMedium('floppy-new');
+    expect(run('a:')).toContain('système de fichiers connu');
+    const name = shell.run('format a:').ask?.answer('');
+    const done = name?.ask?.answer('DEVOIRS');
+    expect(done?.text).toContain('Formatage terminé');
+    done?.ask?.answer('n');
+    expect(run('vol a:')).toContain('DEVOIRS');
+    run('label a: AUTRE');
+    expect(run('dir a:')).toContain("s'appelle AUTRE");
   });
 });

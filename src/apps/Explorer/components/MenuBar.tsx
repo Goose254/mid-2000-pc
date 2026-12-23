@@ -12,10 +12,12 @@ import { WindowToolbarMenuButton } from '@/components/atoms/WindowToolbarMenuBut
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
 import { MenuBand } from '@/components/molecules/MenuBand/MenuBand';
 
-import { COMPUTER, folderLocation, locationTitle, SPECIAL_PATHS } from '../model';
+import { canCustomize, COMPUTER, folderLocation, locationTitle, SPECIAL_PATHS } from '../model';
 import { openHelp } from '@/apps/HelpCenter/openHelp';
 import { useExplorer } from '../useExplorer';
-import { ArrangeMenu, NewMenu, SendToMenu, ViewModeItems } from './menus';
+import { canRename } from '../items';
+import { ArchiveItem } from './ArchiveItem';
+import { ArrangeMenu, DriveItems, NewMenu, SendToMenu, ViewModeItems } from './menus';
 
 /** Barre de menus de l'Explorateur (6 menus fixes, contenu contextuel). */
 export const MenuBar: React.FC = () => {
@@ -38,7 +40,8 @@ export const MenuBar: React.FC = () => {
           {hasSelection && !isTrash && (
             <>
               <MenuItem label={t('menu.file.open')} primary onClick={explorer.openSelection} />
-              <MenuSeparator />
+              {single && <ArchiveItem item={single} />}
+              {single?.drive ? <DriveItems drive={single.drive} /> : <MenuSeparator />}
             </>
           )}
           {isTrash && (
@@ -58,11 +61,11 @@ export const MenuBar: React.FC = () => {
           <MenuSeparator />
           <MenuItem
             label={t('menu.file.shortcut')}
-            disabled={!canCopy || explorer.currentFolderPath === null}
-            onClick={() => explorer.sendTo('here')}
+            disabled={!selectedItems.some((item) => item.path !== null)}
+            onClick={explorer.createShortcutHere}
           />
           <MenuItem label={t('menu.file.delete')} disabled={!canCut && !(isTrash && hasSelection)} onClick={() => explorer.deleteSelection()} />
-          <MenuItem label={t('menu.file.rename')} disabled={!single?.editable} onClick={() => single && explorer.beginRename(single.key)} />
+          <MenuItem label={t('menu.file.rename')} disabled={!single || !canRename(single)} onClick={() => single && explorer.beginRename(single.key)} />
           <MenuItem
             label={t('menu.file.properties')}
             disabled={state.location.kind === 'control' || state.location.kind === 'system'}
@@ -126,6 +129,9 @@ export const MenuBar: React.FC = () => {
           <MenuSeparator />
           <ArrangeMenu />
           <MenuSeparator />
+          {explorer.currentFolderPath !== null && canCustomize(explorer.currentFolderPath) && (
+            <MenuItem label={t('menu.view.customize')} onClick={() => setDialog({ kind: 'properties', item: null, tab: 'customize' })} />
+          )}
           <MenuItem label={t('menu.view.goTo')}>
             <FloatingMenu>
               <MenuItem label={t('toolbar.back')} disabled={state.back.length === 0} onClick={() => dispatch({ type: 'travel', steps: -1 })} />

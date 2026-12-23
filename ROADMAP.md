@@ -53,6 +53,15 @@ ferait Windows.
 - [x] Rechercher : volet de recherche dans l'Explorateur, F3, menu Démarrer.
 - [x] États de l'Explorateur : cadre de focus au clavier, sélection grise sans le focus,
   colonne triée ombrée, titres foncés des tâches propres au lieu, icônes de chaque tâche.
+- [x] Lecteurs amovibles : disquettes, CD et clé USB à insérer et à éjecter,
+  `Formater...`, nom de volume, disquette de démarrage, exécution automatique,
+  Assistant Graver un CD, retrait en toute sécurité, `format`, `label` et `vol`.
+- [x] « Personnaliser ce dossier » : modèle, image et icône ; images du dossier
+  sur sa miniature.
+- [x] Dossiers compressés et Assistant Extraction ; `Nouveau > Raccourci`, Assistant
+  Nettoyage du Bureau, `Envoyer vers` complet.
+- [x] Copies : question avant de remplacer, fenêtre « Copie... » sur un disque
+  lent, glisser au bouton droit.
 - [x] Mes documents récents dans le menu Démarrer.
 - [x] Renommer par un second clic lent sur le nom.
 - [x] Colonnes de la vue Détails redimensionnables.

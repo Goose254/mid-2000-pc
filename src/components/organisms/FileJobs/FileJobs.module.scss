@@ -1,0 +1,37 @@
+.lines {
+  white-space: pre-line;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Séquences de shell32.dll : une image tous les dixièmes de seconde.
+.copy,
+.move {
+  width: 272px;
+  height: 60px;
+  background-repeat: no-repeat;
+}
+
+.copy {
+  animation: copy 2s steps(20) infinite;
+}
+
+.move {
+  animation: move 3.1s steps(31) infinite;
+}
+
+@keyframes copy {
+  to {
+    background-position-x: calc(-272px * 20);
+  }
+}
+
+@keyframes move {
+  to {
+    background-position-x: calc(-272px * 31);
+  }
+}

@@ -5,8 +5,11 @@
  */
 import { FsError } from './errors';
 
-/** Lettre de lecteur unique simulée. */
-export const DRIVE = 'C:';
+/** Disquette, disque dur, CD et clé USB. */
+export type DriveLetter = 'A:' | 'C:' | 'D:' | 'E:';
+export const DRIVES: readonly DriveLetter[] = ['A:', 'C:', 'D:', 'E:'];
+/** Le disque dur, où tout se trouve d'ordinaire. */
+export const DRIVE: DriveLetter = 'C:';
 /** Séparateur de chemin Windows. */
 export const SEPARATOR = '\\';
 /** Racine normalisée du lecteur (`C:\`). */
@@ -17,7 +20,7 @@ const INVALID_NAME_CHARS = /[\\/:*?"<>|]/;
 
 interface SplitPath {
   /** Lecteur normalisé, ex. `C:`. */
-  drive: string;
+  drive: DriveLetter;
   /** Segments normalisés, ex. `['WINDOWS', 'system32']`. */
   segments: string[];
 }
@@ -36,15 +39,14 @@ export const splitPath = (input: string): SplitPath => {
   const unified = input.trim().replace(/\//g, SEPARATOR);
 
   let rest = unified;
-  let drive = DRIVE;
+  let drive: DriveLetter = DRIVE;
 
   const driveMatch = /^([A-Za-z]):(.*)$/.exec(unified);
   if (driveMatch) {
-    drive = `${driveMatch[1].toUpperCase()}:`;
+    const known = DRIVES.find((letter) => letter[0] === driveMatch[1].toUpperCase());
+    if (!known) throw new FsError('EINVAL', `Lecteur inconnu : ${driveMatch[1]}:`, input);
+    drive = known;
     rest = driveMatch[2];
-    if (drive !== DRIVE) {
-      throw new FsError('EINVAL', `Lecteur inconnu : ${drive}`, input);
-    }
   } else if (!rest.startsWith(SEPARATOR)) {
     // Ni lecteur ni racine : les chemins relatifs ne sont pas supportés.
     throw new FsError('EINVAL', `Chemin non absolu : ${input}`, input);
@@ -69,17 +71,25 @@ export const splitPath = (input: string): SplitPath => {
 };
 
 /** Recompose un chemin normalisé à partir de segments (racine = `C:\`). */
-export const joinSegments = (segments: string[]): string =>
-  segments.length === 0 ? ROOT_PATH : `${DRIVE}${SEPARATOR}${segments.join(SEPARATOR)}`;
+export const joinSegments = (segments: string[], drive: DriveLetter = DRIVE): string => `${drive}${SEPARATOR}${segments.join(SEPARATOR)}`;
 
 /** Normalise un chemin en forme canonique (`C:\Foo\Bar`, racine = `C:\`). */
-export const normalizePath = (input: string): string => joinSegments(splitPath(input).segments);
+export const normalizePath = (input: string): string => {
+  const { drive, segments } = splitPath(input);
+  return joinSegments(segments, drive);
+};
+
+/** Racine du lecteur qui porte un chemin (`A:\\`). */
+export const rootOf = (input: string): string => joinSegments([], splitPath(input).drive);
+
+/** Le chemin désigne-t-il la racine d'un lecteur ? */
+export const isRoot = (input: string): boolean => splitPath(input).segments.length === 0;
 
 /** Chemin du dossier parent, ou `null` si `input` désigne la racine. */
 export const getParentPath = (input: string): string | null => {
-  const { segments } = splitPath(input);
+  const { drive, segments } = splitPath(input);
   if (segments.length === 0) return null;
-  return joinSegments(segments.slice(0, -1));
+  return joinSegments(segments.slice(0, -1), drive);
 };
 
 /** Dernier segment (nom de fichier / dossier), chaîne vide pour la racine. */
@@ -90,8 +100,8 @@ export const getBaseName = (input: string): string => {
 
 /** Concatène un dossier parent et un nom d'enfant, en forme normalisée. */
 export const childPath = (parent: string, name: string): string => {
-  const { segments } = splitPath(parent);
-  return joinSegments([...segments, name]);
+  const { drive, segments } = splitPath(parent);
+  return joinSegments([...segments, name], drive);
 };
 
 /** Vrai si `candidate` est identique à `ancestor` ou l'un de ses descendants. */

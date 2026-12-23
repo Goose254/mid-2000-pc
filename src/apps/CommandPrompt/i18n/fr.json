@@ -39,7 +39,9 @@
         "erase": "Supprime un ou plusieurs fichiers.\n\nDEL [/Q] noms",
         "mkdir": "Crée un répertoire.\n\nMD chemin",
         "rename": "Renomme un ou plusieurs fichiers.\n\nREN chemin nom",
-        "rmdir": "Supprime un répertoire.\n\nRD [/S] [/Q] chemin"
+        "rmdir": "Supprime un répertoire.\n\nRD [/S] [/Q] chemin",
+        "format": "Formate un disque pour utilisation avec Windows XP.\n\nFORMAT volume:",
+        "label": "Crée, modifie ou supprime le nom de volume d'un disque.\n\nLABEL [lecteur:] [nom]"
     },
     "error": {
         "unknown": "'{{name}}' n'est pas reconnu en tant que commande interne\nou externe, un programme exécutable ou un fichier de commandes.",
@@ -61,7 +63,15 @@
         "help": "Cette commande n'est pas prise en charge par l'utilitaire d'aide.  Essayez \"{{name}} /?\".",
         "variable": "La variable d'environnement {{name}} n'est pas définie",
         "process": "Erreur : le processus \"{{name}}\" est introuvable.",
-        "pingUnknown": "La requête Ping n'a pas pu trouver l'hôte {{host}}. Vérifiez le nom et essayez à nouveau."
+        "pingUnknown": "La requête Ping n'a pas pu trouver l'hôte {{host}}. Vérifiez le nom et essayez à nouveau.",
+        "noDrive": "Le lecteur spécifié est introuvable.",
+        "unformatted": "Le volume ne contient pas de système de fichiers connu.\nVérifiez si tous les pilotes de système de fichiers nécessaires sont chargés et si\nle volume n'est pas endommagé.",
+        "writeProtected": "Le support est protégé en écriture.",
+        "space": "Espace insuffisant sur le disque.",
+        "formatDrive": "Paramètre requis manquant -",
+        "formatInUse": "Le formatage ne peut pas s'exécuter parce que le volume est utilisé par un autre\nprocessus.",
+        "formatDisc": "Impossible de formater ce disque : utilisez la gravure de CD de l'Explorateur.",
+        "badLabel": "Le nom de volume contient des caractères non valides."
     },
     "version": "version",
     "dirMark": "<REP>",
@@ -71,7 +81,7 @@
     "bytesFree": "octets libres",
     "total": "Total des fichiers listés :",
     "directoryOf": "Répertoire de {{path}}",
-    "volume": " Le volume dans le lecteur C n'a pas de nom.\n Le numéro de série du volume est 5C3A-1F02",
+    "volume": " Le volume dans le lecteur {{drive}} n'a pas de nom.\n Le numéro de série du volume est {{serial}}",
     "copied_one": "        {{count}} fichier(s) copié(s).",
     "copied_other": "        {{count}} fichier(s) copié(s).",
     "currentDate": "La date du jour est : {{date}}",
@@ -94,5 +104,15 @@
     "pingReply": "Réponse de 127.0.0.1 : octets=32 temps<1ms TTL=128",
     "pingEnd": "Statistiques Ping pour 127.0.0.1:\n    Paquets : envoyés = 4, reçus = 4, perdus = 0 (perte 0%),\nDurée approximative des boucles en millisecondes :\n    Minimum = 0ms, Maximum = 0ms, Moyenne = 0ms",
     "ipconfig": "\nConfiguration IP de Windows\n\n\nCarte Ethernet Connexion au réseau local :\n\n        Suffixe DNS propre à la connexion :\n        Adresse IP. . . . . . . . . . . . : 192.168.1.10\n        Masque de sous-réseau . . . . . . : 255.255.255.0\n        Passerelle par défaut . . . . . . : 192.168.1.1",
-    "systeminfo": "\nNom de l'hôte :                 {{name}}\nNom du système d'exploitation : Microsoft Windows XP Édition familiale\nVersion du système :            5.1.2600 Service Pack 3 version 2600\nPropriétaire enregistré :       {{owner}}\nIdentificateur de produit :     55274-640-1011873-23081\nType du système :               PC à base de X86\nProcesseur(s) :                 AMD Athlon(tm) 64 Processor 4000+, 2,41 GHz\nRépertoire Windows :            C:\\WINDOWS\nRépertoire système :            C:\\WINDOWS\\system32\nMémoire physique totale :       2 048 Mo"
+    "systeminfo": "\nNom de l'hôte :                 {{name}}\nNom du système d'exploitation : Microsoft Windows XP Édition familiale\nVersion du système :            5.1.2600 Service Pack 3 version 2600\nPropriétaire enregistré :       {{owner}}\nIdentificateur de produit :     55274-640-1011873-23081\nType du système :               PC à base de X86\nProcesseur(s) :                 AMD Athlon(tm) 64 Processor 4000+, 2,41 GHz\nRépertoire Windows :            C:\\WINDOWS\nRépertoire système :            C:\\WINDOWS\\system32\nMémoire physique totale :       2 048 Mo",
+    "volumeNamed": " Le volume dans le lecteur {{drive}} s'appelle {{name}}\n Le numéro de série du volume est {{serial}}",
+    "labelQuestion": "Nom de volume (11 caractères, ENTRÉE pour aucun) ? ",
+    "format": {
+        "insert": "Insérez une nouvelle disquette dans le lecteur {{drive}}\net appuyez sur ENTRÉE lorsque vous êtes prêt... ",
+        "warning": "AVERTISSEMENT : TOUTES LES DONNÉES DU DISQUE AMOVIBLE\n{{drive}} SERONT PERDUES !\nLancer le formatage (O/N) ? ",
+        "working": "Le type du système de fichiers est FAT.\nVérification de {{size}}\nInitialisation de la table d'allocation des fichiers (FAT)...",
+        "name": "Nom de volume (11 caractères, ENTRÉE pour aucun) ? ",
+        "done": "Formatage terminé.\n\n{{total}} octets d'espace disque total.\n{{total}} octets disponibles sur le disque.\n",
+        "again": "Voulez-vous formater un autre disque (O/N) ? "
+    }
 }

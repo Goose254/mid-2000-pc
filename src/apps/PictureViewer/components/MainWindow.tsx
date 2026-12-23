@@ -168,12 +168,12 @@ export const PictureViewerMainWindow: React.FC<SingleWindowProps<PictureViewerLa
           title={question.title}
           icon={question.icon}
           message={question.text}
-          confirmLabel={tCommon('dialog.yes')}
+          confirmLabel={tCommon(question.onConfirm ? 'dialog.yes' : 'dialog.ok')}
           onConfirm={() => {
-            question.onConfirm();
+            question.onConfirm?.();
             setQuestion(null);
           }}
-          cancelLabel={tCommon('dialog.no')}
+          cancelLabel={question.onConfirm && tCommon('dialog.no')}
           onCancel={() => setQuestion(null)}
         />
       )}

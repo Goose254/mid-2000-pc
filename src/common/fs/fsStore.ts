@@ -1,7 +1,8 @@
 /**
  * Store Zustand du système de fichiers virtuel.
  *
- * L'état porte l'arbre (`root`) et la Corbeille (`trash`), persistés dans le
+ * L'état porte l'arbre du disque dur (`root`), les disques amovibles (`media`)
+ * et la Corbeille (`trash`), persistés dans le
  * localStorage à chaque mutation. Les lectures (`stat`, `readDir`, `readFile`)
  * sont sans effet de bord ; les écritures travaillent sur un CLONE de l'arbre
  * puis remplacent l'état (immutabilité à la frontière du store), ce qui rend les
@@ -10,8 +11,11 @@
 import { systemNow } from '../utils/systemClock';
 import { create } from 'zustand';
 import { FsError } from './errors';
+import { DRIVE_OF, emptyVolume, isRecordable, isRemovable, isValidLabel, mediumIn, occupiedBytes, volumeRoot } from './media';
 import { createInitialFs, loadFs, saveFs } from './persistence';
 import {
+  DRIVE,
+  DriveLetter,
   assertValidName,
   childPath,
   isSameOrDescendant,
@@ -28,11 +32,62 @@ import {
   reassignIds,
   resolveNode,
 } from './tree';
-import { FsAttributes, FsDirEntry, FsFolderNode, FsNode, FsStat, PersistedFs, TrashItem } from './types';
+import { FsAttributes, FsDirEntry, FsFolderNode, FolderLook, FsMedium, FsNode, FsStat, TrashItem } from './types';
+
+/** Le disque dur et la boîte de disques. */
+type Disk = { root: FsFolderNode; media: FsMedium[] };
 
 /** Résout un nœud à partir d'un chemin (peut lever EINVAL si chemin invalide). */
-const resolveByPath = (root: FsFolderNode, path: string): FsNode | null =>
-  resolveNode(root, splitPath(path).segments);
+const resolveByPath = (disk: Disk, path: string): FsNode | null => {
+  const volume = volumeRoot(disk, path);
+  return volume && resolveNode(volume, splitPath(path).segments);
+};
+
+/** Racine d'un volume, ou l'erreur qui dit pourquoi on ne peut pas le lire. */
+const readable = (disk: Disk, path: string): FsFolderNode => {
+  const { drive } = splitPath(path);
+  const volume = volumeRoot(disk, path);
+  if (volume) return volume;
+  throw new FsError(mediumIn(disk.media, drive) ? 'EUNFORMATTED' : 'ENOTREADY', `Lecteur illisible : ${drive}`, path);
+};
+
+/** Copie détachée d'un nœud, avec ses propres identifiants. */
+const freshCopy = (node: FsNode): FsNode => {
+  const copy = cloneNode(node);
+  reassignIds(copy, systemNow());
+  return copy;
+};
+
+/** Nom d'un élément à venir, dont on ne demande que s'il aurait le droit d'exister. */
+const NEW = '\u0000';
+
+/**
+ * Racine d'un volume où l'on va écrire à cet endroit. Un CD pressé refuse ;
+ * un CD inscriptible n'accepte que des fichiers nouveaux, à sa racine ou dans
+ * ce qui attend encore d'être gravé.
+ */
+const writable = (disk: Disk, path: string): FsFolderNode => {
+  const volume = readable(disk, path);
+  const { drive, segments } = splitPath(path);
+  const medium = mediumIn(disk.media, drive);
+  if (!medium || medium.kind === 'floppy' || medium.kind === 'usb') return volume;
+  const burned = segments.length > 0 ? findChild(volume, segments[0]) : undefined;
+  if (!isRecordable(medium) || (burned && !burned.pending)) throw new FsError('EREADONLYDISK', `Disque en lecture seule : ${drive}`, path);
+  return volume;
+};
+
+/** Ce qui vient d'arriver à la racine d'un CD inscriptible attend la gravure ; un disque ne déborde pas. */
+const settle = (before: FsMedium[], after: FsMedium[]): void =>
+  after.forEach((medium, index) => {
+    if (!medium.isInserted || !medium.root) return;
+    if (isRecordable(medium)) {
+      const known = new Set(before[index]?.root?.children.map(({ id }) => id));
+      medium.root.children.forEach((child) => {
+        if (!known.has(child.id)) child.pending = true;
+      });
+    }
+    if (occupiedBytes(medium.root) > medium.capacity) throw new FsError('ENOSPC', `Disque plein : ${medium.id}`);
+  });
 
 /** Construit un `FsStat` à partir d'un nœud et de son chemin normalisé. */
 const toStat = (node: FsNode, path: string): FsStat => ({
@@ -43,6 +98,7 @@ const toStat = (node: FsNode, path: string): FsStat => ({
   modifiedAt: node.modifiedAt,
   readOnly: node.readOnly ?? false,
   hidden: node.hidden ?? false,
+  ...(node.pending && { pending: true }),
   path,
 });
 
@@ -57,8 +113,12 @@ export interface FsState {
   root: FsFolderNode;
   /** Corbeille (éléments supprimés, restaurables). */
   trash: TrashItem[];
+  /** Disquettes, CD et clé USB, insérés ou dans leur boîte. */
+  media: FsMedium[];
 
   // --- Lecture ---
+  /** Nœud à ce chemin, `null` s'il n'existe pas ou si le lecteur est vide. */
+  node: (path: string) => FsNode | null;
   /** Métadonnées d'un nœud, ou `null` si le chemin (valide) n'existe pas. */
   stat: (path: string) => FsStat | null;
   /** Vrai si le chemin existe (tolérant : `false` sur chemin invalide). */
@@ -83,9 +143,9 @@ export interface FsState {
   /** Modifie les attributs d'un nœud. */
   setAttributes: (path: string, attributes: FsAttributes) => void;
   /** Déplace un nœud dans un dossier destination (nom conservé). */
-  move: (src: string, destDir: string) => void;
+  move: (src: string, destDir: string, isReplacing?: boolean) => void;
   /** Copie (profonde) un nœud dans un dossier destination (nom optionnel). */
-  copy: (src: string, destDir: string, newName?: string) => void;
+  copy: (src: string, destDir: string, newName?: string, isReplacing?: boolean) => void;
 
   // --- Corbeille ---
   /** Envoie un nœud à la Corbeille (pas de suppression sèche par défaut). */
@@ -100,6 +160,25 @@ export interface FsState {
   deletePermanently: (path: string) => void;
   /** Copie de la liste des éléments en Corbeille. */
   listTrash: () => TrashItem[];
+
+  /** Onglet « Personnaliser » : l'apparence d'un dossier, et au besoin de tout ce qu'il contient. */
+  setFolderLook: (path: string, look: FolderLook, isRecursive?: boolean) => void;
+
+  // --- Lecteurs amovibles ---
+  /** Glisse un disque dans son lecteur, à la place de celui qui y était. */
+  insertMedium: (id: string) => void;
+  /** Vide un lecteur. */
+  ejectDrive: (drive: DriveLetter) => void;
+  /** Efface tout et prépare le disque inséré, avec `files` pour seul contenu. */
+  formatDrive: (drive: DriveLetter, label?: string, files?: FsNode[]) => void;
+  /** Nom de volume d'un lecteur. */
+  setVolumeLabel: (drive: DriveLetter, label: string) => void;
+  /** Grave ce qui attend sur le CD inséré. */
+  burnDisc: (label: string) => void;
+  /** Met des copies de ces fichiers en attente sur le CD inséré. */
+  addToDisc: (files: FsNode[]) => void;
+  /** Retire du CD les fichiers en attente de gravure. */
+  discardPending: () => void;
 
   // --- Maintenance ---
   /** Réinitialise le FS à l'arborescence initiale (corbeille vidée). */
@@ -116,12 +195,13 @@ export const useFsStore = create<FsState>((set, get) => {
    * Si `mutate` lève une erreur, l'état n'est pas modifié (aucun `set` validé).
    */
   const applyMutation = (
-    mutate: (root: FsFolderNode, trash: TrashItem[]) => PersistedFs,
+    mutate: (disk: Disk, trash: TrashItem[]) => Disk & { trash: TrashItem[] },
   ): void => {
     set((state) => {
-      const root = cloneNode(state.root);
+      const disk = { root: cloneNode(state.root), media: structuredClone(state.media) };
       const trash = state.trash.slice();
-      const next = mutate(root, trash);
+      const next = mutate(disk, trash);
+      settle(state.media, next.media);
       saveFs(next);
       return next;
     });
@@ -130,18 +210,26 @@ export const useFsStore = create<FsState>((set, get) => {
   return {
     root: initial.root,
     trash: initial.trash,
+    media: initial.media,
+    node: (path) => {
+      try {
+        return resolveByPath(get(), path);
+      } catch {
+        return null;
+      }
+    },
 
     // ------------------------------------------------------------------
     // Lecture
     // ------------------------------------------------------------------
     stat: (path) => {
-      const node = resolveByPath(get().root, path);
+      const node = resolveByPath(get(), path);
       return node ? toStat(node, normalizePath(path)) : null;
     },
 
     exists: (path) => {
       try {
-        return resolveByPath(get().root, path) !== null;
+        return resolveByPath(get(), path) !== null;
       } catch {
         // Chemin invalide : considéré comme inexistant.
         return false;
@@ -150,21 +238,21 @@ export const useFsStore = create<FsState>((set, get) => {
 
     readDir: (path) => {
       const normalized = normalizePath(path);
-      const node = resolveByPath(get().root, path);
+      const node = resolveNode(readable(get(), path), splitPath(path).segments);
       if (!node) throw new FsError('ENOENT', `Dossier introuvable : ${path}`, path);
       if (node.type !== 'folder') throw new FsError('ENOTDIR', `N'est pas un dossier : ${path}`, path);
       return [...node.children].sort(compareNodes).map((child) => toStat(child, childPath(normalized, child.name)));
     },
 
     readFile: (path) => {
-      const node = resolveByPath(get().root, path);
+      const node = resolveByPath(get(), path);
       if (!node) throw new FsError('ENOENT', `Fichier introuvable : ${path}`, path);
       if (node.type !== 'file') throw new FsError('EISDIR', `N'est pas un fichier : ${path}`, path);
       return node.content;
     },
 
     readImage: (path) => {
-      const node = resolveByPath(get().root, path);
+      const node = resolveByPath(get(), path);
       if (node?.type !== 'file') return null;
       return node.dataUrl ?? (node.content.startsWith('builtin:') ? node.content : null);
     },
@@ -173,14 +261,14 @@ export const useFsStore = create<FsState>((set, get) => {
     // Écriture / structure
     // ------------------------------------------------------------------
     writeFile: (path, content, dataUrl) =>
-      applyMutation((root, trash) => {
+      applyMutation((disk, trash) => {
         const { segments } = splitPath(path);
         if (segments.length === 0) {
           throw new FsError('EINVAL', 'Chemin de fichier invalide', path);
         }
         const name = segments[segments.length - 1];
         assertValidName(name);
-        const parent = resolveNode(root, segments.slice(0, -1));
+        const parent = resolveNode(writable(disk, path), segments.slice(0, -1));
         if (!parent) throw new FsError('ENOENT', `Dossier parent introuvable : ${path}`, path);
         if (parent.type !== 'folder') throw new FsError('ENOTDIR', `N'est pas un dossier : ${path}`, path);
 
@@ -198,11 +286,11 @@ export const useFsStore = create<FsState>((set, get) => {
           parent.children.push(file);
         }
         parent.modifiedAt = now;
-        return { root, trash };
+        return { ...disk, trash };
       }),
 
     mkdir: (path, options) =>
-      applyMutation((root, trash) => {
+      applyMutation((disk, trash) => {
         const { segments } = splitPath(path);
         if (segments.length === 0) {
           throw new FsError('EEXIST', 'La racine existe déjà', path);
@@ -210,7 +298,7 @@ export const useFsStore = create<FsState>((set, get) => {
         const now = systemNow();
 
         if (options?.recursive) {
-          let current: FsFolderNode = root;
+          let current: FsFolderNode = writable(disk, path);
           for (const segment of segments) {
             assertValidName(segment);
             const existing = findChild(current, segment);
@@ -226,26 +314,26 @@ export const useFsStore = create<FsState>((set, get) => {
               current = created;
             }
           }
-          return { root, trash };
+          return { ...disk, trash };
         }
 
         const name = segments[segments.length - 1];
         assertValidName(name);
-        const parent = resolveNode(root, segments.slice(0, -1));
+        const parent = resolveNode(writable(disk, path), segments.slice(0, -1));
         if (!parent) throw new FsError('ENOENT', `Dossier parent introuvable : ${path}`, path);
         if (parent.type !== 'folder') throw new FsError('ENOTDIR', `N'est pas un dossier : ${path}`, path);
         if (findChild(parent, name)) throw new FsError('EEXIST', `Le nom existe déjà : ${path}`, path);
         parent.children.push(createFolderNode(name, now));
         parent.modifiedAt = now;
-        return { root, trash };
+        return { ...disk, trash };
       }),
 
     rename: (path, newName) =>
-      applyMutation((root, trash) => {
+      applyMutation((disk, trash) => {
         assertValidName(newName);
         const { segments } = splitPath(path);
         if (segments.length === 0) throw new FsError('EPERM', 'Impossible de renommer la racine', path);
-        const parent = resolveNode(root, segments.slice(0, -1));
+        const parent = resolveNode(writable(disk, path), segments.slice(0, -1));
         if (!parent || parent.type !== 'folder') {
           throw new FsError('ENOENT', `Élément introuvable : ${path}`, path);
         }
@@ -261,62 +349,67 @@ export const useFsStore = create<FsState>((set, get) => {
         node.name = newName;
         node.modifiedAt = now;
         parent.modifiedAt = now;
-        return { root, trash };
+        return { ...disk, trash };
       }),
 
     setAttributes: (path, attributes) =>
-      applyMutation((root, trash) => {
-        const node = resolveByPath(root, path);
+      applyMutation((disk, trash) => {
+        writable(disk, path);
+        const node = resolveByPath(disk, path);
         if (!node) throw new FsError('ENOENT', `Élément introuvable : ${path}`, path);
         Object.assign(node, attributes);
-        return { root, trash };
+        return { ...disk, trash };
       }),
 
-    move: (src, destDir) =>
-      applyMutation((root, trash) => {
+    move: (src, destDir, isReplacing = false) =>
+      applyMutation((disk, trash) => {
         const srcSegments = splitPath(src).segments;
         if (srcSegments.length === 0) throw new FsError('EPERM', 'Impossible de déplacer la racine', src);
         if (isSameOrDescendant(normalizePath(src), normalizePath(destDir))) {
           throw new FsError('EPERM', `Déplacement d'un dossier dans lui-même : ${src}`, src);
         }
-        const srcParent = resolveNode(root, srcSegments.slice(0, -1));
+        const srcParent = resolveNode(writable(disk, src), srcSegments.slice(0, -1));
         if (!srcParent || srcParent.type !== 'folder') {
           throw new FsError('ENOENT', `Source introuvable : ${src}`, src);
         }
         const node = findChild(srcParent, srcSegments[srcSegments.length - 1]);
         if (!node) throw new FsError('ENOENT', `Source introuvable : ${src}`, src);
 
-        const dest = resolveNode(root, splitPath(destDir).segments);
+        const dest = resolveNode(writable(disk, childPath(destDir, NEW)), splitPath(destDir).segments);
         if (!dest) throw new FsError('ENOENT', `Destination introuvable : ${destDir}`, destDir);
         if (dest.type !== 'folder') throw new FsError('ENOTDIR', `La destination n'est pas un dossier : ${destDir}`, destDir);
 
         // Déjà dans le dossier cible : aucune opération nécessaire.
-        if (dest === srcParent) return { root, trash };
+        if (dest === srcParent) return { ...disk, trash };
 
-        if (findChild(dest, node.name)) {
+        const replaced = findChild(dest, node.name);
+        if (replaced && isReplacing && replaced.type === node.type) dest.children = dest.children.filter((child) => child !== replaced);
+        else if (replaced) {
           throw new FsError('EEXIST', `Le nom existe déjà dans la destination : ${node.name}`, destDir);
         }
 
         const now = systemNow();
         srcParent.children = srcParent.children.filter((child) => child !== node);
         srcParent.modifiedAt = now;
+        // « À graver » ne vaut que sur le CD.
+        delete node.pending;
         dest.children.push(node);
         dest.modifiedAt = now;
-        return { root, trash };
+        return { ...disk, trash };
       }),
 
-    copy: (src, destDir, newName) =>
-      applyMutation((root, trash) => {
+    copy: (src, destDir, newName, isReplacing = false) =>
+      applyMutation((disk, trash) => {
         const srcSegments = splitPath(src).segments;
         if (srcSegments.length === 0) throw new FsError('EPERM', 'Impossible de copier la racine', src);
-        const srcParent = resolveNode(root, srcSegments.slice(0, -1));
+        const srcParent = resolveNode(readable(disk, src), srcSegments.slice(0, -1));
         if (!srcParent || srcParent.type !== 'folder') {
           throw new FsError('ENOENT', `Source introuvable : ${src}`, src);
         }
         const node = findChild(srcParent, srcSegments[srcSegments.length - 1]);
         if (!node) throw new FsError('ENOENT', `Source introuvable : ${src}`, src);
 
-        const dest = resolveNode(root, splitPath(destDir).segments);
+        const dest = resolveNode(writable(disk, childPath(destDir, NEW)), splitPath(destDir).segments);
         if (!dest) throw new FsError('ENOENT', `Destination introuvable : ${destDir}`, destDir);
         if (dest.type !== 'folder') throw new FsError('ENOTDIR', `La destination n'est pas un dossier : ${destDir}`, destDir);
 
@@ -328,7 +421,10 @@ export const useFsStore = create<FsState>((set, get) => {
         if (node.type === 'folder' && isSameOrDescendant(normalizePath(src), normalizePath(destDir))) {
           throw new FsError('EPERM', `Copie d'un dossier dans lui-même : ${src}`, src);
         }
-        if (findChild(dest, targetName)) {
+        const replaced = findChild(dest, targetName);
+        if (replaced === node && isReplacing) return { ...disk, trash };
+        if (replaced && isReplacing && replaced.type === node.type) dest.children = dest.children.filter((child) => child !== replaced);
+        else if (replaced) {
           throw new FsError('EEXIST', `Le nom existe déjà dans la destination : ${targetName}`, destDir);
         }
 
@@ -336,19 +432,20 @@ export const useFsStore = create<FsState>((set, get) => {
         const copyNode = cloneNode(node);
         reassignIds(copyNode, now);
         copyNode.name = targetName;
+        delete copyNode.pending;
         dest.children.push(copyNode);
         dest.modifiedAt = now;
-        return { root, trash };
+        return { ...disk, trash };
       }),
 
     // ------------------------------------------------------------------
     // Corbeille
     // ------------------------------------------------------------------
     remove: (path) =>
-      applyMutation((root, trash) => {
+      applyMutation((disk, trash) => {
         const { segments } = splitPath(path);
         if (segments.length === 0) throw new FsError('EPERM', 'Impossible de supprimer la racine', path);
-        const parent = resolveNode(root, segments.slice(0, -1));
+        const parent = resolveNode(writable(disk, path), segments.slice(0, -1));
         if (!parent || parent.type !== 'folder') {
           throw new FsError('ENOENT', `Élément introuvable : ${path}`, path);
         }
@@ -358,6 +455,8 @@ export const useFsStore = create<FsState>((set, get) => {
         const now = systemNow();
         parent.children = parent.children.filter((child) => child !== node);
         parent.modifiedAt = now;
+        // Disquette, CD et clé n'ont pas de Corbeille.
+        if (isRemovable(path)) return { ...disk, trash };
 
         const trashItem: TrashItem = {
           id: generateNodeId(),
@@ -366,15 +465,15 @@ export const useFsStore = create<FsState>((set, get) => {
           originalParent: joinSegments(segments.slice(0, -1)),
           deletedAt: now,
         };
-        return { root, trash: [...trash, trashItem] };
+        return { ...disk, trash: [...trash, trashItem] };
       }),
 
     restore: (trashItemId) =>
-      applyMutation((root, trash) => {
+      applyMutation((disk, trash) => {
         const item = trash.find((entry) => entry.id === trashItemId);
         if (!item) throw new FsError('ENOENT', `Élément de corbeille introuvable : ${trashItemId}`);
 
-        const parent = resolveNode(root, splitPath(item.originalParent).segments);
+        const parent = resolveNode(disk.root, splitPath(item.originalParent).segments);
         if (!parent) {
           throw new FsError('ENOENT', `Dossier d'origine introuvable : ${item.originalParent}`, item.originalParent);
         }
@@ -388,25 +487,107 @@ export const useFsStore = create<FsState>((set, get) => {
         const now = systemNow();
         parent.children.push(item.node);
         parent.modifiedAt = now;
-        return { root, trash: trash.filter((entry) => entry.id !== trashItemId) };
+        return { ...disk, trash: trash.filter((entry) => entry.id !== trashItemId) };
       }),
 
     deleteFromTrash: (trashItemIds) =>
-      applyMutation((root, trash) => ({ root, trash: trash.filter((item) => !trashItemIds.includes(item.id)) })),
+      applyMutation((disk, trash) => ({ ...disk, trash: trash.filter((item) => !trashItemIds.includes(item.id)) })),
 
     emptyTrash: () => {
       set((state) => {
-        const next: PersistedFs = { root: state.root, trash: [] };
+        const next = { root: state.root, media: state.media, trash: [] };
         saveFs(next);
         return next;
       });
     },
 
+    setFolderLook: (path, look, isRecursive = false) =>
+      applyMutation((disk, trash) => {
+        const node = resolveNode(writable(disk, path), splitPath(path).segments);
+        if (node?.type !== 'folder') throw new FsError('ENOTDIR', `N'est pas un dossier : ${path}`, path);
+        node.look = look;
+        const spread = (folder: FsFolderNode): void =>
+          folder.children.forEach((child) => {
+            if (child.type !== 'folder') return;
+            child.look = { ...child.look, template: look.template };
+            spread(child);
+          });
+        if (isRecursive) spread(node);
+        return { ...disk, trash };
+      }),
+
+    insertMedium: (id) =>
+      applyMutation((disk, trash) => {
+        const inserted = disk.media.find((medium) => medium.id === id);
+        if (!inserted) throw new FsError('ENOENT', `Disque inconnu : ${id}`);
+        disk.media.forEach((medium) => {
+          if (DRIVE_OF[medium.kind] === DRIVE_OF[inserted.kind]) medium.isInserted = medium === inserted;
+        });
+        return { ...disk, trash };
+      }),
+
+    ejectDrive: (drive) =>
+      applyMutation((disk, trash) => {
+        const medium = mediumIn(disk.media, drive);
+        if (!medium) throw new FsError('ENOTREADY', `Lecteur vide : ${drive}`);
+        medium.isInserted = false;
+        return { ...disk, trash };
+      }),
+
+    formatDrive: (drive, label, files = []) =>
+      applyMutation((disk, trash) => {
+        const medium = mediumIn(disk.media, drive);
+        if (!medium) throw new FsError(drive === DRIVE ? 'EPERM' : 'ENOTREADY', `Formatage impossible : ${drive}`);
+        // Un CD ne se formate pas, sauf le réinscriptible, qui s'efface.
+        if (medium.kind !== 'floppy' && medium.kind !== 'usb' && medium.kind !== 'cdrw') throw new FsError('EREADONLYDISK', `Formatage impossible : ${drive}`);
+        medium.root = { ...emptyVolume(systemNow(), label), children: files };
+        return { ...disk, trash };
+      }),
+
+    setVolumeLabel: (drive, label) =>
+      applyMutation((disk, trash) => {
+        const medium = mediumIn(disk.media, drive);
+        if (!isValidLabel(label, medium?.kind ?? 'disk')) throw new FsError('EINVAL', `Nom de volume invalide : ${label}`);
+        const volume = readable(disk, joinSegments([], drive));
+        if (medium && medium.kind !== 'floppy' && medium.kind !== 'usb') throw new FsError('EREADONLYDISK', `Disque en lecture seule : ${drive}`);
+        volume.label = label || undefined;
+        return { ...disk, trash };
+      }),
+
+    burnDisc: (label) =>
+      applyMutation((disk, trash) => {
+        const medium = mediumIn(disk.media, 'D:');
+        if (!medium?.root) throw new FsError('ENOTREADY', 'Lecteur vide : D:');
+        if (!isRecordable(medium)) throw new FsError('EREADONLYDISK', 'CD non inscriptible');
+        medium.root.children.forEach((child) => delete child.pending);
+        medium.root.label = label || undefined;
+        // La tour de CD vierges ne se vide jamais.
+        if (medium.kind === 'cdr' && !disk.media.some(({ kind, root }) => kind === 'cdr' && root?.children.length === 0)) {
+          disk.media.push({ ...medium, id: `cd-r-${disk.media.length}`, isInserted: false, root: emptyVolume(systemNow()) });
+        }
+        return { ...disk, trash };
+      }),
+
+    addToDisc: (files) =>
+      applyMutation((disk, trash) => {
+        const volume = readable(disk, 'D:\\');
+        const names = new Set(files.map(({ name }) => name.toLowerCase()));
+        volume.children = [...volume.children.filter(({ name }) => !names.has(name.toLowerCase())), ...files.map(freshCopy)];
+        return { ...disk, trash };
+      }),
+
+    discardPending: () =>
+      applyMutation((disk, trash) => {
+        const volume = mediumIn(disk.media, 'D:')?.root;
+        if (volume) volume.children = volume.children.filter(({ pending }) => !pending);
+        return { ...disk, trash };
+      }),
+
     deletePermanently: (path) =>
-      applyMutation((root, trash) => {
+      applyMutation((disk, trash) => {
         const { segments } = splitPath(path);
         if (segments.length === 0) throw new FsError('EPERM', 'Impossible de supprimer la racine', path);
-        const parent = resolveNode(root, segments.slice(0, -1));
+        const parent = resolveNode(writable(disk, path), segments.slice(0, -1));
         if (!parent || parent.type !== 'folder') {
           throw new FsError('ENOENT', `Élément introuvable : ${path}`, path);
         }
@@ -416,7 +597,7 @@ export const useFsStore = create<FsState>((set, get) => {
         const now = systemNow();
         parent.children = parent.children.filter((child) => child !== node);
         parent.modifiedAt = now;
-        return { root, trash };
+        return { ...disk, trash };
       }),
 
     listTrash: () => [...get().trash],
@@ -427,7 +608,7 @@ export const useFsStore = create<FsState>((set, get) => {
     reset: () => {
       const fresh = createInitialFs();
       saveFs(fresh);
-      set({ root: fresh.root, trash: fresh.trash });
+      set({ root: fresh.root, trash: fresh.trash, media: fresh.media });
     },
   };
 });

@@ -38,6 +38,20 @@
   }
 }
 
+.picture {
+  flex-shrink: 0;
+  align-self: stretch;
+  object-fit: cover;
+  object-position: top left;
+  // Sa hauteur ne décide pas de celle de la page.
+  height: 0;
+  min-height: 100%;
+
+  @media (max-width: 520px) {
+    display: none;
+  }
+}
+
 .body {
   display: flex;
   flex: 1;
@@ -70,6 +84,12 @@
   legend {
     color: #0046d5;
   }
+}
+
+.inner {
+  display: flex;
+  flex: 1;
+  min-height: 0;
 }
 
 .header {

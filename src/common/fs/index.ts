@@ -12,6 +12,10 @@ export type {
   FsDirEntry,
   FsStat,
   FsAttributes,
+  FolderLook,
+  FolderTemplate,
+  FsMedium,
+  MediumKind,
   TrashItem,
   PersistedFs,
 } from './types';
@@ -19,6 +23,8 @@ export { FsError } from './errors';
 export type { FsErrorCode } from './errors';
 export {
   DRIVE,
+  isRoot,
+  rootOf,
   SEPARATOR,
   ROOT_PATH,
   normalizePath,
@@ -30,6 +36,8 @@ export {
   isSameOrDescendant,
   isValidName,
 } from './paths';
+export type { DriveLetter } from './paths';
+export { DRIVE_OF, isRecordable, isRemovable, isValidLabel, mediumIn, occupiedBytes, pendingFiles, volumeRoot } from './media';
 export { resolveNode } from './tree';
 export { AUDIO_EXTENSIONS, extensionOf, fileKind, IMAGE_EXTENSIONS, TEXT_EXTENSIONS } from './fileTypes';
 export type { FileKind } from './fileTypes';

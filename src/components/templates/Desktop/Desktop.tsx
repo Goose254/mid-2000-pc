@@ -11,6 +11,7 @@ import { useSystemStore } from '@/common/stores/systemStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { wallpaperImage } from '@/common/wallpapers';
 import { WindowErrorBoundary } from '@/components/organisms/ErrorBoundary/WindowErrorBoundary';
+import { FileJobsLayer } from '@/components/organisms/FileJobs/FileJobsLayer';
 import { FileDragLayer } from '@/components/organisms/FileDrag/FileDragLayer';
 import { Taskbar } from '@/components/organisms/Taskbar/Taskbar';
 import { TooltipLayer } from '@/components/organisms/TooltipLayer/TooltipLayer';
@@ -92,6 +93,7 @@ export const Desktop: React.FC = () => {
 
       <Taskbar />
       <FileDragLayer />
+      <FileJobsLayer />
       <TooltipLayer />
       <InputEffects />
       <PowerManager />

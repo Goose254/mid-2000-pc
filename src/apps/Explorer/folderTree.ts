@@ -7,6 +7,7 @@ import {
   ControlPanelIcon,
   DesktopFolderIcon,
   driveLabel,
+  drives,
   folderDisplayName,
   folderIcon,
   folderLocation,
@@ -19,7 +20,6 @@ import {
   sameLocation,
   SPECIAL_PATHS,
   TRASH,
-  VIRTUAL_DRIVES,
 } from './model';
 
 export interface TreeNode {
@@ -75,7 +75,7 @@ export const desktopNode = (showHidden: boolean): TreeNode => ({
       icon: MyComputerIcon,
       location: COMPUTER,
       children: () => [
-        ...VIRTUAL_DRIVES.map((drive) => {
+        ...drives().map((drive) => {
           const id = `drive:${drive.id}`;
           const { location } = drive;
           return {

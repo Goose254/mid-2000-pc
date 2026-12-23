@@ -1,5 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import type { NewEntryKind } from '@/common/fs/operations';
 import { useUndoStore } from '@/common/fs/undoStore';
 import { useAppsStore } from '@/common/stores/appsStore';
@@ -71,7 +72,7 @@ export const DesktopContextMenu: React.FC<DesktopContextMenuProps> = ({
           <MenuSeparator />
           <MenuItem label={t('showDesktopIcons')} mark={showIcons && 'check'} onClick={onToggleIcons} />
           <MenuItem label={t('lockWebItemsOnDesktop')} disabled />
-          <MenuItem label={t('runDesktopCleanupWizard')} disabled />
+          <MenuItem label={t('runDesktopCleanupWizard')} onClick={() => void useAppsStore.getState().launchApp('fldrclnr.dll')} />
         </FloatingMenu>
       </MenuItem>
       <MenuItem label={t('refresh')} onClick={onRefresh} />
@@ -80,7 +81,7 @@ export const DesktopContextMenu: React.FC<DesktopContextMenuProps> = ({
       <MenuItem label={t('pasteShortcut')} disabled={!canPaste} onClick={onPasteShortcut} />
       {undoKind && <MenuItem label={tExplorer(`menu.edit.undoKind.${undoKind}`)} info="Ctrl+Z" onClick={onUndo} />}
       <MenuSeparator />
-      <NewFileMenu onCreate={onCreate} />
+      <NewFileMenu dir={SPECIAL_PATHS.desktop} onCreate={onCreate} />
       <MenuSeparator />
       <MenuItem
         label={t('properties')}

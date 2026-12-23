@@ -8,7 +8,7 @@ import { FolderPicker } from '@/components/organisms/FolderPicker/FolderPicker';
 import { PropertiesDialog } from '@/components/organisms/PropertiesDialog/PropertiesDialog';
 
 import { driveToItem, entryToItem, ExplorerItem } from '../items';
-import { COMPUTER, isDriveRoot, Location, locationIcon, SPECIAL_PATHS, VIRTUAL_DRIVES } from '../model';
+import { COMPUTER, driveAt, isDriveRoot, Location, locationIcon, SPECIAL_PATHS, VIRTUAL_DRIVES } from '../model';
 import { useExplorer } from '../useExplorer';
 import { FolderOptionsDialog } from './FolderOptionsDialog';
 
@@ -17,7 +17,7 @@ const locationTarget = (location: Location): ExplorerItem | 'recycleBin' => {
   if (location.kind === 'trash') return 'recycleBin';
   const path = location.kind === 'folder' ? location.path : ROOT_PATH;
   const stat = isDriveRoot(path) ? null : useFsStore.getState().stat(path);
-  return stat ? entryToItem(stat) : driveToItem(VIRTUAL_DRIVES[0]);
+  return stat ? entryToItem(stat) : driveToItem(driveAt(path) ?? VIRTUAL_DRIVES[0]);
 };
 
 /** Boîte de dialogue ou message ouvert dans la fenêtre. */
@@ -30,7 +30,7 @@ export const ExplorerDialogs: React.FC = () => {
   return (
     <>
       {dialog?.kind === 'properties' && (
-        <PropertiesDialog windowId={windowId} target={dialog.item ?? locationTarget(state.location)} onClose={closeDialog} />
+        <PropertiesDialog windowId={windowId} target={dialog.item ?? locationTarget(state.location)} tab={dialog.tab} onClose={closeDialog} />
       )}
       {dialog?.kind === 'folderOptions' && <FolderOptionsDialog windowId={windowId} onClose={closeDialog} />}
       {dialog?.kind === 'about' && (

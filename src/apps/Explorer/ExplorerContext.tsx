@@ -12,7 +12,7 @@ import React, { useEffect, useMemo, useReducer, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { openPath } from '@/apps/openPath';
-import { getBaseName, getParentPath, ROOT_PATH, useFsStore } from '@/common/fs';
+import { FsError, getBaseName, getParentPath, isRecordable, useFsStore } from '@/common/fs';
 import type { FsDirEntry } from '@/common/fs';
 import {
   createEntry,
@@ -20,15 +20,16 @@ import {
   deleteQuestion,
   emptyRecycleBin,
   fsErrorMessage,
-  pasteFiles,
   renameEntry,
   requestDeletion,
-  transferFiles,
   NewEntryKind,
 } from '@/common/fs/operations';
 import { useUndoStore } from '@/common/fs/undoStore';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { FileClipboard, useFileClipboardStore } from '@/common/stores/fileClipboardStore';
+import { startTransfer } from '@/common/stores/fileJobsStore';
+import { askMedium, openFormat } from '@/apps/Drives/actions';
+import { playDrive } from '@/apps/Drives/autoPlay';
 import { useFolderOptionsStore } from '@/common/stores/folderOptionsStore';
 import { LanStatus, useLanStatus } from '@/common/stores/networkStore';
 import { useUsersStore } from '@/common/stores/usersStore';
@@ -37,19 +38,23 @@ import { useWindowsStore } from '@/common/stores/windowsStore';
 
 import { playSound } from '@/common/sound/playSound';
 import { APPLETS } from './controlPanel';
-import { appletToItem, driveToItem, entryToItem, ExplorerGroup, ExplorerItem, groupItems, sortItems, trashToItem } from './items';
+import { appletToItem, driveToItem, entryToItem, ExplorerGroup, canRename, ExplorerItem, groupItems, sortItems, trashToItem } from './items';
 import {
   COMPUTER,
   CONTROL_PANEL,
+  driveAt,
+  drives,
   FOLDER_ICONS,
   folderLocation,
+  isDriveRoot,
+  letterOf,
   Location,
   locationIcon,
   locationTitle,
   parentLocation,
   SPECIAL_PATHS,
   TRASH,
-  VIRTUAL_DRIVES,
+  VirtualDrive,
 } from './model';
 import type { ExplorerLaunchArgs } from './locations';
 import { searchFiles } from './search';
@@ -77,7 +82,7 @@ const readItems = (location: Location, showHidden: boolean, lanStatus: LanStatus
     case 'computer':
       return [
         ...COMPUTER_FOLDERS.flatMap((path) => fs.stat(path) ?? []).map(computerFolderItem),
-        ...VIRTUAL_DRIVES.map(driveToItem),
+        ...drives().map(driveToItem),
       ];
     case 'trash':
       return fs.trash.map(trashToItem);
@@ -142,12 +147,23 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({
     if (location.kind === 'computer') {
       const computerGroups = [
         { title: t('group.files'), items: all.filter((item) => item.kind === 'folder'), isSorted: true },
-        { title: t('group.hardDisks'), items: all.filter((item) => item.totalBytes !== undefined) },
-        { title: t('group.removable'), items: all.filter((item) => item.notReady) },
+        { title: t('group.hardDisks'), items: all.filter((item) => item.drive?.group === 'hdd') },
+        { title: t('group.removable'), items: all.filter((item) => item.drive?.group === 'removable') },
       ].map(({ title, items: found, isSorted }) => ({ title, items: isSorted ? found : sortItems(found, sortKey, sortDir) }));
       return { groups: computerGroups, items: computerGroups.flatMap((group) => group.items) };
     }
     const sorted = sortItems(all, sortKey, sortDir);
+    // Un CD inscriptible sépare ce qui attend d'être gravé de ce qui l'est déjà.
+    if (location.kind === 'folder' && isDriveRoot(location.path)) {
+      const medium = driveAt(location.path)?.medium;
+      if (medium && isRecordable(medium) && all.some((item) => item.isPending)) {
+        const discGroups = [
+          { title: t('group.pending'), items: sorted.filter((item) => item.isPending) },
+          { title: t('group.burned'), items: sorted.filter((item) => !item.isPending) },
+        ];
+        return { groups: discGroups, items: discGroups.flatMap((group) => group.items) };
+      }
+    }
     if (!state.showGroups) return { groups: null, items: sorted };
     const grouped = groupItems(sorted, sortKey);
     return { groups: grouped, items: grouped.flatMap((group) => group.items) };
@@ -169,9 +185,10 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({
   useEffect(() => {
     if (currentFolderPath === null) return;
     const fs = useFsStore.getState();
-    let existing = currentFolderPath;
-    while (existing !== ROOT_PATH && !fs.exists(existing)) existing = getParentPath(existing) ?? ROOT_PATH;
-    if (existing !== currentFolderPath) dispatch({ type: 'replace', location: folderLocation(existing) });
+    let existing: string | null = currentFolderPath;
+    while (existing !== null && !fs.exists(existing)) existing = getParentPath(existing);
+    // Disque retiré : il ne reste que le Poste de travail.
+    if (existing !== currentFolderPath) dispatch({ type: 'replace', location: existing === null ? COMPUTER : folderLocation(existing) });
   }, [root, currentFolderPath]);
 
   const showError = (title: string, text: string | null) => {
@@ -190,9 +207,21 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({
     if (result !== 'opened') showError(getBaseName(path), tCommon(`files.${result}`, { name: getBaseName(path) }));
   };
 
+  /** Lecteur vide : quel disque y mettre ? Disque neuf : on propose de le formater. */
+  const prepareDrive = (drive: VirtualDrive) => {
+    const letter = letterOf(drive);
+    if (!drive.medium) {
+      askMedium(letter, true);
+      return;
+    }
+    setMessage({ title: t('message.unformattedTitle'), text: t('message.unformatted', { drive: drive.id }), icon: 'question', onConfirm: () => openFormat(letter) });
+  };
+
   const open = (item: ExplorerItem) => {
-    if (item.notReady) {
-      showError(item.label, t('message.notReady'));
+    if (item.drive && item.notReady) {
+      prepareDrive(item.drive);
+    } else if (item.drive?.medium && playDrive(item.drive.medium)) {
+      // Le CD s'est lancé : son dossier ne s'ouvre pas.
     } else if (item.action === 'folderOptions') {
       setDialog({ kind: 'folderOptions' });
     } else if (item.action) {
@@ -224,6 +253,7 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({
     else if (stat?.type === 'folder') navigate(folderLocation(stat.path));
     else if (stat) openFile(stat.path);
     else if (/^(https?:\/\/|www\.)/i.test(typed)) openPath(typed);
+    else if (/^[ade]:\\?$/i.test(typed) && driveAt(typed)?.location === null) prepareDrive(driveAt(typed)!);
     else showError(tCommon('places.myComputer'), t('message.pathNotFound', { path: typed }));
   };
 
@@ -263,13 +293,21 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({
   const beginRename = (key: string) => {
     // F2 arrive ici quel que soit l'élément : lecteurs, Corbeille et dossiers
     // système n'ont pas de nom modifiable.
-    if (items.some((item) => item.key === key && item.editable)) dispatch({ type: 'beginRename', key });
+    if (items.some((item) => item.key === key && canRename(item))) dispatch({ type: 'beginRename', key });
   };
 
   const commitRename = (key: string, input: string) => {
     dispatch({ type: 'endRename' });
     const item = items.find((candidate) => candidate.key === key);
     const typed = input.trim();
+    if (item?.drive) {
+      try {
+        useFsStore.getState().setVolumeLabel(letterOf(item.drive), typed);
+      } catch (error) {
+        showError(tCommon('files.renameErrorTitle'), error instanceof FsError && error.code === 'EINVAL' ? t('message.badVolume') : fsErrorMessage(error));
+      }
+      return;
+    }
     if (!item?.path || typed === '' || typed === item.label) return;
     // L'extension masquée n'est pas perdue.
     const newName = typed + item.name.slice(item.label.length);
@@ -306,18 +344,17 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({
 
   const pasteError = (error: string | null) => showError(tCommon('files.pasteErrorTitle'), error);
 
-  const sendTo: ExplorerContextValue['sendTo'] = (place) => {
-    if (place === 'myDocuments') pasteError(transferFiles(copyablePaths, SPECIAL_PATHS.myDocuments, 'copy'));
-    else pasteError(createShortcuts(copyablePaths, place === 'here' ? currentFolderPath ?? ROOT_PATH : SPECIAL_PATHS.desktop));
-  };
+  const shortcutPaths = selectedItems.flatMap((item) => item.path ?? []);
+  /** Raccourci sur place ; vers un lecteur, il ne peut aller que sur le Bureau. */
+  const createShortcutHere = () => pasteError(createShortcuts(shortcutPaths, currentFolderPath ?? SPECIAL_PATHS.desktop));
 
-  const dropFiles: ExplorerContextValue['dropFiles'] = (paths, target, isCopy) => {
+  const dropFiles: ExplorerContextValue['dropFiles'] = (paths, target, op) => {
     if (target.kind === 'trash') {
       requestDeletion(paths, false, setMessage, clearSelection);
       return;
     }
     // Lâché dans son propre dossier : rien ne bouge, comme sous Windows.
-    pasteError(transferFiles(paths, target.path, isCopy ? 'copy' : 'move'));
+    startTransfer(paths, target.path, op, pasteError);
   };
 
   const undo = () => {
@@ -379,15 +416,20 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({
     setClipboard,
     clipboard,
     paste: () => {
-      if (currentFolderPath) pasteError(pasteFiles(currentFolderPath));
+      if (!currentFolderPath || !clipboard) return;
+      if (clipboard.op === 'cut') useFileClipboardStore.getState().setClipboard(null);
+      startTransfer(clipboard.paths, currentFolderPath, clipboard.op === 'cut' ? 'move' : 'copy', pasteError);
     },
     pasteShortcut: () => {
       if (currentFolderPath && clipboard) pasteError(createShortcuts(clipboard.paths, currentFolderPath));
     },
-    sendTo,
+    copyablePaths,
+    createShortcutHere,
+    showTransferError: pasteError,
+    prepareDrive,
     dropFiles,
     transferSelection: (directory, op) => {
-      pasteError(transferFiles(op === 'move' ? selectedPaths : copyablePaths, directory, op));
+      startTransfer(op === 'move' ? selectedPaths : copyablePaths, directory, op, pasteError);
     },
     undoKind,
     undo,

@@ -5,8 +5,8 @@ import styles from './FileDialog.module.scss';
 
 import { entryToItem, ExplorerItem } from '@/apps/Explorer/items';
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
-import { COMPUTER_ICONS, folderDisplayName, MYDOCS_ICONS } from '@/apps/Explorer/model';
-import { childPath, extensionOf, getBaseName, getParentPath, isValidName, normalizePath, ROOT_PATH, useFsStore } from '@/common/fs';
+import { COMPUTER_ICONS, drives, folderDisplayName, folderIcon, MYDOCS_ICONS } from '@/apps/Explorer/model';
+import { childPath, extensionOf, getBaseName, getParentPath, isRoot, isValidName, normalizePath, ROOT_PATH, rootOf, useFsStore } from '@/common/fs';
 import { createEntry, fsErrorMessage } from '@/common/fs/operations';
 import { Button } from '@/components/atoms/Button/Button';
 import { Input } from '@/components/atoms/Input/Input';
@@ -22,7 +22,6 @@ import BackIcon from '@/assets/explorer-icons/back.png';
 import ViewsIcon from '@/assets/explorer-icons/views.png';
 import CreateFolderIcon from '@/assets/icons/task-new-folder.png';
 import DesktopIcon from '@/assets/icons/desktop-place.svg';
-import DriveIcon from '@/assets/icons/local-disk.svg';
 import NetworkIcon from '@/assets/icons/network-places.svg';
 import RecentIcon from '@/assets/icons/recent-documents.svg';
 import FolderIcon from '@/assets/icons/folder.svg';
@@ -93,6 +92,12 @@ export const FileDialog: React.FC<FileDialogProps> = ({
   };
   const title = t(mode === 'open' ? 'openTitle' : 'saveTitle');
 
+  /** Racines des lecteurs prêts ; elles changent avec les disques insérés. */
+  const roots = useMemo(() => {
+    void root;
+    return drives().flatMap(({ location }) => (location?.kind === 'folder' ? [location.path] : []));
+  }, [root]);
+
   const items = useMemo(() => {
     void root; // relit le dossier quand le disque change
     const fs = useFsStore.getState();
@@ -102,18 +107,18 @@ export const FileDialog: React.FC<FileDialogProps> = ({
     };
     const entries =
       directory === RECENT ? recentPaths.flatMap(stat)
-      : directory === COMPUTER ? stat(ROOT_PATH)
+      : directory === COMPUTER ? roots.flatMap(stat)
       : directory === NETWORK || !fs.exists(directory) ? []
       : fs.readDir(directory);
     return entries
       .filter((entry) => entry.type === 'folder' || (filter.extensions?.includes(extensionOf(entry.name)) ?? true))
       .map(entryToItem);
-  }, [root, directory, filter, recentPaths]);
+  }, [root, roots, directory, filter, recentPaths]);
 
   // « Regarder dans » : les grands lieux, et les dossiers qui mènent à celui affiché.
   const places = useMemo(() => {
     const chain: string[] = [];
-    if (!isPlace(directory)) for (let path = directory; path !== ROOT_PATH; path = parentOf(path)) chain.unshift(path);
+    if (!isPlace(directory)) for (let path = directory; !isRoot(path); path = parentOf(path)) chain.unshift(path);
     const [desktop, documents] = [SPECIAL_PATHS.desktop, SPECIAL_PATHS.myDocuments];
     const start = [documents, desktop].find((path) => chain.includes(path));
     const below = (path: string, depth: number) =>
@@ -125,11 +130,13 @@ export const FileDialog: React.FC<FileDialogProps> = ({
       { path: documents, depth: 1 },
       ...below(documents, 2),
       { path: COMPUTER, depth: 1 },
-      { path: ROOT_PATH, depth: 2 },
-      ...(start ? [] : chain.map((path, index) => ({ path, depth: index + 3 }))),
+      ...roots.flatMap((drive) => [
+        { path: drive, depth: 2 },
+        ...(start || isPlace(directory) || rootOf(directory) !== drive ? [] : chain.map((path, index) => ({ path, depth: index + 3 }))),
+      ]),
       { path: NETWORK, depth: 1 },
     ];
-  }, [directory]);
+  }, [directory, roots]);
   const placeName = (path: string): string =>
     path === RECENT ? t('recent') : path === NETWORK ? t('network') : path === COMPUTER ? tCommon('places.myComputer') : folderDisplayName(path);
   const placeIcon = (path: string): string =>
@@ -138,7 +145,7 @@ export const FileDialog: React.FC<FileDialogProps> = ({
     : path === COMPUTER ? COMPUTER_ICONS[16]
     : path === SPECIAL_PATHS.desktop ? DesktopIcon
     : path === SPECIAL_PATHS.myDocuments ? MYDOCS_ICONS[16]
-    : path === ROOT_PATH ? DriveIcon
+    : isRoot(path) ? folderIcon(path)
     : FolderIcon;
 
   const goTo = (path: string) => {
@@ -212,7 +219,7 @@ export const FileDialog: React.FC<FileDialogProps> = ({
     { path: COMPUTER, icon: COMPUTER_ICONS[32] },
     { path: NETWORK, icon: NetworkIcon },
   ];
-  const parent = directory === ROOT_PATH ? COMPUTER : isPlace(directory) ? null : parentOf(directory);
+  const parent = isPlace(directory) ? null : isRoot(directory) ? COMPUTER : parentOf(directory);
 
   return (
     <>

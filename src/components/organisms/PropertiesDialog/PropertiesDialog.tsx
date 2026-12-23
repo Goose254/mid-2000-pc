@@ -2,21 +2,34 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './PropertiesDialog.module.scss';
 
+import { useAutoPlayStore, CONTENTS } from '@/apps/Drives/autoPlay';
+import { useRecordingStore } from '@/apps/Drives/recording';
+import { canRename } from '@/apps/Explorer/items';
 import type { ExplorerItem } from '@/apps/Explorer/items';
+import type { PropertiesTab } from '@/apps/Explorer/useExplorer';
 import {
+  canCustomize,
+  fileSystemOf,
   FileTextIcon,
+  folderLook,
+  folderTemplate,
   formatBytes,
   formatDiskSize,
   formatLongDateTime,
+  letterOf,
   pickIcon,
 } from '@/apps/Explorer/model';
-import { fileKind, FsFolderNode, getParentPath, resolveNode, splitPath, useFsStore } from '@/common/fs';
+import { fileKind, FolderLook, FsFolderNode, getParentPath, useFsStore } from '@/common/fs';
 import { fsErrorMessage, renameEntry } from '@/common/fs/operations';
 import { useRecycleBinStore } from '@/common/stores/recycleBinStore';
+import { useAppsStore } from '@/common/stores/appsStore';
+import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { Input } from '@/components/atoms/Input/Input';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { SheetDialog } from '@/components/organisms/PropertySheet/SheetDialog';
+import { CustomizePage } from './CustomizePage';
+import { AutoPlayDraft, AutoPlayPage, RecordingPage } from './DrivePages';
 
 /** Taille d'un bloc du disque : un fichier en occupe un nombre entier. */
 const CLUSTER = 4096;
@@ -26,6 +39,8 @@ interface PropertiesDialogProps {
   /** Élément décrit, ou la Corbeille elle-même. */
   target: ExplorerItem | 'recycleBin';
   onClose: () => void;
+  /** Onglet montré à l'ouverture ; « Général » par défaut. */
+  tab?: PropertiesTab;
 }
 
 /** Fichiers, dossiers et octets contenus dans un dossier, à toute profondeur. */
@@ -61,7 +76,7 @@ const Row: React.FC<{ label: string; children: React.ReactNode }> = ({ label, ch
   </div>
 );
 
-/** Cadre commun : une feuille à un seul onglet, « Général ». */
+/** Cadre commun : l'onglet « Général », et parfois d'autres. */
 const Sheet: React.FC<{
   windowId?: string;
   title: string;
@@ -69,10 +84,21 @@ const Sheet: React.FC<{
   /** Enregistre ; `false` si c'est impossible, la boîte reste alors ouverte. */
   onApply: () => boolean;
   onClose: () => void;
+  /** Onglets qui suivent « Général ». */
+  others?: { id: PropertiesTab; label: string; content: React.ReactNode }[];
+  tab?: PropertiesTab;
   children: React.ReactNode;
-}> = ({ children, ...sheet }) => {
+}> = ({ children, others = [], tab, ...sheet }) => {
   const { t } = useTranslation('Explorer');
-  return <SheetDialog {...sheet} tabs={[{ label: t('properties.general'), content: children }]} />;
+  return (
+    <SheetDialog
+      {...sheet}
+      width={340}
+      panelHeight={others.some(({ id }) => id === 'customize') ? 410 : 354}
+      initialTab={1 + others.findIndex(({ id }) => id === tab)}
+      tabs={[{ label: t('properties.general'), content: children }, ...others]}
+    />
+  );
 };
 
 /** Camembert « espace utilisé / espace libre » d'un lecteur. */
@@ -95,18 +121,53 @@ const DiskPie: React.FC<{ used: number }> = ({ used }) => {
   );
 };
 
-const DriveProperties: React.FC<{ windowId?: string; item: ExplorerItem; onClose: () => void }> = ({ windowId, item, onClose }) => {
+const DriveProperties: React.FC<{ windowId?: string; item: ExplorerItem; tab?: PropertiesTab; onClose: () => void }> = ({ windowId, item, tab, onClose }) => {
   const { t } = useTranslation('Explorer');
-  const { totalBytes = 0, freeBytes = 0 } = item;
+  const { t: tDrives } = useTranslation('Drives');
+  const { t: tCommon } = useTranslation();
+  const { totalBytes = 0, freeBytes = 0, drive } = item;
+  const autoPlay = useAutoPlayStore();
+  const recording = useRecordingStore();
+  const [label, setLabel] = useState(drive?.volume ?? '');
+  const [actions, setActions] = useState<AutoPlayDraft>(autoPlay.settings);
+  const [recordingDraft, setRecordingDraft] = useState(recording.settings);
+  const [error, setError] = useState<string | null>(null);
+  const isRenamed = canRename(item) && label.trim() !== (drive?.volume ?? '');
+  const hasNewActions = CONTENTS.some((content) => actions[content] !== autoPlay.settings[content]);
+  const hasNewRecording = JSON.stringify(recordingDraft) !== JSON.stringify(recording.settings);
+  const isOptical = drive?.id === 'D';
+  const apply = (): boolean => {
+    if (hasNewActions) autoPlay.change(actions);
+    if (hasNewRecording) recording.change(recordingDraft);
+    if (!isRenamed || !drive) return true;
+    try {
+      useFsStore.getState().setVolumeLabel(letterOf(drive), label.trim());
+      return true;
+    } catch {
+      setError(t('message.badVolume'));
+      return false;
+    }
+  };
   return (
-    <Sheet windowId={windowId} title={t('properties.title', { name: item.label })} hasChanges={false} onApply={() => true} onClose={onClose}>
+    <Sheet
+      windowId={windowId}
+      title={t('properties.title', { name: item.label })}
+      hasChanges={isRenamed || hasNewActions || hasNewRecording}
+      onApply={apply}
+      onClose={onClose}
+      tab={tab}
+      others={[
+        ...(isOptical || drive?.id === 'E' ? [{ id: 'autoPlay' as const, label: tDrives('autoPlay.tab'), content: <AutoPlayPage draft={actions} onChange={setActions} /> }] : []),
+        ...(isOptical ? [{ id: 'recording' as const, label: tDrives('burn.tab'), content: <RecordingPage draft={recordingDraft} onChange={setRecordingDraft} /> }] : []),
+      ]}
+    >
       <div className={styles.header}>
         <img src={pickIcon(item.icons, 32)} alt="" />
-        <Input value={item.label.replace(/ \(.*$/, '')} readOnly aria-label={t('column.name')} />
+        <Input value={label} readOnly={!canRename(item)} maxLength={32} aria-label={t('column.name')} onChange={({ target }) => setLabel(target.value)} />
       </div>
       <hr />
       <Row label={t('properties.type')}>{item.typeLabel}</Row>
-      <Row label={t('properties.fileSystem')}>{totalBytes ? 'NTFS' : 'RAW'}</Row>
+      <Row label={t('properties.fileSystem')}>{drive ? fileSystemOf(drive) : 'RAW'}</Row>
       <hr />
       {[
         { key: 'used', bytes: totalBytes - freeBytes, color: '#0000ff' },
@@ -128,8 +189,12 @@ const DriveProperties: React.FC<{ windowId?: string; item: ExplorerItem; onClose
       </div>
       <div className={styles.pie}>
         <DiskPie used={totalBytes ? 1 - freeBytes / totalBytes : 0} />
-        <span>{t('properties.drive', { name: item.label.match(/\((.)/)?.[1] })}</span>
+        <span>{t('properties.drive', { name: drive?.id })}</span>
+        {drive?.id === 'C' && (
+          <Button onClick={() => void useAppsStore.getState().launchApp('cleanmgr.exe')}>{t('properties.cleanup')}</Button>
+        )}
       </div>
+      {error && <MessageBox windowId={windowId} title={tCommon('files.renameErrorTitle')} icon="error" message={error} confirmLabel={tCommon('dialog.ok')} onConfirm={() => setError(null)} />}
     </Sheet>
   );
 };
@@ -153,19 +218,23 @@ const TrashItemProperties: React.FC<{ windowId?: string; item: ExplorerItem; onC
   );
 };
 
-const EntryProperties: React.FC<{ windowId?: string; item: ExplorerItem; path: string; onClose: () => void }> = ({
+const EntryProperties: React.FC<{ windowId?: string; item: ExplorerItem; path: string; tab?: PropertiesTab; onClose: () => void }> = ({
   windowId,
   item,
   path,
+  tab,
   onClose,
 }) => {
   const { t } = useTranslation('Explorer');
   const { t: tCommon } = useTranslation();
-  const node = useFsStore((state) => resolveNode(state.root, splitPath(path).segments));
+  const node = useFsStore((state) => state.node(path));
   const [name, setName] = useState(item.name);
   const [readOnly, setReadOnly] = useState(node?.readOnly ?? false);
   const [hidden, setHidden] = useState(node?.hidden ?? false);
   const [error, setError] = useState<string | null>(null);
+  const [look, setLook] = useState<FolderLook>(() => ({ ...folderLook(path), template: folderTemplate(path) }));
+  const [isRecursive, setIsRecursive] = useState(false);
+  const [initialLook, setInitialLook] = useState(look);
 
   // Supprimé pendant que la boîte est ouverte.
   if (!node) return null;
@@ -173,8 +242,16 @@ const EntryProperties: React.FC<{ windowId?: string; item: ExplorerItem; path: s
   const isRenamed = item.editable && name.trim() !== '' && name.trim() !== item.name;
   const hasNewAttributes = readOnly !== (node.readOnly ?? false) || hidden !== (node.hidden ?? false);
 
+  const hasNewLook = look !== initialLook || isRecursive;
+  const isCustomizable = node.type === 'folder' && canCustomize(path);
+
   const apply = (): boolean => {
     try {
+      if (hasNewLook && isCustomizable) {
+        useFsStore.getState().setFolderLook(path, look, isRecursive);
+        setInitialLook(look);
+        setIsRecursive(false);
+      }
       if (hasNewAttributes) useFsStore.getState().setAttributes(path, { readOnly, hidden });
       // Le chemin change : la boîte, liée à l'ancien, se ferme.
       if (isRenamed) {
@@ -198,7 +275,17 @@ const EntryProperties: React.FC<{ windowId?: string; item: ExplorerItem; path: s
       <Sheet
         windowId={windowId}
         title={t('properties.title', { name: item.label })}
-        hasChanges={isRenamed || hasNewAttributes}
+        hasChanges={isRenamed || hasNewAttributes || hasNewLook}
+        tab={tab}
+        others={
+          isCustomizable
+            ? [{
+                id: 'customize',
+                label: t('customize.tab'),
+                content: <CustomizePage windowId={windowId} path={path} look={look} isRecursive={isRecursive} onChange={setLook} onRecursiveChange={setIsRecursive} />,
+              }]
+            : []
+        }
         onApply={apply}
         onClose={onClose}
       >
@@ -301,9 +388,9 @@ const RecycleBinProperties: React.FC<{ windowId?: string; onClose: () => void }>
 };
 
 /** « Propriétés » d'un fichier, d'un dossier, d'un lecteur ou de la Corbeille. */
-export const PropertiesDialog: React.FC<PropertiesDialogProps> = ({ target, ...props }) => {
+export const PropertiesDialog: React.FC<PropertiesDialogProps> = ({ target, tab, ...props }) => {
   if (target === 'recycleBin') return <RecycleBinProperties {...props} />;
-  if (target.kind === 'drive') return <DriveProperties item={target} {...props} />;
+  if (target.kind === 'drive') return <DriveProperties item={target} tab={tab} {...props} />;
   if (target.path === null) return <TrashItemProperties item={target} {...props} />;
-  return <EntryProperties key={target.path} item={target} path={target.path} {...props} />;
+  return <EntryProperties key={target.path} item={target} path={target.path} tab={tab} {...props} />;
 };

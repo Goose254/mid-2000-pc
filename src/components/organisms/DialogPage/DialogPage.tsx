@@ -9,6 +9,8 @@ const Origin = createContext<readonly [number, number]>([0, 0]);
 
 interface DialogPageProps {
   size: [width: number, height: number];
+  /** Boîte à part, écrite en Microsoft Sans Serif. */
+  isDialog?: boolean;
   children: React.ReactNode;
 }
 
@@ -17,8 +19,8 @@ interface DialogPageProps {
  * des ressources de Windows XP, lues sur le CD. `PropertySheet` et `Dialog` lui
  * laissent toute leur surface.
  */
-export const DialogPage: React.FC<DialogPageProps> = ({ size: [width, height], children }) => (
-  <div data-page="" className={styles.page} style={{ width, height }}>
+export const DialogPage: React.FC<DialogPageProps> = ({ size: [width, height], isDialog = false, children }) => (
+  <div data-page="" className={isDialog ? `${styles.page} ${styles.sansSerif}` : styles.page} style={{ width, height }}>
     {children}
   </div>
 );

@@ -16,7 +16,14 @@
             "rename": "Rename",
             "properties": "Properties",
             "close": "Close",
-            "openContaining": "Open Containing Folder"
+            "openContaining": "Open Containing Folder",
+            "format": "Format...",
+            "eject": "Eject",
+            "insert": "Insert a disk...",
+            "autoPlay": "AutoPlay",
+            "extractAll": "Extract All...",
+            "burn": "Write these files to CD",
+            "eraseDisc": "Erase this CD-RW"
         },
         "edit": {
             "label": "Edit",
@@ -44,7 +51,8 @@
             "arrange": "Arrange Icons by",
             "groups": "Show in Groups",
             "goTo": "Go To",
-            "refresh": "Refresh"
+            "refresh": "Refresh",
+            "customize": "Customize This Folder..."
         },
         "favorites": {
             "label": "Favorites",
@@ -106,7 +114,9 @@
         "today": "Today",
         "yesterday": "Yesterday",
         "lastWeek": "Last week",
-        "older": "Older"
+        "older": "Older",
+        "pending": "Files Ready to Be Written to the CD",
+        "burned": "Files Currently on the CD"
     },
     "drive": {
         "C": "Local Disk (C:)",
@@ -114,7 +124,10 @@
         "D": "CD Drive (D:)",
         "localDisk": "Local Disk",
         "floppy": "3½-Inch Floppy Disk",
-        "cd": "CD Drive"
+        "cd": "CD Drive",
+        "E": "Removable Disk (E:)",
+        "removable": "Removable Disk",
+        "audio": "Audio CD (D:)"
     },
     "type": {
         "system": "System Folder",
@@ -142,7 +155,8 @@
         "applet": "Control Panel",
         "internetShortcut": "Internet Shortcut",
         "movie": "Windows Media Audio/Video file",
-        "movieProject": "Windows Movie Maker Project"
+        "movieProject": "Windows Movie Maker Project",
+        "cdTrack": "CD Audio Track"
     },
     "unit": {
         "bytes_one": "{{value}} byte",
@@ -200,7 +214,19 @@
         "printPictures": "Print pictures",
         "playAll": "Play all",
         "playSelection": "Play selection",
-        "buyMusic": "Shop for music online"
+        "buyMusic": "Shop for music online",
+        "eject": "Eject this disk",
+        "insert": "Insert a disk",
+        "format": "Format this disk",
+        "burning": "CD Writing Tasks",
+        "burn": "Write these files to CD",
+        "discard": "Delete temporary files",
+        "erase": "Erase this CD-RW",
+        "archive": "Folder Tasks",
+        "extract": "Extract all files",
+        "discardQuestion": "Are you sure you want to delete the files from the CD?",
+        "videos": "Video Tasks",
+        "playVideos": "Play all"
     },
     "details": {
         "fileSystem": "File System: {{value}}",
@@ -213,8 +239,10 @@
         "size": "Size: {{value}}"
     },
     "message": {
-        "notReady": "Please insert a disk into the drive.",
-        "pathNotFound": "Cannot find '{{path}}'. Make sure the path or Internet address is correct."
+        "pathNotFound": "Cannot find '{{path}}'. Make sure the path or Internet address is correct.",
+        "unformattedTitle": "Disk is not formatted",
+        "unformatted": "The disk in drive {{drive}} is not formatted.\n\nDo you want to format it now?",
+        "badVolume": "The volume label is not valid. Please enter a valid volume label."
     },
     "transfer": {
         "copyTitle": "Copy Items",
@@ -254,7 +282,8 @@
         "readOnly": "Read-only",
         "hidden": "Hidden",
         "bypassRecycleBin": "Do not move files to the Recycle Bin.\nRemove files immediately when deleted.",
-        "confirmDelete": "Display delete confirmation dialog"
+        "confirmDelete": "Display delete confirmation dialog",
+        "cleanup": "Disk Cleanup"
     },
     "folderOptions": {
         "title": "Folder Options",
@@ -522,5 +551,38 @@
         },
         "shortcutType": "Shortcut"
     },
-    "userDocuments": "{{name}}'s Documents"
+    "userDocuments": "{{name}}'s Documents",
+    "mail": {
+        "subject": "Emailing: {{names}}",
+        "body_one": "Your file is ready to be sent as an attachment:\n\n{{names}}\n",
+        "body_other": "Your files are ready to be sent as attachments:\n\n{{names}}\n"
+    },
+    "customize": {
+        "tab": "Customize",
+        "kind": "What kind of folder do you want?",
+        "template": "Use this folder type as a template:",
+        "recursive": "Also apply this template to all subfolders",
+        "pictures": "Folder pictures",
+        "picturesHelp": "For Thumbnails view, you can put a picture on this folder to remind you of the contents.",
+        "preview": "Preview:",
+        "choosePicture": "Choose Picture...",
+        "defaults": "Restore Default",
+        "icons": "Folder icons",
+        "iconsHelp": "For all views except Thumbnails, you can change the standard \"folder\" icon to another icon.",
+        "changeIcon": "Change Icon...",
+        "iconTitle": "Change Icon",
+        "iconFile": "Look for icons in this file:",
+        "iconList": "Select an icon from the list below:",
+        "browse": "Browse...",
+        "imageFiles": "Image Files",
+        "templates": {
+            "documents": "Documents (for any file type)",
+            "pictures": "Pictures (best for many files)",
+            "photoAlbum": "Photo Album (best for fewer files)",
+            "music": "Music (best for audio files and playlists)",
+            "musicArtist": "Music Artist (best for works by one artist)",
+            "musicAlbum": "Music Album (best for tracks from one album)",
+            "videos": "Videos"
+        }
+    }
 }

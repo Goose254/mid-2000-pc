@@ -8,7 +8,10 @@ import type { MediaPlayerLaunchArgs } from '@/apps/MediaPlayer/main';
 import type { PictureViewerLaunchArgs } from '@/apps/PictureViewer/main';
 import { getAppById } from '@/apps/registry';
 import { WEB_SITES } from '@/common/constants/webSites';
-import { fileKind } from '@/common/fs';
+import { askMedium, ejectMedium, openBurnWizard, openFormat } from '@/apps/Drives/actions';
+import { fileKind, isRecordable, pendingFiles, useFsStore } from '@/common/fs';
+import BurnIcon from '@/assets/icons/cd-burn.png';
+import CdIcon from '@/assets/icons/cd-drive.svg';
 import { useFolderOptionsStore } from '@/common/stores/folderOptionsStore';
 import { useAppsStore } from '@/common/stores/appsStore';
 import HelpIcon from '@/assets/icons/help.svg';
@@ -27,20 +30,28 @@ import DocumentsIcon from '@/assets/icons/task-documents.png';
 import NetworkIcon from '@/assets/icons/task-network.png';
 import SoftwareIcon from '@/assets/icons/task-software.png';
 
+import { extractAll } from '@/apps/ShellWizards/launch';
 import {
+  COMPRESSED_ICONS,
   COMPUTER,
   CONTROL_PANEL,
   ControlPanelIcon,
+  driveAt,
+  fileSystemOf,
   FolderIcon,
   folderLocation,
   folderTypeLabel,
   formatDateTime,
   formatDiskSize,
+  isArchive,
+  isDriveRoot,
   isMusicFolder,
   isPictureFolder,
+  letterOf,
   Location,
   locationIcon,
   locationTitle,
+  mediumIcon,
   NETWORK_PLACES,
   MUSIC_ICONS,
   PICS_ICONS,
@@ -48,6 +59,7 @@ import {
   sameLocation,
   SharedFolderIcon,
   SPECIAL_PATHS,
+  VirtualDrive,
 } from '../model';
 import { systemTasks } from '../systemFolders';
 import { useExplorer } from '../useExplorer';
@@ -113,6 +125,41 @@ export const TaskPane: React.FC = () => {
   const single = selectedItems.length === 1 ? selectedItems[0] : null;
   const isMultiple = selectedItems.length > 1;
 
+  /** Poste de travail : ce que l'on fait au lecteur choisi. */
+  const driveTasks = (drive?: VirtualDrive): Task[] => {
+    if (!drive || drive.id === 'C') return [{ label: t('task.insert'), icon: CdIcon, onClick: () => askMedium() }];
+    const letter = letterOf(drive);
+    return [
+      ...(drive.medium ? [{ label: t('task.eject'), icon: drive.icon, onClick: () => ejectMedium(letter) }] : []),
+      ...(drive.id === 'E' ? [] : [{ label: t('task.insert'), icon: CdIcon, onClick: () => askMedium(letter) }]),
+      ...(drive.medium && drive.id !== 'D' ? [{ label: t('task.format'), icon: drive.icon, onClick: () => openFormat(letter) }] : []),
+    ];
+  };
+
+  /** CD inscriptible et dossier compressé ont leur propre section, en tête. */
+  const containerTasks = (): { title: string; list: Task[]; picture: string } | null => {
+    if (location.kind !== 'folder') return null;
+    const { path } = location;
+    const archive = isArchive(path) ? path : single?.kind === 'folder' && single.path && isArchive(single.path) ? single.path : null;
+    if (archive) {
+      return { title: t('task.archive'), picture: COMPRESSED_ICONS[32], list: [{ label: t('task.extract'), icon: COMPRESSED_ICONS[16], onClick: () => extractAll(archive) }] };
+    }
+    const medium = isDriveRoot(path) ? driveAt(path)?.medium : undefined;
+    if (!medium || !isRecordable(medium)) return null;
+    const hasPending = pendingFiles(medium).length > 0;
+    const discard = () =>
+      explorer.setMessage({ title: t('task.discard'), text: t('task.discardQuestion'), icon: 'warning', onConfirm: () => useFsStore.getState().discardPending() });
+    return {
+      title: t('task.burning'),
+      picture: mediumIcon(medium),
+      list: [
+        { label: t('task.burn'), icon: BurnIcon, onClick: hasPending ? () => openBurnWizard() : undefined },
+        { label: t('task.discard'), icon: DeleteIcon, onClick: hasPending ? discard : undefined },
+        ...(medium.kind === 'cdrw' ? [{ label: t('task.erase'), icon: mediumIcon(medium), onClick: medium.root?.children.length ? () => openBurnWizard({ erase: true }) : undefined }] : []),
+      ],
+    };
+  };
+
   const tasks = (): { title: string; list: Task[]; picture?: string } => {
     if (location.kind === 'control') {
       const { options } = explorer;
@@ -159,6 +206,7 @@ export const TaskPane: React.FC = () => {
           { label: t('task.systemInfo'), icon: ChecklistIcon, onClick: launcher('sysdm.cpl') },
           { label: t('task.addRemove'), icon: SoftwareIcon, onClick: launcher('appwiz.cpl') },
           { label: t('task.changeSetting'), icon: ControlPanelIcon, onClick: () => navigate(CONTROL_PANEL) },
+          ...driveTasks(single?.drive),
         ],
       };
     }
@@ -230,7 +278,7 @@ export const TaskPane: React.FC = () => {
       ],
     };
   };
-  const media = mediaTasks();
+  const media = containerTasks() ?? mediaTasks();
 
   // Le dossier parent, puis les emplacements habituels, sans celui où on est.
   const places: Location[] = [];
@@ -310,7 +358,7 @@ const Details: React.FC = () => {
     lines = [item.comment ?? item.typeLabel];
     if (item.freeBytes !== undefined && item.totalBytes !== undefined) {
       lines.push(
-        t('details.fileSystem', { value: 'NTFS' }),
+        t('details.fileSystem', { value: item.drive ? fileSystemOf(item.drive) : 'NTFS' }),
         t('details.free', { value: formatDiskSize(item.freeBytes) }),
         t('details.total', { value: formatDiskSize(item.totalBytes) })
       );

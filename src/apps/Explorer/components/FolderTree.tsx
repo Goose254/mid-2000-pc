@@ -5,7 +5,7 @@ import styles from './chrome.module.scss';
 
 import { PaneHeader } from '@/components/atoms/PaneHeader/PaneHeader';
 import { driveToItem } from '../items';
-import { VIRTUAL_DRIVES } from '../model';
+import { drives } from '../model';
 import { useExplorer } from '../useExplorer';
 import { TreeView } from './TreeView';
 
@@ -31,7 +31,7 @@ export const FolderTree: React.FC = () => {
               navigate(node.location);
               return;
             }
-            const drive = VIRTUAL_DRIVES.find((candidate) => node.id === `drive:${candidate.id}`);
+            const drive = drives().find((candidate) => node.id === `drive:${candidate.id}`);
             if (drive) open(driveToItem(drive));
           }}
         />

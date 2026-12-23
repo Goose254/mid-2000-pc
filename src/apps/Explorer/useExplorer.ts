@@ -15,12 +15,16 @@ import type { FileClipboard } from '@/common/stores/fileClipboardStore';
 import type { UndoKind } from '@/common/fs/undoStore';
 import type { FolderOptions } from '@/common/stores/folderOptionsStore';
 import type { ExplorerGroup, ExplorerItem } from './items';
-import type { Location } from './model';
+import type { Location, VirtualDrive } from './model';
+import type { TransferOp } from '@/common/stores/fileJobsStore';
 import type { ExplorerAction, ExplorerState } from './state';
+
+/** Onglet montré à l'ouverture des propriétés. */
+export type PropertiesTab = 'customize' | 'autoPlay' | 'recording';
 
 export type DialogState =
   /** Propriétés d'un élément, ou de l'emplacement courant (`null`). */
-  | { kind: 'properties'; item: ExplorerItem | null }
+  | { kind: 'properties'; item: ExplorerItem | null; tab?: PropertiesTab }
   | { kind: 'folderOptions' }
   | { kind: 'about' }
   /** Choix du dossier où copier ou déplacer la sélection. */
@@ -28,7 +32,7 @@ export type DialogState =
 
 export interface MessageState {
   title: string;
-  icon: 'warning' | 'error' | 'info';
+  icon: 'warning' | 'error' | 'info' | 'question';
   text: string;
   /** Présent, la boîte est une question Oui / Non. */
   onConfirm?: () => void;
@@ -80,10 +84,15 @@ export interface ExplorerContextValue {
   clipboard: FileClipboard | null;
   paste: () => void;
   pasteShortcut: () => void;
-  /** Raccourci sur le Bureau ou sur place ; copie dans Mes documents. */
-  sendTo: (place: 'desktop' | 'myDocuments' | 'here') => void;
+  /** Chemins sélectionnés que l'on peut copier : tout, sauf les lecteurs. */
+  copyablePaths: string[];
+  createShortcutHere: () => void;
+  /** Montre l'erreur d'une copie, s'il y en a une. */
+  showTransferError: (error: string | null) => void;
+  /** Lecteur vide ou disque neuf : demande un disque, ou propose de formater. */
+  prepareDrive: (drive: VirtualDrive) => void;
   /** Fichiers glissés (d'ici ou d'ailleurs) et lâchés sur une cible. */
-  dropFiles: (paths: string[], target: DropTarget, isCopy: boolean) => void;
+  dropFiles: (paths: string[], target: DropTarget, op: TransferOp) => void;
   transferSelection: (directory: string, op: 'copy' | 'move') => void;
   /** Dernière opération que « Annuler » peut défaire. */
   undoKind: UndoKind | null;

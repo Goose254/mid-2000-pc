@@ -16,7 +16,14 @@
             "rename": "Renommer",
             "properties": "Propriétés",
             "close": "Fermer",
-            "openContaining": "Ouvrir le dossier contenant l'élément"
+            "openContaining": "Ouvrir le dossier contenant l'élément",
+            "format": "Formater...",
+            "eject": "Éjecter",
+            "insert": "Insérer un disque...",
+            "autoPlay": "Exécution automatique",
+            "extractAll": "Extraire tout...",
+            "burn": "Graver ces fichiers sur le CD-ROM",
+            "eraseDisc": "Effacer ce CD-RW"
         },
         "edit": {
             "label": "Edition",
@@ -44,7 +51,8 @@
             "arrange": "Réorganiser les icônes par",
             "groups": "Afficher par groupes",
             "goTo": "Atteindre",
-            "refresh": "Actualiser"
+            "refresh": "Actualiser",
+            "customize": "Personnaliser ce dossier..."
         },
         "favorites": {
             "label": "Favoris",
@@ -106,7 +114,9 @@
         "today": "Aujourd'hui",
         "yesterday": "Hier",
         "lastWeek": "La semaine dernière",
-        "older": "Plus ancien"
+        "older": "Plus ancien",
+        "pending": "Fichiers prêts à être gravés sur le CD",
+        "burned": "Fichiers actuellement sur le CD"
     },
     "drive": {
         "C": "Disque local (C:)",
@@ -114,7 +124,10 @@
         "D": "Lecteur CD (D:)",
         "localDisk": "Disque local",
         "floppy": "Disquette 3½ pouces",
-        "cd": "Lecteur CD"
+        "cd": "Lecteur CD",
+        "E": "Disque amovible (E:)",
+        "removable": "Disque amovible",
+        "audio": "CD audio (D:)"
     },
     "type": {
         "system": "Dossier système",
@@ -142,7 +155,8 @@
         "applet": "Panneau de configuration",
         "internetShortcut": "Raccourci Internet",
         "movie": "Fichier vidéo Windows Media",
-        "movieProject": "Projet Windows Movie Maker"
+        "movieProject": "Projet Windows Movie Maker",
+        "cdTrack": "Piste de CD audio"
     },
     "unit": {
         "bytes_one": "{{value}} octet",
@@ -200,7 +214,19 @@
         "printPictures": "Imprimer les images",
         "playAll": "Lire tout",
         "playSelection": "Lire la sélection",
-        "buyMusic": "Acheter de la musique en ligne"
+        "buyMusic": "Acheter de la musique en ligne",
+        "eject": "Éjecter ce disque",
+        "insert": "Insérer un disque",
+        "format": "Formater ce disque",
+        "burning": "Gravure de CD",
+        "burn": "Graver ces fichiers sur le CD-ROM",
+        "discard": "Supprimer les fichiers temporaires",
+        "erase": "Effacer ce CD-RW",
+        "archive": "Gestion du dossier",
+        "extract": "Extraire tous les fichiers",
+        "discardQuestion": "Voulez-vous vraiment supprimer les fichiers du CD ?",
+        "videos": "Gestion des vidéos",
+        "playVideos": "Lire tout"
     },
     "details": {
         "fileSystem": "Système de fichiers : {{value}}",
@@ -213,8 +239,10 @@
         "size": "Taille : {{value}}"
     },
     "message": {
-        "notReady": "Insérez un disque dans le lecteur.",
-        "pathNotFound": "Impossible de trouver « {{path}} ». Vérifiez le chemin ou l'adresse Internet, puis réessayez."
+        "pathNotFound": "Impossible de trouver « {{path}} ». Vérifiez le chemin ou l'adresse Internet, puis réessayez.",
+        "unformattedTitle": "Le disque n'est pas formaté",
+        "unformatted": "Le disque dans le lecteur {{drive}} n'est pas formaté.\n\nVoulez-vous le formater maintenant ?",
+        "badVolume": "Le nom de volume n'est pas valide. Veuillez entrer un nom de volume valide."
     },
     "transfer": {
         "copyTitle": "Copier les éléments",
@@ -254,7 +282,8 @@
         "readOnly": "Lecture seule",
         "hidden": "Caché",
         "bypassRecycleBin": "Ne pas déplacer les fichiers vers la Corbeille.\nSupprimer les fichiers dès leur suppression.",
-        "confirmDelete": "Afficher la demande de confirmation de suppression"
+        "confirmDelete": "Afficher la demande de confirmation de suppression",
+        "cleanup": "Nettoyage de disque"
     },
     "folderOptions": {
         "title": "Options des dossiers",
@@ -522,5 +551,38 @@
         },
         "shortcutType": "Raccourci"
     },
-    "userDocuments": "Documents de {{name}}"
+    "userDocuments": "Documents de {{name}}",
+    "mail": {
+        "subject": "Envoi de : {{names}}",
+        "body_one": "Votre fichier est prêt à être envoyé en pièce jointe :\n\n{{names}}\n",
+        "body_other": "Vos fichiers sont prêts à être envoyés en pièces jointes :\n\n{{names}}\n"
+    },
+    "customize": {
+        "tab": "Personnaliser",
+        "kind": "Quel type de dossier voulez-vous ?",
+        "template": "Utilisez ce type de dossier comme modèle :",
+        "recursive": "Appliquer également ce modèle à tous les sous-dossiers",
+        "pictures": "Images du dossier",
+        "picturesHelp": "Pour afficher les miniatures, vous pouvez associer une image à ce dossier pour vous rappeler de son contenu.",
+        "preview": "Aperçu :",
+        "choosePicture": "Choisir une image...",
+        "defaults": "Paramètres par défaut",
+        "icons": "Icônes du dossier",
+        "iconsHelp": "Pour tous les affichages à l'exception des miniatures, vous pouvez remplacer l'icône de dossier standard par une autre.",
+        "changeIcon": "Changer d'icône...",
+        "iconTitle": "Changer d'icône",
+        "iconFile": "Rechercher des icônes dans ce fichier :",
+        "iconList": "Sélectionner une icône dans la liste ci-dessous :",
+        "browse": "Parcourir...",
+        "imageFiles": "Fichiers image",
+        "templates": {
+            "documents": "Documents (pour tous les types de fichiers)",
+            "pictures": "Images (préférable pour plusieurs fichiers)",
+            "photoAlbum": "Album photo (préférable pour un nombre de fichiers peu important)",
+            "music": "Musique (préférable pour les fichiers audio et la sélection)",
+            "musicArtist": "Artiste musical (préférable pour les œuvres d'un artiste)",
+            "musicAlbum": "Album de musique (préférable pour les pistes d'un album)",
+            "videos": "Vidéos"
+        }
+    }
 }

@@ -39,7 +39,9 @@
         "erase": "Deletes one or more files.\n\nDEL [/Q] names",
         "mkdir": "Creates a directory.\n\nMD path",
         "rename": "Renames a file or files.\n\nREN path name",
-        "rmdir": "Removes a directory.\n\nRD [/S] [/Q] path"
+        "rmdir": "Removes a directory.\n\nRD [/S] [/Q] path",
+        "format": "Formats a disk for use with Windows XP.\n\nFORMAT volume:",
+        "label": "Creates, changes, or deletes the volume label of a disk.\n\nLABEL [drive:] [label]"
     },
     "error": {
         "unknown": "'{{name}}' is not recognized as an internal or external command,\noperable program or batch file.",
@@ -61,7 +63,15 @@
         "help": "This command is not supported by the help utility.  Try \"{{name}} /?\".",
         "variable": "Environment variable {{name}} not defined",
         "process": "ERROR: The process \"{{name}}\" not found.",
-        "pingUnknown": "Ping request could not find host {{host}}. Please check the name and try again."
+        "pingUnknown": "Ping request could not find host {{host}}. Please check the name and try again.",
+        "noDrive": "The system cannot find the drive specified.",
+        "unformatted": "The volume does not contain a recognized file system.\nPlease make sure that all required file system drivers are loaded and that the\nvolume is not corrupted.",
+        "writeProtected": "The media is write protected.",
+        "space": "There is not enough space on the disk.",
+        "formatDrive": "Required parameter missing -",
+        "formatInUse": "Format cannot run because the volume is in use by another process.",
+        "formatDisc": "This disc cannot be formatted: use CD writing in Windows Explorer.",
+        "badLabel": "Invalid characters in volume label"
     },
     "version": "Version",
     "dirMark": "<DIR>",
@@ -71,7 +81,7 @@
     "bytesFree": "bytes free",
     "total": "Total Files Listed:",
     "directoryOf": "Directory of {{path}}",
-    "volume": " Volume in drive C has no label.\n Volume Serial Number is 5C3A-1F02",
+    "volume": " Volume in drive {{drive}} has no label.\n Volume Serial Number is {{serial}}",
     "copied_one": "        {{count}} file(s) copied.",
     "copied_other": "        {{count}} file(s) copied.",
     "currentDate": "The current date is: {{date}}",
@@ -94,5 +104,15 @@
     "pingReply": "Reply from 127.0.0.1: bytes=32 time<1ms TTL=128",
     "pingEnd": "Ping statistics for 127.0.0.1:\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),\nApproximate round trip times in milli-seconds:\n    Minimum = 0ms, Maximum = 0ms, Average = 0ms",
     "ipconfig": "\nWindows IP Configuration\n\n\nEthernet adapter Local Area Connection:\n\n        Connection-specific DNS Suffix  . :\n        IP Address. . . . . . . . . . . . : 192.168.1.10\n        Subnet Mask . . . . . . . . . . . : 255.255.255.0\n        Default Gateway . . . . . . . . . : 192.168.1.1",
-    "systeminfo": "\nHost Name:                 {{name}}\nOS Name:                   Microsoft Windows XP Home Edition\nOS Version:                5.1.2600 Service Pack 3 Build 2600\nRegistered Owner:          {{owner}}\nProduct ID:                55274-640-1011873-23081\nSystem Type:               X86-based PC\nProcessor(s):              AMD Athlon(tm) 64 Processor 4000+, 2.41 GHz\nWindows Directory:         C:\\WINDOWS\nSystem Directory:          C:\\WINDOWS\\system32\nTotal Physical Memory:     2,048 MB"
+    "systeminfo": "\nHost Name:                 {{name}}\nOS Name:                   Microsoft Windows XP Home Edition\nOS Version:                5.1.2600 Service Pack 3 Build 2600\nRegistered Owner:          {{owner}}\nProduct ID:                55274-640-1011873-23081\nSystem Type:               X86-based PC\nProcessor(s):              AMD Athlon(tm) 64 Processor 4000+, 2.41 GHz\nWindows Directory:         C:\\WINDOWS\nSystem Directory:          C:\\WINDOWS\\system32\nTotal Physical Memory:     2,048 MB",
+    "volumeNamed": " Volume in drive {{drive}} is {{name}}\n Volume Serial Number is {{serial}}",
+    "labelQuestion": "Volume label (11 characters, ENTER for none)? ",
+    "format": {
+        "insert": "Insert new disk for drive {{drive}}\nand press ENTER when ready... ",
+        "warning": "WARNING, ALL DATA ON REMOVABLE DISK\n{{drive}} WILL BE LOST!\nProceed with Format (Y/N)? ",
+        "working": "The type of the file system is FAT.\nVerifying {{size}}\nInitializing the File Allocation Table (FAT)...",
+        "name": "Volume label (11 characters, ENTER for none)? ",
+        "done": "Format complete.\n\n{{total}} bytes total disk space.\n{{total}} bytes available on disk.\n",
+        "again": "Format another (Y/N)? "
+    }
 }

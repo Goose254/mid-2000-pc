@@ -1,0 +1,114 @@
+/**
+ * Disquettes, CD et clé USB : ce qu'on glisse dans les lecteurs `A:`, `D:` et
+ * `E:`. Fonctions pures ; le store (`fsStore.ts`) garde la boîte de disques et
+ * ce qui est inséré.
+ */
+import { DRIVE, DriveLetter, splitPath } from './paths';
+import { byteLength, createFileNode, createFolderNode } from './tree';
+import type { FsFolderNode, FsMedium, FsNode, MediumKind } from './types';
+
+export const DRIVE_OF: Record<MediumKind, DriveLetter> = { floppy: 'A:', usb: 'E:', system: 'D:', audio: 'D:', cdr: 'D:', cdrw: 'D:' };
+
+export const FLOPPY_BYTES = 1_457_664;
+const CD_BYTES = 700 * 1024 ** 2;
+const USB_BYTES = 128 * 1024 ** 2;
+
+/** Place prise sur le disque : un fichier occupe des blocs entiers. */
+const BLOCK = 512;
+export const occupiedBytes = (node: FsNode): number =>
+  node.type === 'file' ? Math.ceil(node.size / BLOCK) * BLOCK : node.children.reduce((sum, child) => sum + occupiedBytes(child), 0);
+
+export const isRecordable = ({ kind }: FsMedium): boolean => kind === 'cdr' || kind === 'cdrw';
+
+/** Fichiers copiés vers un CD, mais pas encore gravés. */
+export const pendingFiles = (medium: FsMedium | null): FsNode[] =>
+  medium && isRecordable(medium) ? (medium.root?.children.filter(({ pending }) => pending) ?? []) : [];
+
+export const mediumIn = (media: FsMedium[], drive: DriveLetter): FsMedium | null =>
+  media.find(({ kind, isInserted }) => isInserted && DRIVE_OF[kind] === drive) ?? null;
+
+/** Racine du volume qui porte un chemin ; `null` si le lecteur est vide ou son disque jamais formaté. */
+export const volumeRoot = (disk: { root: FsFolderNode; media: FsMedium[] }, path: string): FsFolderNode | null => {
+  const { drive } = splitPath(path);
+  return drive === DRIVE ? disk.root : mediumIn(disk.media, drive)?.root ?? null;
+};
+
+/** Un lecteur amovible n'a pas de Corbeille : ce qu'on y supprime est perdu. */
+export const isRemovable = (path: string): boolean => {
+  try {
+    return splitPath(path).drive !== DRIVE;
+  } catch {
+    return false;
+  }
+};
+
+export const emptyVolume = (now: number, label = ''): FsFolderNode => ({ ...createFolderNode('', now), ...(label && { label }) });
+
+const folder = (name: string, now: number, children: FsNode[]): FsFolderNode => ({ ...createFolderNode(name, now), children });
+
+/** Fichier du CD de Windows : seule sa taille compte, on ne l'ouvre pas. */
+const stub = (name: string, size: number, now: number): FsNode => ({ ...createFileNode(name, '', now), size });
+
+const README = `<html><head><title>Windows XP</title></head><body>
+<h1>Notes de publication</h1>
+<p>Ce CD contient les fichiers d'installation de Windows XP Professionnel, Service Pack 3.</p>
+<p>Windows est déjà installé sur cet ordinateur. Pour ajouter ou retirer des composants, ouvrez
+Ajout/Suppression de programmes dans le Panneau de configuration.</p>
+</body></html>`;
+
+/** Le CD d'installation, tel que l'Explorateur le montre. */
+const systemDisc = (now: number): FsFolderNode => ({
+  ...emptyVolume(now, 'GRTMPVOL_FR'),
+  children: [
+    folder('DOCS', now, []),
+    folder('DOTNETFX', now, [stub('DOTNETFX.EXE', 24_265_736, now)]),
+    folder('I386', now, [stub('NTLDR', 252_240, now), stub('NTDETECT.COM', 47_564, now), stub('TXTSETUP.SIF', 461_178, now), stub('DRIVER.CAB', 63_580_612, now), stub('SP3.CAB', 20_056_462, now)]),
+    folder('SUPPORT', now, [folder('TOOLS', now, [stub('SUPTOOLS.MSI', 1_054_208, now), stub('SUPPORT.CAB', 4_286_542, now)])]),
+    folder('VALUEADD', now, [folder('3RDPARTY', now, []), folder('MSFT', now, [])]),
+    createFileNode('AUTORUN.INF', '[AutoRun]\r\nopen=setup.exe\r\nicon=setup.exe,0\r\n', now),
+    createFileNode('LISEZMOI.HTM', README, now),
+    stub('SETUP.EXE', 2_584_576, now),
+    createFileNode('WIN51', 'Windows', now),
+    createFileNode('WIN51IP', 'Windows', now),
+    createFileNode('WIN51IP.SP3', 'Windows', now),
+  ],
+});
+
+const audioDisc = (tracks: string[], now: number): FsFolderNode => ({
+  ...emptyVolume(now),
+  children: tracks.map((track, index) => ({ ...createFileNode(`Piste${String(index + 1).padStart(2, '0')}.cda`, `builtin:${track}`, now), size: 44 })),
+});
+
+const homework = (now: number): FsFolderNode => ({
+  ...emptyVolume(now, 'EXPOSE'),
+  children: [
+    createFileNode('Plan de l\'exposé.txt', 'LES VOLCANS\r\n\r\n1. Comment naît un volcan ?\r\n2. Les deux grands types d\'éruption\r\n3. Vivre au pied d\'un volcan\r\n\r\nÀ rendre lundi. Penser aux images !\r\n', now),
+    createFileNode('À faire.txt', '- finir la partie 2\r\n- imprimer chez Mamie (plus d\'encre)\r\n- NE PAS enlever la disquette pendant que ça gratte\r\n', now),
+  ],
+});
+
+const usbKey = (now: number): FsFolderNode => ({
+  ...emptyVolume(now, 'CLE USB'),
+  children: [
+    folder('Photos', now, ['Coucher de soleil', 'Nénuphars'].map((name, index) => createFileNode(`${name}.jpg`, `builtin:${['sunset', 'water-lilies'][index]}`, now))),
+    createFileNode('Lisez-moi.txt', 'Clé de 128 Mo. Si vous la trouvez, merci de la rendre à son propriétaire !\r\n', now),
+  ],
+});
+
+/** La boîte de disques d'un PC neuf. */
+export const createMedia = (now: number, tracks: string[]): FsMedium[] => {
+  const medium = (id: string, kind: MediumKind, capacity: number, root: FsFolderNode | null): FsMedium => ({ id, kind, capacity, root, isInserted: false });
+  return [
+    medium('floppy-homework', 'floppy', FLOPPY_BYTES, homework(now)),
+    medium('floppy-new', 'floppy', FLOPPY_BYTES, null),
+    medium('cd-system', 'system', CD_BYTES, systemDisc(now)),
+    medium('cd-music', 'audio', CD_BYTES, audioDisc(tracks, now)),
+    medium('cd-r', 'cdr', CD_BYTES, emptyVolume(now)),
+    medium('cd-rw', 'cdrw', CD_BYTES, emptyVolume(now)),
+    medium('usb-key', 'usb', USB_BYTES, usbKey(now)),
+  ];
+};
+
+/** Nom de volume accepté par un lecteur : 11 caractères en FAT, 16 sur un CD. */
+export const isValidLabel = (label: string, kind: MediumKind | 'disk'): boolean =>
+  byteLength(label) <= (kind === 'floppy' || kind === 'usb' ? 11 : kind === 'disk' ? 32 : 16) && !/[*?/\\|.,;:+=[\]<>"]/.test(label);

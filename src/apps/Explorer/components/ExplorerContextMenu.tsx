@@ -10,9 +10,11 @@ import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
 import { FileMenuItems } from '@/components/organisms/FileMenu/FileMenuItems';
 import type { ExplorerItem } from '../items';
 import type { ExplorerLaunchArgs } from '../locations';
-import { folderLocation } from '../model';
+import { canCustomize, folderLocation } from '../model';
 import { useExplorer } from '../useExplorer';
-import { ArrangeMenu, NewMenu, SendToMenu, ViewModeItems } from './menus';
+import { canRename } from '../items';
+import { ArchiveItem } from './ArchiveItem';
+import { ArrangeMenu, DriveItems, NewMenu, SendToMenu, ViewModeItems } from './menus';
 
 /** Élément de la Corbeille : on le restaure, on ne l'ouvre pas. */
 const TrashItemMenu: React.FC<{ item: ExplorerItem }> = ({ item }) => {
@@ -37,7 +39,7 @@ const launchSearch = (folder: string) =>
 
 const ItemMenu: React.FC<{ item: ExplorerItem }> = ({ item }) => {
   const { t } = useTranslation('Explorer');
-  const { state, openSelection, navigate, setClipboard, sendTo, deleteSelection, beginRename, setDialog, currentFolderPath } =
+  const { state, openSelection, navigate, setClipboard, createShortcutHere, deleteSelection, prepareDrive, beginRename, setDialog } =
     useExplorer();
   if (item.kind === 'applet') {
     return (
@@ -56,7 +58,7 @@ const ItemMenu: React.FC<{ item: ExplorerItem }> = ({ item }) => {
 
   return (
     <>
-      <MenuItem label={t('menu.file.open')} primary onClick={navigateTo ? () => navigate(navigateTo) : openSelection} />
+      <MenuItem label={t('menu.file.open')} primary onClick={navigateTo ? () => navigate(navigateTo) : item.drive ? () => item.drive && prepareDrive(item.drive) : openSelection} />
       {item.kind !== 'file' && (
         <>
           <MenuItem
@@ -71,11 +73,12 @@ const ItemMenu: React.FC<{ item: ExplorerItem }> = ({ item }) => {
           />
         </>
       )}
+      <ArchiveItem item={item} />
       {item.kind === 'file' && item.path && <FileMenuItems path={item.path} />}
       {isResult && item.origin && (
         <MenuItem label={t('menu.file.openContaining')} onClick={() => navigate(folderLocation(item.origin ?? ''))} />
       )}
-      <MenuSeparator />
+      {item.drive ? <DriveItems drive={item.drive} /> : <MenuSeparator />}
       {!isDrive && (
         <>
           <SendToMenu />
@@ -87,11 +90,11 @@ const ItemMenu: React.FC<{ item: ExplorerItem }> = ({ item }) => {
       <MenuSeparator />
       <MenuItem
         label={t('menu.file.shortcut')}
-        disabled={item.path === null || currentFolderPath === null}
-        onClick={() => sendTo('here')}
+        disabled={item.path === null}
+        onClick={createShortcutHere}
       />
       <MenuItem label={t('menu.file.delete')} disabled={!item.editable} onClick={() => deleteSelection()} />
-      <MenuItem label={t('menu.file.rename')} disabled={!item.editable} onClick={() => beginRename(item.key)} />
+      <MenuItem label={t('menu.file.rename')} disabled={!canRename(item)} onClick={() => beginRename(item.key)} />
       <MenuSeparator />
       <MenuItem label={t('menu.file.properties')} onClick={() => setDialog({ kind: 'properties', item })} />
     </>
@@ -101,9 +104,10 @@ const ItemMenu: React.FC<{ item: ExplorerItem }> = ({ item }) => {
 const BackgroundMenu: React.FC = () => {
   const { t } = useTranslation('Explorer');
   const { t: tTrash } = useTranslation('common', { keyPrefix: 'explorer.recycleBin' });
-  const { state, clipboard, currentFolderPath, refresh, paste, pasteShortcut, undoKind, undo, trashCount, emptyTrash, showProperties } =
+  const { state, clipboard, currentFolderPath, refresh, paste, pasteShortcut, undoKind, undo, trashCount, emptyTrash, showProperties, setDialog } =
     useExplorer();
   const canPaste = clipboard !== null && currentFolderPath !== null;
+  const isCustomizable = currentFolderPath !== null && canCustomize(currentFolderPath);
   return (
     <>
       <MenuItem label={t('menu.view.label')}>
@@ -113,6 +117,7 @@ const BackgroundMenu: React.FC = () => {
       </MenuItem>
       <MenuSeparator />
       <ArrangeMenu />
+      {isCustomizable && <MenuItem label={t('menu.view.customize')} onClick={() => setDialog({ kind: 'properties', item: null, tab: 'customize' })} />}
       <MenuItem label={t('menu.view.refresh')} onClick={refresh} />
       <MenuSeparator />
       {state.location.kind === 'trash' ? (

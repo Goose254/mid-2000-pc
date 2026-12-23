@@ -21,7 +21,7 @@ import CharacterIcon from '@/assets/icons/task-network.png';
 import InternetSearchIcon from '@/assets/icons/task-web-search.png';
 import HelpIcon from '@/assets/icons/help.svg';
 import { SearchQuery } from '../locations';
-import { folderDisplayName, SPECIAL_PATHS } from '../model';
+import { drives, folderDisplayName, SPECIAL_PATHS } from '../model';
 import { useExplorer } from '../useExplorer';
 import { SearchCharacter } from './SearchCharacter';
 
@@ -63,7 +63,8 @@ export const SearchPane: React.FC = () => {
     (location.kind === 'search' ? location.folder : currentFolderPath) ?? ROOT_PATH
   );
 
-  const places = [ROOT_PATH, SPECIAL_PATHS.myDocuments, SPECIAL_PATHS.desktop, SPECIAL_PATHS.myPictures, SPECIAL_PATHS.myMusic];
+  const roots = drives().flatMap(({ location: root }) => (root?.kind === 'folder' ? [root.path] : []));
+  const places: string[] = [...roots, SPECIAL_PATHS.myDocuments, SPECIAL_PATHS.desktop, SPECIAL_PATHS.myPictures, SPECIAL_PATHS.myMusic];
   if (!places.includes(folder)) places.unshift(folder);
 
   const goTo = (next: Step) => {

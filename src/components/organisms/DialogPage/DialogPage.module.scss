@@ -5,10 +5,14 @@
 }
 
 // Les boîtes à part sont écrites en Microsoft Sans Serif, les feuilles en Tahoma.
+.sansSerif,
 .dialog {
   --font-ui: var(--font-dialog);
 
   font-family: var(--font-ui);
+}
+
+.dialog {
   // Sur un téléphone, la boîte défile dans son cadre.
   max-width: calc(100vw - 6px);
   max-height: calc(100vh - 70px);

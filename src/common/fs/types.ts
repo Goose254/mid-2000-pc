@@ -20,6 +20,33 @@ export interface FsAttributes {
   readOnly?: boolean;
   /** Absent des listes, sauf si l'utilisateur affiche les fichiers cachés. */
   hidden?: boolean;
+  /** À la racine d'un CD inscriptible : copié, mais pas encore gravé. */
+  pending?: boolean;
+}
+
+/** Modèles de dossier : ce que montre le volet des tâches, et l'affichage de départ. */
+export type FolderTemplate = 'documents' | 'pictures' | 'photoAlbum' | 'music' | 'musicArtist' | 'musicAlbum' | 'videos';
+
+/** Apparence choisie pour un dossier. */
+export interface FolderLook {
+  template?: FolderTemplate;
+  /** Image des miniatures : chemin d'un fichier du disque. */
+  picture?: string;
+  /** Icône, prise dans la liste de « Changer d'icône ». */
+  icon?: string;
+}
+
+export type MediumKind = 'floppy' | 'system' | 'audio' | 'cdr' | 'cdrw' | 'usb';
+
+/** Disquette, CD ou clé USB, dans son lecteur ou dans la boîte. */
+export interface FsMedium {
+  id: string;
+  kind: MediumKind;
+  isInserted: boolean;
+  /** Octets. */
+  capacity: number;
+  /** Son contenu ; `null` tant qu'elle n'a jamais été formatée. */
+  root: FsFolderNode | null;
 }
 
 /** Nœud fichier : porte le contenu et une taille dérivée (octets). */
@@ -45,6 +72,10 @@ export interface FsFileNode extends FsAttributes {
 
 /** Nœud dossier : contient ses enfants. */
 export interface FsFolderNode extends FsAttributes {
+  /** Nom de volume, à la racine d'un disque. */
+  label?: string;
+  /** Onglet « Personnaliser » des propriétés. */
+  look?: FolderLook;
   id: string;
   name: string;
   type: 'folder';
@@ -66,6 +97,7 @@ export interface FsDirEntry {
   modifiedAt: number;
   readOnly: boolean;
   hidden: boolean;
+  pending?: boolean;
   /** Chemin absolu normalisé de l'entrée. */
   path: string;
 }
@@ -79,6 +111,7 @@ export interface FsStat {
   modifiedAt: number;
   readOnly: boolean;
   hidden: boolean;
+  pending?: boolean;
   /** Chemin absolu normalisé du nœud. */
   path: string;
 }
@@ -101,6 +134,8 @@ export interface TrashItem {
 export interface PersistedFs {
   root: FsFolderNode;
   trash: TrashItem[];
+  /** La boîte de disques ; absente des disques enregistrés avant elle. */
+  media?: FsMedium[];
   /** Version du contenu fourni (voir `upgradeFs`) ; absente avant la 2. */
   version?: number;
 }

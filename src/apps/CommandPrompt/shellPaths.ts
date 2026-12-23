@@ -1,16 +1,18 @@
 /** Chemins et motifs tels que les comprend l'Invite de commandes. */
 import { childPath, getBaseName, getParentPath, normalizePath, useFsStore } from '@/common/fs';
 
-/** Chemin absolu de `path`, vu depuis `cwd` ; `null` s'il est invalide ou sur un autre lecteur. */
+/** Chemin absolu de `path`, vu depuis `cwd` ; `null` s'il est invalide ou sur un lecteur inconnu. */
 export const resolvePath = (cwd: string, path: string): string | null => {
   const text = path.replace(/\//g, '\\');
-  // « C: » seul désigne le dossier courant du lecteur, « C:nom » un fichier de ce dossier.
-  const relative = /^c:(?!\\)/i.test(text) ? text.slice(2) : text;
+  // « C: » seul désigne le dossier courant du lecteur, « C:nom » un fichier de ce dossier ;
+  // vu d'un autre lecteur, la racine.
+  const isHere = text.slice(0, 2).toLowerCase() === cwd.slice(0, 2).toLowerCase();
+  const relative = /^[a-z]:(?!\\)/i.test(text) ? (isHere ? text.slice(2) : `${text.slice(0, 2)}\\${text.slice(2)}`) : text;
   const isAbsolute = /^([a-z]:)?\\/i.test(relative);
   // Remonter au-dessus de la racine y reste.
   const segments: string[] = [];
   const full = isAbsolute ? relative : `${cwd}\\${relative}`;
-  const drive = full.match(/^[a-z]:/i)?.[0] ?? 'C:';
+  const drive = full.match(/^[a-z]:/i)?.[0] ?? cwd.slice(0, 2);
   for (const segment of full.replace(/^[a-z]:/i, '').split('\\')) {
     if (segment === '..') segments.pop();
     else if (segment !== '' && segment !== '.') segments.push(segment);

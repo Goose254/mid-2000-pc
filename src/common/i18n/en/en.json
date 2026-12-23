@@ -311,7 +311,16 @@
         "remoteDesktop": "Remote Desktop Connection",
         "phoneDialer": "Phone Dialer",
         "clipBook": "ClipBook Viewer",
-        "heavyWeather": "Heavy Weather"
+        "heavyWeather": "Heavy Weather",
+        "format": "Format",
+        "insertDisc": "Insert Disk",
+        "autoPlay": "AutoPlay",
+        "burn": "CD Writing Wizard",
+        "safeRemoval": "Safely Remove Hardware",
+        "windowsSetup": "Welcome to Microsoft Windows XP",
+        "extract": "Extraction Wizard",
+        "newShortcut": "Create Shortcut",
+        "desktopCleanup": "Desktop Cleanup Wizard"
     },
     "places": {
         "myComputer": "My Computer",
@@ -340,7 +349,11 @@
             "EPERM": "this operation is not allowed on this item.",
             "ENOENT": "the item no longer exists at this location.",
             "unknown": "the operation failed.",
-            "EREADONLY": "the file is read-only."
+            "EREADONLY": "the file is read-only.",
+            "ENOTREADY": "there is no disk in the drive.",
+            "EUNFORMATTED": "the disk in the drive is not formatted.",
+            "EREADONLYDISK": "the files on this CD-ROM drive are read-only. You cannot copy or move files to this CD-ROM drive.",
+            "ENOSPC": "there is not enough free disk space.\n\nDelete one or more files to free disk space, and then try again."
         },
         "noProgram": "Windows cannot open \"{{name}}\": no program is associated with this type of file.",
         "deleteTitle": "Confirm File Delete",
@@ -354,7 +367,10 @@
         "undoErrorTitle": "Cannot undo the operation",
         "newRichText": "New Rich Text Document",
         "newDocument": "New WordPad Document",
-        "newBitmap": "New Bitmap Image"
+        "newBitmap": "New Bitmap Image",
+        "newWave": "New Wave Sound",
+        "newArchive": "New Compressed (zipped) Folder",
+        "deleteErrorTitle": "Error Deleting File or Folder"
     },
     "dialog": {
         "ok": "OK",
@@ -621,5 +637,27 @@
         "close": "Close",
         "page": "Page {{page}}",
         "pages": "Pages {{from}}-{{to}}"
+    },
+    "fileJobs": {
+        "replaceTitle": "Confirm File Replace",
+        "replaceFolderTitle": "Confirm Folder Replace",
+        "exists": "This folder already contains a file named '{{name}}'.",
+        "existsReadOnly": "This folder already contains a read-only file named '{{name}}'.",
+        "folderExists": "This folder already contains a folder named '{{name}}'.\n\nIf the files in the existing folder have the same name as files in the folder you are moving or copying, they will be replaced. Do you still want to move or copy the folder?",
+        "replace": "Would you like to replace the existing file",
+        "with": "with this one?",
+        "modified": "modified: {{date}}",
+        "yes": "Yes",
+        "yesToAll": "Yes to All",
+        "no": "No",
+        "cancel": "Cancel",
+        "copying": "Copying...",
+        "moving": "Moving...",
+        "fromTo": "From '{{from}}' to '{{to}}'",
+        "secondsLeft_one": "{{count}} second remaining",
+        "secondsLeft_other": "{{count}} seconds remaining",
+        "copyHere": "Copy Here",
+        "moveHere": "Move Here",
+        "shortcutHere": "Create Shortcuts Here"
     }
 }

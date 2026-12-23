@@ -233,7 +233,8 @@
         "security": "Le service Centre de sécurité Windows a démarré.",
         "updates": "Installation réussie : Windows a correctement installé {{count}} mise(s) à jour.",
         "lanDown": "Le système a détecté que la carte NVIDIA nForce Networking Controller était déconnectée du réseau.",
-        "lanUp": "Le système a détecté que la carte NVIDIA nForce Networking Controller était connectée au réseau."
+        "lanUp": "Le système a détecté que la carte NVIDIA nForce Networking Controller était connectée au réseau.",
+        "usbKey": "Le périphérique « Périphérique de stockage de masse USB » a été installé."
     },
     "disks": {
         "open": "Ouvrir",

@@ -6,7 +6,7 @@
  */
 import i18n from 'i18next';
 import { systemDate } from '@/common/utils/systemClock';
-import { fileKind, useFsStore } from '@/common/fs';
+import { fileKind, occupiedBytes, useFsStore } from '@/common/fs';
 import type { FsDirEntry, TrashItem } from '@/common/fs';
 import { Applet, AppletAction, appletName } from './controlPanel';
 import type { ItemCommand } from './systemFolders';
@@ -22,6 +22,7 @@ import {
   formatDiskSize,
   formatSize,
   IconSet,
+  isArchive,
   isSystemFolder,
   Location,
   pickIcon,
@@ -76,8 +77,12 @@ export interface ExplorerItem {
   commands?: ItemCommand[];
   /** Imprimante par défaut : son icône porte une coche. */
   isDefault?: boolean;
-  /** Lecteur non prêt (disquette/CD vide) → message d'erreur au double-clic. */
+  /** Lecteur vide, ou disque jamais formaté : l'ouvrir pose une question. */
   notReady?: boolean;
+  /** Le lecteur lui-même. */
+  drive?: VirtualDrive;
+  /** Copié sur un CD, pas encore gravé. */
+  isPending?: boolean;
 }
 
 const entryLabel = (type: FsDirEntry['type'], name: string, path: string): string =>
@@ -92,6 +97,12 @@ const iconsOf = (entry: FsDirEntry): IconSet => {
   return entryIconSet(stat ?? entry);
 };
 
+/** Ce que pèse un dossier compressé : un peu plus de la moitié de son contenu. */
+const archiveSize = (path: string): number => {
+  const node = useFsStore.getState().node(path);
+  return 22 + (node ? Math.round(occupiedBytes(node) * 0.55) : 0);
+};
+
 /** Entrée de dossier FS → élément d'affichage. */
 export const entryToItem = (entry: FsDirEntry): ExplorerItem => ({
   key: entry.path,
@@ -101,15 +112,23 @@ export const entryToItem = (entry: FsDirEntry): ExplorerItem => ({
   icon: pickIcon(iconsOf(entry), 32),
   icons: iconsOf(entry),
   typeLabel: entryTypeLabel(entry),
-  size: entry.size,
+  size: isArchive(entry.path) && entry.type === 'folder' ? archiveSize(entry.path) : entry.size,
   modifiedAt: entry.modifiedAt,
   navigateTo: entry.type === 'folder' ? folderLocation(entry.path) : null,
   path: entry.path,
   editable: !isSystemFolder(entry.path),
   secondary: entry.type === 'folder' ? '' : undefined,
   hidden: entry.hidden,
+  isPending: entry.pending,
   shortcut: fileKind(entry.name) === 'shortcut',
 });
+
+/** Un lecteur se renomme aussi : c'est son nom de volume qui change. */
+export const canRename = (item: ExplorerItem): boolean =>
+  item.editable || (item.drive !== undefined && (item.drive.group === 'hdd' || (item.drive.medium?.root != null && ['floppy', 'usb'].includes(item.drive.medium.kind))));
+
+/** Nom que l'on modifie : sans la lettre d'un lecteur. */
+export const renameText = (item: ExplorerItem): string => (item.drive ? item.drive.volume ?? '' : item.label);
 
 /** Lecteur virtuel → élément d'affichage (vue Poste de travail). */
 export const driveToItem = (drive: VirtualDrive): ExplorerItem => ({
@@ -129,6 +148,7 @@ export const driveToItem = (drive: VirtualDrive): ExplorerItem => ({
   totalBytes: drive.totalBytes,
   freeBytes: drive.freeBytes,
   notReady: drive.location === null,
+  drive,
 });
 
 /** Icône du Panneau de configuration → élément d'affichage. */
@@ -231,6 +251,8 @@ const compareText = (a: string, b: string): number =>
 export const sortItems = (items: ExplorerItem[], key: SortKey, direction: SortDir): ExplorerItem[] => {
   const sign = direction === 'asc' ? 1 : -1;
   const compare = (a: ExplorerItem, b: ExplorerItem): number => {
+    // Les lecteurs se rangent par lettre, quel que soit leur nom.
+    if (key === 'name' && a.drive && b.drive) return compareText(a.drive.id, b.drive.id);
     if (key === 'name' || key === 'type' || key === 'origin' || key === 'comment') return compareText(columnText(a, key), columnText(b, key));
     return (a[key] ?? 0) - (b[key] ?? 0);
   };

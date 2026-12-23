@@ -11,21 +11,23 @@ import {
   deleteQuestion,
   emptyRecycleBin,
   fsErrorMessage,
-  pasteFiles,
   renameEntry,
   requestDeletion,
-  transferFiles,
   NewEntryKind,
 } from '@/common/fs/operations';
 import { useUndoStore } from '@/common/fs/undoStore';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { findDropTarget, useFileDragStore } from '@/common/stores/fileDragStore';
 import { isCutPath, useFileClipboardStore } from '@/common/stores/fileClipboardStore';
+import { dropOperation, startTransfer, useFileJobsStore } from '@/common/stores/fileJobsStore';
 import { readStored, writeStored } from '@/common/utils/storage';
 import { DesktopIcon } from '@/components/atoms/DesktopIcon/DesktopIcon';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
+import { ArchiveItem } from '@/apps/Explorer/components/ArchiveItem';
+import { skipNextContextMenu } from '@/components/organisms/FileDrag/startFileDrag';
+import { SendToMenu } from '@/components/organisms/FileMenu/SendToMenu';
 import { FileMenuItems } from '@/components/organisms/FileMenu/FileMenuItems';
 import type { ExplorerLaunchArgs } from '@/apps/Explorer/locations';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
@@ -179,7 +181,11 @@ export const DesktopIcons: React.FC = () => {
   const showPasteError = (error: string | null) => {
     if (error) setMessage({ title: t('files.pasteErrorTitle'), text: error, icon: 'error' });
   };
-  const paste = () => showPasteError(pasteFiles(DESKTOP_PATH));
+  const paste = () => {
+    if (!clipboard) return;
+    if (clipboard.op === 'cut') useFileClipboardStore.getState().setClipboard(null);
+    startTransfer(clipboard.paths, DESKTOP_PATH, clipboard.op === 'cut' ? 'move' : 'copy', showPasteError);
+  };
 
   const undo = () => {
     try {
@@ -262,7 +268,9 @@ export const DesktopIcons: React.FC = () => {
     const dragged = id && selection.includes(id) ? selection : id ? [id] : [];
     if (dragged.length > 0) select(dragged, id);
     else if (!isToggling) select([]);
-    if (event.button !== 0) return;
+    const isRightButton = event.button === 2;
+    // Au bouton droit, on ne tire que des fichiers : le menu demande quoi en faire.
+    if (event.button !== 0 && (!isRightButton || dragged.length === 0)) return;
 
     const kept = isToggling ? selection : [];
     const origin = area.getBoundingClientRect();
@@ -271,6 +279,10 @@ export const DesktopIcons: React.FC = () => {
     let offset = { dx: 0, dy: 0 };
     const files = items.filter((item) => dragged.includes(item.id)).flatMap((item) => item.path ?? []);
     area.setPointerCapture(event.pointerId);
+    const isCopying = (pointer: PointerEvent): boolean => {
+      const target = findDropTarget(pointer.clientX, pointer.clientY);
+      return target?.kind === 'folder' && dropOperation(files, target.path, pointer) === 'copy';
+    };
 
     const handleMove = (move: PointerEvent) => {
       const x = Math.max(0, Math.min(size.width, move.clientX - origin.left));
@@ -287,7 +299,7 @@ export const DesktopIcons: React.FC = () => {
         const icon = items.find((item) => item.id === id)?.icon ?? '';
         useFileDragStore.getState().setDrag(
           isOverWindow && files.length > 0
-            ? { icon, count: files.length, x: move.clientX, y: move.clientY, isCopy: move.ctrlKey }
+            ? { icon, count: files.length, x: move.clientX, y: move.clientY, isCopy: !isRightButton && isCopying(move) }
             : null
         );
         return;
@@ -321,11 +333,13 @@ export const DesktopIcons: React.FC = () => {
       useFileDragStore.getState().setDrag(null);
       if (!id) return;
       if (!moved) {
+        if (isRightButton) return;
         select([id]);
         if (canRename) renameTimer.current = setTimeout(() => setRenamingId(id), SLOW_CLICK_MS);
         return;
       }
       if (end.type === 'pointercancel') return;
+      if (isRightButton) skipNextContextMenu();
 
       const target = findDropTarget(end.clientX, end.clientY);
       const isOnDesktop = target?.kind === 'folder' && target.path === DESKTOP_PATH;
@@ -334,7 +348,10 @@ export const DesktopIcons: React.FC = () => {
         return;
       }
       if (files.length > 0 && target && !isOnDesktop) {
-        if (target.kind === 'folder') showPasteError(transferFiles(files, target.path, end.ctrlKey ? 'copy' : 'move'));
+        if (target.kind !== 'folder') return;
+        const { path: dir } = target;
+        if (isRightButton) useFileJobsStore.getState().setDropMenu({ x: end.clientX, y: end.clientY, paths: files, dir, onDone: showPasteError });
+        else startTransfer(files, dir, dropOperation(files, dir, end), showPasteError);
         return;
       }
       // Une fenêtre qui n'accepte pas de fichiers : les icônes ne bougent pas.
@@ -518,7 +535,10 @@ export const DesktopIcons: React.FC = () => {
               onClick={askEmptyRecycleBin}
             />
           )}
+          {menu.item.file && <ArchiveItem item={menu.item.file} />}
           {menu.item.file?.kind === 'file' && menu.item.file.path && <FileMenuItems path={menu.item.file.path} />}
+          <MenuSeparator />
+          <SendToMenu paths={selectedPaths} onDone={showPasteError} />
           <MenuSeparator />
           <MenuItem
             label={t('desktop.menu.cut')}

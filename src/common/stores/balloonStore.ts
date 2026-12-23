@@ -17,6 +17,8 @@ interface BalloonState {
   show: (balloon: Balloon) => void;
   /** Ferme la bulle ; la suivante attend son tour. */
   close: () => void;
+  /** Oublie les bulles d'une icône qui disparaît. */
+  dismiss: (anchor: string) => void;
 }
 
 /** Bulles de la zone de notification, une à la fois. */
@@ -35,6 +37,10 @@ export const useBalloonStore = create<BalloonState>((set, get) => ({
     const [next, ...waiting] = get().waiting;
     set({ balloon: next ?? null, waiting });
     if (next) playSound('balloon');
+  },
+  dismiss: (anchor) => {
+    set({ waiting: get().waiting.filter((balloon) => balloon.anchor !== anchor) });
+    if (get().balloon?.anchor === anchor) get().close();
   },
 }));
 

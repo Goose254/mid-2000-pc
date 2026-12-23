@@ -66,6 +66,11 @@ ICONS = {
     'system-restore': ('rstrui.exe:110', 32), 'scheduled-tasks': ('mstask.dll:100', 32), 'performance': ('perfmon.exe:10', 32),
     'dxdiag': ('dxdiag.exe:7000', 32), 'magnifier': ('magnify.exe:128', 32), 'remote-desktop': ('mstsc.exe:101', 32),
     'phone-dialer': ('dialer.exe:102', 32), 'clipbook': ('clipbrd.exe:2', 32),
+    # Lecteurs amovibles et disques
+    'removable-drive': ('shell32.dll:8', 32), 'cd-audio': ('shell32.dll:41', 32), 'cd-rom': ('shell32.dll:294', 32),
+    'cd-r': ('shell32.dll:295', 32), 'cd-rw': ('shell32.dll:296', 32),
+    'compressed-folder': ('zipfldr.dll:101', 32), 'safe-removal': ('hotplug.dll:100', 32), 'cd-burn': ('shell32.dll:320@16', 16),
+    'briefcase': ('syncui.dll:120', 32),
     # Boîtes de message
     'message-error': ('user32.dll:103', 32), 'message-warning': ('user32.dll:101', 32),
     'message-question': ('user32.dll:102', 32), 'message-info': ('user32.dll:104', 32),

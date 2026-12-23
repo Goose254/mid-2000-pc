@@ -6,9 +6,14 @@
  * tolérants au mode privé et au quota dépassé). Les fonctions `serializeFs` /
  * `deserializeFs` sont pures et directement testables.
  */
+import { COMPOSITIONS } from '../sound/score';
 import { createInitialRoot } from './initialTree';
 import { addSampleFavorites, addSampleMusic, addSamplePictures, removeFormerSamples, restoreSystemFiles } from './systemFiles';
-import { FsFolderNode, FsNode, PersistedFs, TrashItem } from './types';
+import { createMedia, DRIVE_OF } from './media';
+import { FsFolderNode, FsMedium, FsNode, PersistedFs, TrashItem } from './types';
+
+/** Un disque chargé a toujours sa boîte de disques. */
+type LoadedFs = PersistedFs & { media: FsMedium[] };
 
 /** Clé de stockage versionnée (convention kebab-case du projet). */
 export const FS_STORAGE_KEY = 'mid-2000-pc-fs-v1';
@@ -47,11 +52,21 @@ const isTrashItem = (value: unknown): value is TrashItem =>
   typeof value.deletedAt === 'number' &&
   isFsNode(value.node);
 
+const isMedium = (value: unknown): value is FsMedium =>
+  isObject(value) &&
+  typeof value.id === 'string' &&
+  typeof value.kind === 'string' &&
+  value.kind in DRIVE_OF &&
+  typeof value.isInserted === 'boolean' &&
+  typeof value.capacity === 'number' &&
+  (value.root === null || isFsFolderNode(value.root));
+
 const isPersistedFs = (value: unknown): value is PersistedFs =>
   isObject(value) &&
   isFsFolderNode(value.root) &&
   Array.isArray(value.trash) &&
-  value.trash.every(isTrashItem);
+  value.trash.every(isTrashItem) &&
+  (value.media === undefined || (Array.isArray(value.media) && value.media.every(isMedium)));
 
 /** Sérialise l'état du FS en chaîne JSON. */
 export const serializeFs = (state: PersistedFs): string => JSON.stringify(state);
@@ -70,19 +85,22 @@ export const deserializeFs = (raw: string): PersistedFs | null => {
 /** Version du contenu fourni ; à augmenter quand de nouveaux exemples s'ajoutent. */
 const CONTENT_VERSION = 5;
 
+/** Pistes du CD audio, composées par le projet (`common/sound/score.ts`). */
+const DISC_TRACKS = Object.keys(COMPOSITIONS);
+
 /** Construit un état de FS neuf (arborescence initiale + corbeille vide). */
-export const createInitialFs = (): PersistedFs => {
+export const createInitialFs = (): LoadedFs => {
   const now = Date.now();
   const root = createInitialRoot(now);
   restoreSystemFiles(root, now);
   addSamplePictures(root, now);
   addSampleMusic(root, now);
   addSampleFavorites(root, now);
-  return { root, trash: [], version: CONTENT_VERSION };
+  return { root, trash: [], media: createMedia(now, DISC_TRACKS), version: CONTENT_VERSION };
 };
 
 /** Complète un disque enregistré par une version précédente du site. */
-export const upgradeFs = (fs: PersistedFs): PersistedFs => {
+export const upgradeFs = (fs: PersistedFs): LoadedFs => {
   const now = Date.now();
   restoreSystemFiles(fs.root, now);
   // Les images d'origine remplacent les dessins ; qui les avait supprimés ne les revoit pas.
@@ -90,11 +108,11 @@ export const upgradeFs = (fs: PersistedFs): PersistedFs => {
   if (hadSamples || (fs.version ?? 1) < 2) addSamplePictures(fs.root, now);
   if ((fs.version ?? 1) < 3) addSampleMusic(fs.root, now);
   if ((fs.version ?? 1) < 4) addSampleFavorites(fs.root, now);
-  return { ...fs, version: CONTENT_VERSION };
+  return { ...fs, media: fs.media ?? createMedia(now, DISC_TRACKS), version: CONTENT_VERSION };
 };
 
 /** Charge le FS depuis le localStorage, avec repli tolérant sur le seed. */
-export const loadFs = (): PersistedFs => {
+export const loadFs = (): LoadedFs => {
   if (typeof window === 'undefined') {
     return createInitialFs();
   }

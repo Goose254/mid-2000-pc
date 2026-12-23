@@ -13,8 +13,10 @@ import { startFileDrag } from '@/components/organisms/FileDrag/startFileDrag';
 import ShortcutArrow from '@/assets/ui/shortcut-overlay-xp.png';
 
 import { findByPrefix, isArrowKey, ItemBox, neighbourBox } from '../contentNavigation';
-import { columnLabelKey, columnsFor, columnText, ExplorerItem, SortKey } from '../items';
-import { IconSize, pickIcon, ViewMode } from '../model';
+import { canRename, columnLabelKey, columnsFor, columnText, ExplorerItem, renameText, SortKey } from '../items';
+import { IconSize, isArchive, pickIcon, ViewMode } from '../model';
+import { FolderPreview } from './FolderPreview';
+import { folderPictures } from '@/apps/Explorer/folderPictures';
 import { useExplorer } from '../useExplorer';
 import { ColumnWidths, dragColumn, fittingWidth, measureColumns } from './columnResize';
 
@@ -46,7 +48,7 @@ const ItemIcon: React.FC<{ item: ExplorerItem; size: IconSize }> = ({ item, size
 const ItemLabel: React.FC<{ item: ExplorerItem; className?: string; isBelow?: boolean }> = ({ item, className = '', isBelow = false }) => {
   const { state, isSelected, commitRename, cancelRename } = useExplorer();
   if (state.renaming === item.key) {
-    return <RenameInput itemKey={item.key} name={item.label} onCommit={commitRename} onCancel={cancelRename} />;
+    return <RenameInput itemKey={item.key} name={renameText(item)} onCommit={commitRename} onCancel={cancelRename} />;
   }
   if (isBelow) {
     return (
@@ -67,14 +69,14 @@ const useItemProps = () => {
   const keyboardFocus = useContext(KeyboardFocus);
   return (item: ExplorerItem, className: string) => ({
     'data-itemkey': item.key,
-    'data-drop-path': item.navigateTo?.kind === 'folder' ? item.navigateTo.path : undefined,
+    'data-drop-path': item.navigateTo?.kind === 'folder' ? item.navigateTo.path : item.drive && `${item.drive.id}:\\`,
     role: 'option',
     'aria-selected': isSelected(item.key),
     className: [
       className,
       isSelected(item.key) ? styles.itemSelected : '',
       item.key === keyboardFocus ? styles.itemFocused : '',
-      item.hidden || isCutPath(clipboard, item.path) ? styles.dimmed : '',
+      item.hidden || item.isPending || isCutPath(clipboard, item.path) ? styles.dimmed : '',
     ].join(' '),
   });
 };
@@ -182,7 +184,10 @@ const DetailsView: React.FC = () => {
 /** Miniature d'une image, ou icône de tout autre élément. */
 const Thumbnail: React.FC<{ item: ExplorerItem }> = ({ item }) => {
   const source = item.kind === 'file' && item.path && fileKind(item.path) === 'image' ? imageSource(item.path) : null;
-  return source ? <img src={source} alt="" className={styles.thumbImage} draggable={false} /> : <ItemIcon item={item} size={48} />;
+  if (source) return <img src={source} alt="" className={styles.thumbImage} draggable={false} />;
+  const pictures = item.kind === 'folder' && item.path && !isArchive(item.path) ? folderPictures(item.path) : [];
+  if (pictures.length === 0) return <ItemIcon item={item} size={48} />;
+  return <FolderPreview pictures={pictures} />;
 };
 
 /** Éléments côte à côte, dans la présentation d'une vue. */
@@ -383,6 +388,8 @@ export const ContentView: React.FC = () => {
     const wasSelected = isSelected(item.key);
     if (event.button !== 0) {
       if (!wasSelected) select([item.key]);
+      const paths = (wasSelected ? explorer.selectedItems : [item]).flatMap((candidate) => (candidate.kind !== 'drive' && candidate.path) || []);
+      if (event.button === 2 && paths.length > 0) startFileDrag({ event, icon: item.icon, paths, onDrop: explorer.dropFiles.bind(null, paths), onDone: explorer.showTransferError });
       return;
     }
     if (hasModifier || !wasSelected) clickSelect(item.key, event);
@@ -391,10 +398,10 @@ export const ContentView: React.FC = () => {
     const dragged = wasSelected ? explorer.selectedItems : [item];
     const paths = dragged.flatMap((candidate) => (candidate.kind !== 'drive' && candidate.path) || []);
     const isOnName = (event.target as Element).closest('[data-item-name]') !== null;
-    const canRename = isOnName && hadFocus && wasSelected && dragged.length === 1 && item.editable && !options.singleClick;
+    const isRenaming = isOnName && hadFocus && wasSelected && dragged.length === 1 && canRename(item) && !options.singleClick;
     const onClick = () => {
       select([item.key]);
-      if (canRename) renameTimer.current = setTimeout(() => explorer.beginRename(item.key), SLOW_CLICK_MS);
+      if (isRenaming) renameTimer.current = setTimeout(() => explorer.beginRename(item.key), SLOW_CLICK_MS);
     };
     if (paths.length === 0) {
       if (wasSelected) onClick();
@@ -403,9 +410,10 @@ export const ContentView: React.FC = () => {
     startFileDrag({
       event,
       icon: item.icon,
-      count: paths.length,
       onClick,
-      onDrop: (target, isCopy) => explorer.dropFiles(paths, target, isCopy),
+      paths,
+      onDrop: explorer.dropFiles.bind(null, paths),
+      onDone: explorer.showTransferError,
     });
   };
 

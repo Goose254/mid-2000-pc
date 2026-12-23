@@ -217,7 +217,7 @@ describe('erreurs sur chemins invalides', () => {
   });
 
   it('opérations rejetant un lecteur inconnu', () => {
-    expectFsError(() => fs().readDir('D:\\'), 'EINVAL');
+    expectFsError(() => fs().readDir('Z:\\'), 'EINVAL');
   });
 
   it('interdit de supprimer la racine', () => {

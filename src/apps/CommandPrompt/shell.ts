@@ -4,7 +4,8 @@ import i18n from 'i18next';
 import { openPath } from '@/apps/openPath';
 import { findAppByExecutable } from '@/apps/registry';
 import { runCommand } from '@/components/organisms/RunDialog/runCommand';
-import { childPath, extensionOf, FsDirEntry, FsError, getBaseName, getParentPath, ROOT_PATH, useFsStore } from '@/common/fs';
+import { driveAt } from '@/apps/Explorer/model';
+import { childPath, DriveLetter, extensionOf, FsDirEntry, FsError, getBaseName, getParentPath, isRoot, isValidLabel, mediumIn, useFsStore } from '@/common/fs';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useComputerStore } from '@/common/stores/computerStore';
 import { useUsersStore } from '@/common/stores/usersStore';
@@ -40,7 +41,6 @@ export interface CommandResult {
 }
 
 const HOME = 'C:\\Documents and Settings\\Utilisateur';
-const FREE_BYTES = 28_991_029_248;
 
 const COLORS = [
   '#000000', '#000080', '#008000', '#008080', '#800000', '#800080', '#808000', '#c0c0c0',
@@ -65,6 +65,8 @@ type Command = (args: string[], rest: string) => CommandResult;
 
 export class Shell {
   cwd = HOME;
+  /** Dossier courant des autres lecteurs, retrouvé en y revenant. */
+  private readonly lastFolders: Record<string, string> = {};
   background = COLORS[0];
   foreground = COLORS[7];
   title: string | null = null;
@@ -95,7 +97,7 @@ export class Shell {
   get prompt(): string {
     return this.promptFormat.replace(/\$([a-z$])/gi, (_, code: string) => {
       const values: Record<string, string> = {
-        P: this.cwd, G: '>', L: '<', N: 'C', Q: '=', S: ' ', B: '|', _: '\n', $: '$',
+        P: this.cwd, G: '>', L: '<', N: this.cwd[0], Q: '=', S: ' ', B: '|', _: '\n', $: '$',
         D: new Intl.DateTimeFormat(i18n.language).format(systemDate()),
         T: new Intl.DateTimeFormat(i18n.language, { timeStyle: 'medium' }).format(systemDate()),
         V: `Microsoft Windows XP [${t('version')} 5.1.2600]`,
@@ -152,7 +154,7 @@ export class Shell {
         return command(args, rest.replace(/^\s/, ''));
       } catch (failure) {
         if (!(failure instanceof FsError)) throw failure;
-        return error({ ENOENT: 'notFound', EEXIST: 'exists', EINVAL: 'syntax' }[failure.code as string] ?? 'denied');
+        return error({ ENOENT: 'notFound', EEXIST: 'exists', EINVAL: 'syntax', ENOTREADY: 'drive', EUNFORMATTED: 'unformatted', EREADONLYDISK: 'writeProtected', ENOSPC: 'space' }[failure.code as string] ?? 'denied');
       }
     }
     return line === '' ? {} : this.launch(line);
@@ -176,7 +178,7 @@ export class Shell {
   private launch(line: string): CommandResult {
     const [program = '', ...args] = splitArguments(line);
     const unknown = error('unknown', { name: program });
-    if (/^[a-z]:$/i.test(program)) return program.toLowerCase() === 'c:' ? {} : error('drive');
+    if (/^[a-z]:$/i.test(program)) return this.changeDrive(program.toUpperCase());
 
     const candidates = [program, ...['.com', '.exe', '.bat', '.cmd'].map((extension) => program + extension)];
     const folders = [this.cwd, 'C:\\WINDOWS\\system32', 'C:\\WINDOWS'];
@@ -293,13 +295,15 @@ export class Shell {
           .join('\n'),
       };
     },
+    format: ([drive]) => this.format(drive),
     help: ([name]) => {
       if (name) return name.toLowerCase() in this.commands ? { text: t(`help.${name.toLowerCase()}`) } : error('help', { name });
-      const list = ['attrib', 'cd', 'cls', 'color', 'copy', 'date', 'del', 'dir', 'echo', 'exit', 'find', 'help', 'md', 'move', 'prompt', 'rd', 'rem', 'ren', 'set', 'start', 'time', 'title', 'tree', 'type', 'ver', 'vol'];
+      const list = ['attrib', 'cd', 'cls', 'color', 'copy', 'date', 'del', 'dir', 'echo', 'exit', 'find', 'format', 'help', 'label', 'md', 'move', 'prompt', 'rd', 'rem', 'ren', 'set', 'start', 'time', 'title', 'tree', 'type', 'ver', 'vol'];
       return { text: `${t('helpIntro')}\n${list.map((entry) => `${entry.toUpperCase().padEnd(9)}${t(`help.${entry}`).split('\n')[0]}`).join('\n')}` };
     },
     hostname: () => ({ text: useComputerStore.getState().name.toLowerCase() }),
     ipconfig: () => ({ text: t('ipconfig') }),
+    label: (args) => this.label(args),
     md: (args) => this.makeDirectory(args),
     mkdir: (args) => this.makeDirectory(args),
     move: (args) => this.move(args),
@@ -364,19 +368,80 @@ export class Shell {
       return { text: paths.map((path) => (paths.length > 1 ? `\n${getBaseName(path)}\n\n` : '') + fs.readFile(path).replace(/\r\n/g, '\n')).join('\n') };
     },
     ver: () => ({ text: `\nMicrosoft Windows XP [${t('version')} 5.1.2600]` }),
-    vol: () => ({ text: t('volume') }),
+    vol: ([drive = this.cwd]) => ({ text: volumeText(drive) }),
     whoami: () => ({ text: `${useComputerStore.getState().name}\\${this.variable('username')}`.toLowerCase() }),
   };
 
   private changeDirectory(rest: string): CommandResult {
     const target = rest.replace(/^\s*\/d\b/i, '').trim().replace(/"/g, '');
     if (target === '') return { text: this.cwd };
-    if (/^[abd-z]:/i.test(target)) return error('drive');
+    const isElsewhere = /^[a-z]:/i.test(target) && target[0].toUpperCase() !== this.cwd[0];
+    if (isElsewhere && !isReady(target)) return error('drive');
+    // « cd D: » dit où l'on en est sur l'autre lecteur.
+    if (isElsewhere && target.length === 2) return { text: this.lastFolders[target.toUpperCase()] ?? `${target.toUpperCase()}\\` };
     const [path] = matchPaths(this.cwd, target);
     if (!path) return error('notFound');
     if (useFsStore.getState().stat(path)?.type !== 'folder') return error('folderName');
-    this.cwd = path;
+    // Sans /D, « cd » ne change pas de lecteur : il y prépare le dossier.
+    if (isElsewhere && !/^\s*\/d\b/i.test(rest)) this.lastFolders[path.slice(0, 2)] = path;
+    else this.go(path);
     return {};
+  }
+
+  private go(path: string): void {
+    this.lastFolders[this.cwd.slice(0, 2)] = this.cwd;
+    this.cwd = path;
+  }
+
+  /** « A: » : le dossier où l'on était sur ce lecteur, s'il existe encore. */
+  private changeDrive(drive: string): CommandResult {
+    if (!driveAt(drive)) return error('noDrive');
+    if (!isReady(drive)) return error(driveAt(drive)?.medium ? 'unformatted' : 'drive');
+    const last = this.lastFolders[drive];
+    this.go(last && useFsStore.getState().exists(last) ? last : `${drive}\\`);
+    return {};
+  }
+
+  private format(target?: string): CommandResult {
+    if (!target || !/^[a-z]:$/i.test(target)) return error('formatDrive');
+    const drive = target.toUpperCase() as DriveLetter;
+    if (!driveAt(drive)) return error('noDrive');
+    if (drive === 'C:') return error('formatInUse');
+    if (drive === 'D:') return error('formatDisc');
+    const isYes = (reply: string) => reply.trim().toLowerCase().startsWith(t('yes').toLowerCase());
+    const askName = (): CommandResult => {
+      const medium = mediumIn(useFsStore.getState().media, drive);
+      if (!medium) return error('drive');
+      return {
+        text: t('format.working', { size: drive === 'A:' ? '1.44M' : `${Math.round(medium.capacity / 1024 ** 2)}M` }),
+        ask: {
+          question: t('format.name'),
+          answer: (reply) => {
+            if (reply.trim() !== '' && !isValidLabel(reply.trim(), medium.kind)) return error('badLabel');
+            useFsStore.getState().formatDrive(drive, reply.trim());
+            if (this.cwd.startsWith(drive)) this.cwd = `${drive}\\`;
+            const total = formatNumber(medium.capacity);
+            return { text: t('format.done', { total }), ask: { question: t('format.again'), answer: (again) => (isYes(again) ? this.format(target) : {}) } };
+          },
+        },
+      };
+    };
+    return { ask: { question: t(drive === 'A:' ? 'format.insert' : 'format.warning', { drive }), answer: (reply) => (drive === 'A:' || isYes(reply) ? askName() : {}) } };
+  }
+
+  private label(args: string[]): CommandResult {
+    const [first = ''] = args;
+    const hasDrive = /^[a-z]:$/i.test(first);
+    const drive = (hasDrive ? first : this.cwd.slice(0, 2)).toUpperCase() as DriveLetter;
+    const name = args.slice(hasDrive ? 1 : 0).join(' ');
+    if (!isReady(drive)) return error('drive');
+    const rename = (label: string): CommandResult => {
+      if (!isValidLabel(label, mediumIn(useFsStore.getState().media, drive)?.kind ?? 'disk')) return error('badLabel');
+      useFsStore.getState().setVolumeLabel(drive, label);
+      return {};
+    };
+    if (name) return rename(name);
+    return { text: volumeText(drive), ask: { question: t('labelQuestion'), answer: (reply) => (reply.trim() === '' ? {} : rename(reply.trim())) } };
   }
 
   private dir(args: string[]): CommandResult {
@@ -386,7 +451,7 @@ export class Shell {
     if (!path) return error('fileNotFound');
     const fs = useFsStore.getState();
     const isFolder = !hasWildcard(target) && fs.stat(path)?.type === 'folder';
-    const folder = isFolder ? path : getParentPath(path) ?? ROOT_PATH;
+    const folder = isFolder ? path : getParentPath(path) ?? path;
     if (fs.stat(folder)?.type !== 'folder') return error('notFound');
 
     const pattern = isFolder ? null : wildcard(getBaseName(path));
@@ -416,7 +481,7 @@ export class Shell {
             lines.push(names.slice(index, index + columns).map((name) => name.padEnd(width)).join('').trimEnd());
           }
         } else {
-          const dots = pattern === null && current !== ROOT_PATH ? ['.', '..'] : [];
+          const dots = pattern === null && !isRoot(current) ? ['.', '..'] : [];
           const stat = fs.stat(current);
           lines.push(
             ...dots.map((name) => `${formatStamp(stat?.modifiedAt ?? 0)}    ${t('dirMark').padEnd(15)}${name}`),
@@ -440,8 +505,8 @@ export class Shell {
     if (options.includes('/s') && !isEmpty) {
       lines.push(`\n     ${t('total')}`, `${String(fileCount).padStart(16)} ${t('files')} ${formatNumber(byteCount).padStart(14)} ${t('bytes')}`);
     }
-    if (!isEmpty) lines.push(`${String(folderCount).padStart(16)} ${t('folders')} ${formatNumber(FREE_BYTES).padStart(16)} ${t('bytesFree')}`);
-    return { text: `${t('volume')}\n${lines.join('\n')}`, failed: isEmpty };
+    if (!isEmpty) lines.push(`${String(folderCount).padStart(16)} ${t('folders')} ${formatNumber(driveAt(folder)?.freeBytes ?? 0).padStart(16)} ${t('bytesFree')}`);
+    return { text: `${volumeText(folder)}\n${lines.join('\n')}`, failed: isEmpty };
   }
 
   private copy(args: string[]): CommandResult {
@@ -458,7 +523,7 @@ export class Shell {
     const destination = resolvePath(this.cwd, target);
     if (!destination) return error('notFound');
     const isFolder = fs.stat(destination)?.type === 'folder';
-    if (!isFolder && !fs.exists(getParentPath(destination) ?? ROOT_PATH)) return error('notFound');
+    if (!isFolder && !fs.exists(getParentPath(destination) ?? destination)) return error(isReady(destination) ? 'notFound' : 'drive');
     for (const path of paths) {
       const copy = isFolder ? childPath(destination, getBaseName(path)) : destination;
       if (copy.toLowerCase() === path.toLowerCase()) return { text: `${t('error.self')}\n${t('copied', { count: 0 })}`, failed: true };
@@ -479,7 +544,7 @@ export class Shell {
     if (fs.stat(destination)?.type === 'folder') {
       paths.forEach((path) => fs.move(path, destination));
     } else {
-      const folder = getParentPath(destination) ?? ROOT_PATH;
+      const folder = getParentPath(destination) ?? destination;
       if (paths.length > 1 || !fs.exists(folder)) return error('notFound');
       const moved = childPath(folder, getBaseName(paths[0]));
       if (moved.toLowerCase() !== paths[0].toLowerCase()) fs.move(paths[0], folder);
@@ -600,7 +665,7 @@ export class Shell {
       ];
     };
     const lines = draw(path, '');
-    return { text: [t('treeTitle'), path === ROOT_PATH ? 'C:.' : path, ...(lines.length > 0 ? lines : [t('noFolders')])].join('\n') };
+    return { text: [t('treeTitle'), isRoot(path) ? `${path.slice(0, 2)}.` : path, ...(lines.length > 0 ? lines : [t('noFolders')])].join('\n') };
   }
 
   private set(assignment: string): CommandResult {
@@ -635,6 +700,22 @@ export class Shell {
     };
   }
 }
+
+/** Le lecteur contient un disque lisible. */
+const isReady = (path: string): boolean => driveAt(path)?.location != null;
+
+/** Numéro de série : celui du disque dur, ou un nombre tiré du disque inséré. */
+const serialOf = (id = ''): string => {
+  if (id === '') return '5C3A-1F02';
+  const hash = Array.from(id).reduce((sum, character) => (sum * 33 + character.charCodeAt(0)) >>> 0, 5381);
+  return hash.toString(16).toUpperCase().padStart(8, '0').replace(/^(.{4})/, '$1-');
+};
+
+const volumeText = (path: string): string => {
+  const drive = driveAt(path);
+  if (!drive || !isReady(path)) return t('error.drive');
+  return t(drive.volume ? 'volumeNamed' : 'volume', { drive: drive.id, name: drive.volume, serial: serialOf(drive.medium?.id) });
+};
 
 const getBaseNameOrEmpty = (path: string | null | undefined): string => (path ? getBaseName(path) : '');
 

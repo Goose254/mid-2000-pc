@@ -72,6 +72,16 @@ import RemoteDesktopIcon from '@/assets/icons/remote-desktop.svg';
 import PhoneDialerIcon from '@/assets/icons/phone-dialer.svg';
 import ClipbookIcon from '@/assets/icons/clipbook.png';
 import PaintIcon from '@/assets/icons/paint.svg';
+import FloppyIcon from '@/assets/icons/floppy-drive.svg';
+import CdIcon from '@/assets/icons/cd-drive.svg';
+import CdRomIcon from '@/assets/icons/cd-rom.svg';
+import BurnIcon from '@/assets/icons/cd-r.svg';
+import CompressedFolderIcon from '@/assets/icons/compressed-folder.svg';
+import DesktopCleanupIcon from '@/assets/icons/desktop-place.svg';
+import NewShortcutIcon from '@/assets/icons/program.svg';
+import SafeRemovalIcon from '@/assets/icons/safe-removal.svg';
+import type { ExtractLaunchArgs, ShortcutLaunchArgs } from './ShellWizards/launchArgs';
+import type { BurnLaunchArgs, DriveLaunchArgs } from './Drives/launchArgs';
 import type { PictureViewerLaunchArgs } from './PictureViewer/main';
 import type { CommandPromptLaunchArgs } from './CommandPrompt/main';
 import HelpIcon from '@/assets/icons/help.svg';
@@ -940,6 +950,88 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     multiInstance: false,
     defaultWindowSize: { width: 560, height: 380 },
     load: () => import('./ClipBook/main').then((module) => module.ClipBookApp),
+  }),
+  // --- Lecteurs amovibles ---
+  defineApp<DriveLaunchArgs>({
+    id: 'format.com',
+    executables: ['format.com'],
+    nameKey: 'apps.format',
+    icons: sameIcon(FloppyIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 272, height: 401 },
+    load: () => import('./Drives/main').then((module) => module.FormatApp),
+  }),
+  defineApp<DriveLaunchArgs>({
+    id: 'insertdisk.exe',
+    executables: ['insertdisk.exe'],
+    nameKey: 'apps.insertDisc',
+    icons: sameIcon(CdIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 386, height: 268 },
+    load: () => import('./Drives/main').then((module) => module.InsertApp),
+  }),
+  defineApp<DriveLaunchArgs>({
+    id: 'autoplay.exe',
+    executables: ['autoplay.exe'],
+    nameKey: 'apps.autoPlay',
+    icons: sameIcon(CdIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 346, height: 367 },
+    load: () => import('./Drives/main').then((module) => module.AutoPlayApp),
+  }),
+  defineApp<BurnLaunchArgs>({
+    id: 'cdburn.exe',
+    executables: ['cdburn.exe'],
+    nameKey: 'apps.burn',
+    icons: sameIcon(BurnIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 503, height: 392 },
+    load: () => import('./Drives/main').then((module) => module.BurnApp),
+  }),
+  defineApp<ExtractLaunchArgs>({
+    id: 'zipfldr.dll',
+    executables: ['zipfldr.dll'],
+    nameKey: 'apps.extract',
+    icons: sameIcon(CompressedFolderIcon),
+    multiInstance: true,
+    defaultWindowSize: { width: 503, height: 392 },
+    load: () => import('./ShellWizards/main').then((module) => module.ExtractApp),
+  }),
+  defineApp<ShortcutLaunchArgs>({
+    id: 'newlinkhere.exe',
+    executables: ['newlinkhere.exe'],
+    nameKey: 'apps.newShortcut',
+    icons: sameIcon(NewShortcutIcon),
+    multiInstance: true,
+    defaultWindowSize: { width: 467, height: 325 },
+    load: () => import('./ShellWizards/main').then((module) => module.ShortcutApp),
+  }),
+  defineApp({
+    id: 'fldrclnr.dll',
+    executables: ['fldrclnr.dll'],
+    nameKey: 'apps.desktopCleanup',
+    icons: sameIcon(DesktopCleanupIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 503, height: 392 },
+    load: () => import('./ShellWizards/main').then((module) => module.DesktopCleanupApp),
+  }),
+  defineApp({
+    id: 'hotplug.dll',
+    executables: ['hotplug.dll'],
+    nameKey: 'apps.safeRemoval',
+    icons: sameIcon(SafeRemovalIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 423, height: 430 },
+    load: () => import('./Drives/main').then((module) => module.SafeRemovalApp),
+  }),
+  defineApp({
+    id: 'setup.exe',
+    executables: ['setup.exe'],
+    nameKey: 'apps.windowsSetup',
+    icons: sameIcon(CdRomIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 646, height: 509 },
+    load: () => import('./Drives/main').then((module) => module.WindowsSetupApp),
   }),
 ];
 

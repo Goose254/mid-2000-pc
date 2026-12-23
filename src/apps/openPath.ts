@@ -1,6 +1,7 @@
 /** Ouverture d'un fichier, d'un dossier ou d'une adresse Web avec ce qui sait le lire. */
-import { extensionOf, fileKind, getBaseName, normalizePath, useFsStore } from '@/common/fs';
+import { DriveLetter, extensionOf, fileKind, getBaseName, normalizePath, useFsStore } from '@/common/fs';
 import { useAppsStore } from '@/common/stores/appsStore';
+import type { DriveLaunchArgs } from './Drives/launchArgs';
 import type { ExplorerLaunchArgs } from './Explorer/locations';
 import type { InternetExplorerLaunchArgs } from './InternetExplorer/main';
 import { useRecentDocumentsStore } from '@/common/stores/recentDocumentsStore';
@@ -26,9 +27,14 @@ export const openPath = (path: string): OpenResult => {
   }
 
   const fs = useFsStore.getState();
-  if (!fs.exists(path)) return 'missing';
-
   const { launchApp } = useAppsStore.getState();
+  if (!fs.exists(path)) {
+    // Lecteur vide : quel disque y mettre ?
+    if (!/^[ade]:\\?$/i.test(path)) return 'missing';
+    launchApp('insertdisk.exe', { drive: `${path[0].toUpperCase()}:` as DriveLetter, opens: true } satisfies DriveLaunchArgs);
+    return 'opened';
+  }
+
   const target = normalizePath(path);
   if (fs.stat(target)?.type === 'folder') {
     launchApp('explorer.exe', { location: { kind: 'folder', path: target } } satisfies ExplorerLaunchArgs);
