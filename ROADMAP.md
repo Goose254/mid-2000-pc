@@ -57,6 +57,16 @@ ferait Windows.
   (partition, formatage, copie, installation graphique, premier démarrage).
 - [x] Disque virtuel dans IndexedDB et bulle « Espace disque insuffisant ».
 
+### Le deuxième ordinateur
+
+- [x] SALON : un PC complet dans un deuxième onglet, avec son disque, ses comptes
+  et ses réglages.
+- [x] `net send`, `net start`, `net view`, `shutdown` d'un ordinateur à l'autre.
+- [x] Bureau à distance sur le vrai bureau de SALON ; la session passe d'un écran
+  à l'autre.
+- [ ] Dossiers partagés dans les Favoris réseau.
+- [ ] Dame de Pique en réseau.
+
 ### Bureau et Explorateur
 
 - [x] Rechercher : volet de recherche dans l'Explorateur, F3, menu Démarrer.
@@ -151,7 +161,10 @@ construit sur ordinateur et sur téléphone, CI GitHub Actions.
 - WordPad retient tous les taquets de tabulation, mais n'aligne le texte que sur
   un pas régulier, celui du premier : le navigateur ne connaît rien d'autre.
 - La Loupe recouvre le Bureau au lieu de réduire la zone de travail.
-- Le Bureau à distance s'arrête à l'écran d'ouverture de session.
+- Quand la session de SALON change d'écran, le Bloc-notes, WordPad, Paint,
+  l'Invite de commandes, l'Explorateur et Internet Explorer se retrouvent où ils
+  en étaient ; les autres programmes se rouvrent au début (une partie en cours ou
+  un message pas encore envoyé est perdu).
 - Restent grisés : Collage spécial et Liaisons (WordPad), Autorisations
   (Registre), Connecter un lecteur réseau (Explorateur), Travailler hors
   connexion (Internet Explorer).

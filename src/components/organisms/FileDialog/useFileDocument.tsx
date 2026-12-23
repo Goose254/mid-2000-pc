@@ -5,6 +5,7 @@ import { getBaseName, getParentPath } from '@/common/fs';
 import { fsErrorMessage } from '@/common/fs/operations';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { createSettingsStore } from '@/common/stores/settingsStore';
+import { useResumeArgs } from '@/common/utils/useResumeArgs';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { FileDialog, FileFilter } from './FileDialog';
 
@@ -17,6 +18,8 @@ const MAX_RECENT = 4;
 export interface DocumentLaunchArgs {
   /** Chemin du fichier à ouvrir ; sans argument, le document est vierge. */
   path: string;
+  /** Texte ou image pas encore enregistrés, d'une session reprise ; `path` est vide si le document n'a pas de fichier. */
+  draft?: string;
 }
 
 interface FileDocumentOptions {
@@ -42,6 +45,8 @@ interface FileDocumentOptions {
   load: (path: string | null) => void | Promise<void>;
   /** Écrit le document ; lève en cas d'échec. */
   write: (path: string) => void;
+  /** Ce qui n'est pas encore enregistré, pour le retrouver sur un autre écran. */
+  getDraft?: () => string;
 }
 
 /** Boîte ouverte ; `then` est la suite d'une action en attente d'enregistrement. */
@@ -86,6 +91,7 @@ export const useFileDocument = ({
   unsavedMessage,
   load,
   write,
+  getDraft,
 }: FileDocumentOptions): FileDocument => {
   const { t } = useTranslation('common', { keyPrefix: 'dialog' });
   const [path, setPath] = useState(initialPath);
@@ -120,6 +126,11 @@ export const useFileDocument = ({
     const files = settings[program] ?? NO_FILES;
     if (files[0] !== path) change({ [program]: [path, ...files.filter((file) => file !== path)].slice(0, MAX_RECENT) });
   }, [path, program]);
+
+  useResumeArgs(windowId, () => {
+    const draft = isModified ? getDraft?.() : undefined;
+    return path === null && draft === undefined ? undefined : ({ path: path ?? '', draft } satisfies DocumentLaunchArgs);
+  });
 
   const closeDialog = () => setDialog(null);
   const showMessage = (text: string, icon: 'error' | 'info' = 'info') => setMessage({ text, icon });

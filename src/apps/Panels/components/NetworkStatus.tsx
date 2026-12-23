@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import styles from './panels.module.scss';
 
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
+import { ROUTER_ADDRESS } from '@/common/network/hosts';
+import { localAddress } from '@/common/network/machine';
 import { useLanStatus, useNetworkStore } from '@/common/stores/networkStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { Button } from '@/components/atoms/Button/Button';
@@ -103,11 +105,11 @@ export const NetworkStatusMainWindow: React.FC<SingleWindowProps<NetworkStatusLa
                     <dt>{t('addressType')}</dt>
                     <dd>{t('dhcp')}</dd>
                     <dt>{t('address')}</dt>
-                    <dd>{isConnected ? '192.168.1.10' : '0.0.0.0'}</dd>
+                    <dd>{isConnected ? localAddress() : '0.0.0.0'}</dd>
                     <dt>{t('mask')}</dt>
                     <dd>{isConnected ? '255.255.255.0' : '0.0.0.0'}</dd>
                     <dt>{t('gateway')}</dt>
-                    <dd>{isConnected ? '192.168.1.1' : ''}</dd>
+                    <dd>{isConnected ? ROUTER_ADDRESS : ''}</dd>
                   </dl>
                 </fieldset>
               </div>

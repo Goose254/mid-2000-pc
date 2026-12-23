@@ -22,7 +22,7 @@ export const NotepadApp: AppImplementation<ComponentProps<typeof NotepadMainWind
       windowId,
       pid,
       getAppName(this), // complété par le nom du document dès l'affichage
-      <MainWindow windowId={windowId} initialPath={args?.path ?? null} />,
+      <MainWindow windowId={windowId} initialPath={args?.path || null} draft={args?.draft} />,
       <img src={icons.xsmall} alt="" />,
       { size: defaultWindowSize }
     );

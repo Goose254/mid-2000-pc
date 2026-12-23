@@ -1,3 +1,4 @@
+import { currentMachine, MachineId } from '../network/machine';
 import { createSettingsStore } from './settingsStore';
 import { logEvent } from './eventLogStore';
 
@@ -48,9 +49,21 @@ interface ServiceState {
   isRunning: boolean;
 }
 
+/**
+ * L'Affichage des messages est désactivé depuis le Service Pack 2 ; SALON,
+ * installé avant lui, l'a gardé, et accepte le Bureau à distance.
+ */
+const SALON_SERVICES: Partial<Record<ServiceId, ServiceState>> = {
+  Messenger: { startup: 'auto', isRunning: true },
+  TermService: { startup: 'manual', isRunning: true },
+};
+
+export const defaultService = (id: ServiceId, machine: MachineId = currentMachine()): ServiceState =>
+  (machine === 'salon' ? SALON_SERVICES[id] : undefined) ?? SERVICES[id];
+
 export const useServicesStore = createSettingsStore<{ states: Partial<Record<ServiceId, ServiceState>> }>('mid-2000-pc-services-v1', { states: {} });
 
-export const serviceState = (id: ServiceId, states = useServicesStore.getState().settings.states): ServiceState => states[id] ?? SERVICES[id];
+export const serviceState = (id: ServiceId, states = useServicesStore.getState().settings.states): ServiceState => states[id] ?? defaultService(id);
 
 export const changeService = (id: ServiceId, changes: Partial<ServiceState>): void => {
   const { settings, change } = useServicesStore.getState();
@@ -64,7 +77,7 @@ export const changeService = (id: ServiceId, changes: Partial<ServiceState>): vo
 export const startServices = (): void => {
   const { settings, change } = useServicesStore.getState();
   const states = Object.fromEntries(
-    (Object.entries(settings.states) as [ServiceId, ServiceState][]).map(([id, state]) => [id, { ...state, isRunning: state.startup === 'auto' || (state.startup === 'manual' && SERVICES[id].isRunning) }])
+    (Object.entries(settings.states) as [ServiceId, ServiceState][]).map(([id, state]) => [id, { ...state, isRunning: state.startup === 'auto' || (state.startup === 'manual' && defaultService(id).isRunning) }])
   );
   change({ states });
 };

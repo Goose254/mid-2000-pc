@@ -28,6 +28,8 @@ interface NotepadProps {
   windowId: string;
   /** Fichier à ouvrir, ou `null` pour un document vierge. */
   initialPath: string | null;
+  /** Texte pas encore enregistré, d'une session reprise. */
+  draft?: string;
 }
 
 interface NotepadSettings {
@@ -59,13 +61,13 @@ const readInitialText = (path: string | null): string => {
 };
 
 /** Fenêtre du Bloc-notes, fidèle à Windows XP. */
-export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPath }) => {
+export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPath, draft }) => {
   const { t, i18n } = useTranslation('Notepad');
   const { t: tCommon } = useTranslation();
   const textRef = useRef<HTMLTextAreaElement>(null);
 
   const [savedText, setSavedText] = useState(() => readInitialText(initialPath));
-  const [text, setText] = useState(savedText);
+  const [text, setText] = useState(draft ?? savedText);
   const [selection, setSelection] = useState({ start: 0, end: 0 });
   const [settings, setSettings] = useState(loadSettings);
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
@@ -98,6 +100,7 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
       useFsStore.getState().writeFile(path, text.replace(/\n/g, '\r\n'));
       setSavedText(text);
     },
+    getDraft: () => text,
   });
 
   const printing = usePrinting({

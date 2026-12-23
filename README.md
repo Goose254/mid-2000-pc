@@ -39,6 +39,10 @@ complet avec ses fenêtres, sa barre des tâches et son menu Démarrer.
   Loupe, Clavier visuel, Gestionnaire de l'Album, Numéroteur téléphonique,
   Connexion Bureau à distance, invite de commandes (`dir`, `copy`, `tree`,
   fichiers `.bat`). Les documents s'impriment, avec mise en page et aperçu.
+- **Un deuxième PC, SALON** : le site ouvert dans un deuxième onglet est un autre
+  ordinateur, avec son disque et ses comptes. On lui envoie un message
+  (`net send`), on l'éteint d'ici (`shutdown -s -m \\SALON`), et le Bureau à
+  distance montre son vrai bureau, programmes en cours compris.
 - **Internet Explorer** : un petit Web d'époque livré avec le PC, historique,
   favoris, téléchargements vers le disque virtuel, options de sécurité.
 - **Courrier et messagerie** : Outlook Express, Carnet d'adresses et Windows
@@ -149,6 +153,14 @@ ordinateur et sur téléphone.
 fichiers dans une base IndexedDB (`src/common/fs/diskStorage.ts`), les comptes
 d'utilisateurs, les réglages, l'historique et les scores dans le `localStorage`. Il n'y a ni
 serveur ni compte en ligne.
+
+**Les deux ordinateurs** (`src/common/network/`). Une page est PC-2005 ou SALON
+(`?pc=salon`) ; un verrou du navigateur (Web Locks) garantit qu'un seul écran
+fait marcher chacun. SALON a sa base IndexedDB et ses clés `salon/…`. Chacun lit
+les réglages de l'autre et lui dépose messages et demandes d'arrêt, annoncés par
+l'événement `storage`. Le Bureau à distance est une `iframe` sur la page de
+SALON : il range sa session (programmes, places, textes non enregistrés), rend
+le verrou, et la rouvre de l'autre côté.
 
 **Images et sons d'origine.** Icônes, thème Luna, cartes, sons et personnages
 viennent d'un CD de Windows XP, lus par `tools/xp-assets/` (Python) sans rien

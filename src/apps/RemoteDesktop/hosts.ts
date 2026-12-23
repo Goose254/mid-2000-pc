@@ -1,10 +1,7 @@
-/** Ordinateurs que l'on peut joindre. Tout est joué ici : rien ne part sur le vrai réseau. */
-
-/** L'autre ordinateur de la maison, dans le même groupe de travail. */
-export const REMOTE = { name: 'SALON', address: '192.168.1.11' };
-/** Adresses de cet ordinateur et de la « box », celles que donne `ipconfig`. */
-const OWN_ADDRESSES = ['localhost', '127.0.0.1', '192.168.1.10'];
-const ROUTER_ADDRESS = '192.168.1.1';
+/** Ordinateurs que l'on peut joindre. Rien ne part sur le vrai réseau. */
+import { allowsRemoteDesktop, findHost, Host, isReachable, ROUTER_ADDRESS, visibleHosts } from '@/common/network/hosts';
+import { currentMachine } from '@/common/network/machine';
+import { isOnline } from '@/common/stores/networkStore';
 
 /**
  * Issue d'une connexion : `connected`, ou la raison de l'échec.
@@ -24,10 +21,13 @@ export const addressError = (address: string): 'empty' | 'badCharacters' | null 
   return /[\s"*+,/:;<=>?[\\\]|]/.test(host) ? 'badCharacters' : null;
 };
 
-export const connect = (address: string, localName: string, hasNetwork: boolean): Outcome => {
-  const host = hostOf(address).toLowerCase();
-  if (host === localName.toLowerCase() || OWN_ADDRESSES.includes(host)) return 'self';
-  if (!hasNetwork) return 'missing';
-  if (host === REMOTE.name.toLowerCase() || host === REMOTE.address) return 'connected';
-  return host === ROUTER_ADDRESS ? 'refused' : 'missing';
+export const connect = (address: string): Outcome => {
+  const host = findHost(hostOf(address));
+  if (!host) return hostOf(address) === ROUTER_ADDRESS && isOnline() ? 'refused' : 'missing';
+  if (host.id === currentMachine()) return 'self';
+  if (!isReachable(host)) return 'missing';
+  return allowsRemoteDesktop(host) ? 'connected' : 'refused';
 };
+
+/** Ordinateurs du groupe de travail où l'on peut se connecter. */
+export const remoteDesktopHosts = (): Host[] => visibleHosts().filter((host) => host.id !== currentMachine() && allowsRemoteDesktop(host));

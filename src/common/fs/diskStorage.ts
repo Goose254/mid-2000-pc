@@ -6,9 +6,9 @@
  * changent. Une écriture porte l'arbre et ses contenus dans la même
  * transaction : le disque relu est toujours celui d'un instant précis.
  */
+import { diskDatabase } from '../network/machine';
 import type { FsFolderNode, FsNode, PersistedFs } from './types';
 
-const DATABASE = 'mid-2000-pc';
 const DISK = 'disk';
 const CONTENTS = 'contents';
 /** Au-delà, un contenu a son propre enregistrement. */
@@ -80,7 +80,7 @@ const result = <T>(request: IDBRequest<T>): Promise<T> =>
   });
 
 const openDatabase = (): Promise<IDBDatabase> => {
-  const request = window.indexedDB.open(DATABASE, 1);
+  const request = window.indexedDB.open(diskDatabase(), 1);
   request.onupgradeneeded = () => {
     request.result.createObjectStore(DISK);
     request.result.createObjectStore(CONTENTS);

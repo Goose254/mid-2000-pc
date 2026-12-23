@@ -1,0 +1,57 @@
+{
+    "title": "Remote Shutdown Dialog",
+    "computers": "Computers:",
+    "add": "Add...",
+    "remove": "Remove",
+    "browse": "Browse...",
+    "cancel": "Cancel",
+    "question": "What do you want these computers to do:",
+    "action": {
+        "s": "Shutdown",
+        "r": "Restart",
+        "a": "Abort"
+    },
+    "warn": "Warn users of the action",
+    "delay": "Display warning for",
+    "seconds": "Seconds",
+    "tracker": "Shutdown Event Tracker",
+    "reasonHint": "Select the option that best describes why you want to shut down the computers",
+    "option": "Option:",
+    "isPlanned": "Planned",
+    "comment": "Comment:",
+    "addTitle": "Add Computers",
+    "browseTitle": "Browse for Computers",
+    "domain": "Domain:",
+    "found": "Computers in domain:",
+    "refresh": "Refresh",
+    "browseHint": "Change the domain if needed and refresh, then select the computers from the list.",
+    "listed": "{{count}} computers listed",
+    "planned": {
+        "hardware": "Hardware: Maintenance (Planned)",
+        "installation": "Hardware: Installation (Planned)",
+        "upgrade": "Operating System: Upgrade (Planned)",
+        "configuration": "Operating System: Reconfiguration (Planned)",
+        "application": "Application: Maintenance (Planned)",
+        "other": "Other (Planned)"
+    },
+    "unplanned": {
+        "hardware": "Hardware: Maintenance (Unplanned)",
+        "installation": "Hardware: Installation (Unplanned)",
+        "upgrade": "Operating System: Upgrade (Unplanned)",
+        "configuration": "Operating System: Reconfiguration (Unplanned)",
+        "hung": "Application: Unresponsive",
+        "unstable": "Application: Unstable",
+        "application": "Application: Maintenance (Unplanned)",
+        "other": "Other (Unplanned)"
+    },
+    "why": {
+        "hardware": "A restart or shutdown to service hardware on the system.",
+        "installation": "A restart or shutdown to begin or complete hardware installation.",
+        "upgrade": "A restart or shutdown to upgrade the operating system.",
+        "configuration": "A restart or shutdown to change the operating system configuration.",
+        "hung": "A restart or shutdown to troubleshoot an unresponsive application.",
+        "unstable": "A restart or shutdown to troubleshoot an unstable application.",
+        "application": "A restart or shutdown to service an application.",
+        "other": "A shutdown or restart for an unknown reason"
+    }
+}

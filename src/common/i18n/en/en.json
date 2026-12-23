@@ -320,7 +320,8 @@
         "windowsSetup": "Welcome to Microsoft Windows XP",
         "extract": "Extraction Wizard",
         "newShortcut": "Create Shortcut",
-        "desktopCleanup": "Desktop Cleanup Wizard"
+        "desktopCleanup": "Desktop Cleanup Wizard",
+        "remoteShutdown": "Remote Shutdown Dialog"
     },
     "places": {
         "myComputer": "My Computer",
@@ -404,7 +405,8 @@
         "systemTools": "System Tools",
         "accessibility": "Accessibility",
         "communications": "Communications",
-        "entertainment": "Entertainment"
+        "entertainment": "Entertainment",
+        "disconnect": "Disconnect"
     },
     "shutdown": {
         "title": "Turn off computer",
@@ -664,5 +666,22 @@
         "copyHere": "Copy Here",
         "moveHere": "Move Here",
         "shortcutHere": "Create Shortcuts Here"
+    },
+    "network": {
+        "elsewhere": "{{name}} is already open in another tab.",
+        "messenger": {
+            "title": "Messenger Service",
+            "heading": "Message from {{from}} to {{to}} on {{date}}"
+        },
+        "shutdown": {
+            "title": "System Shutdown",
+            "text": "This system is shutting down. Please save all work in progress and log off. Any unsaved changes will be lost. This shutdown was initiated by {{by}}.",
+            "left": "Time before shutdown:",
+            "message": "Message"
+        },
+        "edition": {
+            "home": "Home Edition",
+            "professional": "Professional"
+        }
     }
 }

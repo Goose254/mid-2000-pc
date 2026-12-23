@@ -3,13 +3,12 @@ import { useTranslation } from 'react-i18next';
 import styles from './remoteDesktop.module.scss';
 
 import { useComputerStore } from '@/common/stores/computerStore';
-import { isOnline } from '@/common/stores/networkStore';
 import ComputerIcon from '@/assets/remote-desktop/computer-small.png';
 import GroupIcon from '@/assets/remote-desktop/group-small.png';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { At } from '@/components/organisms/DialogPage/DialogPage';
 import { PageDialog } from '@/components/organisms/DialogPage/PageDialog';
-import { REMOTE } from '../hosts';
+import { remoteDesktopHosts } from '../hosts';
 
 interface BrowseDialogProps {
   windowId: string;
@@ -22,13 +21,15 @@ export const BrowseDialog: React.FC<BrowseDialogProps> = ({ windowId, onSelect, 
   const { t } = useTranslation('RemoteDesktop');
   const workgroup = useComputerStore((state) => state.workgroup);
   const [isExpanded, setIsExpanded] = useState(false);
-  const [isChosen, setIsChosen] = useState(false);
+  const [hosts] = useState(remoteDesktopHosts);
+  /** Rang de l'ordinateur choisi ; -1 : le groupe de travail. */
+  const [chosen, setChosen] = useState(-1);
   const [isEmpty, setIsEmpty] = useState(false);
 
   const expand = (next: boolean) => {
-    if (next && !isOnline()) setIsEmpty(true);
+    if (next && hosts.length === 0) setIsEmpty(true);
     else setIsExpanded(next);
-    if (!next) setIsChosen(false);
+    if (!next) setChosen(-1);
   };
 
   return (
@@ -39,9 +40,9 @@ export const BrowseDialog: React.FC<BrowseDialogProps> = ({ windowId, onSelect, 
         size={[378, 283]}
         ok={[212, 249]}
         cancel={[292, 249]}
-        isValid={isChosen}
+        isValid={chosen >= 0}
         onSubmit={() => {
-          onSelect(REMOTE.name);
+          onSelect(hosts[chosen].name);
           return false;
         }}
         onClose={onClose}
@@ -57,11 +58,11 @@ export const BrowseDialog: React.FC<BrowseDialogProps> = ({ windowId, onSelect, 
             onKeyDown={({ key }) => {
               if (key === 'ArrowRight') expand(true);
               else if (key === 'ArrowLeft') expand(false);
-              else if (key === 'ArrowDown') setIsChosen(isExpanded);
-              else if (key === 'ArrowUp') setIsChosen(false);
+              else if (key === 'ArrowDown' && isExpanded) setChosen(Math.min(hosts.length - 1, chosen + 1));
+              else if (key === 'ArrowUp') setChosen(Math.max(-1, chosen - 1));
             }}
           >
-            <div role="treeitem" aria-expanded={isExpanded} aria-selected={!isChosen} onClick={() => setIsChosen(false)} onDoubleClick={() => expand(!isExpanded)}>
+            <div role="treeitem" aria-expanded={isExpanded} aria-selected={chosen < 0} onClick={() => setChosen(-1)} onDoubleClick={() => expand(!isExpanded)}>
               <i
                 className={styles.expander}
                 data-open={isExpanded ? '' : undefined}
@@ -74,12 +75,13 @@ export const BrowseDialog: React.FC<BrowseDialogProps> = ({ windowId, onSelect, 
               <img src={GroupIcon} alt="" />
               <span>{workgroup}</span>
             </div>
-            {isExpanded && (
-              <div role="treeitem" aria-level={2} aria-selected={isChosen} onClick={() => setIsChosen(true)} onDoubleClick={() => onSelect(REMOTE.name)}>
-                <img src={ComputerIcon} alt="" />
-                <span>{REMOTE.name}</span>
-              </div>
-            )}
+            {isExpanded &&
+              hosts.map(({ id, name }, index) => (
+                <div key={id} role="treeitem" aria-level={2} aria-selected={chosen === index} onClick={() => setChosen(index)} onDoubleClick={() => onSelect(name)}>
+                  <img src={ComputerIcon} alt="" />
+                  <span>{name}</span>
+                </div>
+              ))}
           </div>
         </At>
       </PageDialog>

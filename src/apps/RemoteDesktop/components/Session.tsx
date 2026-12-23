@@ -1,9 +1,14 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import styles from './remoteDesktop.module.scss';
 
+import { checkAccount, findHost, Host } from '@/common/network/hosts';
+import { LINK, RemoteConnection } from '@/common/network/link';
+import { readPower } from '@/common/network/power';
+import type { EndReason } from '@/common/network/session';
+import { useComputerStore } from '@/common/stores/computerStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { writeStored } from '@/common/utils/storage';
 import CloseMark from '@/assets/remote-desktop/bar-close.png';
 import MinimizeMark from '@/assets/remote-desktop/bar-minimize.png';
 import PinOff from '@/assets/remote-desktop/bar-pin-off.png';
@@ -18,11 +23,14 @@ import { Input } from '@/components/atoms/Input/Input';
 import { Select } from '@/components/atoms/Select/Select';
 import { TitleBar } from '@/components/molecules/TitleBar/TitleBar';
 import { At, DialogPage } from '@/components/organisms/DialogPage/DialogPage';
-import { REMOTE } from '../hosts';
+import { hostOf } from '../hosts';
 import type { RdpSettings } from '../rdp';
+import { RemoteScreen } from './RemoteScreen';
 
 /** Écran noir avant que l'ordinateur distant envoie son image. */
 const FIRST_PICTURE_MS = 900;
+/** Au-delà, on raccroche sans attendre l'ordinateur distant. */
+const HANG_UP_MS = 3000;
 /** La barre de connexion se cache après ce temps sans la souris. */
 const BAR_VISIBLE_MS = 2500;
 
@@ -75,46 +83,70 @@ const Frame: React.FC<FrameProps> = ({ title, size, onClose, onEnter, onEscape, 
 };
 
 interface LogonProps {
+  host: Host;
   username: string;
   password: string;
+  onLogon: (userName: string) => void;
   onCancel: () => void;
 }
 
-/** « Ouverture de session Windows », envoyée par l'ordinateur distant. Il ne connaît personne d'ici. */
-const Logon: React.FC<LogonProps> = ({ username, password, onCancel }) => {
+type Refusal = 'unknown' | 'inUse';
+
+/** « Ouverture de session Windows », envoyée par l'ordinateur distant, avec ses comptes à lui. */
+const Logon: React.FC<LogonProps> = ({ host, username, password, onLogon, onCancel }) => {
   const { t } = useTranslation('RemoteDesktop', { keyPrefix: 'logon' });
   const [name, setName] = useState(username);
   const [typed, setTyped] = useState('');
   const [hasOptions, setHasOptions] = useState(false);
-  // Un mot de passe donné dans les options est essayé d'emblée.
-  const [error, setError] = useState<'unknown' | 'restricted' | null>(password ? 'unknown' : null);
+  const [error, setError] = useState<Refusal | null>(null);
+  /** Compte à ouvrir à la place de celui qui est déjà là. */
+  const [replacing, setReplacing] = useState<string | null>(null);
   const buttonsTop = hasOptions ? 224 : 196;
+  const present = readPower(host.id).userName;
 
-  const submit = () => {
-    // À distance, Windows refuse les comptes sans mot de passe.
-    setError(typed === '' ? 'restricted' : 'unknown');
+  const submit = (secret = typed) => {
+    const account = checkAccount(host, name, secret);
     setTyped('');
+    if (!account) setError('unknown');
+    else if (!present || present === account.name) onLogon(account.name);
+    else if (account.isAdmin) setReplacing(account.name);
+    else setError('inUse');
   };
 
-  if (error) {
-    const dismiss = () => setError(null);
+  // Un mot de passe donné dans les options est essayé d'emblée.
+  const submitRef = useRef(submit);
+  useEffect(() => {
+    if (password) submitRef.current(password);
+  }, [password]);
+
+  if (error || replacing) {
+    const dismiss = () => {
+      setError(null);
+      setReplacing(null);
+    };
+    const accept = replacing ? () => onLogon(replacing) : dismiss;
     return (
       // La clé en fait une autre boîte : chacune prend le clavier en s'ouvrant.
-      <Frame key="message" title={t('message')} size={[380, 108]} onClose={dismiss} onEnter={dismiss} onEscape={dismiss}>
+      <Frame key="message" title={t('message')} size={[380, 108]} onClose={dismiss} onEnter={accept} onEscape={dismiss}>
         <At box={[11, 11, 32, 32]}>
-          <img src={ErrorIcon} alt="" />
+          <img src={replacing ? QuestionIcon : ErrorIcon} alt="" />
         </At>
-        <At box={[60, 14, 310]}>{t(error)}</At>
-        <At box={[152, 74, 75, 23]}>
-          <Button data-autofocus="" onClick={dismiss}>
-            OK
+        <At box={[60, 14, 310]}>{t(replacing ? 'replace' : error!, { user: `${host.name}\\${present}` })}</At>
+        <At box={[replacing ? 112 : 152, 78, 75, 23]}>
+          <Button data-autofocus="" onClick={accept}>
+            {replacing ? t('yes') : 'OK'}
           </Button>
         </At>
+        {replacing && (
+          <At box={[193, 78, 75, 23]}>
+            <Button onClick={dismiss}>{t('no')}</Button>
+          </At>
+        )}
       </Frame>
     );
   }
   return (
-    <Frame key="logon" title={t('title')} size={[413, buttonsTop + 34]} onEnter={submit} onEscape={onCancel}>
+    <Frame key="logon" title={t('title')} size={[413, buttonsTop + 34]} onEnter={() => submit()} onEscape={onCancel}>
       <At box={[0, 0, 413, 72]}>
         <img src={LogonBanner} alt="" />
       </At>
@@ -134,13 +166,13 @@ const Logon: React.FC<LogonProps> = ({ username, password, onCancel }) => {
           <At box={[9, 159, 90]}>{t('domain')}</At>
           <At box={[102, 156, 243, 21]}>
             <Select aria-label={t('domain')}>
-              <option>{t('thisComputer', { name: REMOTE.name })}</option>
+              <option>{t('thisComputer', { name: host.name })}</option>
             </Select>
           </At>
         </>
       )}
       <At box={[162, buttonsTop, 75, 23]}>
-        <Button onClick={submit}>OK</Button>
+        <Button onClick={() => submit()}>OK</Button>
       </At>
       <At box={[243, buttonsTop, 75, 23]}>
         <Button onClick={onCancel}>{t('cancel')}</Button>
@@ -207,22 +239,22 @@ interface SessionProps {
   password: string;
   /** L'utilisateur se déconnecte. */
   onQuit: () => void;
-  /** L'ordinateur distant met fin à la connexion. */
-  onEnd: () => void;
+  /** L'ordinateur distant met fin à la connexion, pour cette raison. */
+  onEnd: (reason: 'endedByRemote' | 'reclaimed' | 'lost') => void;
 }
 
 /** Image de l'ordinateur distant : dans sa fenêtre, ou en plein écran sous la barre de connexion. */
 export const Session: React.FC<SessionProps> = ({ windowId, address, settings, password, onQuit, onEnd }) => {
   const { t } = useTranslation('RemoteDesktop');
+  const [host] = useState(() => findHost(hostOf(address)));
   const [isFull, setIsFull] = useState(settings.size === null);
   const [hasPicture, setHasPicture] = useState(false);
+  const [isLoggedOn, setIsLoggedOn] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
+  const screenRef = useRef<HTMLIFrameElement>(null);
   /** Suite à donner une fois déconnecté : l'arrêt de Windows attend la réponse. */
   const proceedRef = useRef<(() => void) | null>(null);
-  const isHidden = useWindowsStore((state) => {
-    const own = state.windows.find(({ id }) => id === windowId);
-    return !own || own.isMinimized || own.animationState === 'minimizing' || own.animationState === 'restoring';
-  });
+  const localName = useComputerStore((state) => state.name);
 
   useEffect(() => {
     const timer = setTimeout(() => setHasPicture(true), FIRST_PICTURE_MS);
@@ -244,43 +276,66 @@ export const Session: React.FC<SessionProps> = ({ windowId, address, settings, p
     return () => useWindowsStore.getState().updateWindow(windowId, { beforeClose: undefined });
   }, [windowId]);
 
+  // La fenêtre elle-même couvre l'écran : l'image, déplacée ailleurs, repartirait de zéro.
+  useLayoutEffect(() => {
+    useWindowsStore.getState().updateWindow(windowId, { isFullScreen: isFull });
+    return () => useWindowsStore.getState().updateWindow(windowId, { isFullScreen: false });
+  }, [windowId, isFull]);
+
+  const logOn = (userName: string) => {
+    writeStored(
+      LINK.remote,
+      { userName, client: localName, since: Date.now(), hasWallpaper: settings.effects.includes('wallpaper'), hasSound: settings.sound === 0 } satisfies RemoteConnection,
+      host!.id
+    );
+    setIsLoggedOn(true);
+  };
+
   const ask = () => setIsLeaving(true);
   const stay = () => {
     proceedRef.current = null;
     setIsLeaving(false);
   };
+  const quit = () => (proceedRef.current ?? onQuit)();
   const leave = () => {
-    const proceed = proceedRef.current;
-    if (proceed) proceed();
-    else onQuit();
+    if (!isLoggedOn) {
+      quit();
+      return;
+    }
+    // L'ordinateur distant range sa session, puis raccroche.
+    screenRef.current?.contentWindow?.postMessage({ type: 'mid2000:remote-disconnect' }, window.location.origin);
+    setTimeout(quit, HANG_UP_MS);
   };
-  const desktop = (
-    <div className={styles.desktop} data-ready={hasPicture ? '' : undefined} style={!isFull && settings.size ? { minWidth: settings.size.width, minHeight: settings.size.height } : undefined}>
-      {hasPicture && !isLeaving && <Logon username={settings.username} password={password} onCancel={onEnd} />}
-      {isLeaving && (
-        <Frame title={t('leave.title')} size={[369, 120]} onClose={stay} onEnter={leave} onEscape={stay}>
-          <At box={[10, 11, 32, 32]}>
-            <img src={QuestionIcon} alt="" />
-          </At>
-          <At box={[60, 11, 298]}>{t('leave.text')}</At>
-          <At box={[105, 86, 75, 23]}>
-            <Button data-autofocus="" onClick={leave}>
-              OK
-            </Button>
-          </At>
-          <At box={[186, 86, 75, 23]}>
-            <Button onClick={stay}>{t('cancel')}</Button>
-          </At>
-        </Frame>
-      )}
-    </div>
-  );
+  const end = (reason: EndReason) => {
+    if (reason === 'disconnected' || reason === 'loggedOff') quit();
+    else onEnd(reason);
+  };
 
-  if (!isFull) return <div className={styles.view}>{desktop}</div>;
-  return createPortal(
-    <div data-popup="" className={styles.fullScreen} hidden={isHidden} onContextMenu={(event) => event.preventDefault()}>
-      {desktop}
-      {settings.hasBar && (
+  return (
+    <div className={isFull ? styles.fullScreen : styles.view} onContextMenu={(event) => event.preventDefault()}>
+      <div className={styles.desktop} data-ready={hasPicture ? '' : undefined} style={!isFull && settings.size ? { minWidth: settings.size.width, minHeight: settings.size.height } : undefined}>
+        {isLoggedOn && <RemoteScreen ref={screenRef} title={t('session.title', { name: address })} onEnd={end} />}
+        {hasPicture && !isLoggedOn && !isLeaving && host && (
+          <Logon host={host} username={settings.username} password={password} onLogon={logOn} onCancel={() => onEnd('endedByRemote')} />
+        )}
+        {isLeaving && (
+          <Frame title={t('leave.title')} size={[369, 120]} onClose={stay} onEnter={leave} onEscape={stay}>
+            <At box={[10, 11, 32, 32]}>
+              <img src={QuestionIcon} alt="" />
+            </At>
+            <At box={[60, 11, 298]}>{t('leave.text')}</At>
+            <At box={[105, 86, 75, 23]}>
+              <Button data-autofocus="" onClick={leave}>
+                OK
+              </Button>
+            </At>
+            <At box={[186, 86, 75, 23]}>
+              <Button onClick={stay}>{t('cancel')}</Button>
+            </At>
+          </Frame>
+        )}
+      </div>
+      {isFull && settings.hasBar && (
         <ConnectionBar
           address={address}
           onMinimize={() => useWindowsStore.getState().toggleMinimizeWindow(windowId, true)}
@@ -288,7 +343,6 @@ export const Session: React.FC<SessionProps> = ({ windowId, address, settings, p
           onClose={ask}
         />
       )}
-    </div>,
-    document.getElementById('root') ?? document.body
+    </div>
   );
 };

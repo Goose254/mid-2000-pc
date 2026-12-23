@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import i18n from '@/i18n';
+import { machineStorage } from '../network/machine';
 import { AVATARS, DEFAULT_AVATAR_ID } from '../utils/avatars';
 
 /**
@@ -56,7 +57,7 @@ const loadUsers = (): UserAccount[] => {
   }
 
   try {
-    const raw = window.localStorage.getItem(USERS_STORAGE_KEY);
+    const raw = machineStorage.getItem(USERS_STORAGE_KEY);
     if (!raw) {
       return createDefaultUsers();
     }
@@ -79,7 +80,7 @@ const saveUsers = (users: UserAccount[]): void => {
   }
 
   try {
-    window.localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify({ users } satisfies PersistedUsers));
+    machineStorage.setItem(USERS_STORAGE_KEY, JSON.stringify({ users } satisfies PersistedUsers));
   } catch {
     // Ignore silencieusement les erreurs de stockage (mode privé / quota).
   }

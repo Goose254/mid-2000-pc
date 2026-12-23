@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { UpdatesPage } from '@/apps/Panels/components/UpdatesPage';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
+import { editionName } from '@/common/network/hosts';
 import { useComputerStore } from '@/common/stores/computerStore';
 import { useSecurityStore } from '@/common/stores/securityStore';
 import { changeService, serviceState, useServicesStore } from '@/common/stores/servicesStore';
@@ -37,7 +38,7 @@ const GeneralPage: React.FC = () => {
   return (
     <DialogPage size={[384, 354]}>
       <At box={[41, 41, 118, 113]}><img src={ComputerPicture} alt="" /></At>
-      {column(t('system'), 18, 36, ['Microsoft Windows XP', t('edition'), 'Version 2002', 'Service Pack 3'])}
+      {column(t('system'), 18, 36, ['Microsoft Windows XP', editionName(), 'Version 2002', 'Service Pack 3'])}
       {column(t('registeredTo'), 115, 133, [owner || user?.name, ...(organization ? [organization] : []), '55274-640-1011873-23081'])}
       {column(t('computer'), 205, 223, ['AMD Athlon(tm) 64', 'Processor 4000+', t('speed'), t('memory'), t('addressExtension')])}
     </DialogPage>
@@ -56,6 +57,7 @@ export const SystemPropertiesMainWindow: React.FC<SingleWindowProps<{ tab?: stri
   const remote = useSettingsDraft(useRemoteStore);
   const { settings, change } = useSystemSettingsStore();
   const [share, setShare] = useState(settings.restoreShare);
+  const [allowsDesktop, setAllowsDesktop] = useState(settings.allowsRemoteDesktop);
   const isRestoreOff = useServicesStore((state) => serviceState('srservice', state.settings.states).startup === 'disabled');
   const [restoreOff, setRestoreOff] = useState(isRestoreOff);
   const hasNewIdentity = (Object.keys(computer) as (keyof ComputerDraft)[]).some((key) => computer[key] !== identity[key]);
@@ -63,12 +65,12 @@ export const SystemPropertiesMainWindow: React.FC<SingleWindowProps<{ tab?: stri
   return (
     <SheetWindow
       windowId={windowId}
-      hasChanges={hasNewIdentity || updates.hasChanges || remote.hasChanges || restoreOff !== isRestoreOff || share !== settings.restoreShare}
+      hasChanges={hasNewIdentity || updates.hasChanges || remote.hasChanges || restoreOff !== isRestoreOff || share !== settings.restoreShare || allowsDesktop !== settings.allowsRemoteDesktop}
       onApply={() => {
         changeComputer(computer);
         if (updates.hasChanges) updates.apply();
         remote.apply();
-        change({ restoreShare: share });
+        change({ restoreShare: share, allowsRemoteDesktop: allowsDesktop });
         if (restoreOff !== isRestoreOff) changeService('srservice', { startup: restoreOff ? 'disabled' : 'auto', isRunning: !restoreOff });
       }}
       firstRow={4}
@@ -93,7 +95,7 @@ export const SystemPropertiesMainWindow: React.FC<SingleWindowProps<{ tab?: stri
           ),
         },
         { label: t('updates'), content: <UpdatesPage settings={updates.draft} onEdit={updates.edit} /> },
-        { label: t('remote'), content: <RemotePage windowId={windowId} allowsRemote={remote.draft.allowsRemote} onChange={(allowsRemote) => remote.edit({ allowsRemote })} /> },
+        { label: t('remote'), content: <RemotePage windowId={windowId} allowsRemote={remote.draft.allowsRemote} onChange={(allowsRemote) => remote.edit({ allowsRemote })} allowsDesktop={allowsDesktop} onDesktopChange={setAllowsDesktop} /> },
       ]}
     />
   );

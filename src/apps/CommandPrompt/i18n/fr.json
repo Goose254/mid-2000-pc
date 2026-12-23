@@ -41,7 +41,9 @@
         "rename": "Renomme un ou plusieurs fichiers.\n\nREN chemin nom",
         "rmdir": "Supprime un répertoire.\n\nRD [/S] [/Q] chemin",
         "format": "Formate un disque pour utilisation avec Windows XP.\n\nFORMAT volume:",
-        "label": "Crée, modifie ou supprime le nom de volume d'un disque.\n\nLABEL [lecteur:] [nom]"
+        "label": "Crée, modifie ou supprime le nom de volume d'un disque.\n\nLABEL [lecteur:] [nom]",
+        "net": "Gère le réseau et les services, et envoie des messages aux autres ordinateurs.",
+        "shutdown": "Arrête ou redémarre cet ordinateur ou un autre du réseau."
     },
     "error": {
         "unknown": "'{{name}}' n'est pas reconnu en tant que commande interne\nou externe, un programme exécutable ou un fichier de commandes.",
@@ -101,10 +103,10 @@
     },
     "killed": "Opération réussie : le processus \"{{name}}\" de PID {{pid}} a été arrêté.",
     "pingStart": "Envoi d'une requête 'ping' sur {{host}} avec 32 octets de données :",
-    "pingReply": "Réponse de 127.0.0.1 : octets=32 temps<1ms TTL=128",
-    "pingEnd": "Statistiques Ping pour 127.0.0.1:\n    Paquets : envoyés = 4, reçus = 4, perdus = 0 (perte 0%),\nDurée approximative des boucles en millisecondes :\n    Minimum = 0ms, Maximum = 0ms, Moyenne = 0ms",
-    "ipconfig": "\nConfiguration IP de Windows\n\n\nCarte Ethernet Connexion au réseau local :\n\n        Suffixe DNS propre à la connexion :\n        Adresse IP. . . . . . . . . . . . : 192.168.1.10\n        Masque de sous-réseau . . . . . . : 255.255.255.0\n        Passerelle par défaut . . . . . . : 192.168.1.1",
-    "systeminfo": "\nNom de l'hôte :                 {{name}}\nNom du système d'exploitation : Microsoft Windows XP Édition familiale\nVersion du système :            5.1.2600 Service Pack 3 version 2600\nPropriétaire enregistré :       {{owner}}\nIdentificateur de produit :     55274-640-1011873-23081\nType du système :               PC à base de X86\nProcesseur(s) :                 AMD Athlon(tm) 64 Processor 4000+, 2,41 GHz\nRépertoire Windows :            C:\\WINDOWS\nRépertoire système :            C:\\WINDOWS\\system32\nMémoire physique totale :       2 048 Mo",
+    "pingReply": "Réponse de {{address}} : octets=32 temps<1ms TTL={{ttl}}",
+    "pingEnd": "Statistiques Ping pour {{address}}:\n    Paquets : envoyés = 4, reçus = {{received}}, perdus = {{lost}} (perte {{percent}}%),",
+    "ipconfig": "\nConfiguration IP de Windows\n\n\nCarte Ethernet Connexion au réseau local :\n\n        Suffixe DNS propre à la connexion :\n        Adresse IP. . . . . . . . . . . . : {{address}}\n        Masque de sous-réseau . . . . . . : 255.255.255.0\n        Passerelle par défaut . . . . . . : 192.168.1.1",
+    "systeminfo": "\nNom de l'hôte :                 {{name}}\nNom du système d'exploitation : Microsoft Windows XP {{edition}}\nVersion du système :            5.1.2600 Service Pack 3 version 2600\nPropriétaire enregistré :       {{owner}}\nIdentificateur de produit :     55274-640-1011873-23081\nType du système :               PC à base de X86\nProcesseur(s) :                 AMD Athlon(tm) 64 Processor 4000+, 2,41 GHz\nRépertoire Windows :            C:\\WINDOWS\nRépertoire système :            C:\\WINDOWS\\system32\nMémoire physique totale :       2 048 Mo",
     "volumeNamed": " Le volume dans le lecteur {{drive}} s'appelle {{name}}\n Le numéro de série du volume est {{serial}}",
     "labelQuestion": "Nom de volume (11 caractères, ENTRÉE pour aucun) ? ",
     "format": {
@@ -114,5 +116,49 @@
         "name": "Nom de volume (11 caractères, ENTRÉE pour aucun) ? ",
         "done": "Formatage terminé.\n\n{{total}} octets d'espace disque total.\n{{total}} octets disponibles sur le disque.\n",
         "again": "Voulez-vous formater un autre disque (O/N) ? "
-    }
+    },
+    "net": {
+        "usage": "La syntaxe de cette commande est :",
+        "system": "L'erreur système {{code}} s'est produite.",
+        "more": "Vous obtiendrez une aide supplémentaire en entrant NET HELPMSG {{code}}.",
+        "done": "La commande s'est terminée correctement.",
+        "sent": "Le message a été envoyé à {{name}}.",
+        "sentToAll": "Le message a été envoyé à tous les utilisateurs du réseau.",
+        "running": "Les services Windows suivants ont été lancés :",
+        "starting": "Le service {{name}} démarre.",
+        "started": "Le service {{name}} a démarré.",
+        "stopping": "Le service {{name}} s'arrête.",
+        "stopped": "Le service {{name}} a été arrêté.",
+        "servers": "Nom de serveur         Remarque",
+        "empty": "La liste est vide.",
+        "noMessage": "{{code}} n'est pas un numéro de message réseau Windows valide.",
+        "syntax": {
+            "net": "NET [ HELPMSG | SEND | START | STOP | VIEW ]",
+            "send": "NET SEND\n{nom | *} message",
+            "start": "NET START\n[service]",
+            "stop": "NET STOP\nservice",
+            "view": "NET VIEW\n[\\\\ordinateur]",
+            "helpmsg": "NET HELPMSG\nmessage#"
+        },
+        "error": {
+            "5": "Accès refusé.",
+            "53": "Le chemin réseau n'a pas été trouvé.",
+            "1058": "Le service ne peut pas être démarré parce qu'il est désactivé ou qu'aucun périphérique activé ne lui est associé.",
+            "1115": "Un arrêt système est en cours.",
+            "1116": "Le système n'étant pas en cours d'arrêt, il est impossible d'annuler l'arrêt du système.",
+            "2182": "Le service demandé a déjà été démarré.",
+            "2185": "Le nom de service n'est pas valide.",
+            "2191": "La pause ou l'arrêt demandé(e) n'est pas valide pour ce service.",
+            "2273": "L'alias est introuvable sur le réseau.",
+            "3521": "Le service {{name}} n'est pas lancé.",
+            "3722": "Une erreur s'est produite lors de l'envoi du message à {{name}}."
+        }
+    },
+    "shutdown": {
+        "usage": "Utilisation : shutdown.exe [-i | -l | -s | -r | -a] [-f] [-m \\\\nom_ordinateur] [-t xx] [-c \"commentaire\"] [-d up:xx:yy]\n\n        Sans argument           Affiche ce message (identique à -?)\n        -i                      Affiche l'interface graphique, doit être la 1ère option\n        -l                      Ferme la session (ne peut pas être utilisé avec l'option -m)\n        -s                      Met l'ordinateur hors tension\n        -r                      Met l'ordinateur hors tension et le redémarre\n        -a                      Annule une mise hors tension système\n        -m \\\\nom_ordinateur     Ordinateur distant à mettre hors tension/redémarrer/annuler\n        -t xx                   Définir le délai d'expiration pour la mise hors tension à xx secondes\n        -c \"commentaire\"                Commentaire de la mise hors tension (maximum de 127 caractères)\n        -f                      Force des applications en cours d'exécution à se fermer sans avertissement\n        -d [u][p]:xx:yy         Le code de raison de la mise hors tension\n                                u est le code utilisateur\n                                p est un code de mise hors tension planifié\n                                xx est le code de raison majeur (valeur entière inférieure à 256)\n                                yy est le code de raison mineur (valeur entière positive inférieure à 65536)"
+    },
+    "ipconfigOff": "\nConfiguration IP de Windows\n\n\nCarte Ethernet Connexion au réseau local :\n\n        Statut du média . . . . . . . . . : Média déconnecté",
+    "pingTimeout": "Délai d'attente de la demande dépassé.",
+    "pingUnreachable": "Impossible de joindre l'hôte de destination.",
+    "pingTrip": "Durée approximative des boucles en millisecondes :\n    Minimum = 0ms, Maximum = 0ms, Moyenne = 0ms"
 }

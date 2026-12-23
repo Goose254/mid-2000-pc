@@ -7,6 +7,7 @@
  * modélisée par la liste `trash` du store (le modèle authentique de la Recycle
  * Bin), initialement vide.
  */
+import { currentMachine } from '../network/machine';
 import { createFileNode, createFolderNode } from './tree';
 import { FsFolderNode, FsNode } from './types';
 
@@ -26,6 +27,27 @@ const README_CONTENT = [
   '',
   "Ceci est une reconstitution nostalgique d'un PC sous Windows XP,",
   'exécutée entièrement dans le navigateur.',
+].join('\r\n');
+
+/** Laissé sur le Bureau de SALON : ce que les deux ordinateurs peuvent se faire. */
+const SALON_NOTE = [
+  'SALON et PC-2005 sont sur le même réseau.',
+  '',
+  'Depuis PC-2005, dans le menu Démarrer, Exécuter :',
+  '',
+  '  net send SALON "à table"',
+  '      affiche le message sur cet écran',
+  '',
+  '  shutdown -s -m \\\\SALON -t 60',
+  '      éteint SALON dans une minute',
+  '      (shutdown -a -m \\\\SALON pour annuler)',
+  '',
+  '  mstsc',
+  '      ouvre ce Bureau dans une fenêtre, avec ses programmes',
+  '',
+  "PC-2005 a l'Édition familiale : on ne peut ni l'éteindre d'ici, ni s'y",
+  'connecter. Pour lui envoyer des messages, il faut y activer le service',
+  '« Affichage des messages » (services.msc).',
 ].join('\r\n');
 
 const WIN_INI_CONTENT = [
@@ -48,7 +70,7 @@ export const createInitialRoot = (now: number): FsFolderNode => {
   root.children = [
     folderWith('Documents and Settings', now, [
       folderWith('Utilisateur', now, [
-        createFolderNode('Bureau', now),
+        folderWith('Bureau', now, currentMachine() === 'salon' ? [createFileNode('SALON et PC-2005.txt', SALON_NOTE, now)] : []),
         createFolderNode('Favoris', now),
         createFolderNode('Mes documents', now),
       ]),

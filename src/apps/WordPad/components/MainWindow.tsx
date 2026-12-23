@@ -84,7 +84,7 @@ export const WordPadMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> 
       { label: t('filter.text'), extensions: ['txt'] },
       { label: t('filter.all') },
     ],
-    initialPath: args?.path ?? null,
+    initialPath: args?.path || null,
     isModified,
     unsavedMessage: (name) => t('unsaved', { name }),
     load: (path) => {
@@ -99,6 +99,7 @@ export const WordPadMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> 
       useFsStore.getState().writeFile(path, isPlainText(path) ? toText(paragraphs) : writeRtf(paragraphs));
       setIsModified(false);
     },
+    getDraft: () => (pageRef.current ? writeRtf(readDocument(pageRef.current)) : ''),
   });
 
   // Un document pas encore enregistré n'a pas d'extension : c'est celle choisie dans « Nouveau... ».
@@ -111,18 +112,20 @@ export const WordPadMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> 
 
   const showMessageRef = useRef(showMessage);
   showMessageRef.current = showMessage;
-  const initialPath = args?.path ?? null;
+  const initialPath = args?.path || null;
+  const draft = args?.draft;
   useEffect(() => {
     const page = pageRef.current;
     if (!page) return;
     try {
-      showDocument(page, readFile(initialPath));
+      showDocument(page, draft === undefined ? readFile(initialPath) : readRtf(draft));
+      setIsModified(draft !== undefined);
     } catch (error) {
       showDocument(page, fromText(''));
       showMessageRef.current(`${initialPath}\n${fsErrorMessage(error)}`, 'error');
     }
     page.focus({ preventScroll: true });
-  }, [initialPath]);
+  }, [initialPath, draft]);
 
   const paste = async () => {
     try {

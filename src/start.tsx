@@ -7,11 +7,22 @@ import './index.css';
 import { watchClipboard } from './apps/ClipBook/clipboard';
 import { installPixelText } from './common/pixelText/pixelText';
 import { installScrollbars } from './common/scrollbars/scrollbars';
+import { hostInfo } from './common/network/hosts';
+import { currentMachine } from './common/network/machine';
+import { receiveMessages } from './common/network/messages';
+import { reopenPrograms, resumeSession, watchSession } from './common/network/session';
+import { watchShutdown } from './common/network/shutdown';
 import { alignContextMenu } from './common/utils/contextMenuTiming';
 
-/** Met l'ordinateur sous tension, une fois son disque ouvert. */
+/** Met l'ordinateur sous tension, une fois son disque ouvert. SALON, lui, est resté allumé. */
 export const start = (): void => {
   const root = document.getElementById('root')!;
+
+  watchSession();
+  watchShutdown();
+  receiveMessages();
+  if (currentMachine() === 'salon') document.title = hostInfo('salon').name;
+  const { stage, programs } = resumeSession();
 
   alignContextMenu();
   installScrollbars(root);
@@ -20,8 +31,9 @@ export const start = (): void => {
   createRoot(root).render(
     <StrictMode>
       <I18nextProvider i18n={i18n}>
-        <App />
+        <App initialStage={stage} />
       </I18nextProvider>
     </StrictMode>
   );
+  reopenPrograms(programs);
 };

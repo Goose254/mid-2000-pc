@@ -1,9 +1,10 @@
-import React, { CSSProperties, useEffect } from 'react';
+import React, { CSSProperties, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './Desktop.module.scss';
 
 import { openHelpOfActiveWindow } from '@/apps/HelpCenter/openHelp';
 import { TASKBAR_HEIGHT, TASKBAR_HEIGHT_CSS_VAR } from '@/common/constants/layout';
+import { isRemoteSession, readRemote } from '@/common/network/link';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useDisplayStore } from '@/common/stores/displayStore';
 import { useOverlaysStore } from '@/common/stores/overlaysStore';
@@ -43,7 +44,9 @@ export const Desktop: React.FC = () => {
   const isStandby = useSystemStore((state) => state.isStandby);
   const { wallpaper, position, color } = useDisplayStore((state) => state.settings);
   const isSafeMode = useSystemStore((state) => state.isSafeMode);
-  const image = isSafeMode ? null : wallpaperImage(wallpaper);
+  // Le Bureau à distance laisse le papier peint de côté, sauf sur une connexion rapide.
+  const [hidesWallpaper] = useState(() => isRemoteSession() && !readRemote()?.hasWallpaper);
+  const image = isSafeMode || hidesWallpaper ? null : wallpaperImage(wallpaper);
   // Une application est en cours de chargement : curseur « flèche + sablier ».
   const isLaunchingApp = useAppsStore((state) => state.pendingLaunches > 0);
 

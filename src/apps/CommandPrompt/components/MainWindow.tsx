@@ -5,6 +5,7 @@ import styles from './prompt.module.scss';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { getParentPath } from '@/common/fs';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { useResumeArgs } from '@/common/utils/useResumeArgs';
 import type { CommandPromptLaunchArgs } from '../main';
 import { CommandResult, Shell, TimedText } from '../shell';
 
@@ -14,8 +15,8 @@ const MAX_LINES = 600;
 /** Fenêtre de console. */
 export const CommandPromptMainWindow: React.FC<SingleWindowProps<CommandPromptLaunchArgs>> = ({ windowId, args }) => {
   const { t: tCommon } = useTranslation();
-  const [shell] = useState(() => new Shell(args?.path && getParentPath(args.path)));
-  const [output, setOutput] = useState(() => (args?.path ? '' : Shell.banner()));
+  const [shell] = useState(() => new Shell(args?.cwd ?? (args?.path && getParentPath(args.path))));
+  const [output, setOutput] = useState(() => args?.output ?? (args?.path ? '' : Shell.banner()));
   const [line, setLine] = useState('');
   const [caret, setCaret] = useState(0);
   const [question, setQuestion] = useState<CommandResult['ask'] | null>(null);
@@ -26,6 +27,9 @@ export const CommandPromptMainWindow: React.FC<SingleWindowProps<CommandPromptLa
   const historyRef = useRef<{ lines: string[]; index: number }>({ lines: [], index: 0 });
   const completionRef = useRef<{ choices: string[]; index: number; shown: string }>({ choices: [], index: 0, shown: '' });
   const timerRef = useRef(0);
+
+  // Un fichier de commandes ne recommence pas : sa console reste, avec ce qu'il a écrit.
+  useResumeArgs(windowId, () => ({ cwd: shell.cwd, output }) satisfies CommandPromptLaunchArgs);
 
   const name = tCommon('apps.commandPrompt');
   const title = shell.title === null ? name : `${name} - ${shell.title}`;

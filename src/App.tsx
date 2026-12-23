@@ -27,7 +27,11 @@ import { useFsStore } from './common/fs';
 import { useSystemStore } from './common/stores/systemStore';
 import { useDisplayStore } from './common/stores/displayStore';
 import { useUsersStore } from './common/stores/usersStore';
+import { powerOf } from './common/network/power';
+import { reportStage } from './common/network/session';
 import { resetSession } from './common/session';
+import { MessengerService } from './components/organisms/NetworkNotices/MessengerService';
+import { ShutdownNotice } from './components/organisms/NetworkNotices/ShutdownNotice';
 import { applyEffects, useEffectsStore } from './common/stores/effectsStore';
 import { logEvent } from './common/stores/eventLogStore';
 import { onWindowsStarted } from './common/windowsStart';
@@ -69,9 +73,9 @@ const ConsoleStage: React.FC<{ create: () => ConsoleProgram; label: string; onEx
   return <TextConsole program={program} label={label} onExit={onExit} />;
 };
 
-function App() {
+function App({ initialStage }: { initialStage: BootStage }) {
   const { t } = useTranslation('TextConsole');
-  const [bootStage, setBootStage] = useState<BootStage>('bios');
+  const [bootStage, setBootStage] = useState<BootStage>(initialStage);
   const [bootMenu, setBootMenu] = useState<BootMenu | null>(null);
   const [bootFlags, setBootFlags] = useState<string[]>([]);
   /** Un « Reset » pendant les tests du BIOS les recommence. */
@@ -86,12 +90,17 @@ function App() {
   const unlock = useSystemStore((state) => state.unlock);
   const login = useUsersStore((state) => state.login);
   const logout = useUsersStore((state) => state.logout);
+  const currentUserId = useUsersStore((state) => state.currentUserId);
   const scheme = useDisplayStore((state) => state.settings.scheme);
+  const power = powerOf(bootStage);
 
   const effects = useEffectsStore((state) => state.settings);
 
   useEffect(() => void applyColorScheme(scheme), [scheme]);
   useEffect(() => applyEffects(effects), [effects]);
+
+  // L'autre ordinateur de la maison sait si celui-ci répond, et qui s'en sert.
+  useEffect(() => reportStage(power, bootStage), [power, bootStage, currentUserId]);
 
   /** Fin de session : l'utilisateur est déconnecté et son bureau vidé. */
   const endSession = () => {
@@ -271,6 +280,8 @@ function App() {
     <div style={{ minHeight: '100vh' }}>
       <DisplayProvider>
         {renderStage()}
+        {power === 'up' && bootStage !== 'logoff' && <ShutdownNotice />}
+        {bootStage === 'desktop' && !isLocked && <MessengerService />}
         {FRONT_STAGES.includes(bootStage) && (
           <PcFront isOn={bootStage !== 'poweroff'} onReset={restart} onPower={() => (bootStage === 'poweroff' ? restart() : setBootStage('poweroff'))} />
         )}

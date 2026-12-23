@@ -242,6 +242,10 @@
         "unit": "Unit",
         "minutes": "Minutes",
         "hours": "Hours",
-        "days": "Days"
+        "days": "Days",
+        "desktop": "Remote Desktop",
+        "allowDesktop": "Allow users to connect remotely to this computer",
+        "fullName": "Full computer name:",
+        "desktopLink": "Remote Desktop"
     }
 }

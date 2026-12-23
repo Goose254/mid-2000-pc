@@ -8,6 +8,7 @@ import { TOTAL_PHYSICAL_MEMORY_KB } from '@/apps/TaskManager/utils/processMetric
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import { useFsStore } from '@/common/fs';
+import { localAddress } from '@/common/network/machine';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useComputerStore } from '@/common/stores/computerStore';
 import { useLanStatus } from '@/common/stores/networkStore';
@@ -78,7 +79,7 @@ export const SystemInformationMainWindow: React.FC<SingleWindowProps> = ({ windo
       ITEM,
       [t('name'), 'NVIDIA nForce Networking Controller'],
       [t('state'), t(`lan.${network}`)],
-      [t('address'), network === 'connected' ? '192.168.1.10' : '0.0.0.0'],
+      [t('address'), network === 'connected' ? localAddress() : '0.0.0.0'],
       ['DHCP', t('yes')],
     ],
     disks: [

@@ -320,7 +320,8 @@
         "windowsSetup": "Bienvenue dans Microsoft Windows XP",
         "extract": "Assistant Extraction",
         "newShortcut": "Création d'un raccourci",
-        "desktopCleanup": "Assistant Nettoyage du Bureau"
+        "desktopCleanup": "Assistant Nettoyage du Bureau",
+        "remoteShutdown": "Boîte de dialogue Arrêt à distance"
     },
     "places": {
         "myComputer": "Poste de travail",
@@ -404,7 +405,8 @@
         "systemTools": "Outils système",
         "accessibility": "Accessibilité",
         "communications": "Communications",
-        "entertainment": "Divertissement"
+        "entertainment": "Divertissement",
+        "disconnect": "Déconnecter"
     },
     "shutdown": {
         "title": "Arrêter l'ordinateur",
@@ -664,5 +666,22 @@
         "copyHere": "Copier ici",
         "moveHere": "Déplacer ici",
         "shortcutHere": "Créer les raccourcis ici"
+    },
+    "network": {
+        "elsewhere": "{{name}} est déjà ouvert dans un autre onglet.",
+        "messenger": {
+            "title": "Service Affichage des messages",
+            "heading": "Message de {{from}} à {{to}} le {{date}}"
+        },
+        "shutdown": {
+            "title": "Arrêt du système",
+            "text": "Arrêt du système. Veuillez enregistrer tous les travaux en cours et quitter votre session. Toutes les modifications non enregistrées seront perdues. Cet arrêt a été initié par {{by}}.",
+            "left": "Temps restant avant l'arrêt du système :",
+            "message": "Message"
+        },
+        "edition": {
+            "home": "Édition familiale",
+            "professional": "Professionnel"
+        }
     }
 }

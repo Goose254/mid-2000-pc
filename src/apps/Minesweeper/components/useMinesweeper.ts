@@ -1,3 +1,4 @@
+import { machineStorage } from '@/common/network/machine'
 import { playFile } from '@/common/sound/playSound'
 import { useEffect, useState } from 'react';
 
@@ -76,7 +77,7 @@ const defaultBestTimes: BestTimes = {
 
 const loadBestTimes = (): BestTimes => {
       try {
-            const savedBestTimes = window.localStorage.getItem(BEST_TIMES_STORAGE_KEY)
+            const savedBestTimes = machineStorage.getItem(BEST_TIMES_STORAGE_KEY)
             if (savedBestTimes) {
                   return { ...defaultBestTimes, ...JSON.parse(savedBestTimes) }
             }
@@ -89,7 +90,7 @@ const loadBestTimes = (): BestTimes => {
 
 const saveBestTimes = (bestTimes: BestTimes) => {
       try {
-            window.localStorage.setItem(BEST_TIMES_STORAGE_KEY, JSON.stringify(bestTimes))
+            machineStorage.setItem(BEST_TIMES_STORAGE_KEY, JSON.stringify(bestTimes))
       } catch {
             /* An unavailable storage only loses the persistence, not the current session */
       }

@@ -41,7 +41,9 @@
         "rename": "Renames a file or files.\n\nREN path name",
         "rmdir": "Removes a directory.\n\nRD [/S] [/Q] path",
         "format": "Formats a disk for use with Windows XP.\n\nFORMAT volume:",
-        "label": "Creates, changes, or deletes the volume label of a disk.\n\nLABEL [drive:] [label]"
+        "label": "Creates, changes, or deletes the volume label of a disk.\n\nLABEL [drive:] [label]",
+        "net": "Manages the network and services, and sends messages to other computers.",
+        "shutdown": "Shuts down or restarts this computer or another on the network."
     },
     "error": {
         "unknown": "'{{name}}' is not recognized as an internal or external command,\noperable program or batch file.",
@@ -101,10 +103,10 @@
     },
     "killed": "SUCCESS: The process \"{{name}}\" with PID {{pid}} has been terminated.",
     "pingStart": "Pinging {{host}} with 32 bytes of data:",
-    "pingReply": "Reply from 127.0.0.1: bytes=32 time<1ms TTL=128",
-    "pingEnd": "Ping statistics for 127.0.0.1:\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),\nApproximate round trip times in milli-seconds:\n    Minimum = 0ms, Maximum = 0ms, Average = 0ms",
-    "ipconfig": "\nWindows IP Configuration\n\n\nEthernet adapter Local Area Connection:\n\n        Connection-specific DNS Suffix  . :\n        IP Address. . . . . . . . . . . . : 192.168.1.10\n        Subnet Mask . . . . . . . . . . . : 255.255.255.0\n        Default Gateway . . . . . . . . . : 192.168.1.1",
-    "systeminfo": "\nHost Name:                 {{name}}\nOS Name:                   Microsoft Windows XP Home Edition\nOS Version:                5.1.2600 Service Pack 3 Build 2600\nRegistered Owner:          {{owner}}\nProduct ID:                55274-640-1011873-23081\nSystem Type:               X86-based PC\nProcessor(s):              AMD Athlon(tm) 64 Processor 4000+, 2.41 GHz\nWindows Directory:         C:\\WINDOWS\nSystem Directory:          C:\\WINDOWS\\system32\nTotal Physical Memory:     2,048 MB",
+    "pingReply": "Reply from {{address}}: bytes=32 time<1ms TTL={{ttl}}",
+    "pingEnd": "Ping statistics for {{address}}:\n    Packets: Sent = 4, Received = {{received}}, Lost = {{lost}} ({{percent}}% loss),",
+    "ipconfig": "\nWindows IP Configuration\n\n\nEthernet adapter Local Area Connection:\n\n        Connection-specific DNS Suffix  . :\n        IP Address. . . . . . . . . . . . : {{address}}\n        Subnet Mask . . . . . . . . . . . : 255.255.255.0\n        Default Gateway . . . . . . . . . : 192.168.1.1",
+    "systeminfo": "\nHost Name:                 {{name}}\nOS Name:                   Microsoft Windows XP {{edition}}\nOS Version:                5.1.2600 Service Pack 3 Build 2600\nRegistered Owner:          {{owner}}\nProduct ID:                55274-640-1011873-23081\nSystem Type:               X86-based PC\nProcessor(s):              AMD Athlon(tm) 64 Processor 4000+, 2.41 GHz\nWindows Directory:         C:\\WINDOWS\nSystem Directory:          C:\\WINDOWS\\system32\nTotal Physical Memory:     2,048 MB",
     "volumeNamed": " Volume in drive {{drive}} is {{name}}\n Volume Serial Number is {{serial}}",
     "labelQuestion": "Volume label (11 characters, ENTER for none)? ",
     "format": {
@@ -114,5 +116,49 @@
         "name": "Volume label (11 characters, ENTER for none)? ",
         "done": "Format complete.\n\n{{total}} bytes total disk space.\n{{total}} bytes available on disk.\n",
         "again": "Format another (Y/N)? "
-    }
+    },
+    "net": {
+        "usage": "The syntax of this command is:",
+        "system": "System error {{code}} has occurred.",
+        "more": "More help is available by typing NET HELPMSG {{code}}.",
+        "done": "The command completed successfully.",
+        "sent": "The message was successfully sent to {{name}}.",
+        "sentToAll": "The message was successfully sent to all network users.",
+        "running": "These Windows services are started:",
+        "starting": "The {{name}} service is starting.",
+        "started": "The {{name}} service was started successfully.",
+        "stopping": "The {{name}} service is stopping.",
+        "stopped": "The {{name}} service was stopped successfully.",
+        "servers": "Server Name            Remark",
+        "empty": "There are no entries in the list.",
+        "noMessage": "{{code}} is not a valid Windows network message number.",
+        "syntax": {
+            "net": "NET [ HELPMSG | SEND | START | STOP | VIEW ]",
+            "send": "NET SEND\n{name | *} message",
+            "start": "NET START\n[service]",
+            "stop": "NET STOP\nservice",
+            "view": "NET VIEW\n[\\\\computername]",
+            "helpmsg": "NET HELPMSG\nmessage#"
+        },
+        "error": {
+            "5": "Access is denied.",
+            "53": "The network path was not found.",
+            "1058": "The service cannot be started, either because it is disabled or because it has no enabled devices associated with it.",
+            "1115": "A system shutdown is in progress.",
+            "1116": "Unable to abort the system shutdown because no shutdown was in progress.",
+            "2182": "The requested service has already been started.",
+            "2185": "The service name is invalid.",
+            "2191": "The requested pause or stop is not valid for this service.",
+            "2273": "The message alias could not be found on the network.",
+            "3521": "The {{name}} service is not started.",
+            "3722": "An error occurred while sending a message to {{name}}."
+        }
+    },
+    "shutdown": {
+        "usage": "Usage: shutdown.exe [-i | -l | -s | -r | -a] [-f] [-m \\\\computername] [-t xx] [-c \"comment\"] [-d up:xx:yy]\n\n        No args                 Display this message (same as -?)\n        -i                      Display GUI interface, must be the first option\n        -l                      Log off (cannot be used with -m option)\n        -s                      Shutdown the computer\n        -r                      Shutdown and restart the computer\n        -a                      Abort a system shutdown\n        -m \\\\computername        Remote computer to shutdown/restart/abort\n        -t xx                   Set timeout for shutdown to xx seconds\n        -c \"comment\"            Shutdown comment (maximum of 127 characters)\n        -f                      Forces running applications to close without warning\n        -d [u][p]:xx:yy         The reason code for the shutdown\n                                u is the user code\n                                p is a planned shutdown code\n                                xx is the major reason code (positive integer less than 256)\n                                yy is the minor reason code (positive integer less than 65536)"
+    },
+    "ipconfigOff": "\nWindows IP Configuration\n\n\nEthernet adapter Local Area Connection:\n\n        Media State . . . . . . . . . . . : Media disconnected",
+    "pingTimeout": "Request timed out.",
+    "pingUnreachable": "Destination host unreachable.",
+    "pingTrip": "Approximate round trip times in milli-seconds:\n    Minimum = 0ms, Maximum = 0ms, Average = 0ms"
 }

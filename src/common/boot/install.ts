@@ -1,6 +1,7 @@
 /** Installation de Windows : ce qu'elle laisse sur le disque dur, et dans les réglages. */
 import { BOOT_INI, cloneNode, createFileNode, createInitialFs, findChild, flushFs, FsFileNode, FsFolderNode, resolveNode, restoreSystemFiles, splitPath, useFsStore } from '../fs';
 import { generateNodeId } from '../fs/tree';
+import { machineStorage } from '../network/machine';
 import { readStored, writeStored } from '../utils/storage';
 import { systemNow } from '../utils/systemClock';
 import { parseBootIni } from './bootTarget';
@@ -77,7 +78,7 @@ const OOBE_KEY = 'mid-2000-pc-oobe-v1';
 
 /** Un Windows tout neuf : comptes, réglages et parties enregistrées disparaissent. */
 const forgetSettings = (): void => {
-  Object.keys(window.localStorage).filter(isWindowsKey).forEach((key) => window.localStorage.removeItem(key));
+  Object.keys(machineStorage.entries()).filter(isWindowsKey).forEach((key) => machineStorage.removeItem(key));
 };
 
 /**
@@ -99,12 +100,12 @@ export const finishSetup = (mode: SetupMode): void => {
   const folder = system32(next);
   if (folder) folder.children = folder.children.filter(({ name }) => name !== ANSWER_FILE);
   replaceRoot(next, true);
-  if (mode === 'fresh') window.localStorage.setItem(OOBE_KEY, '1');
+  if (mode === 'fresh') machineStorage.setItem(OOBE_KEY, '1');
 };
 
 /** Premier démarrage d'un Windows neuf : on lui dit qui va l'utiliser. */
-export const isFirstRun = (): boolean => window.localStorage.getItem(OOBE_KEY) !== null;
-export const endFirstRun = (): void => window.localStorage.removeItem(OOBE_KEY);
+export const isFirstRun = (): boolean => machineStorage.getItem(OOBE_KEY) !== null;
+export const endFirstRun = (): void => machineStorage.removeItem(OOBE_KEY);
 
 /** Dépose un fichier dans un dossier de `C:`, à la place de celui du même nom. */
 export const installFile = (folder: string, file: FsFileNode): void => {

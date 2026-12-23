@@ -1,0 +1,57 @@
+{
+    "title": "Boîte de dialogue Arrêt à distance",
+    "computers": "Ordinateurs :",
+    "add": "Ajouter...",
+    "remove": "Supprimer",
+    "browse": "Parcourir...",
+    "cancel": "Annuler",
+    "question": "Quelles tâches voulez-vous que ces ordinateurs exécutent :",
+    "action": {
+        "s": "Arrêter le système",
+        "r": "Redémarrer",
+        "a": "Abandonner"
+    },
+    "warn": "Avertir les utilisateurs de l'action",
+    "delay": "Afficher l'avertissement pendant",
+    "seconds": "Secondes",
+    "tracker": "Moniteur d'événements de mise hors tension",
+    "reasonHint": "Sélectionnez l'option qui décrit le mieux la raison pour laquelle vous voulez arrêter les ordinateurs",
+    "option": "Option :",
+    "isPlanned": "Planifié",
+    "comment": "Commentaire :",
+    "addTitle": "Ajouter des ordinateurs",
+    "browseTitle": "Parcourir les ordinateurs",
+    "domain": "Domaine :",
+    "found": "Ordinateurs dans le domaine :",
+    "refresh": "Actualiser",
+    "browseHint": "Modifier le domaine si nécessaire et actualiser, puis sélectionner les ordinateurs dans la liste.",
+    "listed": "{{count}} ordinateurs listés",
+    "planned": {
+        "hardware": "Matériel : maintenance (planifiée)",
+        "installation": "Matériel : installation (planifiée)",
+        "upgrade": "Système d'exploitation : mise à jour (planifiée)",
+        "configuration": "Système d'exploitation : reconfiguration (planifiée)",
+        "application": "Application : maintenance (planifiée)",
+        "other": "Autre (planifié)"
+    },
+    "unplanned": {
+        "hardware": "Matériel : maintenance (non planifiée)",
+        "installation": "Matériel : installation (non planifiée)",
+        "upgrade": "Système d'exploitation : mise à jour (non planifiée)",
+        "configuration": "Système d'exploitation : reconfiguration (non planifiée)",
+        "hung": "Application : aucune réponse",
+        "unstable": "Application : instable",
+        "application": "Application : maintenance (non planifiée)",
+        "other": "Autre (non planifié)"
+    },
+    "why": {
+        "hardware": "Un redémarrage ou un arrêt pour maintenance du matériel sur l'ordinateur.",
+        "installation": "Un redémarrage ou un arrêt pour commencer ou finir l'installation de matériel.",
+        "upgrade": "Un redémarrage ou un arrêt pour mettre à niveau le système d'exploitation.",
+        "configuration": "Un redémarrage ou un arrêt pour modifier la configuration du système d'exploitation.",
+        "hung": "Un redémarrage ou un arrêt pour dépanner une application qui ne répond pas.",
+        "unstable": "Un redémarrage ou un arrêt pour dépanner une application instable.",
+        "application": "Un redémarrage ou un arrêt pour maintenir une application.",
+        "other": "Un redémarrage ou un arrêt pour une raison inconnue"
+    }
+}

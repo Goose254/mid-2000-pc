@@ -156,8 +156,14 @@
 <p><a href="run:tourstart.exe">Take the tour</a></p>
 </article>
 <article id="remote" data-group="remote" title="Work from somewhere else">
-<p>On a real Windows XP, Remote Desktop and Remote Assistance open the desktop of another computer. This one never leaves your browser: no one can connect to it.</p><p>To ask a friend for help, write to them on Windows Messenger.</p>
+<p>On a real Windows XP, Remote Desktop and Remote Assistance open the desktop of another computer. This one never leaves your browser: no one but you can connect to it, but there is a second computer in the house, <b>SALON</b>.</p><p>To ask a friend for help, write to them on Windows Messenger.</p>
 <p><a href="run:msmsgs.exe">Open Windows Messenger</a></p>
+</article>
+<article id="salon" data-group="remote" title="Use SALON, the other computer in the house">
+<p>SALON has its own disk, accounts and settings. To sit in front of it, open this same address in a second tab or window of your browser.</p>
+<ul><li><b>Remote Desktop</b>: type SALON, then the name and password of an account on SALON. Its desktop opens with the programs left running; meanwhile, its own screen shows the Welcome screen. To hand it back, choose <b>Disconnect</b> in its Start menu.</li><li><b>Send a message</b>: <i>net send SALON "dinner is ready"</i>, in Run or in the Command Prompt.</li><li><b>Shut it down from here</b>: <i>shutdown -s -m \\SALON -t 60</i> starts a one-minute countdown, <i>shutdown -a -m \\SALON</i> cancels it, and <i>shutdown -i</i> opens a window to choose from. You need an administrator account on SALON with the same name and password.</li></ul>
+<p>For PC-2005 to receive messages too, set the <b>Messenger</b> service to Manual or Automatic, then start it. Home Edition accepts neither Remote Desktop nor remote shutdown.</p>
+<p><a href="run:mstsc.exe">Open Remote Desktop Connection</a> <a href="run:services.msc">Open Services</a></p>
 </article>
 <article id="accessibility" data-group="accessibility" title="Make the screen, keyboard and mouse easier to use">
 <ul><li><b>Accessibility Options</b> sets sticky keys, high contrast and moving the pointer with the keyboard.</li><li>The <b>On-Screen Keyboard</b> types with the mouse.</li><li><b>Narrator</b> reads the screen aloud.</li><li><b>Magnifier</b> enlarges what is around the pointer, in a strip of the screen.</li></ul>

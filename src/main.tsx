@@ -1,6 +1,15 @@
 import { openDisk } from './common/fs/persistence';
+import { settle } from './common/network/presence';
 
-// Les stores lisent le disque dès qu'ils sont chargés : l'application attend qu'il soit ouvert.
-void openDisk()
-  .then(() => import('./start'))
-  .then(({ start }) => start());
+// Quel ordinateur est cette page ? Puis les stores lisent le disque dès qu'ils
+// sont chargés : l'application attend qu'il soit ouvert.
+void settle().then(async (isHere) => {
+  if (!isHere) {
+    const { showAway } = await import('./away');
+    showAway();
+    return;
+  }
+  await openDisk();
+  const { start } = await import('./start');
+  start();
+});

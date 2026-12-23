@@ -25,12 +25,16 @@ export const getWorkArea = (): WorkArea =>
 
 /** Rectangle réellement occupé à l'écran : une fenêtre agrandie remplit la zone de travail. */
 export const getWindowRect = (
-  target: Pick<WindowInfo, 'isMaximized' | 'position' | 'size'>
-): WindowGeometry =>
-  target.isMaximized ? { x: 0, y: 0, ...getWorkArea() } : { ...target.position, ...target.size };
+  target: Pick<WindowInfo, 'isMaximized' | 'isFullScreen' | 'position' | 'size'>
+): WindowGeometry => {
+  if (target.isFullScreen) return { x: 0, y: 0, width: window.innerWidth, height: window.innerHeight };
+  return target.isMaximized ? { x: 0, y: 0, ...getWorkArea() } : { ...target.position, ...target.size };
+};
 
 /** Écart entre deux rangs de fenêtres : laisse la place à une boîte de dialogue. */
 const Z_INDEX_STEP = 10;
+/** Le plein écran couvre la barre des tâches et ses bulles, sous l'écran de veille. */
+const FULL_SCREEN_Z_INDEX = 13000;
 /** Rang de base des fenêtres « Toujours visible », sous la barre des tâches (10000). */
 const ALWAYS_ON_TOP_Z_INDEX = 5000;
 
@@ -40,6 +44,6 @@ const ALWAYS_ON_TOP_Z_INDEX = 5000;
  * au-dessus d'elle sans recouvrir la fenêtre suivante.
  */
 export const getWindowZIndex = (
-  target: Pick<WindowInfo, 'zIndex' | 'alwaysOnTop'>,
+  target: Pick<WindowInfo, 'zIndex' | 'alwaysOnTop' | 'isFullScreen'>,
   layer = 0
-): number => target.zIndex * Z_INDEX_STEP + (target.alwaysOnTop ? ALWAYS_ON_TOP_Z_INDEX : 0) + layer;
+): number => (target.isFullScreen ? FULL_SCREEN_Z_INDEX : target.zIndex * Z_INDEX_STEP) + (target.alwaysOnTop ? ALWAYS_ON_TOP_Z_INDEX : 0) + layer;

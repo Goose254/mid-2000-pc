@@ -7,6 +7,7 @@
  * repris, puis effacé une fois recopié.
  */
 import { COMPOSITIONS } from '../sound/score';
+import { machineStorage } from '../network/machine';
 import { useDiskSpaceStore } from '../stores/diskSpaceStore';
 import { DiskStorage, openDiskStorage } from './diskStorage';
 import { createInitialRoot } from './initialTree';
@@ -116,10 +117,16 @@ export const upgradeFs = (fs: PersistedFs): LoadedFs => {
 };
 
 let storage: DiskStorage | null = null;
+/** Cette page regarde l'ordinateur sans le faire marcher : elle ne touche pas à son disque. */
+let isReadOnly = false;
+
+export const protectDisk = (): void => {
+  isReadOnly = true;
+};
 
 const formerDisk = (): PersistedFs | null => {
   try {
-    const raw = window.localStorage.getItem(FS_STORAGE_KEY);
+    const raw = machineStorage.getItem(FS_STORAGE_KEY);
     return raw === null ? null : deserializeFs(raw);
   } catch {
     // Mode privé / accès localStorage refusé.
@@ -151,21 +158,21 @@ export const loadFs = (): LoadedFs => {
   if (storage) {
     storage.save(disk);
     // L'ancienne copie ne part qu'une fois la nouvelle bien écrite.
-    void storage.flush().then((isSaved) => isSaved && window.localStorage.removeItem(FS_STORAGE_KEY));
+    void storage.flush().then((isSaved) => isSaved && machineStorage.removeItem(FS_STORAGE_KEY));
   }
   return disk;
 };
 
 /** Enregistre le disque ; un échec se voit dans `diskSpaceStore`. */
 export const saveFs = (disk: PersistedFs): void => {
-  if (typeof window === 'undefined') return;
+  if (typeof window === 'undefined' || isReadOnly) return;
   const state = { ...disk, version: CONTENT_VERSION };
   if (storage) {
     storage.save(state);
     return;
   }
   try {
-    window.localStorage.setItem(FS_STORAGE_KEY, serializeFs(state));
+    machineStorage.setItem(FS_STORAGE_KEY, serializeFs(state));
     report(true);
   } catch {
     report(false);

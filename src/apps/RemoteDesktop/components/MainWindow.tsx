@@ -6,8 +6,6 @@ import { openHelp } from '@/apps/HelpCenter/openHelp';
 import { FIXED_WINDOW, SingleWindowProps } from '@/apps/singleWindowApp';
 import { getBaseName, useFsStore } from '@/common/fs';
 import { fsErrorMessage } from '@/common/fs/operations';
-import { useComputerStore } from '@/common/stores/computerStore';
-import { isOnline } from '@/common/stores/networkStore';
 import { useCurrentUser } from '@/common/stores/usersStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { getWorkArea } from '@/common/utils/workArea';
@@ -48,7 +46,6 @@ type Open =
 export const RemoteDesktopMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = ({ windowId, args }) => {
   const { t } = useTranslation('RemoteDesktop');
   const { settings: stored, change: store } = useRemoteStore();
-  const localName = useComputerStore((state) => state.name);
   const userName = useCurrentUser()?.name ?? '';
   const [settings, setSettings] = useState<RdpSettings>(() => ({ ...stored.last, username: stored.last.username || userName }));
   const [password, setPassword] = useState('');
@@ -123,7 +120,7 @@ export const RemoteDesktopMainWindow: React.FC<SingleWindowProps<DocumentLaunchA
   useEffect(() => {
     if (!isConnecting) return;
     store({ last: { ...settings, address }, recents: withRecent(useRemoteStore.getState().settings.recents, address) });
-    const outcome = connect(address, localName, isOnline());
+    const outcome = connect(address);
     const timer = setTimeout(() => {
       if (outcome === 'connected') {
         setOpen(null);
@@ -157,9 +154,9 @@ export const RemoteDesktopMainWindow: React.FC<SingleWindowProps<DocumentLaunchA
         settings={settings}
         password={password}
         onQuit={close}
-        onEnd={() => {
+        onEnd={(reason) => {
           setInSession(false);
-          setOpen({ kind: 'ended', message: t('endedByRemote') });
+          setOpen({ kind: 'ended', message: t(reason) });
         }}
       />
     );

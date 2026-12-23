@@ -3,6 +3,8 @@ import { extensionOf, FsError, normalizePath, useFsStore } from '@/common/fs';
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import { openPath, OpenResult } from '@/apps/openPath';
 import { isFolderApplet, runControl } from '@/apps/controlCommand';
+import { net, shutdown } from '@/apps/CommandPrompt/networkTools';
+import { splitArguments } from '@/apps/CommandPrompt/shellPaths';
 import { findAppByCommand, parseExecutableName } from '@/apps/registry';
 import { isInstalled } from '@/common/stores/componentsStore';
 import type { DocumentLaunchArgs } from '@/components/organisms/FileDialog/useFileDocument';
@@ -74,6 +76,14 @@ export const runCommand = (input: string): OpenResult => {
   const executable = parseExecutableName(command) ?? '';
   if (['control', 'control.exe'].includes(executable) || isFolderApplet(executable)) {
     runControl(isFolderApplet(executable) ? executable : args);
+    return 'opened';
+  }
+
+  // Leur console s'ouvre et se referme aussitôt : on n'en voit que l'effet.
+  const tool = { net, shutdown }[executable.replace(/\.exe$/, '')];
+  if (tool) {
+    const rest = command.replace(/^("[^"]*"|\S+)\s*/, '');
+    tool(splitArguments(rest), rest);
     return 'opened';
   }
 

@@ -52,6 +52,7 @@ export const Window: React.FC<WindowProps> = ({
     fixedSize,
     hideTitleIcon,
     isFrameless,
+    isFullScreen,
     size,
     position,
     buttons,
@@ -233,7 +234,7 @@ export const Window: React.FC<WindowProps> = ({
   }, [id]);
 
   // Une fenêtre agrandie occupe tout l'écran au-dessus de la barre des tâches.
-  const rect = getWindowRect({ isMaximized, position, size });
+  const rect = getWindowRect({ isMaximized, position, size, isFullScreen });
   const isMoving = Boolean(animationState && animationState !== 'none');
   const isAnimated = useEffectsStore((state) => !state.settings.off.includes('animations'));
   const flight =
@@ -275,15 +276,15 @@ export const Window: React.FC<WindowProps> = ({
     left: `${rect.x}px`,
     width: `${rect.width}px`,
     height: `${rect.height}px`,
-    zIndex: getWindowZIndex({ zIndex, alwaysOnTop }),
+    zIndex: getWindowZIndex({ zIndex, alwaysOnTop, isFullScreen }),
     // Réduite, la fenêtre reste montée mais masquée : son contenu (texte non
     // enregistré, partie en cours, dossier affiché) est retrouvé tel quel.
     display: isHidden ? 'none' : 'flex',
   };
 
   // Affiche-t-on les poignées de redimensionnement ?
-  const showResizeHandles = !fixedSize && !isMaximized;
-  const showsBorders = !isMaximized && !isFrameless;
+  const showResizeHandles = !fixedSize && !isMaximized && !isFullScreen;
+  const showsBorders = !isMaximized && !isFrameless && !isFullScreen;
 
   return (
     <div
@@ -293,6 +294,7 @@ export const Window: React.FC<WindowProps> = ({
         ${isMaximized ? styles.maximized : ''}
         ${fixedSize ? styles.fixed : ''}
         ${isFrameless ? styles.frameless : ''}
+        ${isFullScreen ? styles.fullScreen : ''}
         ${!isActive ? styles.inactive + " inactive" : ''}
       `}
       style={style}

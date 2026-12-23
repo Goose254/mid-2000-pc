@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { useNetworkStore } from '@/common/stores/networkStore';
 import { addressError, connect, hostOf } from '../hosts';
 import { DEFAULT_RDP, desktopSizes, effectsOf, formatRdp, parseRdp, RdpSettings, speedOf } from '../rdp';
 import { withRecent } from '../settings';
@@ -62,11 +63,13 @@ describe('ordinateurs du réseau', () => {
   });
 
   it('ne joint que l’ordinateur du salon', () => {
-    expect(connect('salon', 'PC-2005', true)).toBe('connected');
-    expect(connect('192.168.1.11', 'PC-2005', true)).toBe('connected');
-    expect(connect('pc-2005', 'PC-2005', true)).toBe('self');
-    expect(connect('192.168.1.1', 'PC-2005', true)).toBe('refused');
-    expect(connect('www.exemple.fr', 'PC-2005', true)).toBe('missing');
-    expect(connect('salon', 'PC-2005', false)).toBe('missing');
+    expect(connect('salon')).toBe('connected');
+    expect(connect('192.168.1.11')).toBe('connected');
+    expect(connect('pc-2005')).toBe('self');
+    expect(connect('192.168.1.1')).toBe('refused');
+    expect(connect('www.exemple.fr')).toBe('missing');
+    useNetworkStore.getState().change({ isLanEnabled: false });
+    expect(connect('salon')).toBe('missing');
+    useNetworkStore.getState().change({ isLanEnabled: true });
   });
 });

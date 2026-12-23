@@ -932,6 +932,16 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     defaultWindowSize: { width: 411, height: 212 },
     load: () => import('./RemoteDesktop/main').then((module) => module.RemoteDesktopApp),
   }),
+  // Ouverte par « shutdown -i ».
+  defineApp({
+    id: 'shutdown.exe',
+    executables: ['shutdown.exe'],
+    nameKey: 'apps.remoteShutdown',
+    icons: sameIcon(PowerIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 350, height: 542 },
+    load: () => import('./RemoteShutdown/main').then((module) => module.RemoteShutdownApp),
+  }),
   defineApp({
     id: 'dialer.exe',
     executables: ['dialer.exe'],

@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { isRemoteSession, readRemote } from '../network/link';
 import { useDevicesStore } from '../stores/devicesStore';
 import { serviceState } from '../stores/servicesStore';
 import { readStored, writeStored } from '../utils/storage';
@@ -60,6 +61,8 @@ export const useSoundStore = create<SoundState>((set, get) => ({
 export const masterVolume = (): number => {
   const { volume, isMuted, channels } = useSoundStore.getState().settings;
   const hasDevice = serviceState('AudioSrv').isRunning && !useDevicesStore.getState().settings.disabled.includes('sound-card');
+  // À distance, le client a pu choisir de ne pas faire venir le son.
+  if (isRemoteSession() && !readRemote()?.hasSound) return 0;
   return isMuted || channels.wave.isMuted || !hasDevice ? 0 : volume * channels.wave.volume;
 };
 

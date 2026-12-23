@@ -128,6 +128,11 @@
         "lessOptions": "Options <<",
         "message": "Logon Message",
         "unknown": "The system could not log you on. Make sure your User name and domain are correct, then type your password again. Letters in passwords must be typed using the correct case.",
-        "restricted": "Unable to log you on because of an account restriction."
-    }
+        "replace": "The user {{user}} is currently logged on to this computer. If you continue, this user's Windows session will end and any unsaved data will be lost. Do you want to continue?",
+        "inUse": "The user {{user}} is currently logged on to this computer. Only the current user or an administrator can log on to this computer.",
+        "yes": "Yes",
+        "no": "No"
+    },
+    "reclaimed": "The remote session was disconnected because another user has connected to the session.",
+    "lost": "The connection to the remote computer was broken. This may have been caused by a network error.\nPlease try connecting to the remote computer again."
 }

@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import styles from './system.module.scss';
 
 import { openHelp } from '@/apps/HelpCenter/openHelp';
+import { currentMachine, MACHINES } from '@/common/network/machine';
+import { useComputerStore } from '@/common/stores/computerStore';
 import { SystemSettings, useSystemSettingsStore } from '@/common/stores/systemSettingsStore';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
@@ -13,10 +15,19 @@ import RemoteIcon from '@/assets/panels/system-remote.png';
 
 const LENGTHS = Array.from({ length: 99 }, (_, index) => index + 1);
 
+interface RemotePageProps {
+  windowId: string;
+  allowsRemote: boolean;
+  onChange: (allowsRemote: boolean) => void;
+  allowsDesktop: boolean;
+  onDesktopChange: (allowsDesktop: boolean) => void;
+}
+
 /** Onglet « Utilisation à distance » : l'Édition familiale n'a pas de Bureau à distance. */
-export const RemotePage: React.FC<{ windowId: string; allowsRemote: boolean; onChange: (allowsRemote: boolean) => void }> = ({ windowId, allowsRemote, onChange }) => {
+export const RemotePage: React.FC<RemotePageProps> = ({ windowId, allowsRemote, onChange, allowsDesktop, onDesktopChange }) => {
   const { t } = useTranslation('SystemProperties', { keyPrefix: 'remoteUse' });
   const [isOpen, setIsOpen] = useState(false);
+  const name = useComputerStore((state) => state.name);
   return (
     <DialogPage size={[418, 367]}>
       <At box={[9, 10, 32, 32]}><img src={RemoteIcon} alt="" /></At>
@@ -28,6 +39,16 @@ export const RemotePage: React.FC<{ windowId: string; allowsRemote: boolean; onC
         </At>
         <At box={[308, 127, 93, 23]}><Button disabled={!allowsRemote} onClick={() => setIsOpen(true)}>{t('advanced')}</Button></At>
       </PageGroup>
+      {MACHINES[currentMachine()].isProfessional && (
+        <PageGroup box={[9, 184, 402, 118]} label={t('desktop')}>
+          <At box={[18, 205, 387, 16]} className={styles.oneLine}><Checkbox label={t('allowDesktop')} checked={allowsDesktop} onChange={({ target }) => onDesktopChange(target.checked)} /></At>
+          <At box={[36, 228, 366]}>{t('fullName')}</At>
+          <At box={[36, 244, 366]}>{name}</At>
+          <At box={[34, 270, 366]}>
+            {t('more')} <PageLink onClick={() => openHelp('salon')}>{t('desktopLink')}</PageLink>.
+          </At>
+        </PageGroup>
+      )}
       {isOpen && <AssistanceDialog windowId={windowId} onClose={() => setIsOpen(false)} />}
     </DialogPage>
   );

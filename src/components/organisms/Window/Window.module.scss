@@ -38,6 +38,16 @@ $resizer-height: 4px;
     }
   }
 
+  &.fullScreen {
+    .window-title-bar {
+      display: none;
+    }
+
+    .window-content-wrapper {
+      height: 100%;
+    }
+  }
+
   // Le contenu dessine lui-même la fenêtre ; ce qui l'entoure laisse passer la souris.
   &.frameless {
     pointer-events: none;

@@ -100,6 +100,8 @@ export interface AppInstance {
   pid: string;
   /** id de l’app (défini dans AppTemplate) */
   appId: string;
+  /** Arguments de son lancement, pour la rouvrir quand la session change d'écran. */
+  args?: unknown;
   /** Contrôleur de l’instance pour exécuter ses fonctions (kill, etc.) */
   control: AppInstanceControl;
 }

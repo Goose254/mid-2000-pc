@@ -33,6 +33,8 @@ export interface SystemSettings {
   systemVariables: Record<string, string>;
   // Restauration du système : part du disque, en pour cent.
   restoreShare: number;
+  // Bureau à distance ; seule l'Édition professionnelle le propose.
+  allowsRemoteDesktop: boolean;
   // Assistance à distance
   allowsControl: boolean;
   invitationLength: number;
@@ -81,6 +83,7 @@ export const useSystemSettingsStore = createSettingsStore<SystemSettings>('mid-2
     windir: '%SystemRoot%',
   },
   restoreShare: 12,
+  allowsRemoteDesktop: true,
   allowsControl: true,
   invitationLength: 30,
   invitationUnit: 'days',

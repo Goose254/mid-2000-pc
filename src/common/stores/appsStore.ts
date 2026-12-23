@@ -41,8 +41,10 @@ interface AppsState {
    * qu'une fois ce code (et ses styles) arrivé, donc jamais sur un cadre vide.
    */
   launchApp: (appId: string, args?: unknown) => boolean;
+  /** Comme `launchApp`, et rend le pid une fois la fenêtre ouverte ; `null` si rien ne s'est ouvert. */
+  openApp: (appId: string, args?: unknown) => Promise<string | null>;
   /** Démarre l’application en appelant sa fonction init */
-  startApp: <Args = never>(app: AppTemplate<never, Args>, args?: Args) => void;
+  startApp: <Args = never>(app: AppTemplate<never, Args>, args?: Args) => string;
   /** Ferme l’instance de l’app correspondant au pid */
   killInstance: (pid: string) => void;
   /** Termine toutes les applications (fin de session). */
@@ -55,28 +57,33 @@ export const useAppsStore = create<AppsState>((set, get) => ({
   instances: [...defaultInstances],
   pendingLaunches: 0,
   launchApp: (appId, args) => {
+    if (!getAppById(appId)) return false;
+    void get().openApp(appId, args);
+    return true;
+  },
+  openApp: async (appId, args) => {
     const definition = getAppById(appId);
-    if (!definition) return false;
+    if (!definition) return null;
 
     recordUse(appId);
     set((state) => ({ pendingLaunches: state.pendingLaunches + 1 }));
-    definition
+    return definition
       .load()
       .then((implementation) => {
         // Le registre est indexé par des chaînes : c'est le seul endroit où le
         // type des arguments de lancement n'est pas vérifié à la compilation.
         const app = { ...definition, ...implementation } as AppTemplate<never, unknown>;
-        get().startApp(app, args);
+        return get().startApp(app, args);
       })
       .catch((error: unknown) => {
         // Fichier de l'application introuvable (hors ligne, site redéployé
         // pendant la session...) : rien ne s'ouvre, comme un raccourci cassé.
         console.error(`Impossible de lancer ${definition.id}`, error);
+        return null;
       })
       .finally(() => {
         set((state) => ({ pendingLaunches: state.pendingLaunches - 1 }));
       });
-    return true;
   },
   startApp: (app, args) => {
     // Si l’app est en instance unique et qu’une instance existe déjà, on peut la ramener au premier plan
@@ -84,8 +91,11 @@ export const useAppsStore = create<AppsState>((set, get) => ({
     if (existing && !app.multiInstance) {
       // `restoreWindow` et non `bringToFront` : la fenêtre peut être réduite.
       useWindowsStore.getState().restoreWindow(getWindowIdForInstance(existing.pid, 'main'));
-      if (args !== undefined || existing.control.staysInTray) existing.control.reopen?.(args);
-      return;
+      if (args !== undefined || existing.control.staysInTray) {
+        existing.control.reopen?.(args);
+        set(({ instances }) => ({ instances: instances.map((instance) => (instance.pid === existing.pid ? { ...instance, args } : instance)) }));
+      }
+      return existing.pid;
     }
     const pid = generatePid(app.id);
     // Appel de la fonction d'initialisation de l'app
@@ -93,11 +103,13 @@ export const useAppsStore = create<AppsState>((set, get) => ({
     const newInstance: AppInstance = {
       pid,
       appId: app.id,
+      args,
       control,
     };
     set((state) => ({
       instances: [newInstance, ...state.instances]
     }));
+    return pid;
   },
   killInstance: (pid: string) => {
     const instance = get().instances.find((inst) => inst.pid === pid);

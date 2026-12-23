@@ -20,6 +20,9 @@ interface DialogProps {
   title: string;
   /** On peut continuer à utiliser la fenêtre parente (« Rechercher »). */
   modeless?: boolean;
+  /** Avis de Windows lui-même : ni voile, ni clavier pris aux boîtes déjà ouvertes. */
+  isNotice?: boolean;
+  hasClose?: boolean;
   onClose: () => void;
   /** Bouton « ? » : le clic suivant explique ce qu'il vise. */
   hasHelp?: boolean;
@@ -37,7 +40,7 @@ interface DialogProps {
  * Tab) ne l'atteint que si sa fenêtre est active et qu'aucune autre boîte
  * n'est ouverte par-dessus.
  */
-export const Dialog: React.FC<DialogProps> = ({ windowId, title, modeless = false, hasHelp = false, onClose, onEnter, children }) => {
+export const Dialog: React.FC<DialogProps> = ({ windowId, title, isNotice = false, modeless = isNotice, hasClose = true, hasHelp = false, onClose, onEnter, children }) => {
   const parentWindow = useWindowsStore((state) => state.windows.find((window) => window.id === windowId));
   const [flashesLeft, setFlashesLeft] = useState(0);
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
@@ -45,7 +48,7 @@ export const Dialog: React.FC<DialogProps> = ({ windowId, title, modeless = fals
   /** La boîte a été placée à la main. */
   const hasMoved = useRef(false);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const isTopDialog = useDialogStack();
+  const isTopDialog = useDialogStack(isNotice);
 
   const isParentActive = windowId === undefined || (parentWindow?.isActive ?? false);
 
@@ -242,7 +245,7 @@ export const Dialog: React.FC<DialogProps> = ({ windowId, title, modeless = fals
               isActive: isDialogActive,
               buttons: {
                 help: { visible: hasHelp, enabled: true, action: startWhatsThis },
-                close: { visible: true, enabled: true, action: onClose },
+                close: { visible: hasClose, enabled: true, action: onClose },
               },
             }}
           />

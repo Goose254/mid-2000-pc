@@ -1,4 +1,5 @@
 import { flushFs, useFsStore } from '@/common/fs';
+import { machineStorage } from '@/common/network/machine';
 import { serviceState } from '@/common/stores/servicesStore';
 import { createSettingsStore } from '@/common/stores/settingsStore';
 import { useSystemSettingsStore } from '@/common/stores/systemSettingsStore';
@@ -33,7 +34,7 @@ export const isRestoreOn = (): boolean => serviceState('srservice').startup !== 
 
 const erase = (points: RestorePoint[]): void => {
   const { settings, change } = useRestoreStore.getState();
-  points.forEach(({ id }) => window.localStorage.removeItem(pointKey(id)));
+  points.forEach(({ id }) => machineStorage.removeItem(pointKey(id)));
   const kept = settings.points.filter((point) => !points.includes(point));
   change({ points: kept, undo: kept.some(({ id }) => id === settings.undo?.pointId) ? settings.undo : null });
 };
@@ -48,7 +49,7 @@ export const eraseAllPoints = (): void => erase(useRestoreStore.getState().setti
 export const createPoint = (kind: PointKind, name?: string, protectedId?: number): RestorePoint | null => {
   const id = useRestoreStore.getState().settings.lastId + 1;
   const point: RestorePoint = { id, time: systemNow(), kind, name };
-  const data = JSON.stringify(takeSnapshot({ ...window.localStorage }, useFsStore.getState().root));
+  const data = JSON.stringify(takeSnapshot(machineStorage.entries(), useFsStore.getState().root));
   /** Efface les plus anciens pour en garder `limit` ; faux s'il n'y a rien à effacer. */
   const keepOnly = (limit: number): boolean => {
     const old = surplus(useRestoreStore.getState().settings.points, limit).filter((other) => other.id !== protectedId);
@@ -60,7 +61,7 @@ export const createPoint = (kind: PointKind, name?: string, protectedId?: number
   for (;;) {
     const { settings, change } = useRestoreStore.getState();
     try {
-      window.localStorage.setItem(pointKey(id), data);
+      machineStorage.setItem(pointKey(id), data);
       change({ lastId: id, points: [...settings.points, point] });
       return point;
     } catch {
@@ -82,20 +83,20 @@ export const applyPoint = async (id: number, target: Pick<DoneRestore, 'time' | 
     change({ result: { ...target, isUndo, renamed: [], hasFailed: true } });
     return;
   }
-  const stored: Settings = { ...window.localStorage };
+  const stored: Settings = machineStorage.entries();
   const { root, replaceRoot } = useFsStore.getState();
   const { files, settings, removed, renamed } = applySnapshot(snapshot, stored, root);
   try {
-    removed.forEach((key) => window.localStorage.removeItem(key));
-    Object.entries(settings).forEach(([key, value]) => window.localStorage.setItem(key, value));
+    removed.forEach((key) => machineStorage.removeItem(key));
+    Object.entries(settings).forEach(([key, value]) => machineStorage.setItem(key, value));
     replaceRoot(files, true);
     if (!(await flushFs())) throw new Error('Disque plein');
     change({ undo: before && { ...target, pointId: before.id }, result: { ...target, isUndo, renamed } });
   } catch {
     // Plus de place : tout redevient comme avant, et la page de résultat le dit.
     replaceRoot(root, true);
-    Object.keys(settings).forEach((key) => window.localStorage.removeItem(key));
-    Object.entries(stored).forEach(([key, value]) => window.localStorage.setItem(key, value));
+    Object.keys(settings).forEach((key) => machineStorage.removeItem(key));
+    Object.entries(stored).forEach(([key, value]) => machineStorage.setItem(key, value));
     change({ result: { ...target, isUndo, renamed: [], hasFailed: true } });
   }
 };

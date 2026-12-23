@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { currentMachine, MACHINES } from '../network/machine';
 import { readStored, writeStored } from '../utils/storage';
 
 const STORAGE_KEY = 'mid-2000-pc-computer-v1';
@@ -21,7 +22,7 @@ interface ComputerState extends ComputerIdentity {
 
 /** Nom de l'ordinateur, choisi dans « Propriétés système ». */
 export const useComputerStore = create<ComputerState>((set, get) => ({
-  name: 'PC-2005',
+  name: MACHINES[currentMachine()].name,
   description: '',
   workgroup: 'MSHOME',
   dnsSuffix: '',

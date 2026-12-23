@@ -242,6 +242,10 @@
         "unit": "Unité",
         "minutes": "Minutes",
         "hours": "Heures",
-        "days": "Jours"
+        "days": "Jours",
+        "desktop": "Bureau à distance",
+        "allowDesktop": "Autoriser les utilisateurs à se connecter à distance à cet ordinateur",
+        "fullName": "Nom complet de l'ordinateur :",
+        "desktopLink": "le Bureau à distance"
     }
 }

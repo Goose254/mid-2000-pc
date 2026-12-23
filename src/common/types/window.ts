@@ -27,6 +27,8 @@ export interface WindowInfo {
    * fenêtre se tire par ses éléments `data-drag-window`.
    */
   isFrameless?: boolean;
+  /** Couvre tout l'écran, barre des tâches comprise, sans cadre ni titre. */
+  isFullScreen?: boolean;
   /** Réduite, la fenêtre n'a pas de bouton dans la barre des tâches. */
   hideWhenMinimized?: boolean;
   /**
@@ -36,6 +38,11 @@ export interface WindowInfo {
    * l'utilisateur accepte.
    */
   beforeClose?: (proceed: () => void) => boolean;
+  /**
+   * Arguments qui rouvriraient l'application où elle en est, texte non enregistré
+   * compris : la session passe d'un écran à l'autre avec le Bureau à distance.
+   */
+  resumeArgs?: () => unknown;
   buttons?: {
     help?: TitleBarButtonOptions;
     minimize?: TitleBarButtonOptions;

@@ -4,6 +4,8 @@ import styles from './StartMenu.module.scss';
 
 import { WEB_SITES } from '@/common/constants/webSites';
 import { isInstalled } from '@/common/stores/componentsStore';
+import { isRemoteSession } from '@/common/network/link';
+import { endRemoteSession } from '@/common/network/session';
 import { useOverlaysStore } from '@/common/stores/overlaysStore';
 import { useStartMenuStore } from '@/common/stores/startMenuStore';
 import { useCurrentUser } from '@/common/stores/usersStore';
@@ -239,9 +241,16 @@ export const StartMenu: React.FC<StartMenuProps> = ({ triggerRef }) => {
           <button type="button" onClick={run(() => useOverlaysStore.getState().setPowerDialog('logoff'))}>
             <img src={CloseSessionIcon} alt="" /> {t('startMenu.logOff')}
           </button>
-          <button type="button" onClick={run(() => useOverlaysStore.getState().setPowerDialog('shutdown'))}>
-            <img src={ShutdownComputerIcon} alt="" /> {t('startMenu.turnOff')}
-          </button>
+          {/* À distance, on quitte l'ordinateur sans l'éteindre. */}
+          {isRemoteSession() ? (
+            <button type="button" onClick={run(() => void endRemoteSession('disconnected'))}>
+              <img src={ShutdownComputerIcon} alt="" /> {t('startMenu.disconnect')}
+            </button>
+          ) : (
+            <button type="button" onClick={run(() => useOverlaysStore.getState().setPowerDialog('shutdown'))}>
+              <img src={ShutdownComputerIcon} alt="" /> {t('startMenu.turnOff')}
+            </button>
+          )}
         </div>
       </div>
     </MenuCloseContext.Provider>

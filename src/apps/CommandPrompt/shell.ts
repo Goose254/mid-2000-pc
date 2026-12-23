@@ -6,10 +6,14 @@ import { findAppByExecutable } from '@/apps/registry';
 import { runCommand } from '@/components/organisms/RunDialog/runCommand';
 import { driveAt } from '@/apps/Explorer/model';
 import { childPath, DriveLetter, extensionOf, FsDirEntry, FsError, getBaseName, getParentPath, isRoot, isValidLabel, mediumIn, useFsStore } from '@/common/fs';
+import { editionName, findHost, isReachable, ROUTER_ADDRESS } from '@/common/network/hosts';
+import { localAddress } from '@/common/network/machine';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useComputerStore } from '@/common/stores/computerStore';
+import { isOnline } from '@/common/stores/networkStore';
 import { useUsersStore } from '@/common/stores/usersStore';
 import { systemDate } from '@/common/utils/systemClock';
+import { net, shutdown } from './networkTools';
 import { hasWildcard, matchPaths, resolvePath, splitArguments, wildcard } from './shellPaths';
 
 const t = (key: string, options: Record<string, unknown> = {}): string =>
@@ -144,13 +148,14 @@ export class Shell {
       return result.failed ? result : this.writeOutput(file.replace(/"/g, ''), result.text ?? '', operator === '>>');
     }
 
-    const [, name = '', rest = ''] = line.replace(/^@/, '').match(/^("[^"]*"|[^\s/\\.:]+(?=[/\\.:])|[^\s]+)([\s\S]*)$/) ?? [];
+    const [, name = '', rest = ''] = line.replace(/^@/, '').replace(/^(net|shutdown)\.exe(?=\s|$)/i, '$1').match(/^("[^"]*"|[^\s/\\.:]+(?=[/\\.:])|[^\s]+)([\s\S]*)$/) ?? [];
     const command = this.commands[name.toLowerCase()];
     // « cd.. » et « dir/w » se passent d'espace, mais pas « cd.exe ».
     if (command && (rest === '' || /^[\s/\\.:]/.test(rest)) && !/^\.(exe|com|bat|cmd)\b/i.test(rest)) {
       try {
         const args = splitArguments(rest);
-        if (args.includes('/?')) return { text: t(`help.${name.toLowerCase()}`) };
+        // `net` a une aide par sous-commande, et `shutdown` la sienne.
+        if (args.includes('/?') && command !== this.commands.net) return { text: command === this.commands.shutdown ? t('shutdown.usage') : t(`help.${name.toLowerCase()}`) };
         return command(args, rest.replace(/^\s/, ''));
       } catch (failure) {
         if (!(failure instanceof FsError)) throw failure;
@@ -302,11 +307,12 @@ export class Shell {
       return { text: `${t('helpIntro')}\n${list.map((entry) => `${entry.toUpperCase().padEnd(9)}${t(`help.${entry}`).split('\n')[0]}`).join('\n')}` };
     },
     hostname: () => ({ text: useComputerStore.getState().name.toLowerCase() }),
-    ipconfig: () => ({ text: t('ipconfig') }),
+    ipconfig: () => ({ text: isOnline() ? t('ipconfig', { address: localAddress() }) : t('ipconfigOff') }),
     label: (args) => this.label(args),
     md: (args) => this.makeDirectory(args),
     mkdir: (args) => this.makeDirectory(args),
     move: (args) => this.move(args),
+    net,
     path: () => ({ text: `PATH=${this.variables.PATH}` }),
     pause: () => ({ ask: { question: t('pause'), isAnyKey: true, answer: () => ({}) } }),
     ping: ([host]) => this.ping(host),
@@ -320,6 +326,7 @@ export class Shell {
     rename: ([source, name]) => this.rename(source, name),
     rmdir: (args) => this.removeDirectory(args),
     set: (_, rest) => this.set(rest.trim()),
+    shutdown,
     start: (args, rest) => {
       const isTitled = /^\s*"/.test(rest) && args.length > 1;
       const target = (isTitled ? args.slice(1) : args).filter((arg) => !arg.startsWith('/')).join(' ');
@@ -332,7 +339,7 @@ export class Shell {
       return runCommand(target) === 'opened' ? {} : error('startNotFound', { name: target });
     },
     systeminfo: () => ({
-      text: t('systeminfo', { name: useComputerStore.getState().name, owner: this.variable('username') }),
+      text: t('systeminfo', { name: useComputerStore.getState().name, edition: editionName(), owner: this.variable('username') }),
     }),
     taskkill: (args) => {
       const name = args[args.findIndex((arg) => arg.toLowerCase() === '/im') + 1] ?? '';
@@ -685,17 +692,25 @@ export class Shell {
 
   private ping(host?: string): CommandResult {
     if (!host) return error('syntax');
-    const isLocal = /^(localhost|127\.0\.0\.1)$/i.test(host);
-    if (!isLocal) return { ...error('pingUnknown', { host }) };
-    const reply = { text: t('pingReply'), delay: 1000 };
+    const isLoop = /^(localhost|127\.0\.0\.1)$/i.test(host);
+    const isNumeric = /^\d+(\.\d+){3}$/.test(host);
+    const found = findHost(host);
+    const answers = found ? isReachable(found) : host === ROUTER_ADDRESS && isOnline();
+    // Sans son ordinateur allumé, un nom ne mène nulle part ; une adresse, si.
+    if (!isNumeric && !answers) return error('pingUnknown', { host });
+    const address = isLoop ? '127.0.0.1' : found?.address ?? host;
+    const isLost = !answers;
+    const text = isLost ? t(isOnline() ? 'pingTimeout' : 'pingUnreachable') : t('pingReply', { address, ttl: found ? 128 : 64 });
+    const reply = { text, delay: isLost && isOnline() ? 4000 : 1000 };
+    const statistics = t('pingEnd', { address, received: isLost ? 0 : 4, lost: isLost ? 4 : 0, percent: isLost ? 100 : 0 });
     return {
       timed: [
-        { text: `\n${t('pingStart', { host: host.toLowerCase() === 'localhost' ? `${useComputerStore.getState().name} [127.0.0.1]` : host })}\n`, delay: 0 },
-        { ...reply, delay: 200 },
+        { text: `\n${t('pingStart', { host: isNumeric ? host : `${host.toLowerCase() === 'localhost' ? found!.name : host} [${address}]` })}\n`, delay: 0 },
+        { text, delay: isLost ? reply.delay : 200 },
         reply,
         reply,
         reply,
-        { text: `\n${t('pingEnd')}`, delay: 100 },
+        { text: `\n${statistics}${isLost ? '' : `\n${t('pingTrip')}`}`, delay: 100 },
       ],
     };
   }

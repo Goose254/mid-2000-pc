@@ -10,8 +10,8 @@ import { LogonTile } from './LogonTile';
 interface WindowsXPLogonScreenProps {
   /** Compte choisi, mot de passe vérifié. */
   onLogin: (userId: string) => void;
-  /** Appelé quand l'utilisateur choisit d'arrêter l'ordinateur. */
-  onPowerOff: () => void;
+  /** Appelé quand l'utilisateur choisit d'arrêter l'ordinateur ; sans lui, pas de bouton. */
+  onPowerOff?: () => void;
 }
 
 /**
@@ -45,10 +45,12 @@ export const WindowsXPLogonScreen: React.FC<WindowsXPLogonScreenProps> = ({ onLo
       }}
       footer={
         <>
-          <button type="button" className={styles.powerButton} onClick={onPowerOff}>
-            <img src={ShutdownIcon} alt="" />
-            <span>{t('logon.turnOff')}</span>
-          </button>
+          {onPowerOff && (
+            <button type="button" className={styles.powerButton} onClick={onPowerOff}>
+              <img src={ShutdownIcon} alt="" />
+              <span>{t('logon.turnOff')}</span>
+            </button>
+          )}
           <div className={styles.hint}>{t('logon.hint')}</div>
         </>
       }

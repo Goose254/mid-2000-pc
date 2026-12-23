@@ -4,7 +4,9 @@ import styles from './chrome.module.scss';
 
 import { ExplorerProvider } from '../ExplorerContext';
 import { useExplorer } from '../useExplorer';
+import type { ExplorerLaunchArgs } from '../locations';
 import { Location } from '../model';
+import { useResumeArgs } from '@/common/utils/useResumeArgs';
 
 import { MenuBar } from './MenuBar';
 import { Toolbar } from './Toolbar';
@@ -20,7 +22,8 @@ import { ExplorerDialogs } from './ExplorerDialogs';
 
 /** Corps de l'Explorateur (une fois le contexte fourni). */
 const ExplorerShell: React.FC = () => {
-  const { state, dispatch, options } = useExplorer();
+  const { windowId, state, dispatch, options } = useExplorer();
+  useResumeArgs(windowId, () => ({ location: state.location, showTree: state.pane === 'folders' }) satisfies ExplorerLaunchArgs);
   const showsCategories = state.location.kind === 'control' && !options.classicControlPanel;
   return (
     <div

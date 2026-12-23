@@ -128,6 +128,11 @@
         "lessOptions": "Options <<",
         "message": "Message d'ouverture de session",
         "unknown": "Le système n'a pas pu ouvrir de session. Assurez-vous que le nom d'utilisateur et le domaine sont corrects, puis entrez de nouveau votre mot de passe. Entrez le mot de passe en respectant la casse.",
-        "restricted": "Impossible d'ouvrir une session car il y a une limitation des comptes."
-    }
+        "replace": "L'utilisateur {{user}} est actuellement connecté à cet ordinateur. Si vous continuez, la session Windows de cet utilisateur va se terminer et toutes les données non sauvegardées seront perdues. Voulez-vous continuer ?",
+        "inUse": "L'utilisateur {{user}} est actuellement connecté à cet ordinateur. Seul l'utilisateur actuel et l'administrateur peuvent se connecter à cet ordinateur.",
+        "yes": "Oui",
+        "no": "Non"
+    },
+    "reclaimed": "La session distante a été déconnectée car un autre utilisateur s'est connecté à la session.",
+    "lost": "La connexion avec l'ordinateur distant a été interrompue. Ceci peut venir d'une erreur de réseau.\nEssayez de relancer la connexion à l'ordinateur distant."
 }

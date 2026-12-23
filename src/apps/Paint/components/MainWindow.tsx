@@ -86,7 +86,7 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
     extension: 'bmp',
     filters,
     openFilter: 4,
-    initialPath: args?.path ?? null,
+    initialPath: args?.path || null,
     initialDirectory: SPECIAL_PATHS.myPictures,
     isModified: doc.isModified,
     unsavedMessage: (name) => t('unsaved', { name }),
@@ -98,6 +98,10 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
       doc.deselect();
       writeImageFile(path, doc.bitmap);
       doc.markSaved();
+    },
+    getDraft: () => {
+      doc.deselect();
+      return toCanvas(doc.bitmap).toDataURL();
     },
   });
 
@@ -112,16 +116,21 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
 
   // L'image du lancement se décode après l'ouverture de la fenêtre.
   const initialPath = args?.path;
+  const draft = args?.draft;
   const { showMessage } = file;
   const showMessageRef = useRef(showMessage);
   showMessageRef.current = showMessage;
   useEffect(() => {
-    if (!initialPath) return;
-    readImageFile(initialPath).then(
-      (bitmap) => doc.open(bitmap),
+    if (!initialPath && !draft) return;
+    (draft ? decodeImage(draft) : readImageFile(initialPath!)).then(
+      (bitmap) => {
+        doc.open(bitmap);
+        doc.isModified = draft !== undefined;
+        doc.refresh();
+      },
       () => showMessageRef.current(t('unreadable', { path: initialPath }), 'error')
     );
-  }, [initialPath, doc, t]);
+  }, [initialPath, draft, doc, t]);
 
   const changeBackground = (color: string) => {
     setBackground(color);

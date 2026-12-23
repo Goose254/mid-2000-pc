@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { currentMachine } from '../network/machine';
 import { readStored, writeStored } from '../utils/storage';
 import { currentWallpaper } from '../wallpapers';
 
@@ -49,13 +50,17 @@ export const DEFAULT_DISPLAY: DisplaySettings = {
   desktopIcons: ['my-documents', 'my-computer'],
 };
 
+/** SALON n'a pas le même fond : on sait tout de suite devant quel écran on est. */
+export const defaultDisplay = (): DisplaySettings =>
+  currentMachine() === 'salon' ? { ...DEFAULT_DISPLAY, wallpaper: 'autumn', color: SCHEME_COLORS.olive, scheme: 'olive' } : DEFAULT_DISPLAY;
+
 interface DisplayState {
   settings: DisplaySettings;
   change: (changes: Partial<DisplaySettings>) => void;
 }
 
 const readSettings = (): DisplaySettings => {
-  const settings = { ...DEFAULT_DISPLAY, ...(readStored(STORAGE_KEY) as Partial<DisplaySettings> | null) };
+  const settings = { ...defaultDisplay(), ...(readStored(STORAGE_KEY) as Partial<DisplaySettings> | null) };
   return { ...settings, wallpaper: currentWallpaper(settings.wallpaper) };
 };
 

@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { localAddress } from '@/common/network/machine';
 import { useNetworkStore } from '@/common/stores/networkStore';
 import { Button } from '@/components/atoms/Button/Button';
 import { Input } from '@/components/atoms/Input/Input';
@@ -12,8 +13,6 @@ import { DetailsList } from '@/components/organisms/DialogPage/lists';
 import { PageDialog } from '@/components/organisms/DialogPage/PageDialog';
 import type { Machine } from '../machine';
 
-/** Adresse de cet ordinateur sur le réseau local, la même que dans « État de Connexion ». */
-const LAN_ADDRESS = '192.168.1.10';
 const DEFAULT_PORT = '2502';
 
 interface DirectPlayTestProps {
@@ -44,7 +43,7 @@ export const DirectPlayTest: React.FC<DirectPlayTestProps> = ({ windowId, provid
     else if (isCreating && !session.trim()) setWarning(t('play.noSession'));
     else if (!isCreating) setStep('sessions');
     else {
-      setLines([...(provider === 'tcp' ? [t('play.created', { address: `${isLanEnabled ? LAN_ADDRESS : '127.0.0.1'}:${port || DEFAULT_PORT}` })] : []), t('play.joined', { name: user })]);
+      setLines([...(provider === 'tcp' ? [t('play.created', { address: `${isLanEnabled ? localAddress() : '127.0.0.1'}:${port || DEFAULT_PORT}` })] : []), t('play.joined', { name: user })]);
       setStep('chat');
     }
     return false;
