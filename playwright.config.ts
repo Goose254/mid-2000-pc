@@ -12,9 +12,11 @@ export default defineConfig({
   workers: '100%',
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
-  timeout: 20_000,
+  // Les machines de la CI sont plusieurs fois plus lentes qu'un poste de travail.
+  timeout: process.env.CI ? 60_000 : 20_000,
+  expect: { timeout: process.env.CI ? 15_000 : 5_000 },
   use: {
-    actionTimeout: 5_000,
+    actionTimeout: process.env.CI ? 15_000 : 5_000,
     ...devices['Desktop Chrome'],
     baseURL: `http://127.0.0.1:${PORT}`,
     viewport: { width: 1280, height: 800 },

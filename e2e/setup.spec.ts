@@ -3,6 +3,9 @@ import { readDisk, XpDesktop } from './fixtures';
 
 const screen = (page: Page) => page.locator('[data-text-screen]');
 
+// Des minutes de démarrage et d'installation à dérouler, écran par écran.
+test.beforeEach(() => test.slow());
+
 /** Fait avancer l'horloge jusqu'à ce que l'écran montre ce texte. */
 const waitFor = async (page: Page, text: RegExp, step = 500) => {
   for (let count = 0; count < 160 && !text.test(await screen(page).innerText().catch(() => '')); count += 1) await page.clock.runFor(step);
