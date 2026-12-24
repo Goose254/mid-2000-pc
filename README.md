@@ -171,7 +171,9 @@ ordinateur et sur téléphone.
 **Ce qui est conservé dans le navigateur.** Tout est local : le système de
 fichiers dans une base IndexedDB (`src/common/fs/diskStorage.ts`), les comptes
 d'utilisateurs, les réglages, l'historique et les scores dans le `localStorage`. Il n'y a ni
-serveur ni compte en ligne.
+serveur ni compte en ligne. « Gestion du stockage local » (`stormgmt.msc`, dans
+Outils système) montre chaque élément, l'exporte, le réimporte et le supprime ;
+une nouvelle clé se déclare dans `src/apps/StorageManager/catalog.ts`.
 
 **Les deux ordinateurs** (`src/common/network/`). Une page est PC-2005 ou SALON
 (`?pc=salon`) ; un verrou du navigateur (Web Locks) garantit qu'un seul écran
