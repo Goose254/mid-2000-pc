@@ -11,6 +11,7 @@ from PIL import Image
 from source import keyed
 
 MAGENTA = (255, 0, 255)
+RED = (255, 0, 0)
 SCHEMES = {'blue': ('BLUE', 'blue_ss.dll'), 'olive': ('HOMESTEAD', 'home_ss.dll'), 'silver': ('METALLIC', 'metal_ss.dll')}
 CONTROL_STATES = ('', '-hot', '-down', '-off')
 CAPTION_STATES = ((0, 'active-{}-button-default'), (1, 'active-{}-button-hover'), (2, 'active-{}-button-active'), (4, 'inactive-{}-button'))
@@ -98,6 +99,14 @@ class Theme:
         out['progress-art'] = self.css(self.image('PROGRESSCHUNK'))
         track = self.states('SCROLLSHAFTVERTICAL', 4)[0]
         out['scroll-track'] = ', '.join('#%02x%02x%02x %dpx %dpx' % (*track.getpixel((x, 8))[:3], x, x + 1) for x in range(17))
+        # Menu Démarrer : traits, flèche verte, cadre des sous-menus et entrée survolée.
+        out['start-programs-separator'] = self.css(self.image('STARTPROGRAMSSEPARATOR'))
+        out['start-places-separator'] = self.css(self.image('STARTPLACESSEPARATOR'))
+        out['start-more-arrow'] = self.css(self.image('STARTPANELMOREPROGARROW'))
+        out['start-more-arrow-hot'] = self.css(self.image('STARTPANELMOREPROGARROWHOT'))
+        out['start-group'] = self.css(self.image('STARTGROUPBACKGROUND'))
+        out['start-group-separator'] = self.css(self.image('STARTGROUPSEPERATOR', RED))
+        out['start-group-hot'] = '#%02x%02x%02x' % self.states('STARTGROUPTOOLBARBUTTON', 3, RED)[1].getpixel((6, 0))[:3]
         # Volet de l'Explorateur : replier puis déplier, normal et survolé.
         for start, kind in ((100, ''), (104, '-primary')):
             for i, state in enumerate(('collapse', 'collapse-hot', 'expand', 'expand-hot')):
@@ -131,7 +140,7 @@ class Theme:
             for side, box in (('left', (0, 17)), ('center', (30, 31)), ('right', (53, 60))):
                 out[f'taskbar-buttons/taskbar-button-{state}-{side}'] = task.crop((box[0], 3, box[1], 28))
         out['taskbar-gradient'] = stretch(self.image('TASKBARBACKGROUND'), 50, 30, (0, 0, 15, 11)).crop((20, 0, 21, 30))
-        tray = stretch(self.image('TASKBARTRAY', (255, 0, 0)), 110, 30, (34, 10, 12, 12))
+        tray = stretch(self.image('TASKBARTRAY', RED), 110, 30, (34, 10, 12, 12))
         out['taskbar-tools-background-left'] = tray.crop((9, 0, 34, 30))
         out['taskbar-tools-background-center'] = tray.crop((50, 0, 51, 30))
         out['start-menu-background'] = self.start_menu()
