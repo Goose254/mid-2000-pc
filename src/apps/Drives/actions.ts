@@ -1,6 +1,6 @@
 /** Insérer, éjecter, graver : ce que l'on fait aux lecteurs, avec leur bruit et ce que Windows en dit. */
 import i18n from 'i18next';
-import { DRIVE_OF, DriveLetter, FsMedium, FsNode, isRecordable, mediumIn, pendingFiles, useFsStore } from '@/common/fs';
+import { DRIVE_OF, DriveLetter, FsFolderNode, FsMedium, FsNode, isRecordable, mediumIn, pendingFiles, useFsStore } from '@/common/fs';
 import { playDriveNoise } from '@/common/sound/driveNoise';
 import { playSound } from '@/common/sound/playSound';
 import { useAppsStore } from '@/common/stores/appsStore';
@@ -9,6 +9,7 @@ import { logEvent } from '@/common/stores/eventLogStore';
 import { createSettingsStore } from '@/common/stores/settingsStore';
 import { autoPlay } from './autoPlay';
 import type { BurnLaunchArgs, DriveLaunchArgs } from './launchArgs';
+import { lostWrites } from './writeBehind';
 
 const text = (key: string, values?: Record<string, unknown>): string => i18n.t(`Drives:${key}`, values);
 
@@ -69,10 +70,10 @@ export const openFormat = (drive: DriveLetter): void => void useAppsStore.getSta
 export const openBurnWizard = (args: BurnLaunchArgs = {}): void => void useAppsStore.getState().launchApp('cdburn.exe', args);
 
 /** Éjecte sans rien demander ; des fichiers en attente restent sur le CD, et Windows le rappelle. */
-export const ejectMedium = (drive: DriveLetter): void => {
+export const ejectMedium = (drive: DriveLetter, rest?: FsFolderNode): void => {
   const medium = mediumInDrive(drive);
   if (!medium) return;
-  useFsStore.getState().ejectDrive(drive);
+  useFsStore.getState().ejectDrive(drive, rest);
   if (drive === 'E:') {
     playSound('deviceDisconnect');
     useBalloonStore.getState().dismiss('safeRemoval');
@@ -82,6 +83,15 @@ export const ejectMedium = (drive: DriveLetter): void => {
   if (pendingFiles(medium).length > 0) {
     useBalloonStore.getState().show({ anchor: 'clock', title: text('burn.waitingTitle'), text: text('burn.waitingText'), icon: 'info', onClick: () => askMedium('D:') });
   }
+};
+
+/** Sort un disque à la main. Une clé arrachée perd ce que Windows n'avait pas fini d'y écrire. */
+export const pullMedium = (drive: DriveLetter): void => {
+  const lost = drive === 'E:' ? lostWrites() : null;
+  ejectMedium(drive, lost?.root);
+  if (!lost) return;
+  useBalloonStore.getState().show({ anchor: 'clock', title: text('usb.lostTitle'), text: text('usb.lostText', { file: lost.file, interpolation: { escapeValue: false } }), icon: 'warning' });
+  logEvent('system', 'warning', 'Fastfat', 50, 'writeLost', { file: lost.file });
 };
 
 /** « Retirer en toute sécurité » : la clé part, et Windows confirme. */

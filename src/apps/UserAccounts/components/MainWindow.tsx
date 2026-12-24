@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './styles.module.scss';
 
+import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { isLastAdmin, UserAccount, useUsersStore, validateUserName } from '@/common/stores/usersStore';
+import { useHistoryButtons } from '@/common/utils/useHistoryButtons';
 import { Avatar } from '@/components/atoms/Avatar/Avatar';
 import AccountsIcon from '@/assets/icons/user-accounts.svg';
 import LogonIcon from '@/assets/icons/log-off.svg';
@@ -32,7 +34,7 @@ const TaskLink: React.FC<TaskLinkProps> = ({ label, icon, onClick }) => (
   </button>
 );
 
-export const UserAccountsMainWindow: React.FC = () => {
+export const UserAccountsMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
   const { t } = useTranslation('common', { keyPrefix: 'userAccounts' });
   const store = useUsersStore();
   const { users, currentUserId } = store;
@@ -48,6 +50,7 @@ export const UserAccountsMainWindow: React.FC = () => {
 
   const go = (next: View) => setHistory([...history, next]);
   const goBack = () => setHistory(history.length > 1 ? history.slice(0, -1) : [HOME]);
+  useHistoryButtons(windowId, (step) => step < 0 && goBack());
   const goHome = () => setHistory([HOME]);
   /** Après une modification, on revient à la fiche du compte. */
   const change = (action: () => void) => {

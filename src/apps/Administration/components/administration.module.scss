@@ -286,6 +286,10 @@
 }
 
 // Champ en lecture seule : son fond est celui de la page.
+.fieldName {
+  text-align: right;
+}
+
 .readOnly textarea {
   background: transparent;
 }

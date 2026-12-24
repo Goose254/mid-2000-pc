@@ -9,7 +9,7 @@ import { useWindowsStore } from '@/common/stores/windowsStore';
 import { Button } from '@/components/atoms/Button/Button';
 import { At, DialogPage } from '@/components/organisms/DialogPage/DialogPage';
 import { DetailsList } from '@/components/organisms/DialogPage/lists';
-import { ejectMedium, insertMedium, openFormat } from '../actions';
+import { insertMedium, openFormat, pullMedium } from '../actions';
 import type { DriveLaunchArgs } from '../launchArgs';
 
 /** « Insérer un disque » : la boîte de disquettes, de CD et la clé USB posées à côté du PC. */
@@ -56,7 +56,7 @@ export const InsertWindow: React.FC<SingleWindowProps<DriveLaunchArgs>> = ({ win
         <Button disabled={!selected || selected.isInserted} data-autofocus="" onClick={() => selected && insert(selected.id)}>{t('insert')}</Button>
       </At>
       <At box={[212, 201, 75, 23]}>
-        <Button disabled={!selected?.isInserted} onClick={() => selected && ejectMedium(DRIVE_OF[selected.kind])}>{t('eject')}</Button>
+        <Button disabled={!selected?.isInserted} onClick={() => selected && pullMedium(DRIVE_OF[selected.kind])}>{t('eject')}</Button>
       </At>
       <At box={[293, 201, 75, 23]}>
         <Button onClick={close}>{tDialog('cancel')}</Button>

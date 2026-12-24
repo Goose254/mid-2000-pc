@@ -245,7 +245,8 @@
             "power-button": "Bouton marche-arrêt ACPI",
             "swenum": "Énumérateur de périphérique logiciel Plug-and-Play",
             "smbios": "Pilote BIOS de gestion de systèmes Microsoft",
-            "microcode": "Périphérique de mise à jour microcode"
+            "microcode": "Périphérique de mise à jour microcode",
+            "usb-key": "Périphérique de stockage de masse USB"
         },
         "makers": {
             "optical": "(Lecteurs de CD-ROM standard)",
@@ -439,6 +440,56 @@
             "question": "Voulez-vous continuer l'installation du logiciel pour ce matériel ?",
             "continue": "Continuer",
             "stop": "Arrêter l'installation"
+        },
+        "serial": {
+            "tab": "Paramètres du port",
+            "baud": "Bits par seconde :",
+            "data": "Bits de données :",
+            "parity": "Parité :",
+            "stop": "Bits d'arrêt :",
+            "flow": "Contrôle de flux :",
+            "parities": {
+                "even": "Paire",
+                "odd": "Impaire",
+                "none": "Aucune",
+                "mark": "Marque",
+                "space": "Espace"
+            },
+            "flows": {
+                "software": "Xon / Xoff",
+                "hardware": "Matériel",
+                "none": "Aucun"
+            },
+            "advanced": "Avancé...",
+            "restore": "Paramètres par défaut",
+            "advancedTitle": "Paramètres avancés pour COM{{number}}",
+            "buffers": "Utiliser les tampons FIFO (nécessite un circuit UART compatible 16550)",
+            "low": "Sélectionnez des valeurs basses pour résoudre les problèmes de connexions.",
+            "high": "Sélectionnez des valeurs élevées pour obtenir de meilleures performances.",
+            "receive": "Tampon de réception :",
+            "transmit": "Tampon de transmission :",
+            "lowest": "Bas ({{value}})",
+            "highest": "Élevé ({{value}})",
+            "number": "Numéro de port COM :",
+            "defaults": "Valeurs par défaut"
+        },
+        "parallel": {
+            "method": "Méthode de filtrage des ressources",
+            "try": "Essayer de ne pas utiliser d'interruption",
+            "never": "Ne jamais utiliser d'interruption",
+            "any": "Utiliser toute interruption attribuée au port",
+            "legacy": "Activer la détection Plug-and-Play héritée",
+            "number": "Numéro de port LPT :"
+        },
+        "policies": {
+            "tab": "Stratégies",
+            "group": "Cache d'écriture et suppression sécurisée",
+            "fast": "Optimiser pour une suppression rapide",
+            "fastNote": "Ce paramètre désactive le cache d'écriture sur le disque et dans Windows, afin que vous puissiez déconnecter ce périphérique sans utiliser l'icône Supprimer le périphérique en toute sécurité.",
+            "performance": "Optimiser pour la performance",
+            "performanceNote": "Ce paramètre active le cache d'écriture dans Windows afin d'améliorer les performances de disque. Pour déconnecter ce périphérique de l'ordinateur, cliquez sur l'icône <a>Supprimer le périphérique en toute sécurité</a> dans la zone de notification de la barre des tâches.",
+            "cache": "Activer le cache d'écriture sur le disque",
+            "cacheNote": "Ce périphérique active le cache d'écriture afin d'améliorer les performances du disque, mais une défaillance de l'alimentation ou une défaillance du matériel peut résulter en une perte ou l'endommagement des données."
         }
     },
     "events": {
@@ -489,7 +540,8 @@
         "usbKey": "Le périphérique « Périphérique de stockage de masse USB » a été installé.",
         "driverInstalled": "Le pilote {{version}} a été installé pour le périphérique « {{device}} ».",
         "driverFailed": "Le pilote de démarrage système ou d'amorçage suivant n'a pas pu se charger : {{driver}}",
-        "bsodDriver": "L'ordinateur a redémarré après une vérification d'erreur : 0x100000d1 (0x0000000c, 0x00000002, 0x00000000, 0xf6e1b3a7), {{process}}. Un cliché mémoire a été enregistré dans : C:\\WINDOWS\\Minidump."
+        "bsodDriver": "L'ordinateur a redémarré après une vérification d'erreur : 0x100000d1 (0x0000000c, 0x00000002, 0x00000000, 0xf6e1b3a7), {{process}}. Un cliché mémoire a été enregistré dans : C:\\WINDOWS\\Minidump.",
+        "writeLost": "{L'écriture décalée a échoué} Windows n'a pas pu sauvegarder toutes les données pour le fichier {{file}}. Les données ont été perdues."
     },
     "disks": {
         "open": "Ouvrir",

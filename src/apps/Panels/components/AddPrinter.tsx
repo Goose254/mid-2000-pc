@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import styles from './panels.module.scss';
 
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
+import { usePortsStore } from '@/common/stores/portsStore';
 import { addPrinter, usePrintersStore } from '@/common/stores/printersStore';
 import { Input } from '@/components/atoms/Input/Input';
 import { Radio } from '@/components/atoms/Radio/Radio';
@@ -10,7 +11,6 @@ import { Select } from '@/components/atoms/Select/Select';
 import { Wizard } from '@/components/organisms/Wizard/Wizard';
 import PrinterIcon from '@/assets/icons/printer.svg';
 
-const PORTS = ['LPT1:', 'LPT2:', 'COM1:', 'USB001', 'FILE:'];
 const MODELS: Record<string, string[]> = {
   Brother: ['Brother HL-1440', 'Brother HL-5150D', 'Brother MFC-9180'],
   Canon: ['Canon Bubble-Jet BJC-4000', 'Canon i560', 'Canon S520'],
@@ -26,7 +26,10 @@ export const AddPrinterMainWindow: React.FC<SingleWindowProps> = ({ windowId }) 
   const { t: tCommon } = useTranslation('common', { keyPrefix: 'dialog' });
   const hasPrinter = usePrintersStore((state) => state.settings.printers.length > 0);
   const [isLocal, setIsLocal] = useState(true);
-  const [port, setPort] = useState(PORTS[0]);
+  // Les ports de l'ordinateur, sous le numéro que leur donne le Gestionnaire de périphériques.
+  const { lpt1, com1 } = usePortsStore((state) => state.settings);
+  const ports = [`LPT${lpt1.number}:`, `COM${com1.number}:`, 'USB001', 'FILE:'];
+  const [port, setPort] = useState(ports[0]);
   const [maker, setMaker] = useState('HP');
   const [model, setModel] = useState(MODELS.HP[0]);
   const [name, setName] = useState(MODELS.HP[0]);
@@ -63,7 +66,7 @@ export const AddPrinterMainWindow: React.FC<SingleWindowProps> = ({ windowId }) 
             <label className={styles.field}>
               {t('portQuestion')}
               <Select value={port} onChange={({ target }) => setPort(target.value)}>
-                {PORTS.map((value) => <option key={value}>{value}</option>)}
+                {ports.map((value) => <option key={value}>{value}</option>)}
               </Select>
             </label>
           ),

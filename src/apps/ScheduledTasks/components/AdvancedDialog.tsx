@@ -58,7 +58,7 @@ export const AdvancedDialog: React.FC<AdvancedDialogProps> = ({ windowId, trigge
         <Checkbox label={t('end')} disabled={draft.kind === 'once'} checked={end !== undefined} onChange={({ target }) => setDraft({ ...draft, end: target.checked ? start : undefined })} />
       </At>
       <At box={[183, 46, 195, 22]}><DateField isLong label={t('end')} disabled={end === undefined} value={end ?? start} onChange={(value) => setDraft({ ...draft, end: value })} /></At>
-      <PageGroup box={[14, 89, 364, 134]} label="">
+      <PageGroup box={[14, 83, 364, 140]} label="">
         <At box={[20, 109, 60]}>{t('every')}</At>
         <At box={[82, 105, 64, 21]}><NumberField label={t('every')} disabled={isOff} value={shown.every / unit} onChange={(value) => change({ every: value * unit })} /></At>
         <At box={[156, 105, 94]}>

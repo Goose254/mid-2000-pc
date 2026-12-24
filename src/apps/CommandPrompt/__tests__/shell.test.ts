@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import i18n from '@/i18n';
 import { useFsStore } from '@/common/fs';
+import { usePortsStore } from '@/common/stores/portsStore';
 import { resolvePath, splitArguments, wildcard } from '../shellPaths';
 import { Shell } from '../shell';
 
@@ -119,6 +120,33 @@ describe('commandes', () => {
   it('dessine l\'arborescence', () => {
     shell.run('md a\\b');
     expect(run('tree')).toContain('└───a\n    └───b');
+  });
+});
+
+describe('mode', () => {
+  const port = () => usePortsStore.getState().settings.com1;
+  const initial = usePortsStore.getState().settings;
+  beforeEach(() => usePortsStore.setState({ settings: initial }));
+
+  it('montre et change les réglages du port série', () => {
+    expect(run('mode com1')).toMatch(/COM1:\n-+\n {4}Baud :\s+9600\n {4}Parité :\s+None/);
+    expect(run('mode com1: baud=19200 parity=e data=7 stop=2 xon=on')).toMatch(/19200/);
+    expect(port()).toMatchObject({ baud: 19200, parity: 'even', data: 7, stop: 2, flow: 'software' });
+    run('mode com1:96,n,8,1');
+    expect(port()).toMatchObject({ baud: 9600, parity: 'none', data: 8, stop: 1 });
+  });
+
+  it('refuse ce qui n’existe pas, sans rien changer', () => {
+    expect(run('mode com2')).toContain("COM2 n'est pas disponible");
+    expect(run('mode com1 baud=12345')).toContain('non valide');
+    expect(run('mode com1 data=9')).toContain('data=9');
+    expect(port()).toEqual(initial.com1);
+  });
+
+  it('suit le numéro donné au port', () => {
+    usePortsStore.getState().change({ com1: { ...port(), number: 3 } });
+    expect(run('mode')).toContain('COM3:');
+    expect(run('mode com1')).toContain("n'est pas disponible");
   });
 });
 

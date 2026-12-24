@@ -5,6 +5,8 @@ import styles from './administration.module.scss';
 import { canRollBack, rollBackDriver } from '@/common/drivers/install';
 import { openHelp } from '@/apps/HelpCenter/openHelp';
 import type { Device, DeviceClass } from '@/common/stores/deviceCatalog';
+import { useDiskPolicyStore } from '@/common/stores/diskPolicyStore';
+import { usePortsStore } from '@/common/stores/portsStore';
 import { setDeviceEnabled, setDevicePower, useDeviceProblems, useDevicesStore } from '@/common/stores/devicesStore';
 import { useSystemStore } from '@/common/stores/systemStore';
 import { Button } from '@/components/atoms/Button/Button';
@@ -19,7 +21,10 @@ import ResourceIcon from '@/assets/icons/device-resources.svg';
 import { driverPath, enumeratorOf, fileVersion, hardwareIds, instanceId, signerOf } from '../devices/deviceDetails';
 import { CLASS_ICONS } from '../devices/deviceIcons';
 import { useDeviceTexts, useInstalledDevice } from '../devices/useDeviceTexts';
+import { ParallelPage } from './ParallelPage';
+import { PolicyPage } from './PolicyPage';
 import { RestartQuestion } from './RestartQuestion';
+import { SerialPage } from './SerialPage';
 import { UninstallDialog } from './UninstallDialog';
 
 const PAGE: [number, number] = [402, 354];
@@ -87,6 +92,12 @@ export const DeviceSheet: React.FC<DeviceSheetProps> = ({ windowId, device: prod
   const power = useDevicesStore((state) => state.settings.power[device.id]) ?? { off: true, wake: device.class === 'network' };
   const [usage, setUsage] = useState(isDisabled ? 'off' : 'on');
   const [saving, setSaving] = useState(power);
+  const ports = usePortsStore();
+  const [serial, setSerial] = useState(ports.settings.com1);
+  const [parallel, setParallel] = useState(ports.settings.lpt1);
+  const policies = useDiskPolicyStore();
+  const isKey = device.id === 'usb-disk';
+  const [policy, setPolicy] = useState({ isCached: !isKey || policies.settings.isKeyCached, hasDiskCache: policies.settings.hasDiskCache });
   const [detail, setDetail] = useState<(typeof DETAILS)[number]>('instance');
   const [chosen, setChosen] = useState<string | null>(null);
   const [dialog, setDialog] = useState<'files' | 'noFiles' | 'noBackup' | 'rollback' | 'uninstall' | 'restart' | null>(null);
@@ -119,12 +130,15 @@ export const DeviceSheet: React.FC<DeviceSheetProps> = ({ windowId, device: prod
         windowId={windowId}
         title={t('propertiesTitle', { name: nameOf(device), interpolation: { escapeValue: false } })}
         width={405}
-        panelHeight={357}
+        panelHeight={device.class === 'disks' ? 378 : 357}
         hasNoApply
         hasChanges
         onApply={() => {
           if (!device.isVital && (usage === 'on') === isDisabled) setDeviceEnabled(device.id, usage === 'on');
           if (hasPower) setDevicePower(device.id, saving);
+          if (device.id === 'com1') ports.change({ com1: serial });
+          if (device.id === 'lpt1') ports.change({ lpt1: parallel });
+          if (device.class === 'disks') policies.change(isKey ? { isKeyCached: policy.isCached } : { hasDiskCache: policy.hasDiskCache });
         }}
         onClose={onClose}
         tabs={[
@@ -169,6 +183,9 @@ export const DeviceSheet: React.FC<DeviceSheetProps> = ({ windowId, device: prod
               </DialogPage>
             ),
           },
+          ...(device.id === 'com1' ? [{ label: t('serial.tab'), content: <SerialPage windowId={windowId} port={serial} onChange={setSerial} /> }] : []),
+          ...(device.id === 'lpt1' ? [{ label: t('serial.tab'), content: <ParallelPage port={parallel} onChange={setParallel} /> }] : []),
+          ...(device.class === 'disks' ? [{ label: t('policies.tab'), content: <PolicyPage isRemovable={isKey} draft={policy} onChange={setPolicy} /> }] : []),
           {
             label: t('driver.tab'),
             content: (

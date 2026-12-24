@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import i18n from '@/i18n';
-import { DEVICES, HIDDEN_DEVICES } from '@/common/stores/deviceCatalog';
+import { DEVICES, HIDDEN_DEVICES, USB_KEY } from '@/common/stores/deviceCatalog';
 import { detectDevices, removeDevice, setDeviceEnabled, useDevicesStore } from '@/common/stores/devicesStore';
 import { useNetworkStore } from '@/common/stores/networkStore';
 import { hardwareIds, instanceId } from '../devices/deviceDetails';
@@ -81,6 +81,12 @@ describe('désinstallation', () => {
     detectDevices();
     expect(useDevicesStore.getState().settings).toMatchObject({ disabled: [], removed: [] });
     expect(useNetworkStore.getState().settings.isLanEnabled).toBe(true);
+  });
+
+  it('ne voit la clé USB que branchée', () => {
+    const ids = presentDevices([], [USB_KEY]).map(({ id }) => id);
+    expect(ids).toContain('usb-hub2');
+    expect(ids).not.toContain('usb-disk');
   });
 
   it('cache ce qui est branché sur un matériel désactivé, mais pas ce matériel', () => {

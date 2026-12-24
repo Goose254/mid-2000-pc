@@ -43,7 +43,8 @@
         "format": "Formate un disque pour utilisation avec Windows XP.\n\nFORMAT volume:",
         "label": "Crée, modifie ou supprime le nom de volume d'un disque.\n\nLABEL [lecteur:] [nom]",
         "net": "Gère le réseau et les services, et envoie des messages aux autres ordinateurs.",
-        "shutdown": "Arrête ou redémarre cet ordinateur ou un autre du réseau."
+        "shutdown": "Arrête ou redémarre cet ordinateur ou un autre du réseau.",
+        "mode": "Configure les périphériques système.\n\nPort série :                MODE COMm[:] [BAUD=b] [PARITY=p] [DATA=d] [STOP=s]\n                                         [xon=on|off]\n\nÉtat d'un périphérique :    MODE [périphérique] [/STATUS]"
     },
     "error": {
         "unknown": "'{{name}}' n'est pas reconnu en tant que commande interne\nou externe, un programme exécutable ou un fichier de commandes.",
@@ -183,5 +184,31 @@
     "ipconfigOff": "\nConfiguration IP de Windows\n\n\nCarte Ethernet Connexion au réseau local :\n\n        Statut du média . . . . . . . . . : Média déconnecté",
     "pingTimeout": "Délai d'attente de la demande dépassé.",
     "pingUnreachable": "Impossible de joindre l'hôte de destination.",
-    "pingTrip": "Durée approximative des boucles en millisecondes :\n    Minimum = 0ms, Maximum = 0ms, Moyenne = 0ms"
+    "pingTrip": "Durée approximative des boucles en millisecondes :\n    Minimum = 0ms, Maximum = 0ms, Moyenne = 0ms",
+    "mode": {
+        "status": "État du périphérique {{device}}:",
+        "baud": "Baud :",
+        "parity": "Parité :",
+        "data": "Bits de données :",
+        "stop": "Bits d'arrêt :",
+        "timeout": "Temporisation :",
+        "xon": "XON/XOFF :",
+        "cts": "Protocole CTS :",
+        "dsr": "Protocole DSR :",
+        "dsrSense": "Sensibilité DSR :",
+        "dtr": "Circuit DTR :",
+        "rts": "Circuit RTS :",
+        "lines": "Lignes :",
+        "columns": "Colonnes :",
+        "rate": "Vitesse clavier :",
+        "delay": "Délai clavier :",
+        "codePage": "Page de codes :",
+        "notRerouted": "La sortie imprimante n'est pas redirigée.",
+        "error": {
+            "baud": "Vitesse de transmission spécifiée non valide",
+            "parameter": "Paramètre non valide - {{value}}",
+            "device": "Le périphérique {{device}} n'est pas disponible actuellement.",
+            "unsupported": "L'option spécifiée n'est pas prise en charge."
+        }
+    }
 }

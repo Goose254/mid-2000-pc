@@ -6,6 +6,7 @@ import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { WEB_SITES } from '@/common/constants/webSites';
 import { createSettingsStore } from '@/common/stores/settingsStore';
 import { useFocusWhenActive } from '@/common/utils/useFocusWhenActive';
+import { useHistoryButtons } from '@/common/utils/useHistoryButtons';
 import { Input } from '@/components/atoms/Input/Input';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { Radio } from '@/components/atoms/Radio/Radio';
@@ -117,6 +118,7 @@ export const HelpMainWindow: React.FC<SingleWindowProps<HelpLaunchArgs>> = ({ wi
   const rootRef = useRef<HTMLDivElement>(null);
   const page = pages[index];
   useFocusWhenActive(windowId, rootRef, page);
+  useHistoryButtons(windowId, (steps) => dispatch({ steps }));
 
   // Une autre fenêtre demande une rubrique alors que l'aide est déjà ouverte.
   const lastArgs = useRef(args);

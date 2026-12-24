@@ -27,6 +27,7 @@ import IEIcon from '@/assets/icons/internet-explorer.svg';
 import { WEB_SITES } from '@/common/constants/webSites';
 import { childPath, useFsStore } from '@/common/fs';
 import { useFocusWhenActive } from '@/common/utils/useFocusWhenActive';
+import { useHistoryButtons } from '@/common/utils/useHistoryButtons';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useResumeArgs } from '@/common/utils/useResumeArgs';
 import { useWindowsStore } from '@/common/stores/windowsStore';
@@ -96,6 +97,7 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
   const [bars, setBars] = useState({ toolbar: true, address: true, status: true });
   const browserRef = useRef<HTMLDivElement>(null);
   useFocusWhenActive(windowId, browserRef, content);
+  useHistoryButtons(windowId, travel);
 
   useResumeArgs(windowId, () => ({ url }) satisfies InternetExplorerLaunchArgs);
 

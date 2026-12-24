@@ -28,14 +28,16 @@ export const DialogPage: React.FC<DialogPageProps> = ({ size: [width, height], i
 interface AtProps {
   box: Box;
   className?: string;
+  /** Case ou bouton radio posé sur le bord d'un cadre, dont il tient lieu de titre. */
+  isFrameTitle?: boolean;
   children?: React.ReactNode;
 }
 
 /** Texte, image ou contrôle à sa place dans la page ; un contrôle remplit son cadre. */
-export const At: React.FC<AtProps> = ({ box: [x, y, width, height], className = '', children }) => {
+export const At: React.FC<AtProps> = ({ box: [x, y, width, height], className = '', isFrameTitle, children }) => {
   const [left, top] = useContext(Origin);
   return (
-    <div className={`${styles.at} ${className}`} style={{ left: x - left, top: y - top, width, height }}>
+    <div className={`${styles.at} ${isFrameTitle ? styles.frameTitle : ''} ${className}`} style={{ left: x - left, top: y - top, width, height }}>
       {children}
     </div>
   );

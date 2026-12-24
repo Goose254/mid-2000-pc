@@ -86,7 +86,7 @@ export const deserializeFs = (raw: string): PersistedFs | null => {
 };
 
 /** Version du contenu fourni ; à augmenter quand de nouveaux exemples s'ajoutent. */
-const CONTENT_VERSION = 8;
+const CONTENT_VERSION = 9;
 
 /** Pistes du CD audio, composées par le projet (`common/sound/score.ts`). */
 const DISC_TRACKS = Object.keys(COMPOSITIONS);

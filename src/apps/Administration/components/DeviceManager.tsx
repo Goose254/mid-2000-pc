@@ -6,7 +6,8 @@ import { escapeHtml } from '@/apps/InternetExplorer/sites';
 import { Tree } from '@/apps/SystemTools/components/Tree';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useComputerStore } from '@/common/stores/computerStore';
-import type { Device } from '@/common/stores/deviceCatalog';
+import { mediumIn, useFsStore } from '@/common/fs';
+import { Device, USB_KEY } from '@/common/stores/deviceCatalog';
 import { detectDevices, installedDevice, setDeviceEnabled, useDeviceProblems, useDevicesStore, useDisabledDevices } from '@/common/stores/devicesStore';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
@@ -44,6 +45,7 @@ export const DeviceManager: React.FC<SnapInProps> = ({ windowId, tree }) => {
   const computer = useComputerStore((state) => state.name);
   const removed = useDevicesStore((state) => state.settings.removed);
   const drivers = useDevicesStore((state) => state.settings.drivers);
+  const hasUsbKey = useFsStore((state) => mediumIn(state.media, 'E:') !== null);
   const disabled = useDisabledDevices();
   const problems = useDeviceProblems();
   const [view, setView] = useState<DeviceView>('type');
@@ -65,7 +67,7 @@ export const DeviceManager: React.FC<SnapInProps> = ({ windowId, tree }) => {
   }, [isScanning]);
 
   const language = i18n.language;
-  const devices = useMemo(() => presentDevices(disabled, removed, showsHidden).map((item) => installedDevice(item, drivers)), [disabled, removed, showsHidden, drivers]);
+  const devices = useMemo(() => presentDevices(disabled, hasUsbKey ? removed : [...removed, USB_KEY], showsHidden).map((item) => installedDevice(item, drivers)), [disabled, removed, hasUsbKey, showsHidden, drivers]);
   const nodes = useMemo(() => {
     const present = devices;
     // Arrêté, un périphérique ne prend plus de ressources.

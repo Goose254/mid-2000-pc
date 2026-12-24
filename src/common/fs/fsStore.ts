@@ -206,7 +206,8 @@ export interface FsState {
   /** Glisse un disque dans son lecteur, à la place de celui qui y était. */
   insertMedium: (id: string) => void;
   /** Vide un lecteur. */
-  ejectDrive: (drive: DriveLetter) => void;
+  /** `rest` : ce qui reste du disque, si on l'a retiré avant la fin des écritures. */
+  ejectDrive: (drive: DriveLetter, rest?: FsFolderNode) => void;
   /** Efface tout et prépare le disque inséré, avec `files` pour seul contenu. */
   formatDrive: (drive: DriveLetter, label?: string, files?: FsNode[]) => void;
   /** Nom de volume d'un lecteur. */
@@ -613,11 +614,12 @@ export const useFsStore = create<FsState>((set, get) => {
         return { ...disk, trash };
       }),
 
-    ejectDrive: (drive) =>
+    ejectDrive: (drive, rest) =>
       applyMutation((disk, trash) => {
         const medium = mediumIn(disk.media, drive);
         if (!medium) throw new FsError('ENOTREADY', `Lecteur vide : ${drive}`);
         medium.isInserted = false;
+        if (rest) medium.root = cloneNode(rest);
         return { ...disk, trash };
       }),
 

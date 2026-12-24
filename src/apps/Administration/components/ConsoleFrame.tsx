@@ -2,6 +2,7 @@ import React, { useContext, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './administration.module.scss';
 
+import { useHistoryButtons } from '@/common/utils/useHistoryButtons';
 import { openHelp } from '@/apps/HelpCenter/openHelp';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { StatusBarItem } from '@/components/atoms/StatusBarItem/StatusBarItem';
@@ -46,6 +47,7 @@ export const ConsoleFrame: React.FC<ConsoleFrameProps> = ({ windowId, tree, acti
   const [isTreeShown, setIsTreeShown] = useState(true);
   const navigation = useContext(ConsoleNavigationContext);
   const { back, forward, up, showsTree, setShowsTree } = navigation ?? { showsTree: isTreeShown, setShowsTree: setIsTreeShown };
+  useHistoryButtons(windowId, (step) => (step < 0 ? back : forward)?.());
   const [hint, setHint] = useState('');
   const [showsAbout, setShowsAbout] = useState(false);
   const button = ({ label, icon, hint: text, disabled, onClick }: ConsoleAction) => (

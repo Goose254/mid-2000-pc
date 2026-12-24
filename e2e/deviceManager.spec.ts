@@ -41,6 +41,56 @@ test('les propriétés d’un matériel ont les pages d’origine', async ({ xp,
   await wizard.getByRole('button', { name: 'Terminer' }).click();
 });
 
+test('un port série change de numéro et de vitesse, et `mode` le voit', async ({ xp, page }) => {
+  await xp.run('devmgmt.msc');
+  const manager = xp.window('Gestionnaire de périphériques');
+  await manager.getByText('Ports (COM et LPT)').dblclick();
+  await manager.getByText('Port de communication (COM1)').dblclick();
+  const sheet = xp.dialog('Propriétés de Port de communication (COM1)');
+  await sheet.getByRole('tab', { name: 'Paramètres du port' }).click();
+  await sheet.getByRole('combobox', { name: 'Bits par seconde :' }).click();
+  await page.getByRole('option', { name: '115200' }).click();
+  await sheet.getByRole('button', { name: 'Avancé...' }).click();
+  const advanced = xp.dialog('Paramètres avancés pour COM1');
+  await advanced.getByRole('combobox').click();
+  await page.getByRole('option', { name: 'COM3', exact: true }).click();
+  await advanced.getByRole('button', { name: 'OK' }).click();
+  await sheet.getByRole('button', { name: 'OK' }).click();
+  await expect(manager.getByText('Port de communication (COM3)')).toBeVisible();
+
+  await xp.run('cmd');
+  const prompt = xp.window('Invite de commandes');
+  await expect(prompt).toBeVisible();
+  await page.keyboard.type('mode com3');
+  await page.keyboard.press('Enter');
+  await expect(prompt.getByRole('log')).toContainText(/Baud :\s+115200/);
+});
+
+test('une clé USB optimisée pour la performance perd ses derniers fichiers si on l’arrache', async ({ xp, page }) => {
+  await xp.run('insertdisk');
+  const discs = xp.window('Insérer un disque');
+  await discs.getByText('Clé USB').dblclick();
+  await xp.run('devmgmt.msc');
+  const manager = xp.window('Gestionnaire de périphériques');
+  await manager.getByText('Lecteurs de disque', { exact: true }).dblclick();
+  await manager.getByText('Generic Flash Disk USB Device').dblclick();
+  const sheet = xp.dialog('Propriétés de Generic Flash Disk USB Device');
+  await sheet.getByRole('tab', { name: 'Stratégies' }).click();
+  await expect(sheet.getByRole('radio', { name: 'Optimiser pour une suppression rapide' })).toBeChecked();
+  await sheet.getByText('Optimiser pour la performance').click();
+  await sheet.getByRole('button', { name: 'OK' }).click();
+
+  await xp.run('cmd');
+  await expect(xp.window('Invite de commandes')).toBeVisible();
+  await page.keyboard.type('echo bonjour> e:\\perdu.txt');
+  await page.keyboard.press('Enter');
+  await xp.run('insertdisk');
+  await discs.getByText('Clé USB').click();
+  await discs.getByRole('button', { name: 'Éjecter' }).click();
+  await expect(page.getByText(/toutes les données pour le fichier E:\\perdu\.txt/)).toBeVisible();
+  await expect(manager.getByText('Generic Flash Disk USB Device')).toHaveCount(0);
+});
+
 test('un matériel désinstallé revient après une recherche', async ({ xp, page }) => {
   await xp.run('devmgmt.msc');
   const manager = xp.window('Gestionnaire de périphériques');

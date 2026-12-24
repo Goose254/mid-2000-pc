@@ -14,6 +14,7 @@ import { useComputerStore } from '@/common/stores/computerStore';
 import { isOnline } from '@/common/stores/networkStore';
 import { useUsersStore } from '@/common/stores/usersStore';
 import { systemDate } from '@/common/utils/systemClock';
+import { mode } from './modeCommand';
 import { net, shutdown } from './networkTools';
 import { hasWildcard, matchPaths, resolvePath, splitArguments, wildcard } from './shellPaths';
 
@@ -306,7 +307,7 @@ export class Shell {
     format: ([drive]) => this.format(drive),
     help: ([name]) => {
       if (name) return name.toLowerCase() in this.commands ? { text: t(`help.${name.toLowerCase()}`) } : error('help', { name });
-      const list = ['attrib', 'cd', 'cls', 'color', 'copy', 'date', 'del', 'dir', 'echo', 'exit', 'find', 'format', 'help', 'label', 'md', 'move', 'prompt', 'rd', 'rem', 'ren', 'set', 'start', 'time', 'title', 'tree', 'type', 'ver', 'vol'];
+      const list = ['attrib', 'cd', 'cls', 'color', 'copy', 'date', 'del', 'dir', 'echo', 'exit', 'find', 'format', 'help', 'label', 'md', 'mode', 'move', 'prompt', 'rd', 'rem', 'ren', 'set', 'start', 'time', 'title', 'tree', 'type', 'ver', 'vol'];
       return { text: `${t('helpIntro')}\n${list.map((entry) => `${entry.toUpperCase().padEnd(9)}${t(`help.${entry}`).split('\n')[0]}`).join('\n')}` };
     },
     hostname: () => ({ text: useComputerStore.getState().name.toLowerCase() }),
@@ -314,6 +315,7 @@ export class Shell {
     label: (args) => this.label(args),
     md: (args) => this.makeDirectory(args),
     mkdir: (args) => this.makeDirectory(args),
+    mode,
     move: (args) => this.move(args),
     net,
     path: () => ({ text: `PATH=${this.variables.PATH}` }),

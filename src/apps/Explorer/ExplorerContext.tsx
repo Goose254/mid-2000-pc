@@ -29,6 +29,7 @@ import { useUndoStore } from '@/common/fs/undoStore';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { FileClipboard, useFileClipboardStore } from '@/common/stores/fileClipboardStore';
 import { startTransfer } from '@/common/stores/fileJobsStore';
+import { useHistoryButtons } from '@/common/utils/useHistoryButtons';
 import { askMedium, openFormat } from '@/apps/Drives/actions';
 import { playDrive } from '@/apps/Drives/autoPlay';
 import { useFolderOptionsStore } from '@/common/stores/folderOptionsStore';
@@ -128,6 +129,7 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({
     initialExplorerState(initialLocation, initialShowTree)
   );
   const { location, sortKey, sortDir, selection } = state;
+  useHistoryButtons(windowId, (steps) => dispatch({ type: 'travel', steps }));
 
   const root = useFsStore((store) => store.root);
   const trash = useFsStore((store) => store.trash);

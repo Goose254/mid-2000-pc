@@ -151,7 +151,9 @@
         "showAll": "Display device components",
         "stopTitle": "Stop a Hardware device",
         "stopConfirm": "Confirm devices to be stopped, Choose OK to continue.",
-        "stopHelp": "Windows will attempt to stop the following devices. After the devices are stopped they may be removed safely."
+        "stopHelp": "Windows will attempt to stop the following devices. After the devices are stopped they may be removed safely.",
+        "lostTitle": "Windows - Delayed Write Failed",
+        "lostText": "Windows was unable to save all the data for the file {{file}}. The data has been lost. This error may be caused by a failure of your computer hardware or network connection. Please try to save this file elsewhere."
     },
     "setup": {
         "welcome": "Welcome to Microsoft Windows XP",

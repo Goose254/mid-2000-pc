@@ -45,10 +45,10 @@ export const TypingDialog: React.FC<DialogProps & { settings: TypingSettings; on
       <PageGroup box={[10, 41, 310, 52]} label="">{null}</PageGroup>
       <PageGroup box={[10, 102, 310, 52]} label="">{null}</PageGroup>
       <At box={[24, 13, 255, 16]}>{mode('click', t('byClick'))}</At>
-      <At box={[24, 41, 180, 16]}>{mode('hover', t('byHover'))}</At>
+      <At box={[24, 41, 180, 16]} isFrameTitle>{mode('hover', t('byHover'))}</At>
       <At box={[24, 65, 117]}>{t('hoverDelay')}</At>
       <At box={[142, 62, 116, 21]}>{delay('hoverDelay', t('hoverDelay'), draft.typing === 'hover')}</At>
-      <At box={[24, 102, 260, 16]}>{mode('scan', t('byScan'))}</At>
+      <At box={[24, 102, 260, 16]} isFrameTitle>{mode('scan', t('byScan'))}</At>
       <At box={[24, 120, 72]}>{t('scanDelay')}</At>
       <At box={[100, 124, 116, 21]}>{delay('scanDelay', t('scanDelay'), draft.typing === 'scan')}</At>
       <At box={[238, 124, 75, 23]}><Button disabled={draft.typing !== 'scan'} onClick={() => setShowsOptions(true)}>{t('advanced')}</Button></At>

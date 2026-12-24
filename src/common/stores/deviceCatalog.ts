@@ -34,6 +34,9 @@ type Vital = Omit<Device, 'driver' | 'files' | 'class' | 'isVital'> & Partial<Pi
 /** Matériel de la carte mère, sans fichier de pilote le plus souvent. */
 const board = ({ files = [], driver = microsoft(), ...device }: Vital): Device => ({ ...device, class: 'system', isVital: true, files, driver });
 
+/** Ce qui se branche et se débranche. */
+export const USB_KEY = 'usb-key';
+
 export const DEVICES: Device[] = [
   { id: 'nic', name: 'NVIDIA nForce Networking Controller', maker: 'NVIDIA', class: 'network', parent: 'pci', hardwareId: 'PCI\\VEN_10DE&DEV_0057&SUBSYS_81411043&REV_A3', service: 'NVENETFD', files: ['NVENETFD.sys'], driver: nvidia('4.8.2.0', '2005-06-14'), location: '0,10,0', resources: [['memory', 'D2002000 - D2002FFF'], ['io', 'B000 - B007'], ['irq', '20']] },
   { id: 'gpu', name: 'NVIDIA GeForce 7800 GTX', maker: 'NVIDIA', class: 'display', parent: 'pci', hardwareId: 'PCI\\VEN_10DE&DEV_0091&SUBSYS_C5141043&REV_A1', service: 'nv', files: ['nv4_mini.sys', '..\\nv4_disp.dll', '..\\nvcpl.dll'], driver: nvidia('7.7.7.2', '2005-06-24'), location: '1,0,0', resources: [['memory', 'D0000000 - D0FFFFFF'], ['memory', 'C0000000 - CFFFFFFF'], ['memory', 'D1000000 - D1FFFFFF'], ['irq', '18'], ['io', '03B0 - 03BB'], ['io', '03C0 - 03DF'], ['memory', '000A0000 - 000BFFFF']] },
@@ -73,6 +76,9 @@ export const DEVICES: Device[] = [
   board({ id: 'swenum', name: 'Plug and Play Software Device Enumerator', parent: 'computer', hardwareId: 'ROOT\\SWENUM', service: 'swenum', files: ['swenum.sys'] }),
   board({ id: 'smbios', name: 'Microsoft System Management BIOS Driver', parent: 'computer', hardwareId: 'ROOT\\mssmbios', service: 'mssmbios', files: ['mssmbios.sys'] }),
   board({ id: 'microcode', name: 'Microcode Update Device', parent: 'computer', hardwareId: 'ROOT\\UPDATE', service: 'Update', files: ['update.sys'] }),
+  // La clé USB, tant qu'elle est branchée ; à la fin, car les sauvegardes de pilotes suivent l'ordre de cette liste.
+  { id: USB_KEY, name: 'USB Mass Storage Device', class: 'usb', parent: 'usb-hub2', hardwareId: 'USB\\Vid_058f&Pid_6387', service: 'USBSTOR', files: ['USBSTOR.SYS'], driver: microsoft('5.1.2600.0') },
+  { id: 'usb-disk', name: 'Generic Flash Disk USB Device', class: 'disks', parent: USB_KEY, hardwareId: 'USBSTOR\\DiskGeneric_Flash_Disk______8.07', service: 'disk', files: ['disk.sys', 'PartMgr.sys'], driver: microsoft('5.1.2535.0') },
 ];
 
 /** Pilotes sans matériel, montrés seulement par « Afficher les périphériques cachés ». */

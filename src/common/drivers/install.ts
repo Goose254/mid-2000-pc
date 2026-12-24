@@ -123,7 +123,7 @@ export const uninstallDriver = (device: Device): boolean => {
 };
 
 /** Lecteurs dont chacun dépend d'un périphérique, et de ceux auxquels il est relié. */
-const DRIVE_DEVICES: [DriveLetter, string][] = [['A:', 'floppy'], ['D:', 'dvd'], ['E:', 'usb-hub2']];
+const DRIVE_DEVICES: [DriveLetter, string][] = [['A:', 'floppy'], ['D:', 'dvd'], ['E:', 'usb-disk']];
 
 const syncHardware = (): void => {
   const offline = DRIVE_DEVICES.filter(([, id]) => !isDeviceWorking(id)).map(([drive]) => drive);

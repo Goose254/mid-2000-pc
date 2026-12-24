@@ -43,7 +43,8 @@
         "format": "Formats a disk for use with Windows XP.\n\nFORMAT volume:",
         "label": "Creates, changes, or deletes the volume label of a disk.\n\nLABEL [drive:] [label]",
         "net": "Manages the network and services, and sends messages to other computers.",
-        "shutdown": "Shuts down or restarts this computer or another on the network."
+        "shutdown": "Shuts down or restarts this computer or another on the network.",
+        "mode": "Configures system devices.\n\nSerial port:       MODE COMm[:] [BAUD=b] [PARITY=p] [DATA=d] [STOP=s]\n                                [xon=on|off]\n\nDevice Status:     MODE [device] [/STATUS]"
     },
     "error": {
         "unknown": "'{{name}}' is not recognized as an internal or external command,\noperable program or batch file.",
@@ -183,5 +184,31 @@
     "ipconfigOff": "\nWindows IP Configuration\n\n\nEthernet adapter Local Area Connection:\n\n        Media State . . . . . . . . . . . : Media disconnected",
     "pingTimeout": "Request timed out.",
     "pingUnreachable": "Destination host unreachable.",
-    "pingTrip": "Approximate round trip times in milli-seconds:\n    Minimum = 0ms, Maximum = 0ms, Average = 0ms"
+    "pingTrip": "Approximate round trip times in milli-seconds:\n    Minimum = 0ms, Maximum = 0ms, Average = 0ms",
+    "mode": {
+        "status": "Status for device {{device}}:",
+        "baud": "Baud:",
+        "parity": "Parity:",
+        "data": "Data Bits:",
+        "stop": "Stop Bits:",
+        "timeout": "Timeout:",
+        "xon": "XON/XOFF:",
+        "cts": "CTS handshaking:",
+        "dsr": "DSR handshaking:",
+        "dsrSense": "DSR sensitivity:",
+        "dtr": "DTR circuit:",
+        "rts": "RTS circuit:",
+        "lines": "Lines:",
+        "columns": "Columns:",
+        "rate": "Keyboard rate:",
+        "delay": "Keyboard delay:",
+        "codePage": "Code page:",
+        "notRerouted": "Printer output is not being rerouted.",
+        "error": {
+            "baud": "Invalid baud rate specified",
+            "parameter": "Invalid parameter - {{value}}",
+            "device": "The device {{device}} is not currently available.",
+            "unsupported": "The specified option is not supported."
+        }
+    }
 }

@@ -404,7 +404,8 @@
             "power-button": "ACPI Power Button",
             "swenum": "Plug and Play Software Device Enumerator",
             "smbios": "Microsoft System Management BIOS Driver",
-            "microcode": "Microcode Update Device"
+            "microcode": "Microcode Update Device",
+            "usb-key": "USB Mass Storage Device"
         },
         "unnamed": {
             "gpu": "Video Controller (VGA Compatible)",
@@ -439,6 +440,56 @@
             "question": "Do you want to continue installing the software for this hardware?",
             "continue": "Continue Anyway",
             "stop": "STOP Installation"
+        },
+        "serial": {
+            "tab": "Port Settings",
+            "baud": "Bits per second:",
+            "data": "Data bits:",
+            "parity": "Parity:",
+            "stop": "Stop bits:",
+            "flow": "Flow control:",
+            "parities": {
+                "even": "Even",
+                "odd": "Odd",
+                "none": "None",
+                "mark": "Mark",
+                "space": "Space"
+            },
+            "flows": {
+                "software": "Xon / Xoff",
+                "hardware": "Hardware",
+                "none": "None"
+            },
+            "advanced": "Advanced...",
+            "restore": "Restore Defaults",
+            "advancedTitle": "Advanced Settings for COM{{number}}",
+            "buffers": "Use FIFO buffers (requires 16550 compatible UART)",
+            "low": "Select lower settings to correct connection problems.",
+            "high": "Select higher settings for faster performance.",
+            "receive": "Receive Buffer:",
+            "transmit": "Transmit Buffer:",
+            "lowest": "Low ({{value}})",
+            "highest": "High ({{value}})",
+            "number": "COM Port Number:",
+            "defaults": "Defaults"
+        },
+        "parallel": {
+            "method": "Filter Resource Method",
+            "try": "Try not to use an interrupt",
+            "never": "Never use an interrupt",
+            "any": "Use any interrupt assigned to the port",
+            "legacy": "Enable legacy Plug and Play detection",
+            "number": "LPT Port Number:"
+        },
+        "policies": {
+            "tab": "Policies",
+            "group": "Write caching and Safe Removal",
+            "fast": "Optimize for quick removal",
+            "fastNote": "This setting disables write caching on the disk and in Windows, so you can disconnect this device without using the Safe Removal icon.",
+            "performance": "Optimize for performance",
+            "performanceNote": "This setting enables write caching in Windows to improve disk performance. To disconnect this device from the computer, click the <a>Safely Remove Hardware</a> icon in the taskbar notification area.",
+            "cache": "Enable write caching on the disk",
+            "cacheNote": "This setting enables write caching to improve disk performance, but a power outage or equipment failure might result in data loss or corruption."
         }
     },
     "events": {
@@ -489,7 +540,8 @@
         "usbKey": "The device \"USB Mass Storage Device\" was installed.",
         "driverInstalled": "Driver {{version}} was installed for the device \"{{device}}\".",
         "driverFailed": "The following boot-start or system-start driver(s) failed to load: {{driver}}",
-        "bsodDriver": "The computer has rebooted from a bugcheck: 0x100000d1 (0x0000000c, 0x00000002, 0x00000000, 0xf6e1b3a7), {{process}}. A dump was saved in: C:\\WINDOWS\\Minidump."
+        "bsodDriver": "The computer has rebooted from a bugcheck: 0x100000d1 (0x0000000c, 0x00000002, 0x00000000, 0xf6e1b3a7), {{process}}. A dump was saved in: C:\\WINDOWS\\Minidump.",
+        "writeLost": "{Delayed Write Failed} Windows was unable to save all the data for the file {{file}}. The data has been lost."
     },
     "disks": {
         "open": "Open",

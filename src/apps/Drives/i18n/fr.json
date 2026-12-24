@@ -151,7 +151,9 @@
         "showAll": "Afficher les composants de périphériques",
         "stopTitle": "Arrêt d'un périphérique matériel",
         "stopConfirm": "Confirmez l'arrêt de périphérique(s). Cliquez sur OK pour continuer.",
-        "stopHelp": "Windows va tenter d'arrêter les périphériques suivants. Une fois les périphériques arrêtés, ils pourront être retirés en toute sécurité."
+        "stopHelp": "Windows va tenter d'arrêter les périphériques suivants. Une fois les périphériques arrêtés, ils pourront être retirés en toute sécurité.",
+        "lostTitle": "Windows - L'écriture décalée a échoué",
+        "lostText": "Windows n'a pas pu sauvegarder toutes les données pour le fichier {{file}}. Les données ont été perdues. Cette erreur peut être due à une panne de votre matériel ou de votre connexion réseau. Essayez de sauvegarder ce fichier à un autre emplacement."
     },
     "setup": {
         "welcome": "Bienvenue dans Microsoft Windows XP",
