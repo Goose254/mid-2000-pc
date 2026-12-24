@@ -142,6 +142,9 @@ built site in a real browser, on desktop and phone.
 
 **What is kept in the browser.** Everything is local, in `localStorage`: the
 file system, the user accounts, the settings, the history and the scores. There is no server and no online account.
+"Local Storage Management" (`stormgmt.msc`, under System Tools) shows, exports,
+imports and deletes each item; declare new keys in
+`src/apps/StorageManager/catalog.ts`.
 
 **Original images and sounds.** Icons, the Luna theme, cards, sounds and
 characters come from a Windows XP CD, read by `tools/xp-assets/` (Python)

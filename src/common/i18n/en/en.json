@@ -285,6 +285,7 @@
         "characterMap": "Character Map",
         "defragmenter": "Disk Defragmenter",
         "diskCleanup": "Disk Cleanup",
+        "storageManager": "Local Storage Management",
         "systemInformation": "System Information",
         "volumeControl": "Volume Control",
         "registryEditor": "Registry Editor",
