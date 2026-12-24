@@ -17,6 +17,7 @@ import type { ProgramProcess } from '../runtime/ProgramProcess';
 import type { Answer, MessageButtons } from '../runtime/protocol';
 import type { ProgramDialog } from '../runtime/view';
 import { Control } from './Control';
+import { useGameKeys } from './useGameKeys';
 
 /** Réponses d'une boîte : bouton principal, refus, annulation. */
 const REPLIES: Record<MessageButtons, { confirm: Answer; deny?: Answer; cancel?: Answer }> = {
@@ -64,7 +65,7 @@ const isField = (target: EventTarget | null): boolean => target instanceof Eleme
 /** Fenêtre d'un programme : ses menus, ses contrôles et sa barre d'état. */
 export const ProgramWindow: React.FC<{ process: ProgramProcess; pid: string }> = ({ process, pid }) => {
   const { windowId } = process;
-  const { size, menus, controls, status, dialogs, focus } = useStore(process.view);
+  const { size, menus, controls, status, dialogs, focus, hasGameKeys } = useStore(process.view);
   const isHung = useProcessesStore((state) => state.processes[pid]?.isHung ?? false);
   const isActive = useWindowsStore((state) => state.windows.some(({ id, isActive: isOn }) => id === windowId && isOn));
   const pageRef = useRef<HTMLDivElement>(null);
@@ -100,15 +101,16 @@ export const ProgramWindow: React.FC<{ process: ProgramProcess; pid: string }> =
     Object.fromEntries(commands.filter(({ shortcut, isEnabled }) => shortcut && isEnabled).map(({ id, shortcut }) => [shortcut.replace(/Suppr|Del$/, 'Delete'), () => command(id)])),
     isFree
   );
+  useGameKeys(process, hasGameKeys && isActive && isFree);
   useEffect(() => {
-    if (!isActive || !isFree) return;
+    if (!isActive || !isFree || hasGameKeys) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.altKey || isField(event.target)) return;
       process.send({ kind: 'key', id: (event.ctrlKey ? 1 : 0) + (event.shiftKey ? 2 : 0), data: event.key });
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isActive, isFree, process]);
+  }, [isActive, isFree, hasGameKeys, process]);
 
   return (
     <div className={styles.program} data-hung={isHung ? '' : undefined}>

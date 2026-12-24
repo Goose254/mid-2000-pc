@@ -30,6 +30,8 @@ export interface ProgramSetup {
   folder: string;
   licence: Bilingual;
   readme: Bilingual;
+  /** Fichiers de données posés à côté du programme (`exe/data.ts`). */
+  data?: { name: string; size: number }[];
 }
 
 export interface ProgramFile {

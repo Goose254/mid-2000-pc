@@ -54,6 +54,8 @@ complet avec ses fenêtres, sa barre des tâches et son menu Démarrer.
   partagiciels écrits en Rust pour ce projet. On télécharge, on installe, on
   désinstalle ; chacun tourne à part, peut ne plus répondre ou planter, et se
   termine depuis le Gestionnaire des tâches.
+- **DOOM** : le premier épisode, à télécharger au même endroit. Clavier, souris,
+  musique, parties enregistrées sur le disque virtuel et plein écran.
 - **Courrier et messagerie** : Outlook Express, Carnet d'adresses et Windows
   Messenger, avec des correspondants qui vivent dans le PC.
 - **Jeux** : Démineur, Solitaire, FreeCell, Spider Solitaire, Dame de Pique,
@@ -96,7 +98,7 @@ src/
 │   └── i18n/          catalogues fr / en
 ├── components/        composants du shell : atoms, molecules, organisms, templates
 └── i18n.ts            initialisation d'i18next
-programs/              programmes en Rust, compilés en WebAssembly
+programs/              programmes en Rust, et DOOM en C, compilés en WebAssembly
 ```
 
 **Du démarrage au bureau.** `src/App.tsx` tient une machine à états
@@ -158,7 +160,8 @@ ouvrent un document s'appuient dessus.
 sur le disque virtuel, chacun dans son Web Worker, et affiche leurs contrôles
 avec les composants du simulateur. Les `.wasm` sont versionnés : Rust ne sert
 qu'à les refaire (`npm run programs`). Pour en écrire un, voir
-[programs/README.md](programs/README.md).
+[programs/README.md](programs/README.md). DOOM est à part, avec son origine et sa
+licence : [programs/doom/README.md](programs/doom/README.md).
 
 **Tests.** Vitest couvre la logique sans interface : système de fichiers,
 fenêtres, registre, commandes, formats de documents, règles des jeux.
@@ -251,3 +254,8 @@ Bliss, thème Luna, sons système, personnages, écrans de démarrage) sont des 
 Microsoft Corporation, utilisés ici uniquement à titre d'hommage/parodie. Le
 code source du projet est publié sous [licence MIT](LICENSE) ; les assets
 évoquant Windows XP en sont exclus.
+
+DOOM est une œuvre et une marque de ses propriétaires, sans lien avec ce projet.
+Son moteur (`programs/doom` et `src/apps/Programs/wasm/doom.wasm`) est sous
+[licence GNU GPL 2](programs/doom/COPYING), et ses niveaux, ceux de la version
+shareware, sous [la licence d'id Software](programs/doom/wad/copyright.txt).

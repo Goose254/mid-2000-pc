@@ -11,6 +11,7 @@ plante, le reste de Windows continue.
 | `sdk`       | `xp`, la bibliothèque commune : fenêtre, contrôles, dessin, disque |
 | `rondepi`   | Rondépi, qui dessine des ronds dans les blés                       |
 | `souffrepc` | SouffrePC, qui mesure le PC et le maltraite                        |
+| `doom`      | DOOM Shareware, en C et sous GPL : voir [son dossier](doom/README.md) |
 
 ## Compiler
 
@@ -95,6 +96,10 @@ Tout est décrit dans `sdk/src/lib.rs`. À savoir :
 - **Les réglages** (`setting`, `set_setting`) vont dans un `.ini` à côté du
   programme.
 - Un programme dispose de 256 Mo au plus, et sa fenêtre garde sa taille.
+
+Un programme en C passe par `sdk/xp.h`, qui décrit aussi ce qui sert aux jeux :
+images entières, touches enfoncées et relâchées, souris retenue, son et plein
+écran.
 
 ## De l'autre côté
 

@@ -38,9 +38,16 @@ export type Call =
   | { name: 'readFile'; id: number; path: string }
   | { name: 'writeFile'; id: number; path: string; data: Uint8Array }
   | { name: 'setting'; key: string; value: string }
-  | { name: 'sound'; icon: number };
+  | { name: 'sound'; icon: number }
+  // Jeux.
+  | { name: 'gameKeys'; isOn: boolean }
+  | { name: 'captureMouse'; id: number; isOn: boolean }
+  | { name: 'frame'; id: number; width: number; height: number; data: Uint8ClampedArray }
+  | { name: 'fullScreen'; id: number; isOn: boolean }
+  /** Son 16 bits, gauche puis droite. */
+  | { name: 'audio'; rate: number; data: Int16Array };
 
-/** Numéros des événements, ceux de `dispatch` (`programs/sdk`). */
+/** Numéros des événements, ceux de `dispatch` (`programs/sdk`) et de `xp.h`. */
 export const EVENTS = {
   command: 1,
   click: 2,
@@ -54,6 +61,9 @@ export const EVENTS = {
   read: 10,
   written: 11,
   close: 12,
+  press: 13,
+  release: 14,
+  motion: 15,
 } as const;
 
 /** Ce qui arrive à un programme : jusqu'à quatre nombres, et des octets. */

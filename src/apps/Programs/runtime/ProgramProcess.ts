@@ -13,10 +13,12 @@ import { useProcessesStore } from '@/common/stores/processesStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { getWindowIdForInstance } from '@/common/utils/windowId';
 import { bytesOf, writeBytes } from '../exe/binary';
+import { isProgramData, loadProgramData } from '../exe/data';
 import type { ProgramFile } from '../exe/format';
 import { formatIni, parseIni } from '../exe/ini';
 import { faultAddress, FAULT_CODES } from './faults';
 import { paint } from './drawing';
+import { ProgramAudio } from './ProgramAudio';
 import { useProgramNoticesStore } from './noticesStore';
 import { Answer, ANSWERS, Call, Fault, FromWorker, ProgramEvent, ToWorker } from './protocol';
 import { applyCall, EMPTY_VIEW, ProgramView, withText, withValue } from './view';
@@ -49,6 +51,7 @@ export class ProgramProcess {
   readonly windowId: string;
   private readonly worker: Worker;
   private readonly surfaces = new Map<number, HTMLCanvasElement>();
+  private readonly audio = new ProgramAudio();
   private readonly watch: ReturnType<typeof setInterval>;
   private readonly unlock: () => void;
   private settings: Record<string, string> = {};
@@ -60,6 +63,8 @@ export class ProgramProcess {
   private closing: (() => void) | null = null;
   private isOver = false;
   isHung = false;
+  /** Le jeu a déjà eu la souris : il la reprend de lui-même après son menu. */
+  hadMouse = false;
 
   constructor(private readonly options: ProcessOptions) {
     const { pid, path, document } = options;
@@ -147,6 +152,7 @@ export class ProgramProcess {
     this.isOver = true;
     clearInterval(this.watch);
     this.worker.terminate();
+    this.audio.close();
     this.unlock();
     this.options.onReady();
     useProcessesStore.getState().remove(this.options.pid);
@@ -191,6 +197,7 @@ export class ProgramProcess {
     for (const call of calls) {
       view = applyCall(view, call);
       if (call.name === 'draw') this.draw(view, call);
+      else if (call.name === 'frame') this.showFrame(view, call);
       else actions.push(call);
     }
     this.view.setState(view, true);
@@ -206,8 +213,20 @@ export class ProgramProcess {
     if (context) paint(context, call.draw);
   }
 
+  /** Image entière : la surface l'étire à sa taille. */
+  private showFrame(view: ProgramView, { id, width, height, data }: Extract<Call, { name: 'frame' }>): void {
+    if (width <= 0 || height <= 0 || !view.controls.some((control) => control.id === id)) return;
+    const canvas = this.surface(id, width, height);
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
+    canvas.getContext('2d')?.putImageData(new ImageData(new Uint8ClampedArray(data), width, height), 0, 0);
+  }
+
   private act(call: Call): void {
     switch (call.name) {
+      case 'audio':
+        this.audio.play(call.rate, call.data);
+        return;
       case 'quit':
         this.quit();
         return;
@@ -240,7 +259,12 @@ export class ProgramProcess {
       const node = fs.node(path);
       // Fait lever l'erreur qui convient à un chemin absent ou à un dossier.
       if (node?.type !== 'file') fs.readFile(path);
-      else this.deliver({ kind: 'read', id, data: bytesOf(node) });
+      else if (isProgramData(node.content)) {
+        loadProgramData(node.content).then(
+          (data) => this.deliver({ kind: 'read', id, data }),
+          () => this.deliver({ kind: 'read', id, b: fileErrorCode(null) })
+        );
+      } else this.deliver({ kind: 'read', id, data: bytesOf(node) });
     } catch (error) {
       this.deliver({ kind: 'read', id, b: fileErrorCode(error) });
     }
@@ -327,6 +351,7 @@ export class ProgramProcess {
     this.worker.terminate();
     this.isOver = true;
     this.isHung = false;
+    this.audio.close();
     this.options.onReady();
     useProcessesStore.getState().update(pid, { cpu: 0, isHung: false });
     logEvent('application', 'error', 'Application Error', 1000, 'programCrash', {

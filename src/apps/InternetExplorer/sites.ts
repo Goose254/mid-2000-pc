@@ -35,6 +35,7 @@ const PAGES: Record<string, string> = {
   'www.essayez-moi.pc/': 'shareware',
   'www.essayez-moi.pc/rondepi': 'shareware-rondepi',
   'www.essayez-moi.pc/souffrepc': 'shareware-souffrepc',
+  'www.essayez-moi.pc/doom': 'shareware-doom',
 };
 
 export interface DownloadFile {

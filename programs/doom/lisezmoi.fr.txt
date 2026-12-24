@@ -1,0 +1,20 @@
+DOOM Shareware 1.9
+
+Le premier épisode, « Knee-Deep in the Dead », en neuf niveaux.
+
+- Avancer, reculer : flèches haut et bas, ou Z et S.
+- Tourner : flèches gauche et droite, ou la souris.
+- Pas de côté : Q et D, ou Alt avec les flèches.
+- Tirer : Ctrl ou clic gauche.
+- Ouvrir une porte, pousser un bouton : Espace ou clic droit.
+- Courir : Maj. Plan : Tab. Armes : 1 à 7, ou la molette.
+- Menu du jeu : Échap. Enregistrer : F2. Charger : F3.
+- Plein écran : Alt+Entrée.
+
+Un clic dans l'image donne la souris au jeu. Échap la rend.
+
+Les parties (doomsav0.dsg à doomsav5.dsg) et les réglages (doom.ini) se
+rangent à côté du programme. Les parties restent si vous désinstallez le
+jeu : supprimez-les vous-même si vous n'en voulez plus.
+
+Un seul joueur : le jeu en réseau n'est pas compris.

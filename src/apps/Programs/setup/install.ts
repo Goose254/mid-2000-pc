@@ -5,6 +5,7 @@ import { childPath, extensionOf, FsError, getParentPath, isInUse, normalizePath,
 import { forgetProgram, InstalledProgram, registerProgram, useInstalledProgramsStore } from '@/common/stores/installedProgramsStore';
 import { systemNow } from '@/common/utils/systemClock';
 import { bytesOf, programContent } from '../exe/binary';
+import { programData } from '../exe/data';
 import { ProgramFile, uninstallerOf, withoutSetup } from '../exe/format';
 import { START_MENU_PROGRAMS } from './folders';
 
@@ -60,6 +61,7 @@ export const prepareInstallation = (path: string, file: ProgramFile, { folder, h
 
   const files: { path: string; content: string; dataUrl?: string }[] = [
     { path: exe, ...program },
+    ...(setup.data ?? []).map(({ name, size }) => ({ path: childPath(target, name), content: programData(name, size) })),
     { path: childPath(target, t('setup.files.licence')), content: windowsLines(setup.licence[language()]) },
     { path: readme, content: windowsLines(setup.readme[language()]) },
     { path: uninstaller, ...remover },

@@ -46,9 +46,15 @@ export interface ProgramView {
   dialogs: ProgramDialog[];
   /** Contrôle à qui le programme vient de donner le clavier. */
   focus: { id: number } | null;
+  /** Un jeu : il reçoit les touches enfoncées et relâchées, raccourcis compris. */
+  hasGameKeys: boolean;
+  /** Surface qui veut retenir la souris. */
+  captures: number | null;
+  /** Surface étendue à tout l'écran. */
+  fullScreen: number | null;
 }
 
-export const EMPTY_VIEW: ProgramView = { title: '', size: null, menus: [], controls: [], status: null, dialogs: [], focus: null };
+export const EMPTY_VIEW: ProgramView = { title: '', size: null, menus: [], controls: [], status: null, dialogs: [], focus: null, hasGameKeys: false, captures: null, fullScreen: null };
 
 const parseMenus = (text: string): ProgramMenu[] => {
   const menus: ProgramMenu[] = [];
@@ -141,6 +147,12 @@ export const applyCall = (view: ProgramView, call: Call): ProgramView => {
       };
     case 'chooseFile':
       return { ...view, dialogs: [...view.dialogs, { type: 'file', id: call.id, isSave: call.isSave, name: call.fileName, filters: parseFilters(call.filter) }] };
+    case 'gameKeys':
+      return { ...view, hasGameKeys: call.isOn };
+    case 'captureMouse':
+      return { ...view, captures: call.isOn ? call.id : null };
+    case 'fullScreen':
+      return { ...view, fullScreen: call.isOn ? call.id : null };
     default:
       return view;
   }

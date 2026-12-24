@@ -1,6 +1,6 @@
 /**
  * Le côté « programme » : charge le module, lui offre les fonctions de Windows
- * (`programs/sdk/src/lib.rs`) et lui passe les événements. Vit dans le Worker,
+ * (`programs/sdk/src/lib.rs` et `xp.h`) et lui passe les événements. Vit dans le Worker,
  * mais n'en dépend pas : les tests l'emploient directement.
  */
 import { Call, CONTROL_KINDS, ControlKind, Draw, EVENTS, Fault, FaultKind, FromWorker, ProgramEvent } from './protocol';
@@ -115,6 +115,8 @@ export class ProgramHost {
   }
 
   private crash(error: unknown): void {
+    // Un programme en C s'arrête là où il a demandé à finir.
+    if (this.isOver) return;
     this.flush();
     this.stop();
     this.post({ type: 'crash', fault: faultOf(error) });
@@ -219,6 +221,14 @@ export class ProgramHost {
       is_french: () => (this.isFrench ? 1 : 0),
       clock: () => performance.now(),
       random: () => Math.random(),
+      game_keys: (on) => this.send({ name: 'gameKeys', isOn: on !== 0 }),
+      capture_mouse: (id, on) => this.send({ name: 'captureMouse', id, isOn: on !== 0 }),
+      frame: (id, width, height, at) => {
+        this.calls.push({ name: 'frame', id, width, height, data: new Uint8ClampedArray(memory().slice(at >>> 0, (at >>> 0) + width * height * 4)) });
+        this.flush();
+      },
+      full_screen: (id, on) => this.send({ name: 'fullScreen', id, isOn: on !== 0 }),
+      audio: (rate, frames, at) => this.send({ name: 'audio', rate, data: new Int16Array(memory().slice(at >>> 0, (at >>> 0) + frames * 4)) }),
     };
   }
 }

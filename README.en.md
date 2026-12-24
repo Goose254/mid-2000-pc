@@ -38,6 +38,8 @@ its windows, taskbar and Start menu.
   in Rust for this project. You download, install and uninstall it; each program
   runs on its own, can stop responding or crash, and can be ended from Task
   Manager.
+- **DOOM**: the first episode, to download from the same place. Keyboard, mouse,
+  music, games saved on the virtual disk, and full screen.
 - **Mail and messaging**: Outlook Express, Address Book and Windows Messenger,
   with correspondents who live inside the PC.
 - **Games**: Minesweeper, Solitaire, FreeCell, Spider Solitaire, Hearts,
@@ -78,7 +80,7 @@ src/
 │   └── i18n/          fr / en catalogues
 ├── components/        shell components: atoms, molecules, organisms, templates
 └── i18n.ts            i18next initialisation
-programs/              programs in Rust, compiled to WebAssembly
+programs/              programs in Rust, and DOOM in C, compiled to WebAssembly
 ```
 
 **From power-on to the desktop.** `src/App.tsx` holds a state machine
@@ -134,7 +136,8 @@ opens a document are built on it.
 virtual disk, each in its own Web Worker, and shows their controls with the
 simulator's components. The `.wasm` files are versioned: Rust is only needed to
 rebuild them (`npm run programs`). To write one, see
-[programs/README.md](programs/README.md) (in French).
+[programs/README.md](programs/README.md) (in French). DOOM stands apart, with its
+origin and licence: [programs/doom/README.md](programs/doom/README.md) (in French).
 
 **Tests.** Vitest covers the logic that has no interface: file system, windows,
 registry, commands, document formats, game rules. Playwright (`e2e/`) checks the
@@ -211,3 +214,8 @@ the Luna theme, system sounds, characters, boot screens) are trademarks and work
 Corporation, used here solely as a tribute/parody. The project's source code
 is released under the [MIT licence](LICENSE); the assets evoking Windows XP
 are excluded from it.
+
+DOOM is a work and a trademark of its owners, who have no link with this project.
+Its engine (`programs/doom` and `src/apps/Programs/wasm/doom.wasm`) is under the
+[GNU GPL 2](programs/doom/COPYING), and its levels, those of the shareware
+version, under [id Software's licence](programs/doom/wad/copyright.txt).

@@ -52,8 +52,10 @@ export const createFolderNode = (name: string, now: number): FsFolderNode => ({
   children: [],
 });
 
-/** Octets d'une data URL en base64 : trois pour quatre caractères. */
+/** Octets d'une data URL en base64 : trois pour quatre caractères, sauf taille annoncée (`;size=12345`). */
 const dataLength = (dataUrl: string): number => {
+  const announced = /^data:[^,]*;size=(\d+)/.exec(dataUrl)?.[1];
+  if (announced) return Number(announced);
   const data = dataUrl.slice(dataUrl.indexOf(',') + 1).replace(/=+$/, '');
   return Math.floor((data.length * 3) / 4);
 };
