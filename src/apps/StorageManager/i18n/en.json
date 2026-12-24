@@ -135,6 +135,7 @@
         "screen": "Screen resolution and colors",
         "custom-colors": "Custom colors",
         "taskbar": "Taskbar and Start menu",
+        "start-menu": "Start menu programs",
         "desktop": "Desktop icon display",
         "desktop-icon-positions": "Desktop icon positions",
         "folder-options": "Folder options",

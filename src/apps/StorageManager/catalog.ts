@@ -40,7 +40,7 @@ const usual = (group: Group, names: Record<string, Rest>): Record<string, Entry>
 
 export const CATALOG: Record<string, Entry> = {
   ...usual('windows', {
-    display: {}, effects: {}, screen: {}, 'custom-colors': { counts: 'colors' }, taskbar: {}, desktop: {}, 'folder-options': {}, 'recycle-bin': {},
+    display: {}, effects: {}, screen: {}, 'custom-colors': { counts: 'colors' }, taskbar: {}, 'start-menu': {}, desktop: {}, 'folder-options': {}, 'recycle-bin': {},
     sound: {}, input: {}, power: {}, 'time-zone': {}, 'time-server': {}, location: {}, speech: {}, computer: {}, system: {}, remote: {},
     network: {}, 'network-drives': { counts: 'drives' }, security: {}, services: { counts: 'states' }, startup: { counts: 'disabled' },
     printers: { counts: 'printers' }, page: {}, search: {}, hardware: {}, autoplay: {}, recording: {}, cleanup: {}, defrag: {},

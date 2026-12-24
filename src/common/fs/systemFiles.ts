@@ -73,7 +73,7 @@ export const SYSTEM32: Record<string, number> = {
 };
 
 /** Programmes de `system32` dont Windows se passe très bien. */
-const PROGRAMS = { 'mstask.exe': 281600, 'tourstart.exe': 1217024 };
+const PROGRAMS = { 'mstask.exe': 281600, 'stormgmt.msc': 33464, 'tourstart.exe': 1217024 };
 
 /** Le Registre : une ruche par fichier. */
 const REGISTRY_FILES = { default: 262144, SAM: 262144, SECURITY: 262144, software: 9437184, system: 2621440 };
