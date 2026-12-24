@@ -1,5 +1,6 @@
 // L'entrée surlignée est celle qui a le focus (voir `menuNavigation.ts`) ;
-// `:focus-within` garde aussi surligné le parent d'un sous-menu ouvert.
+// `:focus-within` garde aussi surligné le parent d'un sous-menu ouvert, et
+// `data-open` ce qui l'était quand un menu contextuel prend le focus.
 
 .contextual {
   position: relative;
@@ -23,6 +24,11 @@
 
   .label {
     align-self: center;
+  }
+
+  // Commande par défaut, celle du double-clic
+  > .primary {
+    font-weight: bold;
   }
 
   // Pour les items ayant un sous-menu
@@ -77,7 +83,7 @@
     transition-property: opacity, visibility;
   }
 
-  &:focus-within {
+  &:is(:focus-within, [data-open]) {
     color: var(--selection-text, #fff);
     background-color: var(--selection, #316ac5);
 
@@ -150,7 +156,7 @@
       background: var(--start-more-arrow) center no-repeat;
     }
 
-    &:focus-within > .rightElement::before {
+    &:is(:focus-within, [data-open]) > .rightElement::before {
       background-image: var(--start-more-arrow-hot);
     }
   }
@@ -216,7 +222,7 @@
     grid-area: right;
   }
 
-  &:focus-within {
+  &:is(:focus-within, [data-open]) {
     background-color: var(--selection, #316ac5);
 
     & > .label, & > .info {
@@ -238,7 +244,7 @@
     }
 
     &,
-    &:focus-within {
+    &:is(:focus-within, [data-open]) {
       background: none;
 
       & > .label,
@@ -286,11 +292,11 @@
     }
   }
 
-  &.hasSubmenu:focus-within > .rightElement::before {
+  &.hasSubmenu:is(:focus-within, [data-open]) > .rightElement::before {
     color: white;
   }
 
-  &:focus-within {
+  &:is(:focus-within, [data-open]) {
     background-color: var(--selection, #316ac5);
 
     > .label {
@@ -346,7 +352,7 @@
     }
 
     &,
-    &:focus-within {
+    &:is(:focus-within, [data-open]) {
       background: none;
 
       & > .label,

@@ -417,7 +417,41 @@
         "accessibility": "Accessibilité",
         "communications": "Communications",
         "entertainment": "Divertissement",
-        "disconnect": "Déconnecter"
+        "disconnect": "Déconnecter",
+        "title": "Menu Démarrer",
+        "restoreClient": "Si vous voulez restaurer les icônes Internet ou Courrier électronique dans le menu Démarrer, cliquez à l'aide du bouton droit de la souris sur le menu Démarrer, sélectionnez Propriétés, cliquez sur l'onglet Menu Démarrer puis activez la case appropriée.",
+        "context": {
+            "runAs": "Exécuter en tant que...",
+            "pin": "Ajouter au menu Démarrer",
+            "unpin": "Supprimer du menu Démarrer",
+            "unlist": "Supprimer de cette liste",
+            "sortByName": "Trier par nom",
+            "showOnDesktop": "Afficher sur le Bureau",
+            "manage": "Gérer",
+            "internet": "Parcourir Internet",
+            "mail": "Lire le courrier électronique",
+            "internetProperties": "Propriétés Internet",
+            "addPrinter": "Ajouter une imprimante",
+            "properties": "Propriétés"
+        },
+        "rename": {
+            "title": "Renommer",
+            "newName": "Nouveau nom :"
+        },
+        "runAs": {
+            "title": "Exécuter en tant que",
+            "question": "Quel compte d'utilisateur voulez-vous utiliser pour exécuter ce programme ?",
+            "current": "L'utilisateur actuel ({{name}})",
+            "other": "L'utilisateur suivant :",
+            "userName": "Nom d'utilisateur :",
+            "password": "Mot de passe :",
+            "refused": "Échec d'ouverture de session : nom d'utilisateur inconnu ou mot de passe incorrect."
+        },
+        "options": {
+            "show": "Afficher dans le menu Démarrer",
+            "internet": "Internet",
+            "mail": "Courrier électronique"
+        }
     },
     "shutdown": {
         "title": "Arrêter l'ordinateur",

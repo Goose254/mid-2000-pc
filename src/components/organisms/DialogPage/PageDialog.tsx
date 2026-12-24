@@ -7,7 +7,8 @@ import { At, DialogPage } from './DialogPage';
 import styles from './DialogPage.module.scss';
 
 interface PageDialogProps {
-  windowId: string;
+  /** Aucune pour une boîte du bureau. */
+  windowId?: string;
   title: string;
   size: [width: number, height: number];
   /** Coin de « OK » et celui de « Annuler ». */

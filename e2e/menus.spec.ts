@@ -63,6 +63,56 @@ test('le menu Démarrer suit les marges du thème', async ({ xp, page }) => {
   expect(more.y - (separator.y + 5)).toBe(5);
 });
 
+test('le clic droit agit sur le menu Démarrer, et ça dure', async ({ xp, page }) => {
+  const column = page.locator('[class*=startMenuPrograms] > [role=menuitem] > [class*=_label_]');
+  const rightClick = (label: string) => xp.menuItem(label).first().click({ button: 'right' });
+
+  // Le menu contextuel laisse le menu Démarrer ouvert ; Échap ne ferme que lui.
+  await xp.startButton.click();
+  await rightClick('Calculatrice');
+  await expect(xp.menuItem('Exécuter en tant que...')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(xp.menuItem('Exécuter en tant que...')).toHaveCount(0);
+  await expect(xp.menuItem('Tous les programmes')).toBeVisible();
+
+  // Une commande ferme les deux.
+  await rightClick('Calculatrice');
+  await xp.menuItem('Ajouter au menu Démarrer').click();
+  await expect(xp.menuItem('Tous les programmes')).toHaveCount(0);
+  await xp.startButton.click();
+  await expect(column.nth(2)).toHaveText('Calculatrice');
+  await rightClick('Bloc-notes');
+  await xp.menuItem('Supprimer de cette liste').click();
+
+  // Le sous-menu reste déroulé sous le menu contextuel.
+  const games = page.locator('[role=menuitem]:has(> [class*=_label_]:text-is("Jeux")) > [role=menu] > [role=menuitem]');
+  const openGames = async () => {
+    await xp.startButton.click();
+    await xp.menuItem('Tous les programmes').hover();
+    await xp.menuItem('Jeux').hover();
+    await expect(games.first()).toBeVisible();
+  };
+  await openGames();
+  await games.last().click({ button: 'right' });
+  await expect(games.first()).toBeVisible();
+  await xp.menuItem('Trier par nom').click();
+  await openGames();
+  await games.filter({ hasText: 'Spider' }).click({ button: 'right' });
+  await xp.menuItem('Supprimer').click();
+  await page.getByRole('button', { name: 'Oui', exact: true }).click();
+
+  // L'enregistrement du disque est différé.
+  await page.waitForTimeout(1000);
+  await xp.boot();
+  await openGames();
+  const names = await games.locator('> [class*=_label_]').allTextContents();
+  expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'fr')));
+  expect(names).toContain('Démineur');
+  expect(names.join()).not.toContain('Spider');
+  await expect(column.nth(2)).toHaveText('Calculatrice');
+  await expect(column.filter({ hasText: 'Bloc-notes' })).toHaveCount(0);
+});
+
 test("Échap referme « Arrêter l'ordinateur »", async ({ xp, page }) => {
   await xp.startButton.click();
   await page.getByRole('button', { name: "Arrêter l'ordinateur" }).click();
