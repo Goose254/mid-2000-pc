@@ -120,11 +120,11 @@ input[type='time']::-webkit-calendar-picker-indicator {
 }
 
 :where(progress)::-webkit-progress-value {
-  background: var(--progress-art) 0 0 / 10px 100% repeat-x;
+  background: var(--progress-art) 0 0 / var(--progress-width, 10px) 100% repeat-x;
 }
 
 :where(progress)::-moz-progress-bar {
-  background: var(--progress-art) 0 0 / 10px 100% repeat-x;
+  background: var(--progress-art) 0 0 / var(--progress-width, 10px) 100% repeat-x;
 }
 
 :root {

@@ -52,10 +52,17 @@ class Theme:
     def image(self, name, key=MAGENTA):
         return keyed(self.kit.bitmap('luna.mst', f'{self.prefix}_{name}_BMP'), key)
 
+    def margins(self, section, luna):
+        """Marges de découpe d'une classe : celles de Luna ; les autres styles les lisent dans leur .ini."""
+        return luna
+
     def states(self, name, count, key=MAGENTA):
         image = self.image(name, key)
         height = image.height // count
         return [image.crop((0, i * height, image.width, (i + 1) * height)) for i in range(count)]
+
+    def pane(self, number):
+        return keyed(self.kit.bitmap(self.shell, number), MAGENTA)
 
     def css(self, image):
         return f'url("data:image/png;base64,{base64.b64encode(self.kit.png(image)).decode()}")'
@@ -70,12 +77,12 @@ class Theme:
         thumb_v, thumb_h = self.states('SCROLLTHUMBVERTICAL', 4), self.states('SCROLLTHUMBHORIZONTAL', 4)
         grip_v, grip_h = self.states('SCROLLTHUMBGRIPPERVERTICAL', 4), self.states('SCROLLTHUMBGRIPPERHORIZONTAL', 4)
         for i, state in enumerate(CONTROL_STATES):
-            out[f'combo-button{state}'] = self.css(stretch(combo[i], 17, 19, (3, 3, 3, 3)))
+            out[f'combo-button{state}'] = self.css(stretch(combo[i], 17, 19, self.margins('combobox.dropdownbutton', (3, 3, 3, 3))))
             for j, side in enumerate(('up', 'down', 'left', 'right')):
                 out[f'scroll-{side}{state}'] = self.css(centered(arrows[j * 4 + i], arrow_glyphs[j * 4 + i]))
             spin = Image.new('RGBA', (15, 19))
-            spin.paste(centered(stretch(spin_up[i], 15, 9, (4, 4, 4, 4)), spin_up_glyph[i]), (0, 0))
-            spin.paste(centered(stretch(spin_down[i], 15, 10, (4, 4, 4, 4)), spin_down_glyph[i]), (0, 9))
+            spin.paste(centered(stretch(spin_up[i], 15, 9, self.margins('spin.up', (4, 4, 4, 4))), spin_up_glyph[i]), (0, 0))
+            spin.paste(centered(stretch(spin_down[i], 15, 10, self.margins('spin.down', (4, 4, 4, 4))), spin_down_glyph[i]), (0, 9))
             out[f'spin-buttons{state}'] = self.css(spin)
             if state != '-off':
                 out[f'scroll-thumb-v{state}'], out[f'scroll-thumb-h{state}'] = self.css(thumb_v[i]), self.css(thumb_h[i])
@@ -110,12 +117,33 @@ class Theme:
         # Volet de l'Explorateur : replier puis déplier, normal et survolé.
         for start, kind in ((100, ''), (104, '-primary')):
             for i, state in enumerate(('collapse', 'collapse-hot', 'expand', 'expand-hot')):
-                out[f'pane{kind}-{state}'] = self.css(keyed(self.kit.bitmap(self.shell, start + i), MAGENTA))
+                out[f'pane{kind}-{state}'] = self.css(self.pane(start + i))
         return out
 
     def chrome(self):
         """Images des fenêtres, de la barre des tâches et du menu Démarrer, par nom de fichier."""
         out = {}
+        self.window(out)
+        for button, state in zip(self.states('STARTBUTTON', 3), ('default', 'hover', 'active')):
+            # Le liseré clair des deux dernières rangées passe sous le bas de l'écran.
+            button = stretch(button, 99, 32, self.margins('start::button', (6, 52, 13, 14)))
+            for side, box in (('left', (0, 8)), ('center', (8, 47)), ('right', (47, 99))):
+                out[f'start-button-{state}-background-{side}'] = button.crop((box[0], 0, box[1], 30))
+        # La case de 28 pixels en couvre 30 ; seules 25 rangées ne sont pas vides.
+        tasks = self.states('TASKBANDBUTTON', 6)
+        for i, state in ((0, 'inactive-default'), (1, 'inactive-hover'), (4, 'active-default'), (5, 'active-hover')):
+            task = stretch(tasks[i], 60, 30, self.margins('taskband::toolbar.button', (17, 5, 15, 8)))
+            for side, box in (('left', (0, 17)), ('center', (30, 31)), ('right', (53, 60))):
+                out[f'taskbar-buttons/taskbar-button-{state}-{side}'] = task.crop((box[0], 3, box[1], 28))
+        out['taskbar-gradient'] = stretch(self.image('TASKBARBACKGROUND'), 50, 30, self.margins('taskbar.backgroundbottom', (0, 0, 15, 11))).crop((20, 0, 21, 30))
+        tray = stretch(self.image('TASKBARTRAY', RED), 110, 30, self.margins('traynotifyhoriz::traynotify.background', (34, 10, 12, 12)))
+        out['taskbar-tools-background-left'] = tray.crop((9, 0, 34, 30))
+        out['taskbar-tools-background-center'] = tray.crop((50, 0, 51, 30))
+        out['start-menu-background'] = self.start_menu()
+        return out
+
+    def window(self, out):
+        """Barre de titre et ses boutons."""
         caption, maximized = self.states('FRAMECAPTION', 2), self.states('FRAMEMAXIMIZED', 2)
         for i, activity in enumerate(('active', 'inactive')):
             for suffix, source, height in (('', caption, 30), ('-fixed', caption, 29), ('-maximized', maximized, 26)):
@@ -128,34 +156,27 @@ class Theme:
             buttons, glyphs = self.states('CLOSEBUTTON' if kind == 'close' else 'CAPTIONBUTTON', 8), self.states(f'{kind.upper()}GLYPH', 8)
             for i, name in CAPTION_STATES:
                 out[f'window-buttons/{name.format(kind)}'] = centered(buttons[i], glyphs[i])
-        for button, state in zip(self.states('STARTBUTTON', 3), ('default', 'hover', 'active')):
-            # Le liseré clair des deux dernières rangées passe sous le bas de l'écran.
-            button = stretch(button, 99, 32, (6, 52, 13, 14))
-            for side, box in (('left', (0, 8)), ('center', (8, 47)), ('right', (47, 99))):
-                out[f'start-button-{state}-background-{side}'] = button.crop((box[0], 0, box[1], 30))
-        # La case de 28 pixels en couvre 30 ; seules 25 rangées ne sont pas vides.
-        tasks = self.states('TASKBANDBUTTON', 6)
-        for i, state in ((0, 'inactive-default'), (1, 'inactive-hover'), (4, 'active-default'), (5, 'active-hover')):
-            task = stretch(tasks[i], 60, 30, (17, 5, 15, 8))
-            for side, box in (('left', (0, 17)), ('center', (30, 31)), ('right', (53, 60))):
-                out[f'taskbar-buttons/taskbar-button-{state}-{side}'] = task.crop((box[0], 3, box[1], 28))
-        out['taskbar-gradient'] = stretch(self.image('TASKBARBACKGROUND'), 50, 30, (0, 0, 15, 11)).crop((20, 0, 21, 30))
-        tray = stretch(self.image('TASKBARTRAY', RED), 110, 30, (34, 10, 12, 12))
-        out['taskbar-tools-background-left'] = tray.crop((9, 0, 34, 30))
-        out['taskbar-tools-background-center'] = tray.crop((50, 0, 51, 30))
-        out['start-menu-background'] = self.start_menu()
-        return out
 
     def start_menu(self):
         """Fond du menu : bandeau (64), deux colonnes (373), actions (41)."""
         menu = Image.new('RGBA', (380, 478))
-        menu.paste(stretch(self.image('STARTUSERPANEL'), 380, 64, (59, 60, 62, 0)), (0, 0))
+        menu.paste(stretch(self.image('STARTUSERPANEL'), 380, 64, self.margins('startpanel.userpane', (59, 60, 62, 0))), (0, 0))
         menu.alpha_composite(stretch(self.image('USERTILEBACKGROUND'), 62, 62, (6, 10, 6, 10)), (1, 1))
-        menu.paste(stretch(self.image('STARTPANELMFUBACKGROUND'), 190, 373, (2, 153, 3, 0)), (0, 64))
-        menu.paste(stretch(self.image('STARTPANELMOREPROGBACKGROUND'), 190, 30, (3, 0, 0, 1)), (0, 407))
-        menu.paste(stretch(self.image('STARTPANELPLACESBACKGROUND'), 190, 373, (172, 7, 3, 1)), (190, 64))
-        menu.paste(stretch(self.image('STARTPANELLOGOFFBACKGROUND'), 380, 41, (49, 47, 0, 38)), (0, 437))
+        menu.paste(stretch(self.image('STARTPANELMFUBACKGROUND'), 190, 373, self.margins('startpanel.proglist', (2, 153, 3, 0))), (0, 64))
+        menu.paste(stretch(self.image('STARTPANELMOREPROGBACKGROUND'), 190, 30, self.margins('startpanel.moreprograms', (3, 0, 0, 1))), (0, 407))
+        menu.paste(stretch(self.image('STARTPANELPLACESBACKGROUND'), 190, 373, self.margins('startpanel.placeslist', (172, 7, 3, 1))), (190, 64))
+        menu.paste(stretch(self.image('STARTPANELLOGOFFBACKGROUND'), 380, 41, self.margins('startpanel.logoff', (49, 47, 0, 38))), (0, 437))
         return menu
+
+
+def title_faces(chrome):
+    return {f'title-face{suffix}{off}': rows(chrome[f'window-borders/window-top-border-{activity}-center{suffix}'], 0)
+            for suffix in ('', '-fixed') for activity, off in (('active', ''), ('inactive', '-inactive'))}
+
+
+def write_sheet(path, selector, values, by='build.py'):
+    lines = '\n'.join(f'  --{name}: {value};' for name, value in values.items())
+    path.write_text(f'/* Écrit par tools/xp-assets/{by} : ne pas retoucher à la main. */\n{selector} {{\n{lines}\n}}\n', encoding='utf-8', newline='\n')
 
 
 def build_theme(kit):
@@ -171,11 +192,8 @@ def build_theme(kit):
             else:
                 values[f"chrome-{name.split('/')[-1]}"] = theme.css(image)
         if scheme == 'blue':
-            path, selector = styles / 'controls-art.css', ":where(:root),\n[data-color-scheme='blue']"
+            path, selector = styles / 'controls-art.css', ':where(:root, [data-color-scheme])'
         else:
             path, selector = styles / 'schemes' / f'{scheme}-art.css', f"[data-color-scheme='{scheme}']"
-            for suffix in ('', '-fixed'):
-                for activity, off in (('active', ''), ('inactive', '-inactive')):
-                    values[f'title-face{suffix}{off}'] = rows(chrome[f'window-borders/window-top-border-{activity}-center{suffix}'], 0)
-        lines = '\n'.join(f'  --{name}: {value};' for name, value in values.items())
-        path.write_text(f'/* Écrit par tools/xp-assets/build.py : ne pas retoucher à la main. */\n{selector} {{\n{lines}\n}}\n', encoding='utf-8', newline='\n')
+            values |= title_faces(chrome)
+        write_sheet(path, selector, values)

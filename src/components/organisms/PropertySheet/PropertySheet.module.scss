@@ -79,7 +79,7 @@
   legend {
     margin-left: -4px;
     padding: 0 3px;
-    color: #0046d5;
+    color: var(--group-text, #0046d5);
   }
 
   p {

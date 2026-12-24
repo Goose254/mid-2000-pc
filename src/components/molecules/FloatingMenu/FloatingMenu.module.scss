@@ -38,8 +38,10 @@ $menu-box-shadow: 2px 2px 1px rgba(0, 0, 0, 0.4);
 .startMenu {
   // Entrée survolée et cadre du thème : StartMenu::Toolbar.
   --selection: var(--start-group-hot);
-  --selection-text: #fff;
+  --selection-text: var(--start-group-hot-text, #fff);
   --menu-icon-gap: 4px;
+  --menu-face: transparent;
+  --menu-text: var(--start-group-text, #000);
 
   display: $menu-display;
   grid-template-columns: $grid-template-start-menu;
@@ -50,7 +52,7 @@ $menu-box-shadow: 2px 2px 1px rgba(0, 0, 0, 0.4);
   font-size: $menu-font-size;
   border: 1px solid;
   border-left-width: 6px;
-  border-image: var(--start-group) 3 5 4 6 fill / 3px 5px 4px 6px;
+  border-image: var(--start-group) var(--start-group-slice, 3 5 4 6) fill / var(--start-group-width, 3px 5px 4px 6px);
   box-shadow: $menu-box-shadow;
   z-index: 1;
   outline: none;

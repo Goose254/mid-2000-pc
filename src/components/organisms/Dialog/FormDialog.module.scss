@@ -13,7 +13,7 @@
   }
 
   legend {
-    color: #0046d5;
+    color: var(--group-text, #0046d5);
   }
 
   p {

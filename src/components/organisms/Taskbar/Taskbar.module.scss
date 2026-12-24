@@ -5,10 +5,10 @@ $taskbar-height: var(--taskbar-height);
 
 // Variables pour le bouton Start
 $start-button-height: $taskbar-height;
-$start-button-padding: 0 26px 0 5px;
+$start-button-padding: var(--start-button-padding, 0 26px 0 5px);
 $start-button-color: white;
 $start-button-font-family: var(--font-heading);
-$start-button-font-size: 16px;
+$start-button-font-size: var(--start-button-text, 16px);
 $start-button-font-style: italic;
 $start-button-letter-spacing: 0.5px;
 $start-button-line-height: 29px;
@@ -32,6 +32,7 @@ $start-button-bg-size: contain, contain, calc(100% - 8px) 100%;
 
 .startButton {
   flex-shrink: 0;
+  width: var(--start-button-width, auto);
   height: $start-button-height;
   padding: $start-button-padding;
   color: $start-button-color;
@@ -47,7 +48,7 @@ $start-button-bg-size: contain, contain, calc(100% - 8px) 100%;
   background-size: $start-button-bg-size;
 
   img {
-    display: inline-block;
+    display: var(--start-button-logo, inline-block);
     filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.6));
     margin-bottom: 2px;
   }

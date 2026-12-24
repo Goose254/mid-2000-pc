@@ -10,7 +10,7 @@
 
   legend {
     padding: 0 2px;
-    color: #0046d5;
+    color: var(--group-text, #0046d5);
   }
 
   fieldset {
