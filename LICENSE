@@ -30,3 +30,6 @@ Corporation. They are included solely as a tribute/parody of the Windows XP
 era and are NOT covered by the MIT license above. All related trademarks and
 copyrights remain the property of Microsoft Corporation. This project is not
 affiliated with, sponsored by, or endorsed by Microsoft Corporation.
+
+The visual styles in src/styles/schemes are not covered by the MIT license
+either: see src/styles/schemes/README.md.

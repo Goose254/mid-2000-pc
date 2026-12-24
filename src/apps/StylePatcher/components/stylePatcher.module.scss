@@ -1,0 +1,28 @@
+.patcher {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 5px 12px;
+    margin: 0;
+    padding: 10px;
+    border: 1px solid var(--field-edge, #7f9db9);
+    background: #fff;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: auto;
+}

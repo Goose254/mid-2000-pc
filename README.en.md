@@ -161,6 +161,10 @@ python tools/xp-assets/build.py E:/I386
 python tools/xp-assets/build.py E:/I386 --only icons,theme
 ```
 
+The other visual styles (Royale, Royale Noir, Zune, Embedded, Luna Inspirat) come
+from `.msstyles` files, read by `tools/xp-assets/styles.py`; their origin and rights
+are in [src/styles/schemes/README.md](src/styles/schemes/README.md) (in French).
+
 The output goes to `src/assets` and to the `*-art.css` sheets in `src/styles`;
 it is versioned, so the tool is only needed to rebuild it. Neither the ISO
 image nor Microsoft's fonts are in the repository.
@@ -217,6 +221,10 @@ the Luna theme, system sounds, characters, boot screens) are trademarks and work
 Corporation, used here solely as a tribute/parody. The project's source code
 is released under the [MIT licence](LICENSE); the assets evoking Windows XP
 are excluded from it.
+
+The Royale, Royale Noir, Zune and Embedded styles are also works of Microsoft; Luna
+Inspirat is a work of krosavcheg. None is under the MIT licence:
+[origin and rights](src/styles/schemes/README.md) (in French).
 
 DOOM is a work and a trademark of its owners, who have no link with this project.
 Its engine (`programs/doom` and `src/apps/Programs/wasm/doom.wasm`) is under the

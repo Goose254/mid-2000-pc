@@ -1,5 +1,6 @@
 /** Ouverture d'un fichier, d'un dossier ou d'une adresse Web avec ce qui sait le lire. */
 import { packageOfSetup } from '@/common/drivers/packages';
+import { PATCHER_CONTENT } from '@/common/visualStyles/catalog';
 import { DriveLetter, extensionOf, fileKind, getBaseName, normalizePath, useFsStore } from '@/common/fs';
 import { findHost, sharesFiles } from '@/common/network/hosts';
 import { useAppsStore } from '@/common/stores/appsStore';
@@ -77,7 +78,7 @@ export const openPath = (path: string): OpenResult => {
         launchApp('drvsetup.exe', { setup } satisfies DriverSetupLaunchArgs);
         return 'opened';
       }
-      const app = findAppByExecutable(name);
+      const app = findAppByExecutable(setup === PATCHER_CONTENT ? 'uxpatch.exe' : name);
       if (!app || !isInstalled(app.id)) return 'noProgram';
       launchApp(app.id);
       return 'opened';

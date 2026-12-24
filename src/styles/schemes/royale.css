@@ -177,9 +177,9 @@
   --tray-shadow: none;
   --face-sheet: linear-gradient(180deg, #ffffff, #f8f7f9);
   --face-status: linear-gradient(180deg, #dcdfe4 0px 1px, #eaedf2 1px 2px, #f0f3f8 2px 3px, #f0f3f8 3px 4px, #f0f3f8 4px 5px, #f0f3f8 5px 6px, #f0f3f8 6px 7px, #f0f3f8 7px 8px, #f0f3f8 8px 9px, #f0f3f8 9px 10px, #f0f3f8 10px 11px, #f0f3f8 11px 12px, #f0f3f8 12px 13px, #f0f3f8 13px 14px, #f0f3f8 14px 15px, #f0f3f8 15px);
-  --button-edge: #e7e5dc;
-  --button-face: linear-gradient(180deg, #2b4f82, #d5deec, #f9fdff, #f3f8ff, #fdfefe, #fbfdfd, #f8fcfc, #f4fafa, #f1f8f9, #edf4f7, #e9f1f5, #e3ebf3, #d0dceb, #c7d5e7, #c1cfe2, #bbcade, #b1c2d8, #abbdd3, #a6b8cf, #90a8cd, #2d5082);
-  --button-face-down: linear-gradient(180deg, #2b4f82, #d5deec, #7792ba, #a6b8cf, #abbdd3, #b1c2d8, #bbcade, #c1cfe2, #c7d5e7, #d0dceb, #e3ebf3, #e9f1f5, #edf4f7, #f1f8f9, #f4fafa, #f8fcfc, #fbfdfd, #fdfefe, #f3f8ff, #f9fdff, #2d5082);
+  --button-edge: #2b4f82;
+  --button-face: linear-gradient(180deg, #d5deec, #f9fdff, #f3f8ff, #fdfefe, #fbfdfd, #f8fcfc, #f4fafa, #f1f8f9, #edf4f7, #e9f1f5, #e3ebf3, #d0dceb, #c7d5e7, #c1cfe2, #bbcade, #b1c2d8, #abbdd3, #a6b8cf, #90a8cd);
+  --button-face-down: linear-gradient(180deg, #d5deec, #7792ba, #a6b8cf, #abbdd3, #b1c2d8, #bbcade, #c1cfe2, #c7d5e7, #d0dceb, #e3ebf3, #e9f1f5, #edf4f7, #f1f8f9, #f4fafa, #f8fcfc, #fbfdfd, #fdfefe, #f3f8ff, #f9fdff);
   --tab-edge: #91a5bd;
   --tab-face: linear-gradient(180deg, #ffffff, #ffffff, #ffffff, #ffffff, #ffffff, #f7faff, #eff6ff, #eaf3ff, #e1eeff, #e1eeff, #d8e9ff, #d0e4fc, #cde1f9, #c7dbf3, #bed2ea, #b9cde5, #b0c4dc);
   --tab-hot-edge: #e68b2c;

@@ -7,7 +7,7 @@ import { MarqueeDialog } from './MarqueeDialog';
 import { MonitorDialog } from './MonitorDialog';
 import { SettingsTab } from './SettingsTab';
 import { DesktopPreview, Monitor, SchemePreview, ThemePreview } from './Preview';
-import { listThemes, writeTheme } from '../themes';
+import { listThemes, LUNA_SCHEMES, parseTheme, usableTheme, writeTheme } from '../themes';
 import styles from './display.module.scss';
 
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
@@ -25,6 +25,7 @@ import {
   withScheme,
 } from '@/common/stores/displayStore';
 import { useSystemStore } from '@/common/stores/systemStore';
+import { InstalledStyle, listStyles, styleAt, styleToOpen } from '@/common/visualStyles/visualStyles';
 import { imageSource, isTile, WALLPAPERS } from '@/common/wallpapers';
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import { Button } from '@/components/atoms/Button/Button';
@@ -40,21 +41,41 @@ import EnergyImage from '@/assets/pictures/energy.png';
 import NoWallpaperIcon from '@/assets/icons/wallpaper-none.png';
 import ImageIcon from '@/assets/icons/image-file.svg';
 
+type Tab = 'themes' | 'desktop' | 'screensaver' | 'appearance' | 'settings';
+
 export interface DisplayLaunchArgs {
-  tab: 'themes' | 'desktop' | 'screensaver' | 'appearance' | 'settings';
+  tab?: Tab;
+  /** Fichier `.Theme` ou `.msstyles` à essayer. */
+  path?: string;
 }
 
-const TABS: DisplayLaunchArgs['tab'][] = ['themes', 'desktop', 'screensaver', 'appearance', 'settings'];
+const TABS: Tab[] = ['themes', 'desktop', 'screensaver', 'appearance', 'settings'];
 const POSITIONS: WallpaperPosition[] = ['center', 'tile', 'stretch'];
 /** Ce qu'un thème retient de l'affichage. */
-const THEME_KEYS = ['wallpaper', 'position', 'color', 'scheme'] as const;
-const SCHEMES: ColorScheme[] = ['blue', 'olive', 'silver'];
+const THEME_KEYS = ['wallpaper', 'position', 'color', 'scheme', 'styleFile'] as const;
+const LUNA = 'luna';
+
+const withStyle = (settings: DisplaySettings, found: InstalledStyle | null): DisplaySettings => ({
+  ...settings,
+  ...withScheme(settings, found?.style.schemes[0].id ?? 'blue'),
+  styleFile: found?.path ?? null,
+});
+
+/** Réglages que montre un fichier ouvert dans l'Explorateur ; un style refusé ne change rien. */
+const openFile = (settings: DisplaySettings, path: string): DisplaySettings => {
+  if (/\.msstyles$/i.test(path)) {
+    const found = styleToOpen(path);
+    return found ? withStyle(settings, found) : settings;
+  }
+  const theme = parseTheme(useFsStore.getState().readFile(path));
+  return theme ? { ...settings, ...Object.fromEntries(THEME_KEYS.map((key) => [key, usableTheme(theme)[key]])) } : settings;
+};
 
 export const DisplayMainWindow = ({ windowId, args }: SingleWindowProps<DisplayLaunchArgs>) => {
   const { t } = useTranslation('DisplayProperties');
   const { t: tCommon } = useTranslation();
   const { settings, change } = useDisplayStore();
-  const [draft, setDraft] = useState(settings);
+  const [draft, setDraft] = useState(() => (args?.path ? openFile(settings, args.path) : settings));
   const [dialog, setDialog] = useState<
     'saveTheme' | 'browse' | 'customize' | 'marquee' | 'noOptions' | 'effects' | 'advanced' | 'monitor' | null
   >(null);
@@ -63,6 +84,15 @@ export const DisplayMainWindow = ({ windowId, args }: SingleWindowProps<DisplayL
   const screen = { ...storedScreen, ...screenDraft };
   const root = useFsStore((state) => state.root);
   const themes = useMemo(() => (root ? listThemes() : []), [root]);
+  /** Le style essayé peut venir d'un dossier que Windows ne parcourt pas. */
+  const visualStyles = useMemo(() => {
+    const listed = root ? listStyles() : [];
+    const isListed = listed.some(({ path }) => path.toLowerCase() === draft.styleFile?.toLowerCase());
+    const current = draft.styleFile && !isListed ? styleAt(draft.styleFile) : null;
+    return current ? [...listed, current] : listed;
+  }, [root, draft.styleFile]);
+  const visualStyle = visualStyles.find(({ path }) => path.toLowerCase() === draft.styleFile?.toLowerCase());
+  const schemes = visualStyle?.style.schemes ?? LUNA_SCHEMES.map((id) => ({ id, name: t(`scheme.${id}`) }));
   const edit = (changes: Partial<DisplaySettings>) => setDraft((current) => ({ ...current, ...changes }));
   const hasChanges = (Object.keys(draft) as (keyof DisplaySettings)[]).some((key) => draft[key] !== settings[key]);
   const hasScreenChanges = !isSameSize(screen.size, storedScreen.size) || !isSameSize(screen.basicSize, storedScreen.basicSize) || screen.bits !== storedScreen.bits;
@@ -77,7 +107,7 @@ export const DisplayMainWindow = ({ windowId, args }: SingleWindowProps<DisplayL
   );
   const run = (app: string) => () => void useAppsStore.getState().launchApp(app);
 
-  const contents: Record<DisplayLaunchArgs['tab'], React.ReactNode> = {
+  const contents: Record<Tab, React.ReactNode> = {
     themes: (
       <div className={styles.themes}>
         <p>{t('themes.description')}</p>
@@ -238,16 +268,24 @@ export const DisplayMainWindow = ({ windowId, args }: SingleWindowProps<DisplayL
           <div>
             <label className={styles.field}>
               {t('appearance.style')}
-              <Select defaultValue="xp">
-                <option value="xp">{t('appearance.xpStyle')}</option>
+              <Select
+                value={visualStyle?.path ?? LUNA}
+                onChange={({ target }) => setDraft((current) => withStyle(current, visualStyles.find(({ path }) => path === target.value) ?? null))}
+              >
+                <option value={LUNA}>{t('appearance.xpStyle')}</option>
+                {visualStyles.map(({ path, style }) => (
+                  <option key={path} value={path}>
+                    {style.name}
+                  </option>
+                ))}
               </Select>
             </label>
             <label className={styles.field}>
               {t('appearance.scheme')}
               <Select value={draft.scheme} onChange={(event) => edit(withScheme(draft, event.target.value as ColorScheme))}>
-                {SCHEMES.map((scheme) => (
-                  <option key={scheme} value={scheme}>
-                    {t(`scheme.${scheme}`)}
+                {schemes.map(({ id, name }) => (
+                  <option key={id} value={id}>
+                    {name}
                   </option>
                 ))}
               </Select>
@@ -282,7 +320,7 @@ export const DisplayMainWindow = ({ windowId, args }: SingleWindowProps<DisplayL
       <SheetWindow
         windowId={windowId}
         tabs={TABS.map((tab) => ({ label: t(`tab.${tab}`), content: contents[tab] }))}
-        initialTab={args ? TABS.indexOf(args.tab) : 0}
+        initialTab={TABS.indexOf(args?.tab ?? (/\.msstyles$/i.test(args?.path ?? '') ? 'appearance' : 'themes'))}
         hasChanges={hasChanges || hasScreenChanges}
         onApply={() => {
           change(draft);

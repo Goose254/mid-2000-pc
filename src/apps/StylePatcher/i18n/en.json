@@ -1,0 +1,30 @@
+{
+    "intro": "This program removes the signature check from uxtheme.dll. Windows then accepts visual styles that Microsoft has not signed.",
+    "file": "File:",
+    "version": "Version:",
+    "state": "State:",
+    "original": "original",
+    "patched": "patched",
+    "pending": "patched, at next startup",
+    "pendingOriginal": "original, at next startup",
+    "backup": "The original is kept next to it, as uxtheme.dll.backup.",
+    "patch": "Patch",
+    "restore": "Restore",
+    "exit": "Exit",
+    "restart": {
+        "title": "UXTheme Multi-Patcher",
+        "question": "Windows must restart to reload uxtheme.dll.\n\nDo you want to restart your computer now?"
+    },
+    "wfp": {
+        "title": "Windows File Protection",
+        "replaced": "Files that are required for Windows to run properly have been replaced by unrecognized versions. To maintain system stability, Windows must restore the original versions of these files.",
+        "insert": "Insert your {{disc}} now.",
+        "disc": "Windows XP Professional CD-ROM",
+        "retry": "Retry",
+        "info": "More Information",
+        "cancel": "Cancel",
+        "wrong": "The CD you provided is the wrong CD.\nPlease insert the {{disc}} into your CD-ROM drive.",
+        "reasons": "One of the following may have caused this problem:\n•  You inserted an incorrect CD (for example, a CD for a Windows product that is different from the version installed).\n•  The CD-ROM drive in your computer is not functioning.",
+        "keep": "You chose not to restore the original versions of the files. This may affect Windows stability.\nAre you sure you want to keep these unrecognized file versions?"
+    }
+}

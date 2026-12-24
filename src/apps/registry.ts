@@ -412,6 +412,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     executables: ['desk.cpl'],
     nameKey: 'apps.display',
     icons: sameIcon(DisplayIcon),
+    opens: ['theme', 'msstyles'],
     multiInstance: false,
     defaultWindowSize: { width: 404, height: 455 },
     load: () => import('./DisplayProperties/main').then((module) => module.DisplayApp),
@@ -750,6 +751,15 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     multiInstance: true,
     defaultWindowSize: { width: 503, height: 392 },
     load: () => import('./DriverSetup/main').then((module) => module.DriverSetupApp),
+  }),
+  defineApp({
+    id: 'uxpatch.exe',
+    executables: ['uxpatch.exe'],
+    nameKey: 'apps.stylePatcher',
+    icons: sameIcon(DriverSetupIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 380, height: 268 },
+    load: () => import('./StylePatcher/main').then((module) => module.StylePatcherApp),
   }),
   defineApp({
     id: 'eventvwr.msc',

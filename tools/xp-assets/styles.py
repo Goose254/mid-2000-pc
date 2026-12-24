@@ -3,8 +3,8 @@
 
     python -I tools/xp-assets/styles.py <dossier> [royale zune …]
 
-Le dossier contient les archives ouvertes (voir `themes/README.md` pour leurs
-adresses) ; elles restent hors du dépôt. Rien n'en est exécuté : seuls les bitmaps,
+Le dossier contient les archives ouvertes (voir `src/styles/schemes/README.md` pour
+leurs adresses) ; elles restent hors du dépôt. Rien n'en est exécuté : seuls les bitmaps,
 les marges et les couleurs des ressources sont lus.
 """
 import re
@@ -161,9 +161,10 @@ class Style(Theme):
         status = column('STATUSBACKGROUND', 0, 1)
         out['face-status'] = bands(status, 180)[:-1] + f', {hexa(status[-1])} {len(status)}px)'
         button, down = column('BUTTON', 0, 5), column('BUTTON', 2, 5)
-        # Le liseré est la rangée la plus sombre en haut et en bas ; dehors, il n'y a que l'ombre.
-        first = min(range(3), key=lambda y: sum(button[y]))
-        last = min(range(len(button) - 3, len(button)), key=lambda y: sum(button[y]))
+        # Le liseré est la rangée la plus sombre en haut et en bas ; dehors, il n'y a que l'ombre ou du vide (magenta).
+        darkness = lambda y: (button[y] == MAGENTA, sum(button[y]))
+        first = min(range(3), key=darkness)
+        last = min(range(len(button) - 3, len(button)), key=darkness)
         out['button-edge'] = hexa(button[first])
         out['button-face'], out['button-face-down'] = shades(button[first + 1:last]), shades(down[first + 1:last])
         tab, tab_hot = column('TABITEM', 0, 5), column('TABITEM', 1, 5)
@@ -269,6 +270,7 @@ class Inspirat(Style):
             'caption-button-width': '19px', 'progress-width': '49px',
             'start-button-width': '43px', 'start-button-padding': '0', 'start-button-text': '0', 'start-button-logo': 'none',
             'start-group-slice': '3 3 4 24', 'start-group-width': '3px 3px 4px 24px',
+            'start-more-arrow-width': f"{self.image('STARTPANELMOREPROGARROW').width}px",
         }
         return values
 

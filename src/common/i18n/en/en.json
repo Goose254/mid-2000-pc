@@ -327,6 +327,7 @@
         "unmapDrive": "Disconnect Network Drives",
         "winChat": "Chat",
         "updateDriver": "Hardware Update Wizard",
+        "stylePatcher": "UXTheme Multi-Patcher",
         "driverSetup": "Setup"
     },
     "places": {

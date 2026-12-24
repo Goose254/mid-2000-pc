@@ -4,6 +4,7 @@
  * de bon : l'ordinateur peut ne plus démarrer (`common/boot`), et c'est le CD de
  * Windows qui les remet.
  */
+import { styleContent, VISUAL_STYLES } from '../visualStyles/catalog';
 import { DEVICES } from '../stores/deviceCatalog';
 import { createFileNode, createFolderNode, findChild } from './tree';
 import type { MachineId } from '../network/machine';
@@ -155,6 +156,13 @@ const deviceFiles = (isAbove: boolean): Record<string, number> =>
       .map((file) => [file.replace('..\\', ''), 4096 * (6 + ([...file].reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % 60))])
   );
 
+/** Luna, et les styles que Microsoft a signés, prêts à servir. */
+const SIGNED_STYLES = VISUAL_STYLES.filter(({ isSigned }) => isSigned);
+const THEME_FOLDERS: Record<string, FolderSpec> = {
+  Luna: { files: { 'luna.msstyles': 4190352 } },
+  ...Object.fromEntries(SIGNED_STYLES.map(({ file, size }) => [file.replace('.msstyles', ''), { files: { [file]: size } }])),
+};
+
 const SYSTEM_TREE: FolderSpec = {
   folders: {
     'Documents and Settings': {
@@ -175,7 +183,8 @@ const SYSTEM_TREE: FolderSpec = {
         Fonts: { files: { 'arial.ttf': 367112, 'comic.ttf': 126364, 'tahoma.ttf': 383140, 'times.ttf': 409280 } },
         Media: { files: MEDIA_FILES },
         repair: { files: REGISTRY_FILES },
-        system32: { folders: { config: { files: REGISTRY_FILES }, drivers: { folders: { etc: { files: DRIVER_FILES } }, files: deviceFiles(false) } }, files: { ...deviceFiles(true), ...SYSTEM32 } },
+        Resources: { folders: { Themes: { folders: THEME_FOLDERS } } },
+        system32: { folders: { config: { files: REGISTRY_FILES }, drivers: { folders: { etc: { files: DRIVER_FILES } }, files: deviceFiles(false) } }, files: { ...deviceFiles(true), ...SYSTEM32, 'uxtheme.dll': 219648 } },
       },
       files: { 'explorer.exe': 1036288, 'regedit.exe': 153600 },
     },
@@ -184,6 +193,7 @@ const SYSTEM_TREE: FolderSpec = {
 
 const CONTENTS: Record<string, string> = {
   hosts: HOSTS,
+  ...Object.fromEntries(SIGNED_STYLES.map((style) => [style.file, styleContent(style)])),
   ...Object.fromEntries(Object.entries(SYSTEM_SOUNDS).map(([name, [sound]]) => [name, `builtin:${sound}`])),
 };
 

@@ -43,6 +43,7 @@ import OpenFolder from '@/assets/icons/folder-open.png';
 import ImageFile from '@/assets/icons/image-file.svg';
 import ProgramFile from '@/assets/icons/program.svg';
 import SystemFile from '@/assets/icons/system-file.svg';
+import ThemeFile from '@/assets/icons/display.svg';
 import HtmlFile from '@/assets/icons/html-file.svg';
 import AudioFile from '@/assets/icons/audio-file.svg';
 import RichText from '@/assets/icons/wordpad.svg';
@@ -387,6 +388,8 @@ const KNOWN_TYPES: Record<string, string> = {
   html: 'html',
   url: 'internetShortcut',
   zip: 'compressed',
+  theme: 'theme',
+  msstyles: 'visualStyle',
   lnk: 'shortcut',
 };
 
@@ -442,6 +445,8 @@ const EXTENSION_ICONS: Record<string, IconSet> = {
   ttf: uniform(FontsFolder),
   mswmm: uniform(MovieProject),
   wmv: uniform(MovieFile),
+  theme: uniform(ThemeFile),
+  msstyles: uniform(ThemeFile),
 };
 
 /** Jeu d'icônes d'un fichier, d'après son nom ou son chemin ; un programme porte la sienne. */

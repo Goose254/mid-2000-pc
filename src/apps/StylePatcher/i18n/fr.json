@@ -1,0 +1,30 @@
+{
+    "intro": "Ce programme retire de uxtheme.dll le contrôle des signatures. Windows accepte alors les styles visuels que Microsoft n'a pas signés.",
+    "file": "Fichier :",
+    "version": "Version :",
+    "state": "État :",
+    "original": "d'origine",
+    "patched": "modifié",
+    "pending": "modifié, au prochain démarrage",
+    "pendingOriginal": "d'origine, au prochain démarrage",
+    "backup": "L'original est gardé à côté, sous le nom uxtheme.dll.backup.",
+    "patch": "Patch",
+    "restore": "Restaurer",
+    "exit": "Quitter",
+    "restart": {
+        "title": "UXTheme Multi-Patcher",
+        "question": "Windows doit redémarrer pour relire uxtheme.dll.\n\nVoulez-vous redémarrer l'ordinateur maintenant ?"
+    },
+    "wfp": {
+        "title": "Protection de fichiers Windows",
+        "replaced": "Des fichiers nécessaires au fonctionnement de Windows ont été remplacés par des fichiers d'une version non reconnue. Pour maintenir la stabilité du système, Windows doit restaurer la version originale de ces fichiers.",
+        "insert": "Insérez votre {{disc}} maintenant.",
+        "disc": "CD-ROM Windows XP Professionnel",
+        "retry": "Recommencer",
+        "info": "Informations",
+        "cancel": "Annuler",
+        "wrong": "Le CD que vous avez fourni n'est pas le bon.\nVeuillez insérer {{disc}} dans votre lecteur de CD-ROM.",
+        "reasons": "Ce problème peut avoir les raisons suivantes :\n•  Le CD que vous avez inséré n'est pas correct. (Par exemple, un CD de produit Windows différent de la version installée)\n•  Le lecteur de CD-ROM de votre ordinateur ne fonctionne pas.",
+        "keep": "Vous avez choisi de ne pas restaurer la version originale des fichiers. Ceci peut affecter la stabilité de Windows.\nVoulez-vous vraiment garder ces versions de fichiers non reconnues ?"
+    }
+}

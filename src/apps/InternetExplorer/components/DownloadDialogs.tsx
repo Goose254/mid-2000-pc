@@ -51,7 +51,10 @@ export const DownloadDialogs: React.FC<DownloadDialogsProps> = ({ windowId, file
         .then(({ content, dataUrl }) => {
           if (isCancelled) return;
           const fs = useFsStore.getState();
-          fs.writeFile(target, content, dataUrl);
+          if (file.files) {
+            if (fs.exists(target)) fs.deletePermanently(target);
+            fs.addFolder(target, file.files());
+          } else fs.writeFile(target, content, dataUrl);
           // Windows demandera confirmation avant d'exécuter ce qui vient d'Internet.
           if (dataUrl) fs.setAttributes(target, { fromInternet: true });
           if (opensWhenDone) openPath(target);

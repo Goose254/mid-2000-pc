@@ -145,13 +145,13 @@
     > .rightElement::before {
       content: '';
       display: block;
-      width: 16px;
+      width: var(--start-more-arrow-width, 16px);
       height: 24px;
-      background: var(--start-more-arrow);
+      background: var(--start-more-arrow) center no-repeat;
     }
 
     &:focus-within > .rightElement::before {
-      background: var(--start-more-arrow-hot);
+      background-image: var(--start-more-arrow-hot);
     }
   }
 

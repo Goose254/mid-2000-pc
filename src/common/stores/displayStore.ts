@@ -6,7 +6,9 @@ import { currentWallpaper } from '../wallpapers';
 const STORAGE_KEY = 'mid-2000-pc-display-v1';
 
 export type WallpaperPosition = 'center' | 'tile' | 'stretch';
-export type ColorScheme = 'blue' | 'olive' | 'silver';
+/** Modèles de couleurs : les trois de Luna, puis ceux des autres styles visuels (`common/visualStyles`). */
+export const COLOR_SCHEMES = ['blue', 'olive', 'silver', 'royale', 'noir', 'zune', 'embedded', 'inspirat-aqua', 'inspirat-graphite', 'inspirat-typha'] as const;
+export type ColorScheme = (typeof COLOR_SCHEMES)[number];
 export type ScreensaverId = 'pipes' | 'stars' | 'curves' | 'marquee' | 'logo' | 'blank';
 
 /** Icônes de Windows que « Éléments du Bureau » montre ou retire. */
@@ -19,6 +21,8 @@ export interface DisplaySettings {
   /** Couleur du Bureau, visible sans papier peint ou autour de lui. */
   color: string;
   scheme: ColorScheme;
+  /** Fichier `.msstyles` d'où vient le modèle, ou `null` pour Luna. */
+  styleFile: string | null;
   screensaver: ScreensaverId | null;
   /** Attente avant l'écran de veille, en minutes. */
   screensaverDelay: number;
@@ -30,7 +34,18 @@ export interface DisplaySettings {
 }
 
 /** Couleur du Bureau que chaque modèle de couleurs apporte avec lui. */
-export const SCHEME_COLORS: Record<ColorScheme, string> = { blue: '#004e98', olive: '#8ba169', silver: '#585768' };
+export const SCHEME_COLORS: Record<ColorScheme, string> = {
+  blue: '#004e98',
+  olive: '#8ba169',
+  silver: '#585768',
+  royale: '#000040',
+  noir: '#101a26',
+  zune: '#1a1a1a',
+  embedded: '#000040',
+  'inspirat-aqua': '#267edd',
+  'inspirat-graphite': '#424351',
+  'inspirat-typha': '#9bb54f',
+};
 
 /** Changer de modèle change aussi la couleur du Bureau, sauf si elle a été choisie. */
 export const withScheme = ({ scheme, color }: Pick<DisplaySettings, 'scheme' | 'color'>, next: ColorScheme): Pick<DisplaySettings, 'scheme' | 'color'> => ({
@@ -43,6 +58,7 @@ export const DEFAULT_DISPLAY: DisplaySettings = {
   position: 'stretch',
   color: SCHEME_COLORS.blue,
   scheme: 'blue',
+  styleFile: null,
   screensaver: 'logo',
   screensaverDelay: 10,
   lockOnResume: false,

@@ -152,6 +152,8 @@
         "wave": "Wave Sound",
         "midi": "MIDI Sequence",
         "application": "Application",
+        "theme": "Windows Theme File",
+        "visualStyle": "Windows Visual Style File",
         "library": "Application Extension",
         "controlPanel": "Control Panel extension",
         "html": "HTML Document",

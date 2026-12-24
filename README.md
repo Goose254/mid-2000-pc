@@ -200,6 +200,10 @@ python tools/xp-assets/clipbook.py E:/I386
 python tools/xp-assets/setup.py E:/I386
 ```
 
+Les autres styles visuels (Royale, Royale Noir, Zune, Embedded, Luna Inspirat)
+viennent de fichiers `.msstyles`, lus par `tools/xp-assets/styles.py` ; leur origine
+et leurs droits sont dans [src/styles/schemes/README.md](src/styles/schemes/README.md).
+
 Le résultat est dans `src/assets` et dans les feuilles `*-art.css` de
 `src/styles` ; il est versionné, l'outil ne sert qu'à le refaire. L'image ISO
 et les polices de Microsoft ne sont pas dans le dépôt.
@@ -256,6 +260,10 @@ Bliss, thème Luna, sons système, personnages, écrans de démarrage) sont des 
 Microsoft Corporation, utilisés ici uniquement à titre d'hommage/parodie. Le
 code source du projet est publié sous [licence MIT](LICENSE) ; les assets
 évoquant Windows XP en sont exclus.
+
+Les styles Royale, Royale Noir, Zune et Embedded sont aussi des œuvres de Microsoft ;
+Luna Inspirat est une œuvre de krosavcheg. Aucun n'est sous licence MIT :
+[origine et droits](src/styles/schemes/README.md).
 
 DOOM est une œuvre et une marque de ses propriétaires, sans lien avec ce projet.
 Son moteur (`programs/doom` et `src/apps/Programs/wasm/doom.wasm`) est sous
