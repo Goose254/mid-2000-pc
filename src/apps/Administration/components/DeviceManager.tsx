@@ -1,95 +1,177 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './administration.module.scss';
 
+import { escapeHtml } from '@/apps/InternetExplorer/sites';
 import { Tree } from '@/apps/SystemTools/components/Tree';
+import { useAppsStore } from '@/common/stores/appsStore';
 import { useComputerStore } from '@/common/stores/computerStore';
-import { DeviceClass, DEVICES, setDeviceEnabled, useDevicesStore } from '@/common/stores/devicesStore';
-import { useNetworkStore } from '@/common/stores/networkStore';
+import type { Device } from '@/common/stores/deviceCatalog';
+import { detectDevices, setDeviceEnabled, useDevicesStore, useDisabledDevices } from '@/common/stores/devicesStore';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
-import { Select } from '@/components/atoms/Select/Select';
 import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
-import { FormDialog } from '@/components/organisms/Dialog/FormDialog';
+import { Dialog } from '@/components/organisms/Dialog/Dialog';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
-import AudioIcon from '@/assets/icons/device-audio.png';
-import DiskIcon from '@/assets/icons/device-disk.png';
-import DisplayIcon from '@/assets/icons/device-display.png';
-import KeyboardIcon from '@/assets/icons/device-keyboard.png';
-import MouseIcon from '@/assets/icons/device-mouse.png';
-import NetworkIcon from '@/assets/icons/device-network.png';
-import OpticalIcon from '@/assets/icons/device-optical.png';
-import ProcessorIcon from '@/assets/icons/device-processor.png';
-import UsbIcon from '@/assets/icons/device-usb.png';
-import DisableIcon from '@/assets/icons/device-disabled.png';
-import ScanIcon from '@/assets/icons/device-manager.svg';
-import PropertiesIcon from '@/assets/icons/task-properties.svg';
-import ComputerIcon from '@/assets/icons/my-computer.svg';
-import { ConsoleFrame, SnapInProps } from './ConsoleFrame';
+import { usePrinting } from '@/components/organisms/Printing/usePrinting';
+import DisableIcon from '@/assets/console/disable.png';
+import EnableIcon from '@/assets/console/enable.png';
+import PrintIcon from '@/assets/console/print.png';
+import PropertiesIcon from '@/assets/console/properties.png';
+import ScanIcon from '@/assets/console/scan.png';
+import UninstallIcon from '@/assets/console/uninstall.png';
+import UpdateIcon from '@/assets/console/update.png';
+import DisabledMark from '@/assets/icons/device-disabled.svg';
+import RootIcon from '@/assets/icons/device-computer.svg';
+import ResourceIcon from '@/assets/icons/device-resources.svg';
+import { driverPath } from '../devices/deviceDetails';
+import { CLASS_ICONS } from '../devices/deviceIcons';
+import { classNode, DEVICE_VIEWS, deviceNode, deviceTree, DeviceView, findDevice, nodeInfo, presentDevices, resourceLabel, ROOT } from '../devices/deviceTree';
+import type { UpdateDriverLaunchArgs } from '../devices/launchArgs';
+import { useDeviceTexts } from '../devices/useDeviceTexts';
+import { ConsoleAction, ConsoleFrame, SnapInProps } from './ConsoleFrame';
+import { ClassSheet, DeviceSheet } from './DeviceSheet';
+import { UninstallDialog } from './UninstallDialog';
 
-const CLASS_ICONS: Record<DeviceClass, string> = {
-  network: NetworkIcon,
-  display: DisplayIcon,
-  keyboards: KeyboardIcon,
-  optical: OpticalIcon,
-  disks: DiskIcon,
-  monitors: DisplayIcon,
-  processors: ProcessorIcon,
-  mice: MouseIcon,
-  audio: AudioIcon,
-  usb: UsbIcon,
-};
-const ROOT = 'computer';
 const SCAN_MS = 1400;
 
 /** Gestionnaire de périphériques (`devmgmt.msc`) : les cartes son et réseau se désactivent pour de vrai. */
 export const DeviceManager: React.FC<SnapInProps> = ({ windowId, tree }) => {
   const { t, i18n } = useTranslation('Administration');
   const { t: tDialog } = useTranslation('common', { keyPrefix: 'dialog' });
+  const { nameOf, classOf } = useDeviceTexts();
   const computer = useComputerStore((state) => state.name);
-  const disabled = useDevicesStore((state) => state.settings.disabled);
-  const isLanEnabled = useNetworkStore((state) => state.settings.isLanEnabled);
-  const [open, setOpen] = useState<string[]>([ROOT]);
+  const removed = useDevicesStore((state) => state.settings.removed);
+  const disabled = useDisabledDevices();
+  const [view, setView] = useState<DeviceView>('type');
+  const [showsHidden, setShowsHidden] = useState(false);
+  // Windows déplie d'emblée ce qui ne va pas.
+  const [open, setOpen] = useState<string[]>(() => [ROOT, ...disabled.map((id) => classNode(findDevice(id)!.class))]);
   const [selected, setSelected] = useState(ROOT);
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
-  const [dialog, setDialog] = useState<'properties' | 'disable' | null>(null);
-  const [usage, setUsage] = useState<'on' | 'off'>('on');
+  const [dialog, setDialog] = useState<'properties' | 'disable' | 'uninstall' | null>(null);
   const [isScanning, setIsScanning] = useState(false);
 
   useEffect(() => {
     if (!isScanning) return;
-    const timer = window.setTimeout(() => setIsScanning(false), SCAN_MS);
+    const timer = window.setTimeout(() => {
+      detectDevices();
+      setIsScanning(false);
+    }, SCAN_MS);
     return () => window.clearTimeout(timer);
   }, [isScanning]);
 
-  const classes = (Object.keys(CLASS_ICONS) as DeviceClass[]).sort((a, b) => t(`devices.class.${a}`).localeCompare(t(`devices.class.${b}`), i18n.language));
-  const device = DEVICES.find(({ id }) => id === selected);
-  const isDisabled = (id: string) => (id === 'nic' ? !isLanEnabled : disabled.includes(id));
-  const canDisable = Boolean(device && !device.isVital);
-  const openProperties = () => {
-    if (!device) return;
-    setUsage(isDisabled(device.id) ? 'off' : 'on');
-    setDialog('properties');
+  const language = i18n.language;
+  const devices = presentDevices(disabled, removed, showsHidden);
+  const nodes = useMemo(() => {
+    const present = presentDevices(disabled, removed, showsHidden);
+    // Arrêté, un périphérique ne prend plus de ressources.
+    const shown = view === 'type' || view === 'connection' ? present : present.filter(({ id }) => !disabled.includes(id));
+    const name = (device: Device) => t(`devices.names.${device.id}`, { defaultValue: device.name });
+    return deviceTree(
+      view,
+      shown,
+      (a, b) => t(`devices.class.${a}`).localeCompare(t(`devices.class.${b}`), language),
+      (a, b) => name(a).localeCompare(name(b), language)
+    );
+  }, [view, disabled, removed, showsHidden, t, language]);
+  const childrenOf = (id: string) => nodes[id] ?? [];
+
+  const info = nodeInfo(selected);
+  const device = info.type === 'device' && devices.includes(info.device) ? info.device : undefined;
+  const isDisabled = Boolean(device && disabled.includes(device.id));
+  const canChange = Boolean(device && !device.isVital);
+
+  const labelOf = (id: string): string => {
+    const node = nodeInfo(id);
+    if (node.type === 'class') return classOf(node.class);
+    if (node.type === 'kind') return t(`devices.kinds.${node.kind}`);
+    if (node.type === 'root') return computer;
+    const name = nameOf(node.device);
+    return node.resource ? `${resourceLabel(node.device, node.resource.kind, node.resource.value)}\u2002${name}` : name;
   };
+  const iconOf = (id: string): string => {
+    const node = nodeInfo(id);
+    if (node.type === 'class') return CLASS_ICONS[node.class];
+    if (node.type === 'kind') return ResourceIcon;
+    return node.type === 'root' ? RootIcon : CLASS_ICONS[node.device.class];
+  };
+  const toggleNode = (id: string) => setOpen(open.includes(id) ? open.filter((other) => other !== id) : [...open, id]);
+
+  const showView = (next: DeviceView) => {
+    setView(next);
+    setSelected(ROOT);
+    // Par connexion, l'arbre s'ouvre jusqu'aux bus ; ailleurs, sur ses grandes familles.
+    setOpen([ROOT, ...(next === 'connection' ? ['computer', 'acpi', 'pci'].map(deviceNode) : [])]);
+  };
+  const properties = () => (device || info.type === 'class') && setDialog('properties');
+  const update = () => device && void useAppsStore.getState().launchApp('newdev.dll', { device: device.id } satisfies UpdateDriverLaunchArgs);
   const toggle = () => {
     if (!device) return;
-    if (isDisabled(device.id)) setDeviceEnabled(device.id, true);
+    if (isDisabled) setDeviceEnabled(device.id, true);
     else setDialog('disable');
   };
+  const afterRemoval = () => {
+    if (device) setSelected(view === 'type' ? classNode(device.class) : ROOT);
+    setDialog(null);
+  };
 
-  const actions = [
-    { label: t(device && isDisabled(device.id) ? 'devices.enable' : 'devices.disable'), icon: DisableIcon, disabled: !canDisable, onClick: toggle },
-    { label: t('devices.scan'), icon: ScanIcon, onClick: () => setIsScanning(true) },
+  const printing = usePrinting({
+    windowId,
+    name: t('devices.report.title'),
+    getHtml: () => {
+      const line = (key: string, values: Record<string, string> = {}) => t(`devices.report.${key}`, { ...values, interpolation: { escapeValue: false } });
+      const title = (key: string) => `******************** ${line(key)} ********************`;
+      const lines = [title('summary'), '', line('windows', { version: '5.1 Service Pack 3 (Build 2600)' }), line('computer', { name: computer }), ''];
+      devices.forEach((item) => {
+        lines.push(title('device'), ...(disabled.includes(item.id) ? [line('disabled')] : []), line('class', { name: classOf(item.class) }), line('name', { name: nameOf(item) }));
+        const resources = disabled.includes(item.id) ? [] : (item.resources ?? []);
+        lines.push(...(resources.length > 0 ? [line('resources'), ...resources.map(([kind, value]) => `    ${t(`devices.ranges.${kind}`)} : ${value}`)] : [line('none')]));
+        if (item.files.length > 0) lines.push(line('drivers'), ...item.files.map((file) => `    ${driverPath(file)}`));
+        lines.push('');
+      });
+      return `<div style="font:11px 'Courier New',monospace;white-space:pre-wrap">${lines.map(escapeHtml).join('<br>')}</div>`;
+    },
+  });
+
+  const toggleLabel = t(isDisabled ? 'devices.enable' : 'devices.disable');
+  const scan: ConsoleAction = { label: t('devices.scan'), icon: ScanIcon, hint: t('devices.hint.scan'), onClick: () => setIsScanning(true) };
+  const print: ConsoleAction = { label: t('devices.print'), icon: PrintIcon, isStandard: true, hint: t('devices.hint.print'), onClick: printing.print };
+  const openSheet: ConsoleAction = { label: t('console.properties'), icon: PropertiesIcon, isStandard: true, hint: t('devices.hint.properties'), onClick: properties };
+  const deviceActions: ConsoleAction[] = device
+    ? [
+        { label: t('devices.update'), icon: UpdateIcon, hint: t('devices.hint.update'), onClick: update },
+        { label: toggleLabel, icon: isDisabled ? EnableIcon : DisableIcon, hint: t(isDisabled ? 'devices.hint.enable' : 'devices.hint.disable'), disabled: !canChange, onClick: toggle },
+        { label: t('devices.uninstall'), icon: UninstallIcon, hint: t('devices.hint.uninstall'), disabled: !canChange, onClick: () => setDialog('uninstall') },
+      ]
+    : [];
+  const hasSheet = Boolean(device) || info.type === 'class';
+  const contextActions = [...deviceActions, ...(device ? [null] : []), scan, ...(hasSheet ? [null, openSheet] : [])];
+  const actions = [...deviceActions, ...(device ? [null] : []), scan, null, ...(hasSheet ? [openSheet] : []), print];
+  // Même ordre que `devmgr.dll` : l'analyse d'abord, puis ce qui touche au périphérique choisi.
+  const [updateTool, toggleTool, uninstallTool] = deviceActions;
+  const tools = [scan, ...(device ? [null, updateTool, uninstallTool, toggleTool] : [])];
+  const views = [
+    ...DEVICE_VIEWS.map((name) => ({ label: t(`devices.views.${name}`), mark: view === name && ('bullet' as const), onClick: () => showView(name) })),
     null,
-    { label: t('console.properties'), icon: PropertiesIcon, disabled: !device, onClick: openProperties },
+    { label: t('devices.views.hidden'), mark: showsHidden && ('check' as const), onClick: () => setShowsHidden(!showsHidden) },
   ];
 
+  if (printing.view) return <>{printing.view}</>;
   return (
-    <ConsoleFrame windowId={windowId} tree={tree} actions={actions}>
+    <ConsoleFrame windowId={windowId} tree={tree} actions={actions} tools={tools} views={views}>
       <div
         className={styles.devices}
         aria-busy={isScanning}
-        onDoubleClick={openProperties}
+        onDoubleClick={({ target }) => {
+          // Un nœud qui a des enfants se déplie ; un périphérique montre ses propriétés.
+          if ((target as HTMLElement).closest('[data-selected]') && device && childrenOf(selected).length === 0) properties();
+        }}
+        onKeyDown={(event) => {
+          if (event.key !== 'Enter' || !device) return;
+          event.preventDefault();
+          properties();
+        }}
         onContextMenu={(event) => {
           event.preventDefault();
           setMenu({ x: event.clientX, y: event.clientY });
@@ -99,35 +181,38 @@ export const DeviceManager: React.FC<SnapInProps> = ({ windowId, tree }) => {
           if (button === 2) (target as HTMLElement).closest('[data-selected]')?.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
         }}
       >
-        {!isScanning && (
-          <Tree
-            nodes={[ROOT]}
-            childrenOf={(id) => (id === ROOT ? classes : DEVICES.filter((other) => other.class === id).map((other) => other.id))}
-            labelOf={(id) => (id === ROOT ? computer : (DEVICES.find((other) => other.id === id)?.name ?? t(`devices.class.${id}`)))}
-            iconOf={(id) => {
-              if (id === ROOT) return ComputerIcon;
-              if (isDisabled(id)) return DisableIcon;
-              return CLASS_ICONS[DEVICES.find((other) => other.id === id)?.class ?? (id as DeviceClass)];
-            }}
-            open={open}
-            selected={selected}
-            onSelect={setSelected}
-            onToggle={(id) => setOpen(open.includes(id) ? open.filter((other) => other !== id) : [...open, id])}
-          />
-        )}
+        <Tree
+          nodes={[ROOT]}
+          childrenOf={childrenOf}
+          labelOf={labelOf}
+          iconOf={iconOf}
+          overlayOf={(id) => {
+            const node = nodeInfo(id);
+            return node.type === 'device' && disabled.includes(node.device.id) ? DisabledMark : undefined;
+          }}
+          open={open}
+          selected={selected}
+          onSelect={setSelected}
+          onToggle={toggleNode}
+        />
       </div>
 
       {menu && (
         <ContextMenu {...menu} onClose={() => setMenu(null)}>
-          {actions.map((action, index) =>
-            action ? <MenuItem key={action.label} label={action.label} disabled={action.disabled} primary={index === actions.length - 1} onClick={action.onClick} /> : <MenuSeparator key={index} />
+          {contextActions.map((action, index) =>
+            action ? <MenuItem key={action.label} label={action.label} disabled={action.disabled} primary={action === openSheet} onClick={action.onClick} /> : <MenuSeparator key={index} />
           )}
         </ContextMenu>
+      )}
+      {isScanning && (
+        <Dialog windowId={windowId} title={t('devices.title')} hasClose={false} onClose={() => undefined}>
+          <div className={styles.scan}>{t('devices.scanning')}</div>
+        </Dialog>
       )}
       {dialog === 'disable' && device && (
         <MessageBox
           windowId={windowId}
-          title={device.name}
+          title={nameOf(device)}
           icon="warning"
           message={t('devices.confirmDisable')}
           confirmLabel={tDialog('yes')}
@@ -139,36 +224,12 @@ export const DeviceManager: React.FC<SnapInProps> = ({ windowId, tree }) => {
           onCancel={() => setDialog(null)}
         />
       )}
+      {dialog === 'uninstall' && device && <UninstallDialog windowId={windowId} device={device} onRemoved={afterRemoval} onClose={() => setDialog(null)} />}
       {dialog === 'properties' && device && (
-        <FormDialog
-          windowId={windowId}
-          title={t('devices.propertiesTitle', { name: device.name })}
-          onSubmit={() => !device.isVital && setDeviceEnabled(device.id, usage === 'on')}
-          onClose={() => setDialog(null)}
-        >
-          <div className={styles.deviceName}>
-            <img src={CLASS_ICONS[device.class]} alt="" />
-            {device.name}
-          </div>
-          <dl className={styles.properties}>
-            <dt>{t('devices.type')}</dt>
-            <dd>{t(`devices.class.${device.class}`)}</dd>
-            <dt>{t('devices.maker')}</dt>
-            <dd>{device.maker}</dd>
-          </dl>
-          <fieldset className={styles.status}>
-            <legend>{t('devices.status')}</legend>
-            {t(isDisabled(device.id) ? 'devices.isDisabled' : 'devices.works')}
-          </fieldset>
-          <label className={styles.usage}>
-            {t('devices.usage')}
-            <Select value={usage} disabled={device.isVital} onChange={({ target }) => setUsage(target.value as 'on' | 'off')}>
-              <option value="on">{t('devices.useOn')}</option>
-              <option value="off">{t('devices.useOff')}</option>
-            </Select>
-          </label>
-        </FormDialog>
+        <DeviceSheet windowId={windowId} device={device} isDisabled={isDisabled} onUpdate={update} onRemoved={afterRemoval} onClose={() => setDialog(null)} />
       )}
+      {dialog === 'properties' && info.type === 'class' && <ClassSheet windowId={windowId} name={info.class} onClose={() => setDialog(null)} />}
+      {printing.dialogs}
     </ConsoleFrame>
   );
 };

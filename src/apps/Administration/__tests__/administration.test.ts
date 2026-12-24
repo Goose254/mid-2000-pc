@@ -11,7 +11,7 @@ const BOOT = '[boot loader]\r\ntimeout=30\r\ndefault=multi(0)disk(0)\\WINDOWS\r\
 
 beforeEach(() => {
   useServicesStore.getState().change({ states: {} });
-  useDevicesStore.getState().change({ disabled: [] });
+  useDevicesStore.getState().change({ disabled: [], removed: [] });
   useEventLogStore.getState().change({ events: [], lastId: 0 });
   useSoundStore.getState().change({ volume: 0.5, isMuted: false });
 });

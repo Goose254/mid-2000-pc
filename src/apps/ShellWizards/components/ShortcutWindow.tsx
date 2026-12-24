@@ -95,6 +95,7 @@ export const ShortcutWindow: React.FC<SingleWindowProps<ShortcutLaunchArgs>> = (
         <FileDialog
           windowId={windowId}
           mode="open"
+          isBrowse
           initialDirectory={SPECIAL_PATHS.myDocuments}
           filters={[{ label: t('allFiles') }]}
           onSelect={(path) => {

@@ -279,6 +279,7 @@ export const TaskWizard: React.FC<TaskWizardProps> = ({ windowId, computer, onCl
         <FileDialog
           windowId={windowId}
           mode="open"
+          isBrowse
           initialDirectory="C:\\WINDOWS\\system32"
           filters={[{ label: t('filter.programs'), extensions: ['exe', 'pif', 'com', 'bat', 'cmd'] }, { label: t('filter.all') }]}
           onClose={() => setIsBrowsing(false)}

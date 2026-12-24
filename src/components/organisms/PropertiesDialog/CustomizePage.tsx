@@ -109,6 +109,7 @@ export const CustomizePage: React.FC<CustomizePageProps> = ({ windowId, path, lo
         <FileDialog
           windowId={windowId ?? ''}
           mode="open"
+          isBrowse
           initialDirectory={path}
           filters={[{ label: t('imageFiles'), extensions: [...IMAGE_EXTENSIONS] }]}
           onSelect={(picture) => {

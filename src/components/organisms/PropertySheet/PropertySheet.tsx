@@ -19,6 +19,8 @@ export interface PropertySheetProps {
   initialTab?: number;
   /** « Appliquer » est grisé tant que rien n'a changé. */
   hasChanges: boolean;
+  /** Sans « Appliquer » : la feuille n'enregistre qu'en se fermant. */
+  hasNoApply?: boolean;
   /** Enregistre ; `false` si c'est impossible, la feuille reste alors ouverte. */
   onApply: () => boolean | void;
   onClose: () => void;
@@ -29,7 +31,7 @@ export interface PropertySheetProps {
  * une boîte de dialogue (`SheetDialog`) ou une fenêtre à elle (`SheetWindow`).
  */
 export const PropertySheet: React.FC<PropertySheetProps> = (props) => {
-  const { tabs, firstRow, initialTab = 0, hasChanges, onApply, onClose } = props;
+  const { tabs, firstRow, initialTab = 0, hasChanges, hasNoApply = false, onApply, onClose } = props;
   const { t } = useTranslation('common', { keyPrefix: 'dialog' });
   const [selected, setSelected] = useState(initialTab);
 
@@ -58,9 +60,11 @@ export const PropertySheet: React.FC<PropertySheetProps> = (props) => {
           {t('ok')}
         </Button>
         <Button onClick={onClose}>{t('cancel')}</Button>
-        <Button disabled={!hasChanges} onClick={() => void onApply()}>
-          {t('apply')}
-        </Button>
+        {!hasNoApply && (
+          <Button disabled={!hasChanges} onClick={() => void onApply()}>
+            {t('apply')}
+          </Button>
+        )}
       </div>
     </div>
   );

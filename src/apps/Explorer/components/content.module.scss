@@ -81,15 +81,20 @@ $sel: var(--selection, #316ac5);
   opacity: 0.5;
 }
 
-/* Libellé sélectionné : fond bleu plein, texte blanc (Icônes/Mosaïques/Liste). */
+/* Libellé sélectionné : fond bleu plein, texte blanc ; en Mosaïques, type et taille compris. */
 .itemSelected {
   .iconSelOverlay {
     visibility: visible;
   }
 
-  .name {
+  .name,
+  .tileText {
     background: $sel;
     color: var(--selection-text, #fff);
+  }
+
+  .tileSecondary {
+    color: inherit;
   }
 }
 
@@ -100,7 +105,8 @@ $sel: var(--selection, #316ac5);
     visibility: hidden;
   }
 
-  .name {
+  .name,
+  .tileText {
     background: var(--face);
     color: #000;
   }
@@ -117,6 +123,17 @@ $sel: var(--selection, #316ac5);
   outline-offset: -1px;
 }
 .contentInner:focus-within .itemFocused.itemSelected .name {
+  outline-color: #ce953a;
+}
+.contentInner:focus-within .itemFocused .tileText {
+  outline: 1px dotted #000;
+  outline-offset: -1px;
+
+  .name {
+    outline: none;
+  }
+}
+.contentInner:focus-within .itemFocused.itemSelected .tileText {
   outline-color: #ce953a;
 }
 
@@ -309,7 +326,10 @@ td.colSize {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 76px;
+  // Hauteur de deux lignes de nom : un nom long, choisi, se déplie par-dessus la rangée du dessous.
+  box-sizing: border-box;
+  width: 80px;
+  height: 68px;
   padding: 4px 2px 3px;
   cursor: var(--cursor-default);
   gap: 3px;
@@ -359,7 +379,6 @@ td.colSize {
 
 .tileSecondary {
   padding: 0 2px;
-  // Sous le nom sélectionné, le reste ne change pas : il est hors du fond bleu.
   color: #808080;
   white-space: nowrap;
   overflow: hidden;
@@ -381,8 +400,22 @@ td.colSize {
   display: flex;
   flex-direction: column;
   align-items: center;
+  // Comme en Icônes : deux lignes de nom, le reste passe par-dessus.
   width: 100px;
+  height: 129px;
   cursor: var(--cursor-default);
+}
+
+.iconItem,
+.thumbItem {
+  > * {
+    flex-shrink: 0;
+  }
+
+  &.itemSelected {
+    position: relative;
+    z-index: 1;
+  }
 }
 
 .thumbFrame {

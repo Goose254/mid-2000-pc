@@ -10,6 +10,25 @@
     width: 16px;
     height: 16px;
   }
+
+  button {
+    height: 24px;
+  }
+
+  // Trait gravé entre deux groupes de boutons.
+  i {
+    flex-shrink: 0;
+    align-self: center;
+    width: 1px;
+    height: 20px;
+    margin: 0 3px;
+    border-right: 1px solid #fff;
+    background: var(--face-shadow);
+  }
+}
+
+.statusBar > div:not(:first-child) {
+  flex: 0 0 90px;
 }
 
 .panes {
@@ -28,6 +47,11 @@
   > ul {
     flex: 1;
     width: auto;
+    margin: 0;
+    padding: 2px;
+    border: 1px solid var(--field-edge, #7f9db9);
+    background: #fff;
+    overflow: auto;
   }
 
   @media (max-width: 520px) {
@@ -261,11 +285,24 @@
   }
 }
 
-.deviceName {
+// Champ en lecture seule : son fond est celui de la page.
+.readOnly textarea {
+  background: transparent;
+}
+
+.scan {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
+  width: 262px;
+  height: 50px;
+  padding: 0 13px;
+  box-sizing: border-box;
+}
+
+.updateDevice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 
   img {
     width: 32px;
@@ -273,17 +310,56 @@
   }
 }
 
-.status {
-  max-width: 330px;
-  min-height: 62px;
-  line-height: 13px;
-}
-
-.usage {
+.updateChoices {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  margin: 12px 0 4px;
+  gap: 8px;
+  padding-left: 14px;
+
+  > p {
+    padding-left: 16px;
+  }
+
+  > label {
+    align-items: flex-start;
+    line-height: 13px;
+  }
+}
+
+.updateIndent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 30px;
+
+  > div {
+    display: flex;
+    gap: 8px;
+    padding-left: 16px;
+
+    > div {
+      flex: 1;
+    }
+  }
+}
+
+.searching {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+
+  i {
+    width: 48px;
+    height: 45px;
+    animation: seek 0.8s steps(8) infinite;
+  }
+}
+
+@keyframes seek {
+  to {
+    background-position-x: -384px;
+  }
 }
 
 // --- Événements ----------------------------------------------------------------------

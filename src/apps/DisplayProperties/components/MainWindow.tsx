@@ -354,6 +354,7 @@ export const DisplayMainWindow = ({ windowId, args }: SingleWindowProps<DisplayL
         <FileDialog
           windowId={windowId}
           mode="open"
+          isBrowse
           initialDirectory={SPECIAL_PATHS.myPictures}
           filters={[{ label: t('desktop.pictures'), extensions: ['bmp', 'jpg', 'jpeg', 'png', 'gif'] }]}
           onSelect={(path) => {

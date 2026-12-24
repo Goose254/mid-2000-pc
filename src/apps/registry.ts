@@ -82,6 +82,7 @@ import CompressedFolderIcon from '@/assets/icons/compressed-folder.svg';
 import DesktopCleanupIcon from '@/assets/icons/desktop-place.svg';
 import NewShortcutIcon from '@/assets/icons/program.svg';
 import SafeRemovalIcon from '@/assets/icons/safe-removal.svg';
+import type { UpdateDriverLaunchArgs } from './Administration/devices/launchArgs';
 import type { ExtractLaunchArgs, ShortcutLaunchArgs } from './ShellWizards/launchArgs';
 import type { BurnLaunchArgs, DriveLaunchArgs } from './Drives/launchArgs';
 import type { MapDriveLaunchArgs } from './NetworkDrives/launchArgs';
@@ -718,6 +719,15 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     multiInstance: false,
     defaultWindowSize: { width: 560, height: 440 },
     load: () => import('./Administration/main').then((module) => module.DeviceManagerApp),
+  }),
+  defineApp<UpdateDriverLaunchArgs>({
+    id: 'newdev.dll',
+    executables: ['newdev.dll'],
+    nameKey: 'apps.updateDriver',
+    icons: sameIcon(DeviceManagerIcon),
+    multiInstance: true,
+    defaultWindowSize: { width: 503, height: 392 },
+    load: () => import('./Administration/main').then((module) => module.UpdateDriverApp),
   }),
   defineApp({
     id: 'eventvwr.msc',

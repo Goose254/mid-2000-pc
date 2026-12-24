@@ -38,6 +38,8 @@ export interface FileFilter {
 interface FileDialogProps {
   windowId: string;
   mode: 'open' | 'save';
+  /** Ouverte par un bouton « Parcourir... », dont elle porte le nom. */
+  isBrowse?: boolean;
   /** Fichier proposé au départ (mode `save`). */
   initialName?: string;
   initialDirectory?: string;
@@ -63,6 +65,7 @@ const parentOf = (path: string): string => getParentPath(path) ?? path;
 export const FileDialog: React.FC<FileDialogProps> = ({
   windowId,
   mode,
+  isBrowse = false,
   initialName = '',
   initialDirectory = SPECIAL_PATHS.myDocuments,
   filters,
@@ -84,6 +87,8 @@ export const FileDialog: React.FC<FileDialogProps> = ({
   const [hasLargeIcons, setHasLargeIcons] = useState(false);
   const recentPaths = useRecentDocumentsStore((state) => state.paths);
   const [name, setName] = useState(initialName);
+  /** Élément choisi dans la liste. */
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [filterIndex, setFilterIndex] = useState(initialFilter);
   const [question, setQuestion] = useState<{ text: string; onConfirm?: () => void } | null>(null);
 
@@ -92,7 +97,7 @@ export const FileDialog: React.FC<FileDialogProps> = ({
     useRecentDocumentsStore.getState().add(normalizePath(path));
     onSelect(normalizePath(path));
   };
-  const title = t(mode === 'open' ? 'openTitle' : 'saveTitle');
+  const title = t(isBrowse ? 'browseTitle' : mode === 'open' ? 'openTitle' : 'saveTitle');
 
   /** Racines des lecteurs prêts ; elles changent avec les disques insérés. */
   const roots = useMemo(() => {
@@ -160,15 +165,24 @@ export const FileDialog: React.FC<FileDialogProps> = ({
 
   const goTo = (path: string) => {
     setDirectory(path);
+    setSelectedKey(null);
     if (mode === 'open') setName('');
   };
   const openFolder = (path: string) => {
     setVisited([...visited, directory]);
     setDirectory(isPlace(path) ? path : normalizePath(path));
+    setSelectedKey(null);
     if (mode === 'open') setName('');
   };
 
-  const confirm = (typed = name) => {
+  /** Un nom écrit à la main, s'il est dans la liste, y est choisi ; sinon plus rien ne l'est. */
+  const isSelected = (item: ExplorerItem) => (selectedKey === null ? item.kind === 'file' && item.name === name : keyOf(item) === selectedKey);
+  const typeName = (typed: string) => {
+    setName(typed);
+    setSelectedKey(null);
+  };
+
+  const confirmName = (typed: string) => {
     const input = typed.trim();
     if (input === '') return;
 
@@ -208,10 +222,17 @@ export const FileDialog: React.FC<FileDialogProps> = ({
     }
   };
 
+  const confirm = () => {
+    // Un dossier choisi s'ouvre, quel que soit le nom déjà écrit.
+    const folder = items.find((item) => item.kind === 'folder' && keyOf(item) === selectedKey);
+    if (folder?.path) openFolder(folder.path);
+    else confirmName(name);
+  };
+
   const activate = (item: ExplorerItem) => {
     if (item.kind === 'folder' && item.path) openFolder(item.path);
     else if (directory === RECENT && item.path && mode === 'open') choose(item.path);
-    else confirm(item.name);
+    else confirmName(item.name);
   };
 
   const createFolder = () => {
@@ -302,12 +323,13 @@ export const FileDialog: React.FC<FileDialogProps> = ({
           <div className={`${styles.list} ${hasLargeIcons ? styles.icons : ''}`} role="listbox" aria-label={title}>
             {items.map((item) => (
               <button
-                key={item.path ?? item.key}
+                key={keyOf(item)}
                 type="button"
                 role="option"
-                aria-selected={item.name === name}
-                className={item.name === name ? styles.selected : ''}
+                aria-selected={isSelected(item)}
+                className={isSelected(item) ? styles.selected : ''}
                 onClick={(event) => {
+                  setSelectedKey(keyOf(item));
                   if (item.kind === 'file') setName(item.name);
                   // Au clavier ou au doigt, un dossier s'ouvre du premier coup.
                   const isTouch = (event.nativeEvent as PointerEvent).pointerType === 'touch';
@@ -323,7 +345,7 @@ export const FileDialog: React.FC<FileDialogProps> = ({
 
           <label className={`${styles.field} ${styles.name}`}>
             <span>{t('fileName')}</span>
-            <Input value={name} data-autofocus="" onFocus={(event) => event.target.select()} onChange={(event) => setName(event.target.value)} />
+            <Input value={name} data-autofocus="" onFocus={(event) => event.target.select()} onChange={(event) => typeName(event.target.value)} />
           </label>
           <Button className={styles.confirm} onClick={() => confirm()}>{t(mode === 'open' ? 'open' : 'save')}</Button>
           <label className={`${styles.field} ${styles.type}`}>
@@ -370,6 +392,8 @@ export const FileDialog: React.FC<FileDialogProps> = ({
     </>
   );
 };
+
+const keyOf = (item: ExplorerItem): string => item.path ?? item.key;
 
 /** Nom de fichier d'un chemin, même invalide. */
 function getName(path: string): string {

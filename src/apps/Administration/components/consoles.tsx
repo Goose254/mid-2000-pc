@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './administration.module.scss';
 
@@ -15,6 +15,7 @@ import ServicesIcon from '@/assets/icons/services.svg';
 import ToolsIcon from '@/assets/icons/admin-tools.svg';
 import LogIcon from '@/assets/icons/text-document.svg';
 import { ConsoleFrame } from './ConsoleFrame';
+import { ConsoleNavigationContext } from './consoleNavigation';
 import { DeviceManager } from './DeviceManager';
 import { DiskManagement } from './DiskManagement';
 import { EventViewer } from './EventViewer';
@@ -41,9 +42,31 @@ const ICONS: Record<string, string> = {
 };
 
 /** Console à arborescence : ce qui est choisi à gauche s'affiche à droite. */
-const TreeConsole: React.FC<SingleWindowProps & { root: string; initial: string; initialOpen: string[] }> = ({ windowId, root, initial, initialOpen }) => {
+interface TreeConsoleProps extends SingleWindowProps {
+  root: string;
+  initial: string;
+  initialOpen: string[];
+  /** L'arborescence n'apparaît qu'à la demande. */
+  isTreeHidden?: boolean;
+}
+
+const TreeConsole: React.FC<TreeConsoleProps> = ({ windowId, root, initial, initialOpen, isTreeHidden = false }) => {
   const { t } = useTranslation('Administration');
-  const [selected, setSelected] = useState(initial);
+  const [showsTree, setShowsTree] = useState(!isTreeHidden);
+  const [history, setHistory] = useState({ past: [] as string[], selected: initial, future: [] as string[] });
+  const { selected } = history;
+  const setSelected = (id: string) => id !== selected && setHistory({ past: [...history.past, selected], selected: id, future: [] });
+  const navigation = useMemo(() => {
+    const { past, future } = history;
+    const parent = history.selected === root ? undefined : Object.keys(CHILDREN).find((id) => CHILDREN[id].includes(history.selected));
+    return {
+      back: past.length > 0 ? () => setHistory({ past: past.slice(0, -1), selected: past[past.length - 1], future: [history.selected, ...future] }) : undefined,
+      forward: future.length > 0 ? () => setHistory({ past: [...past, history.selected], selected: future[0], future: future.slice(1) }) : undefined,
+      up: parent ? () => setHistory({ past: [...past, history.selected], selected: parent, future: [] }) : undefined,
+      showsTree,
+      setShowsTree,
+    };
+  }, [history, root, showsTree]);
   const [open, setOpen] = useState(initialOpen);
   const labelOf = (id: string) => (LOGS.includes(id as EventLog) ? t(`events.log.${id}`) : t(`tree.${id}`));
   const toggle = (id: string) => setOpen(open.includes(id) ? open.filter((other) => other !== id) : [...open, id]);
@@ -60,11 +83,12 @@ const TreeConsole: React.FC<SingleWindowProps & { root: string; initial: string;
     />
   );
 
-  if (LOGS.includes(selected as EventLog)) return <EventViewer key={selected} windowId={windowId} tree={tree} log={selected as EventLog} />;
-  if (selected === 'services') return <Services windowId={windowId} tree={tree} />;
-  if (selected === 'devices') return <DeviceManager windowId={windowId} tree={tree} />;
-  if (selected === 'disks') return <DiskManagement windowId={windowId} tree={tree} />;
-  return (
+  const inConsole = (content: React.ReactNode) => <ConsoleNavigationContext.Provider value={navigation}>{content}</ConsoleNavigationContext.Provider>;
+  if (LOGS.includes(selected as EventLog)) return inConsole(<EventViewer key={selected} windowId={windowId} tree={tree} log={selected as EventLog} />);
+  if (selected === 'services') return inConsole(<Services windowId={windowId} tree={tree} />);
+  if (selected === 'devices') return inConsole(<DeviceManager windowId={windowId} tree={tree} />);
+  if (selected === 'disks') return inConsole(<DiskManagement windowId={windowId} tree={tree} />);
+  return inConsole(
     <ConsoleFrame windowId={windowId} tree={tree}>
       <div className={styles.list}>
         <table>
@@ -106,4 +130,4 @@ export const ComputerManagementWindow: React.FC<SingleWindowProps> = (props) => 
 );
 export const EventViewerWindow: React.FC<SingleWindowProps> = (props) => <TreeConsole {...props} root="events" initial="system" initialOpen={['events']} />;
 export const ServicesWindow: React.FC<SingleWindowProps> = ({ windowId }) => <Services windowId={windowId} />;
-export const DeviceManagerWindow: React.FC<SingleWindowProps> = ({ windowId }) => <DeviceManager windowId={windowId} />;
+export const DeviceManagerWindow: React.FC<SingleWindowProps> = (props) => <TreeConsole {...props} root="devices" initial="devices" initialOpen={[]} isTreeHidden />;

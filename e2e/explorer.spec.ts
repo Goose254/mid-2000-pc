@@ -154,20 +154,21 @@ test('flèches, recherche par lettre et historique', async ({ xp, page }) => {
 
 test('le clavier déplace un cadre en pointillé, avec ou sans la sélection', async ({ xp, page }) => {
   const explorer = await openFolder(xp, 'C:\\', 'Disque local (C:)');
-  const nameOf = (label: string) => item(explorer, label).locator('[data-item-name]');
+  // En Mosaïques, le cadre et le fond entourent le nom, le type et la taille.
+  const textOf = (label: string) => item(explorer, label).locator('[class*=tileText]');
   await page.keyboard.press('Home');
   await page.keyboard.press('Control+ArrowDown');
-  await expect(nameOf('Program Files')).toHaveCSS('outline-style', 'dotted');
+  await expect(textOf('Program Files')).toHaveCSS('outline-style', 'dotted');
   await expect(item(explorer, 'Program Files')).toHaveAttribute('aria-selected', 'false');
   await page.keyboard.press('Control+Space');
   await expect(explorer.locator('[role=option][aria-selected=true]')).toHaveCount(2);
 
   await item(explorer, 'WINDOWS').click();
-  await expect(nameOf('WINDOWS')).toHaveCSS('outline-style', 'none');
-  await expect(nameOf('WINDOWS')).toHaveCSS('background-color', 'rgb(49, 106, 197)');
+  await expect(textOf('WINDOWS')).toHaveCSS('outline-style', 'none');
+  await expect(textOf('WINDOWS')).toHaveCSS('background-color', 'rgb(49, 106, 197)');
   // Sans le clavier, la sélection reste mais passe au gris.
   await explorer.getByRole('textbox', { name: 'Adresse' }).focus();
-  await expect(nameOf('WINDOWS')).toHaveCSS('background-color', 'rgb(236, 233, 216)');
+  await expect(textOf('WINDOWS')).toHaveCSS('background-color', 'rgb(236, 233, 216)');
 });
 
 test('un dossier ouvert puis supprimé ailleurs ramène au dossier parent', async ({ xp, page }) => {

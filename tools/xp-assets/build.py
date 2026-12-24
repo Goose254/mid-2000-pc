@@ -57,17 +57,18 @@ def sizes_svg(images, natural):
     Chaque image est dessinée à sa taille propre ; comme dans un .ico, le 16
     pixels n'est pas le 32 réduit.
     """
+    # « .99 » : une image à 19,5 pixels, sous un zoom du navigateur, ne doit pas tomber entre deux tailles.
     sizes = sorted(images)
     rules, low = [], 0
     for i, size in enumerate(sizes):
         last = i == len(sizes) - 1
         high = 9999 if last else (size + sizes[i + 1]) // 2 - 1
         if high < 9999 and low:
-            rules.append(f'@media(min-width:{low}px) and (max-width:{high}px){{#s{size}{{display:inline}}}}')
+            rules.append(f'@media(min-width:{low}px) and (max-width:{high}.99px){{#s{size}{{display:inline}}}}')
         elif low:
             rules.append(f'@media(min-width:{low}px){{#s{size}{{display:inline}}}}')
         elif not last:
-            rules.append(f'@media(max-width:{high}px){{#s{size}{{display:inline}}}}')
+            rules.append(f'@media(max-width:{high}.99px){{#s{size}{{display:inline}}}}')
         else:
             rules.append(f'#s{size}{{display:inline}}')
         low = high + 1

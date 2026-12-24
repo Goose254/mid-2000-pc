@@ -9,6 +9,8 @@ interface TreeProps {
   childrenOf: (id: string) => string[];
   labelOf: (id: string) => React.ReactNode;
   iconOf: (id: string, isOpen: boolean) => string;
+  /** Marque posée sur l'icône (périphérique désactivé). */
+  overlayOf?: (id: string) => string | undefined;
   open: string[];
   selected: string;
   onToggle: (id: string) => void;
@@ -26,6 +28,7 @@ const TreeNodes: React.FC<TreeProps> = ({ nodes, ...tree }) => {
     <>
       {nodes.map((id) => {
         const children = tree.childrenOf(id);
+        const overlay = tree.overlayOf?.(id);
         const isOpen = tree.open.includes(id) && children.length > 0;
         return (
           <li key={id} role="treeitem" aria-expanded={children.length > 0 ? isOpen : undefined} aria-selected={id === tree.selected}>
@@ -41,6 +44,7 @@ const TreeNodes: React.FC<TreeProps> = ({ nodes, ...tree }) => {
                 {isOpen ? '−' : '+'}
               </button>
               <img src={tree.iconOf(id, id === tree.selected)} alt="" />
+              {overlay && <img className={styles.overlay} src={overlay} alt="" />}
               {id === tree.renaming ? (
                 <RenameInput itemKey={id} name={String(tree.labelOf(id))} onCommit={tree.onRename!} onCancel={tree.onCancelRename!} />
               ) : (

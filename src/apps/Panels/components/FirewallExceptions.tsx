@@ -64,6 +64,7 @@ export const ProgramDialog: React.FC<ExceptionDialogProps> = ({ windowId, settin
         <FileDialog
           windowId={windowId}
           mode="open"
+          isBrowse
           filters={[{ label: t('programFiles'), extensions: ['exe', 'com'] }]}
           onSelect={(chosen) => {
             setPath(chosen);

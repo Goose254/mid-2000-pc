@@ -85,10 +85,13 @@ ICONS = {
     'address-go': ('shell32.dll:290@16', 16),
     # Petites icônes
     'contact': ('wab32res.dll:1915@16', 16),
-    'device-audio': ('mmsys.cpl:3004@16', 16), 'device-disabled': ('devmgr.dll:42@16', 16), 'device-disk': ('setupapi.dll:53@16', 16),
-    'device-display': ('setupapi.dll:1@16', 16), 'device-keyboard': ('setupapi.dll:3@16', 16), 'device-mouse': ('setupapi.dll:2@16', 16),
-    'device-network': ('setupapi.dll:6@16', 16), 'device-optical': ('setupapi.dll:51@16', 16),
-    'device-processor': ('setupapi.dll:28@16', 16), 'device-usb': ('setupapi.dll:20@16', 16),
+    # Gestionnaire de périphériques : 16 pixels dans l'arbre, 32 dans les propriétés
+    'device-audio': ('mmsys.cpl:3004', 16), 'device-computer': ('setupapi.dll:27', 16), 'device-controller': ('setupapi.dll:9', 16),
+    'device-disabled': ('setupapi.dll:501', 16), 'device-disk': ('setupapi.dll:53', 16), 'device-display': ('setupapi.dll:1', 16),
+    'device-floppy': ('setupapi.dll:50', 16), 'device-keyboard': ('setupapi.dll:3', 16), 'device-mouse': ('setupapi.dll:2', 16),
+    'device-network': ('setupapi.dll:6', 16), 'device-optical': ('setupapi.dll:51', 16), 'device-port': ('setupapi.dll:23', 16),
+    'device-processor': ('setupapi.dll:28', 16), 'device-usb': ('setupapi.dll:20', 16), 'device-legacy': ('setupapi.dll:19', 16),
+    'device-resources': ('setupapi.dll:159', 16),
     'reg-number': ('regedit.exe:206@16', 16), 'reg-string': ('regedit.exe:205@16', 16), 'wallpaper-none': ('shell32.dll:200@16', 16),
     'tray-network': ('netshell.dll:190@16', 16), 'tray-network-off': ('netshell.dll:195@16', 16),
     'zone-internet': ('inetcpl.cpl:1313@16', 16),

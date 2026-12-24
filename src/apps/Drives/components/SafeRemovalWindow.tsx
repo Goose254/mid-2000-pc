@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import styles from './drives.module.scss';
 
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
-import UsbIcon from '@/assets/icons/device-usb.png';
-import DiskIcon from '@/assets/icons/device-disk.png';
+import UsbIcon from '@/assets/icons/device-usb.svg';
+import DiskIcon from '@/assets/icons/device-disk.svg';
 import VolumeIcon from '@/assets/icons/removable-drive.svg';
 import SafeRemovalIcon from '@/assets/icons/safe-removal.svg';
 import { mediumIn, useFsStore } from '@/common/fs';

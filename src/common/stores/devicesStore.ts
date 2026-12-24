@@ -1,33 +1,35 @@
+import { useMemo } from 'react';
+
 import { useNetworkStore } from './networkStore';
 import { createSettingsStore } from './settingsStore';
 
-export type DeviceClass = 'network' | 'display' | 'keyboards' | 'optical' | 'disks' | 'monitors' | 'processors' | 'mice' | 'audio' | 'usb';
+export { DEVICES } from './deviceCatalog';
+export type { Device, DeviceClass } from './deviceCatalog';
 
-export interface Device {
-  id: string;
-  name: string;
-  maker: string;
-  class: DeviceClass;
-  /** Windows en a besoin : il ne se désactive pas. */
-  isVital?: boolean;
+/** Cases de « Gestion de l'alimentation » : s'éteindre, réveiller l'ordinateur. */
+interface DevicePower {
+  off: boolean;
+  wake: boolean;
 }
 
-/** Périphériques de la machine, les mêmes que ceux qu'annonce le BIOS. */
-export const DEVICES: Device[] = [
-  { id: 'nic', name: 'NVIDIA nForce Networking Controller', maker: 'NVIDIA', class: 'network' },
-  { id: 'gpu', name: 'NVIDIA GeForce 7800 GTX', maker: 'NVIDIA', class: 'display', isVital: true },
-  { id: 'keyboard', name: 'Microsoft Natural Keyboard', maker: 'Microsoft', class: 'keyboards', isVital: true },
-  { id: 'dvd', name: 'PLEXTOR DVDR PX-716A', maker: 'PLEXTOR', class: 'optical' },
-  { id: 'disk', name: 'ST3120026AS', maker: 'Seagate', class: 'disks', isVital: true },
-  { id: 'monitor', name: 'Plug and Play Monitor', maker: 'Microsoft', class: 'monitors', isVital: true },
-  { id: 'cpu', name: 'AMD Athlon(tm) 64 Processor 4000+', maker: 'Advanced Micro Devices', class: 'processors', isVital: true },
-  { id: 'mouse', name: 'Microsoft IntelliMouse Explorer', maker: 'Microsoft', class: 'mice', isVital: true },
-  { id: 'sound-card', name: "Realtek AC'97 Audio", maker: 'Realtek', class: 'audio' },
-  { id: 'usb-hub', name: 'NVIDIA nForce4 USB Root Hub', maker: 'NVIDIA', class: 'usb' },
-];
+/** Périphériques désactivés ou désinstallés ; la carte réseau, elle, suit la connexion au réseau local. */
+export const useDevicesStore = createSettingsStore<{ disabled: string[]; removed: string[]; power: Record<string, DevicePower> }>('mid-2000-pc-devices-v1', {
+  disabled: [],
+  removed: [],
+  power: {},
+});
 
-/** Périphériques désactivés ; la carte réseau, elle, suit la connexion au réseau local. */
-export const useDevicesStore = createSettingsStore<{ disabled: string[] }>('mid-2000-pc-devices-v1', { disabled: [] });
+export const setDevicePower = (id: string, power: DevicePower): void => {
+  const { settings, change } = useDevicesStore.getState();
+  change({ power: { ...settings.power, [id]: power } });
+};
+
+/** Identifiants de tout ce qui est désactivé, carte réseau comprise. */
+export const useDisabledDevices = (): string[] => {
+  const disabled = useDevicesStore((state) => state.settings.disabled);
+  const isLanEnabled = useNetworkStore((state) => state.settings.isLanEnabled);
+  return useMemo(() => (isLanEnabled ? disabled : [...disabled, 'nic']), [disabled, isLanEnabled]);
+};
 
 export const setDeviceEnabled = (id: string, isEnabled: boolean): void => {
   if (id === 'nic') {
@@ -37,4 +39,19 @@ export const setDeviceEnabled = (id: string, isEnabled: boolean): void => {
   const { settings, change } = useDevicesStore.getState();
   const others = settings.disabled.filter((other) => other !== id);
   change({ disabled: isEnabled ? others : [...others, id] });
+};
+
+/** Désinstallé, un périphérique ne sert plus, jusqu'à ce que Windows le retrouve. */
+export const removeDevice = (id: string): void => {
+  setDeviceEnabled(id, false);
+  const { settings, change } = useDevicesStore.getState();
+  change({ removed: [...settings.removed.filter((other) => other !== id), id] });
+};
+
+/** Plug-and-Play : ce qui est branché se réinstalle, à la demande ou au démarrage. */
+export const detectDevices = (): void => {
+  const { settings, change } = useDevicesStore.getState();
+  if (settings.removed.length === 0) return;
+  settings.removed.forEach((id) => setDeviceEnabled(id, true));
+  change({ removed: [] });
 };

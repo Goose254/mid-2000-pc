@@ -79,6 +79,7 @@ export const RunDialog: React.FC<RunDialogProps> = ({ windowId }) => {
         <FileDialog
           windowId={windowId}
           mode="open"
+          isBrowse
           filters={[{ label: t('programs'), extensions: ['exe', 'com', 'bat', 'cmd', 'cpl'] }, { label: t('allFiles') }]}
           onSelect={(path) => {
             setCommand(path.includes(' ') ? `"${path}"` : path);

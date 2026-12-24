@@ -10,7 +10,7 @@ import { Select } from '@/components/atoms/Select/Select';
 import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
 import { Dialog } from '@/components/organisms/Dialog/Dialog';
 import { FormDialog } from '@/components/organisms/Dialog/FormDialog';
-import PropertiesIcon from '@/assets/icons/task-properties.svg';
+import PropertiesIcon from '@/assets/console/properties.png';
 import ServiceIcon from '@/assets/icons/services.svg';
 import PauseIcon from '@/assets/icons/service-stop.png';
 import RestartIcon from '@/assets/icons/service-restart.png';
@@ -55,7 +55,7 @@ export const Services: React.FC<SnapInProps> = ({ windowId, tree }) => {
     { label: t('services.stop'), icon: PauseIcon, disabled: !canStop, onClick: control('stop') },
     { label: t('services.restart'), icon: RestartIcon, disabled: !canStop, onClick: control('stop', true) },
     null,
-    { label: t('console.properties'), icon: PropertiesIcon, disabled: !selected, onClick: openProperties },
+    { label: t('console.properties'), icon: PropertiesIcon, isStandard: true, disabled: !selected, onClick: openProperties },
   ];
 
   const move = (event: React.KeyboardEvent) => {

@@ -309,6 +309,8 @@
 
   > .leftElement {
     display: flex;
+    // Un libellé sur deux lignes ne doit pas écraser l'icône (Firefox).
+    flex-shrink: 0;
     align-items: center;
     grid-area: left;
 

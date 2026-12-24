@@ -4,7 +4,7 @@ import styles from './display.module.scss';
 
 import { SheetDialog } from '@/components/organisms/PropertySheet/SheetDialog';
 import MonitorIcon from '@/assets/icons/display.svg';
-import AdapterIcon from '@/assets/icons/device-display.png';
+import AdapterIcon from '@/assets/icons/device-display.svg';
 
 const ADAPTER = [
   ['chip', 'GeForce 7800 GTX'],

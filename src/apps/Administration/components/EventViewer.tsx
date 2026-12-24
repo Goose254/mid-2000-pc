@@ -11,7 +11,7 @@ import ErrorIcon from '@/assets/icons/event-error.png';
 import InfoIcon from '@/assets/icons/event-info.png';
 import SuccessIcon from '@/assets/icons/event-success.png';
 import WarningIcon from '@/assets/icons/event-warning.png';
-import PropertiesIcon from '@/assets/icons/task-properties.svg';
+import PropertiesIcon from '@/assets/console/properties.png';
 import { ConsoleFrame, SnapInProps } from './ConsoleFrame';
 
 const ICONS: Record<EventType, string> = { info: InfoIcon, warning: WarningIcon, error: ErrorIcon, success: SuccessIcon };
@@ -38,7 +38,7 @@ export const EventViewer: React.FC<SnapInProps & { log: EventLog }> = ({ windowI
   const actions = [
     { label: t('events.clear'), disabled: events.length === 0, onClick: () => clearLog(log) },
     null,
-    { label: t('console.properties'), icon: PropertiesIcon, disabled: !selected, onClick: () => setIsOpen(true) },
+    { label: t('console.properties'), icon: PropertiesIcon, isStandard: true, disabled: !selected, onClick: () => setIsOpen(true) },
   ];
   const move = (event: React.KeyboardEvent) => {
     const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
