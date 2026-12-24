@@ -8,15 +8,25 @@
   display: none;
 }
 
-/* La place de l'ascenseur, que le navigateur réserverait lui-même. */
+/* La place de l'ascenseur, que le navigateur réserverait lui-même : la zone utile
+   s'arrête à la bordure. */
 [data-scroll-y][data-scroll-y] {
-  padding-right: calc(var(--scroll-pad-right, 0px) + 17px) !important;
-  scroll-padding-right: 17px;
+  border-right-width: calc(var(--scroll-border-right, 0px) + 17px) !important;
+  border-right-style: solid !important;
 }
 
 [data-scroll-x][data-scroll-x] {
-  padding-bottom: calc(var(--scroll-pad-bottom, 0px) + 17px) !important;
-  scroll-padding-bottom: 17px;
+  border-bottom-width: calc(var(--scroll-border-bottom, 0px) + 17px) !important;
+  border-bottom-style: solid !important;
+}
+
+/* Bordure dont les côtés diffèrent : `xp-scrollbar[data-axis='frame']` la redessine. */
+[data-scroll-y][data-scroll-frame] {
+  border-right-color: transparent !important;
+}
+
+[data-scroll-x][data-scroll-frame] {
+  border-bottom-color: transparent !important;
 }
 
 #root xp-scrollbar {
@@ -54,6 +64,10 @@
   width: 17px;
   height: 17px;
   background: var(--size-grip) right 1px bottom 1px no-repeat var(--face);
+}
+
+#root xp-scrollbar[data-axis='frame'] {
+  pointer-events: none;
 }
 
 #root xp-scrollbar i {

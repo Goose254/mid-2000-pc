@@ -1,6 +1,5 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { OverlayScrollbarsComponent } from 'overlayscrollbars-react';
 import styles from './content.module.scss';
 
 import { fileKind } from '@/common/fs';
@@ -545,11 +544,7 @@ export const ContentView: React.FC = () => {
   const { location } = state;
   const isAwaitingSearch = location.kind === 'search' && !location.query;
   return (
-    <OverlayScrollbarsComponent
-      className={`overlayscrollbars-react ${styles.contentScroll} ${isAwaitingSearch ? styles.searchWatermark : ''}`}
-      options={{ scrollbars: { autoHide: 'never', clickScroll: true } }}
-      defer
-    >
+    <div className={`${styles.contentScroll} ${isAwaitingSearch ? styles.searchWatermark : ''}`}>
       <div
         ref={innerRef}
         role="listbox"
@@ -574,6 +569,6 @@ export const ContentView: React.FC = () => {
         {isAwaitingSearch && <p className={styles.searchHint}>{t('search.hint')}</p>}
         {marquee && <div className={styles.marquee} style={marquee} />}
       </div>
-    </OverlayScrollbarsComponent>
+    </div>
   );
 };

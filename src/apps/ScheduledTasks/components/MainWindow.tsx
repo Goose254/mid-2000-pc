@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { OverlayScrollbarsComponent } from 'overlayscrollbars-react';
 import chrome from '@/apps/Explorer/components/chrome.module.scss';
 
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
@@ -384,12 +383,12 @@ export const ScheduledTasksMainWindow: React.FC<SingleWindowProps> = ({ windowId
         {pane === 'folders' ? (
           <div className={chrome.treePane}>
             <PaneHeader title={tExplorer('toolbar.folders')} closeLabel={tExplorer('closePane')} onClose={() => setPane('tasks')} />
-            <OverlayScrollbarsComponent className={`overlayscrollbars-react ${chrome.treeBody}`} options={{ scrollbars: { autoHide: 'never', clickScroll: true } }} defer>
+            <div className={chrome.treeBody}>
               <TreeView label={tExplorer('toolbar.folders')} location={CONTROL_PANEL} showHidden={false} onSelect={(node) => node.location && goTo(node.location)} />
-            </OverlayScrollbarsComponent>
+            </div>
           </div>
         ) : (
-          <OverlayScrollbarsComponent className={`overlayscrollbars-react ${chrome.taskScroll}`} options={{ scrollbars: { autoHide: 'never', clickScroll: true } }} defer>
+          <div className={chrome.taskScroll}>
             <div className={chrome.taskPane}>
               <Section title={tExplorer('task.otherPlaces')}>
                 <ul className={chrome.taskList}>
@@ -410,7 +409,7 @@ export const ScheduledTasksMainWindow: React.FC<SingleWindowProps> = ({ windowId
                 </div>
               </Section>
             </div>
-          </OverlayScrollbarsComponent>
+          </div>
         )}
         <TaskList
           items={items}

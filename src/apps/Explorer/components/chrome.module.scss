@@ -74,6 +74,10 @@
   box-sizing: border-box;
 }
 
+.taskScroll {
+  overflow: auto;
+}
+
 // Comme sous XP, une fenêtre trop étroite se passe du volet des tâches.
 @container explorer-body (max-width: 430px) {
   .taskScroll {
@@ -300,6 +304,7 @@
 .treeBody {
   flex: 1 1 auto;
   min-height: 0;
+  overflow: auto;
 }
 
 /* --------------------------------------------------------------------------

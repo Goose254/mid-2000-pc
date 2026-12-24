@@ -30,7 +30,7 @@ const NOT_COPIED = new Set(['autofocus', 'data-screen', 'data-colors', 'data-scr
 const SKIPPED = new Set(['script', 'link', 'noscript']);
 type Field = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 const FIELDS = 'input, textarea, select';
-const SCROLLED = '[data-scrollable], [data-overlayscrollbars-viewport]';
+const SCROLLED = '[data-scrollable]';
 
 /** Éléments sous un évènement, du plus précis au plus large, à travers les arbres d'ombre. */
 const pathOf = (event: Event): Element[] => event.composedPath().filter((target): target is Element => target instanceof Element);
