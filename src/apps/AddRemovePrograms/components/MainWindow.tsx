@@ -5,9 +5,12 @@ import styles from './addRemove.module.scss';
 import { updateRow } from '@/apps/InternetExplorer/windowsUpdate';
 import { openPath } from '@/apps/openPath';
 import { APP_REGISTRY, AppDefinition, getAppName } from '@/apps/registry';
+import { programAt } from '@/apps/Programs/exe/programFile';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { WEB_SITES } from '@/common/constants/webSites';
+import { useFsStore } from '@/common/fs';
 import { useComponentsStore } from '@/common/stores/componentsStore';
+import { forgetProgram, InstalledProgram, useInstalledProgramsStore } from '@/common/stores/installedProgramsStore';
 import { programUse, useProgramUseStore } from '@/common/stores/programUseStore';
 import { useUpdatesStore } from '@/common/stores/updatesStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
@@ -48,7 +51,13 @@ const REMOVABLE = APP_REGISTRY.filter((app) => app.installedSize !== undefined);
 const COMPONENTS = [...REMOVABLE, ...APP_REGISTRY.filter((app) => ACCESS_APPS.includes(app.id))];
 
 /** Définitions qui s'ouvrent sur « Taille », « Utilisé » ou le support technique. */
-type Popup = { kind: 'size' | 'frequency' } | { kind: 'support'; app: AppDefinition };
+type Popup = { kind: 'size' | 'frequency' } | { kind: 'support'; name: string; publisher: string; version: string };
+
+/** Une rangée de la liste, et de quoi la trier. */
+interface SortableProgram extends ListedProgram {
+  megabytes: number;
+  use: ReturnType<typeof programUse>;
+}
 
 /** « Ajouter ou supprimer des programmes », d'après la mise en page de `appwiz.cpl` (Service Pack 2). */
 export const AddRemoveMainWindow: React.FC<SingleWindowProps<AddRemoveLaunchArgs>> = ({ windowId, args }) => {
@@ -56,6 +65,9 @@ export const AddRemoveMainWindow: React.FC<SingleWindowProps<AddRemoveLaunchArgs
   const { t: tCommon } = useTranslation();
   const { removed, setRemoved } = useComponentsStore();
   const launches = useProgramUseStore((state) => state.settings.launches);
+  const programs = useInstalledProgramsStore((state) => state.settings.programs);
+  // Ils peuvent disparaître du disque pendant que la liste est ouverte.
+  useFsStore((state) => state.root);
   const updates = useUpdatesStore((state) => state.settings.installed);
   const [pane, setPane] = useState<Pane>(args?.pane ?? 'remove');
   const [selected, setSelected] = useState<string | null>(null);
@@ -63,6 +75,8 @@ export const AddRemoveMainWindow: React.FC<SingleWindowProps<AddRemoveLaunchArgs
   const [showsUpdates, setShowsUpdates] = useState(false);
   const [hasWizard, setHasWizard] = useState(args?.pane === 'components');
   const [confirming, setConfirming] = useState<AppDefinition | null>(null);
+  /** Programme dont le désinstalleur a disparu. */
+  const [orphan, setOrphan] = useState<InstalledProgram | null>(null);
   const [runningApp, setRunningApp] = useState<AppDefinition | null>(null);
   /** Recherche d'un programme d'installation : aucun disque ne peut être inséré. */
   const [disc, setDisc] = useState<'insert' | 'missing' | null>(null);
@@ -81,19 +95,21 @@ export const AddRemoveMainWindow: React.FC<SingleWindowProps<AddRemoveLaunchArgs
 
   const close = () => useWindowsStore.getState().closeWindow(windowId);
   const dateText = (time: number) => new Intl.DateTimeFormat(i18n.language, { dateStyle: 'short' }).format(time);
-  const sizeText = (app: AppDefinition) =>
-    `${(app.installedSize ?? 0).toLocaleString(i18n.language, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${t('megabytes')}`;
+  const sizeText = (megabytes: number) =>
+    `${megabytes.toLocaleString(i18n.language, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${t('megabytes')}`;
 
-  const usageOf = (app: AppDefinition) => programUse(launches[app.id]);
   const byName = (a: AppDefinition, b: AppDefinition) => getAppName(a).localeCompare(getAppName(b));
-  const COMPARE: Record<SortKey, (a: AppDefinition, b: AppDefinition) => number> = {
-    name: byName,
-    size: (a, b) => (b.installedSize ?? 0) - (a.installedSize ?? 0),
-    frequency: (a, b) => FREQUENCIES.indexOf(usageOf(b).frequency) - FREQUENCIES.indexOf(usageOf(a).frequency),
-    last: (a, b) => (usageOf(b).last ?? 0) - (usageOf(a).last ?? 0),
+  const COMPARE: Record<SortKey, (a: SortableProgram, b: SortableProgram) => number> = {
+    name: (a, b) => a.name.localeCompare(b.name),
+    size: (a, b) => b.megabytes - a.megabytes,
+    frequency: (a, b) => FREQUENCIES.indexOf(b.use.frequency) - FREQUENCIES.indexOf(a.use.frequency),
+    last: (a, b) => (b.use.last ?? 0) - (a.use.last ?? 0),
   };
-  const installed = REMOVABLE.filter((app) => !removed.includes(app.id)).sort((a, b) => COMPARE[sortKey](a, b) || byName(a, b));
   const available = REMOVABLE.filter((app) => removed.includes(app.id)).sort(byName);
+
+  const runUninstaller = (program: InstalledProgram) => {
+    if (openPath(program.uninstaller) !== 'opened') setOrphan(program);
+  };
 
   const update = (ids: string[]) => {
     // Un programme ouvert ne peut pas être retiré.
@@ -108,22 +124,36 @@ export const AddRemoveMainWindow: React.FC<SingleWindowProps<AddRemoveLaunchArgs
     return true;
   };
 
-  const installedRows: ListedProgram[] = installed.map((app) => {
-    const { frequency, last } = usageOf(app);
+  /** Colonnes communes aux programmes de Windows et à ceux que l'on a installés. */
+  const sortable = (id: string, name: string, megabytes: number, publisher: string, version: string) => {
+    const use = programUse(launches[id]);
+    const { frequency, last } = use;
     return {
-      id: app.id,
-      name: getAppName(app),
-      icon: app.icons.xsmall || ItemIcon,
+      id,
+      name,
+      megabytes,
+      use,
       facts: [
-        { label: t('size'), value: sizeText(app), onClick: () => setPopup({ kind: 'size' }) },
+        { label: t('size'), value: sizeText(megabytes), onClick: () => setPopup({ kind: 'size' }) },
         { label: t('used'), value: t(frequency), onClick: () => setPopup({ kind: 'frequency' }) },
         ...(last === undefined ? [] : [{ label: t('lastUsed'), value: dateText(last) }]),
       ],
-      detail: <button type="button" onClick={() => setPopup({ kind: 'support', app })}>{t('supportLink')}</button>,
-      hint: t('removeHint'),
-      action: <Button onClick={() => setConfirming(app)}>{t('remove')}</Button>,
+      detail: <button type="button" onClick={() => setPopup({ kind: 'support', name, publisher, version })}>{t('supportLink')}</button>,
     };
-  });
+  };
+  const windowsRows: SortableProgram[] = REMOVABLE.filter((app) => !removed.includes(app.id)).map((app) => ({
+    ...sortable(app.id, getAppName(app), app.installedSize ?? 0, 'Microsoft Corporation', '5.1.2600.5512'),
+    icon: app.icons.xsmall || ItemIcon,
+    hint: t('removeHint'),
+    action: <Button onClick={() => setConfirming(app)}>{t('remove')}</Button>,
+  }));
+  const addedRows: SortableProgram[] = programs.map((program) => ({
+    ...sortable(program.id, `${program.name} ${program.version}`, program.size / 1048576, program.publisher, program.version),
+    icon: programAt(program.exe)?.icon ?? ItemIcon,
+    hint: t('Programs:addRemove.hint'),
+    action: <Button onClick={() => runUninstaller(program)}>{t('Programs:addRemove.change')}</Button>,
+  }));
+  const installedRows = [...windowsRows, ...addedRows].sort((a, b) => COMPARE[sortKey](a, b) || a.name.localeCompare(b.name));
   const updateRows: ListedProgram[] = showsUpdates
     ? updates.map((row) => ({ id: `update:${row.id}`, name: updateRow(row).name, icon: ItemIcon, facts: [{ label: t('installedOn'), value: updateRow(row).date }], hint: t('updateHint') }))
     : [];
@@ -219,8 +249,8 @@ export const AddRemoveMainWindow: React.FC<SingleWindowProps<AddRemoveLaunchArgs
             <strong>{t(`popup.${popup.kind}Title`)}</strong>
             {popup.kind === 'support' ? (
               <>
-                <p>{t('popup.supportText')} <b>{getAppName(popup.app)}</b>.</p>
-                <p>{t('popup.publisher')} Microsoft Corporation<br />{t('popup.version')} 5.1.2600.5512</p>
+                <p>{t('popup.supportText')} <b>{popup.name}</b>.</p>
+                <p>{t('popup.publisher')} {popup.publisher}<br />{t('popup.version')} {popup.version}</p>
               </>
             ) : (
               <p>{t(`popup.${popup.kind}Text`)}</p>
@@ -255,6 +285,21 @@ export const AddRemoveMainWindow: React.FC<SingleWindowProps<AddRemoveLaunchArgs
           }}
           cancelLabel={tCommon('dialog.no')}
           onCancel={() => setConfirming(null)}
+        />
+      )}
+      {orphan && (
+        <MessageBox
+          windowId={windowId}
+          title={t('Programs:addRemove.missingTitle')}
+          icon="warning"
+          message={t('Programs:addRemove.missing', { name: orphan.name })}
+          confirmLabel={tCommon('dialog.yes')}
+          onConfirm={() => {
+            forgetProgram(orphan.id);
+            setOrphan(null);
+          }}
+          cancelLabel={tCommon('dialog.no')}
+          onCancel={() => setOrphan(null)}
         />
       )}
       {disc && (

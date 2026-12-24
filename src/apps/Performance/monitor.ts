@@ -1,4 +1,5 @@
 import { useTaskManagerStore } from '@/apps/TaskManager/stores/taskManagerStore';
+import { useProcessesStore } from '@/common/stores/processesStore';
 import { computeNetworkUsage, computeSystemMetrics } from '@/apps/TaskManager/utils/processMetrics';
 import type { NotepadFont } from '@/apps/Notepad/font';
 import { useAppsStore } from '@/common/stores/appsStore';
@@ -133,8 +134,8 @@ export const readMachine = (): Machine => {
   const isShared = refreshRate !== 'paused' && running.some(({ appId }) => appId === 'taskmgr.exe');
   lastTick = isShared ? tickCount : Math.max(lastTick, tickCount) + 1;
   return {
-    metrics: computeSystemMetrics(running, lastTick, terminatedPids),
-    before: computeSystemMetrics(running, lastTick - 1, terminatedPids),
+    metrics: computeSystemMetrics(running, lastTick, terminatedPids, useProcessesStore.getState().processes),
+    before: computeSystemMetrics(running, lastTick - 1, terminatedPids, useProcessesStore.getState().processes),
     tick: lastTick,
     network: computeNetworkUsage(lastTick),
     uptime: performance.now() / 1000,
@@ -152,6 +153,6 @@ export const instancesOf = (objectId: number): string[] => {
   const list = findObject(objectId)?.instances;
   if (!list) return [];
   const { tickCount, terminatedPids } = useTaskManagerStore.getState();
-  const metrics = computeSystemMetrics(runningPrograms(), tickCount, terminatedPids);
+  const metrics = computeSystemMetrics(runningPrograms(), tickCount, terminatedPids, useProcessesStore.getState().processes);
   return list({ metrics, before: metrics, tick: tickCount, network: 0, uptime: 0 });
 };

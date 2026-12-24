@@ -2,6 +2,7 @@ import { create } from 'zustand';
 
 import { onSessionReset } from '@/common/session';
 import { useAppsStore } from '@/common/stores/appsStore';
+import { useProcessesStore } from '@/common/stores/processesStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { readStored, writeStored } from '@/common/utils/storage';
 
@@ -329,7 +330,8 @@ export const useTaskManagerStore = create<TaskManagerState>((set, get) => ({
     const metrics = computeSystemMetrics(
       runningUserInstances(),
       nextTick,
-      state.terminatedPids
+      state.terminatedPids,
+      useProcessesStore.getState().processes
     );
     const networkUsage = computeNetworkUsage(nextTick);
     // Sans « Onglet toujours actif », le réseau n'est relevé que lorsqu'on le regarde.

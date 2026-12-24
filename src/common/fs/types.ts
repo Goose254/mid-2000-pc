@@ -24,6 +24,8 @@ export interface FsAttributes {
   hidden?: boolean;
   /** À la racine d'un CD inscriptible : copié, mais pas encore gravé. */
   pending?: boolean;
+  /** Téléchargé : Windows demande confirmation avant de l'exécuter. */
+  fromInternet?: boolean;
 }
 
 /** Modèles de dossier : ce que montre le volet des tâches, et l'affichage de départ. */

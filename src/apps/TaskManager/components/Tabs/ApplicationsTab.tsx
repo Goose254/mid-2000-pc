@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import styles from './tabs.module.scss';
 
 import { WindowInfo } from '@/common/types/window';
+import { useProcessesStore } from '@/common/stores/processesStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { Button } from '@/components/atoms/Button/Button';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
@@ -23,6 +24,7 @@ const columnHelper = createColumnHelper<WindowInfo>();
 export const TaskManagerApplicationsTab: React.FC<TaskManagerApplicationsTabProps> = ({ taskManagerWindowId }) => {
   const { t } = useTranslation('TaskManager');
   const windows = useWindowsStore((state) => state.windows);
+  const processes = useProcessesStore((state) => state.processes);
   const selectedId = useTaskManagerStore((state) => state.selectedTaskId);
   const setSelectedId = useTaskManagerStore((state) => state.selectTask);
   const taskView = useTaskManagerStore((state) => state.taskView);
@@ -42,7 +44,7 @@ export const TaskManagerApplicationsTab: React.FC<TaskManagerApplicationsTabProp
         cell: (info) => (
           <div className={styles.taskCell}>
             {info.row.original.icon}
-            <span>{info.getValue()}</span>
+            <span>{processes[info.row.original.appPid]?.title ?? info.getValue()}</span>
           </div>
         ),
         size: 243,
@@ -50,11 +52,11 @@ export const TaskManagerApplicationsTab: React.FC<TaskManagerApplicationsTabProp
       columnHelper.display({
         id: 'state',
         header: t('applications.status'),
-        cell: () => t('applications.running'),
+        cell: (info) => t(processes[info.row.original.appPid]?.isHung ? 'applications.hung' : 'applications.running'),
         size: 101,
       }),
     ],
-    [t]
+    [t, processes]
   );
 
   const commands = taskCommands(taskManagerWindowId);

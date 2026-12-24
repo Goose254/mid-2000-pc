@@ -1,0 +1,92 @@
+.setup {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.bottom {
+  margin-top: auto !important;
+}
+
+.licence {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+
+  textarea {
+    flex: 1;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 90px;
+    margin-bottom: 4px;
+    resize: none;
+  }
+}
+
+.row {
+  display: flex;
+  gap: 6px;
+
+  > :first-child {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.work {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 24px;
+}
+
+.path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uninstall {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px 14px 12px;
+  box-sizing: border-box;
+  background: var(--face, #ece9d8);
+}
+
+.question {
+  display: flex;
+  flex: 1;
+  gap: 14px;
+  align-items: flex-start;
+
+  img {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+  }
+
+  p {
+    margin: 0;
+    line-height: 14px;
+    white-space: pre-line;
+  }
+}
+
+.buttons {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+
+  button {
+    min-width: 75px;
+    height: 23px;
+  }
+}

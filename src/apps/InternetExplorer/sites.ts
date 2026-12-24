@@ -2,6 +2,7 @@
 import { isOnline } from '@/common/stores/networkStore';
 import i18n from 'i18next';
 
+import { programDownload, programValues } from '@/apps/Programs/downloads';
 import { getBaseName, useFsStore } from '@/common/fs';
 import { useComputerStore } from '@/common/stores/computerStore';
 import { useUsersStore } from '@/common/stores/usersStore';
@@ -28,6 +29,9 @@ const PAGES: Record<string, string> = {
   'www.windowsupdate.pc/historique': 'update-history',
   'www.catalogue-windows.pc/': 'catalog',
   'www.msn.pc/': 'msn',
+  'www.essayez-moi.pc/': 'shareware',
+  'www.essayez-moi.pc/rondepi': 'shareware-rondepi',
+  'www.essayez-moi.pc/souffrepc': 'shareware-souffrepc',
 };
 
 export interface DownloadFile {
@@ -35,6 +39,10 @@ export interface DownloadFile {
   content: string;
   /** Octets annoncés. */
   size: number;
+  /** Site qui l'envoie ; Télécharge.pc par défaut. */
+  host?: string;
+  /** Contenu d'un programme, demandé au moment du transfert. */
+  load?: () => Promise<{ content: string; dataUrl: string }>;
 }
 
 /** Fichiers de `www.telecharge.pc/fichiers/`. */
@@ -149,6 +157,7 @@ const fill = async (name: string, html: string, parameters: URLSearchParams): Pr
     computer: escapeHtml(useComputerStore.getState().name),
     date: new Intl.DateTimeFormat(i18n.language, { dateStyle: 'full' }).format(date),
     year: String(date.getFullYear()),
+    ...programValues(),
   };
   return html.replace(/\{\{(\w+)\}\}/g, (whole, key: string) => values[key] ?? whole);
 };
@@ -172,6 +181,8 @@ const findTarget = (url: string): Target => {
   const host = /^[\w-]+\.pc$/.test(hostname) ? `www.${hostname}` : hostname;
   const download = host === 'www.telecharge.pc' && DOWNLOADS[pathname.replace('/fichiers/', '')];
   if (download) return { kind: 'download', file: download() };
+  const program = programDownload(host, pathname);
+  if (program) return { kind: 'download', file: program };
   const name = PAGES[host + pathname] ?? PAGES[`${host}${pathname}/`];
   return name ? { kind: 'web', name } : { kind: 'unreachable' };
 };

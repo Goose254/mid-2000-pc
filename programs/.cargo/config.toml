@@ -1,0 +1,9 @@
+[build]
+target = "wasm32-unknown-unknown"
+
+[target.wasm32-unknown-unknown]
+rustflags = [
+  # 256 Mo au plus par programme : au-delà, l'allocation échoue.
+  "-C", "link-arg=--max-memory=268435456",
+  "-C", "link-arg=-zstack-size=262144",
+]

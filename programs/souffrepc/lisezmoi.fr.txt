@@ -1,0 +1,16 @@
+SouffrePC 1.3
+
+Le PC de gauche a chaud quand tu cliques à droite.
+
+- Le « kévin » est mon unité de mesure. Mon Athlon 64 en fait 100.
+- « Manger 16 Mo » : ouvre le Gestionnaire des tâches à côté, ça monte
+  pour de vrai. Le programme s'arrête à 256 Mo.
+- « Tourner en rond » : le programme ne répond plus et c'est tout. Il faut
+  le tuer avec Ctrl+Alt+Suppr. Ce n'est pas un bug.
+- Les deux boutons du bas font planter le programme. L'erreur est rangée
+  dans l'Observateur d'événements.
+
+Nouveau dans la 1.3 : le PC tire la langue.
+Nouveau dans la 1.2 : les fautes d'orthographe (merci Sophie).
+
+Kévin

@@ -16,6 +16,8 @@ import { extensionOf, fileKind, getBaseName, getParentPath, isNetworkPath, isRoo
 import type { DriveLetter, FolderTemplate, FsDirEntry, FsMedium, FsNodeType, NetworkLetter } from '@/common/fs';
 import { findHost } from '@/common/network/hosts';
 import { useFolderOptionsStore } from '@/common/stores/folderOptionsStore';
+import { programForExtension } from '@/common/stores/installedProgramsStore';
+import { programAt } from '@/apps/Programs/exe/programFile';
 import { FOLDER_ICON_CHOICES } from './folderIcons';
 import { COMPUTER, CONTROL_PANEL, NETWORK_PLACES, SPECIAL_PATHS, TRASH, WORKGROUP } from './locations';
 import type { Location } from './locations';
@@ -395,6 +397,8 @@ const ALWAYS_SHOWN = ['ini', 'inf', 'dll', 'cpl'];
 export const fileTypeLabel = (name: string): string => {
   const extension = extensionOf(name);
   if (extension === '') return text('type.file');
+  const owned = programForExtension(extension)?.opens;
+  if (owned) return owned.label[i18n.language.startsWith('en') ? 'en' : 'fr'];
   const known = KNOWN_TYPES[extension];
   return known ? text(`type.${known}`) : text('type.unknown', { extension: extension.toUpperCase() });
 };
@@ -440,8 +444,9 @@ const EXTENSION_ICONS: Record<string, IconSet> = {
   wmv: uniform(MovieFile),
 };
 
-/** Jeu d'icônes d'un fichier selon son extension. */
-export const fileIconSet = (name: string): IconSet => {
+/** Jeu d'icônes d'un fichier, d'après son nom ou son chemin ; un programme porte la sienne. */
+export const fileIconSet = (path: string): IconSet => {
+  const name = path.slice(path.lastIndexOf('\\') + 1);
   const byExtension = EXTENSION_ICONS[extensionOf(name)];
   if (byExtension) return byExtension;
   switch (fileKind(name)) {
@@ -452,11 +457,16 @@ export const fileIconSet = (name: string): IconSet => {
     case 'audio':
       return AUDIO_ICONS;
     case 'program': {
+      const program = path === name ? undefined : programAt(path);
+      if (program !== undefined) return uniform(program?.icon ?? ProgramFile);
       const icons = findAppByExecutable(name)?.icons;
       return icons ? iconSet(icons.xsmall, icons.small, icons.medium, icons.large) : uniform(ProgramFile);
     }
-    default:
-      return FILE_GENERIC_ICONS;
+    default: {
+      const owner = programForExtension(extensionOf(name));
+      const program = owner && programAt(owner.exe);
+      return program ? uniform(program.icon) : FILE_GENERIC_ICONS;
+    }
   }
 };
 
@@ -478,7 +488,7 @@ export const folderIconSet = (path: string): IconSet => {
 
 /** Jeu d'icônes d'une entrée (fichier ou sous-dossier). */
 export const entryIconSet = (entry: Pick<FsDirEntry, 'name' | 'type' | 'path'>): IconSet =>
-  entry.type === 'folder' ? folderIconSet(entry.path) : fileIconSet(entry.name);
+  entry.type === 'folder' ? folderIconSet(entry.path) : fileIconSet(entry.path || entry.name);
 
 /** Icône 16px d'un dossier (arborescence, volet des tâches). */
 export const folderIcon = (path: string): string => pickIcon(folderIconSet(path), 16);

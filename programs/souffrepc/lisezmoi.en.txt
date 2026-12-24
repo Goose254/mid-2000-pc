@@ -1,0 +1,16 @@
+SouffrePC 1.3
+
+The PC on the left gets hot when you click on the right.
+
+- The "kevin" is my own unit. My Athlon 64 scores 100.
+- "Eat 16 MB": open Task Manager next to it, it really goes up. The
+  program stops at 256 MB.
+- "Run in circles": the program stops responding and that is all. You have
+  to kill it with Ctrl+Alt+Del. This is not a bug.
+- The two buttons at the bottom crash the program. The error goes to the
+  Event Viewer.
+
+New in 1.3: the PC sticks its tongue out.
+New in 1.2: the spelling (thanks Sophie).
+
+Kévin

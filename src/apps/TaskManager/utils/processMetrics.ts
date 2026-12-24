@@ -1,4 +1,5 @@
 import i18n from 'i18next';
+import type { ProcessState } from '@/common/stores/processesStore';
 import { AppInstance } from '@/common/types/appTemplate';
 
 /**
@@ -293,11 +294,13 @@ function buildMetric(
  * @param userInstances Instances d'applications réellement en cours (fenêtrées).
  * @param tick Temps virtuel.
  * @param terminatedPids pids des processus système synthétiques déjà terminés.
+ * @param measured Programmes qui ont leur propre fil : leurs vraies mesures.
  */
 export function computeSystemMetrics(
   userInstances: AppInstance[],
   tick: number,
-  terminatedPids: ReadonlySet<string> = new Set()
+  terminatedPids: ReadonlySet<string> = new Set(),
+  measured: Record<string, ProcessState> = {}
 ): SystemMetrics {
   // Processus système « de base » (hors processus inactif, traité à part) et
   // hors ceux que l'utilisateur a terminés.
@@ -307,9 +310,12 @@ export function computeSystemMetrics(
 
   // Applications réellement ouvertes par l'utilisateur (winmine.exe, taskmgr.exe,
   // explorer.exe si le Poste de travail est ouvert, ...). Toujours « normal ».
-  const userProcesses = userInstances.map((instance) =>
-    buildMetric(instance.pid, instance.appId, 'normal', undefined, tick)
-  );
+  const userProcesses = userInstances.map((instance) => {
+    const metric = buildMetric(instance.pid, instance.appId, 'normal', undefined, tick);
+    const real = measured[instance.pid];
+    if (!real) return metric;
+    return { ...metric, cpu: real.cpu, memoryKo: real.memory, peakMemoryKo: real.peakMemory, memoryDeltaKo: 0, virtualMemoryKo: real.memory, threads: 1 };
+  });
 
   const realProcesses = [...userProcesses, ...baseProcesses];
 

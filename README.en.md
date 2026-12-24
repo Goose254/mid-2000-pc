@@ -34,6 +34,10 @@ its windows, taskbar and Start menu.
   Documents print, with page setup and preview.
 - **Internet Explorer**: a small period Web that ships with the PC, history,
   favorites, downloads to the virtual disk, security options.
+- **Real programs to install**: the "Essayez-Moi" site offers shareware written
+  in Rust for this project. You download, install and uninstall it; each program
+  runs on its own, can stop responding or crash, and can be ended from Task
+  Manager.
 - **Mail and messaging**: Outlook Express, Address Book and Windows Messenger,
   with correspondents who live inside the PC.
 - **Games**: Minesweeper, Solitaire, FreeCell, Spider Solitaire, Hearts,
@@ -74,6 +78,7 @@ src/
 │   └── i18n/          fr / en catalogues
 ├── components/        shell components: atoms, molecules, organisms, templates
 └── i18n.ts            i18next initialisation
+programs/              programs in Rust, compiled to WebAssembly
 ```
 
 **From power-on to the desktop.** `src/App.tsx` holds a state machine
@@ -124,6 +129,12 @@ API close to a real file system (`stat`, `readDir`, `readFile`, `writeFile`,
 copy and then saved to `localStorage` (key `mid-2000-pc-fs-v1`); on first
 launch an initial tree is created. Explorer and every program that
 opens a document are built on it.
+
+**Programs in Rust.** `src/apps/Programs` runs WebAssembly modules stored on the
+virtual disk, each in its own Web Worker, and shows their controls with the
+simulator's components. The `.wasm` files are versioned: Rust is only needed to
+rebuild them (`npm run programs`). To write one, see
+[programs/README.md](programs/README.md) (in French).
 
 **Tests.** Vitest covers the logic that has no interface: file system, windows,
 registry, commands, document formats, game rules. Playwright (`e2e/`) checks the

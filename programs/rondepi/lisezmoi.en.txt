@@ -1,0 +1,31 @@
+RONDÉPI 2.1
+
+GETTING STARTED
+Choose Circle, Ring or Path, then drag with the mouse in the field. Near
+the middle, the figure centres itself. "Repeated" places the same figure
+several times around the middle.
+
+To remove a figure, choose it in the list, then press Delete. Ctrl+Z
+removes the last one.
+
+THE PHOTO
+The slider sets the time. Early in the morning and in the evening, shadows
+are long and the edges are much clearer. At noon, everything looks flat.
+File > Aerial Photo saves a picture in My Pictures.
+
+THE CONTEST PRINT
+It is much finer, and much longer. During the computation, Windows writes
+"Not Responding" in the title. It has not crashed. I have received forty
+messages about this: let it finish.
+
+AREA AND HOURS
+The program counts the flattened stalks. Two people, a board and a rope do
+about 620 m² an hour. I measured it, in my brother-in-law's field, with his
+permission.
+
+NEW IN 2.1
+- rapeseed is less green;
+- the tractor tracks have the right spacing (thanks to Mr Pruvost);
+- you can stop the night with Escape.
+
+Nadège Talvard

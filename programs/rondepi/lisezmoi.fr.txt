@@ -1,0 +1,31 @@
+RONDÉPI 2.1
+
+POUR COMMENCER
+Choisissez Rond, Couronne ou Allée, puis tirez avec la souris dans le
+champ. Près du milieu, la figure se centre toute seule. « Répétée » pose la
+même figure plusieurs fois autour du milieu.
+
+Pour retirer une figure, choisissez-la dans la liste, puis Suppr. Ctrl+Z
+retire la dernière.
+
+LA PHOTO
+Le curseur règle l'heure. Tôt le matin et le soir, les ombres sont longues
+et on voit bien mieux les bords. À midi, tout s'écrase.
+Fichier > Photo aérienne enregistre une image dans Mes images.
+
+LE TIRAGE DE CONCOURS
+Il est beaucoup plus fin, et beaucoup plus long. Pendant le calcul, Windows
+écrit « Ne répond pas » dans le titre. Ce n'est pas planté. J'ai reçu
+quarante messages à ce sujet : laissez-le finir.
+
+LA SURFACE ET LES HEURES
+Le programme compte les épis couchés. Deux personnes, une planche et une
+corde font à peu près 620 m² à l'heure. J'ai mesuré, sur le champ de mon
+beau-frère, avec son accord.
+
+NOUVEAU DANS LA 2.1
+- le colza est moins vert ;
+- les traces de tracteur ont le bon écartement (merci à M. Pruvost) ;
+- on peut arrêter la nuit avec Échap.
+
+Nadège Talvard

@@ -23,6 +23,7 @@ export type {
 } from './types';
 export { FsError } from './errors';
 export type { FsErrorCode } from './errors';
+export { isInUse, lockFile } from './locks';
 export {
   DRIVE,
   isRoot,

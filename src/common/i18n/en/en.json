@@ -341,6 +341,7 @@
         "networkPlaces": "My Network Places"
     },
     "files": {
+        "invalid": "\"{{name}}\" is not a valid Win32 application.",
         "newFolder": "New Folder",
         "newTextDocument": "New Text Document",
         "copyOf": "Copy of {{name}}",
@@ -359,6 +360,7 @@
             "EUNFORMATTED": "the disk in the drive is not formatted.",
             "EREADONLYDISK": "the files on this CD-ROM drive are read-only. You cannot copy or move files to this CD-ROM drive.",
             "ENOSPC": "there is not enough free disk space.\n\nDelete one or more files to free disk space, and then try again.",
+            "EBUSY": "access is denied.\n\nMake sure that the file is not currently in use: close the program, then try again.",
             "EACCES": "access is denied.\n\nYou do not have permission to modify the files in this shared folder. Contact the administrator of this server.",
             "ENETPATH": "the network path was not found."
         },

@@ -1,0 +1,19 @@
+[workspace]
+resolver = "2"
+members = ["sdk", "rondepi", "souffrepc"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+# Petits fichiers, et toujours les mêmes octets pour les mêmes sources.
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+debug = false
+incremental = false

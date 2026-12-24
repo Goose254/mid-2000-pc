@@ -1,0 +1,16 @@
+{
+  "id": "rondepi",
+  "name": "Rondépi",
+  "version": "2.1",
+  "publisher": "Nadège Talvard",
+  "description": {
+    "fr": "Dessine des ronds dans les blés",
+    "en": "Draws crop circles"
+  },
+  "exe": "rondepi.exe",
+  "opens": {
+    "extension": "rde",
+    "label": { "fr": "Champ Rondépi", "en": "Rondépi Field" }
+  },
+  "setup": { "file": "rondepi21.exe", "folder": "Rondépi" }
+}
