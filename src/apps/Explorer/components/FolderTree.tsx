@@ -1,6 +1,5 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { OverlayScrollbarsComponent } from 'overlayscrollbars-react';
 import styles from './chrome.module.scss';
 
 import { PaneHeader } from '@/components/atoms/PaneHeader/PaneHeader';
@@ -17,11 +16,7 @@ export const FolderTree: React.FC = () => {
   return (
     <div className={styles.treePane}>
       <PaneHeader title={t('toolbar.folders')} closeLabel={t('closePane')} onClose={() => dispatch({ type: 'togglePane', pane: 'folders' })} />
-      <OverlayScrollbarsComponent
-        className={`overlayscrollbars-react ${styles.treeBody}`}
-        options={{ scrollbars: { autoHide: 'never', clickScroll: true } }}
-        defer
-      >
+      <div className={styles.treeBody}>
         <TreeView
           label={t('toolbar.folders')}
           location={state.location}
@@ -35,7 +30,7 @@ export const FolderTree: React.FC = () => {
             if (drive) open(driveToItem(drive));
           }}
         />
-      </OverlayScrollbarsComponent>
+      </div>
     </div>
   );
 };

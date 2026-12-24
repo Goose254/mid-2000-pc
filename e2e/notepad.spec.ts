@@ -54,3 +54,30 @@ test('ouvrir, rechercher et remplacer', async ({ xp, page }) => {
   await page.keyboard.press('Control+z');
   await expect(text).toHaveValue('un deux un');
 });
+
+test("la fin d'une ligne cachée par l'ascenseur vertical s'atteint en défilant", async ({ xp }) => {
+  await xp.run('notepad');
+  const notepad = xp.window('Bloc-notes');
+  const text = notepad.locator('textarea');
+  await expect(text).toBeFocused();
+  const horizontal = notepad.locator('xp-scrollbar[data-axis=x]');
+  await text.fill('court');
+  await expect(horizontal).toHaveAttribute('data-off');
+
+  // La dernière lettre tombe sous l'ascenseur, sans dépasser la fenêtre.
+  const width = await text.evaluate((element: HTMLTextAreaElement) => {
+    const pen = document.createElement('canvas').getContext('2d')!;
+    pen.font = getComputedStyle(element).font;
+    return pen.measureText('m').width;
+  });
+  const left = (await text.boundingBox())!.x;
+  const bar = (await notepad.locator('xp-scrollbar[data-axis=y]').boundingBox())!;
+  const letters = Math.floor((bar.x + bar.width - left - 4) / width);
+  expect(left + 2 + letters * width).toBeGreaterThan(bar.x + 1);
+  await text.fill('m'.repeat(letters));
+
+  await expect(horizontal).not.toHaveAttribute('data-off');
+  await text.evaluate((element) => element.scrollTo(element.scrollWidth, 0));
+  const end = await text.evaluate((element) => element.scrollLeft);
+  expect(left + 2 + letters * width - end).toBeLessThanOrEqual(bar.x + 1);
+});
