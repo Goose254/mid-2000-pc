@@ -2,7 +2,7 @@
 
 export type DeviceClass =
   | 'network' | 'display' | 'keyboards' | 'optical' | 'disks' | 'monitors' | 'processors' | 'mice' | 'audio' | 'usb'
-  | 'computer' | 'ide' | 'floppyControllers' | 'floppies' | 'ports' | 'system' | 'legacy';
+  | 'computer' | 'ide' | 'floppyControllers' | 'floppies' | 'ports' | 'system' | 'legacy' | 'unknown';
 
 export type ResourceKind = 'dma' | 'io' | 'irq' | 'memory';
 
@@ -21,7 +21,7 @@ export interface Device {
   service?: string;
   /** Fichiers du pilote, dans `system32\\drivers` sauf chemin donné. */
   files: string[];
-  driver: { provider: string; date: string; version: string };
+  driver: { provider: string; date: string; version: string; isSigned?: boolean };
   /** Emplacement PCI, ou texte déjà écrit. */
   location?: string;
   resources?: [kind: ResourceKind, value: string][];
@@ -36,7 +36,7 @@ const board = ({ files = [], driver = microsoft(), ...device }: Vital): Device =
 
 export const DEVICES: Device[] = [
   { id: 'nic', name: 'NVIDIA nForce Networking Controller', maker: 'NVIDIA', class: 'network', parent: 'pci', hardwareId: 'PCI\\VEN_10DE&DEV_0057&SUBSYS_81411043&REV_A3', service: 'NVENETFD', files: ['NVENETFD.sys'], driver: nvidia('4.8.2.0', '2005-06-14'), location: '0,10,0', resources: [['memory', 'D2002000 - D2002FFF'], ['io', 'B000 - B007'], ['irq', '20']] },
-  { id: 'gpu', name: 'NVIDIA GeForce 7800 GTX', maker: 'NVIDIA', class: 'display', isVital: true, parent: 'pci', hardwareId: 'PCI\\VEN_10DE&DEV_0091&SUBSYS_C5141043&REV_A1', service: 'nv', files: ['nv4_mini.sys', '..\\nv4_disp.dll', '..\\nvcpl.dll'], driver: nvidia('7.7.7.2', '2005-06-24'), location: '1,0,0', resources: [['memory', 'D0000000 - D0FFFFFF'], ['memory', 'C0000000 - CFFFFFFF'], ['memory', 'D1000000 - D1FFFFFF'], ['irq', '18'], ['io', '03B0 - 03BB'], ['io', '03C0 - 03DF'], ['memory', '000A0000 - 000BFFFF']] },
+  { id: 'gpu', name: 'NVIDIA GeForce 7800 GTX', maker: 'NVIDIA', class: 'display', parent: 'pci', hardwareId: 'PCI\\VEN_10DE&DEV_0091&SUBSYS_C5141043&REV_A1', service: 'nv', files: ['nv4_mini.sys', '..\\nv4_disp.dll', '..\\nvcpl.dll'], driver: nvidia('7.7.7.2', '2005-06-24'), location: '1,0,0', resources: [['memory', 'D0000000 - D0FFFFFF'], ['memory', 'C0000000 - CFFFFFFF'], ['memory', 'D1000000 - D1FFFFFF'], ['irq', '18'], ['io', '03B0 - 03BB'], ['io', '03C0 - 03DF'], ['memory', '000A0000 - 000BFFFF']] },
   { id: 'keyboard', name: 'Microsoft Natural Keyboard', maker: 'Microsoft', class: 'keyboards', isVital: true, parent: 'isa', hardwareId: 'ACPI\\PNP0303', service: 'i8042prt', files: ['i8042prt.sys', 'kbdclass.sys'], driver: microsoft(), resources: [['io', '0060 - 0060'], ['io', '0064 - 0064'], ['irq', '1']] },
   { id: 'dvd', name: 'PLEXTOR DVDR PX-716A', class: 'optical', parent: 'ide-primary', hardwareId: 'IDE\\CdRomPLEXTOR_DVDR___PX-716A___________________1.08____', service: 'cdrom', files: ['cdrom.sys', 'imapi.sys', 'redbook.sys'], driver: microsoft('5.1.2535.0'), location: 'ide' },
   { id: 'disk', name: 'ST3120026AS', class: 'disks', isVital: true, parent: 'sata', hardwareId: 'IDE\\DiskST3120026AS_____________________________3.05____', service: 'disk', files: ['disk.sys', 'PartMgr.sys'], driver: microsoft('5.1.2535.0'), location: 'ide' },

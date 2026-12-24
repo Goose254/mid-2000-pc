@@ -325,7 +325,8 @@
         "mapDrive": "Map Network Drive",
         "unmapDrive": "Disconnect Network Drives",
         "winChat": "Chat",
-        "updateDriver": "Hardware Update Wizard"
+        "updateDriver": "Hardware Update Wizard",
+        "driverSetup": "Setup"
     },
     "places": {
         "myComputer": "My Computer",
@@ -515,6 +516,10 @@
         "diskFull": {
             "title": "Low Disk Space",
             "text": "You are running out of disk space on Local Disk (C:). Your latest changes are not saved.\nTo free space, click here."
+        },
+        "lowResolution": {
+            "title": "Display Settings",
+            "text": "Do you want Windows to automatically correct your screen resolution and color depth setting? Click this balloon."
         }
     },
     "wizard": {
@@ -690,5 +695,12 @@
             "home": "Home Edition",
             "professional": "Professional"
         }
+    },
+    "screen": {
+        "title": "Monitor Settings",
+        "keep": "Your desktop has been reconfigured. Do you want to keep these settings?",
+        "revert": "Reverting in {{count}} seconds",
+        "outOfRange": "OUT OF RANGE",
+        "frequencies": "H: {{horizontal}} kHz   V: {{vertical}} Hz"
     }
 }

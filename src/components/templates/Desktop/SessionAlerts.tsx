@@ -1,12 +1,18 @@
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import type { UpdateDriverLaunchArgs } from '@/apps/Administration/devices/launchArgs';
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import { openPath } from '@/apps/openPath';
 import { startScheduler } from '@/apps/ScheduledTasks/scheduler';
 import { startSystemRestore } from '@/apps/SystemRestore/session';
+import { devicesWithoutDriver } from '@/common/drivers/install';
 import { useFsStore } from '@/common/fs';
+import { isRemoteSession } from '@/common/network/link';
+import { BASIC_MODES, isSameSize } from '@/common/screen/screenModes';
+import { changeScreen, useScreenStore } from '@/common/screen/screenStore';
 import { useAppsStore } from '@/common/stores/appsStore';
+import { useDeviceStatusStore } from '@/common/stores/devicesStore';
 import { useDiskSpaceStore } from '@/common/stores/diskSpaceStore';
 import { useBalloonStore } from '@/common/stores/balloonStore';
 import { useLanStatus, useNetworkStore } from '@/common/stores/networkStore';
@@ -21,6 +27,8 @@ const TOUR_KEY = 'mid-2000-pc-tour-v1';
 const TOUR_MS = 12_000;
 const STARTUP_MS = 1_500;
 const SECURITY_MS = 25_000;
+const HARDWARE_MS = 2_500;
+const DISPLAY_MS = 6_000;
 
 /** Ce que Windows signale de lui-même : la visite guidée, la sécurité, le réseau. */
 export const SessionAlerts: React.FC = () => {
@@ -63,6 +71,30 @@ export const SessionAlerts: React.FC = () => {
     window.addEventListener('beforeunload', warn);
     return () => window.removeEventListener('beforeunload', warn);
   }, [isDiskFull]);
+
+  // Matériel sans pilote : son assistant s'ouvre. Pour un écran trop petit sans raison à régler, une bulle suffit.
+  useEffect(() => {
+    if (isRemoteSession() || useSystemStore.getState().isSafeMode) return;
+    const hardware = window.setTimeout(() => {
+      const { launchApp } = useAppsStore.getState();
+      devicesWithoutDriver().forEach(({ id }) => void launchApp('newdev.dll', { device: id, isNew: true } satisfies UpdateDriverLaunchArgs));
+    }, HARDWARE_MS);
+    const display = window.setTimeout(() => {
+      const isKnown = devicesWithoutDriver().every(({ id }) => id !== 'gpu');
+      if (!isKnown || !useDeviceStatusStore.getState().hasBasicVideo || !isSameSize(useScreenStore.getState().settings.basicSize, BASIC_MODES[0])) return;
+      useBalloonStore.getState().show({
+        anchor: 'clock',
+        title: latest.current('lowResolution.title'),
+        text: latest.current('lowResolution.text'),
+        icon: 'info',
+        onClick: () => changeScreen({ basicSize: BASIC_MODES[1] }),
+      });
+    }, DISPLAY_MS);
+    return () => {
+      window.clearTimeout(hardware);
+      window.clearTimeout(display);
+    };
+  }, []);
 
   useEffect(startScheduler, []);
   useEffect(startSystemRestore, []);

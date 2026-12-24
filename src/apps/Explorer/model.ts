@@ -12,7 +12,7 @@
  */
 import i18n from 'i18next';
 import { SYSTEM_ICONS, systemPlaceName } from './systemFolders';
-import { extensionOf, fileKind, getBaseName, getParentPath, isNetworkPath, isRoot, mediumIn, NETWORK_DRIVES, normalizePath, occupiedBytes, ROOT_PATH, splitPath, useFsStore } from '@/common/fs';
+import { extensionOf, fileKind, getBaseName, getParentPath, isNetworkPath, isPressed, isRoot, mediumIn, NETWORK_DRIVES, normalizePath, occupiedBytes, ROOT_PATH, splitPath, useFsStore } from '@/common/fs';
 import type { DriveLetter, FolderTemplate, FsDirEntry, FsMedium, FsNodeType, NetworkLetter } from '@/common/fs';
 import { findHost } from '@/common/network/hosts';
 import { useFolderOptionsStore } from '@/common/stores/folderOptionsStore';
@@ -258,7 +258,7 @@ export const VIRTUAL_DRIVES: VirtualDrive[] = [
 ];
 
 /** Un CD change l'icône de son lecteur. */
-const DISC_ICONS: Partial<Record<FsMedium['kind'], string>> = { audio: CdAudio, system: CdRom, cdr: CdR, cdrw: CdRw };
+const DISC_ICONS: Partial<Record<FsMedium['kind'], string>> = { audio: CdAudio, system: CdRom, drivers: CdRom, cdr: CdR, cdrw: CdRw };
 
 /** `A` → `A:`. */
 export const letterOf = ({ id }: Pick<VirtualDrive, 'id'>): DriveLetter => `${id}:` as DriveLetter;
@@ -299,9 +299,10 @@ const WINDOWS_BYTES = 1.4 * 1024 ** 3;
 
 /** Les lecteurs tels qu'ils sont : disque inséré, nom de volume, espace libre. Une clé retirée n'a plus de lecteur. */
 export const drives = (): VirtualDrive[] => {
-  const { media, root } = useFsStore.getState();
+  const { media, root, offline } = useFsStore.getState();
   const local = VIRTUAL_DRIVES.flatMap((drive): VirtualDrive[] => {
     const letter = letterOf(drive);
+    if (offline.includes(letter)) return [];
     if (letter === 'C:') {
       const { capacity } = root;
       return [{ ...drive, volume: root.label, ...(capacity && { totalBytes: capacity, freeBytes: Math.max(0, capacity - WINDOWS_BYTES) }) }];
@@ -309,7 +310,6 @@ export const drives = (): VirtualDrive[] => {
     const medium = mediumIn(media, letter);
     if (!medium) return drive.id === 'E' ? [] : [drive];
     const used = medium.root ? occupiedBytes(medium.root) : 0;
-    const isPressed = medium.kind === 'system' || medium.kind === 'audio';
     const icon = drive.id === 'D' ? mediumIcon(medium) : drive.icon;
     return [{
       ...drive,
@@ -318,8 +318,8 @@ export const drives = (): VirtualDrive[] => {
       medium,
       volume: medium.root?.label,
       location: medium.root && folderLocation(`${letter}\\`),
-      totalBytes: medium.root ? (isPressed ? used : medium.capacity) : undefined,
-      freeBytes: medium.root ? (isPressed ? 0 : medium.capacity - used) : undefined,
+      totalBytes: medium.root ? (isPressed(medium) ? used : medium.capacity) : undefined,
+      freeBytes: medium.root ? (isPressed(medium) ? 0 : medium.capacity - used) : undefined,
     }];
   });
   return [...local, ...networkDrives()];

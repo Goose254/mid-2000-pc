@@ -53,6 +53,7 @@ const readable = (disk: Disk, path: string): FsFolderNode => {
   if (volume) return volume;
   if (/^[a-z]:$/i.test(drive) && !DRIVES.some((letter) => letter === drive) && !disk.network?.drives[drive as NetworkLetter]) throw new FsError('EINVAL', `Lecteur inconnu : ${drive}`, path);
   if (!DRIVES.some((letter) => letter === drive)) throw new FsError('ENETPATH', `Partage introuvable : ${drive}`, path);
+  if (disk.offline?.some((letter) => letter === drive)) throw new FsError('EINVAL', `Lecteur absent : ${drive}`, path);
   throw new FsError(mediumIn(disk.media, drive) ? 'EUNFORMATTED' : 'ENOTREADY', `Lecteur illisible : ${drive}`, path);
 };
 
@@ -132,6 +133,8 @@ export interface FsState {
   media: FsMedium[];
   /** Dossiers partagés de l'autre ordinateur, et lecteurs réseau. */
   network: NetworkDisk;
+  /** Lecteurs dont le matériel ne répond pas (`common/drivers`). */
+  offline: DriveLetter[];
 
   // --- Lecture ---
   /** Nœud à ce chemin, `null` s'il n'existe pas ou si le lecteur est vide. */
@@ -153,6 +156,8 @@ export interface FsState {
    * `dataUrl` porte le contenu d'une image ou d'un son.
    */
   writeFile: (path: string, content: string, dataUrl?: string) => void;
+  /** Crée un dossier déjà rempli ; son nom doit être libre. */
+  addFolder: (path: string, children: FsNode[]) => void;
   /** Crée un dossier (récursif optionnel). */
   mkdir: (path: string, options?: { recursive?: boolean }) => void;
   /** Renomme un nœud (dans son dossier courant). */
@@ -188,6 +193,8 @@ export interface FsState {
   receiveChanges: (share: string, changes: FsChange[]) => void;
   /** Le reflet du réseau a changé. */
   setNetwork: (network: Partial<NetworkDisk>) => void;
+  /** Des lecteurs disparaissent de Windows, ou y reviennent ; leur disque y reste. */
+  setOffline: (drives: DriveLetter[]) => void;
 
   // --- Lecteurs amovibles ---
   /** Glisse un disque dans son lecteur, à la place de celui qui y était. */
@@ -225,7 +232,7 @@ export const useFsStore = create<FsState>((set, get) => {
     mutate: (disk: Disk, trash: TrashItem[]) => Disk & { trash: TrashItem[] },
   ): void => {
     set((state) => {
-      const disk = { root: cloneNode(state.root), media: structuredClone(state.media), network: { ...state.network, shares: state.network.shares.map(cloneNode) } };
+      const disk = { root: cloneNode(state.root), media: structuredClone(state.media), network: { ...state.network, shares: state.network.shares.map(cloneNode) }, offline: state.offline };
       const trash = state.trash.slice();
       const next = mutate(disk, trash);
       settle(state.media, next.media);
@@ -243,6 +250,8 @@ export const useFsStore = create<FsState>((set, get) => {
     trash: initial.trash,
     media: initial.media,
     network: NO_NETWORK,
+    offline: [],
+    setOffline: (offline) => set({ offline }),
     node: (path) => {
       try {
         return resolveByPath(get(), path);
@@ -320,6 +329,15 @@ export const useFsStore = create<FsState>((set, get) => {
         parent.modifiedAt = now;
         return { ...disk, trash };
       }),
+
+    addFolder: (path, children) => {
+      get().mkdir(path);
+      applyMutation((disk, trash) => {
+        const folder = resolveNode(writable(disk, path), splitPath(path).segments) as FsFolderNode;
+        folder.children = children.map(freshCopy);
+        return { ...disk, trash };
+      });
+    },
 
     mkdir: (path, options) =>
       applyMutation((disk, trash) => {

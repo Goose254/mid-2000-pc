@@ -1,8 +1,10 @@
 /** Ouverture d'un fichier, d'un dossier ou d'une adresse Web avec ce qui sait le lire. */
+import { packageOfSetup } from '@/common/drivers/packages';
 import { DriveLetter, extensionOf, fileKind, getBaseName, normalizePath, useFsStore } from '@/common/fs';
 import { findHost, sharesFiles } from '@/common/network/hosts';
 import { useAppsStore } from '@/common/stores/appsStore';
 import type { DriveLaunchArgs } from './Drives/launchArgs';
+import type { DriverSetupLaunchArgs } from './DriverSetup/launchArgs';
 import type { ExplorerLaunchArgs } from './Explorer/locations';
 import type { InternetExplorerLaunchArgs } from './InternetExplorer/main';
 import { useRecentDocumentsStore } from '@/common/stores/recentDocumentsStore';
@@ -54,6 +56,11 @@ export const openPath = (path: string): OpenResult => {
     case 'program': {
       if (name.toLowerCase() === 'control.exe') {
         runControl();
+        return 'opened';
+      }
+      const setup = fs.readFile(target);
+      if (packageOfSetup(setup)) {
+        launchApp('drvsetup.exe', { setup } satisfies DriverSetupLaunchArgs);
         return 'opened';
       }
       const app = findAppByExecutable(name);

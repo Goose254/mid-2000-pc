@@ -107,10 +107,14 @@
         "quality": "Color quality",
         "pixels": "{{width}} by {{height}} pixels",
         "bits": "Highest ({{count}} bit)",
-        "note": "The resolution follows the size of the browser window.",
+        "note": "This resolution follows the size of the browser window.",
         "less": "Less",
         "more": "More",
-        "troubleshoot": "Troubleshoot..."
+        "troubleshoot": "Troubleshoot...",
+        "basicMonitor": "(Default Monitor) on Standard VGA Graphics Adapter",
+        "optimalPixels": "{{width}} by {{height}} pixels",
+        "medium": "Medium ({{count}} bit)",
+        "sixteenColors": "16 colors"
     },
     "effects": {
         "title": "Effects",
@@ -151,6 +155,18 @@
         "plugAndPlay": "Plug and Play Monitor",
         "monitorSettings": "Monitor settings",
         "refreshRate": "Screen refresh rate:",
-        "hertz": "{{value}} Hertz"
+        "hertz": "{{value}} Hertz",
+        "basicTitle": "(Default Monitor) and Standard VGA Graphics Adapter",
+        "basicAdapter": "Standard VGA Graphics Adapter",
+        "defaultMonitor": "Default Monitor",
+        "properties": "Properties",
+        "listModes": "List All Modes...",
+        "modes": "List All Modes",
+        "validModes": "List of valid modes",
+        "mode4": "{{width}} by {{height}}, 16 Colors, {{refresh}}",
+        "mode16": "{{width}} by {{height}}, High Color (16 bit), {{refresh}}",
+        "mode32": "{{width}} by {{height}}, True Color (32 bit), {{refresh}}",
+        "hide": "Hide modes that this monitor cannot display",
+        "hideWarning": "Clearing this check box allows you to select display modes that this monitor cannot display correctly. This may lead to an unusable display and/or damaged hardware."
     }
 }

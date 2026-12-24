@@ -46,7 +46,8 @@
         "cd-music": "CD audio « Pour l'ordinateur »",
         "cd-r": "CD-R (700 Mo)",
         "cd-rw": "CD-RW (700 Mo)",
-        "usb-key": "Clé USB de 128 Mo"
+        "usb-key": "Clé USB de 128 Mo",
+        "cd-drivers": "CD « Pilotes et utilitaires »"
     },
     "autoPlay": {
         "intro": "Windows peut exécuter la même action chaque fois que vous insérez un disque ou que vous connectez un périphérique avec ce type de fichier :",

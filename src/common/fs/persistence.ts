@@ -12,7 +12,7 @@ import { useDiskSpaceStore } from '../stores/diskSpaceStore';
 import { DiskStorage, openDiskStorage } from './diskStorage';
 import { createInitialRoot } from './initialTree';
 import { addSampleFavorites, addSampleMusic, addSamplePictures, removeFormerSamples, restoreSystemFiles, shareDocuments } from './systemFiles';
-import { createMedia, DRIVE_OF, refreshSystemDisc } from './media';
+import { createMedia, DRIVE_OF, refreshDiscs } from './media';
 import { FsFolderNode, FsMedium, FsNode, PersistedFs, TrashItem } from './types';
 
 /** Un disque chargé a toujours sa boîte de disques. */
@@ -86,7 +86,7 @@ export const deserializeFs = (raw: string): PersistedFs | null => {
 };
 
 /** Version du contenu fourni ; à augmenter quand de nouveaux exemples s'ajoutent. */
-const CONTENT_VERSION = 7;
+const CONTENT_VERSION = 8;
 
 /** Pistes du CD audio, composées par le projet (`common/sound/score.ts`). */
 const DISC_TRACKS = Object.keys(COMPOSITIONS);
@@ -115,7 +115,7 @@ export const upgradeFs = (fs: PersistedFs, machine: MachineId = currentMachine()
   if ((fs.version ?? 1) < 4) addSampleFavorites(fs.root, now);
   if ((fs.version ?? 1) < 7) shareDocuments(fs.root, now, machine);
   const media = fs.media ?? createMedia(now, DISC_TRACKS);
-  return { ...fs, media: isOutdated ? media.map((medium) => refreshSystemDisc(medium, now)) : media, version: CONTENT_VERSION };
+  return { ...fs, media: isOutdated ? refreshDiscs(media, now) : media, version: CONTENT_VERSION };
 };
 
 let storage: DiskStorage | null = null;

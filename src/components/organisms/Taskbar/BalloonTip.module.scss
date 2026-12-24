@@ -2,7 +2,7 @@
   position: fixed;
   z-index: 10001;
   width: max-content;
-  max-width: min(300px, calc(100vw - 16px));
+  max-width: min(300px, calc(var(--screen-width) - 16px));
   padding: 7px 10px 9px;
   box-sizing: border-box;
   border: 1px solid #000;

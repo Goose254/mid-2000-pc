@@ -1,4 +1,3 @@
-import { detectDevices } from './stores/devicesStore';
 import { logEvent } from './stores/eventLogStore';
 import { startServices } from './stores/servicesStore';
 import { useSystemStore } from './stores/systemStore';
@@ -7,7 +6,6 @@ import { useSystemStore } from './stores/systemStore';
 export const onWindowsStarted = (flags: string[] = []): void => {
   const safeBoot = flags.find((flag) => flag.startsWith('/SAFEBOOT'));
   useSystemStore.setState({ isSafeMode: safeBoot !== undefined, isPromptShell: safeBoot?.includes('ALTERNATESHELL') ?? false });
-  detectDevices();
   startServices();
   logEvent('system', 'info', 'EventLog', 6009, 'version');
   logEvent('system', 'info', 'EventLog', 6005, 'started');

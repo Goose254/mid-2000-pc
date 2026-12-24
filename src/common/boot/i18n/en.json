@@ -29,5 +29,9 @@
         "normal": "Start Windows Normally",
         "reboot": "Reboot",
         "back": "Return to OS Choices Menu"
+    },
+    "recovery": {
+        "text": "We apologize for the inconvenience, but Windows did not start successfully. A recent hardware or software change might have caused this.\n\nIf your computer stopped responding, restarted unexpectedly, or was automatically shut down to protect your files and folders, choose Last Known Good Configuration to revert to the most recent settings that worked.\n\nIf you aren't sure what caused the problem, choose Start Windows Normally.",
+        "countdown": "Seconds until Windows starts:"
     }
 }

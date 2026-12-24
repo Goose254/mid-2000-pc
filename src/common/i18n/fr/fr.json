@@ -325,7 +325,8 @@
         "mapDrive": "Connecter un lecteur réseau",
         "unmapDrive": "Déconnecter les lecteurs réseau",
         "winChat": "Conversation",
-        "updateDriver": "Assistant Mise à jour du matériel"
+        "updateDriver": "Assistant Mise à jour du matériel",
+        "driverSetup": "Programme d'installation"
     },
     "places": {
         "myComputer": "Poste de travail",
@@ -515,6 +516,10 @@
         "diskFull": {
             "title": "Espace disque faible",
             "text": "L'espace devient insuffisant sur Disque local (C:). Vos derniers changements ne sont pas enregistrés.\nPour libérer de l'espace, cliquez ici."
+        },
+        "lowResolution": {
+            "title": "Paramètres d'affichage",
+            "text": "Voulez-vous que Windows corrige automatiquement votre résolution d'écran et l'intensité des couleurs ? Cliquez sur cette bulle."
         }
     },
     "wizard": {
@@ -690,5 +695,12 @@
             "home": "Édition familiale",
             "professional": "Professionnel"
         }
+    },
+    "screen": {
+        "title": "Paramètres du moniteur",
+        "keep": "Votre Bureau a été reconfiguré. Voulez-vous conserver ces paramètres ?",
+        "revert": "Rétablissement dans {{count}} secondes",
+        "outOfRange": "HORS FRÉQUENCE",
+        "frequencies": "H : {{horizontal}} kHz   V : {{vertical}} Hz"
     }
 }

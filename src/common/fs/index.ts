@@ -41,7 +41,7 @@ export {
   NETWORK_DRIVES,
 } from './paths';
 export type { DriveLetter, NetworkLetter, Volume } from './paths';
-export { DRIVE_OF, isRecordable, isRemovable, isValidLabel, mediumIn, occupiedBytes, pendingFiles, shareRoot, volumeRoot } from './media';
+export { DRIVE_OF, isPressed, isRecordable, isRemovable, isValidLabel, mediumIn, occupiedBytes, pendingFiles, shareRoot, volumeRoot } from './media';
 export { findShares, sameName } from './shares';
 export type { SharedFolder } from './shares';
 export { cloneNode, createFileNode, createFolderNode, findChild, resolveNode } from './tree';

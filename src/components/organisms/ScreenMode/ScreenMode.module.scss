@@ -1,0 +1,34 @@
+.filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* Le moniteur n'arrive pas à suivre la carte graphique : il affiche son propre message. */
+.outOfRange {
+  position: fixed;
+  z-index: 30000;
+  inset: 0;
+  background: #000;
+  pointer-events: none;
+
+  > div {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 220px;
+    padding: 14px 10px;
+    border: 2px solid #fff;
+    background: #0a1a8c;
+    color: #fff;
+    font: 13px Arial, sans-serif;
+    text-align: center;
+    animation: drift 12s steps(6) infinite alternate;
+  }
+}
+
+@keyframes drift {
+  from { top: 12%; left: 10%; }
+  to { top: 70%; left: 60%; }
+}

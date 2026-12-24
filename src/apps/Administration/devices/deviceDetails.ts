@@ -5,8 +5,9 @@ const MICROSOFT = 'Microsoft';
 /** Chemin complet d'un fichier du pilote : dans `DRIVERS`, ou au-dessus quand il commence par `..\`. */
 export const driverPath = (file: string): string => `C:\\WINDOWS\\system32\\${file.startsWith('..\\') ? file.slice(3) : `DRIVERS\\${file}`}`;
 
-/** Signé par Microsoft s'il vient du CD, par le laboratoire de certification sinon. */
-export const signerOf = ({ driver }: Device): string => `Microsoft Windows ${driver.provider === MICROSOFT ? 'XP' : 'Hardware Compatibility'} Publisher`;
+/** Signé par Microsoft s'il vient du CD, par le laboratoire de certification sinon ; `null` sans signature. */
+export const signerOf = ({ driver }: Device): string | null =>
+  driver.isSigned === false ? null : `Microsoft Windows ${driver.provider === MICROSOFT ? 'XP' : 'Hardware Compatibility'} Publisher`;
 
 export const fileVersion = ({ driver }: Device): string => (driver.provider === MICROSOFT && driver.version === '5.1.2600.5512' ? '5.1.2600.5512 (xpsp.080413-2108)' : driver.version);
 

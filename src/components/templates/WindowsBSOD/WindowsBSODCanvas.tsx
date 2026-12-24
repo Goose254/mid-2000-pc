@@ -1,7 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 
+import { isDriverFile } from '@/common/stores/systemStore';
+
 interface WindowsBSODCanvasProps {
-  /** Nom du processus critique terminé (ex: csrss.exe). */
+  /** Processus critique terminé (`csrss.exe`), ou pilote en faute (`nv4_mini.sys`). */
   processName: string;
   /** Appelé après quelques secondes pour enchaîner sur le redémarrage. */
   onComplete: () => void;
@@ -51,9 +53,13 @@ export const WindowsBSODCanvas: React.FC<WindowsBSODCanvasProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const isDriver = isDriverFile(processName);
+    // Le texte d'un pilote est plus long : il commence plus haut.
+    const top = isDriver ? TOP - 12 : TOP;
     const lines = [
       'A problem has been detected and Windows has been shut down to prevent',
       'damage to your computer.',
+      ...(isDriver ? ['', 'DRIVER_IRQL_NOT_LESS_OR_EQUAL'] : []),
       '',
       "If this is the first time you've seen this Stop error screen,",
       'restart your computer. If this screen appears again, follow',
@@ -71,9 +77,9 @@ export const WindowsBSODCanvas: React.FC<WindowsBSODCanvasProps> = ({
       '',
       'Technical information:',
       '',
-      '*** STOP: c000021a {Fatal System Error}',
-      `The ${processName} system process terminated unexpectedly`,
-      'with a status of 0xc0000005 (0x00000000 0x00000000).',
+      ...(isDriver
+        ? ['*** STOP: 0x000000D1 (0x0000000C, 0x00000002, 0x00000000, 0xF6E1B3A7)', '', `***  ${processName} - Address F6E1B3A7 base at F6D9C000, DateStamp 43fbce71`]
+        : ['*** STOP: c000021a {Fatal System Error}', `The ${processName} system process terminated unexpectedly`, 'with a status of 0xc0000005 (0x00000000 0x00000000).']),
       '',
       'Beginning dump of physical memory',
       'Physical memory dump complete.',
@@ -89,7 +95,7 @@ export const WindowsBSODCanvas: React.FC<WindowsBSODCanvasProps> = ({
     ctx.textBaseline = 'alphabetic';
 
     lines.forEach((line, i) => {
-      if (line) ctx.fillText(line, LEFT, TOP + i * LINE_HEIGHT);
+      if (line) ctx.fillText(line, LEFT, top + i * LINE_HEIGHT);
     });
   }, [processName]);
 

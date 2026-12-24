@@ -363,7 +363,7 @@ $list-edge: var(--face-shadow);
   --font-ui: var(--font-dialog);
 
   width: 497px;
-  max-width: calc(100vw - 6px);
+  max-width: calc(var(--screen-width) - 6px);
   font-family: var(--font-ui);
   overflow: auto;
 

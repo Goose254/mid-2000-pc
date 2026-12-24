@@ -46,8 +46,8 @@ const Display: React.FC<DisplayProps> = ({
     // Conteneur plein écran qui centre le contenu
     <div
       style={{
-        width: '100vw',
-        height: '100vh',
+        width: 'var(--screen-width)',
+        height: 'var(--screen-height)',
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',

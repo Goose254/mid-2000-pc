@@ -132,7 +132,11 @@
         "path": "Path",
         "program": "Program",
         "command": "Command",
-        "variable": "Variable"
+        "variable": "Variable",
+        "driverVersion": "Driver Version",
+        "driverDate": "Driver Date",
+        "noDriver": "Not available",
+        "error": "Error (code {{code}})"
     },
     "mixer": {
         "title": "Volume Control",

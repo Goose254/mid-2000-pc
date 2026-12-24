@@ -23,14 +23,17 @@ import { WindowsXPShutdownScreen } from './components/templates/WindowsXPShutdow
 import { WindowsBSODCanvas } from './components/templates/WindowsBSOD/WindowsBSODCanvas';
 import { missingProcess } from './common/boot/bootTarget';
 import { finishSetup, isFirstRun, pendingSetup } from './common/boot/install';
+import { confirmDrivers, loadDrivers } from './common/drivers/install';
 import { useFsStore } from './common/fs';
 import { useSystemStore } from './common/stores/systemStore';
+import { detectDevices } from './common/stores/devicesStore';
 import { useDisplayStore } from './common/stores/displayStore';
 import { useUsersStore } from './common/stores/usersStore';
 import { powerOf } from './common/network/power';
 import { reportStage } from './common/network/session';
 import { resetSession } from './common/session';
 import { MessengerService } from './components/organisms/NetworkNotices/MessengerService';
+import { ScreenMode } from './components/organisms/ScreenMode/ScreenMode';
 import { ShutdownNotice } from './components/organisms/NetworkNotices/ShutdownNotice';
 import { applyEffects, useEffectsStore } from './common/stores/effectsStore';
 import { logEvent } from './common/stores/eventLogStore';
@@ -64,6 +67,9 @@ export type BootStage =
 
 /** Écrans où Windows n'est pas là : on se sert du PC par sa façade. */
 const FRONT_STAGES: BootStage[] = ['bios', 'bios-setup', 'boot', 'dos', 'setup', 'recovery', 'graphical-setup', 'poweroff'];
+
+/** Écrans qui ont leur propre taille : la résolution de Windows ne vaut pas pour eux. */
+const OWN_SIZE_STAGES: BootStage[] = [...FRONT_STAGES, 'windows-boot', 'bsod'];
 
 const userName = (userId: string): string => useUsersStore.getState().users.find(({ id }) => id === userId)?.name ?? '';
 
@@ -140,6 +146,7 @@ function App({ initialStage }: { initialStage: BootStage }) {
     }
     if (isLocked) endSession();
     login(userId);
+    confirmDrivers();
     logEvent('security', 'success', 'Security', 528, 'logon', { user: userName(userId) });
     setBootStage('windows-splash-screen');
   };
@@ -159,6 +166,12 @@ function App({ initialStage }: { initialStage: BootStage }) {
     }
     if (pendingSetup(root)) {
       setBootStage('graphical-setup');
+      return;
+    }
+    detectDevices();
+    const faultyDriver = loadDrivers(flags);
+    if (faultyDriver) {
+      useSystemStore.getState().triggerBsod(faultyDriver);
       return;
     }
     onWindowsStarted(flags);
@@ -277,8 +290,9 @@ function App({ initialStage }: { initialStage: BootStage }) {
   };
 
   return (
-    <div style={{ minHeight: '100vh' }}>
+    <div style={{ minHeight: 'var(--screen-height)' }}>
       <DisplayProvider>
+        <ScreenMode isWindows={!OWN_SIZE_STAGES.includes(bootStage)} isDesktop={bootStage === 'desktop'} />
         {renderStage()}
         {power === 'up' && bootStage !== 'logoff' && <ShutdownNotice />}
         {bootStage === 'desktop' && !isLocked && <MessengerService />}

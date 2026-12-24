@@ -4,7 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { readMachine } from '@/apps/Performance/monitor';
 import { TOTAL_PHYSICAL_MEMORY_KB } from '@/apps/TaskManager/utils/processMetrics';
 import { useComputerStore } from '@/common/stores/computerStore';
-import { DEVICES, useDevicesStore } from '@/common/stores/devicesStore';
+import { useScreenStore } from '@/common/screen/screenStore';
+import { useCurrentScreen } from '@/common/screen/useCurrentScreen';
+import { DEVICES, driverOf, useDeviceProblems, useDevicesStore } from '@/common/stores/devicesStore';
 import { systemDate } from '@/common/utils/systemClock';
 import files from './files.json';
 import type { Section } from './report';
@@ -39,7 +41,10 @@ const PROVIDER_FILE = 'dpnet.dll';
 export const useMachine = () => {
   const { t, i18n } = useTranslation('DxDiag');
   const computer = useComputerStore((state) => state.name);
-  const disabledDevices = useDevicesStore((state) => state.settings.disabled);
+  const drivers = useDevicesStore((state) => state.settings.drivers);
+  const problems = useDeviceProblems();
+  const screen = useCurrentScreen();
+  const rate = useScreenStore((store) => store.settings.refresh);
   const { settings } = useDxDiagStore();
   const { disabled, refresh, soundLevel, checksWhql } = settings;
   const [commit] = useState(() => readMachine().metrics);
@@ -50,6 +55,11 @@ export const useMachine = () => {
   const whql = checksWhql ? t('yes') : t('na');
   const state = (id: Parameters<typeof isAccelerated>[0]) => (isAccelerated(id, disabled) ? t('state.on') : id !== 'draw' && id !== 'music' && disabled.includes('draw') ? t('state.none') : t('state.off'));
   const usedMegabytes = Math.round(commit.commitTotalKo / 1024);
+
+  const gpu = driverOf(DEVICES.find(({ id }) => id === 'gpu')!, drivers);
+  const card = driverOf(DEVICES.find(({ id }) => id === 'sound-card')!, drivers);
+  /** « 5.10.0.5890 » devient « 5.10.0000.5890 ». */
+  const padded = (number: string) => number.split('.').map((part, index) => (index < 2 ? part : part.padStart(4, '0'))).join('.');
 
   const system = {
     date: systemDate().toLocaleString(language, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }),
@@ -65,22 +75,22 @@ export const useMachine = () => {
     directx: DIRECTX,
   };
   const display = {
-    name: nameOf('gpu'),
-    maker: 'NVIDIA',
-    chip: 'GeForce 7800 GTX',
+    name: screen.isBasic || !gpu ? 'VgaSave' : nameOf('gpu'),
+    maker: screen.isBasic ? t('na') : 'NVIDIA',
+    chip: screen.isBasic ? t('na') : 'GeForce 7800 GTX',
     dac: t('display.dacValue'),
     memory: '256.0 MB',
-    mode: `${window.innerWidth} x ${window.innerHeight} (32 bit) (${refresh ?? 60}Hz)`,
+    mode: `${window.innerWidth} x ${window.innerHeight} (${screen.bits} bit) (${refresh ?? rate}Hz)`,
     monitor: t('display.monitorValue'),
-    driver: 'nv4_disp.dll',
-    version: `6.14.0010.7772 (${t('files.en')})`,
-    date: day('2005-06-24'),
-    whql,
-    miniVdd: 'nv4_mini.sys',
+    driver: screen.isBasic || !gpu ? 'vga.dll' : 'nv4_disp.dll',
+    version: screen.isBasic || !gpu ? `5.01.2600.0000 (${t('files.en')})` : `6.14.0010.${gpu.version.replace(/\./g, '')} (${t('files.en')})`,
+    date: day(gpu && !screen.isBasic ? gpu.date : '2001-08-23'),
+    whql: checksWhql && gpu && !gpu.isSigned ? t('no') : whql,
+    miniVdd: screen.isBasic ? 'vga.sys' : 'nv4_mini.sys',
     vdd: t('na'),
     ddi: t('display.orHigher', { value: 9 }),
   };
-  const sound = disabledDevices.includes('sound-card')
+  const sound = !card || problems['sound-card']
     ? null
     : {
         name: nameOf('sound-card'),
@@ -90,8 +100,8 @@ export const useMachine = () => {
         type: 'WDM',
         default: t('yes'),
         driverName: 'ALCXWDM.SYS',
-        driverVersion: `5.10.0000.5890 (${t('files.en')})`,
-        driverDate: day('2005-06-02'),
+        driverVersion: `${padded(card.version)} (${t('files.en')})`,
+        driverDate: day(card.date),
         whql,
         otherFiles: 'ALSNDMGR.CPL, SOUNDMAN.EXE',
         provider: 'Realtek Semiconductor Corp.',

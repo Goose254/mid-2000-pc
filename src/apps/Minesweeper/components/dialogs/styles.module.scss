@@ -81,7 +81,7 @@
 
 .helpContent {
       width: 380px;
-      max-width: 80vw;
+      max-width: calc(var(--screen-width) * 0.8);
       margin-bottom: 14px;
       line-height: 15px;
 

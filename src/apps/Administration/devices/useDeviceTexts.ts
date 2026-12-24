@@ -1,17 +1,22 @@
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { Device } from '@/common/stores/deviceCatalog';
+import { installedDevice, useDevicesStore } from '@/common/stores/devicesStore';
 import { findDevice } from './deviceTree';
 
 /** Noms affichés d'un périphérique : un produit garde le sien, un matériel standard se traduit. */
 export const useDeviceTexts = () => {
   const { t, i18n } = useTranslation('Administration', { keyPrefix: 'devices' });
-  const nameOf = ({ id, name }: Device): string => t(`names.${id}`, { defaultValue: name });
+  // Sans pilote, Windows ne connaît que la sorte de matériel.
+  const nameOf = ({ id, name, class: kind }: Device): string => (kind === 'unknown' ? t(`unnamed.${id}`, { defaultValue: t('unnamed.other') }) : t(`names.${id}`, { defaultValue: name }));
+  const dayOf = (iso: string): string => new Date(`${iso}T00:00:00`).toLocaleDateString(i18n.language);
   return {
     nameOf,
+    dayOf,
     classOf: (name: string): string => t(`class.${name}`),
-    makerOf: (device: Device): string => device.maker ?? t(`makers.${device.class}`, { defaultValue: t('unknown') }),
-    dateOf: ({ driver }: Device): string => new Date(`${driver.date}T00:00:00`).toLocaleDateString(i18n.language),
+    makerOf: (device: Device): string => (device.class === 'unknown' ? t('unknown') : (device.maker ?? t(`makers.${device.class}`, { defaultValue: t('unknown') }))),
+    dateOf: ({ driver }: Device): string => (driver.date ? dayOf(driver.date) : t('driver.unavailable')),
     locationOf: ({ location, parent }: Device): string => {
       if (location === 'ide') return t('location.channel', { value: 0 });
       if (location) {
@@ -21,4 +26,10 @@ export const useDeviceTexts = () => {
       return parent ? t('location.on', { name: nameOf(findDevice(parent)!) }) : t('unknown');
     },
   };
+};
+
+/** Un périphérique avec le pilote qu'il a maintenant. */
+export const useInstalledDevice = (device: Device): Device => {
+  const drivers = useDevicesStore((state) => state.settings.drivers);
+  return useMemo(() => installedDevice(device, drivers), [device, drivers]);
 };

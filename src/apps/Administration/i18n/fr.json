@@ -189,7 +189,8 @@
             "floppies": "Lecteurs de disquettes",
             "ports": "Ports (COM et LPT)",
             "system": "Périphériques système",
-            "legacy": "Pilotes non Plug-and-Play"
+            "legacy": "Pilotes non Plug-and-Play",
+            "unknown": "Autres périphériques"
         },
         "enable": "Activer",
         "disable": "Désactiver",
@@ -200,7 +201,6 @@
         "maker": "Fabricant :",
         "status": "État du périphérique",
         "works": "Ce périphérique fonctionne correctement.\n\nSi vous rencontrez des problèmes avec ce périphérique, cliquez sur Résoudre les problèmes pour démarrer l'utilitaire de résolution de problèmes.",
-        "isDisabled": "Ce périphérique est désactivé. (Code 22)\n\nCliquez sur Activer le périphérique pour activer ce périphérique.",
         "usage": "Utilisation du périphérique :",
         "useOn": "Utiliser ce périphérique (activé)",
         "useOff": "Ne pas utiliser ce périphérique (désactivé)",
@@ -294,7 +294,6 @@
         },
         "general": "Général",
         "troubleshoot": "Résoudre les problèmes...",
-        "enableDevice": "Activer le périphérique",
         "driver": {
             "tab": "Pilote",
             "provider": "Fournisseur du pilote :",
@@ -308,7 +307,10 @@
             "rollbackNote": "Si le périphérique ne fonctionne pas après la mise à jour du pilote, réinstaller le pilote précédemment installé.",
             "uninstallNote": "Pour désinstaller le pilote (utilisateur expérimenté).",
             "noBackup": "Aucun fichier de pilote n'a été sauvegardé pour ce périphérique.\n\nSi vous avez des problèmes avec ce périphérique, affichez les informations de l'utilitaire de dépannage. Voulez-vous démarrer l'utilitaire de dépannage ?",
-            "noFiles": "Aucun fichier de pilote n'est nécessaire ou n'a été chargé pour ce périphérique."
+            "noFiles": "Aucun fichier de pilote n'est nécessaire ou n'a été chargé pour ce périphérique.",
+            "unavailable": "Non disponible",
+            "unsigned": "Non signé numériquement",
+            "confirmRollback": "Voulez-vous revenir à la version précédente du pilote ?"
         },
         "files": {
             "title": "Détails des fichiers du pilote",
@@ -377,7 +379,66 @@
             "noneText": "L'Assistant ne peut pas trouver de meilleur logiciel pour votre périphérique que celui qui est installé.",
             "choose": "Choisissez ce que vous voulez faire.",
             "keep": "Pour conserver le logiciel actuel, cliquez sur Terminer.",
-            "again": "Pour rechercher dans un autre emplacement, cliquez sur Précédent."
+            "again": "Pour rechercher dans un autre emplacement, cliquez sur Précédent.",
+            "newTitle": "Bienvenue dans l'Assistant Ajout de nouveau matériel détecté",
+            "best": "Sélectionnez le meilleur pilote pour votre matériel à partir de la liste ci-dessous.",
+            "column": {
+                "description": "Description",
+                "version": "Version",
+                "maker": "Fabricant",
+                "location": "Emplacement"
+            },
+            "signed": "Ce pilote a été numériquement signé.",
+            "notSigned": "Ce pilote n'a pas été numériquement signé !",
+            "installing": "Veuillez patienter pendant que l'Assistant installe le logiciel...",
+            "backup": "Création d'un point de restauration système et sauvegarde de vos anciens fichiers pour vous permettre de restaurer votre système en cas de problème.",
+            "restorePoint": "Installation de pilote non signé",
+            "end": "Fin de l'Assistant Mise à jour du matériel",
+            "newEnd": "Fin de l'Assistant Ajout de nouveau matériel détecté",
+            "installed": "Cet Assistant a fini d'installer le logiciel pour :",
+            "installedVersion": "Version {{version}} du {{date}}",
+            "needsRestart": "Le matériel installé ne fonctionnera correctement qu'après le redémarrage de votre ordinateur.",
+            "close": "Cliquez sur Terminer pour fermer l'Assistant.",
+            "failed": "Impossible d'installer ce matériel",
+            "failedText": "Le matériel n'a pas été installé car l'Assistant ne trouve pas le logiciel nécessaire.",
+            "refusedText": "Une erreur s'est produite lors de l'installation du périphérique : l'installation a été arrêtée.",
+            "goBack": "Cliquez sur Précédent si vous possédez un support d'installation (un CD-ROM, par exemple), ou si vous connaissez l'emplacement du logiciel.",
+            "noInf": "L'emplacement spécifié ne contient pas de fichiers d'informations sur les périphériques.\n\nEntrez un autre emplacement ou décochez la case « Inclure cet emplacement dans la recherche ».",
+            "newWindow": "Assistant Ajout de nouveau matériel détecté"
+        },
+        "unnamed": {
+            "gpu": "Contrôleur vidéo (compatible VGA)",
+            "sound-card": "Contrôleur audio multimédia",
+            "nic": "Contrôleur Ethernet",
+            "other": "Périphérique inconnu"
+        },
+        "problems": {
+            "14": "Ce périphérique ne peut pas fonctionner correctement tant que vous n'aurez pas redémarré votre ordinateur. (Code 14)\n\nPour redémarrer votre ordinateur maintenant, cliquez sur Redémarrer l'ordinateur.",
+            "22": "Ce périphérique est désactivé. (Code 22)\n\nCliquez sur Activer le périphérique pour activer ce périphérique.",
+            "28": "Les pilotes de ce périphérique ne sont pas installés. (Code 28)\n\nPour réinstaller les pilotes de ce périphérique, cliquez sur Réinstaller le pilote.",
+            "39": "Windows ne peut pas charger le pilote de périphérique de ce matériel. Ce pilote est peut-être endommagé ou absent. (Code 39)\n\nPour réinstaller les pilotes de ce périphérique, cliquez sur Réinstaller le pilote."
+        },
+        "solutions": {
+            "14": "Redémarrer l'ordinateur...",
+            "22": "Activer le périphérique",
+            "28": "Réinstaller le pilote...",
+            "39": "Réinstaller le pilote..."
+        },
+        "safeMode": "Le statut de ce périphérique n'est pas disponible quand Windows est en mode sans échec.",
+        "restart": {
+            "title": "Modification des paramètres système",
+            "question": "Les paramètres de votre matériel ont changé. Vous devez redémarrer votre ordinateur pour que les modifications prennent effet.\n\nSouhaitez-vous redémarrer votre ordinateur maintenant ?"
+        },
+        "unsigned": {
+            "title": "Installation matérielle",
+            "intro": "Le logiciel que vous êtes en train d'installer pour ce matériel :",
+            "text": "n'a pas été validé lors du test permettant d'obtenir le logo Windows et vérifiant sa compatibilité avec Windows XP.",
+            "why": "(Indiquez-moi pourquoi ce test est important.)",
+            "advice": "Continuer l'installation de ce logiciel peut mettre en péril ou déstabiliser le bon fonctionnement de votre système, maintenant ou dans le futur. Microsoft recommande fortement que vous arrêtiez cette installation maintenant et contactiez le fournisseur du matériel pour obtenir le logiciel qui a été validé lors du test permettant d'obtenir le logo Windows.",
+            "blocked": "Ce matériel ne sera pas installé. Contactez votre administrateur système.",
+            "question": "Voulez-vous continuer l'installation du logiciel pour ce matériel ?",
+            "continue": "Continuer",
+            "stop": "Arrêter l'installation"
         }
     },
     "events": {
@@ -425,7 +486,10 @@
         "updates": "Installation réussie : Windows a correctement installé {{count}} mise(s) à jour.",
         "lanDown": "Le système a détecté que la carte NVIDIA nForce Networking Controller était déconnectée du réseau.",
         "lanUp": "Le système a détecté que la carte NVIDIA nForce Networking Controller était connectée au réseau.",
-        "usbKey": "Le périphérique « Périphérique de stockage de masse USB » a été installé."
+        "usbKey": "Le périphérique « Périphérique de stockage de masse USB » a été installé.",
+        "driverInstalled": "Le pilote {{version}} a été installé pour le périphérique « {{device}} ».",
+        "driverFailed": "Le pilote de démarrage système ou d'amorçage suivant n'a pas pu se charger : {{driver}}",
+        "bsodDriver": "L'ordinateur a redémarré après une vérification d'erreur : 0x100000d1 (0x0000000c, 0x00000002, 0x00000000, 0xf6e1b3a7), {{process}}. Un cliché mémoire a été enregistré dans : C:\\WINDOWS\\Minidump."
     },
     "disks": {
         "open": "Ouvrir",

@@ -2,7 +2,7 @@
 // couvre toute la zone, et rien ne déborde de l'écran.
 .desktop {
   position: relative;
-  min-height: 100vh;
+  min-height: var(--screen-height);
   overflow: hidden;
   background-position: center;
   background-repeat: no-repeat;
@@ -35,7 +35,7 @@
 // Zone des icônes : toute la hauteur, moins la barre des tâches.
 .icons {
   position: relative;
-  height: calc(100vh - var(--taskbar-height));
+  height: calc(var(--screen-height) - var(--taskbar-height));
   outline: none;
   user-select: none;
   touch-action: none;

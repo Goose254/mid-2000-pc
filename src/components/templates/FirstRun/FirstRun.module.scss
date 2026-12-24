@@ -35,7 +35,7 @@
     max-width: 720px;
     min-height: 0;
     margin: 0 auto;
-    padding: 7vh 32px 20px;
+    padding: calc(var(--screen-height) * 0.07) 32px 20px;
     overflow: auto;
     animation: arrive 0.5s ease-out both;
   }

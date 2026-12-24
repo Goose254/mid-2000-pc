@@ -70,7 +70,7 @@ $taskbar-bg: var(--chrome-taskbar-gradient, url(../../../assets/taskbar-gradient
   position: fixed;
   bottom: 0;
   left: 0;
-  width: 100vw;
+  width: var(--screen-width);
   height: $taskbar-height;
   background: $taskbar-bg repeat-x;
   z-index: 10000;

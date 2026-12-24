@@ -23,6 +23,7 @@ import DefaultsIcon from '@/assets/panels/programs-defaults.png';
 import ItemIcon from '@/assets/panels/programs-item.png';
 import WindowsUpdateIcon from '@/assets/panels/programs-windows-update.png';
 import { ACCESS_APPS } from '../accessApps';
+import { useDriverPrograms } from '../useDriverPrograms';
 import { ComponentsWizard } from './ComponentsWizard';
 import { Defaults } from './Defaults';
 import { ListedProgram, ProgramList } from './ProgramList';
@@ -67,6 +68,7 @@ export const AddRemoveMainWindow: React.FC<SingleWindowProps<AddRemoveLaunchArgs
   /** Recherche d'un programme d'installation : aucun disque ne peut être inséré. */
   const [disc, setDisc] = useState<'insert' | 'missing' | null>(null);
   const [popup, setPopup] = useState<Popup | null>(null);
+  const drivers = useDriverPrograms(windowId);
 
   const showPane = (id: Pane) => {
     setPane(id);
@@ -127,7 +129,9 @@ export const AddRemoveMainWindow: React.FC<SingleWindowProps<AddRemoveLaunchArgs
   const updateRows: ListedProgram[] = showsUpdates
     ? updates.map((row) => ({ id: `update:${row.id}`, name: updateRow(row).name, icon: ItemIcon, facts: [{ label: t('installedOn'), value: updateRow(row).date }], hint: t('updateHint') }))
     : [];
-  const listed = [...installedRows, ...updateRows];
+  const programs = [...installedRows, ...drivers.rows];
+  if (sortKey === 'name') programs.sort((a, b) => a.name.localeCompare(b.name));
+  const listed = [...programs, ...updateRows];
 
   return (
     <div className={styles.window} onKeyDown={(event) => event.key === 'Escape' && setPopup(null)}>
@@ -257,6 +261,7 @@ export const AddRemoveMainWindow: React.FC<SingleWindowProps<AddRemoveLaunchArgs
           onCancel={() => setConfirming(null)}
         />
       )}
+      {drivers.dialogs}
       {disc && (
         <MessageBox
           windowId={windowId}

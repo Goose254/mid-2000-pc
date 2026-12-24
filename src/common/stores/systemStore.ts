@@ -17,7 +17,7 @@ export type SessionRequest = 'logoff' | 'shutdown' | 'restart' | null;
 
 export interface SystemState {
   sessionRequest: SessionRequest;
-  /** Nom du processus fatal ayant déclenché l'écran bleu (null si aucun). */
+  /** Processus ou pilote (`.sys`) fatal ayant déclenché l'écran bleu (null si aucun). */
   bsodProcessName: string | null;
   /** Écran de veille montré en plein écran par « Aperçu ». */
   screensaverPreview: ScreensaverId | null;
@@ -56,6 +56,8 @@ export interface SystemState {
  * Une fin de session demandée par l'utilisateur attend l'accord des applications
  * qui ont un document non enregistré ; une seule annulation l'abandonne.
  */
+export const isDriverFile = (name: string): boolean => /\.sys$/i.test(name);
+
 const afterConfirmation = (request: () => void): void =>
   useWindowsStore.getState().confirmCloseAll(request);
 
@@ -77,7 +79,7 @@ export const useSystemStore = create<SystemState>((set) => ({
   requestRestart: () => afterConfirmation(() => set({ sessionRequest: 'restart' })),
   clearSessionRequest: () => set({ sessionRequest: null }),
   triggerBsod: (processName) => {
-    logEvent('system', 'error', 'System Error', 1003, 'bsod', { process: processName });
+    logEvent('system', 'error', 'System Error', 1003, isDriverFile(processName) ? 'bsodDriver' : 'bsod', { process: processName });
     set({ bsodProcessName: processName });
   },
   clearBsod: () => set({ bsodProcessName: null }),

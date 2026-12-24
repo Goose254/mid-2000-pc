@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { bootOrder, BOOT_DEVICES, BootDevice, loadCmos } from '@/common/bios/cmos';
 import { BootFailure, BootList, bootStep, BootSystem, systemFailure } from '@/common/boot/bootTarget';
 import { useFsStore } from '@/common/fs';
+import { useDevicesStore } from '@/common/stores/devicesStore';
 import { TextScreen } from '../TextScreen/TextScreen';
 import { TextGrid } from '../TextScreen/textGrid';
 
@@ -26,7 +27,7 @@ const ADVANCED: ([key: string, flags: string[]] | null)[] = [
   null,
   ['bootLog', ['/BOOTLOG']],
   ['vga', ['/BASEVIDEO']],
-  ['lastGood', []],
+  ['lastGood', ['/LASTGOOD']],
   ['debug', ['/DEBUG']],
   ['noRestart', []],
   null,
@@ -35,6 +36,9 @@ const ADVANCED: ([key: string, flags: string[]] | null)[] = [
   ['back', []],
 ];
 const ADVANCED_ROWS = ADVANCED.flatMap((option, row) => (option ? [row] : []));
+/** Ce que Windows propose de lui-même quand il n'a pas démarré correctement. */
+const RECOVERY_ROWS = ['safe', 'safeNetwork', 'safeCommand', 'lastGood', 'normal'].map((key) => ADVANCED.findIndex((option) => option?.[0] === key));
+const RECOVERY_SECONDS = 30;
 
 type Phase =
   | { kind: 'searching'; devices: BootDevice[] }
@@ -43,6 +47,7 @@ type Phase =
   | { kind: 'loader'; list: BootList }
   | { kind: 'systems'; list: BootList; index: number; seconds: number | null }
   | { kind: 'advanced'; list: BootList; index: number; row: number }
+  | { kind: 'recovery'; list: BootList; row: number; seconds: number | null }
   | { kind: 'badBootIni'; list: BootList }
   | { kind: 'drivers'; system: BootSystem; count: number }
   | { kind: 'failure'; failure: BootFailure; system?: BootSystem }
@@ -78,6 +83,7 @@ export const BootLoader: React.FC<BootLoaderProps> = ({ menu, onBoot }) => {
   /** `NTLDR` est chargé : liste des systèmes, s'il y a un choix à faire. */
   const load = useCallback((list: BootList) => {
     if (!list.isValid) setPhase({ kind: 'badBootIni', list });
+    else if (useDevicesStore.getState().settings.hasStopped) setPhase({ kind: 'recovery', list, row: RECOVERY_ROWS[3], seconds: RECOVERY_SECONDS });
     else if (list.systems.length > 1 && list.timeout > 0) setPhase({ kind: 'systems', list, index: list.index, seconds: list.timeout });
     else start(list.systems[list.index]);
   }, [start]);
@@ -109,6 +115,10 @@ export const BootLoader: React.FC<BootLoaderProps> = ({ menu, onBoot }) => {
     if (phase.kind === 'systems' && phase.seconds !== null) {
       const seconds = phase.seconds - 1;
       steps.systems = [1000, () => (seconds <= 0 ? start(phase.list.systems[phase.index]) : setPhase({ ...phase, seconds }))];
+    }
+    if (phase.kind === 'recovery' && phase.seconds !== null) {
+      const seconds = phase.seconds - 1;
+      steps.recovery = [1000, () => (seconds <= 0 ? start(phase.list.systems[phase.list.index], ADVANCED[phase.row]![1]) : setPhase({ ...phase, seconds }))];
     }
     if (phase.kind === 'drivers') {
       steps.drivers = [90, () => (phase.count >= DRIVERS.length ? onBoot({ kind: 'windows', flags: phase.system.flags }) : setPhase({ ...phase, count: phase.count + 1 }))];
@@ -162,6 +172,11 @@ export const BootLoader: React.FC<BootLoaderProps> = ({ menu, onBoot }) => {
       if (offset) setPhase({ ...phase, row: ADVANCED_ROWS[(position + offset + ADVANCED_ROWS.length) % ADVANCED_ROWS.length] });
       else if (isEnter || picked !== null) chooseAdvanced(phase, picked ?? phase.row);
       else return false;
+    } else if (phase.kind === 'recovery') {
+      const position = RECOVERY_ROWS.indexOf(phase.row);
+      if (offset) setPhase({ ...phase, row: RECOVERY_ROWS[(position + offset + RECOVERY_ROWS.length) % RECOVERY_ROWS.length], seconds: null });
+      else if (isEnter || picked !== null) start(phase.list.systems[phase.list.index], ADVANCED[picked ?? phase.row]![1]);
+      else return false;
     } else if (phase.kind === 'failure' || phase.kind === 'noDisk') {
       // Le navigateur garde Ctrl+Alt+Suppr pour lui : une touche ordinaire suffit.
       if (!isEnter && key !== ' ' && phase.kind === 'noDisk') return false;
@@ -205,6 +220,12 @@ export const BootLoader: React.FC<BootLoaderProps> = ({ menu, onBoot }) => {
     grid.put(0, 0, t('advanced.title')).put(0, 1, t('advanced.select'));
     ADVANCED.forEach((option, row) => option && grid.put(4, 3 + row, ` ${t(`advanced.${option[0]}`)} `, row === phase.row ? 'inverse' : 'white', `row:${row}`));
     grid.write(0, 18, t('chooseHelp'));
+  } else if (phase.kind === 'recovery') {
+    caret = undefined;
+    const first = grid.write(0, 0, t('recovery.text')) + 1;
+    RECOVERY_ROWS.forEach((row, index) => grid.put(4, first + index, ` ${t(`advanced.${ADVANCED[row]![0]}`)} `, row === phase.row ? 'inverse' : 'white', `row:${row}`));
+    const next = grid.write(0, first + RECOVERY_ROWS.length + 1, t('chooseHelp'));
+    if (phase.seconds !== null) grid.put(0, next, `${t('recovery.countdown')} ${phase.seconds}`);
   } else if (phase.kind === 'drivers') {
     const shown = DRIVERS.slice(0, phase.count);
     shown.forEach((name, index) => grid.put(0, index, `multi(0)disk(0)rdisk(0)partition(${phase.system.partition})${phase.system.folder}\\System32\\${name}`));

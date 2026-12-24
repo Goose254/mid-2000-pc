@@ -1,0 +1,18 @@
+{
+    "welcome": "Installation de {{name}}",
+    "intro": "Ce programme va installer {{name}} sur votre ordinateur.",
+    "advice": "Avant de continuer, il est recommandé de quitter tous les programmes en cours d'exécution.",
+    "next": "Cliquez sur Suivant pour continuer.",
+    "extracting": "Décompression des fichiers",
+    "installing": "Installation des pilotes",
+    "installingText": "Veuillez patienter pendant la copie des fichiers sur votre ordinateur.",
+    "done": "Installation terminée",
+    "doneText": "{{name}} est maintenant installé sur votre ordinateur.",
+    "restart": "Vous devez redémarrer votre ordinateur avant de pouvoir utiliser les nouveaux pilotes.",
+    "now": "Oui, je veux redémarrer mon ordinateur maintenant",
+    "later": "Non, je redémarrerai mon ordinateur plus tard",
+    "finish": "Cliquez sur Terminer pour quitter l'installation.",
+    "failed": "Installation interrompue",
+    "failedText": "Les pilotes n'ont pas été installés. Votre ordinateur n'a pas été modifié.",
+    "noDevice": "Le programme d'installation n'a trouvé aucun matériel compatible ({{name}}). Il va maintenant se terminer."
+}

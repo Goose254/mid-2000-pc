@@ -206,7 +206,7 @@
 .sheet {
   box-sizing: border-box;
   width: 330px;
-  max-width: calc(100vw - 30px);
+  max-width: calc(var(--screen-width) - 30px);
   padding: 12px;
 
   p {

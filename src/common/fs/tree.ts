@@ -58,11 +58,11 @@ const dataLength = (dataUrl: string): number => {
   return Math.floor((data.length * 3) / 4);
 };
 
-/** Taille d'une image ou d'un morceau fourni par le site : son contenu n'en est que le nom. */
+/** Taille d'une image ou d'un morceau fourni par le site : son contenu n'en est que le nom, avec au besoin sa taille (`builtin:nom/12345`). */
 const BUILT_IN_SIZE = 98304;
 
 const contentLength = (content: string): number =>
-  content.startsWith('builtin:') ? BUILT_IN_SIZE : byteLength(content);
+  content.startsWith('builtin:') ? Number(content.match(/\/(\d+)$/)?.[1] ?? BUILT_IN_SIZE) : byteLength(content);
 
 /** Fabrique un nouveau nœud fichier (la taille est dérivée du contenu). */
 export const createFileNode = (name: string, content: string, now: number, dataUrl?: string): FsFileNode => ({

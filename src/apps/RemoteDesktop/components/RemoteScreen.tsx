@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import styles from './remoteDesktop.module.scss';
 
 import type { EndReason } from '@/common/network/session';
+import { eventPosition } from '@/common/screen/virtualScreen';
 
 interface RemoteScreenProps {
   title: string;
@@ -46,7 +47,7 @@ export const RemoteScreen = React.forwardRef<HTMLIFrameElement, RemoteScreenProp
         type,
         (event) => {
           const { left, top } = screen.getBoundingClientRect();
-          const init = { bubbles: true, clientX: left + event.clientX, clientY: top + event.clientY, button: event.button };
+          const init = { bubbles: true, ...eventPosition(left + event.clientX, top + event.clientY), button: event.button };
           screen.dispatchEvent(type === 'mousedown' ? new MouseEvent(type, init) : new PointerEvent(type, init));
         },
         true

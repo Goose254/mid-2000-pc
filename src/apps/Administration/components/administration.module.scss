@@ -356,6 +356,40 @@
   }
 }
 
+.installing {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 40px;
+
+  > div {
+    height: 15px;
+    padding: 2px;
+    border: 1px solid #686868;
+    border-radius: 3px;
+    background: #fff;
+  }
+
+  i {
+    display: block;
+    height: 100%;
+    background: repeating-linear-gradient(90deg, #3ec83e 0 6px, transparent 6px 8px);
+    animation: fill linear both;
+  }
+}
+
+@keyframes fill {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.driverList {
+  display: flex;
+  flex: 1;
+  min-height: 90px;
+  margin: 10px 0;
+}
+
 @keyframes seek {
   to {
     background-position-x: -384px;

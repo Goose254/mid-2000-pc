@@ -189,7 +189,8 @@
             "floppies": "Floppy disk drives",
             "ports": "Ports (COM & LPT)",
             "system": "System devices",
-            "legacy": "Non-Plug and Play Drivers"
+            "legacy": "Non-Plug and Play Drivers",
+            "unknown": "Other devices"
         },
         "enable": "Enable",
         "disable": "Disable",
@@ -200,7 +201,6 @@
         "maker": "Manufacturer:",
         "status": "Device status",
         "works": "This device is working properly.\n\nIf you are having problems with this device, click Troubleshoot to start the troubleshooter.",
-        "isDisabled": "This device is disabled. (Code 22)\n\nClick Enable Device to enable this device.",
         "usage": "Device usage:",
         "useOn": "Use this device (enable)",
         "useOff": "Do not use this device (disable)",
@@ -263,7 +263,6 @@
         },
         "general": "General",
         "troubleshoot": "Troubleshoot...",
-        "enableDevice": "Enable Device",
         "driver": {
             "tab": "Driver",
             "provider": "Driver Provider:",
@@ -277,7 +276,10 @@
             "rollbackNote": "If the device fails after updating the driver, roll back to the previously installed driver.",
             "uninstallNote": "To uninstall the driver (Advanced).",
             "noBackup": "No driver files have been backed up for this device.\n\nIf you are having problems with this device you should view the Troubleshooter information. Would you like to launch the Troubleshooter?",
-            "noFiles": "No driver files are required or have been loaded for this device."
+            "noFiles": "No driver files are required or have been loaded for this device.",
+            "unavailable": "Not available",
+            "unsigned": "Not digitally signed",
+            "confirmRollback": "Are you sure you would like to roll back to the previous driver?"
         },
         "files": {
             "title": "Driver File Details",
@@ -346,7 +348,32 @@
             "noneText": "The wizard could not find a better match for your hardware than the software you currently have installed.",
             "choose": "Choose what you want to do.",
             "keep": "To keep the current software, click Finish.",
-            "again": "To search in another location, click Back."
+            "again": "To search in another location, click Back.",
+            "newTitle": "Welcome to the Found New Hardware Wizard",
+            "best": "Select the best match for your hardware from the list below.",
+            "column": {
+                "description": "Description",
+                "version": "Version",
+                "maker": "Manufacturer",
+                "location": "Location"
+            },
+            "signed": "This driver is digitally signed.",
+            "notSigned": "This driver is not digitally signed!",
+            "installing": "Please wait while the wizard installs the software...",
+            "backup": "Setting a system restore point and backing up old files in case your system needs to be restored in the future.",
+            "restorePoint": "Unsigned driver install",
+            "end": "Completing the Hardware Update Wizard",
+            "newEnd": "Completing the Found New Hardware Wizard",
+            "installed": "The wizard has finished installing the software for:",
+            "installedVersion": "Version {{version}} of {{date}}",
+            "needsRestart": "The hardware you installed will not work properly until you restart your computer.",
+            "close": "Click Finish to close the wizard.",
+            "failed": "Cannot Install this Hardware",
+            "failedText": "The hardware was not installed because the wizard cannot find the necessary software.",
+            "refusedText": "There was a problem installing this hardware: the installation was stopped.",
+            "goBack": "Click Back if you have an installation medium (such as a CD-ROM), or if you know where the software is.",
+            "noInf": "The location you specified does not contain information about your hardware.\n\nEnter a different location or clear the \"Include this location in the search\" check box.",
+            "newWindow": "Found New Hardware Wizard"
         },
         "names": {
             "monitor": "Plug and Play Monitor",
@@ -378,6 +405,40 @@
             "swenum": "Plug and Play Software Device Enumerator",
             "smbios": "Microsoft System Management BIOS Driver",
             "microcode": "Microcode Update Device"
+        },
+        "unnamed": {
+            "gpu": "Video Controller (VGA Compatible)",
+            "sound-card": "Multimedia Audio Controller",
+            "nic": "Ethernet Controller",
+            "other": "Unknown device"
+        },
+        "problems": {
+            "14": "This device cannot work properly until you restart your computer. (Code 14)\n\nTo restart your computer now, click Restart Computer.",
+            "22": "This device is disabled. (Code 22)\n\nClick Enable Device to enable this device.",
+            "28": "The drivers for this device are not installed. (Code 28)\n\nTo reinstall the drivers for this device, click Reinstall Driver.",
+            "39": "Windows cannot load the device driver for this hardware. The driver may be corrupted or missing. (Code 39)\n\nTo reinstall the drivers for this device, click Reinstall Driver."
+        },
+        "solutions": {
+            "14": "Restart Computer...",
+            "22": "Enable Device",
+            "28": "Reinstall Driver...",
+            "39": "Reinstall Driver..."
+        },
+        "safeMode": "Status is not available for this device when Windows is running in Safe Mode.",
+        "restart": {
+            "title": "System Settings Change",
+            "question": "Your hardware settings have changed. You must restart your computer for these changes to take effect.\n\nDo you want to restart your computer now?"
+        },
+        "unsigned": {
+            "title": "Hardware Installation",
+            "intro": "The software you are installing for this hardware:",
+            "text": "has not passed Windows Logo testing to verify its compatibility with Windows XP.",
+            "why": "(Tell me why this testing is important.)",
+            "advice": "Continuing your installation of this software may impair or destabilize the correct operation of your system either immediately or in the future. Microsoft strongly recommends that you stop this installation now and contact the hardware vendor for software that has passed Windows Logo testing.",
+            "blocked": "This hardware will not be installed. Contact your system administrator.",
+            "question": "Do you want to continue installing the software for this hardware?",
+            "continue": "Continue Anyway",
+            "stop": "STOP Installation"
         }
     },
     "events": {
@@ -425,7 +486,10 @@
         "updates": "Installation Successful: Windows successfully installed {{count}} update(s).",
         "lanDown": "The system detected that network adapter NVIDIA nForce Networking Controller was disconnected from the network.",
         "lanUp": "The system detected that network adapter NVIDIA nForce Networking Controller was connected to the network.",
-        "usbKey": "The device \"USB Mass Storage Device\" was installed."
+        "usbKey": "The device \"USB Mass Storage Device\" was installed.",
+        "driverInstalled": "Driver {{version}} was installed for the device \"{{device}}\".",
+        "driverFailed": "The following boot-start or system-start driver(s) failed to load: {{driver}}",
+        "bsodDriver": "The computer has rebooted from a bugcheck: 0x100000d1 (0x0000000c, 0x00000002, 0x00000000, 0xf6e1b3a7), {{process}}. A dump was saved in: C:\\WINDOWS\\Minidump."
     },
     "disks": {
         "open": "Open",

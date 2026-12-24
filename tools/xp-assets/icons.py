@@ -91,7 +91,7 @@ ICONS = {
     'device-floppy': ('setupapi.dll:50', 16), 'device-keyboard': ('setupapi.dll:3', 16), 'device-mouse': ('setupapi.dll:2', 16),
     'device-network': ('setupapi.dll:6', 16), 'device-optical': ('setupapi.dll:51', 16), 'device-port': ('setupapi.dll:23', 16),
     'device-processor': ('setupapi.dll:28', 16), 'device-usb': ('setupapi.dll:20', 16), 'device-legacy': ('setupapi.dll:19', 16),
-    'device-resources': ('setupapi.dll:159', 16),
+    'device-resources': ('setupapi.dll:159', 16), 'device-problem': ('setupapi.dll:500', 16), 'device-unknown': ('setupapi.dll:18', 16),
     'reg-number': ('regedit.exe:206@16', 16), 'reg-string': ('regedit.exe:205@16', 16), 'wallpaper-none': ('shell32.dll:200@16', 16),
     'tray-network': ('netshell.dll:190@16', 16), 'tray-network-off': ('netshell.dll:195@16', 16),
     'zone-internet': ('inetcpl.cpl:1313@16', 16),

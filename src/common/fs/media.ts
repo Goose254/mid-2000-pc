@@ -3,13 +3,14 @@
  * `E:`. Fonctions pures ; le store (`fsStore.ts`) garde la boîte de disques et
  * ce qui est inséré.
  */
+import { driversDisc } from '../drivers/packages';
 import { DRIVE, DriveLetter, NetworkLetter, SEPARATOR, splitPath, Volume } from './paths';
 import { BOOT_FILES, SYSTEM32 } from './systemFiles';
 import { findShares, sameName } from './shares';
 import { byteLength, createFileNode, createFolderNode, resolveNode } from './tree';
 import type { FsFolderNode, FsMedium, FsNode, MediumKind, NetworkDisk } from './types';
 
-export const DRIVE_OF: Record<MediumKind, DriveLetter> = { floppy: 'A:', usb: 'E:', system: 'D:', audio: 'D:', cdr: 'D:', cdrw: 'D:' };
+export const DRIVE_OF: Record<MediumKind, DriveLetter> = { floppy: 'A:', usb: 'E:', system: 'D:', drivers: 'D:', audio: 'D:', cdr: 'D:', cdrw: 'D:' };
 
 export const FLOPPY_BYTES = 1_457_664;
 const CD_BYTES = 700 * 1024 ** 2;
@@ -30,7 +31,13 @@ export const mediumIn = (media: FsMedium[], drive: Volume): FsMedium | null =>
   media.find(({ kind, isInserted }) => isInserted && DRIVE_OF[kind] === drive) ?? null;
 
 /** Ce qu'il faut pour trouver un fichier, où qu'il soit. */
-export type AnyDisk = { root: FsFolderNode; media: FsMedium[]; network?: NetworkDisk };
+export type AnyDisk = {
+  root: FsFolderNode;
+  media: FsMedium[];
+  network?: NetworkDisk;
+  /** Lecteurs que Windows ne voit pas : leur matériel est désactivé, ou sans pilote. */
+  offline?: DriveLetter[];
+};
 
 const isLocal = (drive: Volume): drive is DriveLetter => ['A:', 'C:', 'D:', 'E:'].includes(drive);
 
@@ -61,6 +68,7 @@ export const volumeRoot = (disk: AnyDisk, path: string): FsFolderNode | null => 
     const folder = resolveNode(share, splitPath(target).segments);
     return folder?.type === 'folder' ? folder : null;
   }
+  if (disk.offline?.includes(drive)) return null;
   return drive === DRIVE ? disk.root : mediumIn(disk.media, drive)?.root ?? null;
 };
 
@@ -113,9 +121,20 @@ const systemDisc = (now: number): FsFolderNode => ({
   ],
 });
 
-/** Le CD de Windows ne se modifie pas : une nouvelle version du site le remplace. */
-export const refreshSystemDisc = (medium: FsMedium, now: number): FsMedium =>
-  medium.kind === 'system' ? { ...medium, root: systemDisc(now) } : medium;
+/** CD pressé : son contenu ne change pas, et il est plein. */
+export const isPressed = ({ kind }: FsMedium): boolean => kind === 'system' || kind === 'drivers' || kind === 'audio';
+
+const driversMedium = (now: number): FsMedium => ({ id: 'cd-drivers', kind: 'drivers', capacity: CD_BYTES, root: driversDisc(now), isInserted: false });
+
+/** Les CD livrés avec l'ordinateur ne se modifient pas : une nouvelle version du site les remplace, ou les ajoute. */
+export const refreshDiscs = (media: FsMedium[], now: number): FsMedium[] => {
+  const refreshed = media.map((medium) =>
+    medium.kind === 'system' ? { ...medium, root: systemDisc(now) } : medium.kind === 'drivers' ? { ...medium, root: driversDisc(now) } : medium
+  );
+  if (refreshed.some(({ kind }) => kind === 'drivers')) return refreshed;
+  const index = refreshed.findIndex(({ kind }) => kind === 'system') + 1;
+  return [...refreshed.slice(0, index), driversMedium(now), ...refreshed.slice(index)];
+};
 
 const audioDisc = (tracks: string[], now: number): FsFolderNode => ({
   ...emptyVolume(now),
@@ -145,6 +164,7 @@ export const createMedia = (now: number, tracks: string[]): FsMedium[] => {
     medium('floppy-homework', 'floppy', FLOPPY_BYTES, homework(now)),
     medium('floppy-new', 'floppy', FLOPPY_BYTES, null),
     medium('cd-system', 'system', CD_BYTES, systemDisc(now)),
+    driversMedium(now),
     medium('cd-music', 'audio', CD_BYTES, audioDisc(tracks, now)),
     medium('cd-r', 'cdr', CD_BYTES, emptyVolume(now)),
     medium('cd-rw', 'cdrw', CD_BYTES, emptyVolume(now)),

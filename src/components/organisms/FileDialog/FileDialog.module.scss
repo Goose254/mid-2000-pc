@@ -8,7 +8,7 @@
   --labels: 96px;
 
   position: relative;
-  width: min(557px, calc(100vw - 6px));
+  width: min(557px, calc(var(--screen-width) - 6px));
   --shift: -31px;
 
   height: 392px;

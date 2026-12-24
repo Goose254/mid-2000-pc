@@ -12,6 +12,7 @@ import NetworkIcon from '@/assets/icons/device-network.png';
 import OpticalIcon from '@/assets/icons/device-optical.svg';
 import PortIcon from '@/assets/icons/device-port.svg';
 import ProcessorIcon from '@/assets/icons/device-processor.svg';
+import UnknownIcon from '@/assets/icons/device-unknown.png';
 import UsbIcon from '@/assets/icons/device-usb.svg';
 
 export const CLASS_ICONS: Record<DeviceClass, string> = {
@@ -31,5 +32,6 @@ export const CLASS_ICONS: Record<DeviceClass, string> = {
   ports: PortIcon,
   processors: ProcessorIcon,
   system: ComputerIcon,
+  unknown: UnknownIcon,
   usb: UsbIcon,
 };

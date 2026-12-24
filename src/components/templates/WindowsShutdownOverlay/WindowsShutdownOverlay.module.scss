@@ -12,8 +12,8 @@
 
 .box {
   position: absolute;
-  top: calc((100vh - 200px) / 3);
-  left: calc((100vw - 315px) / 2);
+  top: calc((var(--screen-height) - 200px) / 3);
+  left: calc((var(--screen-width) - 315px) / 2);
   box-sizing: border-box;
   width: 315px;
   height: 200px;

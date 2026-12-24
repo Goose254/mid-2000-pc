@@ -9,8 +9,10 @@ import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import { useFsStore } from '@/common/fs';
 import { localAddress } from '@/common/network/machine';
+import { useCurrentScreen } from '@/common/screen/useCurrentScreen';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useComputerStore } from '@/common/stores/computerStore';
+import { DEVICES, driverOf, useDeviceProblems, useDevicesStore } from '@/common/stores/devicesStore';
 import { useLanStatus } from '@/common/stores/networkStore';
 import { usePrintersStore } from '@/common/stores/printersStore';
 import { useCurrentUser } from '@/common/stores/usersStore';
@@ -45,7 +47,15 @@ export const SystemInformationMainWindow: React.FC<SingleWindowProps> = ({ windo
   const network = useLanStatus();
   const { printers, defaultId } = usePrintersStore((state) => state.settings);
 
+  const screen = useCurrentScreen();
+  const problems = useDeviceProblems();
+  const drivers = useDevicesStore((state) => state.settings.drivers);
+
   const ITEM = [t('item'), t('value')];
+  const driverRows = (id: string): string[][] => {
+    const driver = driverOf(DEVICES.find((device) => device.id === id)!, drivers);
+    return driver ? [[t('driverVersion'), driver.version], [t('driverDate'), new Date(`${driver.date}T00:00:00`).toLocaleDateString(i18n.language)]] : [[t('driverVersion'), t('noDriver')]];
+  };
   const megabytes = (value: number) => t('megabytes', { value: value.toLocaleString(i18n.language, { maximumFractionDigits: 2 }) });
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const report: Report = {
@@ -70,17 +80,19 @@ export const SystemInformationMainWindow: React.FC<SingleWindowProps> = ({ windo
     components: [ITEM],
     display: [
       ITEM,
-      [t('name'), 'NVIDIA GeForce 7800 GTX'],
+      [t('name'), screen.isBasic ? 'VgaSave' : 'NVIDIA GeForce 7800 GTX'],
       [t('adapterMemory'), megabytes(256)],
-      [t('resolution'), t('resolutionValue', { width: window.innerWidth, height: window.innerHeight, depth: screen.colorDepth })],
+      [t('resolution'), t('resolutionValue', { width: window.innerWidth, height: window.innerHeight, depth: screen.bits })],
+      ...driverRows('gpu'),
     ],
-    sound: [ITEM, [t('name'), "Realtek AC'97 Audio"], [t('maker'), 'Realtek'], [t('state'), 'OK']],
+    sound: [ITEM, [t('name'), "Realtek AC'97 Audio"], [t('maker'), 'Realtek'], [t('state'), problems['sound-card'] ? t('error', { code: problems['sound-card'] }) : 'OK'], ...driverRows('sound-card')],
     network: [
       ITEM,
       [t('name'), 'NVIDIA nForce Networking Controller'],
       [t('state'), t(`lan.${network}`)],
       [t('address'), network === 'connected' ? localAddress() : '0.0.0.0'],
       ['DHCP', t('yes')],
+      ...driverRows('nic'),
     ],
     disks: [
       ITEM,

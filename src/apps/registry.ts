@@ -58,6 +58,7 @@ import ActivationIcon from '@/assets/icons/activation.svg';
 import TourIcon from '@/assets/icons/tour.svg';
 import ManagementIcon from '@/assets/icons/computer-management.svg';
 import DeviceManagerIcon from '@/assets/icons/device-manager.svg';
+import DriverSetupIcon from '@/assets/panels/programs-item.png';
 import EventViewerIcon from '@/assets/icons/event-viewer.png';
 import ServicesIcon from '@/assets/icons/services.svg';
 import MsconfigIcon from '@/assets/icons/msconfig.svg';
@@ -83,6 +84,7 @@ import DesktopCleanupIcon from '@/assets/icons/desktop-place.svg';
 import NewShortcutIcon from '@/assets/icons/program.svg';
 import SafeRemovalIcon from '@/assets/icons/safe-removal.svg';
 import type { UpdateDriverLaunchArgs } from './Administration/devices/launchArgs';
+import type { DriverSetupLaunchArgs } from './DriverSetup/launchArgs';
 import type { ExtractLaunchArgs, ShortcutLaunchArgs } from './ShellWizards/launchArgs';
 import type { BurnLaunchArgs, DriveLaunchArgs } from './Drives/launchArgs';
 import type { MapDriveLaunchArgs } from './NetworkDrives/launchArgs';
@@ -728,6 +730,15 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     multiInstance: true,
     defaultWindowSize: { width: 503, height: 392 },
     load: () => import('./Administration/main').then((module) => module.UpdateDriverApp),
+  }),
+  defineApp<DriverSetupLaunchArgs>({
+    id: 'drvsetup.exe',
+    executables: ['drvsetup.exe'],
+    nameKey: 'apps.driverSetup',
+    icons: sameIcon(DriverSetupIcon),
+    multiInstance: true,
+    defaultWindowSize: { width: 503, height: 392 },
+    load: () => import('./DriverSetup/main').then((module) => module.DriverSetupApp),
   }),
   defineApp({
     id: 'eventvwr.msc',

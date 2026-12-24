@@ -46,7 +46,8 @@
         "cd-music": "\"For the Computer\" audio CD",
         "cd-r": "CD-R (700 MB)",
         "cd-rw": "CD-RW (700 MB)",
-        "usb-key": "128 MB USB key"
+        "usb-key": "128 MB USB key",
+        "cd-drivers": "\"Drivers and Utilities\" CD"
     },
     "autoPlay": {
         "intro": "Windows can perform the same action each time you insert a disk or connect a device with this kind of file:",

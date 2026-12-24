@@ -132,7 +132,11 @@
         "path": "Chemin",
         "program": "Programme",
         "command": "Commande",
-        "variable": "Variable"
+        "variable": "Variable",
+        "driverVersion": "Version du pilote",
+        "driverDate": "Date du pilote",
+        "noDriver": "Non disponible",
+        "error": "Erreur (code {{code}})"
     },
     "mixer": {
         "title": "Contrôle du volume",

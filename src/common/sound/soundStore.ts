@@ -1,7 +1,8 @@
 import { create } from 'zustand';
 import { isRemoteSession, readRemote } from '../network/link';
-import { useDevicesStore } from '../stores/devicesStore';
+import { isDeviceWorking } from '../stores/devicesStore';
 import { serviceState } from '../stores/servicesStore';
+import { useSystemStore } from '../stores/systemStore';
 import { readStored, writeStored } from '../utils/storage';
 
 const STORAGE_KEY = 'mid-2000-pc-sound-v1';
@@ -60,7 +61,7 @@ export const useSoundStore = create<SoundState>((set, get) => ({
 /** Volume réel : nul quand le son est coupé, sa carte désactivée ou son service arrêté. */
 export const masterVolume = (): number => {
   const { volume, isMuted, channels } = useSoundStore.getState().settings;
-  const hasDevice = serviceState('AudioSrv').isRunning && !useDevicesStore.getState().settings.disabled.includes('sound-card');
+  const hasDevice = serviceState('AudioSrv').isRunning && !useSystemStore.getState().isSafeMode && isDeviceWorking('sound-card');
   // À distance, le client a pu choisir de ne pas faire venir le son.
   if (isRemoteSession() && !readRemote()?.hasSound) return 0;
   return isMuted || channels.wave.isMuted || !hasDevice ? 0 : volume * channels.wave.volume;

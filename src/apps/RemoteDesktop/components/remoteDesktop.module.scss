@@ -196,7 +196,7 @@
   position: absolute;
   top: 0;
   left: 50%;
-  width: min(440px, 80vw);
+  width: min(440px, calc(var(--screen-width) * 0.8));
   translate: -50%;
 }
 

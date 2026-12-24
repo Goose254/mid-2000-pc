@@ -48,6 +48,12 @@ export const Wizard: React.FC<WizardProps> = ({ windowId, icon, picture, start =
   const isLast = index === pages.length - 1;
   const close = () => useWindowsStore.getState().closeWindow(windowId);
   const cancel = isBusy && onCancel ? onCancel : close;
+  /** « Précédent » saute les pages qui ne font que travailler. */
+  const goBack = () => {
+    let target = index - 1;
+    while (target > start && pages[target].isBusy) target -= 1;
+    setIndex(target);
+  };
   const goOn = () => {
     if (!canGoOn || isBusy || (onNext && !onNext())) return;
     if (!isLast) {
@@ -98,7 +104,7 @@ export const Wizard: React.FC<WizardProps> = ({ windowId, icon, picture, start =
         </div>
       )}
       <div className={styles.buttons}>
-        <Button type="button" disabled={index === 0 || index === start || isBusy || isDone} onClick={() => setIndex(index - 1)}>
+        <Button type="button" disabled={index === 0 || index === start || isBusy || isDone} onClick={goBack}>
           {t('back')}
         </Button>
         <Button key={index} type="submit" disabled={!canGoOn || isBusy} autoFocus>

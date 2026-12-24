@@ -7,7 +7,7 @@ import { Tree } from '@/apps/SystemTools/components/Tree';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useComputerStore } from '@/common/stores/computerStore';
 import type { Device } from '@/common/stores/deviceCatalog';
-import { detectDevices, setDeviceEnabled, useDevicesStore, useDisabledDevices } from '@/common/stores/devicesStore';
+import { detectDevices, installedDevice, setDeviceEnabled, useDeviceProblems, useDevicesStore, useDisabledDevices } from '@/common/stores/devicesStore';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
@@ -22,6 +22,7 @@ import ScanIcon from '@/assets/console/scan.png';
 import UninstallIcon from '@/assets/console/uninstall.png';
 import UpdateIcon from '@/assets/console/update.png';
 import DisabledMark from '@/assets/icons/device-disabled.svg';
+import ProblemMark from '@/assets/icons/device-problem.svg';
 import RootIcon from '@/assets/icons/device-computer.svg';
 import ResourceIcon from '@/assets/icons/device-resources.svg';
 import { driverPath } from '../devices/deviceDetails';
@@ -42,11 +43,13 @@ export const DeviceManager: React.FC<SnapInProps> = ({ windowId, tree }) => {
   const { nameOf, classOf } = useDeviceTexts();
   const computer = useComputerStore((state) => state.name);
   const removed = useDevicesStore((state) => state.settings.removed);
+  const drivers = useDevicesStore((state) => state.settings.drivers);
   const disabled = useDisabledDevices();
+  const problems = useDeviceProblems();
   const [view, setView] = useState<DeviceView>('type');
   const [showsHidden, setShowsHidden] = useState(false);
   // Windows déplie d'emblée ce qui ne va pas.
-  const [open, setOpen] = useState<string[]>(() => [ROOT, ...disabled.map((id) => classNode(findDevice(id)!.class))]);
+  const [open, setOpen] = useState<string[]>(() => [ROOT, ...Object.keys(problems).map((id) => classNode(installedDevice(findDevice(id)!, drivers).class))]);
   const [selected, setSelected] = useState(ROOT);
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
   const [dialog, setDialog] = useState<'properties' | 'disable' | 'uninstall' | null>(null);
@@ -62,9 +65,9 @@ export const DeviceManager: React.FC<SnapInProps> = ({ windowId, tree }) => {
   }, [isScanning]);
 
   const language = i18n.language;
-  const devices = presentDevices(disabled, removed, showsHidden);
+  const devices = useMemo(() => presentDevices(disabled, removed, showsHidden).map((item) => installedDevice(item, drivers)), [disabled, removed, showsHidden, drivers]);
   const nodes = useMemo(() => {
-    const present = presentDevices(disabled, removed, showsHidden);
+    const present = devices;
     // Arrêté, un périphérique ne prend plus de ressources.
     const shown = view === 'type' || view === 'connection' ? present : present.filter(({ id }) => !disabled.includes(id));
     const name = (device: Device) => t(`devices.names.${device.id}`, { defaultValue: device.name });
@@ -74,11 +77,11 @@ export const DeviceManager: React.FC<SnapInProps> = ({ windowId, tree }) => {
       (a, b) => t(`devices.class.${a}`).localeCompare(t(`devices.class.${b}`), language),
       (a, b) => name(a).localeCompare(name(b), language)
     );
-  }, [view, disabled, removed, showsHidden, t, language]);
+  }, [view, devices, disabled, t, language]);
   const childrenOf = (id: string) => nodes[id] ?? [];
 
   const info = nodeInfo(selected);
-  const device = info.type === 'device' && devices.includes(info.device) ? info.device : undefined;
+  const device = info.type === 'device' ? devices.find(({ id }) => id === info.device.id) : undefined;
   const isDisabled = Boolean(device && disabled.includes(device.id));
   const canChange = Boolean(device && !device.isVital);
 
@@ -87,14 +90,14 @@ export const DeviceManager: React.FC<SnapInProps> = ({ windowId, tree }) => {
     if (node.type === 'class') return classOf(node.class);
     if (node.type === 'kind') return t(`devices.kinds.${node.kind}`);
     if (node.type === 'root') return computer;
-    const name = nameOf(node.device);
+    const name = nameOf(installedDevice(node.device, drivers));
     return node.resource ? `${resourceLabel(node.device, node.resource.kind, node.resource.value)}\u2002${name}` : name;
   };
   const iconOf = (id: string): string => {
     const node = nodeInfo(id);
     if (node.type === 'class') return CLASS_ICONS[node.class];
     if (node.type === 'kind') return ResourceIcon;
-    return node.type === 'root' ? RootIcon : CLASS_ICONS[node.device.class];
+    return node.type === 'root' ? RootIcon : CLASS_ICONS[installedDevice(node.device, drivers).class];
   };
   const toggleNode = (id: string) => setOpen(open.includes(id) ? open.filter((other) => other !== id) : [...open, id]);
 
@@ -188,7 +191,9 @@ export const DeviceManager: React.FC<SnapInProps> = ({ windowId, tree }) => {
           iconOf={iconOf}
           overlayOf={(id) => {
             const node = nodeInfo(id);
-            return node.type === 'device' && disabled.includes(node.device.id) ? DisabledMark : undefined;
+            const problem = node.type === 'device' && problems[node.device.id];
+            if (!problem) return undefined;
+            return problem === 22 ? DisabledMark : ProblemMark;
           }}
           open={open}
           selected={selected}
@@ -226,7 +231,7 @@ export const DeviceManager: React.FC<SnapInProps> = ({ windowId, tree }) => {
       )}
       {dialog === 'uninstall' && device && <UninstallDialog windowId={windowId} device={device} onRemoved={afterRemoval} onClose={() => setDialog(null)} />}
       {dialog === 'properties' && device && (
-        <DeviceSheet windowId={windowId} device={device} isDisabled={isDisabled} onUpdate={update} onRemoved={afterRemoval} onClose={() => setDialog(null)} />
+        <DeviceSheet windowId={windowId} device={device} onUpdate={update} onRemoved={afterRemoval} onClose={() => setDialog(null)} />
       )}
       {dialog === 'properties' && info.type === 'class' && <ClassSheet windowId={windowId} name={info.class} onClose={() => setDialog(null)} />}
       {printing.dialogs}

@@ -254,8 +254,20 @@
 
   input {
     width: 78px;
-    pointer-events: none;
   }
+}
+
+.modePreview {
+  display: flex;
+  margin: auto;
+
+  > * {
+    flex: 1;
+  }
+}
+
+.sixteen {
+  background: linear-gradient(90deg, #800000 12.5%, #f00 0 25%, #ff0 0 37.5%, #0f0 0 50%, #0ff 0 62.5%, #00f 0 75%, #f0f 0 87.5%, #800080 0) 0 / 50% 100% !important;
 }
 
 .pixels {
@@ -272,7 +284,7 @@
   display: flex;
   justify-content: flex-end;
   gap: 8px;
-  margin-top: 1px;
+  margin-top: 6px;
 
   button {
     min-width: 82px;

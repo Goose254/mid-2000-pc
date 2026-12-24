@@ -399,7 +399,7 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
       {download && isRefused && (
         <MessageBox windowId={windowId} title={t('securityAlert')} icon="warning" message={t('downloadRefused')} confirmLabel={tCommon('dialog.ok')} onConfirm={browser.closeDownload} />
       )}
-      {download && !isRefused && <DownloadDialogs windowId={windowId} file={download} host="www.telecharge.pc" onClose={browser.closeDownload} />}
+      {download && !isRefused && <DownloadDialogs windowId={windowId} file={download} host={download.host ?? ''} onClose={browser.closeDownload} />}
       {dialog === 'open' && (
         <FileDialog
           windowId={windowId}

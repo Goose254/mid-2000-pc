@@ -27,6 +27,39 @@ body {
     overflow: hidden;
 }
 
+/* Taille de l'écran : celle de la fenêtre, ou la résolution choisie (`common/screen`). */
+:root {
+    --screen-width: 100vw;
+    --screen-height: 100vh;
+}
+
+html[data-screen] {
+    background: #000;
+}
+
+html[data-screen] body {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--screen-width);
+    height: var(--screen-height);
+    transform: var(--screen-place);
+    transform-origin: 0 0;
+}
+
+html[data-colors='4'] body {
+    filter: url(#screen-colors-4);
+}
+
+html[data-colors='16'] body {
+    filter: url(#screen-colors-16);
+}
+
+/* L'écran s'éteint le temps de changer de mode. */
+html[data-screen-off] body {
+    opacity: 0;
+}
+
 #root {
     font-family: var(--font-ui);
     background-color: black;

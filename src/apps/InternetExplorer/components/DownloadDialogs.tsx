@@ -13,8 +13,9 @@ import { DialogIcon } from '@/components/organisms/Dialog/MessageBox';
 import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
 import type { DownloadFile } from '../sites';
 
-/** Octets par seconde : un modem 56k, pressé. */
+/** Octets par seconde : un modem 56k, pressé ; un gros fichier a droit à l'ADSL. */
 const SPEED = 60_000;
+const LONGEST_SECONDS = 12;
 const TICK = 100;
 
 interface DownloadDialogsProps {
@@ -32,12 +33,13 @@ export const DownloadDialogs: React.FC<DownloadDialogsProps> = ({ windowId, file
   const [opensWhenDone, setOpensWhenDone] = useState(false);
   const [closesWhenDone, setClosesWhenDone] = useState(false);
   const [received, setReceived] = useState(0);
+  const speed = Math.max(SPEED, file.size / LONGEST_SECONDS);
   const isDone = received >= file.size;
 
   useEffect(() => {
     if (step !== 'transfer' || isDone) return;
     const timer = window.setTimeout(() => {
-      const next = Math.min(file.size, received + (SPEED * TICK) / 1000);
+      const next = Math.min(file.size, received + (speed * TICK) / 1000);
       if (next === file.size) {
         useFsStore.getState().writeFile(target, file.content);
         if (opensWhenDone) openPath(target);
@@ -46,7 +48,7 @@ export const DownloadDialogs: React.FC<DownloadDialogsProps> = ({ windowId, file
       setReceived(next);
     }, TICK);
     return () => window.clearTimeout(timer);
-  }, [step, isDone, received, file, target, opensWhenDone, closesWhenDone, onClose]);
+  }, [step, isDone, received, speed, file, target, opensWhenDone, closesWhenDone, onClose]);
 
   const start = (path: string) => {
     setTarget(path);
@@ -116,7 +118,7 @@ export const DownloadDialogs: React.FC<DownloadDialogsProps> = ({ windowId, file
         <progress value={received} max={file.size} />
         <dl>
           <dt>{t('download.remaining')}</dt>
-          <dd>{t('download.seconds', { count: Math.ceil((file.size - received) / SPEED), done: Math.round(received / 1024), total: Math.round(file.size / 1024) })}</dd>
+          <dd>{t('download.seconds', { count: Math.ceil((file.size - received) / speed), done: Math.round(received / 1024), total: Math.round(file.size / 1024) })}</dd>
           <dt>{t('download.target')}</dt>
           <dd>{target}</dd>
         </dl>

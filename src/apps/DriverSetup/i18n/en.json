@@ -1,0 +1,18 @@
+{
+    "welcome": "{{name}} Setup",
+    "intro": "This program will install {{name}} on your computer.",
+    "advice": "It is recommended that you close all running programs before you continue.",
+    "next": "Click Next to continue.",
+    "extracting": "Extracting files",
+    "installing": "Installing drivers",
+    "installingText": "Please wait while the files are copied to your computer.",
+    "done": "Setup complete",
+    "doneText": "{{name}} is now installed on your computer.",
+    "restart": "You must restart your computer before you can use the new drivers.",
+    "now": "Yes, I want to restart my computer now",
+    "later": "No, I will restart my computer later",
+    "finish": "Click Finish to exit Setup.",
+    "failed": "Setup interrupted",
+    "failedText": "The drivers were not installed. Your computer has not been changed.",
+    "noDevice": "Setup could not find any compatible hardware ({{name}}). It will now exit."
+}

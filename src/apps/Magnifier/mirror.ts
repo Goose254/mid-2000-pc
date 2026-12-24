@@ -25,6 +25,8 @@ const withStates = (css: string): string => css.replace(STATE_SELECTOR, '[data-m
 const withBase = (css: string, base: string): string =>
   css.replace(/url\(\s*(['"]?)(?!data:|blob:|#)([^'")]+)\1\s*\)/g, (_, quote: string, url: string) => `url(${quote}${new URL(url, base).href}${quote})`);
 
+/** L'écran agrandit et filtre déjà la Loupe avec le reste : la copie ne le refait pas. */
+const NOT_COPIED = new Set(['autofocus', 'data-screen', 'data-colors', 'data-screen-off']);
 const SKIPPED = new Set(['script', 'link', 'noscript']);
 type Field = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 const FIELDS = 'input, textarea, select';
@@ -136,7 +138,7 @@ export class PageMirror {
   private syncAttribute(element: Element, name: string): void {
     const twin = this.twins.get(element) as Element | undefined;
     const attribute = element.getAttributeNode(name);
-    if (!twin || name === 'autofocus') return;
+    if (!twin || NOT_COPIED.has(name)) return;
     if (attribute) twin.setAttributeNS(attribute.namespaceURI, attribute.name, attribute.value);
     else twin.removeAttribute(name);
   }

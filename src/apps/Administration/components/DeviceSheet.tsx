@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './administration.module.scss';
 
+import { canRollBack, rollBackDriver } from '@/common/drivers/install';
 import { openHelp } from '@/apps/HelpCenter/openHelp';
 import type { Device, DeviceClass } from '@/common/stores/deviceCatalog';
-import { setDeviceEnabled, setDevicePower, useDevicesStore } from '@/common/stores/devicesStore';
+import { setDeviceEnabled, setDevicePower, useDeviceProblems, useDevicesStore } from '@/common/stores/devicesStore';
+import { useSystemStore } from '@/common/stores/systemStore';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { Select } from '@/components/atoms/Select/Select';
@@ -16,7 +18,8 @@ import { SheetDialog } from '@/components/organisms/PropertySheet/SheetDialog';
 import ResourceIcon from '@/assets/icons/device-resources.svg';
 import { driverPath, enumeratorOf, fileVersion, hardwareIds, instanceId, signerOf } from '../devices/deviceDetails';
 import { CLASS_ICONS } from '../devices/deviceIcons';
-import { useDeviceTexts } from '../devices/useDeviceTexts';
+import { useDeviceTexts, useInstalledDevice } from '../devices/useDeviceTexts';
+import { RestartQuestion } from './RestartQuestion';
 import { UninstallDialog } from './UninstallDialog';
 
 const PAGE: [number, number] = [402, 354];
@@ -57,7 +60,7 @@ const DriverFilesDialog: React.FC<{ windowId: string; device: Device; onClose: (
           </React.Fragment>
         ))}
         <At box={[10, 296, 112]}>{tDriver('signer')}</At>
-        <At box={[123, 296, 240]}>{signerOf(device)}</At>
+        <At box={[123, 296, 240]}>{signerOf(device) ?? tDriver('unsigned')}</At>
         <At box={[288, 370, 75, 23]}><Button data-autofocus="" onClick={onClose}>{tDialog('ok')}</Button></At>
       </DialogPage>
     </Dialog>
@@ -67,36 +70,39 @@ const DriverFilesDialog: React.FC<{ windowId: string; device: Device; onClose: (
 interface DeviceSheetProps {
   windowId: string;
   device: Device;
-  isDisabled: boolean;
   onUpdate: () => void;
   onRemoved: () => void;
   onClose: () => void;
 }
 
 /** Propriétés d'un périphérique : les pages de `devmgr.dll`, et « Ressources » de `setupapi.dll`. */
-export const DeviceSheet: React.FC<DeviceSheetProps> = ({ windowId, device, isDisabled, onUpdate, onRemoved, onClose }) => {
+export const DeviceSheet: React.FC<DeviceSheetProps> = ({ windowId, device: product, onUpdate, onRemoved, onClose }) => {
   const { t } = useTranslation('Administration', { keyPrefix: 'devices' });
   const { t: tDialog } = useTranslation('common', { keyPrefix: 'dialog' });
   const { nameOf, classOf, makerOf, dateOf, locationOf } = useDeviceTexts();
+  const device = useInstalledDevice(product);
+  const problem = useDeviceProblems()[device.id];
+  const isDisabled = problem === 22;
+  const isSafeMode = useSystemStore((state) => state.isSafeMode);
   const power = useDevicesStore((state) => state.settings.power[device.id]) ?? { off: true, wake: device.class === 'network' };
   const [usage, setUsage] = useState(isDisabled ? 'off' : 'on');
   const [saving, setSaving] = useState(power);
   const [detail, setDetail] = useState<(typeof DETAILS)[number]>('instance');
   const [chosen, setChosen] = useState<string | null>(null);
-  const [dialog, setDialog] = useState<'files' | 'noFiles' | 'rollback' | 'uninstall' | null>(null);
+  const [dialog, setDialog] = useState<'files' | 'noFiles' | 'noBackup' | 'rollback' | 'uninstall' | 'restart' | null>(null);
   const close = () => setDialog(null);
   const troubleshoot = () => openHelp('hardware');
 
   const driver = [
-    ['provider', device.driver.provider],
+    ['provider', device.driver.provider || t('unknown')],
     ['date', dateOf(device)],
-    ['version', device.driver.version],
-    ['signer', signerOf(device)],
+    ['version', device.driver.version || t('driver.unavailable')],
+    ['signer', signerOf(device) ?? t('driver.unsigned')],
   ] as const;
   const commands = [
     { key: 'details', y: 172, label: t('driver.details'), onClick: () => setDialog(device.files.length > 0 ? 'files' : 'noFiles') },
     { key: 'update', y: 218, label: t('update'), onClick: onUpdate },
-    { key: 'rollback', y: 263, label: t('driver.rollback'), onClick: () => setDialog('rollback') },
+    { key: 'rollback', y: 263, label: t('driver.rollback'), onClick: () => setDialog(canRollBack(device) ? 'rollback' : 'noBackup') },
     { key: 'uninstall', y: 309, label: t('uninstall'), disabled: device.isVital, onClick: () => setDialog('uninstall') },
   ];
   const values: Record<(typeof DETAILS)[number], string[]> = {
@@ -135,17 +141,21 @@ export const DeviceSheet: React.FC<DeviceSheetProps> = ({ windowId, device, isDi
                 <At box={[126, 109, 264]}>{locationOf(device)}</At>
                 <PageGroup box={[10, 135, 380, 162]} label={t('status')}>
                   <At box={[21, 156, 358, 99]} className={styles.readOnly}>
-                    <textarea readOnly aria-label={t('status')} value={t(isDisabled ? 'isDisabled' : 'works')} />
+                    <textarea readOnly aria-label={t('status')} value={isSafeMode ? t('safeMode') : problem ? t(`problems.${problem}`) : t('works')} />
                   </At>
                   <At box={[229, 265, 150, 24]}>
                     <Button
                       onClick={() => {
-                        if (!isDisabled) return troubleshoot();
-                        setDeviceEnabled(device.id, true);
-                        setUsage('on');
+                        if (!problem) troubleshoot();
+                        else if (problem === 14) setDialog('restart');
+                        else if (problem !== 22) onUpdate();
+                        else {
+                          setDeviceEnabled(device.id, true);
+                          setUsage('on');
+                        }
                       }}
                     >
-                      {t(isDisabled ? 'enableDevice' : 'troubleshoot')}
+                      {t(problem ? `solutions.${problem}` : 'troubleshoot')}
                     </Button>
                   </At>
                 </PageGroup>
@@ -248,7 +258,20 @@ export const DeviceSheet: React.FC<DeviceSheetProps> = ({ windowId, device, isDi
       {dialog === 'files' && <DriverFilesDialog windowId={windowId} device={device} onClose={close} />}
       {dialog === 'uninstall' && <UninstallDialog windowId={windowId} device={device} onRemoved={onRemoved} onClose={close} />}
       {dialog === 'noFiles' && <MessageBox windowId={windowId} title={nameOf(device)} icon="info" message={t('driver.noFiles')} confirmLabel={tDialog('ok')} onConfirm={close} />}
+      {dialog === 'restart' && <RestartQuestion windowId={windowId} onClose={close} />}
       {dialog === 'rollback' && (
+        <MessageBox
+          windowId={windowId}
+          title={t('driver.rollback')}
+          icon="question"
+          message={t('driver.confirmRollback')}
+          confirmLabel={tDialog('yes')}
+          onConfirm={() => setDialog(rollBackDriver(device) ? 'restart' : null)}
+          cancelLabel={tDialog('no')}
+          onCancel={close}
+        />
+      )}
+      {dialog === 'noBackup' && (
         <MessageBox
           windowId={windowId}
           title={t('driver.rollback')}

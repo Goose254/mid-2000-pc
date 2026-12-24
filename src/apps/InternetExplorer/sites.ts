@@ -2,6 +2,7 @@
 import { isOnline } from '@/common/stores/networkStore';
 import i18n from 'i18next';
 
+import { findPackage, setupContent } from '@/common/drivers/packages';
 import { getBaseName, useFsStore } from '@/common/fs';
 import { useComputerStore } from '@/common/stores/computerStore';
 import { useUsersStore } from '@/common/stores/usersStore';
@@ -20,7 +21,9 @@ const PAGES: Record<string, string> = {
   'www.bidouille.pc/': 'forum',
   'www.bidouille.pc/sujet/1': 'topic-reveal',
   'www.bidouille.pc/sujet/2': 'topic-blue',
+  'www.bidouille.pc/sujet/3': 'topic-driver',
   'www.telecharge.pc/': 'downloads',
+  'www.pilotes.pc/': 'drivers',
   'www.astuces-xp.pc/': 'tips',
   'www.windowsupdate.pc/': 'update-home',
   'www.windowsupdate.pc/analyse': 'update-scan',
@@ -35,6 +38,8 @@ export interface DownloadFile {
   content: string;
   /** Octets annoncés. */
   size: number;
+  /** Site d'où il vient. */
+  host?: string;
 }
 
 /** Fichiers de `www.telecharge.pc/fichiers/`. */
@@ -43,6 +48,21 @@ const DOWNLOADS: Record<string, () => DownloadFile> = {
   'carreaux.jpg': () => ({ name: 'carreaux.jpg', content: 'builtin:tiles', size: 98_304 }),
   'ode.mid': () => ({ name: 'Ode à la joie (Beethoven).mid', content: 'builtin:ode', size: 21_504 }),
   'salut.bat': () => ({ name: 'salut.bat', content: i18n.t('InternetExplorer:download.batch'), size: 312 }),
+};
+
+/** Fichiers de `www.pilotes.pc/fichiers/` : le programme d'installation de chaque pilote. */
+const DRIVER_FILES: Record<string, string> = {
+  '77.72_forceware_winxp_whql.exe': 'geforce-77.72',
+  '81.98_forceware_winxp_whql.exe': 'geforce-81.98',
+  '84.20_forceware_winxp_beta.exe': 'geforce-84.20',
+  'wdm_a385.exe': 'ac97-6010',
+  'nforce_ethernet_4.89.exe': 'nforce-lan-489',
+};
+
+const findDownload = (host: string, name: string): DownloadFile | undefined => {
+  if (host === 'www.telecharge.pc') return DOWNLOADS[name]?.();
+  const driver = host === 'www.pilotes.pc' ? findPackage(DRIVER_FILES[name]) : undefined;
+  return driver && { name, content: setupContent(driver), size: driver.size };
 };
 
 export type Page =
@@ -170,8 +190,8 @@ const findTarget = (url: string): Target => {
   if (!isOnline()) return { kind: 'unreachable' };
   const { hostname, pathname } = new URL(url);
   const host = /^[\w-]+\.pc$/.test(hostname) ? `www.${hostname}` : hostname;
-  const download = host === 'www.telecharge.pc' && DOWNLOADS[pathname.replace('/fichiers/', '')];
-  if (download) return { kind: 'download', file: download() };
+  const download = findDownload(host, pathname.replace('/fichiers/', ''));
+  if (download) return { kind: 'download', file: { ...download, host } };
   const name = PAGES[host + pathname] ?? PAGES[`${host}${pathname}/`];
   return name ? { kind: 'web', name } : { kind: 'unreachable' };
 };

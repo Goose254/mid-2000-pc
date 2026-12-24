@@ -5,12 +5,15 @@ import { CustomizeDesktopDialog } from './CustomizeDesktopDialog';
 import { EffectsDialog } from './EffectsDialog';
 import { MarqueeDialog } from './MarqueeDialog';
 import { MonitorDialog } from './MonitorDialog';
+import { SettingsTab } from './SettingsTab';
 import { DesktopPreview, Monitor, SchemePreview, ThemePreview } from './Preview';
 import { listThemes, writeTheme } from '../themes';
 import styles from './display.module.scss';
 
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { getBaseName, useFsStore } from '@/common/fs';
+import { isSameSize } from '@/common/screen/screenModes';
+import { changeScreen, ScreenSettings, useScreenStore } from '@/common/screen/screenStore';
 import { useAppsStore } from '@/common/stores/appsStore';
 import {
   ColorScheme,
@@ -55,10 +58,14 @@ export const DisplayMainWindow = ({ windowId, args }: SingleWindowProps<DisplayL
   const [dialog, setDialog] = useState<
     'saveTheme' | 'browse' | 'customize' | 'marquee' | 'noOptions' | 'effects' | 'advanced' | 'monitor' | null
   >(null);
+  const storedScreen = useScreenStore((state) => state.settings);
+  const [screenDraft, setScreenDraft] = useState<Partial<ScreenSettings>>({});
+  const screen = { ...storedScreen, ...screenDraft };
   const root = useFsStore((state) => state.root);
   const themes = useMemo(() => (root ? listThemes() : []), [root]);
   const edit = (changes: Partial<DisplaySettings>) => setDraft((current) => ({ ...current, ...changes }));
   const hasChanges = (Object.keys(draft) as (keyof DisplaySettings)[]).some((key) => draft[key] !== settings[key]);
+  const hasScreenChanges = !isSameSize(screen.size, storedScreen.size) || !isSameSize(screen.basicSize, storedScreen.basicSize) || screen.bits !== storedScreen.bits;
 
   const wallpapers = useMemo(() => {
     const nameOf = (id: string) => t(`wallpaper.${id}`);
@@ -260,51 +267,13 @@ export const DisplayMainWindow = ({ windowId, args }: SingleWindowProps<DisplayL
       </div>
     ),
     settings: (
-      <div className={styles.screenTab}>
-        <Monitor>
-          <DesktopPreview settings={draft}>
-            <span className={styles.miniTaskbar} />
-          </DesktopPreview>
-        </Monitor>
-        <div className={styles.monitorName}>
-          {t('settings.display')}
-          <br />
-          {t('settings.monitor')}
-        </div>
-        <div className={styles.settingsRow}>
-          <fieldset title={t('settings.note')}>
-            <legend>{t('settings.resolution')}</legend>
-            <div className={styles.resolution}>
-              <span>{t('settings.less')}</span>
-              <input
-                type="range"
-                data-ticks=""
-                style={{ '--ticks': 5 } as React.CSSProperties}
-                min={0}
-                max={5}
-                value={5}
-                readOnly
-                aria-label={t('settings.resolution')}
-              />
-              <span>{t('settings.more')}</span>
-            </div>
-            <div className={styles.pixels}>
-              <span className="pixel-center">{t('settings.pixels', { width: window.innerWidth, height: window.innerHeight })}</span>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>{t('settings.quality')}</legend>
-            <Select aria-label={t('settings.quality')}>
-              <option>{t('settings.bits', { count: window.screen.colorDepth === 24 ? 32 : window.screen.colorDepth })}</option>
-            </Select>
-            <div className={styles.spectrum} />
-          </fieldset>
-        </div>
-        <div className={styles.settingsButtons}>
-          <Button onClick={run('helpctr.exe')}>{t('settings.troubleshoot')}</Button>
-          <Button onClick={() => setDialog('monitor')}>{t('advanced')}</Button>
-        </div>
-      </div>
+      <SettingsTab
+        settings={draft}
+        screen={screen}
+        onChange={(changes) => setScreenDraft({ ...screenDraft, ...changes })}
+        onTroubleshoot={run('helpctr.exe')}
+        onAdvanced={() => setDialog('monitor')}
+      />
     ),
   };
 
@@ -314,12 +283,16 @@ export const DisplayMainWindow = ({ windowId, args }: SingleWindowProps<DisplayL
         windowId={windowId}
         tabs={TABS.map((tab) => ({ label: t(`tab.${tab}`), content: contents[tab] }))}
         initialTab={args ? TABS.indexOf(args.tab) : 0}
-        hasChanges={hasChanges}
-        onApply={() => change(draft)}
+        hasChanges={hasChanges || hasScreenChanges}
+        onApply={() => {
+          change(draft);
+          if (hasScreenChanges) changeScreen(screenDraft);
+          setScreenDraft({});
+        }}
       />
       {dialog === 'effects' && <EffectsDialog windowId={windowId} onClose={() => setDialog(null)} />}
       {dialog === 'customize' && <CustomizeDesktopDialog windowId={windowId} onClose={() => setDialog(null)} />}
-      {dialog === 'monitor' && <MonitorDialog windowId={windowId} onClose={() => setDialog(null)} />}
+      {dialog === 'monitor' && <MonitorDialog windowId={windowId} screen={storedScreen} onClose={() => setDialog(null)} />}
       {dialog === 'advanced' && (
         <AdvancedDialog windowId={windowId} settings={draft} onSubmit={(color) => edit({ color })} onClose={() => setDialog(null)} />
       )}

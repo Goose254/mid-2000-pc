@@ -29,5 +29,9 @@
         "normal": "Démarrer Windows normalement",
         "reboot": "Redémarrer",
         "back": "Revenir au menu de sélection du système d'exploitation"
+    },
+    "recovery": {
+        "text": "Nous nous excusons pour la gêne occasionnée, mais Windows n'a pas démarré correctement. Une modification matérielle ou logicielle récente peut en être la cause.\n\nSi votre ordinateur a cessé de répondre, a redémarré de façon inattendue ou s'est arrêté pour protéger vos fichiers, choisissez Dernière bonne configuration connue pour revenir aux derniers paramètres qui fonctionnaient.\n\nSi vous ne savez pas ce qui a provoqué le problème, choisissez Démarrer Windows normalement.",
+        "countdown": "Secondes avant le démarrage de Windows :"
     }
 }

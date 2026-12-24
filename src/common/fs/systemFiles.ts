@@ -4,6 +4,7 @@
  * de bon : l'ordinateur peut ne plus démarrer (`common/boot`), et c'est le CD de
  * Windows qui les remet.
  */
+import { DEVICES } from '../stores/deviceCatalog';
 import { createFileNode, createFolderNode, findChild } from './tree';
 import type { MachineId } from '../network/machine';
 import { FsFolderNode, FsNode } from './types';
@@ -146,6 +147,14 @@ interface FolderSpec {
   files?: Record<string, number>;
 }
 
+/** Fichiers des pilotes installés, dans `drivers` ou juste au-dessus ; leur taille est vraisemblable. */
+const deviceFiles = (isAbove: boolean): Record<string, number> =>
+  Object.fromEntries(
+    DEVICES.flatMap(({ files }) => files)
+      .filter((file) => file.startsWith('..\\') === isAbove)
+      .map((file) => [file.replace('..\\', ''), 4096 * (6 + ([...file].reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % 60))])
+  );
+
 const SYSTEM_TREE: FolderSpec = {
   folders: {
     'Documents and Settings': {
@@ -166,7 +175,7 @@ const SYSTEM_TREE: FolderSpec = {
         Fonts: { files: { 'arial.ttf': 367112, 'comic.ttf': 126364, 'tahoma.ttf': 383140, 'times.ttf': 409280 } },
         Media: { files: MEDIA_FILES },
         repair: { files: REGISTRY_FILES },
-        system32: { folders: { config: { files: REGISTRY_FILES }, drivers: { folders: { etc: { files: DRIVER_FILES } } } }, files: SYSTEM32 },
+        system32: { folders: { config: { files: REGISTRY_FILES }, drivers: { folders: { etc: { files: DRIVER_FILES } }, files: deviceFiles(false) } }, files: { ...deviceFiles(true), ...SYSTEM32 } },
       },
       files: { 'explorer.exe': 1036288, 'regedit.exe': 153600 },
     },

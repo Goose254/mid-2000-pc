@@ -38,7 +38,7 @@ export interface FolderLook {
   icon?: string;
 }
 
-export type MediumKind = 'floppy' | 'system' | 'audio' | 'cdr' | 'cdrw' | 'usb';
+export type MediumKind = 'floppy' | 'system' | 'drivers' | 'audio' | 'cdr' | 'cdrw' | 'usb';
 
 /** Disquette, CD ou clé USB, dans son lecteur ou dans la boîte. */
 export interface FsMedium {

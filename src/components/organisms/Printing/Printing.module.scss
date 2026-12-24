@@ -169,8 +169,8 @@
 .setup {
   --font-ui: var(--font-dialog);
 
-  max-width: calc(100vw - 6px);
-  max-height: calc(100vh - 70px);
+  max-width: calc(var(--screen-width) - 6px);
+  max-height: calc(var(--screen-height) - 70px);
   overflow: auto;
   font-family: var(--font-ui);
 }
