@@ -16,6 +16,7 @@
 #ifndef PORT_H
 #define PORT_H
 
+#include <stdbool.h>
 #include <stddef.h>
 
 #include "xp.h"
@@ -25,9 +26,16 @@
 // main.c
 void Port_FileSaved(const char *name, const void *data, size_t size);
 void Port_ToggleFullScreen(void);
+void Port_Leave(void);
 
 // disk.c : les fichiers du jeu, gardés en mémoire.
 void Disk_Put(const char *name, const void *data, size_t size);
+
+// wad.c : quels niveaux contient ce fichier ; négatif s'il ne peut pas servir.
+enum { WAD_SHAREWARE, WAD_DOOM, WAD_DOOM2, WAD_TNT, WAD_PLUTONIA, NUM_WADS };
+enum { WAD_UNKNOWN = -1, WAD_ADDON = -2, WAD_DAMAGED = -3, WAD_OLD = -4 };
+int Wad_Check(const void *contents, size_t size);
+bool Wad_Has(const void *contents, const char *name);
 
 // i_input.c
 void Input_Key(int pressed, int repeated, const char *text, size_t length);

@@ -16,6 +16,11 @@ describe('instantané', () => {
     expect(names(takeSnapshot({}, before).files)).toEqual(['WINDOWS', 'WINDOWS\\win.ini', 'WINDOWS\\jeu.exe']);
   });
 
+  it('laisse de côté les niveaux de jeu apportés par l’utilisateur', () => {
+    const game = folder('C:', folder('DOOM', file('doom1.wad', 'builtin:doom1.wad/4196020'), { ...file('doom.wad'), dataUrl: 'data:application/octet-stream;base64,AAAA' }));
+    expect(names(takeSnapshot({}, game).files)).toEqual(['DOOM', 'DOOM\\doom1.wad']);
+  });
+
   it('ne garde que les réglages de Windows', () => {
     const stored = {
       'mid-2000-pc-display-v1': '1',

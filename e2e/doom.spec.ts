@@ -1,4 +1,5 @@
 import type { Locator } from '@playwright/test';
+import { fakeLevels } from '../src/apps/Programs/__tests__/levels';
 import { expect, readDisk, test, XpDesktop } from './fixtures';
 
 /** De la page d'accueil de Toile 2000 jusqu'au jeu lancé. */
@@ -36,8 +37,71 @@ const press = async (xp: XpDesktop, ...keys: string[]) => {
 /** Nouvelle partie, premier épisode, difficulté proposée. */
 const startLevel = (xp: XpDesktop) => press(xp, 'Escape', 'Enter', 'Enter', 'Enter');
 
+/** Menu Niveaux, puis un fichier du vrai ordinateur. */
+const addLevels = async (xp: XpDesktop, game: Locator, buffer: Buffer): Promise<void> => {
+  await game.getByText('Niveaux', { exact: true }).click();
+  await xp.menuItem('Ajouter mes niveaux...').click();
+  const question = xp.dialog('DOOM Shareware');
+  await expect(question).toContainText("n'est jamais envoyé sur Internet");
+  const choosing = xp.page.waitForEvent('filechooser');
+  await question.getByRole('button', { name: 'Parcourir...' }).click();
+  await (await choosing).setFiles({ name: 'DOOM.WAD', mimeType: 'application/octet-stream', buffer });
+};
+
 test.describe('Doom', () => {
   test.slow();
+
+  test('joue les niveaux du jeu complet, les garde après rechargement et les retire', async ({ xp, page }) => {
+    const sent: string[] = [];
+    page.on('request', (request) => request.method() !== 'GET' && sent.push(request.url()));
+    const shareware = await install(xp);
+    await addLevels(xp, shareware, Buffer.from('bonjour'));
+    const refusal = xp.dialog('DOOM Shareware');
+    await expect(refusal).toContainText("Ce n'est pas un fichier de niveaux de DOOM.");
+    await refusal.getByRole('button', { name: 'OK' }).click();
+
+    await addLevels(xp, shareware, fakeLevels('ultimate'));
+    const game = xp.window('The Ultimate DOOM');
+    await expect(game).toBeVisible({ timeout: 20_000 });
+    await expect.poll(() => colors(game), { timeout: 20_000 }).toBeGreaterThan(50);
+    // Quatrième épisode, puis une partie rangée à part de celles du shareware.
+    await press(xp, 'Escape', 'Enter', 'ArrowDown', 'ArrowDown', 'ArrowDown', 'Enter', 'Enter');
+    await page.waitForTimeout(1000);
+    await press(xp, 'F2', 'Enter', 'a', 'Enter');
+    await expect.poll(() => readDisk(page)).toContain('doom1sv0.dsg');
+    await xp.close(game);
+    await expect(game).toHaveCount(0);
+
+    await xp.boot();
+    await xp.openIcon('DOOM Shareware');
+    await expect(game).toBeVisible({ timeout: 20_000 });
+    await expect.poll(() => colors(game), { timeout: 20_000 }).toBeGreaterThan(50);
+    await game.getByText('Niveaux', { exact: true }).click();
+    await xp.menuItem('Retirer ces niveaux...').click();
+    await xp.dialog('DOOM Shareware').getByRole('button', { name: 'Oui' }).click();
+    await expect(shareware).toBeVisible({ timeout: 20_000 });
+    await expect.poll(() => readDisk(page)).not.toContain('"doom.wad"');
+    expect(sent).toEqual([]);
+  });
+
+  test('dit que la place manque dans le navigateur, et garde le shareware', async ({ xp, page }) => {
+    const game = await install(xp);
+    // Un navigateur à court de place annule la transaction ; ici, seuls les niveaux n'entrent plus.
+    await page.evaluate(() => {
+      const { put } = IDBObjectStore.prototype;
+      IDBObjectStore.prototype.put = function (value, key) {
+        const request = put.call(this, value, key);
+        if (typeof value === 'string' && value.length > 4_000_000) request.onsuccess = () => this.transaction.abort();
+        return request;
+      };
+    });
+    await addLevels(xp, game, fakeLevels('doom'));
+    const failure = xp.dialog('DOOM Shareware');
+    await expect(failure).toContainText('pas assez de place dans ce navigateur', { timeout: 20_000 });
+    await failure.getByRole('button', { name: 'OK' }).click();
+    await expect(game).toBeVisible();
+    expect(await readDisk(page)).not.toContain('"doom.wad"');
+  });
 
   test('se télécharge, se joue, s’enregistre, se recharge et se désinstalle', async ({ xp, page }) => {
     const game = await install(xp);

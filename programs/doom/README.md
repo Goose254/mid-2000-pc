@@ -39,6 +39,7 @@ réglages. `i_video.c` et `i_input.c` de doomgeneric sont remplacés par ceux de
 | Fichier     | Rôle                                                                         |
 | ----------- | ---------------------------------------------------------------------------- |
 | `main.c`    | la fenêtre, les menus, les fichiers et le rythme du jeu                      |
+| `wad.c`     | vérifie un fichier de niveaux, et reconnaît le jeu qu'il contient              |
 | `disk.c`    | un petit disque en mémoire sous la bibliothèque C, d'où partent les parties  |
 | `i_video.c` | l'image de 320 × 200, étirée en 4:3 par la fenêtre                           |
 | `i_input.c` | le clavier (par la place des touches, donc ZQSD ou WASD) et la souris        |
@@ -49,6 +50,18 @@ Le programme ne demande au site que les fonctions de `../sdk/xp.h`.
 `doom1.wad` (4 Mo) n'est pas dans le `.exe` ni dans le navigateur : le disque
 virtuel n'en garde que le nom et la taille, et ses octets viennent du site au
 téléchargement, puis du cache.
+
+## Les niveaux du jeu complet
+
+Le menu Niveaux accepte le fichier d'un joueur qui possède le jeu : Doom,
+Ultimate Doom, Doom II, TNT ou Plutonia, en version 1.9, 32 Mo au plus. Le
+programme vérifie son en-tête et sa table avant de s'en servir. Le fichier va sur
+le disque virtuel, dans IndexedDB : il n'est ni envoyé en ligne, ni gardé dans un
+point de restauration. `levels.ini` retient le choix, et chaque jeu a ses propres
+parties (`doomsav`, `doom1sv`, `doom2sv`, `tntsv`, `plutsv`).
+
+**Aucun WAD du commerce n'entre dans ce dépôt**, ni dans les tests : ils en
+fabriquent un faux, en mémoire, à partir du shareware.
 
 ## Compiler
 

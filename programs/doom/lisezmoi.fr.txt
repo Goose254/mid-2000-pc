@@ -17,4 +17,10 @@ Les parties (doomsav0.dsg à doomsav5.dsg) et les réglages (doom.ini) se
 rangent à côté du programme. Les parties restent si vous désinstallez le
 jeu : supprimez-les vous-même si vous n'en voulez plus.
 
+Vous possédez le jeu complet ? Menu Niveaux, « Ajouter mes niveaux » :
+choisissez votre DOOM.WAD, DOOM2.WAD, TNT.WAD ou PLUTONIA.WAD (version 1.9).
+Le fichier est copié dans votre navigateur, à côté du jeu, et n'est jamais
+envoyé sur Internet. Chaque jeu a ses propres parties. « Retirer ces niveaux »
+supprime la copie ; la désinstallation, elle, la laisse avec vos parties.
+
 Un seul joueur : le jeu en réseau n'est pas compris.

@@ -38,6 +38,14 @@ XP_IMPORT(game_keys) void xp_game_keys(int on);
 XP_IMPORT(capture_mouse) void xp_capture_mouse(unsigned id, int on);
 /** Image RGBA entière, étirée à la taille de la surface, et montrée aussitôt. */
 XP_IMPORT(frame) void xp_frame(unsigned id, int width, int height, const void *rgba);
+/**
+ * Demande à l'utilisateur un fichier de son vrai ordinateur ; `text` dit lequel et
+ * pourquoi. Son contenu arrive en `XP_IMPORTED`, et rien n'en est gardé.
+ */
+XP_IMPORT(import_file) void xp_import_file(unsigned id, const char *extension, size_t extension_length, const char *text, size_t length, size_t most);
+XP_IMPORT(delete_file) void xp_delete_file(const char *path, size_t length);
+/** Finit comme `xp_quit`, puis relance le programme. */
+XP_IMPORT(restart) void xp_restart(void);
 /** Étend la surface à tout l'écran ; `xp_full_screen(id, 0)` la remet dans la fenêtre. */
 XP_IMPORT(full_screen) void xp_full_screen(unsigned id, int on);
 /** Suite du son : `frames` paires de valeurs 16 bits, gauche puis droite. */
@@ -45,6 +53,9 @@ XP_IMPORT(audio) void xp_audio(int rate, int frames, const int16_t *samples);
 
 enum { XP_SURFACE = 11 };
 enum { XP_INFO, XP_WARNING, XP_ERROR, XP_QUESTION };
+enum { XP_ANSWER_OK, XP_ANSWER_CANCEL, XP_ANSWER_YES, XP_ANSWER_NO };
+/** Ce que devient un `xp_import_file`. */
+enum { XP_IMPORT_CANCELLED, XP_IMPORT_DONE, XP_IMPORT_TOO_BIG, XP_IMPORT_FAILED };
 enum { XP_OK, XP_OK_CANCEL, XP_YES_NO, XP_YES_NO_CANCEL };
 
 /** `xp_event(kind, a, b, c, d, length)` ; le texte ou les octets sont dans la boîte de réception. */
@@ -59,6 +70,7 @@ enum
     XP_CLOSE = 12,
     XP_PRESS = 13,  /* b : répétition, « code\ntouche » comme dans un navigateur */
     XP_RELEASE = 14,
+    XP_IMPORTED = 16, /* a : numéro, b : ce qu'il devient, contenu */
     XP_MOTION = 15, /* a : molette, b : boutons (1, 2, 4), c et d : mouvement */
 };
 

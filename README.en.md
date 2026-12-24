@@ -39,7 +39,8 @@ its windows, taskbar and Start menu.
   runs on its own, can stop responding or crash, and can be ended from Task
   Manager.
 - **DOOM**: the first episode, to download from the same place. Keyboard, mouse,
-  music, games saved on the virtual disk, and full screen.
+  music, games saved on the virtual disk, and full screen. Owners of the full game
+  can add their own levels file: it stays in the browser.
 - **Mail and messaging**: Outlook Express, Address Book and Windows Messenger,
   with correspondents who live inside the PC.
 - **Games**: Minesweeper, Solitaire, FreeCell, Spider Solitaire, Hearts,

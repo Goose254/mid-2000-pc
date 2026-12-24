@@ -46,7 +46,9 @@ const DOCUMENTS = new Set(
   'txt text log csv rtf doc xls ppt htm html url bmp jpg jpeg gif png tif tiff mp3 wav wma mid midi avi wmv mswmm wab eml pbk'.split(' ')
 );
 
-const isDocument = (node: FsNode): boolean => node.type === 'file' && DOCUMENTS.has(extensionOf(node.name));
+/** Les niveaux de jeu apportés par l'utilisateur aussi : trop gros pour un point. */
+const isLevels = (node: FsNode): boolean => node.type === 'file' && extensionOf(node.name) === 'wad' && node.dataUrl !== undefined;
+const isDocument = (node: FsNode): boolean => node.type === 'file' && (DOCUMENTS.has(extensionOf(node.name)) || isLevels(node));
 const pathOf = (parent: string, node: FsNode): string => `${parent}\\${node.name}`;
 const isSameName = (a: FsNode, b: FsNode): boolean => a.name.toLowerCase() === b.name.toLowerCase();
 

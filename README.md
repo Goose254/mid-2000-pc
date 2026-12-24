@@ -55,7 +55,8 @@ complet avec ses fenêtres, sa barre des tâches et son menu Démarrer.
   désinstalle ; chacun tourne à part, peut ne plus répondre ou planter, et se
   termine depuis le Gestionnaire des tâches.
 - **DOOM** : le premier épisode, à télécharger au même endroit. Clavier, souris,
-  musique, parties enregistrées sur le disque virtuel et plein écran.
+  musique, parties enregistrées sur le disque virtuel et plein écran. Qui possède
+  le jeu complet peut y ajouter son fichier de niveaux : il reste dans le navigateur.
 - **Courrier et messagerie** : Outlook Express, Carnet d'adresses et Windows
   Messenger, avec des correspondants qui vivent dans le PC.
 - **Jeux** : Démineur, Solitaire, FreeCell, Spider Solitaire, Dame de Pique,

@@ -166,7 +166,12 @@ export class ProgramHost {
       window: (title, length, width, height) => this.send({ name: 'window', title: text(title, length), width, height }),
       set_title: (title, length) => this.send({ name: 'title', title: text(title, length) }),
       quit: () => {
+        if (this.isOver) return;
         this.send({ name: 'quit' });
+        this.stop();
+      },
+      restart: () => {
+        this.send({ name: 'restart' });
         this.stop();
       },
       menu: (at, length) => this.send({ name: 'menu', text: text(at, length) }),
@@ -212,6 +217,9 @@ export class ProgramHost {
       read_file: (id, at, length) => this.send({ name: 'readFile', id, path: text(at, length) }),
       write_file: (id, at, length, data, dataLength) =>
         this.send({ name: 'writeFile', id, path: text(at, length), data: bytes(data, dataLength).slice() }),
+      delete_file: (at, length) => this.send({ name: 'deleteFile', path: text(at, length) }),
+      import_file: (id, extension, extensionLength, at, length, most) =>
+        this.send({ name: 'importFile', id, extension: text(extension, extensionLength), text: text(at, length), most }),
       get_setting: (key, length, into, capacity) => give(this.settings.get(text(key, length)) ?? '', into, capacity),
       set_setting: (key, length, value, valueLength) => {
         this.settings.set(text(key, length), text(value, valueLength));

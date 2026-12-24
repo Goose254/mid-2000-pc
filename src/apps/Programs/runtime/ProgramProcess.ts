@@ -4,7 +4,7 @@
  */
 import i18n from 'i18next';
 import { createStore } from 'zustand';
-import { childPath, extensionOf, FsError, getParentPath, useFsStore } from '@/common/fs';
+import { childPath, extensionOf, flushFs, FsError, getParentPath, useFsStore } from '@/common/fs';
 import { lockFile } from '@/common/fs/locks';
 import { playSound } from '@/common/sound/playSound';
 import { useAppsStore } from '@/common/stores/appsStore';
@@ -20,12 +20,15 @@ import { faultAddress, FAULT_CODES } from './faults';
 import { paint } from './drawing';
 import { ProgramAudio } from './ProgramAudio';
 import { useProgramNoticesStore } from './noticesStore';
-import { Answer, ANSWERS, Call, Fault, FromWorker, ProgramEvent, ToWorker } from './protocol';
+import { Answer, ANSWERS, Call, Fault, FromWorker, IMPORTS, ProgramEvent, ToWorker } from './protocol';
 import { applyCall, EMPTY_VIEW, ProgramView, withText, withValue } from './view';
 
 const PING_MS = 1000;
 /** Pings sans réponse avant « Ne répond pas » : cinq secondes, comme Windows. */
 const HUNG_PINGS = 5;
+
+/** Au-delà, on attend de savoir si le navigateur a vraiment gardé le fichier. */
+const HEAVY_BYTES = 1024 * 1024;
 
 /** Codes de `FileError` (`programs/sdk`). */
 const fileErrorCode = (error: unknown): number => {
@@ -44,6 +47,8 @@ export interface ProcessOptions {
   onWindow: () => void;
   /** Il est prêt, fenêtre ouverte ou non : le sablier s'en va. */
   onReady: () => void;
+  /** Le programme a fini, et demande à repartir. */
+  onRestart: () => void;
 }
 
 export class ProgramProcess {
@@ -128,6 +133,21 @@ export class ProgramProcess {
     const dialog = this.view.getState().dialogs[0];
     this.closeDialog();
     if (dialog) this.send({ kind: 'chosen', id: dialog.id, b: path === null ? 0 : 1, data: path ?? '' });
+  }
+
+  /** Fichier choisi sur le vrai ordinateur ; `null` si l'utilisateur y renonce. Il n'est lu qu'ici. */
+  async importFile(file: File | null): Promise<void> {
+    const dialog = this.view.getState().dialogs[0];
+    if (this.isHung || dialog?.type !== 'import') return;
+    this.closeDialog();
+    const reply = (outcome: (typeof IMPORTS)[number], data?: Uint8Array) => this.deliver({ kind: 'imported', id: dialog.id, b: IMPORTS.indexOf(outcome), data });
+    if (!file) return reply('cancelled');
+    if (file.size > dialog.most) return reply('tooBig');
+    try {
+      reply('done', new Uint8Array(await file.arrayBuffer()));
+    } catch {
+      reply('failed');
+    }
   }
 
   /** `beforeClose` de la fenêtre : c'est au programme de décider. */
@@ -230,6 +250,10 @@ export class ProgramProcess {
       case 'quit':
         this.quit();
         return;
+      case 'restart':
+        this.quit();
+        this.options.onRestart();
+        return;
       case 'sound':
         playSound((['asterisk', 'exclamation', 'error', 'question'] as const)[call.icon] ?? 'asterisk');
         return;
@@ -241,7 +265,10 @@ export class ProgramProcess {
         this.readFile(call.id, this.resolve(call.path));
         return;
       case 'writeFile':
-        this.writeFile(call.id, this.resolve(call.path), call.data);
+        void this.writeFile(call.id, this.resolve(call.path), call.data);
+        return;
+      case 'deleteFile':
+        this.deleteFile(this.resolve(call.path));
     }
   }
 
@@ -270,12 +297,29 @@ export class ProgramProcess {
     }
   }
 
-  private writeFile(id: number, path: string, data: Uint8Array): void {
+  private async writeFile(id: number, path: string, data: Uint8Array): Promise<void> {
+    const fs = useFsStore.getState();
+    const former = fs.node(path);
     try {
       writeBytes(path, data);
+      if (data.length > HEAVY_BYTES && !(await flushFs())) {
+        // Le navigateur est plein : tout redevient comme avant.
+        fs.deletePermanently(path);
+        if (former?.type === 'file') fs.writeFile(path, former.content, former.dataUrl);
+        throw new FsError('ENOSPC', `Plus de place dans le navigateur : ${path}`, path);
+      }
       this.deliver({ kind: 'written', id });
     } catch (error) {
       this.deliver({ kind: 'written', id, b: fileErrorCode(error) });
+    }
+  }
+
+  private deleteFile(path: string): void {
+    const fs = useFsStore.getState();
+    try {
+      if (fs.exists(path)) fs.deletePermanently(path);
+    } catch {
+      // Dossier protégé : le fichier reste.
     }
   }
 

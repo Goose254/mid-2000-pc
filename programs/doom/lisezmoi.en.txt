@@ -17,4 +17,10 @@ Saved games (doomsav0.dsg to doomsav5.dsg) and settings (doom.ini) are kept
 next to the program. Saved games stay if you uninstall the game: delete them
 yourself if you no longer want them.
 
+Do you own the full game? Levels menu, "Add My Levels": choose your
+DOOM.WAD, DOOM2.WAD, TNT.WAD or PLUTONIA.WAD (version 1.9). The file is
+copied into your browser, next to the game, and is never sent over the
+Internet. Each game has its own saved games. "Remove These Levels" deletes the
+copy; uninstalling leaves it there, with your saved games.
+
 One player only: network games are not included.

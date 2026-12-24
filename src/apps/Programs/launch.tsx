@@ -42,7 +42,7 @@ const runProgram = (pid: string, file: ProgramFile, { path, document = '' }: Pro
       <img src={file.icon} alt="" />,
       { size: { width: (process.view.getState().size?.[0] ?? 0) + 6, height: (process.view.getState().size?.[1] ?? 0) + 74 }, ...FIXED_WINDOW }
     );
-  const process: ProgramProcess = new ProgramProcess({ pid, path, file, document, onWindow: () => openWindow(process), onReady: showHourglass() });
+  const process: ProgramProcess = new ProgramProcess({ pid, path, file, document, onWindow: () => openWindow(process), onReady: showHourglass(), onRestart: () => start(file, { path }) });
   runningPrograms.set(pid, process);
   return {
     killInstance: () => {

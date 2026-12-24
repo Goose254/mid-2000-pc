@@ -280,6 +280,6 @@ _Noreturn void __wasi_proc_exit(__wasi_exitcode_t code)
 {
     // Fin normale : le piège qui suit n'est plus vu de personne.
     if (code == 0)
-        xp_quit();
+        Port_Leave();
     __builtin_trap();
 }

@@ -27,9 +27,31 @@ const REPLIES: Record<MessageButtons, { confirm: Answer; deny?: Answer; cancel?:
   yesNoCancel: { confirm: 'yes', deny: 'no', cancel: 'cancel' },
 };
 
+/** Demande un fichier du vrai ordinateur : le navigateur montre sa propre boîte de choix. */
+const ImportQuestion: React.FC<{ process: ProgramProcess; dialog: Extract<ProgramDialog, { type: 'import' }> }> = ({ process, dialog }) => {
+  const { t } = useTranslation('Programs');
+  const inputRef = useRef<HTMLInputElement>(null);
+  return (
+    <>
+      <MessageBox
+        windowId={process.windowId}
+        title={process.name}
+        icon="question"
+        message={<div className={styles.message}>{dialog.text}</div>}
+        confirmLabel={t('setup.browse')}
+        onConfirm={() => inputRef.current?.click()}
+        cancelLabel={t('common:dialog.cancel')}
+        onCancel={() => void process.importFile(null)}
+      />
+      <input ref={inputRef} type="file" accept={`.${dialog.extension}`} hidden onChange={({ target }) => target.files?.[0] && void process.importFile(target.files[0])} />
+    </>
+  );
+};
+
 const Question: React.FC<{ process: ProgramProcess; dialog: ProgramDialog }> = ({ process, dialog }) => {
   const { t } = useTranslation('common', { keyPrefix: 'dialog' });
   const { windowId } = process;
+  if (dialog.type === 'import') return <ImportQuestion process={process} dialog={dialog} />;
   if (dialog.type === 'file') {
     // Un nom proposé peut porter son dossier.
     const [, directory, name] = /^(.*\\)?(.*)$/.exec(dialog.name) ?? [];

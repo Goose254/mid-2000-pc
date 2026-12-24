@@ -32,6 +32,7 @@ export interface ProgramMenu {
 
 export type ProgramDialog =
   | { type: 'message'; id: number; icon: (typeof MESSAGE_ICONS)[number]; buttons: MessageButtons; text: string }
+  | { type: 'import'; id: number; extension: string; text: string; most: number }
   | { type: 'file'; id: number; isSave: boolean; name: string; filters: FileFilter[] };
 
 export interface ProgramView {
@@ -147,6 +148,8 @@ export const applyCall = (view: ProgramView, call: Call): ProgramView => {
       };
     case 'chooseFile':
       return { ...view, dialogs: [...view.dialogs, { type: 'file', id: call.id, isSave: call.isSave, name: call.fileName, filters: parseFilters(call.filter) }] };
+    case 'importFile':
+      return { ...view, dialogs: [...view.dialogs, { type: 'import', id: call.id, extension: call.extension, text: call.text, most: call.most }] };
     case 'gameKeys':
       return { ...view, hasGameKeys: call.isOn };
     case 'captureMouse':

@@ -10,6 +10,9 @@ export type MessageButtons = (typeof MESSAGE_BUTTONS)[number];
 export const ANSWERS = ['ok', 'cancel', 'yes', 'no'] as const;
 export type Answer = (typeof ANSWERS)[number];
 
+/** Ce que devient un fichier demandé, dans l'ordre de `xp.h`. */
+export const IMPORTS = ['cancelled', 'done', 'tooBig', 'failed'] as const;
+
 export type Draw =
   | { op: 'rect'; x: number; y: number; w: number; h: number; color: number }
   | { op: 'line'; x1: number; y1: number; x2: number; y2: number; color: number; width: number }
@@ -37,6 +40,10 @@ export type Call =
   | { name: 'chooseFile'; id: number; isSave: boolean; fileName: string; filter: string }
   | { name: 'readFile'; id: number; path: string }
   | { name: 'writeFile'; id: number; path: string; data: Uint8Array }
+  | { name: 'deleteFile'; path: string }
+  /** Fichier du vrai ordinateur, demandé à l'utilisateur ; `most` octets au plus. */
+  | { name: 'importFile'; id: number; extension: string; text: string; most: number }
+  | { name: 'restart' }
   | { name: 'setting'; key: string; value: string }
   | { name: 'sound'; icon: number }
   // Jeux.
@@ -64,6 +71,7 @@ export const EVENTS = {
   press: 13,
   release: 14,
   motion: 15,
+  imported: 16,
 } as const;
 
 /** Ce qui arrive à un programme : jusqu'à quatre nombres, et des octets. */

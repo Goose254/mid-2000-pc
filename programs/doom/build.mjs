@@ -9,8 +9,8 @@ import { promisify } from 'node:util';
 
 const FOLDER = import.meta.dirname;
 const OUTPUT = join(FOLDER, '..', 'target', 'doom');
-/** 64 Mo au plus : le moteur en demande 16, et le WAD 4. */
-const MEMORY = ['-sINITIAL_MEMORY=33554432', '-sMAXIMUM_MEMORY=67108864', '-sALLOW_MEMORY_GROWTH=1'];
+/** Le moteur demande 16 Mo ; un WAD de 32 Mo au plus passe un moment en trois exemplaires. */
+const MEMORY = ['-sINITIAL_MEMORY=33554432', '-sMAXIMUM_MEMORY=167772160', '-sALLOW_MEMORY_GROWTH=1'];
 
 /** Dossier d'Emscripten : celui de `EMSDK`, sinon `~/emsdk`. */
 const EMSDK = process.env.EMSDK ?? join(homedir(), 'emsdk');
