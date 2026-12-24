@@ -92,31 +92,13 @@ $desktop-icon-text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9), 1px 1px 1px rgba(0, 0
     text-align: center;
   }
 
-  .desktopIconShare {
+  // Main du partage ou flèche du raccourci : une image grande comme l'icône.
+  .desktopIconMark {
     position: absolute;
     inset: 0;
     width: 32px;
     height: 32px;
     margin: auto;
     z-index: 2;
-  }
-
-  .desktopIconShortcutIndicator {
-    position: absolute;
-    left: -2px;
-    bottom: -2px;
-    width: 16px;
-    height: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 2;
-  }
-
-  .desktopIconShortcutImage {
-    display: block;
-    width: 16px;
-    height: 16px;
-    image-rendering: pixelated;
   }
 }

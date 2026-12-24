@@ -52,17 +52,10 @@ $sel: var(--selection, #316ac5);
   visibility: hidden;
 }
 
-.shareHand {
+/* Main du partage ou flèche du raccourci : une image grande comme l'icône. */
+.mark {
   position: absolute;
   inset: 0;
-}
-
-.shortcutArrow {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 11px !important;
-  height: 11px !important;
 }
 
 /* Imprimante par défaut : coche blanche sur fond noir. */

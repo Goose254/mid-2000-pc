@@ -51,6 +51,18 @@ test('le menu Démarrer se parcourt au clavier', async ({ xp, page }) => {
   await expect(xp.window('Démineur')).toBeVisible();
 });
 
+test('le menu Démarrer suit les marges du thème', async ({ xp, page }) => {
+  await xp.startButton.click();
+  const box = async (label: string) => (await xp.menuItem(label).boundingBox())!;
+  const [menu, item, more] = [(await page.locator('[class*=_startMenu_]').first().boundingBox())!, await box('Bloc-notes'), await box('Tous les programmes')];
+  expect(item.x - menu.x).toBe(8);
+  // Le pied (41), la marge basse (6), le bouton (24) et cinq pixels jusqu'au trait.
+  expect(menu.y + menu.height - more.y - more.height).toBe(47);
+  expect(more).toMatchObject({ x: item.x, height: 24 });
+  const separator = (await page.locator('[class*=startMenuMore] > :first-child').boundingBox())!;
+  expect(more.y - (separator.y + 5)).toBe(5);
+});
+
 test("Échap referme « Arrêter l'ordinateur »", async ({ xp, page }) => {
   await xp.startButton.click();
   await page.getByRole('button', { name: "Arrêter l'ordinateur" }).click();
