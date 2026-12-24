@@ -7,6 +7,7 @@ import { fileIconSet, formatDiskSize, pickIcon } from '@/apps/Explorer/model';
 import { openPath } from '@/apps/openPath';
 import { useFsStore } from '@/common/fs';
 import { useAppsStore } from '@/common/stores/appsStore';
+import { tried } from '@/common/tips/triedStore';
 import { builtInImage } from '@/common/wallpapers';
 import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
 import type { MailLaunchArgs } from '../main';
@@ -99,6 +100,7 @@ export const MessageView: React.FC<MessageViewProps> = ({ windowId, message, isF
           filters={[{ label: t('allFiles') }]}
           onSelect={(path) => {
             useFsStore.getState().writeFile(path, saving.content, saving.dataUrl);
+            tried('photo-de-mamie');
             setSaving(null);
           }}
           onClose={() => setSaving(null)}

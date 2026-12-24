@@ -8,6 +8,7 @@ import { hasWildcard, matchPaths, resolvePath } from '@/apps/CommandPrompt/shell
 import { childPath, compressedName, FsAttributes, FsDirEntry, FsError, getBaseName, getParentPath, isRoot, mediumIn, SYSTEM32, useFsStore } from '@/common/fs';
 import type { DriveLetter } from '@/common/fs';
 import { changeService, SERVICES, ServiceId, serviceState, StartupType } from '@/common/stores/servicesStore';
+import { tried } from '@/common/tips/triedStore';
 import type { ConsoleProgram, ConsoleReply } from './program';
 
 const WINDOWS = 'C:\\WINDOWS';
@@ -238,6 +239,7 @@ export class RecoveryShell implements ConsoleProgram {
     const size = original ? SYSTEM32[original] : file.size;
     const write = (): ConsoleReply => {
       installFile(folder, { ...file, name, size });
+      tried('console-de-recuperation');
       return { text: `${t(isExpanding ? 'expanded' : 'copied', { count: 1 })}\n` };
     };
     const existing = fs().stat(childPath(folder, name));

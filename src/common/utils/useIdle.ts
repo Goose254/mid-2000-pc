@@ -1,6 +1,10 @@
 import { useEffect, useRef } from 'react';
 
-export const ACTIVITY = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart'] as const;
+const AWAKE = 'mid-2000-pc-awake';
+export const ACTIVITY = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', AWAKE] as const;
+
+/** Un spectacle en cours vaut un geste : ni écran de veille, ni écran éteint. */
+export const keepAwake = (): void => void window.dispatchEvent(new Event(AWAKE));
 
 /** Appelle `onIdle` après `minutes` sans activité ; `null` arrête l'attente. */
 export const useIdle = (minutes: number | null, onIdle: () => void): void => {

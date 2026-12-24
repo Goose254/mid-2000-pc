@@ -11,6 +11,7 @@ import { emptyRecycleBin } from '@/common/fs/operations';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { createSettingsStore } from '@/common/stores/settingsStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { systemNow } from '@/common/utils/systemClock';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
@@ -75,6 +76,7 @@ export const DiskCleanupMainWindow: React.FC<SingleWindowProps> = ({ windowId })
       return;
     }
     if (checked.includes('recycleBin') && trash.length > 0) emptyRecycleBin();
+    tried('nettoyage-de-disque');
     if (checked.includes('internet') || checked.includes('temporary')) useCleanupStore.getState().change({ lastRun: systemNow() });
     useWindowsStore.getState().closeWindow(windowId);
   }, [progress, stage, checked, trash, windowId]);

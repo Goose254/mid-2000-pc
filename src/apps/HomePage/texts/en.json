@@ -1,0 +1,1047 @@
+{
+    "site": "{{user}}'s site",
+    "siteVowel": "{{user}}'s site",
+    "workshop": {
+        "title": "My workshop",
+        "refresh": "Refresh",
+        "counter": "Page visits",
+        "points_one": "point",
+        "points_other": "points",
+        "rate": "visits/s",
+        "shop": "Shop",
+        "tips": "Tips",
+        "honours": "Trophies",
+        "adds": "Add to my page",
+        "upgrades": "Improve",
+        "more_one": "... and one more",
+        "more_other": "... and {{count}} more",
+        "less": "Shorten the list",
+        "programs": "Essayez-Moi programs",
+        "installed": "licensed",
+        "get": "download",
+        "amount": "By",
+        "max": "max",
+        "next": "The next one shows up at a quarter of its price.",
+        "owned": "{{name}}, {{count}} on the page",
+        "price": "{{price}} points",
+        "addNote": "{{note}}\n{{rate}} visits/s each. {{share}}% of the page.",
+        "addNoteNone": "{{note}}\n{{rate}} visits/s each.",
+        "boosts": "Right now",
+        "season": "{{name}}: +{{bonus}}%",
+        "running": "+{{bonus}}%",
+        "rename": "Change the page title",
+        "renamePrompt": "Page title:",
+        "unlock": "Unlock everything",
+        "unlockNote": "Gives you the licenses of every program without playing. The page keeps working.",
+        "licenceNote": "The license: the program no longer stops after a minute.",
+        "getNote": "You own the license. Open its page on Essayez-Moi.",
+        "host": "Web"
+    },
+    "tips": {
+        "progress_one": "{{count}} tip tried out of {{total}}",
+        "progress_other": "{{count}} tips tried out of {{total}}",
+        "effect": "Every tip you try in Windows is published on the page: +10% visits, forever.",
+        "next": "Try this now",
+        "others": "More ideas",
+        "all": "All the tips",
+        "done": "You tried everything. Now make something up.",
+        "boosts": "Boosts from Windows"
+    },
+    "honours": {
+        "trophies": "Trophies: {{count}} of {{total}}",
+        "reputation": "Reputation: {{value}}%",
+        "reputationNote": "4% per trophy and per tip. Moderators make it count.",
+        "hidden": "Still hidden",
+        "stats": "Figures",
+        "allTime": "Visits of all time",
+        "handMade": "Visits made by hand",
+        "popups": "Ads clicked",
+        "since": "Page opened on",
+        "rebuilds": "Site rebuilds",
+        "erase": "Erase my page...",
+        "eraseTitle": "Erase my page",
+        "eraseText": "The page, the points, the trophies and the experience will be lost. The programs and their licenses stay.\n\nAre you sure you want to erase everything?"
+    },
+    "rebuild": {
+        "title": "Rebuild the whole site",
+        "locked": "Experience at {{visits}} visits.",
+        "gain_one": "Erase everything and start over, with 1 more experience point.",
+        "gain_other": "Erase everything and start over, with {{count}} more experience points.",
+        "button": "Rebuild the whole site...",
+        "next": "{{visits}} more visits for the next point.",
+        "warning": "Visits, points, additions and upgrades go back to zero. Programs, trophies, tips and skills stay.",
+        "bonus": "Every experience point brings 2% more visits, forever.",
+        "confirm": "Rebuild the whole site",
+        "xp": "Experience: {{total}} ({{left}} to spend)",
+        "skills": "Skills",
+        "cost": "{{count}} XP",
+        "known": "learned",
+        "look": "Look of the site"
+    },
+    "look": {
+        "personal": "Home page",
+        "flash": "All in Flash",
+        "blog": "Blog",
+        "web2": "Web 2.0",
+        "bare": "No styles"
+    },
+    "add": {
+        "star": {
+            "name": "Spinning star",
+            "note": "It does nothing. Everybody has one."
+        },
+        "guestbook": {
+            "name": "Guestbook",
+            "note": "Grandma signs it in capitals."
+        },
+        "construction": {
+            "name": "\"Under construction\" GIF",
+            "note": "The sign has been there since 1999. So has the work."
+        },
+        "midi": {
+            "name": "MIDI music",
+            "note": "The school library speakers still remember."
+        },
+        "snow": {
+            "name": "Snow",
+            "note": "It snows on the page, even in July."
+        },
+        "glitter": {
+            "name": "Glitter pointer",
+            "note": "Every visitor spreads it everywhere."
+        },
+        "poll": {
+            "name": "Poll",
+            "note": "Two possible answers: great, or really great."
+        },
+        "banners": {
+            "name": "88 × 31 button",
+            "note": "You put mine up, I put yours up."
+        },
+        "ring": {
+            "name": "Skaters' webring",
+            "note": "Forty sites in a circle. Nobody owns a skateboard."
+        },
+        "keywords": {
+            "name": "White keywords on white",
+            "note": "Invisible, until you select the page."
+        },
+        "forum": {
+            "name": "Your own forum",
+            "note": "Three members, two of them moderators."
+        },
+        "lab": {
+            "name": "School computer room",
+            "note": "Your page is the home page of all 14 PCs."
+        },
+        "frontpage": {
+            "name": "Web 2000 front page",
+            "note": "Between the horoscope and the weather."
+        },
+        "garage": {
+            "name": "Server in the garage",
+            "note": "It heats the house and dries the laundry."
+        },
+        "cable": {
+            "name": "Undersea cable",
+            "note": "A shark already took a bite."
+        },
+        "satellite": {
+            "name": "Satellite",
+            "note": "It flies over Grandma's house during the news."
+        },
+        "y2k": {
+            "name": "Year 2000 bug",
+            "note": "Web users from 1900 discover your page."
+        },
+        "internet2": {
+            "name": "Second Internet",
+            "note": "The first one was full."
+        }
+    },
+    "tier": {
+        "name": "{{add}}: {{tier}}",
+        "0": "in bold",
+        "1": "in color",
+        "2": "blinking",
+        "3": "embossed",
+        "4": "with a reflection in water",
+        "5": "in 16 million colors",
+        "6": "in Flash",
+        "7": "full screen",
+        "8": "Netscape compatible",
+        "9": "in high definition",
+        "10": "beta version",
+        "11": "version 2.0",
+        "12": "in 3D, glasses included"
+    },
+    "effect": {
+        "tier": "\"{{add}}\" brings twice as many visits.",
+        "click": "A click on Refresh is worth twice as much.",
+        "share": "A click also brings 1% of the visits per second.",
+        "global": "+{{bonus}}% visits for the whole page.",
+        "moderator": "Reputation counts for more.",
+        "pair": "\"{{first}}\" and \"{{second}}\" help each other.",
+        "often": "Pop-up ads come more often.",
+        "long": "What they start lasts half as long again.",
+        "auto_one": "One click per second, by itself, while the page is open.",
+        "auto_other": "{{count}} clicks per second, by themselves, while the page is open."
+    },
+    "upgrade": {
+        "ball": {
+            "name": "Clean mouse ball",
+            "note": "With a toothpick. We won't say what was in there."
+        },
+        "pad": {
+            "name": "Mouse pad",
+            "note": "With a gel wrist rest. It leaks."
+        },
+        "driver": {
+            "name": "Mouse driver",
+            "note": "It was on the CD, in the box, all along."
+        },
+        "wheel": {
+            "name": "Scroll wheel",
+            "note": "Nobody remembers how we did it before."
+        },
+        "optic": {
+            "name": "Optical mouse",
+            "note": "Everybody turns it over to see the light."
+        },
+        "five": {
+            "name": "Five-button mouse",
+            "note": "Two of them close the page without warning."
+        },
+        "laser": {
+            "name": "Laser mouse",
+            "note": "Also works on your leg."
+        },
+        "wireless": {
+            "name": "Wireless mouse",
+            "note": "The batteries die on Sundays."
+        },
+        "titanium": {
+            "name": "Titanium finger",
+            "note": "Airport security knows about it."
+        },
+        "double": {
+            "name": "Double-click set to Fast",
+            "note": "At the very end of the slider, where nobody goes."
+        },
+        "finger": {
+            "name": "A second finger",
+            "note": "Somebody had to think of it."
+        },
+        "mind": {
+            "name": "Click by thought",
+            "note": "Careful what you think about."
+        },
+        "book": {
+            "name": "A book lying on F5",
+            "note": "The dictionary works very well."
+        },
+        "brother": {
+            "name": "Little brother",
+            "note": "Paid in candy."
+        },
+        "script": {
+            "name": "Script found on Tinker PC",
+            "note": "\"Works for me,\" says root66."
+        },
+        "directory": {
+            "name": "Listed in a directory",
+            "note": "Under \"Other\", letter Z."
+        },
+        "netscape": {
+            "name": "Netscape compatible",
+            "note": "There is one left, at Julien's."
+        },
+        "resolution": {
+            "name": "Best viewed in 800 × 600",
+            "note": "It says so at the bottom, so it's true."
+        },
+        "signature": {
+            "name": "Link in your signature",
+            "note": "Under every message, even to say thanks."
+        },
+        "chain": {
+            "name": "Chain letter",
+            "note": "Send it to 10 friends or your PC will slow down."
+        },
+        "blinking": {
+            "name": "Blinking title",
+            "note": "You can't read it, but you can see it."
+        },
+        "sticker": {
+            "name": "Sticker on your school planner",
+            "note": "With stars around it, in silver pen."
+        },
+        "blackboard": {
+            "name": "Address on the board in room 12",
+            "note": "The English teacher copied it into the lesson."
+        },
+        "title": {
+            "name": "Title in AlTeRnAtInG cApItAlS",
+            "note": "One hour of work."
+        },
+        "frames": {
+            "name": "Menu in a frame",
+            "note": "The menu opens in the menu, which opens in the menu."
+        },
+        "applet": {
+            "name": "Java applet",
+            "note": "Loads for four minutes. Shows the time."
+        },
+        "favicon": {
+            "name": "Icon in the favorites",
+            "note": "16 pixels by 16. It looks like a potato."
+        },
+        "sitemap": {
+            "name": "Site map",
+            "note": "There is one page."
+        },
+        "rss": {
+            "name": "RSS feed",
+            "note": "One subscriber. It's Julien."
+        },
+        "cdrom": {
+            "name": "Sign-up CD",
+            "note": "Free with the TV guide. 50 hours included."
+        },
+        "minitel": {
+            "name": "Minitel version",
+            "note": "It snows there too, in gray."
+        },
+        "radio": {
+            "name": "Address read on local radio",
+            "note": "\"Colon, slash, slash...\""
+        },
+        "burned": {
+            "name": "Site burned on a CD",
+            "note": "Kevin sells it for 2 euros at recess."
+        },
+        "tshirt": {
+            "name": "T-shirt with the address",
+            "note": "One size. Too big."
+        },
+        "newspaper": {
+            "name": "Newspaper article",
+            "note": "Between bingo night and the flea market."
+        },
+        "tv": {
+            "name": "Report on TV",
+            "note": "\"The Internet: should we be afraid?\""
+        },
+        "translation": {
+            "name": "Translated into 40 languages",
+            "note": "\"Guestbook\" became \"Reserve the guest\"."
+        },
+        "parliament": {
+            "name": "Question in parliament",
+            "note": "\"Minister, did you sign the guestbook?\""
+        },
+        "moon": {
+            "name": "Address written on the Moon",
+            "note": "Best viewed on clear nights."
+        },
+        "aliens": {
+            "name": "Answer to the signal",
+            "note": "They ask if the snow is required."
+        },
+        "mod-julien": {
+            "name": "Julien, moderator",
+            "note": "He locks everything at 10 p.m."
+        },
+        "mod-sophie": {
+            "name": "Sophie, moderator",
+            "note": "She answers with hearts."
+        },
+        "mod-root66": {
+            "name": "root66, moderator",
+            "note": "The answer is always \"FAQ\"."
+        },
+        "mod-darkluc": {
+            "name": "xX_DarkLuc_Xx, moderator",
+            "note": "Banned, back, then promoted."
+        },
+        "mod-kevin": {
+            "name": "Kevin, moderator",
+            "note": "He appointed himself."
+        },
+        "mod-josette": {
+            "name": "Grandma Josette, moderator",
+            "note": "NO BAD WORDS IN HERE."
+        },
+        "mod-teacher": {
+            "name": "The tech teacher, moderator",
+            "note": "Every message gets a grade."
+        },
+        "mod-mayor": {
+            "name": "The mayor, moderator",
+            "note": "A ribbon is cut for every new topic."
+        },
+        "mod-robot": {
+            "name": "A robot, moderator",
+            "note": "It banned all the humans, then it apologized."
+        },
+        "pair-melting": {
+            "name": "The snow melts on the stars",
+            "note": "Bring a mop."
+        },
+        "pair-dedication": {
+            "name": "Musical dedications",
+            "note": "Grandma asked for a tango."
+        },
+        "pair-roadworks": {
+            "name": "The roadworks reach the garage",
+            "note": "The car sleeps outside."
+        },
+        "pair-ballot": {
+            "name": "The poll becomes a debate",
+            "note": "412 messages. \"Great\" wins."
+        },
+        "pair-exchange": {
+            "name": "Buttons traded in a circle",
+            "note": "Yours came back after 40 sites."
+        },
+        "pair-rainbow": {
+            "name": "Glitter on the school keyboards",
+            "note": "The cleaner has a question."
+        },
+        "pair-indexed": {
+            "name": "The keywords make the front page",
+            "note": "Fifteen white lines on page one."
+        },
+        "pair-relay": {
+            "name": "The cable talks to the satellite",
+            "note": "Mostly about the shark."
+        },
+        "pair-return": {
+            "name": "An Internet for 1900",
+            "note": "Delivered by mail, on horseback."
+        },
+        "yes": {
+            "name": "Yes to all",
+            "note": "You clicked \"Yes\" without reading."
+        },
+        "newsletter": {
+            "name": "Partner offers newsletter",
+            "note": "There are 214 partners."
+        },
+        "always": {
+            "name": "Always yes to all",
+            "note": "\"Remember my choice\"."
+        },
+        "casino": {
+            "name": "MegaSmile toolbar",
+            "note": "It adds smileys. And windows."
+        }
+    },
+    "skill": {
+        "template": {
+            "name": "Page template",
+            "note": "Every new site starts with 10 stars and 5 guestbooks."
+        },
+        "unlimited": {
+            "name": "Unlimited plan",
+            "note": "When closed, the page keeps half of its visits instead of a quarter."
+        },
+        "maintenance": {
+            "name": "Well-kept PC",
+            "note": "Startup, defragmentation and mail help for twice as long."
+        },
+        "loophole": {
+            "name": "Valued customer",
+            "note": "A third less waiting between two ads."
+        },
+        "broadband": {
+            "name": "8 megabit DSL",
+            "note": "When closed, the page keeps all its visits."
+        },
+        "css": {
+            "name": "Style sheets",
+            "note": "+25% visits."
+        },
+        "opensource": {
+            "name": "Open source software",
+            "note": "Upgrades cost a third less."
+        },
+        "patience": {
+            "name": "Reading the terms and conditions",
+            "note": "What the ads start lasts half as long again."
+        },
+        "community": {
+            "name": "Community",
+            "note": "+50% visits."
+        },
+        "hosting": {
+            "name": "Hosted by a friend",
+            "note": "Additions cost 10% less."
+        },
+        "guru": {
+            "name": "Web guru",
+            "note": "Twice as many visits."
+        },
+        "legend": {
+            "name": "Legend of 2005",
+            "note": "Twice as many visits, again."
+        }
+    },
+    "boost": {
+        "start": {
+            "name": "PC just started",
+            "how": "Restart Windows: +50% for {{minutes}} min."
+        },
+        "defrag": {
+            "name": "Defragmented disk",
+            "how": "Finish a defragmentation: +30% for {{minutes}} min."
+        },
+        "mail": {
+            "name": "Mail sent",
+            "how": "Send a message with Outlook Express: +20% for {{minutes}} min."
+        },
+        "tasks": {
+            "name": "Multitasking",
+            "how": "+2% per open window, up to 25."
+        },
+        "music": {
+            "name": "With music",
+            "how": "+10% while Windows Media Player is playing."
+        },
+        "saver": {
+            "name": "Screen saver",
+            "how": "+25% while it runs."
+        },
+        "home": {
+            "name": "Home page",
+            "how": "+10% when Internet Explorer opens on your page."
+        }
+    },
+    "season": {
+        "christmas": "Christmas",
+        "newyear": "New Year",
+        "valentine": "Valentine's Day",
+        "april": "April Fools' Day",
+        "music": "Music Day",
+        "halloween": "Halloween",
+        "y2k": "Year 2000"
+    },
+    "news": {
+        "tip": "Tip published: {{title}}. +{{visits}} visits.",
+        "tips": "{{count}} tips published. +{{visits}} visits.",
+        "trophy": "Trophy: {{name}}",
+        "trophies": "{{count}} more trophies.",
+        "away_one": "While you were away: +1 visit.",
+        "away_other": "While you were away: +{{visits}} visits.",
+        "visits": "+{{visits}} visits.",
+        "rush": "Front page: visits × {{factor}} for {{seconds}} s.",
+        "clicks": "Duck caught: clicks × {{factor}} for {{seconds}} s.",
+        "buzz": "Everybody is talking about \"{{add}}\": × {{factor}} for {{seconds}} s.",
+        "slow": "A toolbar installed itself: visits ÷ 2 for {{seconds}} s.",
+        "seen": "Fake alert spotted. +{{visits}} visits.",
+        "link": "{{friend}} is coming. +{{visits}} visits.",
+        "cheat": "The counter moved by itself last night."
+    },
+    "running": {
+        "rush": "Front page × {{factor}}",
+        "clicks": "Duck: clicks × {{factor}}",
+        "buzz": "{{add}} × {{factor}}",
+        "slow": "Toolbar ÷ 2"
+    },
+    "popup": {
+        "million": {
+            "title": "CONGRATULATIONS!!!",
+            "head": "YOU ARE THE\n1,000,000th VISITOR",
+            "text": "This is not a joke.",
+            "button": "CLAIM MY VISITS"
+        },
+        "frontpage": {
+            "title": "A message from Web 2000",
+            "head": "Your page is on the front page!",
+            "text": "Between the horoscope and the weather, for a good minute.",
+            "button": "All right"
+        },
+        "buzz": {
+            "title": "FORUM ALERT",
+            "head": "Everybody is talking about you",
+            "text": "87 people are typing. None of them read the topic.",
+            "button": "SHOW ME",
+            "guest": "guest 4,812"
+        },
+        "duck": {
+            "title": "Contest",
+            "head": "CATCH THE DUCK",
+            "text": "and click 77 times harder!",
+            "button": "Duck"
+        },
+        "chain": {
+            "title": "Do not close this window",
+            "head": "CLOSE ME",
+            "text": "You win {{visits}} visits. Close it fast, there may be another one behind.",
+            "button": "Close"
+        },
+        "storm": {
+            "title": "OFFER!",
+            "head": "HURRY",
+            "button": "YES",
+            "offer": {
+                "1": "Strawberry scented ink cartridge",
+                "2": "40 paper clips, nearly new",
+                "3": "One pony, collection only",
+                "4": "Your name on a grain of rice",
+                "5": "Relaxation tapes for cats",
+                "6": "A skateboarding diploma",
+                "7": "The fridge noise as a ringtone",
+                "8": "3 kg of floppy disks",
+                "9": "A mouse mat made of carpet",
+                "10": "Sausage-shaped cursor",
+                "11": "Fortune telling by fax",
+                "12": "A modem for your toaster",
+                "13": "Keyboard glue, pack of 6",
+                "14": "Software to find this software",
+                "15": "A spare hamster for the server",
+                "16": "1,000 hours on CD-ROM, expired"
+            }
+        },
+        "alert": {
+            "title": "System alert",
+            "head": "Your computer is broadcasting an IP address.",
+            "text": "Any computer in the world can see yours, and its snow. Click OK to install the free protection.",
+            "button": "OK",
+            "cross": "Close"
+        }
+    },
+    "spyBar": {
+        "name": "Fast Duck",
+        "search": "Search with the duck",
+        "go": "Quack",
+        "smileys": "1,000 smileys",
+        "weather": "Pond weather",
+        "remove": "Uninstall",
+        "ask": "Uninstall the Fast Duck toolbar? It was just settling in."
+    },
+    "trophy": {
+        "visits": {
+            "0": "9 of them were me",
+            "1": "The whole family",
+            "2": "The whole cafeteria",
+            "3": "Ahead of Kevin",
+            "4": "The library is full",
+            "5": "The bus too",
+            "6": "The millionth was Grandma",
+            "7": "Bigger than TV",
+            "8": "The whole Internet came by",
+            "9": "The whole Earth, babies included",
+            "10": "The robots too",
+            "11": "The ants subscribe",
+            "12": "One visitor per grain of sand",
+            "13": "One visitor per speck of dust in the fan",
+            "14": "One visitor per star",
+            "15": "One visitor per drop of water",
+            "16": "All the bacteria on Earth",
+            "17": "The counter touches the edges",
+            "18": "We need a wider screen",
+            "19": "One visitor per atom"
+        },
+        "rate": {
+            "0": "One visitor per second",
+            "1": "The modem is hot",
+            "2": "Your sister can't use the phone",
+            "3": "Web 2000 asks if everything is fine",
+            "4": "Your provider is moving out",
+            "5": "The lights dim when you click",
+            "6": "The tides follow the counter",
+            "7": "The Moon added you to its favorites",
+            "8": "The Sun is lagging",
+            "9": "Light is standing in line",
+            "10": "Universe not found"
+        },
+        "hand": {
+            "0": "The index finger",
+            "1": "The F5 key is shiny",
+            "2": "The F5 key is gone",
+            "3": "So is the keyboard",
+            "4": "The desk is leaning",
+            "5": "Physio on Tuesdays"
+        },
+        "clicks": {
+            "0": "Just checking if it moved",
+            "1": "What about now?",
+            "2": "It was for science",
+            "3": "It's late"
+        },
+        "tips": {
+            "0": "As read on XP Tips",
+            "1": "The cousin who knows computers",
+            "2": "They call you on Sundays",
+            "3": "You fix other people's PCs",
+            "4": "Julien asks you for advice",
+            "5": "This PC has no secrets left"
+        },
+        "popups": {
+            "0": "Won nothing",
+            "1": "Still won nothing",
+            "2": "The gift trick",
+            "3": "Seventy-seven gifts",
+            "4": "The ads know your name"
+        },
+        "fooled": {
+            "0": "OK",
+            "1": "OK, OK, OK"
+        },
+        "rebuilds": {
+            "0": "Rebuilt in Flash",
+            "1": "Rebuilt, again",
+            "2": "It's a job",
+            "3": "This time it's the right one"
+        },
+        "collection": {
+            "0": "{{add}}: a collection",
+            "1": "{{add}}: a passion",
+            "2": "{{add}}: a problem",
+            "3": "{{add}}: a job"
+        },
+        "title": "The naming",
+        "vote": "Good citizen",
+        "keywords": "White on white",
+        "shark": "Hands off the cable",
+        "mirror": "The page inside the page",
+        "music": "Turn it up",
+        "random": "Lost in the ring",
+        "link": "Come see my page",
+        "homepage": "My home is your home",
+        "cheat": "Notepad can do anything",
+        "late": "You have class tomorrow",
+        "season-christmas": "Santa in a GIF",
+        "season-newyear": "Happy new page",
+        "season-valentine": "Page in pink",
+        "season-april": "A fish in the pointer",
+        "season-music": "The marching band",
+        "season-halloween": "Pumpkin on a transparent background",
+        "season-y2k": "Welcome to 19100"
+    },
+    "goal": {
+        "visits": "{{number}} visits in all",
+        "rate_one": "One visit per second",
+        "rate_other": "{{number}} visits per second",
+        "hand": "{{number}} visits made by hand",
+        "clicks": "{{number}} clicks on Refresh",
+        "tips_one": "One tip tried",
+        "tips_other": "{{number}} tips tried",
+        "popups_one": "One ad clicked",
+        "popups_other": "{{number}} ads clicked",
+        "fooled_one": "Fall for a fake alert",
+        "fooled_other": "Fall for {{number}} fake alerts",
+        "rebuilds_one": "Redo the site once",
+        "rebuilds_other": "Redo the site {{number}} times",
+        "collection": "{{number}} copies"
+    },
+    "page": {
+        "welcome": "Welcome.",
+        "nothing": "There is nothing here yet.",
+        "first": "You are the first visitor. You are the one who made the page.",
+        "tips": "My tips",
+        "noTips": "Coming soon: everything I tried on my PC.",
+        "new": "NEW",
+        "guestbook": "Guestbook",
+        "music": "Music",
+        "play": "Play",
+        "stop": "Stop",
+        "musicNote": "(turn the sound on)",
+        "poll": "Poll",
+        "question": "This page is:",
+        "good": "great",
+        "great": "really great",
+        "voted": "Thanks for voting {{answer}}.",
+        "forum": "My forum",
+        "ranking": "Web 2000 ranking",
+        "ring": "The Skaters' Webring",
+        "previous": "<< prev",
+        "random": "random",
+        "following": "next >>",
+        "construction": "PAGE UNDER CONSTRUCTION",
+        "constructionNote": "End of the work: soon",
+        "lab": "Live from the computer room",
+        "frontpage": "SITE OF THE DAY",
+        "frontpageNote": "elected by Web 2000",
+        "garage": "Garage server",
+        "garageState": "{{temperature}} °C. Laundry: {{state}}.",
+        "wet": "damp",
+        "dry": "dry",
+        "crisp": "crispy",
+        "cable": "The cable, live",
+        "sharkHit": "Ouch.",
+        "satellite": "Satellite",
+        "y2k": "Today is {{date}}",
+        "internet2": "Internet no. 2",
+        "internet2Note": "(not full yet)",
+        "keywords": "lasagna skate free mp3 funny cat pictures chat easy lasagna horoscope ringtones lasagna recipe windows xp tips free lasagna",
+        "skip": "Skip intro",
+        "loading": "Loading...",
+        "enter": "ENTER",
+        "comments": "{{count}} comments. Leave yours.",
+        "about": "About me",
+        "aboutText": "I like my PC, snow and ducks.",
+        "beta": "beta",
+        "tags": "Tag cloud",
+        "made": "Made by hand with Notepad",
+        "bestViewed": "Best viewed with Internet Explorer 6 in 800 × 600",
+        "visitor_one": "You are visitor no. {{rank}}. The other one was you too.",
+        "visitor_other": "You are visitor no. {{rank}}. The other {{others}} were you too.",
+        "visitors": "You are visitor no. {{rank}}.",
+        "crowd": "{{rank}} of you have been here. Mostly you.",
+        "nextPiece": "Next piece",
+        "moderators": "Moderators: {{names}}.",
+        "shark": "Shark",
+        "applet": "Java clock",
+        "menu": "Menu",
+        "press": "My page in the news",
+        "sitemap": "Site map: home (you are here)",
+        "tipsLink": "As read on XP Tips",
+        "sourceNote": "Made by hand in Notepad.\nThe counter reads its number from {{path}}.\nDo not touch it. Kevin, I mean you.",
+        "says": "{{who}}:"
+    },
+    "rival": {
+        "julien": "Julien",
+        "sophie": "Sophie",
+        "kevin": "Kevin",
+        "bidouille": "Tinker PC",
+        "try": "Essayez-Moi",
+        "toile": "Web 2000",
+        "minitel": "The Minitel",
+        "television": "Television",
+        "internet": "The rest of the Internet",
+        "ants": "Ants",
+        "sand": "Grains of sand",
+        "stars": "Stars",
+        "drops": "Drops of water",
+        "bacteria": "Bacteria",
+        "atoms": "Atoms"
+    },
+    "banner": {
+        "toile": {
+            "top": "Web 2000",
+            "bottom": "ranked no. 1"
+        },
+        "kevin": {
+            "top": "KEVIN",
+            "bottom": "his home page"
+        },
+        "bidouille": {
+            "top": "Tinker PC",
+            "bottom": "the forum"
+        },
+        "notepad": {
+            "top": "Notepad",
+            "bottom": "made by hand"
+        },
+        "size": {
+            "top": "800 × 600",
+            "bottom": "or nothing"
+        },
+        "tips": {
+            "top": "XP Tips",
+            "bottom": "read and tried"
+        },
+        "try": {
+            "top": "Essayez-Moi",
+            "bottom": "loyal customer"
+        },
+        "drivers": {
+            "top": "Pilotes.pc",
+            "bottom": "current since 2003"
+        },
+        "styles": {
+            "top": "XP Dress-up",
+            "bottom": "my PC is green"
+        },
+        "duck": {
+            "top": "Free Duck",
+            "bottom": "let the duck go"
+        }
+    },
+    "topic": {
+        "0": "Forum rules (read by 0 people)",
+        "1": "Introduce yourself: 1 message, 0 replies",
+        "2": "[solved] how do I close the forum",
+        "3": "Who voted \"great\"? (page 41)",
+        "4": "The snow goes through my screen, normal?",
+        "5": "xX_DarkLuc_Xx is banned until Tuesday",
+        "6": "xX_DarkLuc_Xx is back, it's Monday",
+        "7": "Topic locked: the lasagna recipe"
+    },
+    "ticker": {
+        "tips_one": "{{count}} TIP TRIED FOR REAL ON MY PC",
+        "tips_other": "{{count}} TIPS TRIED FOR REAL ON MY PC",
+        "best": "BEST VIEWED WITH INTERNET EXPLORER 6",
+        "sound": "TURN THE SOUND ON",
+        "star": "NEW: ONE MORE STAR",
+        "guestbook": "THE GUESTBOOK IS OPEN, EVEN AT NIGHT",
+        "construction": "THE WORK IS MOVING ALONG, YOU CAN SEE THE SIGN",
+        "snow": "WEATHER: SNOW ALL OVER THE PAGE",
+        "poll": "100% OF VISITORS SAW THE POLL",
+        "ring": "THE SKATERS' WEBRING IS HIRING, SKATEBOARD NOT REQUIRED",
+        "keywords": "NO, THERE IS NO LASAGNA RECIPE",
+        "lab": "THE SCHOOL CHANGED THE PASSWORD. NICE TRY",
+        "garage": "THE GARAGE FREEZER IS THAWING. WHO WANTS PEAS?",
+        "cable": "THE SHARK IS FINE. IT LIKES THE CABLE NOW",
+        "satellite": "LOOK UP TONIGHT AND WAVE",
+        "y2k": "ACCORDING TO THE SERVER, THIS IS THE YEAR 19100",
+        "internet2": "THE SECOND INTERNET IS OPEN. BRING YOUR OWN CHAIRS",
+        "sister": "OFFLINE TONIGHT: MY SISTER NEEDS THE PHONE",
+        "kevin": "GO SEE KEVIN'S PAGE, HE IS SAD",
+        "josette": "GRANDMA JOSETTE IS THE 1,000,000th VISITOR",
+        "christmas": "MERRY CHRISTMAS TO ALL MY VISITORS",
+        "newyear": "HAPPY NEW YEAR. EVEN THE COUNTER CELEBRATED",
+        "valentine": "THIS PAGE LOVES YOU. YES, YOU",
+        "april": "THIS SITE CLOSES TOMORROW. NOT",
+        "music": "MUSIC DAY: ALL SPEAKERS OUTSIDE",
+        "halloween": "CAREFUL, THERE IS A BAT IN THE MENU"
+    },
+    "guest": {
+        "kevin1": {
+            "who": "Kevin",
+            "text": "first!!!"
+        },
+        "kevin2": {
+            "who": "Kevin",
+            "text": "nice site but mine is better lol"
+        },
+        "josette1": {
+            "who": "Grandma",
+            "text": "IS THIS {{user}}'S SITE? IT IS GRANDMA"
+        },
+        "sophie1": {
+            "who": "Sophie",
+            "text": "heyyy love your page :)"
+        },
+        "julien1": {
+            "who": "Julien",
+            "text": "One <center> tag is not closed."
+        },
+        "star": {
+            "who": "Grandma",
+            "text": "THE STARS MAKE ME DIZZY BUT THEY ARE PRETTY"
+        },
+        "stars": {
+            "who": "xX_DarkLuc_Xx",
+            "text": "too many stars, can't see the night anymore"
+        },
+        "construction": {
+            "who": "Dad",
+            "text": "When will the work be finished?"
+        },
+        "midi": {
+            "who": "Grandma",
+            "text": "I CANNOT HEAR THE TV WITH YOUR MUSIC. KISSES"
+        },
+        "midis": {
+            "who": "Sophie",
+            "text": "my dad thought it was the phone"
+        },
+        "snow": {
+            "who": "Julien",
+            "text": "Decent content. Too much snow."
+        },
+        "snows": {
+            "who": "Grandma",
+            "text": "I PUT ON A SWEATER TO LOOK AT YOUR PAGE"
+        },
+        "glitter": {
+            "who": "Sophie",
+            "text": "the glitter!!!! i need the code pls"
+        },
+        "poll": {
+            "who": "Kevin",
+            "text": "i voted 14 times"
+        },
+        "banners": {
+            "who": "root66",
+            "text": "88 pixels by 31. At last, someone serious."
+        },
+        "ring": {
+            "who": "xX_DarkLuc_Xx",
+            "text": "was looking for a skateboard and ended up here three times"
+        },
+        "keywords": {
+            "who": "visitor",
+            "text": "Hello, I was looking for a lasagna recipe."
+        },
+        "keywordss": {
+            "who": "visitor",
+            "text": "Still no lasagna."
+        },
+        "forum": {
+            "who": "root66",
+            "text": "Guestbook moved to \"Other\"."
+        },
+        "lab": {
+            "who": "Tech teacher",
+            "text": "Who changed the home page of the 14 PCs?"
+        },
+        "labs": {
+            "who": "Tech teacher",
+            "text": "16/20. The snow slows the room down."
+        },
+        "frontpage": {
+            "who": "Grandma",
+            "text": "I BOUGHT THE NEWSPAPER BUT YOU ARE NOT IN IT"
+        },
+        "garage": {
+            "who": "Dad",
+            "text": "Who unplugged the freezer?"
+        },
+        "garages": {
+            "who": "Dad",
+            "text": "The electricity bill came. We'll talk tonight."
+        },
+        "cable": {
+            "who": "A fisherman",
+            "text": "Your cable came up in my net. Putting it back."
+        },
+        "satellite": {
+            "who": "Grandma",
+            "text": "I WAVED AT THE SATELLITE DID YOU SEE ME"
+        },
+        "y2k": {
+            "who": "Eugene, 1900",
+            "text": "What is this place? Where does one tie one's horse?"
+        },
+        "internet2": {
+            "who": "{{user}} (from the other Internet)",
+            "text": "Here too, the first visitor was you."
+        },
+        "popup": {
+            "who": "Kevin",
+            "text": "1,000,000th visitor!!! i clicked, waiting for my gift"
+        },
+        "fooled": {
+            "who": "Julien",
+            "text": "You clicked OK. I can tell from here."
+        },
+        "kevinPassed": {
+            "who": "Kevin",
+            "text": "4,144 visits on mine. yours are just robots"
+        },
+        "million": {
+            "who": "Grandma",
+            "text": "DID I WIN SOMETHING??? IT IS BLINKING"
+        },
+        "rebuilt": {
+            "who": "Kevin",
+            "text": "you erased everything??? respect"
+        },
+        "flash": {
+            "who": "Grandma",
+            "text": "WHERE DID THE PAGE GO I ONLY SEE A GRAY SQUARE"
+        },
+        "cheat": {
+            "who": "Kevin",
+            "text": "your counter moved by itself last night. i saw it"
+        },
+        "christmas": {
+            "who": "Grandma",
+            "text": "MERRY CHRISTMAS DEAR THE CHECK IS IN THE CARD"
+        }
+    }
+}

@@ -7,6 +7,8 @@ import { getBaseName, useFsStore } from '@/common/fs';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { Contact, isAddress, removeContact, saveContact, useContactsStore } from '@/common/stores/contactsStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
+import { escapeHtml } from '@/common/utils/escapeHtml';
 import { useWindowKeys } from '@/common/utils/useWindowKeys';
 import { Input } from '@/components/atoms/Input/Input';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
@@ -17,7 +19,7 @@ import { WindowStatusBar } from '@/components/atoms/WindowStatusBar/WindowStatus
 import { MenuBar } from '@/components/molecules/MenuBar/MenuBar';
 import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
 import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
-import { escapeHtml, usePrinting } from '@/components/organisms/Printing/usePrinting';
+import { usePrinting } from '@/components/organisms/Printing/usePrinting';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { FormDialog } from '@/components/organisms/Dialog/FormDialog';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
@@ -95,6 +97,7 @@ export const AddressBookMainWindow: React.FC<SingleWindowProps> = ({ windowId })
     setDialog(null);
     const headers = [t('column.name'), t('column.address'), t('column.homePhone'), t('column.workPhone'), t('notes').replace(/\s*:$/, '')];
     useFsStore.getState().writeFile(path, writeCsv(contacts, headers));
+    tried('carnet-adresses-export');
     setNotice(t('exported', { count: contacts.length, file: getBaseName(path) }));
   };
   const askDelete = () => selected && setDialog('delete');

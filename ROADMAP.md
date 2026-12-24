@@ -1,6 +1,6 @@
 # Roadmap
 
-État de **mid-2000-pc** au 22 décembre 2026, avec le plan de fidélité à
+État de **mid-2000-pc** au 25 décembre 2026, avec le plan de fidélité à
 Windows XP, réalisé. Ce qui est coché existe et a été vérifié dans un navigateur.
 
 ## Plan : au plus près de Windows XP
@@ -68,6 +68,19 @@ ferait Windows.
   réseau, `net use` et `net share`, dans les deux sens.
 - [x] « Conversation » (`winchat`) : un appel d'un ordinateur à l'autre.
 - [ ] Dame de Pique en réseau.
+
+### La page perso et les programmes à gagner
+
+- [x] Le jeu, sans fin : visites, points, ajouts, améliorations, trophées,
+  reconstruction de la page, publicités, saisons, amis qui viennent voir.
+- [x] Bloqueur de fenêtres publicitaires d'Internet Explorer, avec sa barre
+  d'informations, ses réglages et ses sites autorisés.
+- [x] « Essayez-Moi » : une minute d'essai, licences, « Tout débloquer ».
+- [x] Pixel, Casse-bureau, Aquarium et son écran de veille, Apesanteur, Cube, la
+  démo Gratin, Zicamp et ses cinq habillages.
+- [x] Inventaire de tout ce qu'il y a à essayer (`A-ESSAYER.md`), site « Astuces
+  XP » qui coche tout seul, et tests qui refusent un oubli.
+- [ ] La disquette de Julien : un autre vrai système, démarré par le PC.
 
 ### Bureau et Explorateur
 
@@ -176,4 +189,5 @@ construit sur ordinateur et sur téléphone, CI GitHub Actions.
 
 Son code dans `src/apps/<Nom>/main.tsx` (un `AppImplementation`), puis une
 entrée dans `src/apps/registry.ts` : elle se lance alors depuis Exécuter, et
-apparaît sur le bureau ou dans le menu Démarrer si l'entrée le déclare.
+apparaît sur le bureau ou dans le menu Démarrer si l'entrée le déclare. Il lui
+faut aussi sa fiche dans `A-ESSAYER.md` et `A-ESSAYER.en.md` : un test la réclame.

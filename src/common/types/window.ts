@@ -31,6 +31,8 @@ export interface WindowInfo {
   isFullScreen?: boolean;
   /** Réduite, la fenêtre n'a pas de bouton dans la barre des tâches. */
   hideWhenMinimized?: boolean;
+  /** Sur un autre bureau (Cube) : ouverte, mais ni à l'écran ni dans la barre des tâches. */
+  isElsewhere?: boolean;
   /**
    * Demande l'accord de l'application avant la fermeture. Retourne `true` si la
    * fenêtre peut se fermer tout de suite ; sinon l'application affiche sa

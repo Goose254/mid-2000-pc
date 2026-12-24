@@ -6,6 +6,8 @@ import { openHelp } from '@/apps/HelpCenter/openHelp';
 import { useFsStore } from '@/common/fs';
 import { systemDate } from '@/common/utils/systemClock';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
+import { escapeHtml } from '@/common/utils/escapeHtml';
 import { readStored, writeStored } from '@/common/utils/storage';
 import { StatusBarItem } from '@/components/atoms/StatusBarItem/StatusBarItem';
 import { WindowStatusBar } from '@/components/atoms/WindowStatusBar/WindowStatusBar';
@@ -16,7 +18,7 @@ import { WindowToolbarMenuButton } from '@/components/atoms/WindowToolbarMenuBut
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { useFileDocument } from '@/components/organisms/FileDialog/useFileDocument';
-import { escapeHtml, usePrinting } from '@/components/organisms/Printing/usePrinting';
+import { usePrinting } from '@/components/organisms/Printing/usePrinting';
 import { DEFAULT_FONT, fontStyle, NotepadFont } from '../font';
 import { caretPosition, findNext, lineStart, replaceAll, SearchOptions } from '../textSearch';
 import { FontDialog } from '@/components/organisms/FontDialog/FontDialog';
@@ -91,6 +93,7 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
     unsavedMessage: (name) => t('unsaved', { name }),
     load: (path) => {
       const next = path === null ? '' : readText(path);
+      if (path?.toLowerCase().endsWith('.rtf')) tried('blocnotes-dessous-du-rtf');
       setSavedText(next);
       setText(next);
       setSelection({ start: 0, end: 0 });
@@ -197,13 +200,15 @@ export const NotepadMainWindow: React.FC<NotepadProps> = ({ windowId, initialPat
     focused?.focus();
   };
 
-  const insertDateTime = () =>
+  const insertDateTime = () => {
     edit(
       'insertText',
       new Intl.DateTimeFormat(i18n.language, { timeStyle: 'short' }).format(systemDate()) +
         ' ' +
         new Intl.DateTimeFormat(i18n.language, { dateStyle: 'short' }).format(systemDate())
     );
+    tried('blocnotes-heure-f5');
+  };
 
   const openSearch = (kind: 'find' | 'replace') => {
     const selected = text.slice(selection.start, selection.end);

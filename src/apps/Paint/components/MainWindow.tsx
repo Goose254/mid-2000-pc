@@ -8,6 +8,7 @@ import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { useFsStore } from '@/common/fs';
 import { useDisplayStore, WallpaperPosition } from '@/common/stores/displayStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { StatusBarItem } from '@/components/atoms/StatusBarItem/StatusBarItem';
 import { WindowStatusBar } from '@/components/atoms/WindowStatusBar/WindowStatusBar';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
@@ -215,7 +216,10 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
       }
       const url = URL.createObjectURL(image);
       decodeImage(url)
-        .then((bitmap) => pasteRef.current(bitmap))
+        .then((bitmap) => {
+          pasteRef.current(bitmap);
+          tried('paint-coller-image-reelle');
+        })
         .finally(() => URL.revokeObjectURL(url));
     };
     window.addEventListener('paste', handlePaste);
@@ -223,7 +227,10 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
   }, [windowId]);
 
   const setAsWallpaper = (position: WallpaperPosition) => {
-    const apply = (path: string) => useDisplayStore.getState().change({ wallpaper: path, position });
+    const apply = (path: string) => {
+      useDisplayStore.getState().change({ wallpaper: path, position });
+      tried('paint-papier-peint');
+    };
     if (file.path === null || doc.isModified) file.save(apply);
     else apply(file.path);
   };
@@ -463,14 +470,15 @@ export const PaintMainWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> = 
       {dialog === 'stretch' && (
         <StretchDialog
           windowId={windowId}
-          onSubmit={({ stretchX, stretchY, skewX, skewY }) =>
+          onSubmit={({ stretchX, stretchY, skewX, skewY }) => {
+            if (skewX !== 0 || skewY !== 0) tried('paint-incliner');
             doc.apply((source) => {
               const width = Math.max(1, Math.round((source.width * stretchX) / 100));
               const height = Math.max(1, Math.round((source.height * stretchY) / 100));
               const stretched = stretchBitmap(source, width, height);
               return skewX === 0 && skewY === 0 ? stretched : skewBitmap(stretched, skewX, skewY, doc.background);
-            })
-          }
+            });
+          }}
           onClose={closeDialog}
         />
       )}

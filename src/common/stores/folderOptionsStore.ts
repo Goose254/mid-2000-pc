@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { readStored, writeStored } from '../utils/storage';
+import { tried } from '../tips/triedStore';
 
 /** Réglages de « Options des dossiers », valables pour le bureau et l'Explorateur. */
 export interface FolderOptions {
@@ -41,5 +42,7 @@ export const useFolderOptionsStore = create<FolderOptionsState>((set) => ({
   setOptions: (options) => {
     set({ options });
     writeStored(STORAGE_KEY, options);
+    if (options.singleClick) tried('simple-clic');
+    if (options.showHidden) tried('fichiers-caches');
   },
 }));

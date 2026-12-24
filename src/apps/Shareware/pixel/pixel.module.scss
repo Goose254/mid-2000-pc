@@ -1,0 +1,112 @@
+.scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+
+.cat,
+.ball,
+.bowl {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+// Elle tourne autour de son ventre, pas du coin de sa case.
+.cat {
+  width: 84px;
+  height: 84px;
+  transform-origin: 42px 44px;
+  pointer-events: none;
+}
+
+.sprite {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+// La silhouette, sans les coins de la case.
+.body {
+  position: absolute;
+  top: 16px;
+  left: 14px;
+  width: 56px;
+  height: 50px;
+  cursor: var(--cursor-pointer, pointer);
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.ball {
+  width: 18px;
+  height: 18px;
+  background: url('./ball.svg') center / 100% 100%;
+  cursor: var(--cursor-pointer, pointer);
+  touch-action: none;
+}
+
+.bowl {
+  width: 36px;
+  height: 16px;
+  background: url('./bowl.svg') center / 100% 100%;
+  pointer-events: none;
+}
+
+.float {
+  position: fixed;
+  pointer-events: none;
+  animation: rise 1.5s ease-out forwards;
+}
+
+.heart {
+  color: #f2476a;
+  font: 16px/1 Arial, sans-serif;
+  text-shadow: 0 0 2px #fff, 0 0 2px #fff;
+}
+
+.snore {
+  color: #fff;
+  font: bold 14px/1 Verdana, sans-serif;
+  text-shadow: 1px 1px 0 #2b3f63, -1px 0 0 #2b3f63, 0 -1px 0 #2b3f63;
+  animation-duration: 2.4s;
+}
+
+.meow {
+  padding: 2px 6px 3px;
+  border: 1px solid #000;
+  border-radius: 6px;
+  background: #ffffe1;
+  color: #000;
+  font: 11px Tahoma, sans-serif;
+  animation-name: speak;
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.6);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(6px, -34px) scale(1.1);
+  }
+}
+
+@keyframes speak {
+  0%,
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}

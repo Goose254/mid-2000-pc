@@ -1,0 +1,235 @@
+.host {
+  position: relative;
+  // Une forme libre : ce qui dépasse de l'habillage laisse passer les clics.
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+// Le vrai curseur est invisible ; chaque habillage dessine le sien.
+.slider {
+  position: absolute;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+// --- La liste et l'égaliseur, aux couleurs de l'habillage -------------------------
+
+.side {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: 1px solid;
+  border-color: var(--light) var(--dark) var(--dark) var(--light);
+  border-radius: var(--round, 0);
+  background: var(--face);
+  color: var(--ink);
+  font: 11px var(--letters, Tahoma, sans-serif);
+  overflow: hidden;
+
+  > header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    height: 19px;
+    padding: 0 5px 0 7px;
+    font-weight: bold;
+
+    // Les filets de part et d'autre du titre.
+    &::before,
+    &::after {
+      content: '';
+      flex: 1;
+      height: 3px;
+      border-top: 1px solid var(--trim);
+      border-bottom: 1px solid var(--trim);
+    }
+
+    button {
+      order: 3;
+      width: 13px;
+      height: 13px;
+      font: bold 9px / 9px Tahoma, sans-serif;
+    }
+  }
+
+  button {
+    padding: 0 6px;
+    border: 1px solid;
+    border-color: var(--light) var(--dark) var(--dark) var(--light);
+    border-radius: var(--round-key, 0);
+    background: var(--key, var(--face));
+    color: var(--ink);
+    font: 11px var(--letters, Tahoma, sans-serif);
+
+    header & {
+      padding: 0;
+    }
+
+    &:active,
+    &[aria-pressed='true'] {
+      border-color: var(--dark) var(--light) var(--light) var(--dark);
+    }
+
+    &[aria-pressed='true'] {
+      color: var(--lit);
+      background: var(--screen);
+    }
+
+    &:focus-visible {
+      outline: 1px dotted var(--ink);
+      outline-offset: -3px;
+    }
+  }
+}
+
+.rows {
+  flex: 1;
+  margin: 0 7px;
+  padding: 2px 0;
+  overflow: hidden auto;
+  border: 1px solid;
+  border-color: var(--dark) var(--light) var(--light) var(--dark);
+  background: var(--screen);
+  color: var(--lit);
+  list-style: none;
+  outline: none;
+
+  li {
+    display: flex;
+    gap: 5px;
+    padding: 1px 5px;
+    line-height: 14px;
+    white-space: nowrap;
+
+    span {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    &[aria-current='true'] {
+      color: var(--now);
+      font-weight: bold;
+    }
+
+    &[aria-selected='true'] {
+      background: var(--mark);
+    }
+  }
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  padding: 5px 7px 6px;
+
+  button {
+    height: 19px;
+    white-space: nowrap;
+  }
+
+  span {
+    margin-left: auto;
+    font-weight: bold;
+  }
+}
+
+.curve {
+  flex: none;
+  width: calc(100% - 14px);
+  height: 30px;
+  margin: 0 7px;
+  box-sizing: border-box;
+  border: 1px solid;
+  border-color: var(--dark) var(--light) var(--light) var(--dark);
+  background: var(--screen);
+}
+
+.bands {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  min-height: 0;
+  padding: 4px 8px 0;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    width: 22px;
+    font-size: 9px;
+  }
+
+  // Le préampli reste à l'écart.
+  label:first-child {
+    margin-right: 6px;
+  }
+
+  input {
+    flex: 1;
+    width: 14px;
+    min-height: 0;
+    margin: 0;
+    appearance: none;
+    background: linear-gradient(var(--groove, var(--screen)), var(--groove, var(--screen))) center / 4px 100% no-repeat;
+    writing-mode: vertical-lr;
+    direction: rtl;
+    cursor: inherit;
+
+    &::-webkit-slider-runnable-track {
+      border: 0;
+      background: none;
+      box-shadow: none;
+    }
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      width: 14px;
+      height: 8px;
+      border: 1px solid;
+      border-color: var(--light) var(--dark) var(--dark) var(--light);
+      border-radius: var(--round-key, 0);
+      background: var(--thumb, var(--key, var(--face)));
+    }
+
+    &::-moz-range-thumb {
+      box-sizing: border-box;
+      width: 14px;
+      height: 8px;
+      border: 1px solid;
+      border-color: var(--light) var(--dark) var(--dark) var(--light);
+      border-radius: var(--round-key, 0);
+      background: var(--thumb, var(--key, var(--face)));
+    }
+
+    &:focus-visible {
+      outline: 1px dotted var(--ink);
+    }
+  }
+}
+
+.presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  flex: none;
+  padding: 5px 7px 7px;
+
+  button {
+    height: 18px;
+    overflow: hidden;
+    padding: 0 2px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

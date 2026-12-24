@@ -1,14 +1,20 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import i18n from '@/i18n';
+import { homePageUrl } from '@/apps/HomePage/address';
 import { FRIENDS } from '@/common/stores/contactsStore';
+import { useTriedStore } from '@/common/tips/triedStore';
 import { deleteMessages, Draft, ownAccount, prefixSubject, recipientsOf, seedMailbox, sendAndReceive, storeDraft, useMailStore } from '../mailStore';
 
 const draft = (changes: Partial<Draft>): Draft => ({ to: '', cc: '', subject: 'Essai', body: 'Bonjour', attachments: [], ...changes });
 const inFolder = (folder: string) => useMailStore.getState().settings.messages.filter((message) => message.folder === folder);
 
+beforeAll(() => i18n.changeLanguage('fr'));
+
 describe('Outlook Express', () => {
   beforeEach(() => {
     vi.useFakeTimers();
-    useMailStore.getState().change({ messages: [], coming: [], isSeeded: false });
+    useMailStore.getState().change({ messages: [], coming: [], isSeeded: false, hasPageNews: false });
   });
 
   it('remplit la boîte une seule fois', () => {
@@ -17,6 +23,24 @@ describe('Outlook Express', () => {
     seedMailbox();
     expect(count).toBeGreaterThan(3);
     expect(inFolder('inbox')).toHaveLength(count);
+  });
+
+  it('annonce la page perso, une fois, même aux boîtes déjà remplies', () => {
+    useMailStore.getState().change({ isSeeded: true });
+    seedMailbox();
+    seedMailbox();
+    expect(inFolder('inbox')).toHaveLength(1);
+    expect(inFolder('inbox')[0].body).toContain(homePageUrl());
+  });
+
+  it('un ami qui reçoit l’adresse de la page perso va la voir', () => {
+    useTriedStore.getState().change({ guests: [] });
+    storeDraft(draft({ to: `${FRIENDS.josette}; personne@ailleurs.pc`, body: `Ma page : ${homePageUrl()}` }), 'outbox');
+    sendAndReceive();
+    expect(useTriedStore.getState().settings).toMatchObject({ guests: ['josette'], moments: { mail: expect.any(Number) } });
+    vi.advanceTimersByTime(200_000);
+    sendAndReceive();
+    expect(inFolder('inbox').find(({ from }) => from === FRIENDS.josette)?.body).toContain('IMPRIMÉ EN ENTIER');
   });
 
   it('un ami répond, plus tard', () => {

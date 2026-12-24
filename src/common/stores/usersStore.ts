@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import i18n from '@/i18n';
+import { tried } from '@/common/tips/triedStore';
 import { machineStorage } from '../network/machine';
 import { AVATARS, DEFAULT_AVATAR_ID } from '../utils/avatars';
 
@@ -221,6 +222,7 @@ export const useUsersStore = create<UsersState>((set, get) => {
     },
 
     setPassword: (id, password, hint = '') => {
+      if (password && hint.trim()) tried('mot-de-passe-indication');
       set((state) => {
         const users = state.users.map((user) =>
           user.id === id ? { ...user, password: password || undefined, passwordHint: (password && hint.trim()) || undefined } : user

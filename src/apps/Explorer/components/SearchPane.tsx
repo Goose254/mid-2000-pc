@@ -9,6 +9,7 @@ import { ROOT_PATH } from '@/common/fs';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { isInstalled } from '@/common/stores/componentsStore';
 import { SearchCharacterId, useSearchStore } from '@/common/stores/searchStore';
+import { tried } from '@/common/tips/triedStore';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { PaneHeader } from '@/components/atoms/PaneHeader/PaneHeader';
@@ -87,6 +88,7 @@ export const SearchPane: React.FC = () => {
       setIsSearching(false);
       setStep('results');
       navigate({ kind: 'search', query });
+      if (query.text) tried('chercher-un-fichier');
     }, SEARCH_MS);
     return () => window.clearTimeout(timer);
     // La recherche part avec ce que contenait le formulaire au clic.
@@ -165,7 +167,16 @@ export const SearchPane: React.FC = () => {
             <div className={styles.preference}>
               <h3>{t('companion')}</h3>
               {CHARACTERS.map((id) => (
-                <Radio key={id} name="character" label={t(`character.${id ?? 'none'}`)} checked={character === id} onChange={() => change({ character: id })} />
+                <Radio
+                  key={id}
+                  name="character"
+                  label={t(`character.${id ?? 'none'}`)}
+                  checked={character === id}
+                  onChange={() => {
+                    change({ character: id });
+                    if (id && id !== 'dog') tried('chien-de-recherche');
+                  }}
+                />
               ))}
               <div className={styles.buttons}>
                 <Button onClick={() => goTo('menu')}>{t('back')}</Button>

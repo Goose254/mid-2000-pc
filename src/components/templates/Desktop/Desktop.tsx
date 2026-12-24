@@ -7,10 +7,12 @@ import { TASKBAR_HEIGHT, TASKBAR_HEIGHT_CSS_VAR } from '@/common/constants/layou
 import { isRemoteSession, readRemote } from '@/common/network/link';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useDisplayStore } from '@/common/stores/displayStore';
+import { useLayersStore } from '@/common/stores/layersStore';
 import { useOverlaysStore } from '@/common/stores/overlaysStore';
 import { useSystemStore } from '@/common/stores/systemStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { wallpaperImage } from '@/common/wallpapers';
+import { ErrorBoundary } from '@/components/organisms/ErrorBoundary/ErrorBoundary';
 import { WindowErrorBoundary } from '@/components/organisms/ErrorBoundary/WindowErrorBoundary';
 import { FileJobsLayer } from '@/components/organisms/FileJobs/FileJobsLayer';
 import { FileDragLayer } from '@/components/organisms/FileDrag/FileDragLayer';
@@ -41,6 +43,7 @@ const SafeMode: React.FC = () => {
 
 export const Desktop: React.FC = () => {
   const windows = useWindowsStore((state) => state.windows);
+  const layers = useLayersStore((state) => state.layers);
   const powerDialog = useOverlaysStore((state) => state.powerDialog);
   const isStandby = useSystemStore((state) => state.isStandby);
   const { wallpaper, position, color } = useDisplayStore((state) => state.settings);
@@ -100,6 +103,9 @@ export const Desktop: React.FC = () => {
       ))}
 
       <Taskbar />
+      {layers.map(({ id, content }) => (
+        <ErrorBoundary key={id}>{content}</ErrorBoundary>
+      ))}
       <FileDragLayer />
       <FileJobsLayer />
       <TooltipLayer />

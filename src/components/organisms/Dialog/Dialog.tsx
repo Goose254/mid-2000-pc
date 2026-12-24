@@ -202,6 +202,7 @@ export const Dialog: React.FC<DialogProps> = ({ windowId, title, isNotice = fals
   return createPortal(
     <div
       data-popup=""
+      data-dialog-parent={windowId}
       className={`${styles.backdrop} ${modeless ? styles.modeless : ''}`}
       style={{
         left: parentRect.x,
@@ -210,7 +211,7 @@ export const Dialog: React.FC<DialogProps> = ({ windowId, title, isNotice = fals
         height: parentRect.height,
         zIndex: parentWindow ? getWindowZIndex(parentWindow, 1) : DESKTOP_DIALOG_Z_INDEX,
         // Masquée avec sa fenêtre, mais toujours montée : la saisie est gardée.
-        display: parentWindow?.isMinimized || ['minimizing', 'restoring'].includes(parentWindow?.animationState ?? '') ? 'none' : undefined,
+        display: parentWindow?.isMinimized || parentWindow?.isElsewhere || ['minimizing', 'restoring'].includes(parentWindow?.animationState ?? '') ? 'none' : undefined,
       }}
       onMouseDown={(event) => {
         event.stopPropagation();

@@ -7,6 +7,7 @@ import { ROUTER_ADDRESS } from '@/common/network/hosts';
 import { localAddress } from '@/common/network/machine';
 import { useLanStatus, useNetworkStore } from '@/common/stores/networkStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { FormDialog } from '@/components/organisms/Dialog/FormDialog';
@@ -86,7 +87,9 @@ export const NetworkStatusMainWindow: React.FC<SingleWindowProps<NetworkStatusLa
                   <Button
                     onClick={() => {
                       change({ isLanEnabled: !settings.isLanEnabled });
-                      if (settings.isLanEnabled) useWindowsStore.getState().closeWindow(windowId);
+                      if (!settings.isLanEnabled) return;
+                      tried('desactiver-le-reseau');
+                      useWindowsStore.getState().closeWindow(windowId);
                     }}
                   >
                     {t(settings.isLanEnabled ? 'disable' : 'enable')}

@@ -4,6 +4,7 @@ import { childPath, useFsStore } from '../fs';
 import { mediumIn } from '../fs/media';
 import { useDisplayStore, withScheme } from '../stores/displayStore';
 import { logEvent } from '../stores/eventLogStore';
+import { tried } from '../tips/triedStore';
 import { styleOfContent, VisualStyle } from './catalog';
 
 const THEMES = 'C:\\WINDOWS\\Resources\\Themes';
@@ -71,6 +72,7 @@ const write = (path: string, content: string): void => {
 export const patchSignatures = (): void => {
   write(BACKUP, '');
   write(UXTHEME, PATCHED);
+  tried('patcher-uxtheme');
 };
 
 export const restoreSignatures = (): void => {
@@ -83,6 +85,7 @@ export const restoreSignatures = (): void => {
 export const restoreFromDisc = (): boolean => {
   if (mediumIn(useFsStore.getState().media, 'D:')?.kind !== 'system') return false;
   restoreSignatures();
+  tried('restaurer-uxtheme');
   logEvent('system', 'info', 'Windows File Protection', 64002, 'fileRestored', { file: 'uxtheme.dll', version: UXTHEME_VERSION });
   return true;
 };

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { tried } from '@/common/tips/triedStore';
 import { Desktop } from './components/templates/Desktop/Desktop';
 import DisplayProvider from './contexts/Display/DisplayProvider';
 import Display from './components/wrapper/Display';
@@ -137,7 +138,10 @@ function App({ initialStage }: { initialStage: BootStage }) {
       unlock();
       return;
     }
-    if (isLocked) endSession();
+    if (isLocked) {
+      endSession();
+      tried('changer-utilisateur');
+    }
     login(userId);
     confirmDrivers();
     logEvent('security', 'success', 'Security', 528, 'logon', { user: userName(userId) });
@@ -155,6 +159,7 @@ function App({ initialStage }: { initialStage: BootStage }) {
     const missing = missingProcess(root);
     if (missing) {
       useSystemStore.getState().triggerBsod(missing);
+      tried('effacer-winlogon');
       return;
     }
     if (pendingSetup(root)) {

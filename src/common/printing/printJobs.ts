@@ -3,6 +3,7 @@ import { create } from 'zustand';
 import { usePrintersStore } from '@/common/stores/printersStore';
 import { serviceState } from '@/common/stores/servicesStore';
 import { useUsersStore } from '@/common/stores/usersStore';
+import { tried } from '@/common/tips/triedStore';
 import { systemNow } from '@/common/utils/systemClock';
 
 export interface PrintJob {
@@ -58,6 +59,7 @@ export const submitJob = (job: Pick<PrintJob, 'printerId' | 'document' | 'pages'
   const owner = users.find(({ id }) => id === currentUserId)?.name ?? '';
   setJobs((jobs) => [...jobs, { ...job, id: ++lastId, owner, printed: 0, submitted: systemNow(), isPaused: false }]);
   timer ??= setInterval(printPages, PAGE_MS);
+  tried('file-d-attente-impression');
   return true;
 };
 

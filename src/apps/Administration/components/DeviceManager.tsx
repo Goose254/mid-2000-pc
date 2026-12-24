@@ -2,13 +2,13 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './administration.module.scss';
 
-import { escapeHtml } from '@/apps/InternetExplorer/sites';
 import { Tree } from '@/apps/SystemTools/components/Tree';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useComputerStore } from '@/common/stores/computerStore';
 import { mediumIn, useFsStore } from '@/common/fs';
 import { Device, USB_KEY } from '@/common/stores/deviceCatalog';
 import { detectDevices, installedDevice, setDeviceEnabled, useDeviceProblems, useDevicesStore, useDisabledDevices } from '@/common/stores/devicesStore';
+import { escapeHtml } from '@/common/utils/escapeHtml';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';

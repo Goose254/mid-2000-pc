@@ -7,6 +7,7 @@ import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { EVENT_SOUNDS, playSound, SOUND_EVENTS, SoundEvent } from '@/common/sound/playSound';
 import { SoundSettings, useSoundStore } from '@/common/sound/soundStore';
 import { useAppsStore } from '@/common/stores/appsStore';
+import { tried } from '@/common/tips/triedStore';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { Select } from '@/components/atoms/Select/Select';
@@ -81,7 +82,13 @@ export const SoundsMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
                   </button>
                 ))}
               </div>
-              <Button disabled={draft.scheme === 'none' || !EVENT_SOUNDS[event]} onClick={() => playSound(event)}>
+              <Button
+                disabled={draft.scheme === 'none' || !EVENT_SOUNDS[event]}
+                onClick={() => {
+                  playSound(event);
+                  tried('ecouter-les-sons');
+                }}
+              >
                 {t('play')}
               </Button>
             </div>

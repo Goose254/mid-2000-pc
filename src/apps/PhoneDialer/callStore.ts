@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 
 import { useContactsStore } from '@/common/stores/contactsStore';
+import { tried } from '@/common/tips/triedStore';
 import i18n from '@/i18n';
 import { logCall } from './callLog';
 import { playTone } from './line';
@@ -97,6 +98,7 @@ export const useCallStore = create<CallStore>((set, get) => {
     after(RINGS_BEFORE_ANSWER_MS, () => {
       const t = i18n.getFixedT(null, 'PhoneDialer', 'answers');
       const callee = findCallee(address, contacts);
+      tried(digitsOf(address) === CLOCK ? 'horloge-parlante' : 'telephoner-ami');
       const time = new Date().toLocaleTimeString(i18n.language);
       answer(digitsOf(address) === CLOCK ? t('clock', { time }) : t(callee!.id, { defaultValue: t('other', { name: callee!.name }) }));
     });

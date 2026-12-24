@@ -1,0 +1,652 @@
+// « Mon atelier », le cadre de gauche : les couleurs du portail Toile 2000.
+$blue: #039;
+$sky: #36c;
+
+.workshop {
+  position: relative;
+  display: flex;
+  flex: 0 0 248px;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 0;
+  border-right: 4px ridge #b9cdf0;
+  background: #eef4ff;
+  color: #000;
+  font: 11px/14px Verdana, Arial, sans-serif;
+
+  :where(button) {
+    font: inherit;
+  }
+
+  :where(p) {
+    margin: 0;
+  }
+}
+
+.head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0 8px;
+  padding: 5px 10px 6px;
+  background: linear-gradient(90deg, $blue, $sky 70%, #6f9be6);
+  color: #fff;
+
+  b {
+    font: italic bold 17px/20px 'Arial Black', Arial, sans-serif;
+    letter-spacing: -0.5px;
+  }
+
+  i {
+    color: #fc0;
+  }
+
+  span {
+    text-align: right;
+  }
+
+  button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    max-width: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-bottom: 1px dotted #cfe0ff;
+    background: none;
+    color: #fff;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &:hover {
+      color: #fc0;
+    }
+  }
+}
+
+.refresh {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 46px;
+  margin: 9px 10px 7px;
+  border: 2px outset #cfdcf5;
+  background: linear-gradient(#fff, #dfe8f8 60%, #b9cdf0);
+  color: $blue;
+  font: bold 16px Verdana, Arial, sans-serif;
+
+  &:hover {
+    background: linear-gradient(#fff, #eaf1ff 60%, #cbdcfa);
+  }
+
+  &:active {
+    border-style: inset;
+    background: linear-gradient(#c5d5f2, #dfe8f8);
+
+    svg {
+      transform: rotate(40deg);
+    }
+  }
+
+  // Ce que le clic a rapporté.
+  i {
+    position: absolute;
+    z-index: 2;
+    color: $blue;
+    font: bold 13px Verdana, Arial, sans-serif;
+    text-shadow: 0 0 3px #fff, 0 0 3px #fff;
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translate(-50%, -100%);
+    animation: rise 0.9s ease-out forwards;
+  }
+}
+
+@keyframes rise {
+  to {
+    opacity: 0;
+    transform: translate(-50%, calc(-100% - 46px));
+  }
+}
+
+.automatic {
+  animation: press 1s steps(2, jump-none) infinite;
+}
+
+@keyframes press {
+  from,
+  60% {
+    border-style: outset;
+  }
+
+  90%,
+  to {
+    border-style: inset;
+  }
+}
+
+.counter {
+  flex-shrink: 0;
+  height: 27px;
+  margin: 0 10px;
+  overflow: hidden;
+  border: 2px inset #99a;
+  background: #000;
+  color: #3f3;
+  font: bold 21px/27px 'Courier New', monospace;
+  letter-spacing: 3px;
+  text-align: center;
+  white-space: nowrap;
+
+  &[data-long] {
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+}
+
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 6px;
+  // Deux lignes de réserve : les grands nombres ne poussent rien.
+  min-height: 28px;
+  padding: 5px 10px 0;
+  color: #333;
+
+  b {
+    color: $blue;
+  }
+}
+
+.running {
+  display: flex;
+  flex-shrink: 0;
+  gap: 3px;
+  height: 25px;
+  padding: 2px 10px 6px;
+  overflow: hidden;
+
+  span {
+    min-width: 0;
+    padding: 0 4px;
+    overflow: hidden;
+    border: 1px solid;
+    background: #fff;
+    font-size: 10px;
+    line-height: 15px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  b {
+    white-space: nowrap;
+  }
+
+  [data-effect='rush'],
+  [data-effect='buzz'] {
+    border-color: #a65b00;
+    background: #ffe14a;
+    color: #7a3300;
+  }
+
+  [data-effect='clicks'] {
+    border-color: #a65b00;
+    background: #ffc266;
+    color: #7a3300;
+  }
+
+  [data-effect='slow'] {
+    border-color: #900;
+    background: #ffd6d6;
+    color: #900;
+  }
+
+  [data-effect='boost'] {
+    border-color: #2a7a2a;
+    background: #dff5dc;
+    color: #1d5c1d;
+  }
+
+  [data-effect='season'] {
+    border-color: #6a2aa8;
+    background: #f0e2ff;
+    color: #51208a;
+  }
+}
+
+.tabs {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+  padding: 0 6px;
+  border-bottom: 2px solid $sky;
+
+  button {
+    flex: 1;
+    padding: 3px 0;
+    border: 1px solid #99b3e6;
+    border-bottom: 0;
+    border-radius: 4px 4px 0 0;
+    background: #d6e2fa;
+    color: $blue;
+
+    &:hover {
+      background: #fff;
+    }
+
+    &[aria-selected='true'] {
+      border-color: $sky;
+      background: $sky;
+      color: #fff;
+      font-weight: bold;
+    }
+  }
+}
+
+.panel {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+
+  h3 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 18px;
+    margin: 0;
+    padding: 0 6px 0 10px;
+    background: $sky;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+
+    span {
+      display: flex;
+    }
+
+    button {
+      padding: 0 3px;
+      border: 1px solid #fff;
+      border-left-width: 0;
+      background: #fff;
+      color: $blue;
+      font-weight: normal;
+      line-height: 13px;
+
+      &:first-child {
+        border-left-width: 1px;
+      }
+
+      &[aria-pressed='true'] {
+        background: $blue;
+        color: #fff;
+      }
+    }
+  }
+
+  section > p {
+    padding: 5px 10px;
+  }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 0 7px;
+  width: 100%;
+  min-height: 32px;
+  padding: 2px 10px 2px 8px;
+  border: 0;
+  border-bottom: 1px dotted #99b3e6;
+  background: none;
+  color: #000;
+  line-height: 13px;
+  text-align: left;
+
+  svg,
+  .unknown {
+    grid-row: 1 / 3;
+    width: 24px;
+    height: 24px;
+  }
+
+  em {
+    color: #667;
+    font-style: normal;
+    font-weight: bold;
+    animation: bump 0.25s ease-out;
+  }
+
+  small {
+    grid-column: 2 / 4;
+    overflow: hidden;
+    color: $blue;
+    font-size: 10px;
+    font-weight: bold;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &:hover {
+    background: #fff;
+  }
+
+  &:active:not([aria-disabled='true']) {
+    background: #ffe99a;
+  }
+
+  &[aria-disabled='true'] {
+    cursor: default;
+
+    > * {
+      opacity: 0.5;
+    }
+
+    small {
+      color: #556;
+    }
+  }
+}
+
+@keyframes bump {
+  from {
+    transform: scale(1.8);
+  }
+}
+
+.unknown {
+  border: 1px dashed #99b3e6;
+  color: #99b3e6;
+  font-size: 15px;
+  line-height: 22px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.owned {
+  color: #1a8a1a;
+}
+
+.more {
+  width: 100%;
+  padding: 3px 10px;
+  border: 0;
+  background: #dfe9fc;
+  color: $blue;
+  text-align: left;
+  text-decoration: underline;
+}
+
+.action {
+  display: block;
+  margin: 2px 10px 9px;
+  padding: 2px 10px 3px;
+  border: 2px outset #cfdcf5;
+  background: linear-gradient(#fff, #d3e0f7);
+  color: $blue;
+
+  &:active {
+    border-style: inset;
+  }
+}
+
+.gauge {
+  height: 11px;
+  margin: 0 10px;
+  border: 1px solid #99b3e6;
+  background: #fff;
+
+  i {
+    display: block;
+    height: 100%;
+    background: repeating-linear-gradient(90deg, #37a53f 0 7px, #fff 7px 9px);
+  }
+}
+
+.idea {
+  position: relative;
+  padding: 6px 10px 7px;
+  border-bottom: 1px dotted #99b3e6;
+
+  b {
+    color: $blue;
+  }
+
+  i {
+    color: #7a4a00;
+    font-style: normal;
+  }
+
+  &[data-tried] {
+    background: #e2f6df;
+
+    b::after {
+      content: ' ✔';
+      color: #1a8a1a;
+    }
+  }
+}
+
+.links {
+  display: flex;
+  justify-content: space-between;
+
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #00c;
+    text-decoration: underline;
+  }
+}
+
+.boost {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  padding: 4px 10px 5px;
+  border-bottom: 1px dotted #99b3e6;
+  color: #445;
+
+  p {
+    grid-column: 1 / -1;
+  }
+
+  em {
+    color: #1a8a1a;
+    font-style: normal;
+    font-weight: bold;
+  }
+
+  &[data-on] {
+    background: #e2f6df;
+    color: #000;
+  }
+}
+
+.cups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 18px);
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 6px 4px;
+
+  span {
+    display: block;
+    height: 18px;
+  }
+
+  svg {
+    display: block;
+    margin: 1px;
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 8px;
+  margin: 0;
+  padding: 5px 10px;
+
+  dd {
+    margin: 0;
+    color: $blue;
+    font-weight: bold;
+    text-align: right;
+  }
+}
+
+.unlock {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px 0 8px;
+}
+
+// Nouvelles : par-dessus le bas de la liste, qui ne bouge pas.
+.news {
+  position: absolute;
+  z-index: 3;
+  right: 6px;
+  bottom: 6px;
+  left: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+
+  p {
+    padding: 5px 7px;
+    border: 1px solid #a68a00;
+    background: #ffffc8;
+    box-shadow: 2px 2px 3px rgb(0 0 0 / 30%);
+    animation: note 9s both;
+  }
+}
+
+@keyframes note {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  3%,
+  93% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+// Refaire tout le site
+
+.rebuild {
+  width: 430px;
+
+  > p {
+    margin: 0 0 8px;
+  }
+}
+
+.skills {
+  height: 208px;
+  margin: 3px 0 8px;
+  overflow: auto;
+  border: 1px solid #7f9db9;
+  background: #fff;
+
+  button {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 8px;
+    width: 100%;
+    padding: 3px 7px 4px;
+    border: 0;
+    border-bottom: 1px solid #ece9d8;
+    background: none;
+    text-align: left;
+
+    p {
+      grid-column: 1 / -1;
+      margin: 0;
+      color: #555;
+    }
+
+    &:hover {
+      background: #e8f0ff;
+    }
+
+    &[aria-disabled='true'] {
+      color: #888;
+    }
+
+    &[data-known] {
+      background: #e2f6df;
+      color: #1d5c1d;
+    }
+  }
+}
+
+.lookRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+
+  > :last-child {
+    width: 160px;
+  }
+}
+
+.dialogButtons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+// Fenêtre étroite : l'atelier passe au-dessus de la page, comme sur un petit écran.
+// La barre d'outils indésirable se pose au-dessus des deux cadres.
+.frames {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  container: frames / inline-size;
+}
+
+.set {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+
+  @container frames (max-width: 500px) {
+    flex-direction: column;
+
+    .workshop {
+      flex: 0 0 55%;
+      border-right: 0;
+      border-bottom: 4px ridge #b9cdf0;
+    }
+
+    .head button,
+    .running {
+      display: none;
+    }
+
+    .refresh {
+      height: 32px;
+      margin: 5px 10px;
+    }
+  }
+}

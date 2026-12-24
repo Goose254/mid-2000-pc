@@ -195,6 +195,9 @@
         "dialer": "Numéroteur téléphonique",
         "help": "Favoris du Centre d'aide",
         "clipbook": "Gestionnaire de l'Album",
+        "licences": "Licences des programmes d'Essayez-Moi",
+        "shareware": "Réglages des programmes d'Essayez-Moi",
+        "tried": "Astuces déjà essayées",
         "browser": "Historique et page de démarrage d'Internet Explorer",
         "web": "Compteurs et livre d'or des sites",
         "web-options": "Options Internet",
@@ -207,6 +210,7 @@
         "zone-spades": "Atout Pique sur Internet",
         "zone-backgammon": "Backgammon sur Internet",
         "heavy-weather": "Gros Temps : réglages et scores",
+        "home-page": "La page perso, ses visites et ses points",
         "freecell": "Statistiques de FreeCell",
         "freecell-options": "Options de FreeCell",
         "spider": "Niveau du Spider Solitaire",
@@ -256,6 +260,8 @@
         "content": "Les fichiers du disque virtuel qui s'en servent seront supprimés, sans passer par la Corbeille.",
         "link": "Cet état passager entre les deux ordinateurs sera recréé au besoin.",
         "language": "Le site reprendra la langue du navigateur.",
+        "licences": "Les programmes d'Essayez-Moi redeviendront des versions d'essai d'une minute.",
+        "tried": "Les astuces déjà essayées ne seront plus cochées.",
         "unknown": "Cet élément vient d'une autre version du simulateur ; ce qu'il contient sera perdu.",
         "several": "Tout ce que ces éléments contiennent sera perdu : les réglages reviendront à leur valeur d'origine, les listes, les scores et les documents disparaîtront."
     }

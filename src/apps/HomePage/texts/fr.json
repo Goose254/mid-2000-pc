@@ -1,0 +1,1047 @@
+{
+    "site": "Le site de {{user}}",
+    "siteVowel": "Le site d'{{user}}",
+    "workshop": {
+        "title": "Mon atelier",
+        "refresh": "Actualiser",
+        "counter": "Visites de la page",
+        "points_one": "point",
+        "points_other": "points",
+        "rate": "visites/s",
+        "shop": "Boutique",
+        "tips": "Astuces",
+        "honours": "Palmarès",
+        "adds": "Ajouter à ma page",
+        "upgrades": "Améliorer",
+        "more_one": "... et une autre",
+        "more_other": "... et {{count}} autres",
+        "less": "Réduire la liste",
+        "programs": "Les programmes d'Essayez-Moi",
+        "installed": "licence",
+        "get": "télécharger",
+        "amount": "Par",
+        "max": "max",
+        "next": "Le suivant se dévoile au quart de son prix.",
+        "owned": "{{name}}, {{count}} sur la page",
+        "price": "{{price}} points",
+        "addNote": "{{note}}\n{{rate}} visites/s chacun. {{share}} % de la page.",
+        "addNoteNone": "{{note}}\n{{rate}} visites/s chacun.",
+        "boosts": "En ce moment",
+        "season": "{{name}} : +{{bonus}} %",
+        "running": "+{{bonus}} %",
+        "rename": "Changer le titre de la page",
+        "renamePrompt": "Titre de la page :",
+        "unlock": "Tout débloquer",
+        "unlockNote": "Donne les licences de tous les programmes sans jouer. La page continue de marcher.",
+        "licenceNote": "La licence : le programme ne s'arrête plus au bout d'une minute.",
+        "getNote": "Vous avez la licence. Ouvrir sa page sur Essayez-Moi.",
+        "host": "Toile"
+    },
+    "tips": {
+        "progress_one": "{{count}} astuce essayée sur {{total}}",
+        "progress_other": "{{count}} astuces essayées sur {{total}}",
+        "effect": "Chaque astuce essayée dans Windows est publiée sur la page : +10 % de visites, pour toujours.",
+        "next": "À essayer maintenant",
+        "others": "D'autres idées",
+        "all": "Toutes les astuces",
+        "done": "Tout est essayé. Il ne reste plus qu'à inventer.",
+        "boosts": "Coups de pouce de Windows"
+    },
+    "honours": {
+        "trophies": "Trophées : {{count}} sur {{total}}",
+        "reputation": "Réputation : {{value}} %",
+        "reputationNote": "4 % par trophée et par astuce. Les modérateurs la font compter.",
+        "hidden": "À découvrir",
+        "stats": "Chiffres",
+        "allTime": "Visites depuis toujours",
+        "handMade": "Visites faites à la main",
+        "popups": "Publicités cliquées",
+        "since": "Page ouverte depuis le",
+        "rebuilds": "Refontes du site",
+        "erase": "Effacer ma page...",
+        "eraseTitle": "Effacer ma page",
+        "eraseText": "La page, les points, les trophées et l'expérience seront perdus. Les programmes et leurs licences restent.\n\nVoulez-vous vraiment tout effacer ?"
+    },
+    "rebuild": {
+        "title": "Refaire tout le site",
+        "locked": "Expérience à {{visits}} visites.",
+        "gain_one": "Tout effacer et recommencer, avec 1 point d'expérience de plus.",
+        "gain_other": "Tout effacer et recommencer, avec {{count}} points d'expérience de plus.",
+        "button": "Refaire tout le site...",
+        "next": "Encore {{visits}} visites pour le prochain point.",
+        "warning": "Les visites, les points, les ajouts et les améliorations repartent de zéro. Les programmes, les trophées, les astuces et les compétences restent.",
+        "bonus": "Chaque point d'expérience rapporte 2 % de visites en plus, pour toujours.",
+        "confirm": "Refaire tout le site",
+        "xp": "Expérience : {{total}} ({{left}} à dépenser)",
+        "skills": "Compétences",
+        "cost": "{{count}} XP",
+        "known": "acquise",
+        "look": "Apparence du site"
+    },
+    "look": {
+        "personal": "Page perso",
+        "flash": "Tout en Flash",
+        "blog": "Blog",
+        "web2": "Web 2.0",
+        "bare": "Sans style"
+    },
+    "add": {
+        "star": {
+            "name": "Étoile qui tourne",
+            "note": "Elle ne sert à rien. Tout le monde en a une."
+        },
+        "guestbook": {
+            "name": "Livre d'or",
+            "note": "Mamie y écrit en majuscules."
+        },
+        "construction": {
+            "name": "GIF « En construction »",
+            "note": "Le panneau est là depuis 1999. Les travaux aussi."
+        },
+        "midi": {
+            "name": "Musique MIDI",
+            "note": "Les enceintes du CDI s'en souviennent."
+        },
+        "snow": {
+            "name": "Neige",
+            "note": "Il neige sur la page, même en juillet."
+        },
+        "glitter": {
+            "name": "Curseur à paillettes",
+            "note": "Chaque visiteur en met partout."
+        },
+        "poll": {
+            "name": "Sondage",
+            "note": "Deux réponses possibles : trop bien, trop trop bien."
+        },
+        "banners": {
+            "name": "Bannière 88 × 31",
+            "note": "Tu mets la mienne, je mets la tienne."
+        },
+        "ring": {
+            "name": "Cercle des skateurs",
+            "note": "Quarante sites en rond. Personne n'a de skate."
+        },
+        "keywords": {
+            "name": "Mots-clés blancs sur blanc",
+            "note": "Invisibles, sauf quand on sélectionne la page."
+        },
+        "forum": {
+            "name": "Forum à toi",
+            "note": "Trois membres, dont deux modérateurs."
+        },
+        "lab": {
+            "name": "Salle info du collège",
+            "note": "Ta page est la page d'accueil des 14 postes."
+        },
+        "frontpage": {
+            "name": "Une de Toile 2000",
+            "note": "Entre l'horoscope et la météo."
+        },
+        "garage": {
+            "name": "Serveur dans le garage",
+            "note": "Il chauffe la maison et sèche le linge."
+        },
+        "cable": {
+            "name": "Câble sous-marin",
+            "note": "Un requin a déjà mordu dedans."
+        },
+        "satellite": {
+            "name": "Satellite",
+            "note": "Il passe au-dessus de chez Mamie pendant le journal."
+        },
+        "y2k": {
+            "name": "Bogue de l'an 2000",
+            "note": "Les internautes de 1900 découvrent ta page."
+        },
+        "internet2": {
+            "name": "Deuxième Internet",
+            "note": "Le premier était plein."
+        }
+    },
+    "tier": {
+        "name": "{{add}} : {{tier}}",
+        "0": "en gras",
+        "1": "en couleur",
+        "2": "qui clignote",
+        "3": "en relief",
+        "4": "avec un reflet dans l'eau",
+        "5": "en 16 millions de couleurs",
+        "6": "en Flash",
+        "7": "en plein écran",
+        "8": "compatible Netscape",
+        "9": "en haute définition",
+        "10": "en version bêta",
+        "11": "en version 2.0",
+        "12": "en 3D, lunettes fournies"
+    },
+    "effect": {
+        "tier": "« {{add}} » rapporte deux fois plus.",
+        "click": "Un clic sur Actualiser vaut deux fois plus.",
+        "share": "Un clic rapporte en plus 1 % des visites par seconde.",
+        "global": "+{{bonus}} % de visites pour toute la page.",
+        "moderator": "La réputation compte davantage.",
+        "pair": "« {{first}} » et « {{second}} » s'aident l'un l'autre.",
+        "often": "Les fenêtres publicitaires viennent plus souvent.",
+        "long": "Ce qu'elles déclenchent dure moitié plus longtemps.",
+        "auto_one": "Un clic par seconde, tout seul, tant que la page est ouverte.",
+        "auto_other": "{{count}} clics par seconde, tout seuls, tant que la page est ouverte."
+    },
+    "upgrade": {
+        "ball": {
+            "name": "Boule de souris nettoyée",
+            "note": "Avec un cure-dent. On ne dira pas ce qu'il y avait dedans."
+        },
+        "pad": {
+            "name": "Tapis de souris",
+            "note": "Avec un repose-poignet en gel, percé."
+        },
+        "driver": {
+            "name": "Pilote de souris",
+            "note": "Il était sur le CD, dans la boîte, depuis le début."
+        },
+        "wheel": {
+            "name": "Molette",
+            "note": "On ne sait plus comment on faisait avant."
+        },
+        "optic": {
+            "name": "Souris optique",
+            "note": "Tout le monde la retourne pour voir la lumière."
+        },
+        "five": {
+            "name": "Souris à cinq boutons",
+            "note": "Deux d'entre eux ferment la page sans prévenir."
+        },
+        "laser": {
+            "name": "Souris laser",
+            "note": "Marche aussi sur la cuisse."
+        },
+        "wireless": {
+            "name": "Souris sans fil",
+            "note": "Les piles lâchent le dimanche."
+        },
+        "titanium": {
+            "name": "Doigt en titane",
+            "note": "Le portique de l'aéroport est au courant."
+        },
+        "double": {
+            "name": "Double-clic réglé sur Rapide",
+            "note": "Tout au bout du curseur, là où personne ne va."
+        },
+        "finger": {
+            "name": "Un deuxième doigt",
+            "note": "Il fallait y penser."
+        },
+        "mind": {
+            "name": "Clic par la pensée",
+            "note": "Attention à quoi tu penses."
+        },
+        "book": {
+            "name": "Un livre posé sur F5",
+            "note": "Le dictionnaire marche très bien."
+        },
+        "brother": {
+            "name": "Petit frère",
+            "note": "Payé en bonbons."
+        },
+        "script": {
+            "name": "Script trouvé sur Bidouille",
+            "note": "« Chez moi ça marche », dit root66."
+        },
+        "directory": {
+            "name": "Inscrite dans un annuaire",
+            "note": "Rubrique « Divers », lettre Z."
+        },
+        "netscape": {
+            "name": "Compatible Netscape",
+            "note": "Il en reste un, chez Julien."
+        },
+        "resolution": {
+            "name": "Optimisée pour 800 × 600",
+            "note": "C'est écrit en bas, donc c'est vrai."
+        },
+        "signature": {
+            "name": "Lien dans ta signature",
+            "note": "Sous chaque message, même pour dire merci."
+        },
+        "chain": {
+            "name": "Chaîne de mails",
+            "note": "Envoie-la à 10 amis ou ton PC ralentira."
+        },
+        "blinking": {
+            "name": "Titre qui clignote",
+            "note": "On ne peut pas le lire, mais on le voit."
+        },
+        "sticker": {
+            "name": "Autocollant sur l'agenda",
+            "note": "Avec des étoiles autour, au stylo argenté."
+        },
+        "blackboard": {
+            "name": "Adresse au tableau de la salle 12",
+            "note": "Le prof d'anglais l'a recopiée dans la leçon."
+        },
+        "title": {
+            "name": "Titre en MaJuScUlEs AlTeRnÉeS",
+            "note": "Une heure de travail."
+        },
+        "frames": {
+            "name": "Menu dans un cadre",
+            "note": "Le menu s'ouvre dans le menu, qui s'ouvre dans le menu."
+        },
+        "applet": {
+            "name": "Applet Java",
+            "note": "Charge pendant quatre minutes. Affiche l'heure."
+        },
+        "favicon": {
+            "name": "Icône dans les favoris",
+            "note": "16 pixels sur 16. On dirait une pomme de terre."
+        },
+        "sitemap": {
+            "name": "Plan du site",
+            "note": "Il y a une page."
+        },
+        "rss": {
+            "name": "Fil RSS",
+            "note": "Un abonné. C'est Julien."
+        },
+        "cdrom": {
+            "name": "CD de connexion",
+            "note": "Livré avec le programme télé. 50 heures offertes."
+        },
+        "minitel": {
+            "name": "Version Minitel",
+            "note": "Il neige aussi, en gris."
+        },
+        "radio": {
+            "name": "Adresse lue à la radio locale",
+            "note": "« Deux points, barre oblique, barre oblique... »"
+        },
+        "burned": {
+            "name": "Site gravé sur CD",
+            "note": "Kévin le vend 2 € à la récré."
+        },
+        "tshirt": {
+            "name": "T-shirt avec l'adresse",
+            "note": "Taille unique. Trop grand."
+        },
+        "newspaper": {
+            "name": "Article dans le journal",
+            "note": "Entre le loto et la brocante."
+        },
+        "tv": {
+            "name": "Reportage à la télé",
+            "note": "« Internet : faut-il avoir peur ? »"
+        },
+        "translation": {
+            "name": "Traduite en 40 langues",
+            "note": "« Livre d'or » est devenu « Réservez l'or »."
+        },
+        "parliament": {
+            "name": "Question à l'Assemblée",
+            "note": "« Monsieur le ministre, avez-vous signé le livre d'or ? »"
+        },
+        "moon": {
+            "name": "Adresse écrite sur la Lune",
+            "note": "Optimisée pour les nuits claires."
+        },
+        "aliens": {
+            "name": "Réponse au signal",
+            "note": "Ils demandent si la neige est obligatoire."
+        },
+        "mod-julien": {
+            "name": "Julien, modérateur",
+            "note": "Il verrouille tout à 22 heures."
+        },
+        "mod-sophie": {
+            "name": "Sophie, modératrice",
+            "note": "Elle répond avec des cœurs."
+        },
+        "mod-root66": {
+            "name": "root66, modérateur",
+            "note": "Il répond « FAQ »."
+        },
+        "mod-darkluc": {
+            "name": "xX_DarkLuc_Xx, modérateur",
+            "note": "Banni, revenu, puis nommé."
+        },
+        "mod-kevin": {
+            "name": "Kévin, modérateur",
+            "note": "Il s'est nommé tout seul."
+        },
+        "mod-josette": {
+            "name": "Mamie Josette, modératrice",
+            "note": "PAS DE GROS MOTS ICI."
+        },
+        "mod-teacher": {
+            "name": "Le prof de techno, modérateur",
+            "note": "Il note chaque message sur 20."
+        },
+        "mod-mayor": {
+            "name": "Le maire, modérateur",
+            "note": "Il coupe un ruban à chaque nouveau sujet."
+        },
+        "mod-robot": {
+            "name": "Un robot, modérateur",
+            "note": "Il a banni tous les humains, puis il s'est excusé."
+        },
+        "pair-melting": {
+            "name": "La neige fond sur les étoiles",
+            "note": "Prévoir une serpillière."
+        },
+        "pair-dedication": {
+            "name": "Dédicaces en musique",
+            "note": "Mamie a demandé un tango."
+        },
+        "pair-roadworks": {
+            "name": "Les travaux arrivent au garage",
+            "note": "La voiture dort dehors."
+        },
+        "pair-ballot": {
+            "name": "Le sondage devient un débat",
+            "note": "412 messages. Trop bien l'emporte."
+        },
+        "pair-exchange": {
+            "name": "Échange de bannières en rond",
+            "note": "La tienne est revenue après 40 sites."
+        },
+        "pair-rainbow": {
+            "name": "Paillettes sur les claviers du collège",
+            "note": "La dame de ménage a posé une question."
+        },
+        "pair-indexed": {
+            "name": "Les mots-clés passent à la une",
+            "note": "Quinze lignes blanches en première page."
+        },
+        "pair-relay": {
+            "name": "Le câble parle au satellite",
+            "note": "Surtout du requin."
+        },
+        "pair-return": {
+            "name": "Un Internet pour 1900",
+            "note": "Livré par la poste, à cheval."
+        },
+        "yes": {
+            "name": "Oui à tout",
+            "note": "Tu as cliqué sur « Oui » sans lire."
+        },
+        "newsletter": {
+            "name": "Lettre d'offres des partenaires",
+            "note": "Il y a 214 partenaires."
+        },
+        "always": {
+            "name": "Toujours oui à tout",
+            "note": "« Se souvenir de mon choix »."
+        },
+        "casino": {
+            "name": "Barre d'outils Mégasourire",
+            "note": "Elle ajoute des émoticônes. Et des fenêtres."
+        }
+    },
+    "skill": {
+        "template": {
+            "name": "Modèle de page",
+            "note": "Chaque nouveau site commence avec 10 étoiles et 5 livres d'or."
+        },
+        "unlimited": {
+            "name": "Forfait illimité",
+            "note": "Page fermée, elle garde la moitié de ses visites au lieu d'un quart."
+        },
+        "maintenance": {
+            "name": "PC bien entretenu",
+            "note": "Démarrage, défragmentation et courrier aident deux fois plus longtemps."
+        },
+        "loophole": {
+            "name": "Client privilégié",
+            "note": "Un tiers d'attente en moins entre deux publicités."
+        },
+        "broadband": {
+            "name": "ADSL 8 mégas",
+            "note": "Page fermée, elle garde toutes ses visites."
+        },
+        "css": {
+            "name": "Feuilles de style",
+            "note": "+25 % de visites."
+        },
+        "opensource": {
+            "name": "Logiciels libres",
+            "note": "Les améliorations coûtent un tiers de moins."
+        },
+        "patience": {
+            "name": "Lire les conditions générales",
+            "note": "Ce que déclenchent les publicités dure moitié plus longtemps."
+        },
+        "community": {
+            "name": "Communauté",
+            "note": "+50 % de visites."
+        },
+        "hosting": {
+            "name": "Hébergé chez un ami",
+            "note": "Les ajouts coûtent 10 % de moins."
+        },
+        "guru": {
+            "name": "Gourou du Web",
+            "note": "Deux fois plus de visites."
+        },
+        "legend": {
+            "name": "Légende de 2005",
+            "note": "Deux fois plus de visites, encore."
+        }
+    },
+    "boost": {
+        "start": {
+            "name": "PC tout juste démarré",
+            "how": "Redémarrer Windows : +50 % pendant {{minutes}} min."
+        },
+        "defrag": {
+            "name": "Disque défragmenté",
+            "how": "Aller au bout d'une défragmentation : +30 % pendant {{minutes}} min."
+        },
+        "mail": {
+            "name": "Courrier envoyé",
+            "how": "Envoyer un message avec Outlook Express : +20 % pendant {{minutes}} min."
+        },
+        "tasks": {
+            "name": "Multitâche",
+            "how": "+2 % par fenêtre ouverte, jusqu'à 25."
+        },
+        "music": {
+            "name": "En musique",
+            "how": "+10 % tant que le Lecteur Windows Media joue."
+        },
+        "saver": {
+            "name": "Écran de veille",
+            "how": "+25 % pendant qu'il tourne."
+        },
+        "home": {
+            "name": "Page de démarrage",
+            "how": "+10 % quand Internet Explorer s'ouvre sur votre page."
+        }
+    },
+    "season": {
+        "christmas": "Noël",
+        "newyear": "Nouvel An",
+        "valentine": "Saint-Valentin",
+        "april": "Poisson d'avril",
+        "music": "Fête de la musique",
+        "halloween": "Halloween",
+        "y2k": "An 2000"
+    },
+    "news": {
+        "tip": "Astuce publiée : {{title}}. +{{visits}} visites.",
+        "tips": "{{count}} astuces publiées. +{{visits}} visites.",
+        "trophy": "Trophée : {{name}}",
+        "trophies": "{{count}} trophées de plus.",
+        "away_one": "Pendant votre absence : +1 visite.",
+        "away_other": "Pendant votre absence : +{{visits}} visites.",
+        "visits": "+{{visits}} visites.",
+        "rush": "Page à la une : visites × {{factor}} pendant {{seconds}} s.",
+        "clicks": "Canard attrapé : clics × {{factor}} pendant {{seconds}} s.",
+        "buzz": "Tout le monde parle de « {{add}} » : × {{factor}} pendant {{seconds}} s.",
+        "slow": "Une barre d'outils s'est installée : visites ÷ 2 pendant {{seconds}} s.",
+        "seen": "Fausse alerte repérée. +{{visits}} visites.",
+        "link": "{{friend}} arrive. +{{visits}} visites.",
+        "cheat": "Le compteur a changé tout seul cette nuit."
+    },
+    "running": {
+        "rush": "À la une × {{factor}}",
+        "clicks": "Canard : clics × {{factor}}",
+        "buzz": "{{add}} × {{factor}}",
+        "slow": "Barre d'outils ÷ 2"
+    },
+    "popup": {
+        "million": {
+            "title": "FÉLICITATIONS !!!",
+            "head": "VOUS ÊTES LE\n1 000 000e VISITEUR",
+            "text": "Ceci n'est pas une blague.",
+            "button": "RETIRER MES VISITES"
+        },
+        "frontpage": {
+            "title": "Toile 2000 vous écrit",
+            "head": "Votre page passe à la une !",
+            "text": "Entre l'horoscope et la météo, pendant une bonne minute.",
+            "button": "D'accord"
+        },
+        "buzz": {
+            "title": "ALERTE FORUM",
+            "head": "On ne parle que de vous",
+            "text": "87 personnes sont en train d'écrire. Aucune n'a lu le sujet.",
+            "button": "VOIR ÇA",
+            "guest": "invité 4 812"
+        },
+        "duck": {
+            "title": "Concours",
+            "head": "ATTRAPEZ LE CANARD",
+            "text": "et cliquez 77 fois plus fort !",
+            "button": "Canard"
+        },
+        "chain": {
+            "title": "Ne fermez pas cette fenêtre",
+            "head": "FERMEZ-MOI",
+            "text": "Vous gagnez {{visits}} visites. Fermez vite, il y en a peut-être une autre derrière.",
+            "button": "Fermer"
+        },
+        "storm": {
+            "title": "OFFRE !",
+            "head": "VITE",
+            "button": "OUI",
+            "offer": {
+                "1": "Une cartouche d'encre parfum fraise",
+                "2": "40 trombones presque neufs",
+                "3": "Un poney, à venir chercher",
+                "4": "Votre nom sur un grain de riz",
+                "5": "Cassettes de relaxation pour chat",
+                "6": "Un diplôme de skate",
+                "7": "Le bruit du frigo en sonnerie",
+                "8": "3 kg de disquettes",
+                "9": "Un tapis de souris en moquette",
+                "10": "Curseur en forme de saucisse",
+                "11": "Voyance par fax",
+                "12": "Un modem pour votre grille-pain",
+                "13": "Colle à clavier, lot de 6",
+                "14": "Un logiciel pour retrouver ce logiciel",
+                "15": "Un hamster de rechange pour le serveur",
+                "16": "1 000 heures sur CD-ROM, périmées"
+            }
+        },
+        "alert": {
+            "title": "Alerte du système",
+            "head": "Votre ordinateur diffuse une adresse IP.",
+            "text": "N'importe quel ordinateur du monde peut voir le vôtre, et sa neige. Cliquez sur OK pour installer la protection gratuite.",
+            "button": "OK",
+            "cross": "Fermer"
+        }
+    },
+    "spyBar": {
+        "name": "Canard Rapide",
+        "search": "Chercher avec le canard",
+        "go": "Coin",
+        "smileys": "1 000 smileys",
+        "weather": "Météo de la mare",
+        "remove": "Désinstaller",
+        "ask": "Désinstaller la barre Canard Rapide ? Elle venait de prendre ses marques."
+    },
+    "trophy": {
+        "visits": {
+            "0": "Dont 9, c'est moi",
+            "1": "Toute la famille",
+            "2": "Toute la cantine",
+            "3": "Devant Kévin",
+            "4": "Le CDI est complet",
+            "5": "Le bus aussi",
+            "6": "La millionième, c'était Mamie",
+            "7": "Plus que la télé",
+            "8": "Tout Internet est passé",
+            "9": "Toute la Terre, bébés compris",
+            "10": "Les robots aussi",
+            "11": "Les fourmis s'abonnent",
+            "12": "Un visiteur par grain de sable",
+            "13": "Un visiteur par grain de poussière du ventilateur",
+            "14": "Un visiteur par étoile",
+            "15": "Un visiteur par goutte d'eau",
+            "16": "Toutes les bactéries de la Terre",
+            "17": "Le compteur touche les bords",
+            "18": "Il faudrait un écran plus large",
+            "19": "Un visiteur par atome"
+        },
+        "rate": {
+            "0": "Un visiteur par seconde",
+            "1": "Le modem chauffe",
+            "2": "Ta sœur ne peut plus téléphoner",
+            "3": "Toile 2000 demande si tout va bien",
+            "4": "Le fournisseur d'accès déménage",
+            "5": "La lumière baisse quand tu cliques",
+            "6": "Les marées suivent le compteur",
+            "7": "La Lune t'a mis dans ses favoris",
+            "8": "Le Soleil rame",
+            "9": "La lumière fait la queue",
+            "10": "Univers introuvable"
+        },
+        "hand": {
+            "0": "L'index",
+            "1": "La touche F5 brille",
+            "2": "La touche F5 est partie",
+            "3": "Le clavier aussi",
+            "4": "Le bureau penche",
+            "5": "Kiné le mardi"
+        },
+        "clicks": {
+            "0": "Je regarde si ça a bougé",
+            "1": "Et maintenant ?",
+            "2": "C'était pour la science",
+            "3": "Il est tard"
+        },
+        "tips": {
+            "0": "Lu dans Astuces XP",
+            "1": "Le cousin qui s'y connaît",
+            "2": "On t'appelle le dimanche",
+            "3": "Tu répares le PC des autres",
+            "4": "Julien te demande conseil",
+            "5": "Ce PC n'a plus de secret"
+        },
+        "popups": {
+            "0": "Rien gagné",
+            "1": "Toujours rien gagné",
+            "2": "Le coup du cadeau",
+            "3": "Soixante-dix-sept cadeaux",
+            "4": "La pub connaît ton prénom"
+        },
+        "fooled": {
+            "0": "OK",
+            "1": "OK, OK, OK"
+        },
+        "rebuilds": {
+            "0": "Refait en Flash",
+            "1": "Refait, encore",
+            "2": "C'est un métier",
+            "3": "Cette fois, c'est la bonne"
+        },
+        "collection": {
+            "0": "{{add}} : une collection",
+            "1": "{{add}} : une passion",
+            "2": "{{add}} : un problème",
+            "3": "{{add}} : un métier"
+        },
+        "title": "Le baptême",
+        "vote": "Citoyen",
+        "keywords": "Blanc sur blanc",
+        "shark": "Pas touche au câble",
+        "mirror": "La page dans la page",
+        "music": "Monte le son",
+        "random": "Perdu dans le cercle",
+        "link": "Viens voir ma page",
+        "homepage": "Chez moi, c'est chez toi",
+        "cheat": "Le Bloc-notes a tous les droits",
+        "late": "Tu as cours demain",
+        "season-christmas": "Le Père Noël en GIF",
+        "season-newyear": "Bonne année, bonne page",
+        "season-valentine": "Page en rose",
+        "season-april": "Un poisson dans le curseur",
+        "season-music": "La fanfare",
+        "season-halloween": "Citrouille sur fond transparent",
+        "season-y2k": "Bienvenue en 19100"
+    },
+    "goal": {
+        "visits": "{{number}} visites en tout",
+        "rate_one": "Une visite par seconde",
+        "rate_other": "{{number}} visites par seconde",
+        "hand": "{{number}} visites faites à la main",
+        "clicks": "{{number}} clics sur Actualiser",
+        "tips_one": "Une astuce essayée",
+        "tips_other": "{{number}} astuces essayées",
+        "popups_one": "Une publicité cliquée",
+        "popups_other": "{{number}} publicités cliquées",
+        "fooled_one": "Croire à une fausse alerte",
+        "fooled_other": "Croire à {{number}} fausses alertes",
+        "rebuilds_one": "Refaire le site une fois",
+        "rebuilds_other": "Refaire le site {{number}} fois",
+        "collection": "{{number}} exemplaires"
+    },
+    "page": {
+        "welcome": "Bienvenue.",
+        "nothing": "Il n'y a rien pour l'instant.",
+        "first": "Vous êtes le premier visiteur. C'est vous qui avez fait la page.",
+        "tips": "Mes astuces",
+        "noTips": "Bientôt, ici, tout ce que j'ai essayé sur mon PC.",
+        "new": "NEW",
+        "guestbook": "Livre d'or",
+        "music": "Musique",
+        "play": "Lire",
+        "stop": "Arrêter",
+        "musicNote": "(mettez le son)",
+        "poll": "Sondage",
+        "question": "Cette page est :",
+        "good": "trop bien",
+        "great": "trop trop bien",
+        "voted": "Merci d'avoir voté {{answer}}.",
+        "forum": "Mon forum",
+        "ranking": "Classement Toile 2000",
+        "ring": "Le Cercle des Skateurs",
+        "previous": "<< préc.",
+        "random": "au hasard",
+        "following": "suiv. >>",
+        "construction": "PAGE EN CONSTRUCTION",
+        "constructionNote": "Fin des travaux : bientôt",
+        "lab": "En direct de la salle info",
+        "frontpage": "SITE DU JOUR",
+        "frontpageNote": "élu par Toile 2000",
+        "garage": "Serveur du garage",
+        "garageState": "{{temperature}} °C. Linge : {{state}}.",
+        "wet": "humide",
+        "dry": "sec",
+        "crisp": "croustillant",
+        "cable": "Le câble en direct",
+        "sharkHit": "Aïe.",
+        "satellite": "Satellite",
+        "y2k": "Nous sommes le {{date}}",
+        "internet2": "Internet n° 2",
+        "internet2Note": "(pas encore plein)",
+        "keywords": "gratin skate mp3 gratuit photos chat drôle recette gratin horoscope sonnerie portable gratin dauphinois windows xp astuces gratuit gratin facile",
+        "skip": "Passer l'intro",
+        "loading": "Chargement...",
+        "enter": "ENTRER",
+        "comments": "{{count}} coms. Lâche ton com.",
+        "about": "À propos de moi",
+        "aboutText": "J'aime mon PC, la neige et les canards.",
+        "beta": "bêta",
+        "tags": "Nuage de mots",
+        "made": "Fait à la main avec le Bloc-notes",
+        "bestViewed": "Optimisé pour Internet Explorer 6 en 800 × 600",
+        "visitor_one": "Vous êtes le {{rank}}^e^ visiteur. L'autre aussi, c'était vous.",
+        "visitor_other": "Vous êtes le {{rank}}^e^ visiteur. Les {{others}} autres aussi, c'était vous.",
+        "visitors": "Vous êtes le {{rank}}^e^ visiteur.",
+        "crowd": "Vous êtes {{rank}} à être passés. Surtout vous.",
+        "nextPiece": "Morceau suivant",
+        "moderators": "Modérateurs : {{names}}.",
+        "shark": "Requin",
+        "applet": "L'heure en Java",
+        "menu": "Menu",
+        "press": "On parle de ma page",
+        "sitemap": "Plan du site : accueil (vous y êtes)",
+        "tipsLink": "Lu dans Astuces XP",
+        "sourceNote": "Fait à la main avec le Bloc-notes.\nLe compteur lit son nombre dans {{path}}.\nNe pas y toucher. Surtout toi, Kévin.",
+        "says": "{{who}} :"
+    },
+    "rival": {
+        "julien": "Julien",
+        "sophie": "Sophie",
+        "kevin": "Kévin",
+        "bidouille": "Bidouille PC",
+        "try": "Essayez-Moi",
+        "toile": "Toile 2000",
+        "minitel": "Le Minitel",
+        "television": "La télévision",
+        "internet": "Le reste d'Internet",
+        "ants": "Les fourmis",
+        "sand": "Les grains de sable",
+        "stars": "Les étoiles",
+        "drops": "Les gouttes d'eau",
+        "bacteria": "Les bactéries",
+        "atoms": "Les atomes"
+    },
+    "banner": {
+        "toile": {
+            "top": "Toile 2000",
+            "bottom": "1er au classement"
+        },
+        "kevin": {
+            "top": "KÉVIN",
+            "bottom": "sa page perso"
+        },
+        "bidouille": {
+            "top": "Bidouille",
+            "bottom": "le forum"
+        },
+        "notepad": {
+            "top": "Bloc-notes",
+            "bottom": "fait à la main"
+        },
+        "size": {
+            "top": "800 × 600",
+            "bottom": "sinon rien"
+        },
+        "tips": {
+            "top": "Astuces XP",
+            "bottom": "lu et essayé"
+        },
+        "try": {
+            "top": "Essayez-Moi",
+            "bottom": "client fidèle"
+        },
+        "drivers": {
+            "top": "Pilotes.pc",
+            "bottom": "à jour depuis 2003"
+        },
+        "styles": {
+            "top": "Habillage XP",
+            "bottom": "mon PC est vert"
+        },
+        "duck": {
+            "top": "Free Duck",
+            "bottom": "libérez le canard"
+        }
+    },
+    "topic": {
+        "0": "Règles du forum (lues par 0 personne)",
+        "1": "Présentez-vous : 1 message, 0 réponse",
+        "2": "[résolu] comment on ferme le forum",
+        "3": "Qui a voté trop bien ? (page 41)",
+        "4": "La neige traverse mon écran, normal ?",
+        "5": "xX_DarkLuc_Xx est banni jusqu'à mardi",
+        "6": "xX_DarkLuc_Xx est revenu, on est lundi",
+        "7": "Sujet verrouillé : la recette du gratin"
+    },
+    "ticker": {
+        "tips_one": "{{count}} ASTUCE ESSAYÉE EN VRAI SUR MON PC",
+        "tips_other": "{{count}} ASTUCES ESSAYÉES EN VRAI SUR MON PC",
+        "best": "SITE OPTIMISÉ POUR INTERNET EXPLORER 6",
+        "sound": "METTEZ LE SON",
+        "star": "NOUVEAU : UNE ÉTOILE DE PLUS",
+        "guestbook": "LE LIVRE D'OR EST OUVERT, MÊME LA NUIT",
+        "construction": "LES TRAVAUX AVANCENT, ON VOIT LE PANNEAU",
+        "snow": "MÉTÉO : NEIGE SUR TOUTE LA PAGE",
+        "poll": "100 % DES VISITEURS ONT VU LE SONDAGE",
+        "ring": "LE CERCLE DES SKATEURS RECRUTE, SKATE NON OBLIGATOIRE",
+        "keywords": "NON, IL N'Y A PAS DE RECETTE DE GRATIN",
+        "lab": "LE COLLÈGE A CHANGÉ LE MOT DE PASSE. PEINE PERDUE",
+        "garage": "LE CONGÉLATEUR DU GARAGE DÉGÈLE. QUI VEUT DES PETITS POIS ?",
+        "cable": "LE REQUIN VA BIEN. IL A PRIS GOÛT AU CÂBLE",
+        "satellite": "LEVEZ LA TÊTE CE SOIR ET FAITES COUCOU",
+        "y2k": "D'APRÈS LE SERVEUR, NOUS SOMMES EN 19100",
+        "internet2": "LE DEUXIÈME INTERNET EST OUVERT. AMENEZ VOS CHAISES",
+        "sister": "COUPURE CE SOIR : MA SŒUR TÉLÉPHONE",
+        "kevin": "ALLEZ VOIR LA PAGE DE KÉVIN, IL EST TRISTE",
+        "josette": "MAMIE JOSETTE EST LA 1 000 000e VISITEUSE",
+        "christmas": "JOYEUX NOËL À TOUS MES VISITEURS",
+        "newyear": "BONNE ANNÉE. MÊME LE COMPTEUR A FÊTÉ ÇA",
+        "valentine": "CETTE PAGE T'AIME. TOI, OUI, TOI",
+        "april": "CE SITE FERME DEMAIN. NON",
+        "music": "FÊTE DE LA MUSIQUE : TOUTES LES ENCEINTES DEHORS",
+        "halloween": "ATTENTION, UNE CHAUVE-SOURIS DANS LE MENU"
+    },
+    "guest": {
+        "kevin1": {
+            "who": "Kévin",
+            "text": "prems !!!"
+        },
+        "kevin2": {
+            "who": "Kévin",
+            "text": "sympa ton site mé le mien é mieu lol"
+        },
+        "josette1": {
+            "who": "Mamie",
+            "text": "JE SUIS BIEN SUR LE SITE DE {{user}} ? ICI MAMIE"
+        },
+        "sophie1": {
+            "who": "Sophie",
+            "text": "coucouuu trop bien ta page :)"
+        },
+        "julien1": {
+            "who": "Julien",
+            "text": "Une balise <center> n'est pas fermée."
+        },
+        "star": {
+            "who": "Mamie",
+            "text": "LES ETOILES ME DONNENT LE TOURNIS MAIS C EST JOLI"
+        },
+        "stars": {
+            "who": "xX_DarkLuc_Xx",
+            "text": "trop d'étoiles, on voit plus la nuit"
+        },
+        "construction": {
+            "who": "Papa",
+            "text": "C'est pour quand, la fin des travaux ?"
+        },
+        "midi": {
+            "who": "Mamie",
+            "text": "JE N ENTENDS PLUS LA TELE AVEC TA MUSIQUE. BISOUS"
+        },
+        "midis": {
+            "who": "Sophie",
+            "text": "mon père a cru que c'était le téléphone"
+        },
+        "snow": {
+            "who": "Julien",
+            "text": "Contenu correct. Trop de neige."
+        },
+        "snows": {
+            "who": "Mamie",
+            "text": "J AI MIS UN PULL POUR REGARDER TA PAGE"
+        },
+        "glitter": {
+            "who": "Sophie",
+            "text": "les paillettes !!!! g besoin du code stp"
+        },
+        "poll": {
+            "who": "Kévin",
+            "text": "g voté 14 fois"
+        },
+        "banners": {
+            "who": "root66",
+            "text": "88 pixels sur 31. Enfin quelqu'un de sérieux."
+        },
+        "ring": {
+            "who": "xX_DarkLuc_Xx",
+            "text": "je cherchais un skate et je suis tombé ici trois fois"
+        },
+        "keywords": {
+            "who": "visiteur",
+            "text": "Bonjour, je cherchais une recette de gratin."
+        },
+        "keywordss": {
+            "who": "visiteur",
+            "text": "Toujours pas de gratin."
+        },
+        "forum": {
+            "who": "root66",
+            "text": "Livre d'or déplacé dans « Divers »."
+        },
+        "lab": {
+            "who": "Prof de techno",
+            "text": "Qui a changé la page d'accueil des 14 postes ?"
+        },
+        "labs": {
+            "who": "Prof de techno",
+            "text": "16/20. La neige ralentit la salle."
+        },
+        "frontpage": {
+            "who": "Mamie",
+            "text": "J AI ACHETE LE JOURNAL MAIS TU N ES PAS DEDANS"
+        },
+        "garage": {
+            "who": "Papa",
+            "text": "Qui a débranché le congélateur ?"
+        },
+        "garages": {
+            "who": "Papa",
+            "text": "La facture d'électricité est arrivée. On en parle ce soir."
+        },
+        "cable": {
+            "who": "Un pêcheur",
+            "text": "J'ai remonté votre câble dans mon filet. Je le remets à l'eau."
+        },
+        "satellite": {
+            "who": "Mamie",
+            "text": "J AI FAIT COUCOU AU SATELLITE TU M AS VUE"
+        },
+        "y2k": {
+            "who": "Eugène, 1900",
+            "text": "Quel est ce lieu ? Où attache-t-on son cheval ?"
+        },
+        "internet2": {
+            "who": "{{user}} (de l'autre Internet)",
+            "text": "Ici aussi, le premier visiteur c'était toi."
+        },
+        "popup": {
+            "who": "Kévin",
+            "text": "1 000 000e visiteur !!! g cliké j'attend mon cadeau"
+        },
+        "fooled": {
+            "who": "Julien",
+            "text": "Tu as cliqué sur OK. Je le vois d'ici."
+        },
+        "kevinPassed": {
+            "who": "Kévin",
+            "text": "4 144 visites chez moi. toi c que des robots"
+        },
+        "million": {
+            "who": "Mamie",
+            "text": "J AI GAGNE QUELQUE CHOSE ??? CA CLIGNOTE"
+        },
+        "rebuilt": {
+            "who": "Kévin",
+            "text": "t'as tout effacé ??? respect"
+        },
+        "flash": {
+            "who": "Mamie",
+            "text": "OU EST PASSEE LA PAGE JE NE VOIS QU UN CARRE GRIS"
+        },
+        "cheat": {
+            "who": "Kévin",
+            "text": "ton compteur a bougé tout seul cette nuit. g tout vu"
+        },
+        "christmas": {
+            "who": "Mamie",
+            "text": "JOYEUX NOEL MON GRAND LE CHEQUE EST DANS LA CARTE"
+        }
+    }
+}

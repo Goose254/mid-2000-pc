@@ -3,6 +3,7 @@ import { create } from 'zustand';
 import { serviceState } from '@/common/stores/servicesStore';
 import { createSettingsStore } from '@/common/stores/settingsStore';
 import { UserAccount, useUsersStore } from '@/common/stores/usersStore';
+import { tried } from '@/common/tips/triedStore';
 import { EVENT_KINDS, nextRunOf, Trigger } from './schedule';
 
 export interface TaskOptions {
@@ -74,6 +75,7 @@ export const removeTask = (id: string): void => useTasksStore.getState().change(
 export const addTask = (task: Omit<ScheduledTask, 'id' | 'lastRun' | 'lastResult' | 'failure'>): ScheduledTask => {
   const added: ScheduledTask = { ...task, id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`, lastRun: null, lastResult: null, failure: null };
   useTasksStore.getState().change({ tasks: [...tasks().filter(({ name }) => !isSameName(name, task.name)), added] });
+  tried('tache-planifiee');
   return added;
 };
 

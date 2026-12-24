@@ -4,6 +4,7 @@ import { isArchive, isDriveRoot } from '@/apps/Explorer/model';
 import { FolderShare, FsError, getBaseName, useFsStore } from '@/common/fs';
 import { fsErrorMessage } from '@/common/fs/operations';
 import { useSecurityStore } from '@/common/stores/securityStore';
+import { tried } from '@/common/tips/triedStore';
 
 export interface SharingDraft extends FolderShare {
   isShared: boolean;
@@ -27,6 +28,7 @@ export const applySharing = (path: string, { isShared, name, isWritable }: Shari
   if (isShared && (label === '' || /[\\/:*?"<>|+[\];=,]/.test(label))) return i18n.t('Explorer:sharing.badName');
   try {
     useFsStore.getState().setShare(path, isShared ? { name: label, isWritable } : null);
+    if (isShared) tried('partager-un-dossier');
   } catch (error) {
     if (error instanceof FsError && error.code === 'EEXIST') return i18n.t('Explorer:sharing.usedName');
     return fsErrorMessage(error);

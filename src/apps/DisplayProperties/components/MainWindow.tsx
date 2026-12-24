@@ -24,7 +24,9 @@ import {
   WallpaperPosition,
   withScheme,
 } from '@/common/stores/displayStore';
+import { useInstalledProgramsStore } from '@/common/stores/installedProgramsStore';
 import { useSystemStore } from '@/common/stores/systemStore';
+import { tried } from '@/common/tips/triedStore';
 import { InstalledStyle, listStyles, styleAt, styleToOpen } from '@/common/visualStyles/visualStyles';
 import { imageSource, isTile, WALLPAPERS } from '@/common/wallpapers';
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
@@ -35,7 +37,7 @@ import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { ColorButton } from '@/components/organisms/ColorDialog/ColorButton';
 import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
 import { SheetWindow } from '@/components/organisms/PropertySheet/SheetWindow';
-import { SCREENSAVERS } from '@/components/templates/Screensaver/savers';
+import { availableSavers } from '@/components/templates/Screensaver/savers';
 import { ScreensaverCanvas } from '@/components/templates/Screensaver/ScreensaverCanvas';
 import EnergyImage from '@/assets/pictures/energy.png';
 import NoWallpaperIcon from '@/assets/icons/wallpaper-none.png';
@@ -54,6 +56,13 @@ const POSITIONS: WallpaperPosition[] = ['center', 'tile', 'stretch'];
 /** Ce qu'un thème retient de l'affichage. */
 const THEME_KEYS = ['wallpaper', 'position', 'color', 'scheme', 'styleFile'] as const;
 const LUNA = 'luna';
+
+/** Styles qui sont une astuce à eux seuls : Royale vient d'un site, les Inspirat ne sont pas signés. */
+const noteStyle = (scheme: ColorScheme): void => {
+  if (scheme.startsWith('inspirat')) tried('style-non-signe');
+  if (scheme === 'royale') tried('style-royale');
+  if (scheme === 'silver' || scheme === 'zune' || scheme === 'royale') tried('theme-argent-zune');
+};
 
 const withStyle = (settings: DisplaySettings, found: InstalledStyle | null): DisplaySettings => ({
   ...settings,
@@ -79,6 +88,7 @@ export const DisplayMainWindow = ({ windowId, args }: SingleWindowProps<DisplayL
   const [dialog, setDialog] = useState<
     'saveTheme' | 'browse' | 'customize' | 'marquee' | 'noOptions' | 'effects' | 'advanced' | 'monitor' | null
   >(null);
+  const savers = availableSavers(useInstalledProgramsStore((state) => state.settings.programs));
   const storedScreen = useScreenStore((state) => state.settings);
   const [screenDraft, setScreenDraft] = useState<Partial<ScreenSettings>>({});
   const screen = { ...storedScreen, ...screenDraft };
@@ -205,11 +215,11 @@ export const DisplayMainWindow = ({ windowId, args }: SingleWindowProps<DisplayL
           <div className={styles.saverRow}>
             <Select
               aria-label={t('screensaver.title')}
-              value={draft.screensaver ?? ''}
+              value={draft.screensaver && savers.includes(draft.screensaver) ? draft.screensaver : ''}
               onChange={(event) => edit({ screensaver: (event.target.value || null) as ScreensaverId | null })}
             >
               <option value="">{t('none')}</option>
-              {SCREENSAVERS.map((id) => (
+              {savers.map((id) => (
                 <option key={id} value={id}>
                   {t(`screensaver.${id}`)}
                 </option>
@@ -323,6 +333,7 @@ export const DisplayMainWindow = ({ windowId, args }: SingleWindowProps<DisplayL
         initialTab={TABS.indexOf(args?.tab ?? (/\.msstyles$/i.test(args?.path ?? '') ? 'appearance' : 'themes'))}
         hasChanges={hasChanges || hasScreenChanges}
         onApply={() => {
+          if (draft.scheme !== settings.scheme) noteStyle(draft.scheme);
           change(draft);
           if (hasScreenChanges) changeScreen(screenDraft);
           setScreenDraft({});

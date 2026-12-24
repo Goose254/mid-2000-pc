@@ -1,5 +1,6 @@
 /** Programmes à télécharger sur le Web de la simulation. */
 import type { DownloadFile } from '@/apps/InternetExplorer/sites';
+import { SHAREWARE } from '@/apps/Shareware/catalog';
 import { programContent } from './exe/binary';
 import { loadProgramData, programData } from './exe/data';
 import catalog from './wasm/catalog.json';
@@ -21,14 +22,17 @@ const load = async ({ id, size, data = [] }: Program): Promise<{ content: string
 
 /** Fichier que propose cette adresse, si c'est un programme. */
 export const programDownload = (host: string, pathname: string): DownloadFile | undefined => {
-  const program = host === HOST && catalog.programs.find(({ file }) => pathname === FOLDER + file);
-  return program ? { name: program.file, content: '', size: program.size, host, load: () => load(program) } : undefined;
+  if (host !== HOST) return undefined;
+  const program = catalog.programs.find(({ file }) => pathname === FOLDER + file);
+  if (program) return { name: program.file, content: '', size: program.size, host, load: () => load(program) };
+  const shareware = SHAREWARE.find(({ file }) => pathname === FOLDER + file);
+  return shareware && { name: shareware.file, content: '', size: shareware.size, host, load: async () => (await import('@/apps/Shareware/packages')).packageOf(shareware.id) };
 };
 
 /** `{{rondepiSize}}` et `{{rondepiShot}}` dans les pages du site. */
 export const programValues = (): Record<string, string> =>
   Object.fromEntries(
-    catalog.programs.flatMap(({ id, size, version }) => [
+    [...catalog.programs, ...SHAREWARE].flatMap(({ id, size, version }) => [
       [`${id}Size`, String(Math.ceil(size / 1024))],
       [`${id}Version`, version],
       [`${id}Shot`, shots[`./shots/${id}.png`] ?? ''],

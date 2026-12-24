@@ -1,3 +1,4 @@
+import { tried } from '@/common/tips/triedStore';
 import { STEP, World, type Ball } from './physics';
 import {
   GUST_WIND, MAX_BONUS_FACTOR, MAX_WIND, RESCUES, newPlayer, nextPlayer, nextRescue, rescuedCount, windFactor, type Player, type RescueGoal,
@@ -103,6 +104,7 @@ export class Game {
 
   start(playerCount: number): void {
     this.players = Array.from({ length: playerCount }, newPlayer);
+    if (playerCount > 1) tried('flipper-a-plusieurs');
     this.current = 0;
     this.lastRescue = -1;
     this.beginBall();
@@ -165,6 +167,7 @@ export class Game {
       return;
     }
     this.isTilted = true;
+    tried('flipper-tilt');
     this.rescue = -1;
     this.pendingServes = 0;
     this.releaseControls();
@@ -419,6 +422,7 @@ export class Game {
     const { player } = this;
     const points = POINTS.rescue + 10_000 * rescuedCount(player) + 500 * Math.ceil(this.rescueLeft);
     player.rescued |= 1 << this.rescue;
+    tried('flipper-sauver-navire');
     this.say('rescueDone', { ship: RESCUES[this.rescue].id, points });
     this.rescue = -1;
     this.bonusUnits += 10;

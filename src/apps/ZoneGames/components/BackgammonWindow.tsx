@@ -19,6 +19,7 @@ import StatusArt from '@/assets/zone/backgammon-status.png';
 import TurnArt from '@/assets/zone/backgammon-turn.png';
 import White from '@/assets/zone/backgammon-white.png';
 import WhiteEdge from '@/assets/zone/backgammon-white-edge.png';
+import { tried } from '@/common/tips/triedStore';
 import { useWindowKeys } from '@/common/utils/useWindowKeys';
 import { BAR, OFF, other, pipCount, Player, reachable, Step } from '../backgammon';
 import * as layout from '../backgammonLayout';
@@ -201,6 +202,7 @@ const BackgammonTable: React.FC<{ zone: Zone }> = ({ zone }) => {
   const double = () => {
     zone.play('double');
     update(offerDouble(match));
+    tried('backgammon-doubler');
   };
   const canOffer = !isPaused && canDouble(match, 0);
   const canGiveUp = !isPaused && canResign(match, 0);

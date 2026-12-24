@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { onSessionReset } from '../session';
+import { tried } from '../tips/triedStore';
 
 /** Opération de fichiers que « Annuler » sait défaire. */
 export type UndoKind = 'copy' | 'move' | 'rename' | 'delete' | 'create';
@@ -28,6 +29,7 @@ export const useUndoStore = create<UndoState>((set, get) => ({
     // Retirée d'abord : une opération impossible à défaire ne bloque pas les autres.
     set((state) => ({ entries: state.entries.slice(0, -1) }));
     last.undo();
+    tried('annuler-operation');
   },
 }));
 

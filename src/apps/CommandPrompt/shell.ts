@@ -13,6 +13,7 @@ import { useAppsStore } from '@/common/stores/appsStore';
 import { useComputerStore } from '@/common/stores/computerStore';
 import { isOnline } from '@/common/stores/networkStore';
 import { useUsersStore } from '@/common/stores/usersStore';
+import { tried } from '@/common/tips/triedStore';
 import { systemDate } from '@/common/utils/systemClock';
 import { mode } from './modeCommand';
 import { net, shutdown } from './networkTools';
@@ -209,6 +210,7 @@ export class Shell {
 
   private runBatch(path: string, args: string[]): CommandResult {
     const echoes = this.echoes;
+    tried('cmd-fichier-bat');
     const lines = useFsStore.getState().readFile(path).split(/\r?\n/);
     return this.runLines(lines, path, args, () => (this.echoes = echoes));
   }
@@ -268,6 +270,7 @@ export class Shell {
       if (!/^[0-9a-f]{2}$/i.test(colors) || colors[0].toLowerCase() === colors[1].toLowerCase()) return error('color');
       this.background = COLORS[parseInt(colors[0], 16)];
       this.foreground = COLORS[parseInt(colors[1], 16)];
+      tried('cmd-couleurs');
       return {};
     },
     copy: (args) => this.copy(args),
@@ -352,6 +355,7 @@ export class Shell {
       const killed = instances.filter(({ appId }) => appId.toLowerCase() === name.toLowerCase());
       if (killed.length === 0) return error('process', { name });
       killed.forEach(({ pid }) => killInstance(pid));
+      tried('cmd-taskkill');
       return { text: killed.map(({ pid }) => t('killed', { name, pid: numericPid(pid) })).join('\n') };
     },
     tasklist: () => {
@@ -679,6 +683,7 @@ export class Shell {
       ];
     };
     const lines = draw(path, '');
+    tried('cmd-arborescence');
     return { text: [t('treeTitle'), isRoot(path) ? `${path.slice(0, 2)}.` : path, ...(lines.length > 0 ? lines : [t('noFolders')])].join('\n') };
   }
 

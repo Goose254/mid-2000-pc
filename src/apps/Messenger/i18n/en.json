@@ -79,7 +79,10 @@
             "chat1": "yeah totally",
             "chat2": "btw did you sign my guestbook? http://membres.toile2000.pc/kevin/",
             "chat3": "wait im burning a cd, i must not touch the mouse",
-            "chat4": "awesome (Y)"
+            "chat4": "awesome (Y)",
+            "page": "thats ur site??? going there now. if theres a counter ill click twice (H)",
+            "overtaken": "wait u got more visits than me??? i have 4,144 and half of them are me :(",
+            "pixel": "hey is Pixel at your place again ??? she wont come home :("
         },
         "sophie": {
             "first": "heyyy {{user}}! you there? :)",
@@ -93,7 +96,9 @@
             "chat1": "oh reallyyy?",
             "chat2": "listening to a great cd, ill burn it for you",
             "chat3": "lol youre silly :p",
-            "chat4": "wait im changing my nickname"
+            "chat4": "wait im changing my nickname",
+            "page": "im theeere :D did you do all this yourself???",
+            "rebuilt": "you redid your siiite :o i was just about to say dont change anything"
         },
         "julien": {
             "greeting": "Hello. I am busy, but go ahead.",
@@ -106,7 +111,9 @@
             "chat1": "I see.",
             "chat2": "How much RAM do you have?",
             "chat3": "Interesting. Open a topic on the forum.",
-            "chat4": "Back in a minute, a member wrote in red."
+            "chat4": "Back in a minute, a member wrote in red.",
+            "page": "I looked at the source code. We will talk about it. I put the link on the forum anyway.",
+            "everyone": "Your counter is above the number of people on Earth. Check your logs. Really."
         },
         "josette": {
             "greeting": "HELLO DEAR IT IS GRANDMA",
@@ -119,7 +126,9 @@
             "chat1": "THAT IS NICE",
             "chat2": "ARE YOU WEARING A SWEATER",
             "chat3": "WAIT THE CAT IS ON THE KEYBOARDdddddddd",
-            "chat4": ":) I FOUND THE LITTLE MAN"
+            "chat4": ":) I FOUND THE LITTLE MAN",
+            "page": "I AM ON YOUR SITE HOW DO YOU GET OUT",
+            "million": "I WON DEAR I AM THE MILLIONTH VISITOR IT IS WRITTEN IN BIG WHERE DO I COLLECT THE PRIZE"
         }
     }
 }

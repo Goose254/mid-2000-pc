@@ -1,4 +1,5 @@
 import { createSettingsStore } from './settingsStore';
+import { programOpened } from '../tips/detect';
 import { systemNow } from '../utils/systemClock';
 
 /** Windows compte les lancements des trente derniers jours. */
@@ -12,6 +13,7 @@ export type Frequency = 'rarely' | 'occasionally' | 'frequently';
 export const useProgramUseStore = createSettingsStore<{ launches: Record<string, number[]> }>('mid-2000-pc-program-use-v1', { launches: {} });
 
 export const recordUse = (appId: string): void => {
+  programOpened(appId);
   const { settings, change } = useProgramUseStore.getState();
   change({ launches: { ...settings.launches, [appId]: [...(settings.launches[appId] ?? []), systemNow()].slice(-MAX_LAUNCHES) } });
 };

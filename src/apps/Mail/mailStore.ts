@@ -1,8 +1,10 @@
 /** Boîte aux lettres d'Outlook Express et le petit monde qui y répond. */
 import i18n from '@/i18n';
+import { homePageUrl, mentionsHomePage } from '@/apps/HomePage/address';
 import { friendOf, FRIENDS, isAddress, useContactsStore } from '@/common/stores/contactsStore';
 import { createSettingsStore } from '@/common/stores/settingsStore';
 import { useUsersStore } from '@/common/stores/usersStore';
+import { noteGuest, noteMoment, tried } from '@/common/tips/triedStore';
 import { systemNow } from '@/common/utils/systemClock';
 
 export const FOLDERS = ['inbox', 'outbox', 'sent', 'deleted', 'drafts'] as const;
@@ -40,9 +42,11 @@ interface MailData {
   /** Réponses en route : elles arrivent au premier « Envoyer/Recevoir » après leur heure. */
   coming: Message[];
   isSeeded: boolean;
+  /** Toile 2000 a annoncé la page perso. */
+  hasPageNews: boolean;
 }
 
-export const useMailStore = createSettingsStore<MailData>('mid-2000-pc-mail-v1', { messages: [], coming: [], isSeeded: false });
+export const useMailStore = createSettingsStore<MailData>('mid-2000-pc-mail-v1', { messages: [], coming: [], isSeeded: false, hasPageNews: false });
 
 const HOUR = 3_600_000;
 /** Un correspondant met de une à trois minutes à répondre. */
@@ -73,11 +77,16 @@ const incoming = (message: Pick<Message, 'fromName' | 'from' | 'subject' | 'body
 
 /** Premier démarrage : la lettre de bienvenue de Microsoft et quelques nouvelles. */
 export const seedMailbox = (): void => {
-  const { settings, change } = useMailStore.getState();
-  if (settings.isSeeded) return;
   const now = systemNow();
   const seed = (key: string, from: string, hours: number, more: Partial<Message> = {}) =>
-    incoming({ fromName: t(`seed.${key}.from`), from, subject: t(`seed.${key}.subject`), body: t(`seed.${key}.body`), time: now - hours * HOUR, ...more });
+    incoming({ fromName: t(`seed.${key}.from`), from, subject: t(`seed.${key}.subject`), body: t(`seed.${key}.body`, { user: ownAccount().name, url: homePageUrl() }), time: now - hours * HOUR, ...more });
+  // Les boîtes d'avant la page perso la reçoivent aussi.
+  if (!useMailStore.getState().settings.hasPageNews) {
+    const { settings, change } = useMailStore.getState();
+    change({ hasPageNews: true, messages: [seed('page', 'lettre@toile2000.pc', 0.2), ...settings.messages] });
+  }
+  const { settings, change } = useMailStore.getState();
+  if (settings.isSeeded) return;
   change({
     isSeeded: true,
     messages: [
@@ -164,8 +173,7 @@ const replyOf = (message: Message, address: string, answered: number): Message |
     });
   }
   const text = `${message.subject} ${message.body.split('\n-----')[0]}`.toLowerCase();
-  const isQuestion = text.includes('?');
-  const variant = isQuestion ? 'question' : ['first', 'second', 'third'][answered % 3];
+  const variant = mentionsHomePage(text) ? 'page' : text.includes('?') ? 'question' : ['first', 'second', 'third'][answered % 3];
   return incoming({
     fromName: i18n.t(`contacts.${friend}`),
     from: address,
@@ -185,14 +193,18 @@ export const sendAndReceive = (): { sent: number; received: number } => {
   let answered = settings.messages.filter(({ folder }) => folder === 'sent').length;
   for (const message of outgoing) {
     for (const { address } of recipientsOf(`${message.to};${message.cc}`)) {
+      const friend = friendOf(address);
+      if (friend && mentionsHomePage(message.body)) noteGuest(friend);
       if (address.toLowerCase() === own) arrivals.push(incoming({ ...message, id: newId(), folder: 'inbox', isRead: false, time: now }));
       else {
         const reply = replyOf(message, address, answered);
         if (reply) arrivals.push(reply);
+        if (reply) tried(friend ? 'outlook-envoyer-ami' : 'courrier-inconnu');
       }
     }
     answered++;
   }
+  if (outgoing.length > 0) noteMoment('mail');
   const coming = [...settings.coming, ...arrivals];
   const received = coming.filter(({ time }) => time <= now);
   change({

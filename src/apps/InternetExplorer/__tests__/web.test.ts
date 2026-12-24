@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import i18n from '@/i18n';
+import { homePageUrl } from '@/apps/HomePage/address';
 import { useFsStore } from '@/common/fs';
 import { BLANK_URL, HOME_URL, pathOfUrl, readShortcut, resolveLink, shortcutContent, urlOfInput, urlOfPath } from '../address';
 import { favoriteName, listFavorites } from '../favorites';
@@ -46,7 +47,7 @@ describe('sites', () => {
       .filter((path) => path.includes(`/${language}/`))
       .map((path) => path.split('/').pop())
       .sort();
-  const links = (path: string) => [...pages[path].matchAll(/(?:href|action)="([^"]+)"/g)].map(([, url]) => url).filter((url) => !url.startsWith('#'));
+  const links = (path: string) => [...pages[path].matchAll(/(?:href|action)="([^"]+)"/g)].map(([, url]) => url.replace('{{homePage}}', homePageUrl())).filter((url) => !url.startsWith('#'));
 
   it('existent en français et en anglais, avec les mêmes liens', () => {
     expect(names('en')).toEqual(names('fr'));

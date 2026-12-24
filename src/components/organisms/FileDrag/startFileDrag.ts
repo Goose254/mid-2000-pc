@@ -1,5 +1,6 @@
-import { DropTarget, findDropTarget, useFileDragStore } from '@/common/stores/fileDragStore';
+import { FileTarget, findDropTarget, useFileDragStore } from '@/common/stores/fileDragStore';
 import { dropOperation, TransferOp, useFileJobsStore } from '@/common/stores/fileJobsStore';
+import { tried } from '@/common/tips/triedStore';
 
 const DRAG_THRESHOLD = 4;
 
@@ -9,7 +10,7 @@ interface FileDragOptions {
   icon: string;
   paths: string[];
   /** Relâché au-dessus d'une cible. */
-  onDrop: (target: DropTarget, op: TransferOp) => void;
+  onDrop: (target: FileTarget, op: TransferOp) => void;
   /** Fin de l'opération choisie dans le menu du bouton droit. */
   onDone: (error: string | null) => void;
   /** Relâché sans avoir bougé : c'était un simple clic. */
@@ -41,7 +42,7 @@ export const startFileDrag = ({ event, icon, paths, onDrop, onDone, onClick }: F
     isDragging ||= Math.hypot(move.clientX - start.x, move.clientY - start.y) >= DRAG_THRESHOLD;
     if (!isDragging) return;
     const target = findDropTarget(move.clientX, move.clientY);
-    const isCopy = target?.kind === 'folder' ? dropOperation(paths, target.path, move) === 'copy' : move.ctrlKey;
+    const isCopy = target?.kind === 'folder' ? dropOperation(paths, target.path, move) === 'copy' : target?.kind === 'program' || move.ctrlKey;
     setDrag({ icon, count: paths.length, x: move.clientX, y: move.clientY, isCopy: isCopy && !isRightButton });
   };
   const stop = () => {
@@ -60,8 +61,13 @@ export const startFileDrag = ({ event, icon, paths, onDrop, onDone, onClick }: F
     if (isRightButton) skipNextContextMenu();
     const target = findDropTarget(up.clientX, up.clientY);
     if (!target) return;
+    if (target.kind === 'program') {
+      target.accept(paths);
+      return;
+    }
     if (isRightButton && target.kind === 'folder') {
       useFileJobsStore.getState().setDropMenu({ x: up.clientX, y: up.clientY, paths, dir: target.path, onDone });
+      tried('glisser-bouton-droit');
       return;
     }
     onDrop(target, target.kind === 'folder' ? dropOperation(paths, target.path, up) : 'move');

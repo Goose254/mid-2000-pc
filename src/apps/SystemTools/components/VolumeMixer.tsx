@@ -7,6 +7,7 @@ import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { playSound } from '@/common/sound/playSound';
 import { useSoundStore } from '@/common/sound/soundStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { StatusBarItem } from '@/components/atoms/StatusBarItem/StatusBarItem';
@@ -69,7 +70,14 @@ const Strip: React.FC<StripProps> = ({ name, isMaster, muteLabel, volume, balanc
         onChange={({ target }) => onChange({ volume: Number(target.value) })}
         onPointerUp={() => playSound('ding')}
       />
-      <Checkbox label={muteLabel} checked={isMuted} onChange={({ target }) => onChange({ isMuted: target.checked })} />
+      <Checkbox
+        label={muteLabel}
+        checked={isMuted}
+        onChange={({ target }) => {
+          onChange({ isMuted: target.checked });
+          tried('couper-son-wave');
+        }}
+      />
       {onAdvanced && <Button className={styles.advanced} onClick={onAdvanced}>{t('advancedButton')}</Button>}
     </div>
   );

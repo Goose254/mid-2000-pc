@@ -4,6 +4,7 @@ import styles from './panels.module.scss';
 
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { canSpeak, speak, useSpeechStore } from '@/common/stores/speechStore';
+import { tried } from '@/common/tips/triedStore';
 import { useSettingsDraft } from '@/common/utils/useSettingsDraft';
 import { Button } from '@/components/atoms/Button/Button';
 import { Input } from '@/components/atoms/Input/Input';
@@ -39,6 +40,7 @@ export const SpeechMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
     }
     const utterance = speak(sample, i18n.language, draft);
     if (!utterance) return;
+    tried('faire-parler-ordinateur');
     setIsSpeaking(true);
     utterance.onend = utterance.onerror = () => setIsSpeaking(false);
   };

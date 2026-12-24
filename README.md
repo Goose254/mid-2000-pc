@@ -46,7 +46,8 @@ complet avec ses fenêtres, sa barre des tâches et son menu Démarrer.
   (`net send`), on l'éteint d'ici (`shutdown -s -m \\SALON`), et le Bureau à
   distance montre son vrai bureau, programmes en cours compris.
 - **Internet Explorer** : un petit Web d'époque livré avec le PC, historique,
-  favoris, téléchargements vers le disque virtuel, options de sécurité.
+  favoris, téléchargements vers le disque virtuel, options de sécurité, bloqueur de
+  fenêtres publicitaires.
 - **L'écran et les pilotes** : la résolution, les couleurs et la fréquence
   s'appliquent à tout le site. Les pilotes viennent de Pilotes.pc ou d'un CD ; un
   mauvais arrête Windows, que le mode sans échec répare.
@@ -57,6 +58,18 @@ complet avec ses fenêtres, sa barre des tâches et son menu Démarrer.
 - **DOOM** : le premier épisode, à télécharger au même endroit. Clavier, souris,
   musique, parties enregistrées sur le disque virtuel et plein écran. Qui possède
   le jeu complet peut y ajouter son fichier de niveaux : il reste dans le navigateur.
+- **Votre page perso** : un jeu sans fin dans Internet Explorer, à la manière de
+  Cookie Clicker. Les visites rapportent des points, qui achètent des étoiles qui
+  tournent, un livre d'or ou un webring ; la page se remplit et le monde arrive.
+  Ce qu'on essaie dans Windows y est publié, et l'aide à grandir.
+- **Sept programmes à y gagner** : Pixel, une chatte qui vit sur le Bureau,
+  Casse-bureau, Aquarium, Apesanteur, Cube et ses quatre bureaux, la démo Gratin,
+  et Zicamp, le lecteur à skins. Chacun s'essaie une minute, autant de fois qu'on
+  veut. « Tout débloquer », sur leur site ou avec `?tout=1` dans l'adresse, les
+  donne tous sans jouer. Rien de ce que contient Windows n'est verrouillé.
+- **Que faire ici ?** [A-ESSAYER.md](A-ESSAYER.md) dit, pour chaque chose à
+  essayer, où aller, quoi faire et ce qui se passe. Le site « Astuces XP » du
+  simulateur montre le même inventaire et coche ce qui a été essayé.
 - **Courrier et messagerie** : Outlook Express, Carnet d'adresses et Windows
   Messenger, avec des correspondants qui vivent dans le PC.
 - **Jeux** : Démineur, Solitaire, FreeCell, Spider Solitaire, Dame de Pique,
@@ -163,6 +176,18 @@ avec les composants du simulateur. Les `.wasm` sont versionnés : Rust ne sert
 qu'à les refaire (`npm run programs`). Pour en écrire un, voir
 [programs/README.md](programs/README.md). DOOM est à part, avec son origine et sa
 licence : [programs/doom/README.md](programs/doom/README.md).
+
+**Page perso et programmes à gagner.** `src/apps/HomePage/engine` contient tout le
+jeu (prix, visites, améliorations, trophées) sans rien d'affiché ; `store.ts` le
+fait avancer tant qu'une fenêtre montre la page, et `components` la dessine.
+`src/apps/Shareware` range les programmes : leur `.exe` ne fait que nommer un
+dossier, chargé au lancement. Seuls ces deux dossiers connaissent les licences ; un
+test vérifie que Windows n'en dépend nulle part.
+
+**Inventaire.** Une nouvelle fonctionnalité arrive avec sa fiche dans `A-ESSAYER.md`
+et `A-ESSAYER.en.md`, et avec un appel à `tried('identifiant')` là où elle a lieu.
+Les tests de `src/common/tips` échouent si un programme, une page du Web ou une
+fiche a été oublié.
 
 **Tests.** Vitest couvre la logique sans interface : système de fichiers,
 fenêtres, registre, commandes, formats de documents, règles des jeux.

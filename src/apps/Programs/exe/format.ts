@@ -2,6 +2,9 @@
  * Un programme du disque virtuel : un module WebAssembly dont les sections
  * « custom » jouent le rôle des ressources d'un vrai `.exe`. `programs/build.mjs`
  * les écrit ; retirer ou ajouter une section ne touche pas au code.
+ *
+ * Les programmes d'Essayez-Moi qui agissent sur le Bureau lui-même n'ont pas de
+ * code ici : une section `xp.native` nomme celui de `apps/Shareware`.
  */
 
 export interface Bilingual {
@@ -34,9 +37,16 @@ export interface ProgramSetup {
   data?: { name: string; size: number }[];
 }
 
+/** Section `xp.native` : le programme de `apps/Shareware` à lancer, et sa taille une fois installé. */
+export interface NativeCode {
+  id: string;
+  size: number;
+}
+
 export interface ProgramFile {
   kind: 'program' | 'setup' | 'uninstaller';
   about: ProgramAbout;
+  native?: NativeCode;
   /** Image de l'icône, en data URL. */
   icon: string;
   setup?: ProgramSetup;
@@ -45,6 +55,7 @@ export interface ProgramFile {
 const ABOUT = 'xp.about';
 const ICON = 'xp.icon';
 const SETUP = 'xp.setup';
+const NATIVE = 'xp.native';
 const UNINSTALL = 'xp.uninstall';
 const HEADER = [0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00];
 
@@ -123,16 +134,28 @@ export const parseProgram = (bytes: ProgramBytes): ProgramFile | null => {
     const about = text(ABOUT);
     if (!about || !WebAssembly.validate(bytes)) return null;
     const setup = text(SETUP);
+    const native = text(NATIVE);
     return {
       kind: setup ? 'setup' : text(UNINSTALL) === undefined ? 'program' : 'uninstaller',
       about: JSON.parse(about) as ProgramAbout,
       icon: `data:image/svg+xml,${encodeURIComponent(text(ICON) ?? '')}`,
       ...(setup && { setup: JSON.parse(setup) as ProgramSetup }),
+      ...(native && { native: JSON.parse(native) as NativeCode }),
     };
   } catch {
     return null;
   }
 };
+
+/** Programme sans code à lui, prêt à télécharger ; sans `setup`, il se lance directement. */
+export const nativeProgram = ({ about, icon, native, setup }: { about: ProgramAbout; icon: string; native: NativeCode; setup?: ProgramSetup }): ProgramBytes =>
+  join([
+    HEADER,
+    makeSection(ABOUT, JSON.stringify(about)),
+    makeSection(ICON, icon),
+    makeSection(NATIVE, JSON.stringify(native)),
+    ...(setup ? [makeSection(SETUP, JSON.stringify(setup))] : []),
+  ]);
 
 /** Le programme seul, tel que l'installation le pose sur le disque. */
 export const withoutSetup = (bytes: ProgramBytes): ProgramBytes =>

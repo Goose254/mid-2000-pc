@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 import { Cmos, CmosValues, defaultValues, loadCmos, replaceValues, saveCmos, valueKey } from '@/common/bios/cmos';
 import { MAIN_MENU, SUBMENU_BY_ID } from '@/common/bios/menus';
+import { tried } from '@/common/tips/triedStore';
 import { setSystemTime, systemNow } from '@/common/utils/systemClock';
 import {
   drawMainMenu,
@@ -111,7 +112,10 @@ const BiosSetupCanvas: React.FC<BiosSetupCanvasProps> = ({ onExit }) => {
   const saveAndExit = () =>
     confirm('SAVE to CMOS and EXIT', true, () => {
       saveCmos(cmos);
-      if (clockShift !== 0) setSystemTime(systemNow() + clockShift);
+      if (clockShift !== 0) {
+        setSystemTime(systemNow() + clockShift);
+        tried('bios-ordre-et-date');
+      }
       onExit();
     });
 

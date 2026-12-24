@@ -5,6 +5,7 @@ import styles from './inputEffects.module.scss';
 import { playSound, SOUND_EVENT } from '@/common/sound/playSound';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { InputSettings, useInputStore } from '@/common/stores/inputStore';
+import { tried } from '@/common/tips/triedStore';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { applyPointerScheme } from '@/styles/cursors';
 
@@ -103,6 +104,7 @@ export const InputEffects: React.FC = () => {
 
     /** Le raccourci d'une option l'arrête, la propose, ou l'active sans rien demander. */
     const toggleFeature = (feature: ShortcutFeature) => {
+      if (feature === 'stickyKeys') tried('touches-remanentes');
       const input = latest.current;
       if (input.soundsOnShortcut) playSound('exclamation');
       if (input[feature] || !input.warnsOnShortcut) useInputStore.getState().change({ [feature]: !input[feature] });
@@ -187,6 +189,7 @@ export const InputEffects: React.FC = () => {
       ghost.style.left = `${event.clientX}px`;
       ghost.style.top = `${event.clientY}px`;
       layer.append(ghost);
+      tried('traces-de-souris');
       while (layer.childElementCount > latest.current.pointerTrails) layer.firstElementChild?.remove();
       window.setTimeout(() => ghost.remove(), 60 * latest.current.pointerTrails);
     };
@@ -203,6 +206,7 @@ export const InputEffects: React.FC = () => {
 
     const handleSound = () => {
       if (!latest.current.soundSentry) return;
+      tried('sentinelle-sonore');
       document.querySelector('[data-desktop]')?.animate([{ filter: 'invert(1)' }, { filter: 'none' }], { duration: 160, easing: 'step-end' });
     };
 

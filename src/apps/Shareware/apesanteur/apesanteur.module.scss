@@ -1,0 +1,102 @@
+.cockpit {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--face, #ece9d8);
+  font: 11px var(--font-ui, Tahoma, sans-serif);
+}
+
+/* Le ciel, vu du hublot. */
+.sky {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 12px 8px;
+  border-bottom: 2px solid #8b96a8;
+  background:
+    radial-gradient(1px 1px at 12% 22%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 27% 70%, #cfd8ff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 44% 14%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 58% 82%, #ffe9c4 99%, transparent),
+    radial-gradient(1px 1px at 71% 30%, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 88% 64%, #d6e0ff 99%, transparent),
+    radial-gradient(1px 1px at 96% 12%, #fff 99%, transparent),
+    linear-gradient(#070b1f, #18204a);
+}
+
+.place {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 66px;
+  padding: 5px 0 4px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: #d3dcf5;
+  font: inherit;
+
+  img {
+    display: block;
+    width: 42px;
+    height: 42px;
+    transition: transform 0.2s;
+  }
+
+  &:hover img {
+    transform: scale(1.1);
+  }
+
+  &:focus-visible {
+    outline: 1px dotted #fff;
+  }
+
+  &[aria-checked='true'] {
+    border-color: #8fb2ff;
+    background: rgb(143 178 255 / 22%);
+    color: #fff;
+    font-weight: bold;
+  }
+}
+
+.dial {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 12px 0;
+
+  b {
+    flex: none;
+    box-sizing: border-box;
+    width: 92px;
+    padding: 4px 7px 5px;
+    border: 1px solid;
+    border-color: #6d7a5c #f8fbf2 #f8fbf2 #6d7a5c;
+    background: #b9c8a4;
+    color: #1e2a12;
+    font: bold 17px 'Lucida Console', 'Courier New', monospace;
+    text-align: right;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+  }
+}
+
+.hint {
+  margin: 8px 12px 0;
+  color: #5b5a4e;
+  line-height: 1.4;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: auto;
+  padding: 0 12px 11px;
+}
+
+.coffee {
+  flex: 1;
+  color: #5c3214;
+}

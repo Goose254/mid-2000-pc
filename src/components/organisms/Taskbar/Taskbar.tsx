@@ -72,7 +72,7 @@ export const Taskbar: React.FC = () => {
     setMenu({ x: event.clientX, y: event.clientY, isClock: target.closest('[data-clock]') !== null });
   };
 
-  const hasVisibleWindows = windows.some((window) => !window.isMinimized);
+  const hasVisibleWindows = windows.some((window) => !window.isMinimized && !window.isElsewhere);
   const groups = groupTaskbarWindows(
     selectTaskbarWindows(windows),
     (window) => getAppIdFromPid(window.appPid),

@@ -2,9 +2,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import i18n from '@/i18n';
 import { FRIENDS, Friend } from '@/common/stores/contactsStore';
 import { parseMessage, topicOf } from '../conversation';
-import { useMessengerStore } from '../messengerStore';
+import { homePageUrl } from '@/apps/HomePage/address';
+import { useTriedStore } from '@/common/tips/triedStore';
+import { hearFrom, useMessengerStore } from '../messengerStore';
 
-const TOPICS = ['greeting', 'how', 'bye', 'laugh', 'game', 'computer', 'question', 'chat1', 'chat2', 'chat3', 'chat4'];
+const TOPICS = ['greeting', 'how', 'bye', 'laugh', 'game', 'computer', 'question', 'chat1', 'chat2', 'chat3', 'chat4', 'page'];
 
 describe('conversation', () => {
   it('reconnaît le sujet d’un message', () => {
@@ -39,6 +41,27 @@ describe('Windows Messenger', () => {
   afterEach(() => {
     store().signOut();
     vi.unstubAllGlobals();
+  });
+
+  it('un ami à qui on donne sa page perso va la voir', () => {
+    useTriedStore.getState().change({ guests: [] });
+    store().send('kevin', `viens voir ${homePageUrl()}`);
+    expect(useTriedStore.getState().settings.guests).toEqual([]);
+    vi.advanceTimersByTime(9000);
+    expect(useTriedStore.getState().settings.guests).toEqual(['kevin']);
+    expect(store().conversations.kevin?.lines[1].text).toBe(i18n.t('Messenger:reply.kevin.page'));
+  });
+
+  it('un ami ne parle le premier que si tout le monde est là', () => {
+    hearFrom('josette', 'million');
+    hearFrom('kevin', 'overtaken');
+    vi.advanceTimersByTime(9000);
+    expect(store().conversations.josette).toBeUndefined();
+    expect(store().conversations.kevin?.lines).toHaveLength(1);
+    store().signOut();
+    hearFrom('kevin', 'overtaken');
+    vi.advanceTimersByTime(9000);
+    expect(store().conversations.kevin).toBeUndefined();
   });
 
   it('un ami en ligne écrit, puis répond', () => {

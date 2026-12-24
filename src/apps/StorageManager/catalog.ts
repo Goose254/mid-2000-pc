@@ -6,7 +6,7 @@ export type Group = (typeof GROUPS)[number];
 /** Ce que l'on perd en supprimant l'élément ; chacun a sa phrase dans les catalogues de textes. */
 export type Effect =
   | 'settings' | 'history' | 'scores' | 'game' | 'users' | 'administrator' | 'mail' | 'contacts' | 'web' | 'installed' | 'components' | 'tasks' | 'registry'
-  | 'devices' | 'events' | 'clipbook' | 'marker' | 'restore' | 'point' | 'cmos' | 'clock' | 'disk' | 'content' | 'link' | 'language' | 'unknown';
+  | 'devices' | 'events' | 'clipbook' | 'marker' | 'restore' | 'point' | 'cmos' | 'clock' | 'disk' | 'content' | 'link' | 'language' | 'licences' | 'tried' | 'unknown';
 
 /** `text` n'est pas du JSON : la valeur est lue telle quelle. */
 export type Shape = 'object' | 'array' | 'number' | 'string' | 'boolean' | 'text' | 'any';
@@ -66,6 +66,9 @@ export const CATALOG: Record<string, Entry> = {
     calculator: {}, notepad: {}, wordpad: {}, osk: {}, magnifier: {}, dxdiag: {}, 'media-player': {}, taskmgr: {}, mixer: {}, 'remote-desktop': {}, dialer: {},
     help: { counts: 'favorites' },
     clipbook: { effect: 'clipbook', counts: 'pages' },
+    licences: { effect: 'licences', counts: 'owned' },
+    shareware: {},
+    tried: { effect: 'tried', counts: 'tried' },
   }),
   ...usual('internet', {
     browser: { effect: 'web', counts: 'visits' }, web: { effect: 'web', counts: 'visits' }, 'web-options': {},
@@ -73,7 +76,7 @@ export const CATALOG: Record<string, Entry> = {
   }),
   ...usual('games', {
     solitaire: {}, hearts: {}, 'zone-spades': {}, 'zone-backgammon': {},
-    'heavy-weather': { effect: 'scores' },
+    'heavy-weather': { effect: 'scores' }, 'home-page': { effect: 'game' },
     freecell: { effect: 'scores' }, 'freecell-options': {},
     spider: { shape: 'number' }, 'spider-options': {}, 'spider-records': { effect: 'scores' }, 'spider-saved': { effect: 'game' },
   }),

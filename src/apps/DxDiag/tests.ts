@@ -3,6 +3,7 @@ import type { TFunction } from 'i18next';
 import { getAudioContext } from '@/common/sound/playSound';
 import { renderScore } from '@/common/sound/render';
 import { masterVolume } from '@/common/sound/soundStore';
+import { tried } from '@/common/tips/triedStore';
 import TestMusic from '@/assets/dxdiag/test.mid?url';
 import TestSound from '@/assets/dxdiag/test.wav?url';
 import type { Stage } from './components/useStage';
@@ -36,6 +37,7 @@ export const testDirect3D = async (stage: Stage, t: Translate): Promise<Record<n
   const results: Record<number, string> = {};
   for (const version of DIRECT3D_VERSIONS) {
     await stage.tell(t('test.cube', { version }));
+    tried('dxdiag-cube');
     if (!(await stage.show('cube'))) results[version] = t('test.pressedKey');
     else results[version] = (await stage.ask(t('test.sawCube'))) ? t('test.passed') : failure(t, 32, 'cube');
   }

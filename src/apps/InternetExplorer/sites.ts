@@ -6,20 +6,26 @@ import { findPackage, setupContent } from '@/common/drivers/packages';
 import { archiveFiles, PATCHER_CONTENT, STYLE_ARCHIVES } from '@/common/visualStyles/catalog';
 import { createFileNode } from '@/common/fs/tree';
 import type { FsNode } from '@/common/fs/types';
+import { currentUserName, HOME_PAGE_HOST, homePagePath, homePageUrl, savedHomePage } from '@/apps/HomePage/address';
+import { formatNumber } from '@/apps/HomePage/engine/numbers';
 import { programDownload, programValues } from '@/apps/Programs/downloads';
 import { getBaseName, useFsStore } from '@/common/fs';
 import { useComputerStore } from '@/common/stores/computerStore';
 import { useUsersStore } from '@/common/stores/usersStore';
+import { tried } from '@/common/tips/triedStore';
+import { escapeHtml } from '@/common/utils/escapeHtml';
 import { readStored, writeStored } from '@/common/utils/storage';
 import { systemDate, systemNow } from '@/common/utils/systemClock';
 import { BLANK_URL, pathOfUrl } from './address';
-import { framePage, PORTFOLIO_FRAME, PORTFOLIO_GUESTBOOK, PORTFOLIO_PAGES, portfolioValues } from './portfolio';
+import type { LiveSite } from './liveSite';
+import { framePage, inFrame, PORTFOLIO_FRAME, PORTFOLIO_GUESTBOOK, PORTFOLIO_PAGES, portfolioValues } from './portfolio';
+import { findTips, TIPS_PAGES, tipsValues } from './tipsSite';
 import { updateHtml } from './windowsUpdate';
 
 const sources = import.meta.glob<string>('./pages/*/*.html', { query: '?raw', import: 'default' });
 
 /** Adresses et leur page ; un site a plusieurs entrées. */
-const PAGES: Record<string, string> = {
+export const PAGES: Record<string, string> = {
   'www.toile2000.pc/': 'home',
   'www.toile2000.pc/recherche': 'search',
   'membres.toile2000.pc/kevin/': 'kevin',
@@ -31,7 +37,7 @@ const PAGES: Record<string, string> = {
   'www.bidouille.pc/sujet/4': 'topic-styles',
   'www.habillage-xp.pc/': 'styles',
   'www.pilotes.pc/': 'drivers',
-  'www.astuces-xp.pc/': 'tips',
+  ...TIPS_PAGES,
   'www.windowsupdate.pc/': 'update-home',
   'www.windowsupdate.pc/analyse': 'update-scan',
   'www.windowsupdate.pc/installer': 'update-install',
@@ -43,6 +49,14 @@ const PAGES: Record<string, string> = {
   'www.essayez-moi.pc/souffrepc': 'shareware-souffrepc',
   ...PORTFOLIO_PAGES,
   'www.essayez-moi.pc/doom': 'shareware-doom',
+  'www.essayez-moi.pc/licences': 'shareware-licences',
+  'www.essayez-moi.pc/pixel': 'shareware-pixel',
+  'www.essayez-moi.pc/cassebureau': 'shareware-cassebureau',
+  'www.essayez-moi.pc/aquarium': 'shareware-aquarium',
+  'www.essayez-moi.pc/apesanteur': 'shareware-apesanteur',
+  'www.essayez-moi.pc/cube': 'shareware-cube',
+  'www.essayez-moi.pc/demo': 'shareware-demo',
+  'www.essayez-moi.pc/skins': 'shareware-skins',
 };
 
 /** `{{royaleStyle}}` : l'aperçu de chaque style. */
@@ -98,6 +112,7 @@ const findDownload = (host: string, name: string): DownloadFile | undefined => {
 
 export type Page =
   | { kind: 'html'; html: string }
+  | { kind: 'live'; site: LiveSite }
   | { kind: 'download'; file: DownloadFile }
   /** Dossier du disque : l'Explorateur s'en charge. */
   | { kind: 'folder'; path: string }
@@ -124,12 +139,19 @@ interface WebState {
 
 const loadState = (): WebState => ({ visits: {}, guestbook: [], ...(readStored(STATE_KEY) as Partial<WebState> | null) });
 
-export const escapeHtml = (text: string): string =>
-  text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
-
 const load = async (name: string): Promise<string> => {
   const language = i18n.language.startsWith('en') ? 'en' : 'fr';
   return sources[`./pages/${language}/${name}.html`]();
+};
+
+/** Sites dont toutes les pages, `nom` et `nom-...`, partagent le cadre `nom-cadre`. */
+const FRAMED = ['shareware', 'tips'];
+
+/** Page entière, dans le cadre de son site s'il en a un. */
+const loadPage = async (name: string): Promise<string> => {
+  const html = await load(name);
+  const [site] = name.split('-');
+  return FRAMED.includes(site) ? inFrame(html, await load(`${site}-cadre`)) : framePage(name, html, () => load(PORTFOLIO_FRAME));
 };
 
 /** Compteur à six chiffres, comme on en voyait en bas de chaque page. */
@@ -144,26 +166,60 @@ const titleOf = (html: string): string => html.match(/<title>([^<]*)/i)?.[1] ?? 
 const descriptionOf = (html: string): string => html.match(/<meta name="description" content="([^"]*)/i)?.[1] ?? '';
 const fold = (text: string): string => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
+const text = (key: string, values: Record<string, unknown> = {}): string => i18n.t(`InternetExplorer:${key}`, { ...values, interpolation: { escapeValue: false } });
+
+/** La page perso, telle que le portail en parle. */
+const ownPage = () => {
+  const saved = savedHomePage();
+  return { saved, title: saved?.title ?? text('homePage.title', { user: currentUserName() }), visits: formatNumber(saved?.visits ?? 0, i18n.language) };
+};
+const homePageLine = (): string => {
+  const { saved, visits } = ownPage();
+  return escapeHtml(text(saved && saved.visits > 0 ? 'homePage.known' : 'homePage.new', { visits, user: currentUserName() }));
+};
+/** « Le site du jour », une fois qu'on s'est payé la une. */
+const siteOfTheDay = (): string => {
+  const { saved, title, visits } = ownPage();
+  if (!saved?.adds.frontpage) return '';
+  return `<p><b>${escapeHtml(text('homePage.today'))}</b> <a href="${homePageUrl()}">${escapeHtml(title)}</a>. ${escapeHtml(text('homePage.todayNote', { visits }))}</p>`;
+};
+/** La page perso sort quand on la cherche ; avec ses mots-clés blancs sur blanc, elle sort toujours, et en premier. */
+const ownResult = (words: string[]) => {
+  const { saved, title } = ownPage();
+  if (!saved) return [];
+  const description = text('homePage.description');
+  const hasWords = words.every((word) => fold(`${title} ${text('homePage.title')} ${description}`).includes(word));
+  return saved.adds.keywords || hasWords ? [{ url: homePageUrl(), title: escapeHtml(title), description: escapeHtml(description) }] : [];
+};
+
+/** Pages faites sur demande : leur modèle ne contient rien à trouver. */
+const NOT_SEARCHED = ['search', 'update-scan', 'update-install', 'tips-list', 'tips-search'];
+/** Astuces montrées par la recherche du portail ; leur site a la sienne. */
+const TIPS_FOUND = 5;
+
 /** Pages qui contiennent tous les mots cherchés. */
 export const searchPages = async (query: string): Promise<{ url: string; title: string; description: string }[]> => {
   const words = fold(query).split(/\s+/).filter(Boolean);
   if (words.length === 0) return [];
   const pages = await Promise.all(
     Object.entries(PAGES)
-      .filter(([, name]) => !['search', 'update-scan', 'update-install'].includes(name))
+      .filter(([, name]) => !NOT_SEARCHED.includes(name))
       .map(async ([address, name]) => ({ url: `http://${address}`, html: await load(name) }))
   );
-  return pages
+  const found = pages
     .filter(({ html }) => {
-      const text = fold(html.replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]*>/g, ' ') + descriptionOf(html));
-      return words.every((word) => text.includes(word));
+      const content = fold(html.replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]*>/g, ' ') + descriptionOf(html));
+      return words.every((word) => content.includes(word));
     })
     .map(({ url, html }) => ({ url, title: titleOf(html), description: descriptionOf(html) }));
+  const tips = (await findTips(words)).slice(0, TIPS_FOUND).map(({ url, tip }) => ({ url, title: `${text('tips.name')} - ${escapeHtml(tip.title)}`, description: escapeHtml(tip.where) }));
+  return [...ownResult(words), ...found, ...tips];
 };
 
 const resultsHtml = async (query: string): Promise<string> => {
   if (query.trim() === '') return '';
   const results = await searchPages(query);
+  tried('recherche-barre-adresse');
   if (results.length === 0) return `<p>${escapeHtml(i18n.t('InternetExplorer:search.none', { query, interpolation: { escapeValue: false } }))}</p>`;
   const title = i18n.t('InternetExplorer:search.results', { query, interpolation: { escapeValue: false } });
   return `<p>${escapeHtml(title)}</p><ol>${results
@@ -191,10 +247,12 @@ const sign = (page: string, parameters: URLSearchParams): void => {
   const last = state.guestbook.find(isSignedOn(page));
   if (last?.name === name && last.message === message) return;
   writeStored(STATE_KEY, { ...state, guestbook: [{ page, name, message, time: systemNow() }, ...state.guestbook].slice(0, 20) });
+  if (page === 'kevin') tried('livre-or-kevin');
 };
 
 /** Remplit les `{{...}}` d'une page. */
-const fill = async (name: string, html: string, parameters: URLSearchParams): Promise<string> => {
+const fill = async (name: string, html: string, url: URL): Promise<string> => {
+  const { searchParams: parameters } = url;
   const { users, currentUserId } = useUsersStore.getState();
   const query = parameters.get('q') ?? '';
   const date = systemDate();
@@ -208,6 +266,11 @@ const fill = async (name: string, html: string, parameters: URLSearchParams): Pr
     computer: escapeHtml(useComputerStore.getState().name),
     date: new Intl.DateTimeFormat(i18n.language, { dateStyle: 'full' }).format(date),
     year: String(date.getFullYear()),
+    homePage: homePageUrl(),
+    homePageLine: homePageLine(),
+    siteOfTheDay: siteOfTheDay(),
+    ...(name.startsWith('tips') && (await tipsValues(name, url))),
+    ...(name === 'shareware-licences' && (await import('@/apps/Shareware/page')).licenceValues(parameters)),
     ...programValues(),
     ...portfolioValues(),
     ...styleShots,
@@ -216,7 +279,7 @@ const fill = async (name: string, html: string, parameters: URLSearchParams): Pr
 };
 
 /** Nature d'une adresse, sans charger la page : `web` si elle se montre dans la fenêtre. */
-type Target = { kind: 'web'; name: string } | { kind: 'local'; path: string } | Exclude<Page, { kind: 'html' }>;
+type Target = { kind: 'web'; name: string } | { kind: 'homePage' } | { kind: 'local'; path: string } | Exclude<Page, { kind: 'html' | 'live' }>;
 
 const findTarget = (url: string): Target => {
   const path = pathOfUrl(url);
@@ -229,13 +292,17 @@ const findTarget = (url: string): Target => {
   }
   if (!/^https?:/.test(url)) return { kind: 'unreachable' };
   // Ni câble ni connexion : seules les pages du disque s'affichent.
-  if (!isOnline()) return { kind: 'unreachable' };
+  if (!isOnline()) {
+    tried('couper-le-reseau');
+    return { kind: 'unreachable' };
+  }
   const { hostname, pathname } = new URL(url);
   const host = /^[\w-]+\.pc$/.test(hostname) ? `www.${hostname}` : hostname;
   const download = findDownload(host, pathname.replace('/fichiers/', ''));
   if (download) return { kind: 'download', file: { ...download, host } };
   const program = programDownload(host, pathname);
   if (program) return { kind: 'download', file: program };
+  if (host === HOME_PAGE_HOST && `${pathname.replace(/\/$/, '')}/` === homePagePath()) return { kind: 'homePage' };
   const name = PAGES[host + pathname] ?? PAGES[`${host}${pathname}/`];
   return name ? { kind: 'web', name } : { kind: 'unreachable' };
 };
@@ -249,11 +316,12 @@ export const fetchPage = async (url: string): Promise<Page> => {
   const target = findTarget(url);
   if (target.kind === 'local') {
     const html = useFsStore.getState().readFile(target.path);
+    tried('page-web-bloc-notes');
     return { kind: 'html', html: /<title/i.test(html) ? html : `<title>${escapeHtml(getBaseName(target.path))}</title>${html}` };
   }
+  if (target.kind === 'homePage') return { kind: 'live', site: (await import('@/apps/HomePage/main')).homePageSite };
   if (target.kind !== 'web') return target;
-  const { searchParams } = new URL(url);
-  if (GUESTBOOKS.includes(target.name)) sign(target.name, searchParams);
-  const html = await framePage(target.name, await load(target.name), () => load(PORTFOLIO_FRAME));
-  return { kind: 'html', html: await fill(target.name, html, searchParams) };
+  const address = new URL(url);
+  if (GUESTBOOKS.includes(target.name)) sign(target.name, address.searchParams);
+  return { kind: 'html', html: await fill(target.name, await loadPage(target.name), address) };
 };

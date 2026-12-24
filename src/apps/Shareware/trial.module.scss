@@ -1,0 +1,111 @@
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0046d5;
+  font: inherit;
+  text-decoration: underline;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    color: #c00;
+  }
+}
+
+.bar {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 14000;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: 25px;
+  padding: 0 6px 1px;
+  border: 1px solid #0a246a;
+  border-top: 0;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(#fffef2, #ffeea6);
+  color: #000;
+  font: 11px Tahoma, sans-serif;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  box-shadow: 1px 2px 4px rgb(0 0 0 / 40%);
+
+  b {
+    min-width: 26px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.soon {
+  color: #c00000;
+}
+
+.cross {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border: 1px solid transparent;
+  background: none;
+
+  &::before,
+  &::after {
+    position: absolute;
+    top: 6px;
+    left: 1px;
+    width: 11px;
+    height: 1.5px;
+    background: #5a4a10;
+    content: '';
+    transform: rotate(45deg);
+  }
+
+  &::after {
+    transform: rotate(-45deg);
+  }
+
+  &:hover {
+    border-color: #9c8a3c;
+    background: #fff8d2;
+  }
+}
+
+.over {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  background: #ece9d8;
+  font: 11px Tahoma, sans-serif;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  gap: 14px;
+  padding: 16px 16px 8px;
+  background: #fff;
+  border-bottom: 1px solid #aca899;
+
+  h2 {
+    margin: 2px 0 8px;
+    font: bold 16px 'Trebuchet MS', Tahoma, sans-serif;
+  }
+
+  p {
+    margin: 0 0 8px;
+    line-height: 1.45;
+  }
+}
+
+.buttons {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  padding: 10px 12px;
+}

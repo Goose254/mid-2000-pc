@@ -22,6 +22,7 @@ import { useAppsStore } from '@/common/stores/appsStore';
 import { findDropTarget, useFileDragStore } from '@/common/stores/fileDragStore';
 import { isCutPath, useFileClipboardStore } from '@/common/stores/fileClipboardStore';
 import { dropOperation, startTransfer, useFileJobsStore } from '@/common/stores/fileJobsStore';
+import { tried } from '@/common/tips/triedStore';
 import { readStored, writeStored } from '@/common/utils/storage';
 import { DesktopIcon } from '@/components/atoms/DesktopIcon/DesktopIcon';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
@@ -283,7 +284,7 @@ export const DesktopIcons: React.FC = () => {
     area.setPointerCapture(event.pointerId);
     const isCopying = (pointer: PointerEvent): boolean => {
       const target = findDropTarget(pointer.clientX, pointer.clientY);
-      return target?.kind === 'folder' && dropOperation(files, target.path, pointer) === 'copy';
+      return target?.kind === 'program' || (target?.kind === 'folder' && dropOperation(files, target.path, pointer) === 'copy');
     };
 
     const handleMove = (move: PointerEvent) => {
@@ -324,6 +325,7 @@ export const DesktopIcons: React.FC = () => {
           );
         });
       select([...new Set([...kept, ...touched])]);
+      if (touched.length > 1) tried('selection-au-lasso');
     };
 
     const handleEnd = (end: PointerEvent) => {
@@ -347,6 +349,10 @@ export const DesktopIcons: React.FC = () => {
       const isOnDesktop = target?.kind === 'folder' && target.path === DESKTOP_PATH;
       if (files.length > 0 && target?.kind === 'trash') {
         deleteFiles(files);
+        return;
+      }
+      if (files.length > 0 && target?.kind === 'program') {
+        target.accept(files);
         return;
       }
       if (files.length > 0 && target && !isOnDesktop) {

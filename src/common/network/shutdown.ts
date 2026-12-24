@@ -2,6 +2,7 @@
 import { create } from 'zustand';
 import { useSystemStore } from '../stores/systemStore';
 import { removeStored, writeStored } from '../utils/storage';
+import { tried } from '../tips/triedStore';
 import type { Host } from './hosts';
 import { LINK, onLinkChange } from './link';
 import { currentMachine } from './machine';
@@ -20,6 +21,7 @@ export const watchShutdown = (): (() => void) => {
 export const scheduleShutdown = (host: Host, shutdown: PendingShutdown): boolean => {
   if (readShutdown(host.id)) return false;
   writeStored(LINK.shutdown, shutdown, host.id);
+  if (host.id !== currentMachine()) tried('arret-a-distance');
   if (host.id === currentMachine()) load();
   return true;
 };

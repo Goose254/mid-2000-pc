@@ -4,6 +4,7 @@ import styles from './board.module.scss';
 
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { playSound } from '@/common/sound/playSound';
+import { tried } from '@/common/tips/triedStore';
 import CheckersIcon from '@/assets/icons/checkers.svg';
 import { bestMove, Board, count, legalMoves, Move, play, Side, startBoard } from '../checkers';
 import { LEVELS, squareName, THINK_MS } from '../board';
@@ -53,6 +54,7 @@ export const CheckersMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =>
     if (move) {
       if (chain === undefined) setHistory([...history, state]);
       setState(advance(state, move));
+      if (move.captured !== undefined) tried('dames-prise-obligatoire');
       setSelected(null);
     } else if (legal.some(({ from }) => from === square)) setSelected(square);
     else {

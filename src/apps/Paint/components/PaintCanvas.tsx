@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './paint.module.scss';
 
+import { tried } from '@/common/tips/triedStore';
 import { Bitmap, Color, formatColor, getPixel, parseColor, pasteBitmap, Point } from '../bitmap';
 import type { PaintDocument } from '../paintDocument';
 import {
@@ -156,8 +157,10 @@ export const PaintCanvas: React.FC<PaintCanvasProps> = ({
 
   const stroke = (gesture: Gesture, to: Point) => {
     const [main, other] = colors(gesture.isRight);
-    if (tool === 'eraser' && gesture.isRight) replaceAlong(doc.bitmap, gesture.last, to, nib(), other, main);
-    else drawPath(doc.bitmap, [gesture.last, to], nib(), tool === 'eraser' ? other : main);
+    if (tool === 'eraser' && gesture.isRight) {
+      replaceAlong(doc.bitmap, gesture.last, to, nib(), other, main);
+      tried('paint-gomme-couleur');
+    } else drawPath(doc.bitmap, [gesture.last, to], nib(), tool === 'eraser' ? other : main);
     doc.refresh();
   };
 
@@ -374,6 +377,7 @@ export const PaintCanvas: React.FC<PaintCanvasProps> = ({
         if (pointsRef.current.length === 4) {
           pointsRef.current = [];
           if (doc.preview) doc.draw(doc.preview);
+          tried('paint-courbe');
         }
         break;
       }

@@ -6,6 +6,7 @@ import styles from './dateTime.module.scss';
 import { isOnline } from '@/common/stores/networkStore';
 import { serviceState } from '@/common/stores/servicesStore';
 import { createSettingsStore } from '@/common/stores/settingsStore';
+import { tried } from '@/common/tips/triedStore';
 import { setSystemTime } from '@/common/utils/systemClock';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
@@ -41,6 +42,7 @@ export const InternetTime: React.FC<{ onSync: () => void }> = ({ onSync }) => {
       const now = Date.now() + zoneShift(useTimeZoneStore.getState().settings.zone, new Date());
       setSystemTime(now);
       change({ lastSync: now });
+      tried('temps-internet');
       setState('idle');
       onSyncRef.current();
     }, SYNC_MS);

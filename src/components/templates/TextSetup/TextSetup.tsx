@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { blankPartition, finishTextSetup, HARD_DISK_BYTES, hasWindows, SetupMode } from '@/common/boot/install';
 import { SYSTEM32, useFsStore } from '@/common/fs';
 import type { FsFolderNode } from '@/common/fs';
+import { tried } from '@/common/tips/triedStore';
 import { KeyHandler, TextScreen } from '../TextScreen/TextScreen';
 import { ROWS, TextGrid, wrapText } from '../TextScreen/textGrid';
 
@@ -142,8 +143,10 @@ export const TextSetup: React.FC<TextSetupProps> = ({ onConsole, onQuit }) => {
         const last = Math.max(0, licence.length - LICENCE_LINES);
         if (key === 'F8') setScreen(hasWindows(root) ? { kind: 'repair' } : { kind: 'partitions', row: 0 });
         else if (isEscape) onQuit();
-        else if (key === 'PageDown' || key === ' ' || key === 'ArrowDown') setScreen({ kind: 'licence', top: Math.min(last, screen.top + (key === 'ArrowDown' ? 1 : LICENCE_LINES)) });
-        else if (key === 'PageUp' || key === 'ArrowUp') setScreen({ kind: 'licence', top: Math.max(0, screen.top - (key === 'ArrowUp' ? 1 : LICENCE_LINES)) });
+        else if (key === 'PageDown' || key === ' ' || key === 'ArrowDown') {
+          tried('contrat-de-licence');
+          setScreen({ kind: 'licence', top: Math.min(last, screen.top + (key === 'ArrowDown' ? 1 : LICENCE_LINES)) });
+        } else if (key === 'PageUp' || key === 'ArrowUp') setScreen({ kind: 'licence', top: Math.max(0, screen.top - (key === 'ArrowUp' ? 1 : LICENCE_LINES)) });
         break;
       }
       case 'repair':

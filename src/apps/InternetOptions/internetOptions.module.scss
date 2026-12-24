@@ -37,6 +37,18 @@
   gap: 6px;
 }
 
+// La case, puis son bouton dessous, à droite.
+.popups {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 43px;
+
+  button {
+    align-self: flex-end;
+  }
+}
+
 .zone {
   display: flex;
   align-items: center;

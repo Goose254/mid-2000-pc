@@ -8,6 +8,7 @@ import { Card, suitOf } from '@/apps/Solitaire/game';
 import { playFile, playSound, soundFile } from '@/common/sound/playSound';
 import { useCurrentUser } from '@/common/stores/usersStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { useWindowKeys } from '@/common/utils/useWindowKeys';
 import { StatusBarItem } from '@/components/atoms/StatusBarItem/StatusBarItem';
 import { openHelp } from '@/apps/HelpCenter/openHelp';
@@ -62,6 +63,7 @@ export const HeartsMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
       const name = card === QUEEN_OF_SPADES ? 'hearts-queen' : next.areHeartsBroken && !game.areHeartsBroken ? 'hearts-broken' : null;
       const file = name && options.hasSound && soundFile(name);
       if (file) playFile(file);
+      if (file && card === QUEEN_OF_SPADES) tried('dame-de-pique-tonnerre');
       return next;
     },
     [game, options.hasSound]

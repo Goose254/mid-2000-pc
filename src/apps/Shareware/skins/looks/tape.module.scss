@@ -1,0 +1,519 @@
+$neon: #ff3d9a;
+
+.recorder {
+  position: relative;
+  width: 420px;
+  height: 332px;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+// --- La cassette -----------------------------------------------------------------
+
+// Plastique transparent, à peine violet : le Bureau se voit au travers.
+.cassette {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 266px;
+  border-radius: 11px;
+  background: linear-gradient(160deg, rgb(214 200 255 / 42%), rgb(120 96 190 / 34%) 55%, rgb(180 160 240 / 44%));
+  box-shadow:
+    inset 0 0 0 1.5px rgb(255 255 255 / 75%),
+    inset 0 0 0 7px rgb(150 130 210 / 26%),
+    inset 0 0 0 8px rgb(255 255 255 / 34%),
+    inset 0 -3px 5px 1px rgb(50 30 100 / 45%),
+    0 3px 7px rgb(0 0 0 / 45%);
+  backdrop-filter: blur(1.5px) saturate(1.15);
+
+  &[data-flipping='out'] {
+    animation: away 0.2s ease-in forwards;
+  }
+
+  &[data-flipping='in'] {
+    animation: back 0.24s ease-out;
+  }
+
+  svg {
+    display: block;
+    width: 420px;
+    height: 266px;
+  }
+}
+
+@keyframes away {
+  to {
+    transform: perspective(900px) rotateY(90deg);
+  }
+}
+
+@keyframes back {
+  from {
+    transform: perspective(900px) rotateY(-90deg);
+  }
+}
+
+.path {
+  fill: none;
+  stroke: #38251b;
+  stroke-width: 1.6;
+}
+
+.roller {
+  circle:first-child {
+    fill: #f1edf9;
+    stroke: #8f82b4;
+  }
+
+  circle:last-child {
+    fill: #9aa0ac;
+  }
+}
+
+.spring {
+  fill: none;
+  stroke: #c98a4a;
+  stroke-width: 2;
+}
+
+.felt {
+  fill: #d9b48a;
+}
+
+.hub {
+  fill: $neon;
+  stroke: #b3155f;
+  stroke-width: 0.8;
+}
+
+.groove {
+  fill: none;
+  stroke: rgb(255 255 255 / 38%);
+  stroke-width: 1.4;
+}
+
+.clip {
+  fill: #ffd0e6;
+  stroke: #b3155f;
+  stroke-width: 0.8;
+}
+
+.tooth {
+  fill: $neon;
+  stroke: #b3155f;
+  stroke-width: 0.6;
+}
+
+.spindle {
+  fill: #2d2f36;
+  stroke: #0b0c0f;
+}
+
+.pencil {
+  path {
+    fill: #f5b915;
+    stroke: #8a5f00;
+  }
+
+  circle {
+    fill: #e9c391;
+  }
+
+  circle:last-child {
+    fill: #33343a;
+  }
+}
+
+.sheen {
+  fill: rgb(255 255 255 / 9%);
+}
+
+.bulge {
+  fill: rgb(230 222 255 / 24%);
+  stroke: rgb(255 255 255 / 70%);
+  stroke-width: 1.2;
+}
+
+.hole {
+  fill: rgb(30 16 70 / 38%);
+  stroke: rgb(255 255 255 / 62%);
+}
+
+.screw {
+  circle {
+    fill: #c9ccd6;
+    stroke: #6d7080;
+  }
+
+  path {
+    fill: none;
+    stroke: #555866;
+    stroke-width: 1.3;
+  }
+}
+
+.shine {
+  fill: rgb(255 255 255 / 10%);
+}
+
+// --- L'étiquette -----------------------------------------------------------------
+
+.paper {
+  fill: #fff;
+  stroke: #c9c4d8;
+  stroke-width: 0.7;
+}
+
+.older {
+  fill: #ece9f4;
+  stroke: #aaa3c2;
+  stroke-width: 0.7;
+}
+
+.fresh {
+  animation: stick 0.26s ease-out;
+  transform-origin: 210px 55px;
+}
+
+@keyframes stick {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) rotate(-5deg) scale(1.12);
+  }
+}
+
+.band {
+  fill: #e2231a;
+}
+
+.make {
+  fill: #fff;
+  font: bold 10px 'Trebuchet MS', Verdana, sans-serif;
+  letter-spacing: 1px;
+}
+
+.kind {
+  fill: #fff;
+  font: 8px Tahoma, sans-serif;
+  letter-spacing: 0.8px;
+}
+
+.rule {
+  stroke: #b9d4ee;
+  stroke-width: 0.8;
+}
+
+%ink {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  path {
+    stroke-dasharray: 1;
+    animation: write 0.1s linear both;
+  }
+}
+
+// Le stylo violet de Sophie, et le feutre de son frère.
+.sophie {
+  @extend %ink;
+
+  stroke: #8b3fd1;
+  stroke-width: 1.7;
+}
+
+.maxime {
+  @extend %ink;
+
+  stroke: #15171f;
+  stroke-width: 2.1;
+}
+
+path.crossed {
+  stroke: #15171f;
+  stroke-width: 2.4;
+  animation-duration: 0.3s;
+}
+
+@keyframes write {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+
+  1% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+// La face, à gauche de l'étiquette : elle se clique pour retourner la cassette.
+.letter {
+  position: absolute;
+  top: 31px;
+  left: 46px;
+  width: 28px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid #1b1d26;
+  border-radius: 2px;
+  background: #fff;
+  color: #1b1d26;
+  font: bold 23px 'Franklin Gothic', 'Trebuchet MS', sans-serif;
+  cursor: inherit;
+
+  &:hover {
+    background: #ffe9f4;
+  }
+
+  &:focus-visible {
+    outline: 1px dotted #1b1d26;
+    outline-offset: 2px;
+  }
+}
+
+// Un crayon à papier, la pointe en bas : c'est lui qui rembobine.
+.reel {
+  position: absolute;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg stroke='%23000' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M1 31l3-9 5 5z' fill='%23eccb9b'/%3E%3Cpath d='M4 22L23 3l6 6L9 27z' fill='%23f5b915'/%3E%3Cpath d='M23 3l2-2q3-1 5 1t1 5l-2 2z' fill='%23e88aa0'/%3E%3Cpath d='M1 31l1-3 2 2z' fill='%23222'/%3E%3C/g%3E%3Cpath d='M6 24L25 5' stroke='%23fff' stroke-opacity='.6'/%3E%3C/svg%3E") 1 31, grab;
+  touch-action: none;
+}
+
+// --- Le magnétophone, dessous ----------------------------------------------------
+
+.deck {
+  position: absolute;
+  inset: 262px 6px 0;
+  border-radius: 3px 3px 12px 12px;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 5%) 0 1px, transparent 1px 4px),
+    linear-gradient(#5b5e68, #34363d 22%, #1f2025);
+  box-shadow: inset 0 1px 0 #8d909b, inset 0 -2px 3px #0c0c0f, 0 3px 6px rgb(0 0 0 / 50%);
+}
+
+.counter {
+  position: absolute;
+  top: 6px;
+  left: 9px;
+  display: flex;
+  gap: 1px;
+  padding: 1px 2px;
+  border-radius: 2px;
+  background: #000;
+  box-shadow: 0 0 0 1px #6d707a;
+
+  i {
+    width: 8px;
+    height: 12px;
+    overflow: hidden;
+    background: linear-gradient(#000, #3a3a3a 50%, #000);
+    color: #f4f1e6;
+    font: bold 10px / 12px Tahoma, sans-serif;
+    text-align: center;
+  }
+
+  // Chaque chiffre entraîne le suivant, comme au compteur d'une voiture.
+  b {
+    --turn: calc(var(--count, 0) / var(--unit));
+
+    display: block;
+    white-space: pre;
+    transform: translateY(calc(-12px * mod(var(--turn), 10)));
+  }
+
+  i:not(:last-child) b {
+    --lag: calc(var(--count, 0) / var(--unit));
+
+    transform: translateY(calc(-12px * (mod(round(down, var(--lag), 1), 10) + max(0, (mod(var(--lag), 1) - 0.9) * 10))));
+  }
+}
+
+.reset {
+  position: absolute;
+  top: 8px;
+  left: 45px;
+  width: 9px;
+  height: 11px;
+  padding: 0;
+  border: 1px solid #0c0c0f;
+  border-radius: 2px;
+  background: linear-gradient(#f0f0f0, #9b9ea8);
+  cursor: inherit;
+
+  &:active {
+    background: #81848e;
+  }
+}
+
+.ruler {
+  position: absolute;
+  top: 6px;
+  left: 66px;
+  width: 266px;
+  height: 15px;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(90deg, #d9d4c0 0 1px, transparent 1px 13.3px) 0 100% / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, #d9d4c0 0 1px, transparent 1px 66.5px) 0 100% / 100% 9px no-repeat,
+    #101114;
+  box-shadow: 0 0 0 1px #6d707a;
+
+  i {
+    position: absolute;
+    top: 1px;
+    width: 2px;
+    height: 13px;
+    margin-left: -1px;
+    background: #ff4a32;
+    box-shadow: 0 0 4px #ff4a32;
+  }
+}
+
+.place {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.keys {
+  position: absolute;
+  bottom: 7px;
+  left: 9px;
+  display: flex;
+  gap: 3px;
+  padding: 2px 2px 0;
+  border-radius: 3px;
+  background: #08080a;
+}
+
+// Des touches de magnétophone, larges, qui restent enfoncées.
+.key {
+  width: 43px;
+  height: 32px;
+  padding: 0 0 5px;
+  border: 0;
+  border-radius: 2px 2px 4px 4px;
+  background: linear-gradient(#f7f7f8, #c9ccd4 68%, #8f929d 72%, #686b76);
+  box-shadow: inset 0 1px 0 #fff;
+  color: #23252d;
+  font: 10px Tahoma, sans-serif;
+  letter-spacing: -1px;
+  cursor: inherit;
+
+  &[aria-pressed='true'],
+  &:active {
+    padding: 4px 0 0;
+    background: linear-gradient(#7e818b, #b4b7c0 24%, #a5a8b2);
+    box-shadow: inset 0 3px 4px rgb(0 0 0 / 55%);
+  }
+
+  &:nth-child(2) {
+    color: #c4231b;
+    font-size: 13px;
+  }
+
+  &:focus-visible {
+    outline: 1px dotted #000;
+    outline-offset: -4px;
+  }
+}
+
+// La molette du volume : ses crans défilent.
+.wheel {
+  position: absolute;
+  bottom: 9px;
+  left: 250px;
+  width: 62px;
+  height: 17px;
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, #000, transparent 26% 74%, #000),
+    repeating-linear-gradient(90deg, #a4a7b2 0 2px, #2b2d34 2px 6px) var(--turned) 0;
+  box-shadow: 0 0 0 1px #08080a;
+
+  span {
+    position: absolute;
+    right: 0;
+    bottom: 18px;
+    left: 0;
+    color: #cfd2da;
+    font: bold 9px Tahoma, sans-serif;
+    text-align: center;
+  }
+
+  &:has(:focus-visible) {
+    outline: 1px dotted #fff;
+  }
+}
+
+.wheelInput {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.small {
+  position: absolute;
+  bottom: 9px;
+  right: 9px;
+  display: flex;
+  gap: 3px;
+
+  button {
+    height: 17px;
+    padding: 0 5px;
+    border: 1px solid #0c0c0f;
+    border-radius: 3px;
+    background: linear-gradient(#6d707b, #3c3e46);
+    box-shadow: inset 0 1px 0 #9a9da8;
+    color: #eceef4;
+    font: bold 8px Tahoma, sans-serif;
+    cursor: inherit;
+
+    &:active,
+    &[aria-pressed='true'] {
+      background: linear-gradient(#2a2b31, #4a4c55);
+      box-shadow: none;
+      color: $neon;
+    }
+  }
+}
+
+.caption {
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  display: flex;
+  gap: 3px;
+
+  button {
+    width: 15px;
+    height: 13px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #cfd2da;
+    font: bold 11px / 10px Tahoma, sans-serif;
+    cursor: inherit;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fresh,
+  %ink path {
+    animation: none;
+  }
+}

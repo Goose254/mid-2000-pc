@@ -10,6 +10,7 @@ import { FsNode, isRecordable, isValidLabel, mediumIn, occupiedBytes, pendingFil
 import { playDriveNoise } from '@/common/sound/driveNoise';
 import { playSound } from '@/common/sound/playSound';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { systemDate } from '@/common/utils/systemClock';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { Input } from '@/components/atoms/Input/Input';
@@ -80,6 +81,7 @@ export const BurnWindow: React.FC<SingleWindowProps<BurnLaunchArgs>> = ({ window
     if (isErasing) fs.formatDrive('D:');
     else fs.burnDisc(name.trim());
     playSound('asterisk');
+    if (!isErasing) tried('graver-un-cd');
     if (!isErasing && settings.ejects) ejectMedium('D:');
     setIsWorking(false);
     if (closesAfter) close();

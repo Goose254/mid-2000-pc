@@ -2,7 +2,8 @@ import { create } from 'zustand';
 
 import { onSessionReset } from '../session';
 import { createSettingsStore } from '../stores/settingsStore';
-import { BASIC_MODES, ColorDepth, isSameSize } from './screenModes';
+import { tried } from '../tips/triedStore';
+import { BASIC_MODES, ColorDepth, isSameSize, isSupportedRate } from './screenModes';
 import type { ScreenSize } from './virtualScreen';
 
 export interface ScreenSettings {
@@ -47,6 +48,7 @@ export const changeScreen = (changes: Partial<ScreenSettings>): void => {
     return;
   }
   useScreenStore.setState({ settings: next });
+  if (!isSupportedRate(next.refresh)) tried('hors-frequence');
   if (isNewMode) useScreenTrialStore.setState({ trial: { previous: trial?.previous ?? settings, deadline: Date.now() + REVERT_MS } });
 };
 
@@ -59,6 +61,7 @@ export const revertScreen = (): void => {
   const { trial } = useScreenTrialStore.getState();
   if (!trial) return;
   useScreenStore.setState({ settings: trial.previous });
+  tried('resolution-compte-a-rebours');
   useScreenTrialStore.setState({ trial: null });
 };
 

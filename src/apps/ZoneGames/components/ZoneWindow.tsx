@@ -5,6 +5,7 @@ import styles from './zone.module.scss';
 import { openHelp } from '@/apps/HelpCenter/openHelp';
 import { playFile, soundFile } from '@/common/sound/playSound';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { getWorkArea } from '@/common/utils/workArea';
 import { MenuBar } from '@/components/molecules/MenuBar/MenuBar';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
@@ -129,6 +130,7 @@ export const ZoneWindow: React.FC<ZoneWindowProps> = ({ windowId, game, size: [w
 
   const send = (phrase: Phrase) => {
     add({ who: players[0].name, text: t(`phrase.${phrase}`) });
+    tried('zone-conversation');
     const readers = players.slice(1).flatMap((player, index) => (player.chats ? [index + 1] : []));
     if (readers.length === 0) add({ text: t(isPair ? 'chat.unseenOne' : 'chat.unseenMany') });
     else writeSoon(readers[Math.floor(Math.random() * readers.length)], replyTo(phrase));
@@ -145,6 +147,7 @@ export const ZoneWindow: React.FC<ZoneWindowProps> = ({ windowId, game, size: [w
       for (const player of next.slice(1)) add({ text: t(player.chats ? 'chat.ready' : 'chat.isOff', { name: player.name, language: t('chat.language') }) });
     }
     add({ text: t('chat.playingAs', { name: next[0].name }) });
+    tried(isPair ? 'backgammon-zone' : 'atout-pique-zone');
     setStage('playing');
   };
 

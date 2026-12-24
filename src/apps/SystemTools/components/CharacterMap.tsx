@@ -4,6 +4,7 @@ import styles from './tools.module.scss';
 
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { availableFonts } from '@/common/fonts';
+import { tried } from '@/common/tips/triedStore';
 import { Button } from '@/components/atoms/Button/Button';
 import { Input } from '@/components/atoms/Input/Input';
 import { Select } from '@/components/atoms/Select/Select';
@@ -56,6 +57,7 @@ export const CharacterMapMainWindow: React.FC<SingleWindowProps> = () => {
   const copy = () => {
     // Le presse-papiers peut être refusé : la sélection reste alors prête à copier.
     navigator.clipboard?.writeText(text).catch(() => undefined);
+    if (/[♩-♬]/.test(text)) tried('caractere-musical');
     inputRef.current?.querySelector('input')?.select();
   };
 

@@ -5,6 +5,7 @@ import { Arrangement, arrangeWindows } from '../utils/arrangeWindows';
 import { clampWindowPosition, fitWindow } from '../utils/windowGeometry';
 import { getWorkArea } from '../utils/workArea';
 import { getWindowKind } from '../utils/windowId';
+import { tried } from '../tips/triedStore';
 import { useAppsStore } from './appsStore';
 
 const DEFAULT_WINDOW_POSITION: WindowInfo['position'] = { x: 100, y: 100 };
@@ -16,6 +17,7 @@ const windowPlacementMemory: Record<string, { position: WindowInfo['position']; 
 const hasPositionCollision = (windows: WindowInfo[], position: WindowInfo['position']): boolean =>
   windows.some(
     (window) =>
+      !window.isElsewhere &&
       !window.isMinimized &&
       !window.isMaximized &&
       window.position.x === position.x &&
@@ -56,7 +58,7 @@ const getCascadedPosition = (
  */
 const focusTopWindow = (windows: WindowInfo[], leavingId?: string): WindowInfo[] => {
   const top = windows
-    .filter((window) => window.id !== leavingId && !window.isMinimized && window.animationState !== 'minimizing')
+    .filter((window) => window.id !== leavingId && !window.isElsewhere && !window.isMinimized && window.animationState !== 'minimizing')
     .reduce<WindowInfo | undefined>(
       (highest, window) => (!highest || window.zIndex > highest.zIndex ? window : highest),
       undefined
@@ -77,6 +79,7 @@ const focusTopWindow = (windows: WindowInfo[], leavingId?: string): WindowInfo[]
 export const selectTaskbarWindows = (windows: WindowInfo[]): WindowInfo[] =>
   windows.filter(
     (window) =>
+      !window.isElsewhere &&
       Boolean(window.taskbarButton || (window.buttons?.minimize?.visible && window.buttons.minimize.enabled)) &&
       !(window.isMinimized && window.hideWhenMinimized)
   );
@@ -138,6 +141,8 @@ export interface WindowsState {
   arrange: (arrangement: Arrangement) => void;
   /** Réduit toutes les fenêtres ; si elles le sont déjà, remet celles de la dernière fois. */
   toggleDesktop: () => void;
+  /** Ne garde à l'écran que les fenêtres d'un bureau ; la plus haute devient active. */
+  showOnly: (isHere: (id: string) => boolean) => void;
 }
 
 /** Fenêtres réduites par « Afficher le Bureau », pour les remettre ensuite. */
@@ -209,6 +214,7 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
           fixedSize,
           taskbarButton: options.taskbarButton,
           hideTitleIcon: options.hideTitleIcon,
+          isFrameless: options.isFrameless,
           buttons: {
             help: {
               visible: options.buttons?.help?.visible ?? false,
@@ -542,9 +548,10 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
   },
 
   arrange: (arrangement) => {
+    tried('fenetres-mosaique');
     set((prev) => {
       const area = getWorkArea();
-      const visible = prev.windows.filter((w) => !w.isMinimized && !w.fixedSize).sort((a, b) => a.zIndex - b.zIndex);
+      const visible = prev.windows.filter((w) => !w.isElsewhere && !w.isMinimized && !w.fixedSize).sort((a, b) => a.zIndex - b.zIndex);
       const placements = new Map(arrangeWindows(visible.length, area, arrangement).map((place, index) => [visible[index].id, place]));
       return {
         ...prev,
@@ -558,20 +565,26 @@ export const useWindowsStore = create<WindowsState>((set, get) => ({
 
   toggleDesktop: () => {
     set((prev) => {
-      const visible = prev.windows.filter((w) => !w.isMinimized);
+      const visible = prev.windows.filter((w) => !w.isElsewhere && !w.isMinimized);
       if (visible.length === 0) {
         return {
           ...prev,
           windows: focusTopWindow(
-            prev.windows.map((w) => (hiddenByShowDesktop.has(w.id) ? { ...w, isMinimized: false, animationState: 'none' } : w))
+            prev.windows.map((w) => (hiddenByShowDesktop.has(w.id) && !w.isElsewhere ? { ...w, isMinimized: false, animationState: 'none' } : w))
           ),
         };
       }
       hiddenByShowDesktop = new Set(visible.map((w) => w.id));
       return {
         ...prev,
-        windows: prev.windows.map((w) => ({ ...w, isMinimized: true, isActive: false, animationState: 'none' })),
+        windows: prev.windows.map((w) => (w.isElsewhere ? w : { ...w, isMinimized: true, isActive: false, animationState: 'none' })),
       };
     });
+  },
+
+  showOnly: (isHere) => {
+    set((prev) => ({
+      windows: focusTopWindow(prev.windows.map((w) => (Boolean(w.isElsewhere) === !isHere(w.id) ? w : { ...w, isElsewhere: !isHere(w.id) }))),
+    }));
   },
 }));

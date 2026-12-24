@@ -14,6 +14,7 @@ import { forgetProgram, InstalledProgram, useInstalledProgramsStore } from '@/co
 import { programUse, useProgramUseStore } from '@/common/stores/programUseStore';
 import { useUpdatesStore } from '@/common/stores/updatesStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { getAppIdFromPid } from '@/common/utils/windowId';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
@@ -122,6 +123,7 @@ export const AddRemoveMainWindow: React.FC<SingleWindowProps<AddRemoveLaunchArgs
       return false;
     }
     setRemoved(ids);
+    if (ids.includes('sol.exe')) tried('retirer-les-jeux');
     setSelected(null);
     return true;
   };

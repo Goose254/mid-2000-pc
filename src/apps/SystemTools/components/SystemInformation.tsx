@@ -17,6 +17,7 @@ import { useLanStatus } from '@/common/stores/networkStore';
 import { usePrintersStore } from '@/common/stores/printersStore';
 import { useCurrentUser } from '@/common/stores/usersStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { systemNow } from '@/common/utils/systemClock';
 import { MenuBar } from '@/components/molecules/MenuBar/MenuBar';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
@@ -131,6 +132,7 @@ export const SystemInformationMainWindow: React.FC<SingleWindowProps> = ({ windo
     const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'short', timeStyle: 'short' }).format(systemNow());
     const sections = ORDER.map((id) => `[${t(`category.${id}`)}]\n\n${report[id].map((cells) => cells.join('\t')).join('\n')}`);
     useFsStore.getState().writeFile(path, `${t('reportTitle', { date })}\n\n${sections.join('\n\n')}\n`);
+    tried('informations-systeme-export');
   };
 
   return (

@@ -1,0 +1,504 @@
+{
+    "trial": {
+        "title": "{{name}} - Version d'essai",
+        "left": "{{name}}, version d'essai :",
+        "get": "Obtenir la licence",
+        "quit": "Quitter",
+        "over": "Votre minute est passée.",
+        "overText": "Sans licence, {{name}} s'arrête au bout de soixante secondes. Vous pouvez recommencer autant de fois que vous voulez.",
+        "price": "La licence se gagne sur votre page perso, contre {{price}} points de visites.",
+        "noTime": "Je n'ai pas le temps de jouer",
+        "again": "Encore une minute",
+        "page": "Ma page perso"
+    },
+    "pixel": {
+        "tray": "Pixel, la chatte de Kévin",
+        "meow": "miaou",
+        "call": "Appeler Pixel",
+        "ball": "Lancer la pelote",
+        "bowl": "Servir des croquettes",
+        "sleep": "Au panier",
+        "mute": "Sans le son",
+        "about": "À propos de Pixel",
+        "quit": "Quitter",
+        "aboutText": "Pixel {{version}}\n\nLa chatte est à Kévin, le programme est à Julien.\nTrois ans, tricolore, 3,8 kg."
+    },
+    "cassebureau": {
+        "warning": "DANGER\nNe pas ouvrir",
+        "disk": "Disque dur 40 Go",
+        "password": "mot de passe :\nmotdepasse",
+        "queen": "D",
+        "toolbox": "Caisse à outils",
+        "tools": {
+            "hammer": "Marteau",
+            "saw": "Tronçonneuse",
+            "flame": "Lance-flammes",
+            "termites": "Termites",
+            "paint": "Peinture",
+            "sponge": "Éponge"
+        },
+        "reset": "Tout remettre",
+        "quit": "Quitter",
+        "hint": "Touches 1 à 6 ou molette pour changer d'outil. Espace range la caisse. Échap remet l'écran à neuf.",
+        "found": "Derrière l'écran : {{count}} sur {{total}}",
+        "finds": {
+            "coin": {
+                "name": "une pièce de 10 francs",
+                "story": "Lecteur de disquettes, 2001. Le petit l'avait pris pour une tirelire."
+            },
+            "ham": {
+                "name": "une tranche de jambon",
+                "story": "Lecteur de CD, 2003. « Il ne reconnaît plus mes disques. »"
+            },
+            "sock": {
+                "name": "une chaussette",
+                "story": "Devant le ventilateur, 2002. « Il faisait du bruit la nuit. »"
+            },
+            "note": {
+                "name": "un mot de passe",
+                "story": "Collé à l'intérieur du boîtier, 2004. Par sécurité."
+            },
+            "mouse": {
+                "name": "une souris, une vraie",
+                "story": "Boîtier resté ouvert tout l'hiver 2000. « Il ronge quelque chose. »"
+            },
+            "floppy": {
+                "name": "une disquette taillée aux ciseaux",
+                "story": "1999. On lui avait dit de la mettre au bon format."
+            },
+            "card": {
+                "name": "la dame de pique",
+                "story": "Grille d'aération, 2003. Il en manquait une pour la belote du dimanche."
+            },
+            "egg": {
+                "name": "un animal électronique",
+                "story": "Entre deux barrettes de mémoire, 2001. Encore vivant. Il avait très faim."
+            },
+            "dust": {
+                "name": "Régis",
+                "story": "Tous les PC, toutes les années. C'est de la poussière. À force, on leur donne un nom."
+            }
+        },
+        "quote": {
+            "title": "Devis de remise en état",
+            "from": "Sandrine Kowalczyk, dépannage à domicile",
+            "number": "Devis nº {{number}}",
+            "what": "Prestation",
+            "amount": "Montant",
+            "hits_one": "{{count}} coup de marteau à reboucher",
+            "hits_other": "{{count}} coups de marteau à reboucher",
+            "pieces_one": "{{count}} morceau d'écran à recoller",
+            "pieces_other": "{{count}} morceaux d'écran à recoller",
+            "sawn": "{{length}} m de trait de scie à souder",
+            "burnt": "{{share}} % de l'écran à poncer, puis repeindre",
+            "termites_one": "{{count}} termite à reconduire dehors",
+            "termites_other": "{{count}} termites à reconduire dehors",
+            "paint": "{{litres}} l de peinture à essuyer",
+            "travel": "Déplacement",
+            "total": "Total",
+            "discount": "Remise : l'écran n'a rien",
+            "due": "À payer",
+            "found": "Retrouvé derrière l'écran : {{list}}.",
+            "none": "Rien trouvé derrière l'écran cette fois. J'y ai pourtant laissé neuf choses.",
+            "all": "Vous avez retrouvé les neuf. Je vous embauche quand vous voulez.",
+            "done": "C'est réparé. Vos fenêtres n'ont rien senti.",
+            "close": "Retourner travailler",
+            "again": "Recommencer"
+        }
+    },
+    "aquarium": {
+        "name": "Aquarium",
+        "label": "Un aquarium, avec un Minitel au fond",
+        "sign": "Ne pas taper\nà la vitre",
+        "minitel": "3615 MAPAGE",
+        "minitelVisits": "VISITES",
+        "murky": "Il faut changer l'eau.\nSans licence, elle tient une minute.\nLa licence se gagne sur votre page perso, contre {{price}} points de visites.",
+        "menu": {
+            "tank": "Bac",
+            "feed": "Nourrir",
+            "knock": "Taper à la vitre",
+            "quit": "Quitter",
+            "view": "Affichage",
+            "full": "Plein écran",
+            "saver": "Utiliser comme écran de veille",
+            "sound": "Le bruit des bulles",
+            "about": "À propos d'Aquarium"
+        },
+        "species": {
+            "goldfish": {
+                "next": "le poisson rouge",
+                "arrived": "Un poisson rouge vient d'arriver."
+            },
+            "neon": {
+                "next": "les néons",
+                "arrived": "Des néons viennent d'arriver, en banc."
+            },
+            "clownfish": {
+                "next": "les poissons-clowns",
+                "arrived": "Deux poissons-clowns viennent d'arriver."
+            },
+            "angelfish": {
+                "next": "les scalaires",
+                "arrived": "Deux scalaires viennent d'arriver."
+            },
+            "puffer": {
+                "next": "le poisson-ballon",
+                "arrived": "Un poisson-ballon vient d'arriver. Ne le contrariez pas."
+            },
+            "seahorse": {
+                "next": "les hippocampes",
+                "arrived": "Deux hippocampes viennent d'arriver. Lentement."
+            },
+            "catfish": {
+                "next": "le poisson-chat",
+                "arrived": "Un poisson-chat vient d'arriver. Il cherche où dormir."
+            },
+            "ray": {
+                "next": "la raie",
+                "arrived": "Une raie vient d'arriver, elle s'est posée au fond."
+            },
+            "shark": {
+                "next": "le requin",
+                "arrived": "Un requin est passé. Il va revenir."
+            },
+            "whale": {
+                "next": "rien, normalement",
+                "arrived": "Rien à signaler."
+            }
+        },
+        "next": "Prochain arrivant : {{who}}, à {{visits}} visites.",
+        "full": "Le bac est complet.",
+        "count_one": "{{count}} poisson",
+        "count_other": "{{count}} poissons",
+        "saverSet_one": "C'est fait. Les poissons viendront au bout d'une minute sans toucher à rien.",
+        "saverSet_other": "C'est fait. Les poissons viendront au bout de {{count}} minutes sans toucher à rien.",
+        "saverNow": "Aperçu",
+        "about": "Aquarium {{version}}\n\nProgrammé par Bastien. Julien a vérifié : il dit que personne n'aurait copié ça.\n\nOn m'a signalé une baleine. Je n'ai pas programmé de baleine."
+    },
+    "apesanteur": {
+        "place": {
+            "station": "Station",
+            "moon": "Lune",
+            "earth": "Terre",
+            "jupiter": "Jupiter",
+            "ceiling": "Plafond"
+        },
+        "note": {
+            "station": "Rien ne tombe. Rangez vos trombones.",
+            "moon": "Ça tombe, mais sans insister.",
+            "earth": "Comme chez vous, un lundi matin.",
+            "jupiter": "N'ouvrez rien de lourd.",
+            "ceiling": "Le PC a été monté à l'envers. Ça arrive."
+        },
+        "gravity": "Pesanteur",
+        "spill": "Renverser un café",
+        "coffee": "Café à boire : {{share}} %",
+        "dry": "Plus une goutte.",
+        "land": "Atterrir",
+        "hint": "Lancez les fenêtres par leur barre de titre, et les icônes comme elles viennent."
+    },
+    "cube": {
+        "tray": "Bureau {{desk}} sur 4",
+        "desk": "Bureau {{desk}}",
+        "look": "Voir les quatre faces",
+        "carry": "Emmener la fenêtre active",
+        "about": "À propos de Cube",
+        "aboutText": "Cube {{version}}\nUne idée empruntée à Linux, sans prévenir.\n\nroot66",
+        "quit": "Replier le carton",
+        "balloonTitle": "Vous avez quatre bureaux",
+        "balloon": "Ctrl+Alt+← ou → pour tourner. Cliquez ici pour voir le carton en entier.",
+        "hint": "Tirez pour tourner, la molette pour s'approcher, un clic pour entrer, Échap pour revenir.",
+        "lid": "4 BUREAUX",
+        "up": "↑ HAUT ↑",
+        "label": "CUBE {{version}}\nBureaux : 4 (votre PC était livré avec 1)\nContient du Windows. Traces de Linux possibles.\nNe pas empiler. Ne pas laver.\nMonté à la main, la nuit, par root66.",
+        "shell": {
+            "hello": "Dernière connexion : jeudi 13 octobre, 02:14, sur tty1",
+            "input": "Commande",
+            "desks": "bureau",
+            "help": "Quelques mots que je comprends : ls, cat, cd, ps, date, uptime, uname, whoami, fortune, cowsay, sl, clear, exit. Il y en a d'autres, à vous de voir.",
+            "files": {
+                "TODO": "[x] faire tenir Windows dans un carton\n[ ] installer Linux chez Kévin\n[ ] installer Linux chez Kévin (il a dit « plus tard »)\n[ ] expliquer à Julien que c'est légal",
+                "kevin.txt": "Il m'a demandé où était le bouton Démarrer. Dans un terminal.",
+                "windows.txt": "Vu d'assez loin, c'est joli. D'où le cube."
+            },
+            "catAlone": "cat : quel fichier ? Si vous cherchez un chat, c'est Pixel.",
+            "noFile": "{{command}} : {{name}} : aucun fichier de ce nom",
+            "isDesk": "cat : {{name}} : c'est un bureau, pas un fichier",
+            "above": "cd : rien au-dessus. Le couvercle est scotché.",
+            "uname": "Linux cube 2.6.14 #3 (un vendredi, très tard) i686\nEn réalité, une fenêtre de Windows XP. Ça reste entre nous.",
+            "whoami": "root66. Mais je vois bien que vous tapez avec deux doigts.",
+            "uptime": "{{time}}, en marche depuis 412 jours, 1 utilisateur\nWindows, à côté : {{minutes}} min",
+            "sudo": "Mot de passe : le nom de mon chien. Je n'ai pas de chien.",
+            "rm": "rm : pas sur le PC de quelqu'un d'autre.",
+            "apt": "E: impossible de trouver le paquet {{name}}. Essayez « apt-get moo ».",
+            "moo": "Vous avez meuglé, aujourd'hui ?",
+            "cow": "Meuh.",
+            "make": "make : *** pas de règle pour fabriquer « {{name}} ». Arrêt.",
+            "wine": "wine : pas avant 18 h.",
+            "startx": "startx : on est déjà dans une interface graphique. Si on veut.",
+            "dos": "{{name}} : ici, on dit {{word}}.",
+            "editor": "Vous n'en sortiriez pas. J'annule, pour votre bien.",
+            "man": "Personne ne lit le manuel. Il n'est pas vexé.",
+            "kill": "kill : tentant. Non.",
+            "ping": "64 octets de {{name}} : temps=0,1 ms. C'est juste à côté.",
+            "unknown": "bash: {{name}} : commande introuvable",
+            "fortunes": [
+                "Un jour sans recompiler est un jour où l'on mange à l'heure.",
+                "Il n'y a pas de problème d'imprimante. Il y a des gens qui impriment.",
+                "J'ai réparé le Wi-Fi des voisins. Ils ne m'avaient rien demandé.",
+                "Mon écran de veille est un terminal. Il affiche « ça va ».",
+                "Un bon mot de passe, c'est une phrase que même moi j'ai oubliée.",
+                "Redémarrer est une opinion."
+            ]
+        }
+    },
+    "demo": {
+        "name": "Gratin",
+        "config": {
+            "title": "Gratin 64k",
+            "about": "Les Noyaux, 2005. 65 536 octets, musique comprise.",
+            "picture": "Image",
+            "size": "Taille :",
+            "sizes": {
+                "screen": "Celle de l'écran",
+                "xga": "1024 x 768",
+                "vga": "640 x 480",
+                "cga": "320 x 200, comme chez mon oncle"
+            },
+            "full": "Plein écran",
+            "music": "Musique",
+            "loops": "Recommencer à la fin",
+            "start": "Lancer",
+            "quit": "Quitter"
+        },
+        "noCard": "Gratin a besoin d'une carte 3D, et cet ordinateur n'en montre aucune.\n\nDemandez à Kévin, il en a une depuis Noël.",
+        "loading": [
+            "Lavage des mains",
+            "Épluchage",
+            "Découpe des rondelles",
+            "Râpage de la muscade",
+            "Préchauffage du four"
+        ],
+        "exit": "Quitter",
+        "scroll": {
+            "potato": "Vous cherchiez une recette de gratin. La voici. Pour six : 1 kg de pommes de terre à chair ferme. Épluchez-les, d'un seul tenant si vous pouvez.",
+            "tunnel": "Coupez-les en rondelles de 3 mm, sans les rincer : l'amidon tient la crème. Frottez le plat avec une gousse d'ail, puis avec du beurre. Rangez-les.",
+            "cream": "Faites chauffer 50 cl de crème et 25 cl de lait avec du sel, du poivre et de la muscade. Versez sur les rondelles : elles dépassent à peine.",
+            "cheese": "Là, certains ajoutent du gruyère râpé. Une poignée ou deux, pour que ça gr",
+            "oven": "C'est un gratin dauphinois. Au four à 160 degrés, 1 h 15. Si le couteau entre tout seul, c'est cuit. Attendez dix minutes, la crème finit de prendre.",
+            "cloth": "Merci à la mère de Brou pour le torchon, qu'elle cherche encore, et à ceux qui passent en gros. Code : Cerneau. Musique : Zeste. Vaisselle : Brou."
+        },
+        "wall": {
+            "gas": "Les Noyaux",
+            "potato": "GRATIN",
+            "dish": "Bon appétit"
+        },
+        "no": "NON",
+        "present": "présentent",
+        "hello": [
+            "Kévin",
+            "Julien",
+            "Sophie",
+            "Mamie Josette",
+            "root66",
+            "DarkLuc",
+            "Bastien",
+            "Nadège",
+            "Sandrine",
+            "et vous"
+        ],
+        "end": [
+            "65 536 octets,",
+            "dont 0 de fromage.",
+            "Les Noyaux, 2005"
+        ],
+        "cheese": [
+            "Pas de fromage.",
+            "On a dit non.",
+            "Gratin DAUPHINOIS.",
+            "Dernière fois.",
+            "On attend."
+        ]
+    },
+    "skins": {
+        "looks": {
+            "grey": "Gris",
+            "car": "L'autoradio de la Saxo",
+            "tape": "La cassette de ma sœur",
+            "minitel": "Le Minitel de Mamie Josette",
+            "washer": "Le lave-linge"
+        },
+        "presets": {
+            "flat": "Normal",
+            "boom": "Boum",
+            "car": "La Saxo",
+            "phone": "Le téléphone",
+            "wall": "Chez le voisin",
+            "bathroom": "Salle de bains"
+        },
+        "looksMenu": "Habillage",
+        "presetsMenu": "Écouter depuis",
+        "menu": "Menu de Zicamp",
+        "minimize": "Réduire",
+        "close": "Fermer",
+        "previous": "Morceau précédent",
+        "play": "Lecture",
+        "pause": "Pause",
+        "stop": "Arrêt",
+        "next": "Morceau suivant",
+        "open": "Ouvrir un fichier",
+        "shuffle": "Lecture au hasard",
+        "repeat": "Recommencer la liste",
+        "equalizer": "Égaliseur",
+        "list": "Liste",
+        "short": {
+            "shuffle": "HASARD",
+            "repeat": "BOUCLE",
+            "equalizer": "EQ",
+            "list": "LISTE",
+            "stereo": "stéréo"
+        },
+        "position": "Position",
+        "volume": "Volume",
+        "volumeNow": "Volume : {{percent}} %",
+        "time": "Temps écoulé ou restant",
+        "display": "Changer l'affichage",
+        "missing": "Fichier introuvable",
+        "openFile": "Ouvrir un fichier...",
+        "audioFiles": "Fichiers audio",
+        "allFiles": "Tous les fichiers",
+        "add": "Ajouter...",
+        "remove": "Retirer",
+        "disk": "Tout le disque",
+        "total_one": "{{count}} titre",
+        "total_other": "{{count}} titres",
+        "preamp": "PRÉ",
+        "preampName": "Préampli",
+        "band": "{{frequency}} Hz",
+        "about": "À propos de Zicamp",
+        "aboutText": "Zicamp 5.0\nMaxime M., 2005\n\nMerci à Sophie pour la cassette, à Mamie Josette pour le Minitel, à Julien pour les programmes de lavage et au cousin de Kévin pour la Saxo.\nSophie n'est pas au courant.",
+        "quit": "Quitter",
+        "car": {
+            "hello": "BONJOUR KÉVIN",
+            "volume": "VOLUME {{percent}}",
+            "knob": "Volume : tourner. Lecture ou pause : appuyer.",
+            "release": "Enlever la façade",
+            "empty": "La façade est dans votre poche. Cliquez pour la remettre.",
+            "track": "Morceau {{number}}",
+            "forward": "Avancer de 10 secondes",
+            "back": "Reculer de 10 secondes",
+            "loud": "Plus de basses"
+        },
+        "tape": {
+            "sophie": "Slows de Sophie - NE PAS EFFACER !!",
+            "flip": "Retourner la cassette",
+            "pencil": "Tourner au crayon",
+            "reset": "Remettre le compteur à zéro"
+        },
+        "minitel": {
+            "slogan": "La musique au bout du fil",
+            "sheet": "page {{sheet}}/{{sheets}} : touche SUITE",
+            "ask": "N° du titre ou mot :",
+            "help": "puis ENVOI       touche GUIDE : aide",
+            "trackHelp": "SUITE  RETOUR  SOMMAIRE  ENVOI : pause",
+            "playing": "LECTURE",
+            "paused": "EN PAUSE",
+            "guide": "GUIDE",
+            "guideText": "ENVOI|valider, ou faire une\n |pause\nSUITE|avancer d'une page ou\n |d'un titre\nRETOUR|reculer\nRÉPÉTITION|reprendre au début\nCORRECTION|effacer une lettre\nANNULATION|effacer le mot\nSOMMAIRE|la liste des titres\nCONNEXION|raccrocher\n\nLe service accepte aussi des mots.\nMamie n'en veut pas certains.\n\nAprès 19 h, faites vite : elle attend\nun appel de sa soeur.",
+            "line": "TONALITÉ... NUMÉROTATION...",
+            "over": "VOUS AVEZ RACCROCHÉ",
+            "time": "Durée de l'appel : {{time}}",
+            "cost": "Prix de l'appel  : {{price}} EUR",
+            "comma": ",",
+            "notebook": "Mamie Josette a noté la somme\ndans son carnet, à la page\ndes choses à vous rappeler.",
+            "callAgain": "CONNEXION : rappeler",
+            "empty": "Tapez d'abord un numéro.",
+            "noTrack": "Pas de titre à ce numéro.",
+            "unknown": "Mot inconnu. Essayez le GUIDE.",
+            "lastSheet": "Il n'y a plus de page.",
+            "hello": "- Allô ? Qui est sur la ligne ?",
+            "words": {
+                "ulla": {
+                    "word": "ULLA",
+                    "answer": "Mamie a fait couper ce service."
+                },
+                "kevin": {
+                    "word": "KEVIN",
+                    "answer": "Il doit encore 2 euros à Mamie."
+                },
+                "sophie": {
+                    "word": "SOPHIE",
+                    "answer": "Chut. Elle ne sait pas."
+                },
+                "josette": {
+                    "word": "MAMIE",
+                    "answer": "Elle écoute sur le poste du salon."
+                },
+                "maxime": {
+                    "word": "MAXIME",
+                    "answer": "C'est moi. Je mange, revenez après."
+                },
+                "julien": {
+                    "word": "JULIEN",
+                    "answer": "Il a trouvé 4 fautes sur la page 1."
+                },
+                "pixel": {
+                    "word": "PIXEL",
+                    "answer": "Miaou. (0,34 EUR)"
+                },
+                "annuaire": {
+                    "word": "3611",
+                    "answer": "L'annuaire, c'est l'autre numéro."
+                }
+            },
+            "marmotWord": "MARMOTTE",
+            "gratinWord": "GRATIN",
+            "noGratin": "Recette gardée par Les Noyaux.",
+            "note": "3611 seulement !\n3615 = 0,34 €\nla minute\nJosette",
+            "keys": {
+                "sommaire": "Sommaire : la liste",
+                "annulation": "Annulation : effacer le mot",
+                "retour": "Retour",
+                "repetition": "Répétition : reprendre au début",
+                "guide": "Guide",
+                "correction": "Correction : effacer une lettre",
+                "suite": "Suite",
+                "envoi": "Envoi",
+                "connexion": "Connexion ou fin : raccrocher et rappeler",
+                "space": "Espace"
+            }
+        },
+        "washer": {
+            "program": "Programme",
+            "spinShort": "ESSORAGE",
+            "rpm": "ESSORAGE {{rpm}}",
+            "start": "DÉPART",
+            "stop": "ARRÊT",
+            "mixed": "MÉLANGÉ",
+            "again": "RINÇAGE+",
+            "filter": "FILTRE",
+            "soak": "PRÉLAVAGE",
+            "wash": "LAVAGE",
+            "rinse": "RINÇAGE",
+            "spin": "ESSORAGE",
+            "ready": "PRÊT",
+            "paused": "PAUSE",
+            "done": "TERMINÉ",
+            "lost": "Il manque une chaussette.",
+            "locked": "PORTE BLOQUÉE",
+            "programs": [
+                "Coton 90°",
+                "Couleurs 40°",
+                "Synthétiques",
+                "Laine",
+                "Délicat 30°",
+                "Rideaux",
+                "Jeans",
+                "Napperons",
+                "Baskets",
+                "Peluches"
+            ]
+        },
+        "loading": "Ça chauffe..."
+    }
+}

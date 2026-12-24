@@ -1,10 +1,12 @@
 import { create } from 'zustand';
 import i18n from '@/i18n';
+import { mentionsHomePage } from '@/apps/HomePage/address';
 import { onSessionReset } from '@/common/session';
 import { playSound } from '@/common/sound/playSound';
 import { Friend, FRIENDS } from '@/common/stores/contactsStore';
 import { createSettingsStore } from '@/common/stores/settingsStore';
 import { useUsersStore } from '@/common/stores/usersStore';
+import { noteGuest, tried } from '@/common/tips/triedStore';
 import { systemNow } from '@/common/utils/systemClock';
 import { delaysOf, topicOf } from './conversation';
 
@@ -47,6 +49,8 @@ interface MessengerState {
   signOut: () => void;
   setStatus: (status: Status) => void;
   send: (friend: Friend, text: string) => void;
+  /** L'ami envoie un message, après l'avoir tapé. */
+  receive: (friend: Friend, key: string, onSent?: () => void) => void;
   closeToast: () => void;
 }
 
@@ -91,7 +95,7 @@ export const useMessengerStore = create<MessengerState>((set, get) => {
     set({ toast });
     later(() => get().toast === toast && set({ toast: null }), TOAST_MS);
   };
-  const receive = (friend: Friend, key: string) => {
+  const receive: MessengerState['receive'] = (friend, key, onSent) => {
     const text = i18n.t(`Messenger:reply.${friend}.${key}`, { user: nicknameOf(), interpolation: { escapeValue: false } });
     const { read, type } = delaysOf(friend, text);
     later(() => edit(friend, () => ({ isTyping: true })), read);
@@ -100,6 +104,7 @@ export const useMessengerStore = create<MessengerState>((set, get) => {
       addLine(friend, friend, text);
       playSound('messengerMessage');
       if (!isConversationActive(friend)) announce({ friend, kind: 'message', text });
+      onSent?.();
     }, read + type);
   };
 
@@ -119,6 +124,7 @@ export const useMessengerStore = create<MessengerState>((set, get) => {
       later(() => {
         set({ presence: { ...get().presence, josette: 'online' } });
         announce({ friend: 'josette', kind: 'online', text: '' });
+        tried('messenger-mamie');
         playSound('messengerOnline');
       }, JOSETTE_MS);
     },
@@ -132,14 +138,25 @@ export const useMessengerStore = create<MessengerState>((set, get) => {
       const { presence, conversations } = get();
       if (presence[friend] === 'offline' || useMessengerSettings.getState().settings.blocked.includes(friend)) {
         addLine(friend, 'system', i18n.t('Messenger:undelivered', { text, interpolation: { escapeValue: false } }));
+        if (presence[friend] !== 'offline') tried('messenger-bloquer');
         return;
       }
       const count = conversations[friend]?.count ?? 0;
       edit(friend, () => ({ count: count + 1 }));
-      receive(friend, topicOf(text, count));
+      tried('messenger-discuter');
+      if (mentionsHomePage(text)) receive(friend, 'page', () => noteGuest(friend));
+      else receive(friend, topicOf(text, count));
     },
+    receive,
     closeToast: () => set({ toast: null }),
   };
 });
+
+/** Un ami parle le premier, s'il est là et que nous le sommes aussi. */
+export const hearFrom = (friend: Friend, key: string): void => {
+  const { status, presence, receive } = useMessengerStore.getState();
+  const isBlocked = useMessengerSettings.getState().settings.blocked.includes(friend);
+  if (status !== null && status !== 'connecting' && presence[friend] !== 'offline' && !isBlocked) receive(friend, key);
+};
 
 onSessionReset(() => useMessengerStore.getState().signOut());

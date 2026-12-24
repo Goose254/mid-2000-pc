@@ -6,6 +6,7 @@ import { openHelp } from '@/apps/HelpCenter/openHelp';
 import { openPath } from '@/apps/openPath';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { getWorkArea } from '@/common/utils/workArea';
 import MagnifierIcon from '@/assets/icons/magnifier.svg';
 import { Button } from '@/components/atoms/Button/Button';
@@ -46,7 +47,14 @@ export const MagnifierMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =
 
   const checkbox = (name: Toggle, x: number, y: number, width: number) => (
     <At box={[x, y, width, 16]}>
-      <Checkbox label={t(name)} checked={settings[name]} onChange={({ target }) => change({ [name]: target.checked })} />
+      <Checkbox
+        label={t(name)}
+        checked={settings[name]}
+        onChange={({ target }) => {
+          change({ [name]: target.checked });
+          if (name === 'isInverted') tried('loupe-negative');
+        }}
+      />
     </At>
   );
 

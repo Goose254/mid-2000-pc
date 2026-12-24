@@ -10,6 +10,7 @@ import Back from '@/assets/zone/spades-back.png';
 import Bidding from '@/assets/zone/spades-bidding.png';
 import Pieces from '@/assets/zone/spades-pieces.png';
 import Table from '@/assets/zone/spades-table.png';
+import { tried } from '@/common/tips/triedStore';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { Bid, collect, dealHand, DOUBLE_NIL, isNil, placeBid, playCard, SpadesGame, teamOf, trickWinner, whyIllegal } from '../spades';
 import * as layout from '../spadesLayout';
@@ -69,6 +70,7 @@ const SpadesTable: React.FC<{ zone: Zone }> = ({ zone }) => {
   const bid = (value: Bid) => {
     if (!isMyBid) return;
     setGame(placeBid(game, value));
+    if (value === DOUBLE_NIL) tried('atout-pique-zero-aveugle');
     // Le zéro en aveugle se joue ensuite cartes en main.
     setRevealed(true);
   };

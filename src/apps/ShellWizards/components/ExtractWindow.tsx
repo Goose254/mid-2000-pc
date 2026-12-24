@@ -8,6 +8,7 @@ import ExtractPicture from '@/assets/drives/wizard-extract.png';
 import CompressedIcon from '@/assets/icons/compressed-folder.svg';
 import { FsError, getBaseName, getParentPath, normalizePath, occupiedBytes, useFsStore } from '@/common/fs';
 import { conflictsIn, fsErrorMessage, transferFiles } from '@/common/fs/operations';
+import { tried } from '@/common/tips/triedStore';
 import { useProgress } from '@/common/utils/useProgress';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
@@ -81,8 +82,12 @@ export const ExtractWindow: React.FC<SingleWindowProps<ExtractLaunchArgs>> = ({ 
     const files = fs.readDir(archive).map(({ path }) => path);
     const error = transferFiles(files, directory, 'copy', conflictsIn(files, directory));
     setIsWorking(false);
-    if (error) setQuestion({ kind: 'error', text: error });
-    else goOn();
+    if (error) {
+      setQuestion({ kind: 'error', text: error });
+      return;
+    }
+    tried('assistant-extraction');
+    goOn();
   };
 
   const pages: WizardPage[] = [

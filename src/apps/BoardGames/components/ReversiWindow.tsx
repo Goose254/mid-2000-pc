@@ -4,6 +4,7 @@ import styles from './board.module.scss';
 
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { playSound } from '@/common/sound/playSound';
+import { tried } from '@/common/tips/triedStore';
 import ReversiIcon from '@/assets/icons/reversi.svg';
 import { bestMove, Board, count, flips, legalSquares, play, Side, startBoard } from '../reversi';
 import { LEVELS, squareName, THINK_MS } from '../board';
@@ -60,6 +61,11 @@ export const ReversiMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => 
   };
 
   const result = black === white ? 'draw' : black > white ? 'win' : 'lose';
+  const hasBeatenExpert = isOver && result === 'win' && level === LEVELS[2];
+  useEffect(() => {
+    if (hasBeatenExpert) tried('reversi-expert');
+  }, [hasBeatenExpert]);
+
   return (
     <BoardGameWindow
       windowId={windowId}

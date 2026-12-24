@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './panels.module.scss';
+import { tried } from '@/common/tips/triedStore';
 
 const PERIODS = { slowest: 2400, fastest: 400 };
 const DEFAULT_MS = 1060;
@@ -22,7 +23,10 @@ export const CaretBlink: React.FC<{ value: number | null; onChange: (value: numb
         step={100}
         aria-label={t('caret')}
         value={isSteady ? 0 : PERIODS.slowest - period}
-        onChange={({ target }) => onChange(target.value === '0' ? 0 : PERIODS.slowest - Number(target.value))}
+        onChange={({ target }) => {
+          onChange(target.value === '0' ? 0 : PERIODS.slowest - Number(target.value));
+          tried('curseur-clignotant');
+        }}
       />
       <span>{t('fast')}</span>
     </div>

@@ -226,12 +226,27 @@ const blank: Saver = (ctx, width, height) => () => {
   ctx.fillRect(0, 0, width, height);
 };
 
-const SAVERS: Record<ScreensaverId, Saver> = { pipes, stars, curves, marquee, logo, blank };
+const SAVERS: Record<Exclude<ScreensaverId, 'aquarium'>, Saver> = { pipes, stars, curves, marquee, logo, blank };
 
-export const SCREENSAVERS = Object.keys(SAVERS) as ScreensaverId[];
+/** Écrans de veille présents : ceux de Windows, et celui d'un programme installé. */
+export const availableSavers = (programs: { id: string }[]): ScreensaverId[] => [
+  ...(Object.keys(SAVERS) as ScreensaverId[]),
+  ...(programs.some(({ id }) => id === 'aquarium') ? (['aquarium'] as const) : []),
+];
 
 /** Anime un écran de veille sur un canvas ; retourne de quoi l'arrêter. */
 export const runSaver = (canvas: HTMLCanvasElement, id: ScreensaverId, text: string): (() => void) => {
+  if (id === 'aquarium') {
+    let isStopped = false;
+    let stop = () => undefined as void;
+    void import('@/apps/Shareware/aquarium/saver').then(({ runAquarium }) => {
+      if (!isStopped) stop = runAquarium(canvas);
+    });
+    return () => {
+      isStopped = true;
+      stop();
+    };
+  }
   const ctx = canvas.getContext('2d');
   if (!ctx) return () => undefined;
   const drawFrame = SAVERS[id](ctx, canvas.width, canvas.height, text);

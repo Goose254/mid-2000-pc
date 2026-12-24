@@ -5,11 +5,12 @@
  */
 import { create } from 'zustand';
 import { useFsStore } from '../fs/fsStore';
-import { isRemovable, occupiedBytes } from '../fs/media';
+import { isRemovable, mediumIn, occupiedBytes } from '../fs/media';
 import { conflictsIn, transferFiles } from '../fs/operations';
 import { splitPath } from '../fs/paths';
 import { playDriveNoise } from '../sound/driveNoise';
 import { onSessionReset } from '../session';
+import { tried } from '../tips/triedStore';
 
 export type TransferOp = 'copy' | 'move';
 
@@ -111,7 +112,9 @@ export const useFileJobsStore = create<FileJobsState>((set, get) => {
       const job = get().jobs.find((candidate) => candidate.id === id);
       if (!job) return;
       drop(id);
-      job.onDone(transferFiles(job.paths, job.dir, job.op, job.replacing));
+      const failure = transferFiles(job.paths, job.dir, job.op, job.replacing);
+      if (failure && splitPath(job.dir).drive === 'A:' && !mediumIn(useFsStore.getState().media, 'A:')) tried('disquette-retiree');
+      job.onDone(failure);
     },
   };
 });

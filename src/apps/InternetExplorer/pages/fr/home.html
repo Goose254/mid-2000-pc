@@ -9,6 +9,7 @@
   .tabs a { color: #003399; margin-right: 14px; text-decoration: none; }
   .search { text-align: center; padding: 14px; background: #eef4ff; border-bottom: 1px solid #99b3e6; }
   .search input[type=text] { width: 45%; border: 1px solid #003399; padding: 2px; }
+  .perso { padding: 7px 14px; background: #ffffcc; border-bottom: 1px solid #ffcc00; text-align: center; font-weight: bold; }
   .cols { display: flex; flex-wrap: wrap; gap: 12px; padding: 12px; }
   .box { flex: 1; min-width: 170px; border: 1px solid #99b3e6; }
   .box h3 { margin: 0; padding: 3px 6px; background: #3366cc; color: #fff; font-size: 11px; }
@@ -21,8 +22,9 @@
   @keyframes blink { 50% { opacity: 0; } }
 </style>
 <div class="top"><div class="logo">Toile<span>2000</span></div>Le portail de ceux qui surfent &nbsp;|&nbsp; {{date}}</div>
-<div class="tabs"><a href="http://www.toile2000.pc/">Accueil</a><a href="http://www.bidouille.pc/">Forum</a><a href="http://www.telecharge.pc/">Téléchargements</a><a href="http://www.astuces-xp.pc/">Astuces</a><a href="http://membres.toile2000.pc/kevin/">Pages perso</a></div>
+<div class="tabs"><a href="http://www.toile2000.pc/">Accueil</a><a href="http://www.bidouille.pc/">Forum</a><a href="http://www.telecharge.pc/">Téléchargements</a><a href="http://www.astuces-xp.pc/">Astuces</a><a href="http://membres.toile2000.pc/kevin/">Pages perso</a><a href="{{homePage}}">Ma page</a></div>
 <form class="search" action="http://www.toile2000.pc/recherche"><b>Rechercher sur la Toile :</b> <input type="text" name="q" aria-label="Rechercher"> <input type="submit" value="Trouver !"></form>
+<div class="perso">{{homePageLine}} <a href="{{homePage}}">Voir ma page</a></div>
 <div class="cols">
   <div class="box"><h3>L'annuaire</h3><ul>
     <li><a href="http://www.bidouille.pc/">Informatique</a> <small>(4 sujets)</small></li>
@@ -31,9 +33,9 @@
     <li><a href="http://www.habillage-xp.pc/">Thèmes pour Windows XP</a> <span class="new">NEW</span></li>
     <li><a href="http://www.essayez-moi.pc/">Partagiciels</a> <small>(3)</small> <span class="new">NEW</span></li>
     <li><a href="http://www.astuces-xp.pc/">Windows XP</a> <span class="new">NEW</span></li>
-    <li><a href="http://membres.toile2000.pc/kevin/">Pages personnelles</a> <small>(2)</small><br><small><a href="http://membres.toile2000.pc/kevin/">Kévin</a>, <a href="http://vincent.douay.pc/">Vincent Douay</a></small></li>
+    <li><a href="http://membres.toile2000.pc/kevin/">Pages personnelles</a> <small>(3)</small><br><small><a href="{{homePage}}">{{user}}</a>, <a href="http://membres.toile2000.pc/kevin/">Kévin</a>, <a href="http://vincent.douay.pc/">Vincent Douay</a></small></li>
   </ul></div>
-  <div class="box"><h3>À la une</h3>
+  <div class="box"><h3>À la une</h3>{{siteOfTheDay}}
     <p><b>Windows XP débarque !</b><br>Adieu le gris, bonjour la colline verte. Nos testeurs sont formels : le bouton Démarrer est désormais… vert.</p>
     <p><b>Le 56k a-t-il dit son dernier mot ?</b><br>L'ADSL arrive dans les campagnes. Maman pourra bientôt téléphoner pendant que vous surfez.</p>
     <p><b>Jeu :</b> <a href="http://www.essayez-moi.pc/doom">DOOM tourne aussi sur ce PC</a>. Le premier épisode est offert.</p>

@@ -6,6 +6,7 @@ import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { DriveLetter, FsError, isValidLabel, mediumIn, useFsStore } from '@/common/fs';
 import { playDriveNoise } from '@/common/sound/driveNoise';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { systemNow } from '@/common/utils/systemClock';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
@@ -62,6 +63,7 @@ export const FormatWindow: React.FC<SingleWindowProps<DriveLaunchArgs>> = ({ win
     setIsRunning(false);
     try {
       useFsStore.getState().formatDrive(drive, isBootable ? '' : label.trim().toUpperCase(), isBootable ? bootDiskFiles(systemNow()) : []);
+      tried(isBootable ? 'disquette-demarrage' : 'disquette-formater');
       setMessage({ icon: 'info', text: t('done') });
     } catch (error) {
       setMessage({ icon: 'error', text: t(error instanceof FsError && error.code === 'EREADONLYDISK' ? 'protected' : 'failed') });

@@ -32,9 +32,9 @@ const FORMER_KEYS = ['desktop-icon-positions-v1', 'minesweeper-options-v1'];
 /**
  * Ce que Windows laisse tel quel : le disque (traité à part), les points
  * eux-mêmes, les comptes, le courrier, l'historique, les favoris, le journal,
- * et ce qui appartient à la machine (heure, BIOS).
+ * ce qui appartient à la machine (heure, BIOS), et ce que l'on a gagné en jouant.
  */
-const EXCLUDED = ['fs', 'restore', 'users', 'mail', 'contacts', 'messenger', 'recent', 'browser', 'web', 'events', 'tour', 'cmos', 'clock-offset', 'task-check'];
+const EXCLUDED = ['fs', 'restore', 'users', 'mail', 'contacts', 'messenger', 'recent', 'browser', 'web', 'events', 'tour', 'cmos', 'clock-offset', 'task-check', 'tried', 'licences', 'home-page'];
 
 const isSetting = (key: string): boolean =>
   FORMER_KEYS.includes(key) || (key.startsWith(PREFIX) && !EXCLUDED.some((name) => new RegExp(`^${PREFIX}${name}-(v\\d|point)`).test(key)));

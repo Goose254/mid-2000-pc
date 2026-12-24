@@ -8,6 +8,7 @@
  * l'interface sait expliquer.
  */
 import { FsError } from '@/common/fs';
+import { tried } from '@/common/tips/triedStore';
 import { ExplorerItem, TRASH_KEY_PREFIX } from './items';
 
 /** L'élément affiché vient-il de la Corbeille ? */
@@ -54,6 +55,7 @@ export const restoreTrashItems = (
 
     try {
       restore(id);
+      tried('corbeille-restaurer');
     } catch (error) {
       failures.push({ name: item.name, reason: failureReason(error) });
     }

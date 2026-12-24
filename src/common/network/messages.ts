@@ -1,6 +1,7 @@
 /** « net send » : le service Affichage des messages. */
 import { create } from 'zustand';
 import { readStored, removeStored, writeStored } from '../utils/storage';
+import { tried } from '../tips/triedStore';
 import { hasService, Host, isReachable } from './hosts';
 import { LINK, onLinkChange } from './link';
 import { currentMachine, machineStorage } from './machine';
@@ -26,6 +27,7 @@ const collect = (): void => {
   const received = keys.map((key) => readStored(key) as NetMessage | null).filter((message) => message !== null);
   keys.forEach((key) => removeStored(key));
   useMessagesStore.setState(({ messages }) => ({ messages: [...messages, ...received] }));
+  if (currentMachine() === 'bureau') tried('activer-affichage-messages');
 };
 
 export const receiveMessages = (): (() => void) => {
@@ -42,6 +44,7 @@ export const sendMessage = (host: Host, message: NetMessage): boolean => {
   else {
     count += 1;
     writeStored(`${LINK.message}${Date.now()}-${String(count).padStart(4, '0')}`, message, host.id);
+    if (host.id === 'salon') tried('net-send-salon');
   }
   return true;
 };

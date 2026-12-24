@@ -4,6 +4,7 @@ import { generateNodeId } from '../fs/tree';
 import { machineStorage } from '../network/machine';
 import { readStored, writeStored } from '../utils/storage';
 import { systemNow } from '../utils/systemClock';
+import { tried } from '../tips/triedStore';
 import { parseBootIni } from './bootTarget';
 
 /** Tout le disque dur, en octets. */
@@ -70,9 +71,9 @@ export const repairedRoot = (before: FsFolderNode, now = systemNow()): FsFolderN
 /** Un dossier `\WINDOWS` que l'on pourrait réparer ou écraser. */
 export const hasWindows = (root: FsFolderNode): boolean => root.fileSystem !== 'none' && system32(root) !== null;
 
-/** Ce qui appartient à la machine, pas à Windows. */
-const MACHINE_KEYS = /^mid-2000-pc-(cmos|clock-offset|fs)-v1$/;
-const isWindowsKey = (key: string): boolean => /^(mid-2000-pc|desktop|minesweeper)-/.test(key) && !MACHINE_KEYS.test(key);
+/** Ce qui n'est pas dans Windows : la machine d'abord, puis ce qui est en ligne (page perso, licences, astuces essayées). */
+const KEPT_KEYS = /^mid-2000-pc-(cmos|clock-offset|fs|home-page|licences|tried)-v1$/;
+export const isWindowsKey = (key: string): boolean => /^(mid-2000-pc|desktop|minesweeper)-/.test(key) && !KEPT_KEYS.test(key);
 
 const OOBE_KEY = 'mid-2000-pc-oobe-v1';
 
@@ -101,6 +102,7 @@ export const finishSetup = (mode: SetupMode): void => {
   if (folder) folder.children = folder.children.filter(({ name }) => name !== ANSWER_FILE);
   replaceRoot(next, true);
   if (mode === 'fresh') machineStorage.setItem(OOBE_KEY, '1');
+  tried(mode === 'fresh' ? 'reinstaller-windows' : 'reparer-windows-avec-le-cd');
 };
 
 /** Premier démarrage d'un Windows neuf : on lui dit qui va l'utiliser. */

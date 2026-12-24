@@ -79,7 +79,8 @@
         "powerText": "Pour ajuster les paramètres d'alimentation du moniteur et économiser l'énergie, cliquez sur Gestion de l'alimentation.",
         "powerButton": "Gestion de l'alimentation...",
         "noOptions": "Cet écran de veille n'a aucune option à définir.",
-        "marqueeOptions": "Options du texte défilant"
+        "marqueeOptions": "Options du texte défilant",
+        "aquarium": "Aquarium"
     },
     "appearance": {
         "style": "Fenêtres et boutons :",

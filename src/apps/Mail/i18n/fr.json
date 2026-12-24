@@ -142,6 +142,11 @@
             "from": "Sophie",
             "subject": "Fw: Fw: Fw: A LIRE !! (ne casse pas la chaîne)",
             "body": "je sais que c'est bidon mais on sait jamais lol\n\n> > > Envoie ce message à 10 personnes avant minuit.\n> > >\n> > > Bernard ne l'a pas fait : son imprimante n'a plus jamais eu d'encre.\n> > > Monique l'a envoyé à 12 personnes : elle a retrouvé la télécommande.\n> > >\n> > > Ce message a déjà fait 7 fois le tour du monde, dont une fois par erreur."
+        },
+        "page": {
+            "from": "Toile 2000",
+            "subject": "[Toile 2000] Votre page perso est en ligne",
+            "body": "Bonjour {{user}},\n\nVotre espace de 5 Mo vient d'ouvrir. Il est à votre nom, il est vide et son compteur marque zéro :\n\n   {{url}}\n\nPour avoir des visites, cliquez sur Actualiser. Ensuite, tout ce que vous essayez dans Windows peut faire une astuce à publier : les visiteurs viennent surtout pour ça.\n\nVous n'avez rien demandé ? C'était la deuxième petite case.\n\nToile 2000, service des pages perso"
         }
     },
     "bounce": {
@@ -153,25 +158,29 @@
             "question": "bonne question !! je sais pas du tout lol\ndemande sur le forum de Bidouille PC ils savent tout\n\nKévin",
             "first": "mdr excellent !!\nau fait t'as signé mon livre d'or ? j'en suis à 14 visites dont 9 c'est moi\n\n@++ Kévin",
             "second": "ouais carrément\nje te laisse ma soeur veut téléphoner et ça va couper le mod",
-            "third": "trop bien {{user}} !\nce week-end je refais tout le site en Flash, tu vas voir\n\nKévin, webmaster"
+            "third": "trop bien {{user}} !\nce week-end je refais tout le site en Flash, tu vas voir\n\nKévin, webmaster",
+            "page": "OUAH t'as une page toi aussi !!!\nj'y suis allé 3 fois mais c'est toujours la même chose, il faut un compteur plus gros\n\n@++ Kévin"
         },
         "josette": {
             "question": "MON GRAND,\nJE DEMANDE À TON GRAND-PÈRE ET JE TE RÉPONDS PAR LA POSTE, C'EST PLUS SÛR.\nBISOUS\nMAMIE",
             "first": "QUELLE JOIE D'AVOIR DE TES NOUVELLES, JE L'AI IMPRIMÉ POUR LE METTRE SUR LE FRIGO.\nGROS BISOUS\nMAMIE",
             "second": "j'ai trouvé la touche pour les petites lettres !\nMAINTENANT JE NE SAIS PLUS OÙ ELLE EST.\nBISOUS\nMAMIE",
-            "third": "MERCI MON GRAND. LE SOLITAIRE EST TRÈS BIEN MAIS JE PERDS TOUJOURS.\nVIENS DIMANCHE, IL Y AURA UNE TARTE.\nMAMIE"
+            "third": "MERCI MON GRAND. LE SOLITAIRE EST TRÈS BIEN MAIS JE PERDS TOUJOURS.\nVIENS DIMANCHE, IL Y AURA UNE TARTE.\nMAMIE",
+            "page": "MON GRAND,\nJ'AI VU TON SITE. TON GRAND-PÈRE L'A IMPRIMÉ EN ENTIER, ÇA FAIT UNE PAGE ET DEMIE.\nBISOUS\nMAMIE"
         },
         "sophie": {
             "question": "jsp !! viens sur Messenger ce soir on en parle ;-)\n\nbiz\nSoph",
             "first": "coucouuu\ncontente d'avoir de tes nouvelles ! t'as fait suivre la chaîne au moins ??\n\nbiz\nSoph",
             "second": "oh trop drôle :-D\nje viens de changer mon pseudo sur Messenger y a plein d'étoiles dedans\n\nbiz",
-            "third": "ok ça marche pour moi !\njte ferai une compil sur CD\n\nbiz\nSoph"
+            "third": "ok ça marche pour moi !\njte ferai une compil sur CD\n\nbiz\nSoph",
+            "page": "j'ai mis ton site dans mes favoris juste avant la météo !!\n\nbiz\nSoph"
         },
         "julien": {
             "question": "Bonjour,\n\nAs-tu essayé de redémarrer ? Sinon, vide le dossier Temp et défragmente. Ça règle 80 % des problèmes.\n\nJulien, modérateur",
             "first": "Bonjour,\n\nBien reçu. Pense à utiliser la fonction Recherche du forum la prochaine fois.\n\nJulien, modérateur",
             "second": "Salut {{user}},\n\nMerci pour l'info, je l'ai ajoutée à la FAQ. Au fait, je viens de passer à 512 Mo de RAM : c'est le jour et la nuit.\n\nJulien",
-            "third": "Salut,\n\nSujet résolu, je verrouille.\n\nJulien"
+            "third": "Salut,\n\nSujet résolu, je verrouille.\n\nJulien",
+            "page": "Bonjour,\n\nPage consultée. Trois remarques sur le code, une sur les couleurs. J'ai quand même mis le lien dans ma signature.\n\nJulien, modérateur"
         }
     },
     "book": {

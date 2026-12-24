@@ -33,7 +33,7 @@ its windows, taskbar and Start menu.
   Connection, and a command prompt (`dir`, `copy`, `tree`, `.bat` files).
   Documents print, with page setup and preview.
 - **Internet Explorer**: a small period Web that ships with the PC, history,
-  favorites, downloads to the virtual disk, security options.
+  favorites, downloads to the virtual disk, security options, a pop-up blocker.
 - **Real programs to install**: the "Essayez-Moi" site offers shareware written
   in Rust for this project. You download, install and uninstall it; each program
   runs on its own, can stop responding or crash, and can be ended from Task
@@ -41,6 +41,18 @@ its windows, taskbar and Start menu.
 - **DOOM**: the first episode, to download from the same place. Keyboard, mouse,
   music, games saved on the virtual disk, and full screen. Owners of the full game
   can add their own levels file: it stays in the browser.
+- **Your own home page**: an endless game inside Internet Explorer, in the manner
+  of Cookie Clicker. Visits earn points, points buy spinning stars, a guestbook or
+  a webring; the page fills up and people start to come. Whatever you try in
+  Windows is published on it, and helps it grow.
+- **Seven programs to win there**: Pixel, a cat who lives on the desktop, Desk
+  Smasher, Fish Tank, Zero Gravity, Cube and its four desktops, the Gratin demo,
+  and Zicamp, the skinned player. Each can be tried for one minute, as many times as
+  you like. "Unlock everything", on their site or with `?tout=1` in the address,
+  gives them all without playing. Nothing that belongs to Windows is locked.
+- **What is there to do?** [A-ESSAYER.en.md](A-ESSAYER.en.md) says, for each thing
+  to try, where to go, what to do and what happens. The simulator's "XP Tips" site
+  shows the same inventory and ticks what has been tried.
 - **Mail and messaging**: Outlook Express, Address Book and Windows Messenger,
   with correspondents who live inside the PC.
 - **Games**: Minesweeper, Solitaire, FreeCell, Spider Solitaire, Hearts,
@@ -139,6 +151,18 @@ simulator's components. The `.wasm` files are versioned: Rust is only needed to
 rebuild them (`npm run programs`). To write one, see
 [programs/README.md](programs/README.md) (in French). DOOM stands apart, with its
 origin and licence: [programs/doom/README.md](programs/doom/README.md) (in French).
+
+**Home page and programs to win.** `src/apps/HomePage/engine` holds the whole game
+(prices, visits, upgrades, trophies) and displays nothing; `store.ts` moves it
+forward while a window shows the page, and `components` draws it. The programs live
+in `src/apps/Shareware`: their `.exe` only names a folder, loaded at launch. Only
+these two folders know about licences; a test checks that nothing in Windows depends
+on them.
+
+**Inventory.** A new feature comes with its entry in `A-ESSAYER.md` and
+`A-ESSAYER.en.md`, and with a call to `tried('identifier')` where it happens. The
+tests in `src/common/tips` fail when a program, a web page or an entry has been
+forgotten.
 
 **Tests.** Vitest covers the logic that has no interface: file system, windows,
 registry, commands, document formats, game rules. Playwright (`e2e/`) checks the

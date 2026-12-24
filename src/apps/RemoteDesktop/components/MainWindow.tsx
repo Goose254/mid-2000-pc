@@ -8,6 +8,7 @@ import { getBaseName, useFsStore } from '@/common/fs';
 import { fsErrorMessage } from '@/common/fs/operations';
 import { useCurrentUser } from '@/common/stores/usersStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { getWorkArea } from '@/common/utils/workArea';
 import BannerLine from '@/assets/remote-desktop/banner-line.png';
 import Banner from '@/assets/remote-desktop/banner.png';
@@ -125,6 +126,7 @@ export const RemoteDesktopMainWindow: React.FC<SingleWindowProps<DocumentLaunchA
       if (outcome === 'connected') {
         setOpen(null);
         setInSession(true);
+        tried('bureau-a-distance');
       } else setOpen({ kind: 'ended', message: t(outcome) });
     }, DELAYS[outcome]);
     return () => clearTimeout(timer);

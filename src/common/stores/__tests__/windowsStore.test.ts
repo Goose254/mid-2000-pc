@@ -562,6 +562,21 @@ describe('sélecteurs de la barre des tâches et du bureau', () => {
   });
 });
 
+describe('bureaux du Cube', () => {
+  it('ne montre et n’active que les fenêtres du bureau regardé, et les garde toutes', () => {
+    open('ici');
+    open('ailleurs');
+    store().showOnly((id) => id === 'ici');
+    expect(win('ailleurs').isElsewhere).toBe(true);
+    expect(activeIds()).toEqual(['ici']);
+    expect(selectTaskbarWindows(store().windows).every(({ isElsewhere }) => !isElsewhere)).toBe(true);
+
+    store().showOnly(() => true);
+    expect(store().windows.some(({ isElsewhere }) => isElsewhere)).toBe(false);
+    expect(ids()).toEqual(['ici', 'ailleurs']);
+  });
+});
+
 describe('restauration', () => {
   it('rend visible et active une fenêtre réduite', () => {
     open('a');

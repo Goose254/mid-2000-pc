@@ -7,6 +7,7 @@ import { useAppsStore } from '@/common/stores/appsStore';
 import { useBalloonStore } from '@/common/stores/balloonStore';
 import { logEvent } from '@/common/stores/eventLogStore';
 import { createSettingsStore } from '@/common/stores/settingsStore';
+import { tried } from '@/common/tips/triedStore';
 import { autoPlay } from './autoPlay';
 import type { BurnLaunchArgs, DriveLaunchArgs } from './launchArgs';
 import { lostWrites } from './writeBehind';
@@ -92,11 +93,13 @@ export const pullMedium = (drive: DriveLetter): void => {
   if (!lost) return;
   useBalloonStore.getState().show({ anchor: 'clock', title: text('usb.lostTitle'), text: text('usb.lostText', { file: lost.file, interpolation: { escapeValue: false } }), icon: 'warning' });
   logEvent('system', 'warning', 'Fastfat', 50, 'writeLost', { file: lost.file });
+  tried('cle-usb-arrachee');
 };
 
 /** « Retirer en toute sécurité » : la clé part, et Windows confirme. */
 export const removeSafely = (): void => {
   if (!mediumInDrive('E:')) return;
   ejectMedium('E:');
+  tried('cle-usb-retrait');
   useBalloonStore.getState().show({ anchor: 'clock', title: text('usb.safeTitle'), text: text('usb.safeText', { name: text('usb.name') }), icon: 'info' });
 };

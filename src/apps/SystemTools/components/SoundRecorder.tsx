@@ -11,6 +11,7 @@ import { masterVolume } from '@/common/sound/soundStore';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useWindowKeys } from '@/common/utils/useWindowKeys';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { MenuBar } from '@/components/molecules/MenuBar/MenuBar';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
@@ -200,11 +201,13 @@ export const SoundRecorderMainWindow: React.FC<SingleWindowProps<DocumentLaunchA
       setMode('idle');
     };
     recorder.start();
+    tried('magnetophone-voix-acceleree');
     setMode('recording');
   };
 
   const applyEffect = (effect: (samples: Float32Array) => Float32Array) => () => {
     const next = effect(samples);
+    if (effect === reverse) tried('magnetophone-a-l-envers');
     setSamples(next);
     setPosition((current) => Math.min(current, next.length / SAMPLE_RATE));
     setIsModified(true);

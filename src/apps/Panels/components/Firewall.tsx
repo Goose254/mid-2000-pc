@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { openHelp } from '@/apps/HelpCenter/openHelp';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { FIREWALL_DEFAULTS, FirewallProgram, FirewallSettings, useSecurityStore } from '@/common/stores/securityStore';
+import { tried } from '@/common/tips/triedStore';
 import { useSettingsDraft } from '@/common/utils/useSettingsDraft';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
@@ -30,11 +31,15 @@ export const FirewallMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =>
   const { t } = useTranslation('Panels', { keyPrefix: 'firewall' });
   const { draft, edit, hasChanges, apply } = useSettingsDraft(useSecurityStore);
   const page = { windowId, settings: draft, onEdit: edit };
+  const submit = () => {
+    apply();
+    if (!draft.isFirewallOn) tried('couper-le-pare-feu');
+  };
   return (
     <SheetWindow
       windowId={windowId}
       hasChanges={hasChanges}
-      onApply={apply}
+      onApply={submit}
       tabs={[
         { label: t('general'), content: <GeneralPage {...page} /> },
         { label: t('exceptions'), content: <ExceptionsPage {...page} /> },

@@ -9,6 +9,7 @@ import CleanupPicture from '@/assets/drives/wizard-cleanup.png';
 import CleanupIcon from '@/assets/icons/desktop-place.svg';
 import { childPath, extensionOf, useFsStore } from '@/common/fs';
 import { conflictsIn, transferFiles } from '@/common/fs/operations';
+import { tried } from '@/common/tips/triedStore';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { CheckList } from '@/components/organisms/DialogPage/lists';
 import { Wizard, WizardPage } from '@/components/organisms/Wizard/Wizard';
@@ -33,6 +34,7 @@ export const CleanupWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
     const paths = moved.map(({ key }) => key);
     const failure = transferFiles(paths, folder, 'move', conflictsIn(paths, folder));
     setError(failure);
+    if (failure === null) tried('nettoyage-bureau');
     return failure === null;
   };
 

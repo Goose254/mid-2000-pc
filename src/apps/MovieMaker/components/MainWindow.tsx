@@ -10,6 +10,7 @@ import { AUDIO_EXTENSIONS, fileKind, getBaseName, IMAGE_EXTENSIONS, useFsStore }
 import { fsErrorMessage } from '@/common/fs/operations';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { useWindowKeys } from '@/common/utils/useWindowKeys';
 import { imageSource } from '@/common/wallpapers';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
@@ -207,6 +208,7 @@ export const MovieMakerWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> =
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', end);
       if (next === before) return;
+      tried('film-etirer-clip');
       setPast([...past.slice(-49), before]);
       setFuture([]);
     };
@@ -462,6 +464,7 @@ export const MovieMakerWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> =
           filters={[{ label: t('musicFiles'), extensions: [...AUDIO_EXTENSIONS] }]}
           onSelect={(music) => {
             edit({ ...movie, music });
+            tried('film-voix-en-bande-son');
             setDialog(null);
           }}
           onClose={() => setDialog(null)}
@@ -493,6 +496,7 @@ export const MovieMakerWindow: React.FC<SingleWindowProps<DocumentLaunchArgs>> =
           onSubmit={(clip, place) => {
             if (dialog === 'editTitle') change(clip);
             else edit(insertClip(movie, clip, { start: 0, before: selectedIndex, end: movie.clips.length }[place]));
+            tried('film-diaporama-titre');
           }}
           onClose={() => setDialog(null)}
         />

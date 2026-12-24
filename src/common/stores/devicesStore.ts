@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { create } from 'zustand';
 
 import type { DriverInfo } from '../drivers/inf';
+import { tried } from '../tips/triedStore';
 import { Device, DEVICES } from './deviceCatalog';
 import { useNetworkStore } from './networkStore';
 import { createSettingsStore } from './settingsStore';
@@ -75,6 +76,7 @@ export const setDeviceEnabled = (id: string, isEnabled: boolean): void => {
   const { settings, change } = useDevicesStore.getState();
   const others = settings.disabled.filter((other) => other !== id);
   change({ disabled: isEnabled ? others : [...others, id] });
+  if (!isEnabled) tried('desactiver-lecteur-cd');
 };
 
 /** Désinstallé, un périphérique ne sert plus, jusqu'à ce que Windows le retrouve. */

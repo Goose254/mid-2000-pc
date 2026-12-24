@@ -142,6 +142,11 @@
             "from": "Sophie",
             "subject": "Fw: Fw: Fw: READ THIS!! (do not break the chain)",
             "body": "i know its fake but you never know lol\n\n> > > Send this message to 10 people before midnight.\n> > >\n> > > Bernard did not: his printer never had ink again.\n> > > Monica sent it to 12 people: she found the remote control.\n> > >\n> > > This message has already gone around the world 7 times, once by mistake."
+        },
+        "page": {
+            "from": "Web 2000",
+            "subject": "[Web 2000] Your home page is online",
+            "body": "Hello {{user}},\n\nYour 5 MB of space just opened. It is in your name, it is empty and its counter says zero:\n\n   {{url}}\n\nTo get visits, click Refresh. After that, everything you try in Windows can become a tip to publish: that is what visitors really come for.\n\nYou did not ask for anything? That was the second little box.\n\nWeb 2000, home pages department"
         }
     },
     "bounce": {
@@ -153,25 +158,29 @@
             "question": "good question!! i have no idea lol\nask on the Tinker PC forum they know everything\n\nKevin",
             "first": "lol excellent!!\nbtw did you sign my guestbook? im at 14 visits, 9 of them are me\n\ncya Kevin",
             "second": "yeah totally\ngotta go my sister wants to use the phone and its gonna cut the mod",
-            "third": "awesome {{user}}!\nthis weekend im redoing the whole site in Flash, youll see\n\nKevin, webmaster"
+            "third": "awesome {{user}}!\nthis weekend im redoing the whole site in Flash, youll see\n\nKevin, webmaster",
+            "page": "WOW u have a page too!!!\ni went 3 times but its always the same thing, u need a bigger counter\n\ncya Kevin"
         },
         "josette": {
             "question": "DEAR,\nI WILL ASK YOUR GRANDFATHER AND ANSWER BY POST, IT IS SAFER.\nLOVE\nGRANDMA",
             "first": "SO HAPPY TO HEAR FROM YOU, I PRINTED IT AND PUT IT ON THE FRIDGE.\nLOVE\nGRANDMA",
             "second": "i found the key for the small letters!\nNOW I DO NOT KNOW WHERE IT IS.\nLOVE\nGRANDMA",
-            "third": "THANK YOU DEAR. THE SOLITAIRE IS VERY NICE BUT I ALWAYS LOSE.\nCOME ON SUNDAY, THERE WILL BE PIE.\nGRANDMA"
+            "third": "THANK YOU DEAR. THE SOLITAIRE IS VERY NICE BUT I ALWAYS LOSE.\nCOME ON SUNDAY, THERE WILL BE PIE.\nGRANDMA",
+            "page": "DEAR,\nI SAW YOUR SITE. YOUR GRANDFATHER PRINTED ALL OF IT, IT IS A PAGE AND A HALF.\nLOVE\nGRANDMA"
         },
         "sophie": {
             "question": "dunno!! come on Messenger tonight well talk ;-)\n\nxx\nSoph",
             "first": "heyyy\nhappy to hear from you! you did forward the chain right??\n\nxx\nSoph",
             "second": "omg so funny :-D\ni just changed my Messenger name its full of stars\n\nxx",
-            "third": "ok works for me!\nill burn you a mix CD\n\nxx\nSoph"
+            "third": "ok works for me!\nill burn you a mix CD\n\nxx\nSoph",
+            "page": "i put your site in my favorites right before the weather!!\n\nxx\nSoph"
         },
         "julien": {
             "question": "Hello,\n\nHave you tried restarting? Otherwise empty the Temp folder and defragment. That solves 80% of problems.\n\nJulien, moderator",
             "first": "Hello,\n\nGot it. Please use the forum search next time.\n\nJulien, moderator",
             "second": "Hi {{user}},\n\nThanks for the info, I added it to the FAQ. By the way, I just upgraded to 512 MB of RAM: night and day.\n\nJulien",
-            "third": "Hi,\n\nTopic solved, locking.\n\nJulien"
+            "third": "Hi,\n\nTopic solved, locking.\n\nJulien",
+            "page": "Hello,\n\nPage visited. Three remarks about the code, one about the colors. I put the link in my signature anyway.\n\nJulien, moderator"
         }
     },
     "book": {

@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import styles from './browser.module.scss';
 
 import { resolveLink } from '../address';
-import type { PreparedPage } from '../sanitize';
+import { followTips } from '../tipsSite';
 import { optionsStyle, useWebOptions } from '../webOptions';
 
 /** Taille, police et liens d'une page qui ne dit rien de son apparence. */
@@ -13,12 +13,7 @@ const DEFAULT_STYLE = `
   img { max-width: 100%; }
 `;
 
-interface PageViewProps {
-  page: PreparedPage;
-  /** Adresse de la page, à laquelle ses liens se rapportent. */
-  url: string;
-  /** Zoom de « Taille du texte ». */
-  zoom: number;
+export interface PageViewHandlers {
   onNavigate: (url: string) => void;
   /** Adresse du lien survolé, pour la barre d'état. */
   onHover: (url: string | null) => void;
@@ -26,11 +21,20 @@ interface PageViewProps {
   onMenu: (menu: { x: number; y: number; link: string | null }) => void;
 }
 
+interface PageViewProps extends PageViewHandlers {
+  /** Racine de la page, de classe `page-body`. */
+  root: HTMLElement;
+  /** Adresse de la page, à laquelle ses liens se rapportent. */
+  url: string;
+  /** Zoom de « Taille du texte ». */
+  zoom: number;
+}
+
 /**
  * Page affichée dans un arbre d'ombre : ses styles ne débordent pas sur le
  * Bureau, et les événements de souris continuent d'atteindre les fenêtres.
  */
-export const PageView: React.FC<PageViewProps> = ({ page, url, zoom, onNavigate, onHover, onMenu }) => {
+export const PageView: React.FC<PageViewProps> = ({ root: page, url, zoom, onNavigate, onHover, onMenu }) => {
   const hostRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<HTMLDivElement>(null);
   const handlersRef = useRef({ url, onNavigate, onHover, onMenu });
@@ -47,9 +51,20 @@ export const PageView: React.FC<PageViewProps> = ({ page, url, zoom, onNavigate,
     style.textContent = DEFAULT_STYLE;
     optionsRef.current = document.createElement('style');
     optionsRef.current.textContent = optionsStyle(useWebOptions.getState().settings);
-    root.replaceChildren(style, page.root, optionsRef.current);
+    root.replaceChildren(style, page, optionsRef.current);
     viewRef.current?.scrollTo(0, 0);
     handlersRef.current.onHover(null);
+
+    /** Va à l'endroit que désigne la fin de l'adresse, et le marque : `:target` ignore les adresses d'ici. */
+    const goTo = (anchor: string | undefined) => {
+      const element = anchor && root.getElementById(anchor);
+      if (!element) return;
+      root.querySelector('[data-target]')?.removeAttribute('data-target');
+      element.setAttribute('data-target', '');
+      element.scrollIntoView();
+    };
+    goTo(handlersRef.current.url.split('#')[1]);
+    const unfollow = followTips(page);
 
     const linkOf = (event: Event): string | null => {
       const anchor = (event.target as Element).closest?.('a[href]');
@@ -61,7 +76,7 @@ export const PageView: React.FC<PageViewProps> = ({ page, url, zoom, onNavigate,
       if (!link) return;
       event.preventDefault();
       const [target, anchor] = link.split('#');
-      if (anchor && target === handlersRef.current.url.split('#')[0]) root.getElementById(anchor)?.scrollIntoView();
+      if (anchor && target === handlersRef.current.url.split('#')[0]) goTo(anchor);
       else handlersRef.current.onNavigate(link);
     };
     const handleSubmit = (event: Event) => {
@@ -85,6 +100,7 @@ export const PageView: React.FC<PageViewProps> = ({ page, url, zoom, onNavigate,
     root.addEventListener('submit', handleSubmit);
     root.addEventListener('mouseover', handleHover);
     return () => {
+      unfollow?.();
       root.removeEventListener('contextmenu', handleMenu);
       root.removeEventListener('click', handleClick);
       root.removeEventListener('submit', handleSubmit);

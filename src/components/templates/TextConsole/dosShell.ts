@@ -4,6 +4,7 @@
  * disques FAT, avec des noms de huit caractères.
  */
 import { childPath, DriveLetter, FsDirEntry, FsError, FsFolderNode, getParentPath, mediumIn, useFsStore, volumeRoot } from '@/common/fs';
+import { tried } from '@/common/tips/triedStore';
 import { wildcard } from '@/apps/CommandPrompt/shellPaths';
 import { setSystemTime, systemDate } from '@/common/utils/systemClock';
 import { ConsoleProgram, ConsoleReply, runLines } from './program';
@@ -61,6 +62,7 @@ export class DosShell implements ConsoleProgram {
 
   start(): ConsoleReply {
     const hello = 'Starting Windows Millennium...\n\n';
+    tried('demarrer-sur-ms-dos');
     const file = fs().exists('A:\\AUTOEXEC.BAT') ? fs().readFile('A:\\AUTOEXEC.BAT') : '';
     if (file.trim() === '') return { text: hello };
     const reply = this.batch(file);

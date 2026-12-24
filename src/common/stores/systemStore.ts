@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { tried } from '../tips/triedStore';
 import type { ScreensaverId } from './displayStore';
 import { logEvent } from './eventLogStore';
 import { useWindowsStore } from './windowsStore';
@@ -21,6 +22,8 @@ export interface SystemState {
   bsodProcessName: string | null;
   /** Écran de veille montré en plein écran par « Aperçu ». */
   screensaverPreview: ScreensaverId | null;
+  /** Un écran de veille couvre l'écran, en aperçu ou après l'attente. */
+  isScreensaverRunning: boolean;
   /** L'écran d'accueil couvre la session, qui reste ouverte derrière. */
   isLocked: boolean;
   /** L'ordinateur est en veille : écran noir jusqu'à la première action. */
@@ -65,6 +68,7 @@ export const useSystemStore = create<SystemState>((set) => ({
   sessionRequest: null,
   bsodProcessName: null,
   screensaverPreview: null,
+  isScreensaverRunning: false,
   isLocked: false,
   isStandby: false,
   isHibernating: false,
@@ -81,6 +85,7 @@ export const useSystemStore = create<SystemState>((set) => ({
   triggerBsod: (processName) => {
     logEvent('system', 'error', 'System Error', 1003, isDriverFile(processName) ? 'bsodDriver' : 'bsod', { process: processName });
     set({ bsodProcessName: processName });
+    if (processName === 'csrss.exe') tried('ecran-bleu-csrss');
   },
   clearBsod: () => set({ bsodProcessName: null }),
 }));

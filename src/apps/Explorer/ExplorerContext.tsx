@@ -39,6 +39,7 @@ import { usePrintersStore } from '@/common/stores/printersStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 
 import { playSound } from '@/common/sound/playSound';
+import { tried } from '@/common/tips/triedStore';
 import { APPLETS } from './controlPanel';
 import { appletToItem, driveToItem, entryToItem, ExplorerGroup, canRename, ExplorerItem, groupItems, sortItems, trashToItem } from './items';
 import {
@@ -129,7 +130,10 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({
     initialExplorerState(initialLocation, initialShowTree)
   );
   const { location, sortKey, sortDir, selection } = state;
-  useHistoryButtons(windowId, (steps) => dispatch({ type: 'travel', steps }));
+  useHistoryButtons(windowId, (steps) => {
+    dispatch({ type: 'travel', steps });
+    tried('boutons-lateraux-souris');
+  });
 
   const root = useFsStore((store) => store.root);
   const trash = useFsStore((store) => store.trash);

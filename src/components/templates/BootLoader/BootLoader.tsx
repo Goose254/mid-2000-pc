@@ -5,6 +5,7 @@ import { bootOrder, BOOT_DEVICES, BootDevice, loadCmos } from '@/common/bios/cmo
 import { BootFailure, BootList, bootStep, BootSystem, systemFailure } from '@/common/boot/bootTarget';
 import { useFsStore } from '@/common/fs';
 import { useDevicesStore } from '@/common/stores/devicesStore';
+import { tried } from '@/common/tips/triedStore';
 import { TextScreen } from '../TextScreen/TextScreen';
 import { TextGrid } from '../TextScreen/textGrid';
 
@@ -75,6 +76,8 @@ export const BootLoader: React.FC<BootLoaderProps> = ({ menu, onBoot }) => {
   const start = useCallback((system: BootSystem, flags: string[] = []) => {
     const failure = systemFailure(useFsStore.getState().root, system);
     const all = [...system.flags, ...flags];
+    if (failure === 'hal') tried('effacer-hal-dll');
+    if (failure === 'registry') tried('effacer-registre-systeme');
     if (failure) setPhase({ kind: 'failure', failure, system });
     else if (hasFlag(all, '/SOS')) setPhase({ kind: 'drivers', system: { ...system, flags: all }, count: 1 });
     else onBoot({ kind: 'windows', flags: all });
@@ -82,6 +85,7 @@ export const BootLoader: React.FC<BootLoaderProps> = ({ menu, onBoot }) => {
 
   /** `NTLDR` est chargé : liste des systèmes, s'il y a un choix à faire. */
   const load = useCallback((list: BootList) => {
+    if (list.isValid && list.systems.length > 1) tried('faux-systeme-boot-ini');
     if (!list.isValid) setPhase({ kind: 'badBootIni', list });
     else if (useDevicesStore.getState().settings.hasStopped) setPhase({ kind: 'recovery', list, row: RECOVERY_ROWS[3], seconds: RECOVERY_SECONDS });
     else if (list.systems.length > 1 && list.timeout > 0) setPhase({ kind: 'systems', list, index: list.index, seconds: list.timeout });
@@ -93,6 +97,7 @@ export const BootLoader: React.FC<BootLoaderProps> = ({ menu, onBoot }) => {
     for (let index = 0; index < devices.length; index += 1) {
       const step = bootStep(devices[index], disk);
       if (!step) continue;
+      if (step.kind === 'failure') tried(devices[index] === 'Floppy' ? 'disquette-oubliee' : 'effacer-ntldr');
       if (step.kind === 'dos') onBoot({ kind: 'dos' });
       else if (step.kind === 'failure') setPhase({ kind: 'failure', failure: step.failure });
       else if (step.kind === 'windows' && menu === 'advanced') setPhase({ kind: 'advanced', list: step.list, index: step.list.index, row: ADVANCED_ROWS[0] });
@@ -131,6 +136,7 @@ export const BootLoader: React.FC<BootLoaderProps> = ({ menu, onBoot }) => {
 
   const chooseAdvanced = (current: Extract<Phase, { kind: 'advanced' }>, row: number) => {
     const [key, flags] = ADVANCED[row]!;
+    if (key === 'safeCommand') tried('f8-invite-sans-echec');
     if (key === 'reboot') onBoot({ kind: 'restart' });
     else if (key === 'back') setPhase({ kind: 'systems', list: current.list, index: current.index, seconds: null });
     else start(current.list.systems[current.index], flags);

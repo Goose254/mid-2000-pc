@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './administration.module.scss';
 
 import { useComputerStore } from '@/common/stores/computerStore';
 import { clearLog, EventLog, EventType, LoggedEvent, useEventLogStore } from '@/common/stores/eventLogStore';
 import { useCurrentUser } from '@/common/stores/usersStore';
+import { tried } from '@/common/tips/triedStore';
 import { Button } from '@/components/atoms/Button/Button';
 import { Dialog } from '@/components/organisms/Dialog/Dialog';
 import ErrorIcon from '@/assets/icons/event-error.png';
@@ -28,6 +29,11 @@ export const EventViewer: React.FC<SnapInProps & { log: EventLog }> = ({ windowI
   const [isOpen, setIsOpen] = useState(false);
   const index = events.findIndex(({ id }) => id === selectedId);
   const selected = events[index] as LoggedEvent | undefined;
+
+  // « System Error » : la trace d'un écran bleu.
+  useEffect(() => {
+    if (isOpen && selected?.source === 'System Error') tried('observateur-trace-ecran-bleu');
+  }, [isOpen, selected]);
 
   const dateOf = ({ time }: LoggedEvent) => new Intl.DateTimeFormat(i18n.language, { dateStyle: 'short' }).format(time);
   const timeOf = ({ time }: LoggedEvent) => new Intl.DateTimeFormat(i18n.language, { timeStyle: 'medium' }).format(time);

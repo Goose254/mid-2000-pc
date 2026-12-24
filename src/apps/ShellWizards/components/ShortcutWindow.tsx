@@ -9,6 +9,7 @@ import ProgramIcon from '@/assets/icons/program.svg';
 import { isValidName, useFsStore } from '@/common/fs';
 import { fsErrorMessage } from '@/common/fs/operations';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { Button } from '@/components/atoms/Button/Button';
 import { Input } from '@/components/atoms/Input/Input';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
@@ -32,6 +33,7 @@ export const ShortcutWindow: React.FC<SingleWindowProps<ShortcutLaunchArgs>> = (
     if (!found) return;
     try {
       writeShortcut(dir, name, found.target);
+      if (/^https?:|^www\./i.test(location.trim())) tried('raccourci-vers-site');
       useWindowsStore.getState().closeWindow(windowId);
     } catch (error) {
       setMessage({ text: `${t('failed')}\n\n${fsErrorMessage(error)}` });

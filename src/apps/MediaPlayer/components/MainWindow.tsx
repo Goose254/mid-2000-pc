@@ -10,6 +10,7 @@ import { entryToItem, ExplorerItem } from '@/apps/Explorer/items';
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import { useFocusWhenActive } from '@/common/utils/useFocusWhenActive';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { Select } from '@/components/atoms/Select/Select';
@@ -136,12 +137,17 @@ export const MediaPlayerMainWindow: React.FC<Pick<SingleWindowProps, 'windowId'>
 
   const toggle = () => (isBusy ? player.pause() : player.play());
 
-  const nextVisualization = (offset: number) =>
-    player.change({ visualization: (settings.visualization + offset + VISUALIZATIONS.length) % VISUALIZATIONS.length });
+  const showVisualization = (visualization: number) => {
+    player.change({ visualization });
+    tried('lecteur-visualisations');
+  };
+  const nextVisualization = (offset: number) => showVisualization((settings.visualization + offset + VISUALIZATIONS.length) % VISUALIZATIONS.length);
 
   const openHostFiles = (files: FileList | null) => {
     const chosen = [...(files ?? [])].map((file) => describeTrack(URL.createObjectURL(file), file.name));
-    if (chosen.length > 0) playAll(chosen);
+    if (chosen.length === 0) return;
+    playAll(chosen);
+    tried('lecteur-musique-du-vrai-ordinateur');
   };
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
@@ -213,7 +219,7 @@ export const MediaPlayerMainWindow: React.FC<Pick<SingleWindowProps, 'windowId'>
                     key={id}
                     label={t(`visualization.${id}`)}
                     mark={visualization.id === id && 'bullet'}
-                    onClick={() => player.change({ visualization: entry })}
+                    onClick={() => showVisualization(entry)}
                   />
                 ))}
               </FloatingMenu>
@@ -339,7 +345,7 @@ export const MediaPlayerMainWindow: React.FC<Pick<SingleWindowProps, 'windowId'>
                         key={id}
                         label={t(`visualization.${id}`)}
                         mark={visualization.id === id && 'bullet'}
-                        onClick={() => player.change({ visualization: entry })}
+                        onClick={() => showVisualization(entry)}
                       />
                     ))}
                   </FloatingMenu>

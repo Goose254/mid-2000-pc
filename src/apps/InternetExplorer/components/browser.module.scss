@@ -164,8 +164,8 @@
   background: #fff;
 }
 
-.progress {
-  width: 90px;
+.browser .progress {
+  flex: 0 0 90px;
 
   span {
     width: 100%;
@@ -279,11 +279,70 @@
   margin-top: 12px;
 }
 
-.pane {
+.browser .pane {
   flex: 0 0 23px;
 }
 
-.zone {
+// Barre d'informations du Service Pack 2, entre la barre d'adresses et la page.
+.informationBar {
+  display: flex;
+  flex-shrink: 0;
+  height: 23px;
+  border-top: 1px solid #716f64;
+  background: #ffffe1;
+  color: #000;
+
+  button {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
+
+  button:first-child {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 0 4px 0 6px;
+    text-align: left;
+  }
+
+  span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  // La croix, un simple trait croisé sans relief.
+  button:last-child {
+    flex: 0 0 23px;
+    background:
+      linear-gradient(45deg, transparent 47%, currentcolor 47% 53%, transparent 53%) center / 9px 9px no-repeat,
+      linear-gradient(-45deg, transparent 47%, currentcolor 47% 53%, transparent 53%) center / 9px 9px no-repeat;
+  }
+
+  &:hover {
+    background: #316ac5;
+    color: #fff;
+  }
+
+  button:focus-visible {
+    outline: 1px dotted currentcolor;
+    outline-offset: -3px;
+  }
+}
+
+.blockedIcon {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+// Plus précis que la case ordinaire, quel que soit l'ordre des feuilles de style.
+.browser .zone {
   flex: 0 0 152px;
 }
 

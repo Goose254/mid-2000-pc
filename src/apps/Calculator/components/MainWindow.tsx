@@ -5,6 +5,7 @@ import styles from './calculator.module.scss';
 import { openHelp } from '@/apps/HelpCenter/openHelp';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { readStored, writeStored } from '@/common/utils/storage';
 import CalculatorIcon from '@/assets/icons/calculator.svg';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
@@ -180,6 +181,13 @@ export const CalculatorMainWindow: React.FC<SingleWindowProps> = ({ windowId }) 
   };
 
   const send = (key: CalculatorKey) => update((current) => pressKey(current, key));
+  const showRadix = (radix: Radix) => {
+    update((current) => setRadix(current, radix));
+    if (radix !== 10) tried('calculatrice-binaire');
+  };
+  useEffect(() => {
+    if (state.error === 'overflow') tried('calculatrice-factorielle');
+  }, [state.error]);
   const pressFace = (face: Face) => {
     if (face.key === 'fe') {
       setIsExponential(!isExponential);
@@ -187,6 +195,7 @@ export const CalculatorMainWindow: React.FC<SingleWindowProps> = ({ windowId }) 
     }
     if (isHyperbolic && face.hyperbolic) send({ type: 'unary', name: face.hyperbolic[isInverse ? 1 : 0] });
     else send(isInverse && face.inverse ? face.inverse : face.key);
+    if (typeof face.key === 'object' && face.key.type === 'unary' && face.key.name === 'dms') tried('calculatrice-heures-minutes');
     if (face.inverse || face.hyperbolic) {
       setIsInverse(false);
       setIsHyperbolic(false);
@@ -218,7 +227,7 @@ export const CalculatorMainWindow: React.FC<SingleWindowProps> = ({ windowId }) 
     const angle = state.radix === 10 && ANGLES.find(({ key }) => key === event.key);
     const word = state.radix !== 10 && WORDS.find(({ key }) => key === event.key);
     const letter = event.key.toUpperCase();
-    if (radix && isScientific) update((current) => setRadix(current, radix.value));
+    if (radix && isScientific) showRadix(radix.value);
     else if (angle && isScientific) setAngle(angle.value);
     else if (word && isScientific) update((current) => setWordSize(current, word.value));
     else if (/^[0-9]$/.test(event.key) || (state.radix === 16 && /^[A-F]$/.test(letter))) send({ type: 'digit', digit: letter });
@@ -281,7 +290,7 @@ export const CalculatorMainWindow: React.FC<SingleWindowProps> = ({ windowId }) 
             {isScientific && (
               <>
                 {RADIXES.map(({ value, key }) => (
-                  <MenuItem key={key} label={t(`radix.${value}`)} info={key} mark={state.radix === value && 'bullet'} onClick={() => update((current) => setRadix(current, value))} />
+                  <MenuItem key={key} label={t(`radix.${value}`)} info={key} mark={state.radix === value && 'bullet'} onClick={() => showRadix(value)} />
                 ))}
                 <MenuSeparator />
                 {state.radix === 10
@@ -316,7 +325,7 @@ export const CalculatorMainWindow: React.FC<SingleWindowProps> = ({ windowId }) 
             <div className={styles.modes}>
               <fieldset>
                 {RADIXES.map(({ value, label }) => (
-                  <Radio key={label} name={`${windowId}-radix`} label={label} checked={state.radix === value} onChange={() => update((current) => setRadix(current, value))} />
+                  <Radio key={label} name={`${windowId}-radix`} label={label} checked={state.radix === value} onChange={() => showRadix(value)} />
                 ))}
               </fieldset>
               <fieldset>

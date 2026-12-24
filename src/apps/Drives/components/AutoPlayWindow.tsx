@@ -6,6 +6,7 @@ import { driveAt, driveLabel, mediumIcon } from '@/apps/Explorer/model';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { mediumIn, useFsStore } from '@/common/fs';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { At, DialogPage } from '@/components/organisms/DialogPage/DialogPage';
@@ -39,6 +40,7 @@ export const AutoPlayWindow: React.FC<SingleWindowProps<DriveLaunchArgs>> = ({ w
     if (isAlways) useAutoPlayStore.getState().change({ [content]: chosen });
     close();
     runAction(medium, chosen);
+    if (medium.kind === 'audio') tried('cd-audio-lecture-auto');
   };
   return (
     <DialogPage isDialog size={[340, 335]}>

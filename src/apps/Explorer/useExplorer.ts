@@ -10,7 +10,7 @@
 import { createContext, useContext } from 'react';
 
 import type { NewEntryKind } from '@/common/fs/operations';
-import type { DropTarget } from '@/common/stores/fileDragStore';
+import type { FileTarget } from '@/common/stores/fileDragStore';
 import type { FileClipboard } from '@/common/stores/fileClipboardStore';
 import type { UndoKind } from '@/common/fs/undoStore';
 import type { FolderOptions } from '@/common/stores/folderOptionsStore';
@@ -92,7 +92,7 @@ export interface ExplorerContextValue {
   /** Lecteur vide ou disque neuf : demande un disque, ou propose de formater. */
   prepareDrive: (drive: VirtualDrive) => void;
   /** Fichiers glissés (d'ici ou d'ailleurs) et lâchés sur une cible. */
-  dropFiles: (paths: string[], target: DropTarget, op: TransferOp) => void;
+  dropFiles: (paths: string[], target: FileTarget, op: TransferOp) => void;
   transferSelection: (directory: string, op: 'copy' | 'move') => void;
   /** Dernière opération que « Annuler » peut défaire. */
   undoKind: UndoKind | null;

@@ -5,6 +5,7 @@ import styles from './system.module.scss';
 import { VIRTUAL_DRIVES } from '@/apps/Explorer/model';
 import { useEffectsStore, VISUAL_EFFECTS, VisualEffect } from '@/common/stores/effectsStore';
 import { PageFileMode, SystemSettings, useSystemSettingsStore } from '@/common/stores/systemSettingsStore';
+import { tried } from '@/common/tips/triedStore';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { Input } from '@/components/atoms/Input/Input';
@@ -54,6 +55,7 @@ export const PerformanceDialog: React.FC<{ windowId: string; onClose: () => void
         hasChanges={hasNewEffects || hasNewSettings}
         onApply={() => {
           effects.change({ off });
+          if (off.length === VISUAL_EFFECTS.length) tried('meilleures-performances');
           system.change(draft);
         }}
         onClose={onClose}

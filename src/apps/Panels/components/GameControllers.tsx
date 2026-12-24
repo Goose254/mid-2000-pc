@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import styles from './panels.module.scss';
 
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
+import { tried } from '@/common/tips/triedStore';
 import { SheetWindow } from '@/components/organisms/PropertySheet/SheetWindow';
 import ControllerIcon from '@/assets/icons/gamepad.svg';
 
@@ -29,6 +30,7 @@ export const GameControllersMainWindow: React.FC<SingleWindowProps> = ({ windowI
       const next = readPads();
       const text = JSON.stringify(next);
       if (text !== shown) setPads(next);
+      if (next.length > 0) tried('tester-une-manette');
       shown = text;
     }, 80);
     return () => window.clearInterval(timer);

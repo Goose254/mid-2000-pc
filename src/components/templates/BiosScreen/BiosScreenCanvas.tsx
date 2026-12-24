@@ -6,6 +6,7 @@ import { clearCmos, cmosOption, isPasswordValid, loadCmos, passwordRequired } fr
 import BiosLogo from '@/assets/bios-logo.png';
 import BiosEnergyStarLogo from '@/assets/bios-energy-star-logo.png';
 import { playFile } from '@/common/sound/playSound';
+import { tried } from '@/common/tips/triedStore';
 import PostBeep from '@/assets/sounds/post-beep.mp3';
 import type { BootMenu } from '../BootLoader/BootLoader';
 
@@ -148,6 +149,7 @@ const BiosScreenCanvas: React.FC<BiosScreenCanvasProps> = ({ onComplete }) => {
     } else if (key === 'Enter' && attempts + 1 >= MAX_ATTEMPTS) {
       // Mot de passe oublié : on fait ce que tout le monde faisait, le cavalier.
       setCmos(clearCmos());
+      tried('bios-mot-de-passe-oublie');
       setPhase({ kind: 'cleared' });
     } else if (key === 'Enter') {
       setPhase({ kind: 'password', buffer: '', attempts: attempts + 1 });

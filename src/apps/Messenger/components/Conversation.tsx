@@ -8,6 +8,7 @@ import { useFsStore } from '@/common/fs';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { Friend, FRIENDS } from '@/common/stores/contactsStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { Button } from '@/components/atoms/Button/Button';
 import { StatusBarItem } from '@/components/atoms/StatusBarItem/StatusBarItem';
 import { WindowStatusBar } from '@/components/atoms/WindowStatusBar/WindowStatusBar';
@@ -84,6 +85,7 @@ export const ConversationWindow: React.FC<{ windowId: string; friend: Friend }> 
   const save = (path: string) => {
     const content = lines.map((line) => (line.from === 'system' ? line.text : `${says(line.from)}\r\n  ${line.text}`)).join('\r\n');
     useFsStore.getState().writeFile(/\.\w+$/.test(path) ? path : `${path}.txt`, content);
+    tried('messenger-emoticones');
     setIsSaving(false);
   };
   const last = [...lines].reverse().find(({ from }) => from === friend);

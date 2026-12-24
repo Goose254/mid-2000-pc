@@ -1,6 +1,7 @@
 /** Favoris : des raccourcis `.url` dans le dossier « Favoris » de l'utilisateur. */
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import { childPath, extensionOf, FsDirEntry, useFsStore } from '@/common/fs';
+import { tried } from '@/common/tips/triedStore';
 import { readShortcut, shortcutContent } from './address';
 
 export interface Favorite {
@@ -30,4 +31,5 @@ export const addFavorite = (name: string, url: string): void => {
   const fs = useFsStore.getState();
   if (!fs.exists(SPECIAL_PATHS.favoris)) fs.mkdir(SPECIAL_PATHS.favoris, { recursive: true });
   fs.writeFile(childPath(SPECIAL_PATHS.favoris, `${favoriteName(name)}.url`), shortcutContent(url));
+  tried('ajouter-favori');
 };

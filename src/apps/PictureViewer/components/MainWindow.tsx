@@ -9,6 +9,7 @@ import { FileQuestion, requestDeletion } from '@/common/fs/operations';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { isInstalled } from '@/common/stores/componentsStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { imageSource } from '@/common/wallpapers';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
@@ -45,6 +46,9 @@ export const PictureViewerMainWindow: React.FC<SingleWindowProps<PictureViewerLa
   const [question, setQuestion] = useState<FileQuestion | null>(null);
   const [isCopying, setIsCopying] = useState(false);
   const [isSlideshow, setIsSlideshow] = useState(args?.slideshow ?? false);
+  useEffect(() => {
+    if (isSlideshow) tried('diaporama-photos');
+  }, [isSlideshow]);
 
   const pictures = useMemo(() => {
     void root; // relit le dossier quand le disque change

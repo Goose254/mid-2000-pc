@@ -7,6 +7,7 @@ import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { systemDate } from '@/common/utils/systemClock';
 import { createSettingsStore } from '@/common/stores/settingsStore';
+import { tried } from '@/common/tips/triedStore';
 import { useSettingsDraft } from '@/common/utils/useSettingsDraft';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
@@ -59,6 +60,7 @@ export const RegionalMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =>
         onApply={() => {
           apply();
           void i18n.changeLanguage(language);
+          if (language !== current) tried('windows-en-anglais');
         }}
         tabs={[
           {

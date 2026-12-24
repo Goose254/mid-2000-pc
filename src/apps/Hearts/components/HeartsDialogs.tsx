@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import HeartsIcon from '@/assets/icons/hearts.svg';
+import { tried } from '@/common/tips/triedStore';
 import { Button } from '@/components/atoms/Button/Button';
 import { Input } from '@/components/atoms/Input/Input';
 import { Radio } from '@/components/atoms/Radio/Radio';
@@ -24,7 +25,10 @@ export const OptionsDialog: React.FC<OptionsDialogProps> = ({ windowId, options,
   const [speed, setSpeed] = useState(options.speed);
   const [draft, setDraft] = useState(names);
   // Un nom effacé redevient celui d'origine.
-  const submit = () => onSubmit({ speed, names: draft.map((name, index) => (name.trim() === names[index] ? options.names[index] : name.trim())) });
+  const submit = () => {
+    onSubmit({ speed, names: draft.map((name, index) => (name.trim() === names[index] ? options.names[index] : name.trim())) });
+    if (draft.some((name, index) => name.trim() !== names[index])) tried('dame-de-pique-noms');
+  };
   return (
     <PageDialog windowId={windowId} title={t('title')} size={[270, 240]} ok={[186, 15]} cancel={[186, 42]} onSubmit={submit} onClose={onClose}>
       <PageGroup box={[8, 8, 150, 93]} label={t('speed')}>

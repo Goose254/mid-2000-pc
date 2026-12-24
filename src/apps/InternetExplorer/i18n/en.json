@@ -1,4 +1,53 @@
 {
+    "prompt": {
+        "title": "Explorer User Prompt",
+        "script": "Script Prompt:"
+    },
+    "popup": {
+        "blocked": "Pop-up blocked. To see this pop-up or additional options click here...",
+        "temporary": "Pop-ups temporarily allowed. To always allow pop-ups from this site click here...",
+        "closeBar": "Close the Information Bar",
+        "allowOnce": "Temporarily Allow Pop-ups",
+        "allowSite": "Always Allow Pop-ups from This Site...",
+        "blockSite": "Block Pop-ups from This Site...",
+        "settings": "Settings",
+        "turnOff": "Turn Off Pop-up Blocker",
+        "turnOn": "Turn On Pop-up Blocker",
+        "showBar": "Show Information Bar for Pop-ups",
+        "moreSettings": "More Settings...",
+        "help": "Information Bar Help",
+        "iconMenu": "Pop-up Blocked",
+        "iconNote": "You will see this icon when a pop-up is blocked. For more options, click the icon when it appears.",
+        "menu": "Pop-up Blocker",
+        "menuSettings": "Pop-up Blocker Settings...",
+        "askTitle": "Allow pop-ups from this site?",
+        "ask": "Would you like to allow pop-ups from '{{site}}'?",
+        "noticed": {
+            "title": "Information Bar",
+            "question": "Did you notice the Information Bar?",
+            "text": "The Information Bar alerts you when Internet Explorer blocks a pop-up window or potentially unsafe file download. If a Web page does not display properly, look for the Information Bar near the top of your browser window.",
+            "dismiss": "Do not show this message again",
+            "help": "Information Bar Help..."
+        },
+        "dialog": {
+            "title": "Pop-up Blocker Settings",
+            "exceptions": "Exceptions",
+            "explain": "Pop-ups are currently blocked. You can allow pop-ups from specific Web sites by adding the site to the list below.",
+            "address": "Address of Web site to allow:",
+            "add": "Add",
+            "sites": "Allowed sites:",
+            "remove": "Remove",
+            "removeAll": "Remove All...",
+            "notifications": "Notifications and Filter Level",
+            "sound": "Play a sound when a pop-up is blocked.",
+            "bar": "Show Information Bar when a pop-up is blocked.",
+            "level": "Filter Level:",
+            "high": "High: Block all pop-ups (Ctrl to override)",
+            "medium": "Medium: Block most automatic pop-ups",
+            "low": "Low: Allow pop-ups from secure sites",
+            "faq": "Pop-up Blocker FAQ"
+        }
+    },
     "menu": {
         "file": "File",
         "newWindow": "New Window",
@@ -90,6 +139,14 @@
     "search": {
         "none": "No page contains \"{{query}}\".",
         "results": "Results for \"{{query}}\":"
+    },
+    "homePage": {
+        "title": "Home page of {{user}}",
+        "new": "New: your home page is open, {{user}}. 5 MB, a counter, and everything left to do.",
+        "known": "Your home page counter: {{visits}}.",
+        "today": "Site of the day:",
+        "todayNote": "Its counter says {{visits}}, and the horoscope did not see it coming.",
+        "description": "All the tips tried on a real PC. Pancake recipe, bus times, ringtones, skate, maths answers, free, free, free."
     },
     "filter": {
         "html": "HTML Files"
@@ -185,6 +242,8 @@
             }
         },
         "popups": "Pop-up Blocker",
+        "popupsNote": "Prevent most pop-up windows from appearing.",
+        "popupSettings": "Settings...",
         "blockPopups": "Block pop-ups",
         "personal": "Personal information",
         "personalNote": "AutoComplete stores previous addresses and suggests matches for you. Your contacts are in the Address Book.",
@@ -291,5 +350,33 @@
     "styles": {
         "readme": "Readme.txt",
         "inspirat": "LUNA INSPIRAT\r\nVisual style for Windows XP, by krosavcheg, November 2008\r\n\r\nThree colours: Aqua, Graphite and Typha.\r\n\r\nINSTALLATION\r\nThis style is not signed by Microsoft. Windows XP rejects it as long as\r\nuxtheme.dll checks signatures: run UXTheme Multi-Patcher first, then\r\nrestart.\r\nThen double-click LunaInsp.msstyles in the folder of the colour you want.\r\nIt opens in Display Properties, on the Appearance tab.\r\n\r\nTo keep it in the list, copy the folder to\r\nC:\\WINDOWS\\Resources\\Themes and give the folder the name of the file.\r\n\r\nRIGHTS\r\nThe author wrote: \"Feel free to modify, port, redistribute\".\r\nhttps://archive.org/details/luna_inspirat_vs\r\nThe fonts and wallpapers of the original archive are not included.\r\n"
+    },
+    "licences": {
+        "program": "Program",
+        "price": "Price",
+        "state": "Your license",
+        "owned": "yes",
+        "trial": "one-minute trial",
+        "points": "{{price}} points"
+    },
+    "tips": {
+        "name": "XP Tips",
+        "progress": "Ticked: {{done}} of {{total}}",
+        "surprise": "Surprise me",
+        "tonight": "To try tonight",
+        "others": "Three more",
+        "allTried": "All {{total}} boxes are ticked. I have closed the notebook. If you find something else, say so on the forum and I will add it.",
+        "last": "Last ones ticked",
+        "where": "Where:",
+        "how": "How:",
+        "what": "Result:",
+        "ask": "A program, a key, a file name: type a word in \"Look up a tip\".",
+        "found_one": "{{count}} tip with \"{{query}}\":",
+        "found_other": "{{count}} tips with \"{{query}}\":",
+        "none": "Nothing about \"{{query}}\" in the notebook.",
+        "forum": "Ask the forum, someone will have broken the same thing already.",
+        "reveal": "Show them all",
+        "hide": "Hide them again",
+        "next": "Next page of the notebook: {{title}}"
     }
 }

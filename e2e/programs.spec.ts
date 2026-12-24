@@ -1,29 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect, readDisk, test, XpDesktop } from './fixtures';
-
-/** De la page du partagiciel jusqu'au programme lancé. */
-const download = async (xp: XpDesktop, page: string, name: string) => {
-  await xp.run(`www.essayez-moi.pc/${page}`);
-  await xp.page.getByRole('link', { name: `Télécharger ${name}` }).click();
-  await xp.dialog('Téléchargement de fichier').getByRole('button', { name: 'Ouvrir' }).click();
-};
-
-const install = async (xp: XpDesktop, page: string, name: string) => {
-  await download(xp, page, name);
-  await xp.dialog('Fichier ouvert - Avertissement de sécurité').getByRole('button', { name: 'Exécuter' }).click({ timeout: 20_000 });
-  const setup = xp.window(`Installation de ${name}`);
-  const next = setup.getByRole('button', { name: 'Suivant >' });
-  await next.click();
-  await expect(next).toBeDisabled();
-  await setup.getByText("Je comprends et j'accepte").click();
-  await next.click();
-  await expect(setup.getByRole('textbox')).toHaveValue(`C:\\Program Files\\${name}`);
-  await next.click();
-  await next.click();
-  await setup.getByRole('button', { name: 'Terminer' }).click({ timeout: 20_000 });
-  await expect(setup).toHaveCount(0);
-  await xp.close(xp.window('Internet Explorer'));
-};
+import { install } from './installs';
 
 /** Entrées du menu Démarrer > Tous les programmes. */
 const openAllPrograms = async (xp: XpDesktop) => {

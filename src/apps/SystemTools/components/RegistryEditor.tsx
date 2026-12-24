@@ -7,6 +7,8 @@ import { openHelp } from '@/apps/HelpCenter/openHelp';
 import { useFsStore } from '@/common/fs';
 import { useComputerStore } from '@/common/stores/computerStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
+import { escapeHtml } from '@/common/utils/escapeHtml';
 import { useWindowKeys } from '@/common/utils/useWindowKeys';
 import { RenameInput } from '@/components/atoms/RenameInput/RenameInput';
 import { StatusBarItem } from '@/components/atoms/StatusBarItem/StatusBarItem';
@@ -20,7 +22,7 @@ import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
 import type { DocumentLaunchArgs } from '@/components/organisms/FileDialog/useFileDocument';
-import { escapeHtml, usePrinting } from '@/components/organisms/Printing/usePrinting';
+import { usePrinting } from '@/components/organisms/Printing/usePrinting';
 import RegeditIcon from '@/assets/icons/regedit.svg';
 import NumberIcon from '@/assets/icons/reg-number.png';
 import TextIcon from '@/assets/icons/reg-string.png';
@@ -532,6 +534,7 @@ export const RegistryEditorMainWindow: React.FC<SingleWindowProps<DocumentLaunch
           filters={[{ label: t('registryFiles'), extensions: ['reg'] }]}
           onSelect={(path) => {
             useFsStore.getState().writeFile(/\.\w+$/.test(path) ? path : `${path}.reg`, exportKey(selected));
+            tried('registre-fichier-reg');
             close();
           }}
           onClose={close}

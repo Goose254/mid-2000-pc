@@ -4,10 +4,12 @@ import styles from './internetOptions.module.scss';
 
 import type { ExplorerLaunchArgs } from '@/apps/Explorer/locations';
 import { BLANK_URL, HOME_URL, urlOfInput } from '@/apps/InternetExplorer/address';
-import { DEFAULT_WEB_OPTIONS, PRIVACY_LEVELS, SECURITY_LEVELS, Underline, useWebOptions } from '@/apps/InternetExplorer/webOptions';
+import { PopupSettings } from '@/apps/InternetExplorer/components/PopupSettings';
+import { DEFAULT_WEB_OPTIONS, PRIVACY_LEVELS, SECURITY_LEVELS, Underline, useWebOptions, WebOptions } from '@/apps/InternetExplorer/webOptions';
 import { useWebStore } from '@/apps/InternetExplorer/webStore';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { useAppsStore } from '@/common/stores/appsStore';
+import { tried } from '@/common/tips/triedStore';
 import { useSettingsDraft } from '@/common/utils/useSettingsDraft';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
@@ -22,6 +24,7 @@ import LanIcon from '@/assets/icons/lan.svg';
 import PrivacyIcon from '@/assets/icons/inet-privacy.png';
 import AddressesIcon from '@/assets/icons/inet-personal.png';
 import ProgramsIcon from '@/assets/icons/inet-programs.png';
+import PopupsIcon from '@/assets/icons/popups-blocked-32.png';
 
 const UNDERLINES: Underline[] = ['always', 'hover', 'never'];
 
@@ -45,6 +48,17 @@ export const InternetOptionsWindow: React.FC<SingleWindowProps> = ({ windowId })
   const { homePage, visits, typed, setHomePage, clearHistory } = useWebStore();
   const [home, setHome] = useState(homePage);
   const { draft, edit, hasChanges, apply } = useSettingsDraft(useWebOptions);
+  const [hasPopupSettings, setHasPopupSettings] = useState(false);
+  /** Le bloqueur garde ses sites et ses réglages quand on rétablit le reste. */
+  const restoreDefaults = () => {
+    const { popupSites, knowsPopupBar } = draft;
+    edit({ ...DEFAULT_WEB_OPTIONS, popupSites, knowsPopupBar });
+  };
+  /** La boîte du bloqueur s'applique aussitôt, sans attendre « OK ». */
+  const changePopups = (changes: Partial<WebOptions>) => {
+    useWebOptions.getState().change(changes);
+    edit(changes);
+  };
   const launch = (appId: string, args?: unknown) => () => void useAppsStore.getState().launchApp(appId, args);
   const openConnections = launch('explorer.exe', { location: { kind: 'system', place: 'network' } } satisfies ExplorerLaunchArgs);
 
@@ -54,6 +68,8 @@ export const InternetOptionsWindow: React.FC<SingleWindowProps> = ({ windowId })
       hasChanges={home !== homePage || hasChanges}
       onApply={() => {
         const url = urlOfInput(home);
+        if (url !== homePage) tried('page-demarrage');
+        if (draft.security === 2) tried('securite-haute');
         setHomePage(url);
         setHome(url);
         apply();
@@ -130,8 +146,18 @@ export const InternetOptionsWindow: React.FC<SingleWindowProps> = ({ windowId })
               </fieldset>
               <fieldset>
                 <legend>{t('popups')}</legend>
-                <Checkbox label={t('blockPopups')} checked={draft.blocksPopups} onChange={({ target }) => edit({ blocksPopups: target.checked })} />
+                <div className={styles.row}>
+                  <img src={PopupsIcon} alt="" />
+                  <p>{t('popupsNote')}</p>
+                </div>
+                <div className={styles.popups}>
+                  <Checkbox label={t('blockPopups')} checked={draft.blocksPopups} onChange={({ target }) => edit({ blocksPopups: target.checked })} />
+                  <Button disabled={!draft.blocksPopups} onClick={() => setHasPopupSettings(true)}>
+                    {t('popupSettings')}
+                  </Button>
+                </div>
               </fieldset>
+              {hasPopupSettings && <PopupSettings windowId={windowId} options={draft} onChange={changePopups} onClose={() => setHasPopupSettings(false)} />}
             </div>
           ),
         },
@@ -199,7 +225,7 @@ export const InternetOptionsWindow: React.FC<SingleWindowProps> = ({ windowId })
                 <Button
                   onClick={() => {
                     setHome(HOME_URL);
-                    edit(DEFAULT_WEB_OPTIONS);
+                    restoreDefaults();
                   }}
                 >
                   {t('reset')}
@@ -224,7 +250,7 @@ export const InternetOptionsWindow: React.FC<SingleWindowProps> = ({ windowId })
                 ))}
               </div>
               <div className={styles.buttons}>
-                <Button onClick={() => edit(DEFAULT_WEB_OPTIONS)}>{t('restoreDefaults')}</Button>
+                <Button onClick={restoreDefaults}>{t('restoreDefaults')}</Button>
               </div>
             </div>
           ),

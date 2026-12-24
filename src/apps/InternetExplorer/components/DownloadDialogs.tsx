@@ -7,6 +7,7 @@ import { openPath } from '@/apps/openPath';
 import HtmlIcon from '@/assets/icons/html-file.svg';
 import { childPath, FsError, getBaseName, getParentPath, useFsStore } from '@/common/fs';
 import { fsErrorMessage } from '@/common/fs/operations';
+import { tried } from '@/common/tips/triedStore';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { Dialog } from '@/components/organisms/Dialog/Dialog';
@@ -58,6 +59,7 @@ export const DownloadDialogs: React.FC<DownloadDialogsProps> = ({ windowId, file
           // Windows demandera confirmation avant d'exécuter ce qui vient d'Internet.
           if (dataUrl) fs.setAttributes(target, { fromInternet: true });
           if (opensWhenDone) openPath(target);
+          if (opensWhenDone && file.name === 'salut.bat') tried('telecharger-salut-bat');
           if (opensWhenDone || closesWhenDone) onClose();
           setReceived(next);
         })

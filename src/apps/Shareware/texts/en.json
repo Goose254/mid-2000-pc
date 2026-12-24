@@ -1,0 +1,504 @@
+{
+    "trial": {
+        "title": "{{name}} - Trial Version",
+        "left": "{{name}}, trial version:",
+        "get": "Get the license",
+        "quit": "Quit",
+        "over": "Your minute is up.",
+        "overText": "Without a license, {{name}} stops after sixty seconds. You can start again as many times as you like.",
+        "price": "You earn the license on your home page, for {{price}} visit points.",
+        "noTime": "I don't have time to play",
+        "again": "One more minute",
+        "page": "My home page"
+    },
+    "pixel": {
+        "tray": "Pixel, Kevin's cat",
+        "meow": "meow",
+        "call": "Call Pixel",
+        "ball": "Throw the ball of yarn",
+        "bowl": "Serve some cat food",
+        "sleep": "Off to Bed",
+        "mute": "No Sound",
+        "about": "About Pixel",
+        "quit": "Quit",
+        "aboutText": "Pixel {{version}}\n\nThe cat is Kevin's, the program is Julien's.\nThree years old, calico, 3.8 kg."
+    },
+    "cassebureau": {
+        "warning": "DANGER\nDo not open",
+        "disk": "40 GB hard disk",
+        "password": "password:\npassword",
+        "queen": "Q",
+        "toolbox": "Toolbox",
+        "tools": {
+            "hammer": "Hammer",
+            "saw": "Chainsaw",
+            "flame": "Flamethrower",
+            "termites": "Termites",
+            "paint": "Paint",
+            "sponge": "Sponge"
+        },
+        "reset": "Fix Everything",
+        "quit": "Quit",
+        "hint": "Keys 1 to 6 or the mouse wheel to change tools. Space puts the toolbox away. Esc makes the screen like new.",
+        "found": "Behind the screen: {{count}} of {{total}}",
+        "finds": {
+            "coin": {
+                "name": "a 10-franc coin",
+                "story": "Floppy drive, 2001. The little one thought it was a piggy bank."
+            },
+            "ham": {
+                "name": "a slice of ham",
+                "story": "CD drive, 2003. “It no longer recognizes my discs.”"
+            },
+            "sock": {
+                "name": "a sock",
+                "story": "In front of the fan, 2002. “It was noisy at night.”"
+            },
+            "note": {
+                "name": "a password",
+                "story": "Taped inside the case, 2004. For security."
+            },
+            "mouse": {
+                "name": "a mouse, a real one",
+                "story": "Case left open all winter, 2000. “It is chewing on something.”"
+            },
+            "floppy": {
+                "name": "a floppy disk trimmed with scissors",
+                "story": "1999. He had been told to make it the right format."
+            },
+            "card": {
+                "name": "the queen of spades",
+                "story": "Air vent, 2003. They were one card short on Sunday."
+            },
+            "egg": {
+                "name": "an electronic pet",
+                "story": "Between two memory modules, 2001. Still alive. It was very hungry."
+            },
+            "dust": {
+                "name": "Regis",
+                "story": "Every PC, every year. It is dust. After a while, you give them names."
+            }
+        },
+        "quote": {
+            "title": "Repair Estimate",
+            "from": "Sandrine Kowalczyk, home repairs",
+            "number": "Estimate no. {{number}}",
+            "what": "Work",
+            "amount": "Amount",
+            "hits_one": "{{count}} hammer blow to fill in",
+            "hits_other": "{{count}} hammer blows to fill in",
+            "pieces_one": "{{count}} piece of screen to glue back",
+            "pieces_other": "{{count}} pieces of screen to glue back",
+            "sawn": "{{length}} m of saw cut to weld",
+            "burnt": "{{share}}% of the screen to sand and repaint",
+            "termites_one": "{{count}} termite to show to the door",
+            "termites_other": "{{count}} termites to show to the door",
+            "paint": "{{litres}} l of paint to wipe off",
+            "travel": "Travel",
+            "total": "Total",
+            "discount": "Discount: the screen is fine",
+            "due": "Amount due",
+            "found": "Found behind the screen: {{list}}.",
+            "none": "Nothing found behind the screen this time. I did leave nine things there.",
+            "all": "You found all nine. You are hired whenever you like.",
+            "done": "All fixed. Your windows did not feel a thing.",
+            "close": "Back to Work",
+            "again": "Start Again"
+        }
+    },
+    "aquarium": {
+        "name": "Fish Tank",
+        "label": "A fish tank, with a Minitel at the bottom",
+        "sign": "Do not tap\non the glass",
+        "minitel": "3615 MYPAGE",
+        "minitelVisits": "VISITS",
+        "murky": "The water needs changing.\nWithout a license, it lasts one minute.\nYou earn the license on your home page, for {{price}} visit points.",
+        "menu": {
+            "tank": "Tank",
+            "feed": "Feed",
+            "knock": "Tap on the Glass",
+            "quit": "Exit",
+            "view": "View",
+            "full": "Full Screen",
+            "saver": "Use as Screen Saver",
+            "sound": "Bubble Noise",
+            "about": "About Fish Tank"
+        },
+        "species": {
+            "goldfish": {
+                "next": "the goldfish",
+                "arrived": "A goldfish has arrived."
+            },
+            "neon": {
+                "next": "the neon tetras",
+                "arrived": "Some neon tetras have arrived, in a school."
+            },
+            "clownfish": {
+                "next": "the clownfish",
+                "arrived": "Two clownfish have arrived."
+            },
+            "angelfish": {
+                "next": "the angelfish",
+                "arrived": "Two angelfish have arrived."
+            },
+            "puffer": {
+                "next": "the pufferfish",
+                "arrived": "A pufferfish has arrived. Do not upset it."
+            },
+            "seahorse": {
+                "next": "the seahorses",
+                "arrived": "Two seahorses have arrived. Slowly."
+            },
+            "catfish": {
+                "next": "the catfish",
+                "arrived": "A catfish has arrived. It is looking for somewhere to sleep."
+            },
+            "ray": {
+                "next": "the ray",
+                "arrived": "A ray has arrived and settled on the bottom."
+            },
+            "shark": {
+                "next": "the shark",
+                "arrived": "A shark went by. It will be back."
+            },
+            "whale": {
+                "next": "nothing, normally",
+                "arrived": "Nothing to report."
+            }
+        },
+        "next": "Next to arrive: {{who}}, at {{visits}} visits.",
+        "full": "The tank is full.",
+        "count_one": "{{count}} fish",
+        "count_other": "{{count}} fish",
+        "saverSet_one": "Done. The fish will come after one minute without touching anything.",
+        "saverSet_other": "Done. The fish will come after {{count}} minutes without touching anything.",
+        "saverNow": "Preview",
+        "about": "Fish Tank {{version}}\n\nProgrammed by Bastien. Julien checked: he says nobody would have copied this.\n\nSomeone reported a whale. I did not program a whale."
+    },
+    "apesanteur": {
+        "place": {
+            "station": "Station",
+            "moon": "Moon",
+            "earth": "Earth",
+            "jupiter": "Jupiter",
+            "ceiling": "Ceiling"
+        },
+        "note": {
+            "station": "Nothing falls. Put your paper clips away.",
+            "moon": "Things fall, but they do not insist.",
+            "earth": "Just like home, on a Monday morning.",
+            "jupiter": "Do not open anything heavy.",
+            "ceiling": "The PC was put together upside down. It happens."
+        },
+        "gravity": "Gravity",
+        "spill": "Spill a Coffee",
+        "coffee": "Coffee left to drink: {{share}}%",
+        "dry": "Not a drop left.",
+        "land": "Land",
+        "hint": "Throw windows by their title bar, and icons any way you like."
+    },
+    "cube": {
+        "tray": "Desktop {{desk}} of 4",
+        "desk": "Desktop {{desk}}",
+        "look": "See All Four Sides",
+        "carry": "Take the Active Window To",
+        "about": "About Cube",
+        "aboutText": "Cube {{version}}\nAn idea borrowed from Linux, without asking.\n\nroot66",
+        "quit": "Fold the Box",
+        "balloonTitle": "You have four desktops",
+        "balloon": "Ctrl+Alt+← or → to turn. Click here to see the whole box.",
+        "hint": "Drag to turn, use the wheel to get closer, click to go in, Esc to go back.",
+        "lid": "4 DESKTOPS",
+        "up": "↑ THIS WAY UP ↑",
+        "label": "CUBE {{version}}\nDesktops: 4 (your PC came with 1)\nContains Windows. May contain traces of Linux.\nDo not stack. Do not wash.\nAssembled by hand, at night, by root66.",
+        "shell": {
+            "hello": "Last login: Thursday, October 13, 02:14 on tty1",
+            "input": "Command",
+            "desks": "desktop",
+            "help": "A few words I understand: ls, cat, cd, ps, date, uptime, uname, whoami, fortune, cowsay, sl, clear, exit. There are others. Have a look around.",
+            "files": {
+                "TODO": "[x] fit Windows into a box\n[ ] install Linux at Kevin's\n[ ] install Linux at Kevin's (he said \"later\")\n[ ] explain to Julien that this is legal",
+                "kevin.txt": "He asked me where the Start button was. In a terminal.",
+                "windows.txt": "From far enough away, it looks nice. Hence the cube."
+            },
+            "catAlone": "cat: which file? If you want a cat, that would be Pixel.",
+            "noFile": "{{command}}: {{name}}: no such file",
+            "isDesk": "cat: {{name}}: that is a desktop, not a file",
+            "above": "cd: nothing up there. The lid is taped shut.",
+            "uname": "Linux cube 2.6.14 #3 (a Friday, very late) i686\nActually a Windows XP window. That stays between us.",
+            "whoami": "root66. But I can tell you are typing with two fingers.",
+            "uptime": "{{time}}, up 412 days, 1 user\nWindows, next door: {{minutes}} min",
+            "sudo": "Password: the name of my dog. I do not have a dog.",
+            "rm": "rm: not on somebody else's PC.",
+            "apt": "E: Couldn't find package {{name}}. Try \"apt-get moo\".",
+            "moo": "Have you mooed today?",
+            "cow": "Moo.",
+            "make": "make: *** No rule to make \"{{name}}\". Stop.",
+            "wine": "wine: not before 6 PM.",
+            "startx": "startx: we are already in a graphical interface. In a way.",
+            "dos": "{{name}}: here, we say {{word}}.",
+            "editor": "You would never get out. Canceling, for your own good.",
+            "man": "Nobody reads the manual. It does not mind.",
+            "kill": "kill: tempting. No.",
+            "ping": "64 bytes from {{name}}: time=0.1 ms. It is right next door.",
+            "unknown": "bash: {{name}}: command not found",
+            "fortunes": [
+                "A day without recompiling is a day when you eat on time.",
+                "There are no printer problems. There are people who print.",
+                "I fixed the neighbors' Wi-Fi. They had not asked.",
+                "My screen saver is a terminal. It says \"all good\".",
+                "A good password is a sentence that even I have forgotten.",
+                "Rebooting is an opinion."
+            ]
+        }
+    },
+    "demo": {
+        "name": "Gratin",
+        "config": {
+            "title": "Gratin 64k",
+            "about": "Les Noyaux, 2005. 65,536 bytes, music included.",
+            "picture": "Picture",
+            "size": "Size:",
+            "sizes": {
+                "screen": "Same as the screen",
+                "xga": "1024 x 768",
+                "vga": "640 x 480",
+                "cga": "320 x 200, like at my uncle's"
+            },
+            "full": "Full screen",
+            "music": "Music",
+            "loops": "Start again at the end",
+            "start": "Run",
+            "quit": "Quit"
+        },
+        "noCard": "Gratin needs a 3D card, and this computer does not show any.\n\nAsk Kevin, he has had one since Christmas.",
+        "loading": [
+            "Washing hands",
+            "Peeling",
+            "Cutting slices",
+            "Grating nutmeg",
+            "Preheating the oven"
+        ],
+        "exit": "Quit",
+        "scroll": {
+            "potato": "You were looking for a lasagna recipe. We are from Isère, in France: you get a gratin. Serves six: 1 kg of waxy potatoes. Peel them in one go if you can.",
+            "tunnel": "Cut them into 3 mm slices and do not rinse them: the starch holds the cream. Rub the dish with a clove of garlic, then with butter. Lay the slices.",
+            "cream": "Heat 50 cl of cream and 25 cl of milk with salt, pepper and nutmeg. Pour it over the slices: they should only just stick out.",
+            "cheese": "At this point some people add grated cheese. Just a handful, to make it cri",
+            "oven": "This is a gratin dauphinois. Bake at 160 C (320 F) for 1 h 15. If the knife slides in, it is done. Wait ten minutes: the cream is still setting.",
+            "cloth": "Thanks to Brou's mother for the tea towel, which she is still looking for, and to the big names above. Code: Cerneau. Music: Zeste. Dishes: Brou."
+        },
+        "wall": {
+            "gas": "Les Noyaux",
+            "potato": "GRATIN",
+            "dish": "Bon appétit"
+        },
+        "no": "NO",
+        "present": "present",
+        "hello": [
+            "Kevin",
+            "Julien",
+            "Sophie",
+            "Grandma Josette",
+            "root66",
+            "DarkLuc",
+            "Bastien",
+            "Nadège",
+            "Sandrine",
+            "and you"
+        ],
+        "end": [
+            "65,536 bytes,",
+            "0 of them cheese.",
+            "Les Noyaux, 2005"
+        ],
+        "cheese": [
+            "No cheese.",
+            "We said no.",
+            "It is DAUPHINOIS.",
+            "Last warning.",
+            "We are waiting."
+        ]
+    },
+    "skins": {
+        "looks": {
+            "grey": "Gray",
+            "car": "The Saxo's Car Stereo",
+            "tape": "My Sister's Tape",
+            "minitel": "Grandma Josette's Minitel",
+            "washer": "The Washing Machine"
+        },
+        "presets": {
+            "flat": "Normal",
+            "boom": "Boom",
+            "car": "The Saxo",
+            "phone": "The phone",
+            "wall": "Next door",
+            "bathroom": "Bathroom"
+        },
+        "looksMenu": "Skin",
+        "presetsMenu": "Listen from",
+        "menu": "Zicamp menu",
+        "minimize": "Minimize",
+        "close": "Close",
+        "previous": "Previous track",
+        "play": "Play",
+        "pause": "Pause",
+        "stop": "Stop",
+        "next": "Next track",
+        "open": "Open a file",
+        "shuffle": "Shuffle",
+        "repeat": "Repeat the list",
+        "equalizer": "Equalizer",
+        "list": "Playlist",
+        "short": {
+            "shuffle": "RANDOM",
+            "repeat": "REPEAT",
+            "equalizer": "EQ",
+            "list": "LIST",
+            "stereo": "stereo"
+        },
+        "position": "Position",
+        "volume": "Volume",
+        "volumeNow": "Volume: {{percent}}%",
+        "time": "Elapsed or remaining time",
+        "display": "Change the display",
+        "missing": "File not found",
+        "openFile": "Open a File...",
+        "audioFiles": "Audio files",
+        "allFiles": "All files",
+        "add": "Add...",
+        "remove": "Remove",
+        "disk": "Whole disk",
+        "total_one": "{{count}} track",
+        "total_other": "{{count}} tracks",
+        "preamp": "PRE",
+        "preampName": "Preamp",
+        "band": "{{frequency}} Hz",
+        "about": "About Zicamp",
+        "aboutText": "Zicamp 5.0\nMaxime M., 2005\n\nThanks to Sophie for the tape, to Grandma Josette for the Minitel, to Julien for the washing programs and to Kevin's cousin for the Saxo.\nSophie does not know about it.",
+        "quit": "Exit",
+        "car": {
+            "hello": "HELLO KEVIN",
+            "volume": "VOLUME {{percent}}",
+            "knob": "Volume: turn. Play or pause: press.",
+            "release": "Take the front off",
+            "empty": "The front is in your pocket. Click to put it back.",
+            "track": "Track {{number}}",
+            "forward": "Forward 10 seconds",
+            "back": "Back 10 seconds",
+            "loud": "More bass"
+        },
+        "tape": {
+            "sophie": "Sophie's slow songs - DO NOT ERASE !!",
+            "flip": "Turn the tape over",
+            "pencil": "Wind with a pencil",
+            "reset": "Reset the counter"
+        },
+        "minitel": {
+            "slogan": "Music down the phone line",
+            "sheet": "page {{sheet}}/{{sheets}}: SUITE key",
+            "ask": "Track number or word:",
+            "help": "then ENVOI       GUIDE key: help",
+            "trackHelp": "SUITE  RETOUR  SOMMAIRE  ENVOI: pause",
+            "playing": "PLAYING",
+            "paused": "PAUSED",
+            "guide": "GUIDE",
+            "guideText": "ENVOI|enter, or pause\nSUITE|next page or track\nRETOUR|go back\nRÉPÉTITION|start again\nCORRECTION|erase one letter\nANNULATION|erase the word\nSOMMAIRE|list of tracks\nCONNEXION|hang up\n\nThe service also takes words.\nGrandma does not want some of them.\n\nAfter 7 p.m., be quick: she is waiting\nfor a call from her sister.\n\nBefore the web, France had this.",
+            "line": "DIAL TONE... DIALING...",
+            "over": "YOU HAVE HUNG UP",
+            "time": "Length of the call: {{time}}",
+            "cost": "Price of the call:  {{price}} EUR",
+            "comma": ".",
+            "notebook": "Grandma Josette wrote the amount\nin her notebook, on the page\nof things to remind you of.",
+            "callAgain": "CONNEXION: call again",
+            "empty": "Type a number first.",
+            "noTrack": "No track at this number.",
+            "unknown": "Unknown word. Try the GUIDE key.",
+            "lastSheet": "There are no more pages.",
+            "hello": "- Hello? Who is on the line?",
+            "words": {
+                "ulla": {
+                    "word": "ULLA",
+                    "answer": "Grandma had this service cut off."
+                },
+                "kevin": {
+                    "word": "KEVIN",
+                    "answer": "He still owes Grandma 2 euros."
+                },
+                "sophie": {
+                    "word": "SOPHIE",
+                    "answer": "Shh. She does not know."
+                },
+                "josette": {
+                    "word": "GRANDMA",
+                    "answer": "She is listening from the lounge."
+                },
+                "maxime": {
+                    "word": "MAXIME",
+                    "answer": "That's me. Eating, come back later."
+                },
+                "julien": {
+                    "word": "JULIEN",
+                    "answer": "He found 4 mistakes on page 1."
+                },
+                "pixel": {
+                    "word": "PIXEL",
+                    "answer": "Meow. (0.34 EUR)"
+                },
+                "annuaire": {
+                    "word": "3611",
+                    "answer": "The directory is the other number."
+                }
+            },
+            "marmotWord": "MARMOT",
+            "gratinWord": "GRATIN",
+            "noGratin": "Les Noyaux keep the recipe.",
+            "note": "3611 only!\n3615 = €0.34\na minute\nJosette",
+            "keys": {
+                "sommaire": "Sommaire: the list",
+                "annulation": "Annulation: erase the word",
+                "retour": "Retour: back",
+                "repetition": "Répétition: start again",
+                "guide": "Guide: help",
+                "correction": "Correction: erase one letter",
+                "suite": "Suite: next",
+                "envoi": "Envoi: send",
+                "connexion": "Connexion or fin: hang up and call again",
+                "space": "Space"
+            }
+        },
+        "washer": {
+            "program": "Program",
+            "spinShort": "SPIN",
+            "rpm": "SPIN {{rpm}} RPM",
+            "start": "START",
+            "stop": "STOP",
+            "mixed": "MIXED",
+            "again": "RINSE +",
+            "filter": "FILTER",
+            "soak": "PREWASH",
+            "wash": "WASH",
+            "rinse": "RINSE",
+            "spin": "SPIN",
+            "ready": "READY",
+            "paused": "PAUSE",
+            "done": "DONE",
+            "lost": "One sock is missing.",
+            "locked": "DOOR LOCKED",
+            "programs": [
+                "Cotton 90°",
+                "Colors 40°",
+                "Synthetics",
+                "Wool",
+                "Delicate 30°",
+                "Curtains",
+                "Jeans",
+                "Doilies",
+                "Sneakers",
+                "Plush toys"
+            ]
+        },
+        "loading": "Warming up..."
+    }
+}

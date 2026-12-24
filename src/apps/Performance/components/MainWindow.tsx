@@ -6,6 +6,7 @@ import { openHelp } from '@/apps/HelpCenter/openHelp';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { Tree } from '@/apps/SystemTools/components/Tree';
 import { useFsStore } from '@/common/fs';
+import { tried } from '@/common/tips/triedStore';
 import { systemDate } from '@/common/utils/systemClock';
 import { useWindowKeys } from '@/common/utils/useWindowKeys';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
@@ -135,7 +136,7 @@ export const PerformanceMainWindow: React.FC<SingleWindowProps> = ({ windowId })
           {actions.map((action, index) => (action ? <MenuItem key={action.label} label={action.label} disabled={action.disabled} onClick={action.onClick} /> : <MenuSeparator key={index} />))}
         </ContextMenu>
       )}
-      {child?.kind === 'add' && <AddCounters windowId={windowId} onAdd={(choices) => !monitor.add(choices) && setMessage(t('message.duplicate'))} onClose={close} />}
+      {child?.kind === 'add' && <AddCounters windowId={windowId} onAdd={(choices) => (monitor.add(choices) ? tried('perfmon-compteur') : setMessage(t('message.duplicate')))} onClose={close} />}
       {child?.kind === 'properties' && (
         <PropertiesDialog
           windowId={windowId}

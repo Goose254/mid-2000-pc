@@ -17,6 +17,7 @@ import { Radio } from '@/components/atoms/Radio/Radio';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { SheetWindow } from '@/components/organisms/PropertySheet/SheetWindow';
 import { BOOT_FLAGS, BOOT_INI_PATH, bootTimeout, hasBootFlag, setBootFlag, setBootTimeout } from '@/common/bootIni';
+import { tried } from '@/common/tips/triedStore';
 
 const SERVICE_IDS = Object.keys(SERVICES) as ServiceId[];
 const isVital = (id: ServiceId): boolean => 'isVital' in SERVICES[id];
@@ -57,6 +58,7 @@ export const SystemConfigurationWindow: React.FC<SingleWindowProps> = ({ windowI
       changeService(id, { startup: isOn ? (startup === 'disabled' ? 'manual' : startup) : 'disabled' });
     }
     if (boot !== savedBoot) fs.writeFile(BOOT_INI_PATH, boot);
+    if (/\/sos/i.test(boot)) tried('msconfig-sos');
     startupSettings.change({ disabled });
   };
   const close = () => useWindowsStore.getState().closeWindow(windowId);

@@ -59,6 +59,7 @@ export const Window: React.FC<WindowProps> = ({
     isActive,
     isMaximized,
     isMinimized,
+    isElsewhere,
     animationState,
     preMaximizePosition,
     preMaximizeSize,
@@ -88,8 +89,8 @@ export const Window: React.FC<WindowProps> = ({
   /** Dernier élément de la fenêtre à avoir eu le focus. */
   const lastFocused = useRef<HTMLElement | null>(null);
 
-  /** Réduite, ou en chemin : seule sa barre de titre se voit. */
-  const isHidden = isMinimized || animationState === 'minimizing' || animationState === 'restoring';
+  /** Réduite, en chemin (seule sa barre de titre se voit) ou sur un autre bureau. */
+  const isHidden = isMinimized || isElsewhere || animationState === 'minimizing' || animationState === 'restoring';
 
   const setWindowActive = () => {
     useWindowsStore.getState().bringToFront(id);

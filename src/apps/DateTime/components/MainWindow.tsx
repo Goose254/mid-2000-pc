@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import styles from './dateTime.module.scss';
 
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
+import { tried } from '@/common/tips/triedStore';
 import { setSystemTime, systemDate, systemNow } from '@/common/utils/systemClock';
 import { Select } from '@/components/atoms/Select/Select';
 import { Spinner } from '@/components/atoms/Spinner/Spinner';
@@ -64,6 +65,7 @@ export const DateTimeMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =>
       windowId={windowId}
       hasChanges={draft !== null || zone !== settings.zone}
       onApply={() => {
+        if (draft && draft.getFullYear() !== systemDate().getFullYear()) tried('remonter-le-temps');
         if (draft) setSystemTime(draft.getTime());
         const shift = zoneOffset(zone, shown) - zoneOffset(settings.zone, shown);
         if (shift !== 0) setSystemTime(systemNow() + shift * 60_000);

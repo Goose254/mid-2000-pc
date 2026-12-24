@@ -5,6 +5,7 @@ import { useNetworkCardStore } from '../stores/networkStore';
 import { Device, DEVICES, driverOf, InstalledDriver, isDeviceWorking, useDevicesStore, useDeviceStatusStore } from '../stores/devicesStore';
 import { logEvent } from '../stores/eventLogStore';
 import { useSystemStore } from '../stores/systemStore';
+import { tried } from '../tips/triedStore';
 import { compareDrivers, fits, Inf, parseInf, signatureOf } from './inf';
 import { isFaulty } from './packages';
 
@@ -97,6 +98,7 @@ export const installDriver = (device: Device, source: DriverSource): boolean => 
   const { provider, date, version } = source.inf;
   record(device.id, { provider, date, version, isSigned: source.isSigned }, current);
   logEvent('system', 'info', 'PlugPlayManager', 271, 'driverInstalled', { device: device.name, version });
+  if (version === '8.1.9.8') tried('pilote-ecrans-larges');
   return device.id === 'gpu';
 };
 
@@ -110,6 +112,7 @@ export const rollBackDriver = (device: Device): boolean => {
   filesOf(device).forEach((file) => copyInto(childPath(backup, nameIn(file)), driverPath(file).replace(/\\[^\\]+$/, '')));
   useFsStore.getState().deletePermanently(backup);
   record(device.id, driver);
+  tried('pilote-revenir-en-arriere');
   logEvent('system', 'info', 'PlugPlayManager', 271, 'driverInstalled', { device: device.name, version: driver.version });
   return device.id === 'gpu';
 };
@@ -119,6 +122,8 @@ export const uninstallDriver = (device: Device): boolean => {
   const fs = useFsStore.getState();
   filesOf(device).map(driverPath).filter(fs.exists).forEach((path) => fs.deletePermanently(path));
   record(device.id, null);
+  if (device.id === 'gpu') tried('sans-pilote-graphique');
+  if (device.id === 'nic') tried('desinstaller-carte-reseau');
   return device.id === 'gpu';
 };
 
@@ -152,9 +157,11 @@ export const loadDrivers = (flags: string[]): string | null => {
   const { change } = useDevicesStore.getState();
   if (!isSafe && !disabled.includes('gpu') && fs.exists(miniport) && isFaulty(fs.readFile(miniport))) {
     change({ hasStopped: true });
+    tried('pilote-beta-ecran-bleu');
     return gpu.files[0];
   }
   change({ hasStopped: false });
+  if (flags.includes('/BASEVIDEO')) tried('f8-mode-vga');
 
   const failed = DEVICES.filter(({ service, files }) => service && files.some((file) => !file.startsWith('..\\') && !fs.exists(driverPath(file)))).map(({ id }) => id);
   useDeviceStatusStore.setState({

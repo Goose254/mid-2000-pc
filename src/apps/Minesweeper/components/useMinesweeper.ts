@@ -1,5 +1,6 @@
 import { machineStorage } from '@/common/network/machine'
 import { playFile } from '@/common/sound/playSound'
+import { tried } from '@/common/tips/triedStore';
 import { useEffect, useState } from 'react';
 
 import { clampCustomParams, Difficulty, loadOptions, paramsOf, saveOptions, StandardDifficulty } from './options'
@@ -411,6 +412,7 @@ const useMinesweeper = (isPaused: boolean) => {
             const cell = grid[row][col]
             if (!cell.isRevealed || cell.neighborMines === 0) return
             if (countNeighborFlags(grid, row, col) !== cell.neighborMines) return
+            tried('demineur-deux-boutons')
 
             const newGrid = grid.map((gridRow) => gridRow.map((gridCell) => ({ ...gridCell })))
             let mineHit = false
@@ -470,6 +472,7 @@ const useMinesweeper = (isPaused: boolean) => {
 
       const toggleSound = () => {
             setSoundEnabled(!soundEnabled)
+            tried('demineur-son')
       }
 
       /* This clears every state of the current game and displays a fresh grid */
@@ -495,6 +498,7 @@ const useMinesweeper = (isPaused: boolean) => {
       /* A custom game clamps out of range values instead of rejecting them, and caps the mines to the board capacity */
       const startCustomGame = (height: number, width: number, mines: number) => {
             const params = clampCustomParams({ rows: height, cols: width, mines })
+            if (mines > params.mines) tried('demineur-999-mines')
 
             setCustomParams(params)
             setDifficulty('custom')
@@ -516,6 +520,7 @@ const useMinesweeper = (isPaused: boolean) => {
                   const newBestTimes = { ...bestTimes, [difficulty]: { time, name: name.trim() } }
                   setBestTimes(newBestTimes)
                   saveBestTimes(newBestTimes)
+                  tried('demineur-record')
             }
 
             setActiveDialog('bestTimes')

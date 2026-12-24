@@ -17,6 +17,7 @@ import { useNetworkStore } from '../stores/networkStore';
 import { useServicesStore } from '../stores/servicesStore';
 import { createSettingsStore } from '../stores/settingsStore';
 import { onSessionReset } from '../session';
+import { tried } from '../tips/triedStore';
 import { hostInfo, sharesFiles } from './hosts';
 import { LINK } from './link';
 import { currentMachine, localKey, otherMachine } from './machine';
@@ -141,6 +142,7 @@ export const startSharing = (): void => {
   onDiskSaved(() => send({ kind: 'saved' }));
   onNetworkWrite((share, changes) => {
     pending.push({ id: crypto.randomUUID(), share, changes });
+    tried('liste-de-courses');
     void deliver();
   });
 
@@ -171,6 +173,7 @@ export const mapDrive = (letter: NetworkLetter, wanted: string, isKept: boolean)
   const [host, name] = splitPath(wanted).drive.slice(2).split('\\');
   const path = `\\\\${[host, shareRoot({ root, media, network }, wanted)?.share?.name ?? name, ...splitPath(wanted).segments].join('\\')}`;
   setNetwork({ drives: { ...network.drives, [letter]: path } });
+  tried('lecteur-reseau');
   if (isKept) useNetworkDrivesStore.getState().change({ drives: { ...useNetworkDrivesStore.getState().settings.drives, [letter]: path } });
 };
 

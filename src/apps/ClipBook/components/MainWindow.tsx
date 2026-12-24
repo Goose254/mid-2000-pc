@@ -6,6 +6,7 @@ import { openHelp } from '@/apps/HelpCenter/openHelp';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { useFsStore } from '@/common/fs';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { useWindowKeys } from '@/common/utils/useWindowKeys';
 import AlbumIcon from '@/assets/clipbook/album-small.png';
 import ClipboardIcon from '@/assets/clipbook/clipboard-small.png';
@@ -114,6 +115,7 @@ export const ClipBookMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =>
       return false;
     }
     change({ pages: next });
+    tried('album-garder-une-page');
     setSelected(findPage(next, name)?.name ?? null);
     activate('album');
     return true;

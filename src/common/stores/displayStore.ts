@@ -9,7 +9,8 @@ export type WallpaperPosition = 'center' | 'tile' | 'stretch';
 /** Modèles de couleurs : les trois de Luna, puis ceux des autres styles visuels (`common/visualStyles`). */
 export const COLOR_SCHEMES = ['blue', 'olive', 'silver', 'royale', 'noir', 'zune', 'embedded', 'inspirat-aqua', 'inspirat-graphite', 'inspirat-typha'] as const;
 export type ColorScheme = (typeof COLOR_SCHEMES)[number];
-export type ScreensaverId = 'pipes' | 'stars' | 'curves' | 'marquee' | 'logo' | 'blank';
+/** Ceux de Windows, et celui que pose un programme d'Essayez-Moi. */
+export type ScreensaverId = 'pipes' | 'stars' | 'curves' | 'marquee' | 'logo' | 'blank' | 'aquarium';
 
 /** Icônes de Windows que « Éléments du Bureau » montre ou retire. */
 export type OptionalDesktopIcon = 'my-documents' | 'my-computer' | 'network-places' | 'internet-explorer';
@@ -70,8 +71,13 @@ export const DEFAULT_DISPLAY: DisplaySettings = {
 export const defaultDisplay = (): DisplaySettings =>
   currentMachine() === 'salon' ? { ...DEFAULT_DISPLAY, wallpaper: 'autumn', color: SCHEME_COLORS.olive, scheme: 'olive' } : DEFAULT_DISPLAY;
 
+/** Papier peint d'un bureau. */
+export type Backdrop = Pick<DisplaySettings, 'wallpaper' | 'position'>;
+
 interface DisplayState {
   settings: DisplaySettings;
+  /** Papier peint du premier bureau, mis de côté tant qu'on en regarde un autre (Cube) : lui seul est enregistré. */
+  aside: Backdrop | null;
   change: (changes: Partial<DisplaySettings>) => void;
 }
 
@@ -83,9 +89,10 @@ const readSettings = (): DisplaySettings => {
 /** Réglages de « Propriétés de Affichage », conservés d'une visite à l'autre. */
 export const useDisplayStore = create<DisplayState>((set, get) => ({
   settings: readSettings(),
+  aside: null,
   change: (changes) => {
     const settings = { ...get().settings, ...changes };
-    writeStored(STORAGE_KEY, settings);
+    writeStored(STORAGE_KEY, { ...settings, ...get().aside });
     set({ settings });
   },
 }));

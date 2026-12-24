@@ -5,6 +5,7 @@ import styles from './solitaire.module.scss';
 import SolitaireIcon from '@/assets/icons/solitaire.svg';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { helpItems } from '@/apps/HelpCenter/helpItems';
 import { MenuBar } from '@/components/molecules/MenuBar/MenuBar';
 import { AboutDialog } from '@/components/organisms/Dialog/AboutDialog';
@@ -78,6 +79,7 @@ export const SolitaireMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =
     setBonus(reward);
     setGame({ ...next, score: next.score + reward });
     setIsCascading(true);
+    tried('solitaire-cascade');
   };
 
   const startGame = (rules: SolitaireSettings = settings) => {
@@ -99,6 +101,7 @@ export const SolitaireMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =
   const changeSettings = (next: SolitaireSettings) => {
     setSettings(next);
     saveSettings(next);
+    if (next.scoring === 'vegas') tried('solitaire-vegas');
     const isNewGame = next.drawCount !== settings.drawCount || next.scoring !== settings.scoring || next.isTimed !== settings.isTimed;
     if (isNewGame) startGame(next);
   };

@@ -14,12 +14,14 @@ import { receiveMessages } from './common/network/messages';
 import { reopenPrograms, resumeSession, watchSession } from './common/network/session';
 import { startSharing } from './common/network/shares';
 import { watchShutdown } from './common/network/shutdown';
+import { unlockFromAddress } from './apps/Shareware/licences';
 import { alignContextMenu } from './common/utils/contextMenuTiming';
 
 /** Met l'ordinateur sous tension, une fois son disque ouvert. SALON, lui, est resté allumé. */
 export const start = (): void => {
   const root = document.getElementById('root')!;
 
+  unlockFromAddress();
   watchSession();
   watchShutdown();
   receiveMessages();

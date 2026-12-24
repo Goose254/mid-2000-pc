@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { cloneNode, createFileNode, createInitialFs, findChild, FsFolderNode, FsMedium } from '@/common/fs';
 import { bootDiskFiles } from '@/apps/Drives/bootDisk';
 import { bootStep, missingProcess, parseBootIni, systemFailure } from '../bootTarget';
-import { blankPartition, hasWindows, installedRoot, pendingSetup, repairedRoot } from '../install';
+import { blankPartition, hasWindows, installedRoot, isWindowsKey, pendingSetup, repairedRoot } from '../install';
 
 const fresh = () => createInitialFs();
 const insert = (media: FsMedium[], id: string, root?: FsFolderNode): FsMedium[] =>
@@ -84,6 +84,11 @@ describe('installation', () => {
     const installed = installedRoot(root);
     expect(findChild(folderAt(installed, 'Mes documents'), 'roman.txt')).toBeDefined();
     expect(findChild(folderAt(installed, 'WINDOWS'), 'virus.exe')).toBeUndefined();
+  });
+
+  it('oublie les réglages de Windows, pas le BIOS ni ce qui est en ligne', () => {
+    expect(['display', 'users', 'mail', 'shareware'].map((name) => isWindowsKey(`mid-2000-pc-${name}-v1`))).toEqual([true, true, true, true]);
+    expect(['cmos', 'fs', 'home-page', 'licences', 'tried'].map((name) => isWindowsKey(`mid-2000-pc-${name}-v1`))).toEqual([false, false, false, false, false]);
   });
 
   it('répare sans rien effacer', () => {

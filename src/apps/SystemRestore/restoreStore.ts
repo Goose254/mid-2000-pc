@@ -3,6 +3,7 @@ import { machineStorage } from '@/common/network/machine';
 import { serviceState } from '@/common/stores/servicesStore';
 import { createSettingsStore } from '@/common/stores/settingsStore';
 import { useSystemSettingsStore } from '@/common/stores/systemSettingsStore';
+import { tried } from '@/common/tips/triedStore';
 import { readStored } from '@/common/utils/storage';
 import { systemNow } from '@/common/utils/systemClock';
 import { applySnapshot, PointKind, PREFIX, RenamedItem, RestorePoint, Settings, Snapshot, surplus, takeSnapshot } from './restore';
@@ -92,6 +93,7 @@ export const applyPoint = async (id: number, target: Pick<DoneRestore, 'time' | 
     replaceRoot(files, true);
     if (!(await flushFs())) throw new Error('Disque plein');
     change({ undo: before && { ...target, pointId: before.id }, result: { ...target, isUndo, renamed } });
+    tried('restauration-systeme');
   } catch {
     // Plus de place : tout redevient comme avant, et la page de résultat le dit.
     replaceRoot(root, true);

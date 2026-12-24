@@ -45,7 +45,9 @@ export const settle = async (): Promise<boolean> => {
   if (!isAsked) {
     if (await take('bureau', RELOAD_MS)) return true;
     setMachine('salon');
-    window.history.replaceState(null, '', '?pc=salon');
+    const address = new URL(window.location.href);
+    address.searchParams.set('pc', 'salon');
+    window.history.replaceState(null, '', address.search);
   }
   setMachine('salon');
 

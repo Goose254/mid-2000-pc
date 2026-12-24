@@ -4,6 +4,7 @@ import styles from './freecell.module.scss';
 
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { readStored, writeStored } from '@/common/utils/storage';
 import { useWindowKeys } from '@/common/utils/useWindowKeys';
 import { Button } from '@/components/atoms/Button/Button';
@@ -91,6 +92,7 @@ export const FreeCellMainWindow: React.FC<SingleWindowProps> = ({ windowId }) =>
 
   const start = (gameNumber: number) => {
     setGame(dealNumber(gameNumber));
+    if (gameNumber === 11982) tried('freecell-partie-11982');
     setPrevious(null);
     setSelected(null);
     setDialog(null);

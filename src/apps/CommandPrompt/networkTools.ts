@@ -15,6 +15,7 @@ import { applySharing, canShare, isUsedByWindows } from '@/components/organisms/
 import { sharesOf } from '@/apps/Explorer/systemFolders';
 import { findShares, NETWORK_DRIVES, NetworkLetter, sameName, useFsStore } from '@/common/fs';
 import { mapDrive, unmapDrive } from '@/common/network/shares';
+import { tried } from '@/common/tips/triedStore';
 import type { CommandResult } from './shell';
 
 const t = (key: string, options: Record<string, unknown> = {}): string =>
@@ -238,7 +239,10 @@ export const shutdown = (args: string[]): CommandResult => {
   }
   const host = target === '' ? hostInfo(currentMachine()) : findHost(target);
   const code = requestRemoteShutdown(host, { ...options, action: action! });
-  if (code === null) return {};
+  if (code === null) {
+    if (action === 'a') tried('cmd-shutdown-annuler');
+    return {};
+  }
   const message = `${t(`net.error.${code}`)}(${code})`;
   return failure([target === '' ? message : `${host?.name ?? target.replace(/^\\\\/, '').toUpperCase()}: ${message}`]);
 };

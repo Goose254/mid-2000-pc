@@ -42,7 +42,7 @@ const runProgram = (pid: string, file: ProgramFile, { path, document = '' }: Pro
       <img src={file.icon} alt="" />,
       { size: { width: (process.view.getState().size?.[0] ?? 0) + 6, height: (process.view.getState().size?.[1] ?? 0) + 74 }, ...FIXED_WINDOW }
     );
-  const process: ProgramProcess = new ProgramProcess({ pid, path, file, document, onWindow: () => openWindow(process), onReady: showHourglass(), onRestart: () => start(file, { path }) });
+  const process: ProgramProcess = new ProgramProcess({ pid, path, file, document, onWindow: () => openWindow(process), onReady: showHourglass(), onRestart: () => void start(file, { path }) });
   runningPrograms.set(pid, process);
   return {
     killInstance: () => {
@@ -64,19 +64,33 @@ const openAssistant = (pid: string, file: ProgramFile, { path }: ProgramLaunchAr
   return { killInstance: () => undefined };
 };
 
-const start = (file: ProgramFile, args: ProgramLaunchArgs): void => {
+type Run = (pid: string, file: ProgramFile, args: ProgramLaunchArgs) => AppInstanceControl;
+
+/** Le code d'un programme d'Essayez-Moi est celui de la simulation, chargé à part ; `null` s'il tourne déjà. */
+const loadNative = async (id: string): Promise<Run | null> => {
+  const hideHourglass = showHourglass();
+  try {
+    return await (await import('../Shareware/run')).loadNative(id);
+  } finally {
+    hideHourglass();
+  }
+};
+
+const start = async (file: ProgramFile, args: ProgramLaunchArgs): Promise<void> => {
   // Le nom du fichier est celui du processus, même renommé.
   const id = getBaseName(args.path).toLowerCase();
-  const { icon } = file;
+  const { icon, native } = file;
+  if (file.kind === 'program') recordUse(file.about.id);
+  const run: Run | null = file.kind !== 'program' ? openAssistant : native ? await loadNative(native.id) : runProgram;
+  if (!run) return;
   const template: AppTemplate<SingleWindowProps<ProgramLaunchArgs>, ProgramLaunchArgs> = {
     id,
     nameKey: id,
     icons: { large: icon, medium: icon, small: icon, xsmall: icon },
-    multiInstance: true,
+    multiInstance: !native || file.kind !== 'program',
     MainWindow: () => null,
-    init: (pid) => (file.kind === 'program' ? runProgram : openAssistant)(pid, file, args),
+    init: (pid) => run(pid, file, args),
   };
-  if (file.kind === 'program') recordUse(file.about.id);
   useAppsStore.getState().startApp(template as AppTemplate<never, ProgramLaunchArgs>, args);
 };
 
@@ -87,6 +101,6 @@ export const launchProgram = ({ path, document }: ProgramLaunchArgs): void => {
   if (!file || node?.type !== 'file') return;
   if (document) useRecentDocumentsStore.getState().add(document);
   const args = { path: normalizePath(path), ...(document && { document }) };
-  if (node.fromInternet) useProgramNoticesStore.getState().show({ type: 'untrusted', path: args.path, file, run: () => start(file, args) });
-  else start(file, args);
+  if (node.fromInternet) useProgramNoticesStore.getState().show({ type: 'untrusted', path: args.path, file, run: () => void start(file, args) });
+  else void start(file, args);
 };

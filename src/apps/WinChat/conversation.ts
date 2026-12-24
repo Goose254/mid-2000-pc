@@ -9,6 +9,7 @@ import { useAppsStore } from '@/common/stores/appsStore';
 import { createSettingsStore } from '@/common/stores/settingsStore';
 import { useUsersStore } from '@/common/stores/usersStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { getWindowIdForInstance } from '@/common/utils/windowId';
 import { DEFAULT_FONT, NotepadFont } from '@/apps/Notepad/font';
 
@@ -73,6 +74,7 @@ const end = (status: ChatStatus): void => {
 const connect = (): void => {
   clearTimeout(timer);
   useChatStore.setState({ phase: 'connected', status: 'connected', mine: '', theirs: null });
+  tried('winchat');
   sendText('');
 };
 

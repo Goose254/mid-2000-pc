@@ -1,6 +1,7 @@
 import { createSettingsStore } from './settingsStore';
 import { logEvent } from './eventLogStore';
 import { systemNow } from '../utils/systemClock';
+import { tried } from '../tips/triedStore';
 
 /** Mises à jour que propose Windows Update : article de la Base de connaissances et taille en Ko. */
 export const UPDATES = {
@@ -34,6 +35,7 @@ export const installUpdates = (ids: string[]): UpdateId[] => {
     const { settings, change } = useUpdatesStore.getState();
     change({ installed: [...added.map((id) => ({ id, time: systemNow() })), ...settings.installed] });
     logEvent('system', 'info', 'Windows Update Agent', 19, 'updates', { count: String(added.length) });
+    tried('windows-update-installer');
   }
   return added;
 };

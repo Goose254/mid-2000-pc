@@ -23,6 +23,7 @@ import { fileKind, FolderLook, FsFolderNode, getParentPath, useFsStore } from '@
 import { fsErrorMessage, renameEntry } from '@/common/fs/operations';
 import { useRecycleBinStore } from '@/common/stores/recycleBinStore';
 import { useAppsStore } from '@/common/stores/appsStore';
+import { tried } from '@/common/tips/triedStore';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { DiskPie } from '@/components/atoms/DiskPie/DiskPie';
@@ -260,6 +261,7 @@ const EntryProperties: React.FC<{ windowId?: string; item: ExplorerItem; path: s
       }
       if (hasNewLook && isCustomizable) {
         useFsStore.getState().setFolderLook(path, look, isRecursive);
+        tried('personnaliser-dossier');
         setInitialLook(look);
         setIsRecursive(false);
       }

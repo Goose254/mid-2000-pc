@@ -9,6 +9,7 @@ import { pageBox, usePageStore } from '@/common/printing/page';
 import { submitJob } from '@/common/printing/printJobs';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { usePrintersStore } from '@/common/stores/printersStore';
+import { tried } from '@/common/tips/triedStore';
 import { systemDate } from '@/common/utils/systemClock';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 
@@ -68,6 +69,7 @@ export const usePrinting = ({ windowId, name, getHtml, hasHeader }: PrintingOpti
     preview: () => withPrinter(() => {
       capture();
       setIsPreviewing(true);
+      tried('apercu-avant-impression');
     }),
     setup: () => withPrinter(() => setDialog('setup')),
     view: isPreviewing && document && <PrintPreview document={document} setup={setup} box={box} count={count} onPrint={print} onClose={() => setIsPreviewing(false)} />,
@@ -117,6 +119,3 @@ export const usePrinting = ({ windowId, name, getHtml, hasHeader }: PrintingOpti
     ),
   };
 };
-
-/** Texte brut, tel quel dans une page. */
-export const escapeHtml = (text: string): string => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

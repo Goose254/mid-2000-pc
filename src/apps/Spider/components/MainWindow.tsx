@@ -5,6 +5,7 @@ import styles from './spider.module.scss';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { playFile, playSound, soundFile } from '@/common/sound/playSound';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { readStored, writeStored } from '@/common/utils/storage';
 import { useWindowKeys } from '@/common/utils/useWindowKeys';
 import { helpItems } from '@/apps/HelpCenter/helpItems';
@@ -100,6 +101,7 @@ export const SpiderMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
 
   const save = () => {
     saveGame({ game, first });
+    tried('spider-enregistrer-partie');
     close();
   };
   const askSave = () => {
@@ -167,6 +169,7 @@ export const SpiderMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
       return;
     }
     setShownHint({ hint: found[hintIndex.current++ % found.length], step: 'from' });
+    tried('spider-indice');
   };
 
   useWindowKeys(

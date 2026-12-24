@@ -1,5 +1,6 @@
 import { RefObject, useEffect, useRef, useState } from 'react';
 
+import { tried } from '@/common/tips/triedStore';
 import { BLOCKS, layoutOfBlock, setLayout, styleOf } from './page';
 import { Alignment, DEFAULT_STYLE, Indent, NO_INDENT, TextStyle } from './richText';
 
@@ -164,6 +165,7 @@ export const useEditor = (pageRef: RefObject<HTMLElement>): Editor => {
     resume();
     document.execCommand('styleWithCSS', false, 'true');
     document.execCommand(command, false, value);
+    if (command === 'insertUnorderedList') tried('wordpad-mise-en-forme');
     // Changer le paragraphe fait oublier le style au navigateur.
     if (PARAGRAPH_COMMANDS.includes(command) && rangeRef.current?.collapsed) {
       restoreStyle();

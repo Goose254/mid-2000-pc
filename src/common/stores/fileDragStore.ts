@@ -20,16 +20,22 @@ export const useFileDragStore = create<FileDragState>((set) => ({
   setDrag: (drag) => set({ drag }),
 }));
 
-/** Où un glissement se termine : un dossier, ou la Corbeille. */
-export type DropTarget = { kind: 'folder'; path: string } | { kind: 'trash' };
+/** Où un glissement se termine : un dossier, la Corbeille, ou un programme qui prend les fichiers. */
+export type FileTarget = { kind: 'folder'; path: string } | { kind: 'trash' };
+export type DropTarget = FileTarget | { kind: 'program'; accept: (paths: string[]) => void };
+
+/** Reçu par l'élément `data-drop-files` ; `detail` porte les chemins. */
+export const FILES_DROPPED = 'filesdropped';
 
 /**
  * Cible sous le pointeur. Un élément reçoit des fichiers s'il porte
- * `data-drop-path` (chemin du dossier) ou `data-drop-trash`.
+ * `data-drop-path` (chemin du dossier), `data-drop-trash` ou `data-drop-files`
+ * (voir `useFileDrop`).
  */
 export const findDropTarget = (x: number, y: number): DropTarget | null => {
-  const element = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-drop-path], [data-drop-trash], [data-window-id]');
+  const element = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-drop-path], [data-drop-trash], [data-drop-files], [data-window-id]');
   if (!element) return null;
   if (element.dataset.dropTrash !== undefined) return { kind: 'trash' };
+  if (element.dataset.dropFiles !== undefined) return { kind: 'program', accept: (paths) => element.dispatchEvent(new CustomEvent(FILES_DROPPED, { detail: paths })) };
   return element.dataset.dropPath ? { kind: 'folder', path: element.dataset.dropPath } : null;
 };

@@ -1,0 +1,336 @@
+$blue: #4aa8ff;
+
+// Le trou du tableau de bord, en plastique grainé.
+.dash {
+  position: relative;
+  width: 540px;
+  height: 158px;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 25% 25%, rgb(255 255 255 / 5%) 0 0.6px, transparent 0.8px) 0 0 / 3px 3px,
+    linear-gradient(#3a3c41, #1e1f23 45%, #141518);
+  box-shadow: inset 0 1px 0 #63666e, inset 0 -2px 4px #000;
+}
+
+.slot {
+  position: absolute;
+  inset: 12px 10px 10px;
+  border-radius: 7px;
+  background: linear-gradient(#000, #0c0d10);
+  box-shadow: inset 0 0 0 2px #050506, inset 0 6px 14px #000, 0 1px 0 #4b4d54;
+}
+
+.face {
+  position: absolute;
+  inset: 14px 12px 12px;
+  border-radius: 6px;
+  background:
+    linear-gradient(rgb(255 255 255 / 16%), rgb(255 255 255 / 3%) 34%, transparent 36%),
+    linear-gradient(#25272c, #0c0d0f 70%, #17181b);
+  box-shadow: inset 0 1px 0 #6d717b, inset 0 0 0 1px #000;
+  transform-origin: 50% 100%;
+  transition: transform 0.5s cubic-bezier(0.5, 0, 0.8, 0.5), opacity 0.18s 0.32s;
+}
+
+// La façade bascule vers soi, puis part dans la poche.
+.off {
+  transform: perspective(700px) rotateX(-104deg) translateY(70px);
+  opacity: 0;
+}
+
+.empty {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0 40px 0 150px;
+  border: 0;
+  background: none;
+  color: #7d8592;
+  text-align: left;
+  font: 11px Tahoma, sans-serif;
+  cursor: inherit;
+}
+
+.pins {
+  position: absolute;
+  top: 50%;
+  left: 40px;
+  width: 92px;
+  height: 14px;
+  margin-top: -7px;
+  background: repeating-linear-gradient(90deg, #c9a24a 0 5px, #2a2417 5px 8px);
+  box-shadow: 0 0 0 3px #1c1d21;
+}
+
+.spy {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff2f1f;
+  box-shadow: 0 0 9px 3px rgb(255 47 31 / 60%);
+  animation: spy 1.6s steps(1) infinite;
+}
+
+@keyframes spy {
+  12% {
+    background: #3b0d09;
+    box-shadow: none;
+  }
+}
+
+// --- Volume --------------------------------------------------------------------
+
+.knob {
+  position: absolute;
+  top: 20px;
+  left: 16px;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  // Une couronne de lumière jusqu'au repère, puis plus rien.
+  background: conic-gradient(from -135deg, $blue 0 var(--turned), #14233d var(--turned) 270deg, transparent 270deg);
+  box-shadow: 0 0 16px rgb(74 168 255 / 22%);
+  touch-action: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    background: #08090b;
+  }
+
+  i {
+    position: absolute;
+    inset: 10px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 13%, #dff0ff 0 2.6px, transparent 3.4px),
+      radial-gradient(circle, transparent 24px, rgb(0 0 0 / 55%) 25px 26px, transparent 27px),
+      conic-gradient(#8d9098, #3b3d43, #a5a8b0, #44464c, #8d9098, #3b3d43, #a5a8b0, #44464c, #8d9098);
+    box-shadow: 0 3px 6px #000, inset 0 0 0 1px #17181b;
+  }
+}
+
+.knobInput {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+
+  .knob:has(&:focus-visible) {
+    outline: 1px dotted #fff;
+  }
+}
+
+.release {
+  position: absolute;
+  top: 7px;
+  left: 8px;
+  width: 26px;
+  height: 11px;
+  padding: 0;
+  border: 1px solid #000;
+  border-radius: 6px;
+  background: linear-gradient(#b9bcc4, #5a5d64);
+  cursor: inherit;
+
+  &::after {
+    content: '';
+    display: block;
+    margin: 0 auto;
+    width: 0;
+    border: 4px solid transparent;
+    border-top: 0;
+    border-bottom-color: #15161a;
+  }
+}
+
+.brand {
+  position: absolute;
+  top: 5px;
+  left: 124px;
+  color: #d9dde4;
+  font: italic bold 11px 'Trebuchet MS', Verdana, sans-serif;
+  letter-spacing: 3px;
+}
+
+.watts {
+  position: absolute;
+  top: 7px;
+  left: 262px;
+  width: 162px;
+  color: #9aa0aa;
+  font: 8px Tahoma, sans-serif;
+  letter-spacing: 1px;
+  text-align: right;
+}
+
+// --- Écran et touches --------------------------------------------------------------
+
+.glass {
+  position: absolute;
+  top: 20px;
+  left: 122px;
+  padding: 3px;
+  border-radius: 4px;
+  background: #02060f;
+  box-shadow: inset 0 0 0 1px #000, 0 1px 0 #54575e, 0 0 14px rgb(40 130 255 / 28%);
+
+  canvas {
+    display: block;
+    width: 300px;
+    height: 72px;
+  }
+
+  // Le reflet du pare-brise.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 4px;
+    background: linear-gradient(165deg, rgb(255 255 255 / 13%), transparent 34%);
+    pointer-events: none;
+  }
+}
+
+.place {
+  right: 3px;
+  bottom: 0;
+  left: 3px;
+  width: 300px;
+  height: 14px;
+}
+
+.key {
+  padding: 0;
+  border: 1px solid #000;
+  border-radius: 3px;
+  background: linear-gradient(#3e4147, #1b1c20);
+  box-shadow: inset 0 1px 0 #6b6f78;
+  color: #7dbfff;
+  font: bold 9px Tahoma, sans-serif;
+  text-shadow: 0 0 5px rgb(74 168 255 / 75%);
+  cursor: inherit;
+
+  &:active {
+    background: linear-gradient(#17181b, #2c2e33);
+    box-shadow: none;
+  }
+
+  &[aria-pressed='true'] {
+    color: #eaf5ff;
+    box-shadow: inset 0 1px 0 #6b6f78, inset 0 -2px 0 $blue;
+  }
+
+  &:focus-visible {
+    outline: 1px dotted #fff;
+  }
+}
+
+.presets {
+  position: absolute;
+  top: 105px;
+  left: 122px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  width: 306px;
+
+  .key {
+    height: 19px;
+    font-size: 10px;
+  }
+}
+
+.cross {
+  position: absolute;
+  top: 20px;
+  left: 444px;
+
+  .key {
+    position: absolute;
+  }
+
+  .up {
+    top: 0;
+    left: 15px;
+    width: 26px;
+    height: 17px;
+  }
+
+  .left {
+    top: 18px;
+    left: 0;
+    width: 17px;
+    height: 34px;
+    font-size: 7px;
+  }
+
+  .middle {
+    top: 18px;
+    left: 18px;
+    width: 20px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .right {
+    top: 18px;
+    left: 39px;
+    width: 17px;
+    height: 34px;
+    font-size: 7px;
+  }
+
+  .down {
+    top: 53px;
+    left: 15px;
+    width: 26px;
+    height: 17px;
+  }
+}
+
+.column {
+  position: absolute;
+  top: 94px;
+  left: 437px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  width: 70px;
+
+  .key {
+    flex: 1 0 auto;
+    height: 14px;
+    padding: 0 2px;
+    font-size: 7px;
+  }
+}
+
+// Réduire et fermer, gravés dans le tableau de bord.
+.caption {
+  position: absolute;
+  top: 1px;
+  right: 14px;
+  display: flex;
+  gap: 5px;
+
+  button {
+    width: 14px;
+    height: 11px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #9a9da5;
+    font: bold 11px / 9px Tahoma, sans-serif;
+    cursor: inherit;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+}

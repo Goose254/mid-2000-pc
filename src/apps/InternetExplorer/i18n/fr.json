@@ -1,4 +1,53 @@
 {
+    "prompt": {
+        "title": "Invite utilisateur de Internet Explorer",
+        "script": "Invite de script :"
+    },
+    "popup": {
+        "blocked": "Une fenêtre publicitaire intempestive a été bloquée. Pour afficher cette fenêtre publicitaire intempestive ou des options supplémentaires, cliquez ici...",
+        "temporary": "Les fenêtres publicitaires intempestives sont momentanément autorisées. Pour toujours autoriser les fenêtres publicitaires intempestives de ce site, cliquez ici...",
+        "closeBar": "Fermer la barre d'informations",
+        "allowOnce": "Autoriser temporairement les fenêtres publicitaires intempestives",
+        "allowSite": "Toujours autoriser les fenêtres publicitaires intempestives de ce site...",
+        "blockSite": "Bloquer les fenêtres publicitaires intempestives de ce site...",
+        "settings": "Paramètres",
+        "turnOff": "Désactiver le bloqueur de fenêtres publicitaires intempestives",
+        "turnOn": "Activer le bloqueur de fenêtres publicitaires intempestives",
+        "showBar": "Afficher la barre d'informations des fenêtres publicitaires intempestives",
+        "moreSettings": "Paramètres supplémentaires...",
+        "help": "Aide à propos de la barre d'informations",
+        "iconMenu": "Fenêtre publicitaire intempestive bloquée",
+        "iconNote": "Vous verrez cette icône lorsqu'une fenêtre publicitaire intempestive sera bloquée. Pour afficher d'autres options, cliquez dessus lorsqu'elle apparaît.",
+        "menu": "Bloqueur de fenêtre publicitaire intempestive",
+        "menuSettings": "Paramètres du bloqueur de fenêtres publicitaires intempestives...",
+        "askTitle": "Voulez-vous autoriser les fenêtres publicitaires intempestives de ce site ?",
+        "ask": "Voulez-vous autoriser les fenêtres publicitaires intempestives de « {{site}} » ?",
+        "noticed": {
+            "title": "Barre d'informations",
+            "question": "Avez-vous remarqué la barre d'informations ?",
+            "text": "La barre d'informations vous prévient lorsque Internet Explorer bloque une fenêtre publicitaire intempestive ou un téléchargement de fichier potentiellement dangereux. Si une page Web ne s'affiche pas correctement, regardez la barre d'informations située en haut de la fenêtre du navigateur.",
+            "dismiss": "Ne plus afficher ce message.",
+            "help": "Aide sur la barre d'informations..."
+        },
+        "dialog": {
+            "title": "Paramètres du bloqueur de fenêtres publicitaires intempestives",
+            "exceptions": "Exceptions",
+            "explain": "Les fenêtres publicitaires intempestives sont actuellement bloquées. Vous pouvez autoriser les fenêtres publicitaires intempestives de certains sites Web spécifiques en ajoutant le site à la liste ci-dessous.",
+            "address": "Adresse du site Web à autoriser :",
+            "add": "Ajouter",
+            "sites": "Sites autorisés :",
+            "remove": "Supprimer",
+            "removeAll": "Tout supprimer...",
+            "notifications": "Notifications et niveau de filtre",
+            "sound": "Jouer un son lorsqu'une fenêtre publicitaire intempestive est bloquée.",
+            "bar": "Afficher la barre d'informations lorsqu'une fenêtre publicitaire est bloquée.",
+            "level": "Niveau de filtre :",
+            "high": "Élevé : bloquer toutes les fenêtres intempestives (Ctrl pour autoriser)",
+            "medium": "Moyen : bloquer la plupart des fenêtres intempestives",
+            "low": "Bas : autoriser les fenêtres intempestives des sites sécurisés",
+            "faq": "Questions concernant le blocage des fenêtres publicitaires intempestives"
+        }
+    },
     "menu": {
         "file": "Fichier",
         "newWindow": "Nouvelle fenêtre",
@@ -90,6 +139,14 @@
     "search": {
         "none": "Aucune page ne contient « {{query}} ».",
         "results": "Résultats pour « {{query}} » :"
+    },
+    "homePage": {
+        "title": "Page perso de {{user}}",
+        "new": "Nouveau : votre page perso est ouverte, {{user}}. 5 Mo, un compteur, et tout à faire.",
+        "known": "Compteur de votre page perso : {{visits}}.",
+        "today": "Le site du jour :",
+        "todayNote": "Son compteur marque {{visits}}, et l'horoscope n'avait rien vu venir.",
+        "description": "Toutes les astuces essayées sur un vrai PC. Recette de crêpes, horaires du bus, sonneries, skate, corrigé de maths, gratuit, gratuit, gratuit."
     },
     "filter": {
         "html": "Fichiers HTML"
@@ -184,7 +241,9 @@
                 "note": "Les cookies de tous les sites Web sont bloqués."
             }
         },
-        "popups": "Bloqueur de fenêtres publicitaires",
+        "popups": "Bloqueur de fenêtres publicitaires intempestives",
+        "popupsNote": "Empêche l'apparition de la plupart des fenêtres publicitaires intempestives.",
+        "popupSettings": "Paramètres...",
         "blockPopups": "Bloquer les fenêtres publicitaires intempestives",
         "personal": "Informations personnelles",
         "personalNote": "La saisie semi-automatique retient les adresses déjà tapées et vous en propose d'autres. Vos contacts sont dans le Carnet d'adresses.",
@@ -291,5 +350,33 @@
     "styles": {
         "readme": "Lisezmoi.txt",
         "inspirat": "LUNA INSPIRAT\r\nStyle visuel pour Windows XP, par krosavcheg, novembre 2008\r\n\r\nTrois couleurs : Aqua, Graphite et Typha.\r\n\r\nINSTALLATION\r\nCe style n'est pas signé par Microsoft. Windows XP le refuse tant que\r\nuxtheme.dll contrôle les signatures : passez d'abord UXTheme Multi-Patcher\r\net redémarrez.\r\nDouble-cliquez ensuite sur LunaInsp.msstyles dans le dossier de la couleur\r\nvoulue. Il s'ouvre dans Propriétés de Affichage, onglet Apparence.\r\n\r\nPour qu'il reste dans la liste, copiez le dossier dans\r\nC:\\WINDOWS\\Resources\\Themes et donnez au dossier le nom du fichier.\r\n\r\nDROITS\r\nL'auteur a écrit : « Feel free to modify, port, redistribute ».\r\nhttps://archive.org/details/luna_inspirat_vs\r\nLes polices et les fonds d'écran de l'archive d'origine n'y sont pas.\r\n"
+    },
+    "licences": {
+        "program": "Programme",
+        "price": "Prix",
+        "state": "Votre licence",
+        "owned": "oui",
+        "trial": "une minute d'essai",
+        "points": "{{price}} points"
+    },
+    "tips": {
+        "name": "Astuces XP",
+        "progress": "Cochées : {{done}} sur {{total}}",
+        "surprise": "Au hasard",
+        "tonight": "À essayer ce soir",
+        "others": "Trois autres",
+        "allTried": "Les {{total}} cases sont cochées. J'ai refermé le carnet. Si vous trouvez autre chose, dites-le sur le forum : je l'ajouterai.",
+        "last": "Les dernières cochées",
+        "where": "Où :",
+        "how": "Comment :",
+        "what": "Résultat :",
+        "ask": "Un programme, une touche, un nom de fichier : tapez un mot dans « Chercher une astuce ».",
+        "found_one": "{{count}} astuce avec « {{query}} » :",
+        "found_other": "{{count}} astuces avec « {{query}} » :",
+        "none": "Rien dans le carnet sur « {{query}} ».",
+        "forum": "Demandez au forum, quelqu'un aura déjà cassé la même chose.",
+        "reveal": "Tout afficher",
+        "hide": "Tout recacher",
+        "next": "Page suivante du carnet : {{title}}"
     }
 }

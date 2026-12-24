@@ -79,7 +79,10 @@
             "chat1": "ouais grave",
             "chat2": "au fait tu l'as signé mon livre d'or ? http://membres.toile2000.pc/kevin/",
             "chat3": "attends je grave un cd, faut pas que je touche a la souris",
-            "chat4": "trop fort (Y)"
+            "chat4": "trop fort (Y)",
+            "page": "c ton site ??? jy vais tt de suite. si ya un compteur je clique 2 fois (H)",
+            "overtaken": "attends t'as plus de visites que moi ??? j'en ai 4 144 et la moitié c moi :(",
+            "pixel": "dis, Pixel est encore chez toi ??? elle veut plus rentrer :("
         },
         "sophie": {
             "first": "coucouuu {{user}} ! t là ? :)",
@@ -93,7 +96,9 @@
             "chat1": "ah ouiii ?",
             "chat2": "jecoute un cd trop bien la, faut que je te le grave",
             "chat3": "lol t bete :p",
-            "chat4": "attends je change mon pseudo"
+            "chat4": "attends je change mon pseudo",
+            "page": "j'y suiiis :D cest toi qui as fait tout ca ???",
+            "rebuilt": "t'as refait ton siiite :o jallais justement dire quil fallait rien changer"
         },
         "julien": {
             "greeting": "Bonjour. Je suis occupé, mais je t'écoute.",
@@ -106,7 +111,9 @@
             "chat1": "Je vois.",
             "chat2": "Tu as combien de RAM ?",
             "chat3": "Intéressant. Ouvre un sujet sur le forum.",
-            "chat4": "Je reviens, un membre a écrit en rouge."
+            "chat4": "Je reviens, un membre a écrit en rouge.",
+            "page": "J'ai regardé le code source. On en reparlera. J'ai quand même mis le lien sur le forum.",
+            "everyone": "Ton compteur dépasse le nombre d'habitants de la Terre. Vérifie tes journaux. Vraiment."
         },
         "josette": {
             "greeting": "BONJOUR MON GRAND C EST MAMIE",
@@ -119,7 +126,9 @@
             "chat1": "C EST BIEN",
             "chat2": "TU AS UN PULL",
             "chat3": "ATTENDS LE CHAT EST SUR LE CLAVIERrrrrrrrrrrr",
-            "chat4": ":) J AI TROUVE LE BONHOMME"
+            "chat4": ":) J AI TROUVE LE BONHOMME",
+            "page": "JE SUIS SUR TON SITE COMMENT ON SORT",
+            "million": "J AI GAGNE MON GRAND JE SUIS LA MILLIONIEME C EST ECRIT EN GROS OU EST CE QU ON RETIRE LE LOT"
         }
     }
 }

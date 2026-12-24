@@ -1,0 +1,77 @@
+<style>
+  body { margin: 0; padding: 12px; background: #6375d6 linear-gradient(180deg, #7ba2e7, #6375d6 520px) no-repeat; color: #000; font: 11px Tahoma, Verdana, sans-serif; }
+  a { color: #215dc6; }
+  h1, h2, h3 { font-family: 'Franklin Gothic Medium', 'Franklin Gothic', 'Trebuchet MS', Arial, sans-serif; font-weight: normal; }
+  p { margin: 6px 0; line-height: 1.45; }
+  kbd { padding: 0 3px; background: #f4f2e8; border: 1px solid #aca899; border-radius: 2px; font: inherit; white-space: nowrap; }
+  .site { max-width: 780px; margin: 0 auto; }
+  .top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; padding: 10px 14px; background: linear-gradient(180deg, #2a62d8, #0a3aa0); border: 1px solid #fff; border-radius: 6px; color: #fff; }
+  .top svg { flex: none; }
+  .top h1 { margin: 0; font-size: 27px; line-height: 1.1; text-shadow: 1px 2px 2px #062260; }
+  .top a { color: #fff; text-decoration: none; }
+  .cols { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; }
+  .side { display: flex; flex: 1 1 178px; flex-wrap: wrap; gap: 12px; }
+  .pane { flex: 1 1 178px; background: #d6dff7; border: 1px solid #fff; border-radius: 5px 5px 0 0; }
+  .pane h2 { margin: 0; padding: 4px 9px 5px; background: linear-gradient(90deg, #fff, #c6d3f7); border-radius: 4px 4px 0 0; color: #215dc6; font: bold 11px Tahoma, Verdana, sans-serif; }
+  .pane > div { padding: 7px 9px 9px; }
+  .pane p { margin: 0 0 6px; }
+  .pane ul { margin: 0; padding: 0; list-style: none; }
+  .pane li { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+  .pane li a { text-decoration: none; }
+  .pane li a:hover { text-decoration: underline; }
+  .pane li.here a { color: #000; font-weight: bold; }
+  .pane small { color: #4a5f9a; font-size: 11px; white-space: nowrap; }
+  .pane small b { font-weight: normal; }
+  .pane input[type=text] { box-sizing: border-box; width: 100%; margin-bottom: 5px; padding: 2px 3px; border: 1px solid #7f9db9; font: inherit; }
+  .pane input[type=submit] { font: inherit; }
+  .bar { height: 9px; margin: 2px 0 7px; padding: 2px; background: #fff; border: 1px solid #686868; border-radius: 3px; box-shadow: inset 0 1px 1px #bebebe; }
+  .bar i { display: block; height: 100%; background: repeating-linear-gradient(90deg, transparent 0 8px, #fff 8px 10px), linear-gradient(#aef2b2, #35c33f 45%, #35c33f 60%, #a5efaa); }
+  main { display: block; box-sizing: border-box; flex: 4 1 400px; min-width: 0; padding: 10px 16px 14px; background: #fff; border: 1px solid #fff; border-radius: 5px; }
+  main h2 { margin: 14px 0 6px; padding-bottom: 3px; border-bottom: 1px solid #b8c8ea; color: #1c3f86; font-size: 18px; }
+  main h2:first-child { margin-top: 0; }
+  main h2 small { color: #6b7fb0; font: 11px Tahoma, sans-serif; }
+  .box { position: relative; display: inline-block; box-sizing: border-box; width: 13px; height: 13px; vertical-align: -2px; background: linear-gradient(135deg, #dcdcd7, #fff 70%); border: 1px solid #1c5180; }
+  a.box:hover, a.box:focus { outline: 1px solid #fac761; background: linear-gradient(135deg, #fff0cf, #f9bf4e); }
+  [data-tried] > h3 > .box::after, .box[data-tried]::after { content: ''; position: absolute; left: 3px; top: 0; width: 3px; height: 7px; border: solid #21a121; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .ideas { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ideas > div { box-sizing: border-box; flex: 1 1 150px; padding: 7px 9px; background: #ffffe1; border: 1px solid #000; border-radius: 5px; }
+  .ideas h3, article h3 { margin: 0 0 3px; font-size: 14px; line-height: 1.25; }
+  .ideas h3 a { color: #000; }
+  .ideas p { margin: 0; color: #555; }
+  .more { text-align: right; }
+  .wall { width: 100%; border-collapse: collapse; }
+  .wall th, .wall td { padding: 5px 4px 4px 0; border-bottom: 1px solid #e3e9f8; vertical-align: top; text-align: left; font-weight: normal; }
+  .wall th { width: 134px; }
+  .wall td:last-child { width: 44px; padding-right: 0; text-align: right; color: #6b7fb0; white-space: nowrap; }
+  .wall td b { font-weight: normal; }
+  .wall .box { margin: 0 3px 3px 0; vertical-align: top; }
+  .last { margin: 4px 0; padding-left: 18px; }
+  .last li { margin: 2px 0; }
+  .note { padding: 6px 9px; background: #eef2fd; border-left: 3px solid #7ba2e7; }
+  .hint { color: #555; }
+  article { padding: 9px 8px 7px; border-bottom: 1px solid #e3e9f8; }
+  article h3 { color: #1c3f86; font-size: 16px; }
+  article p { margin: 2px 0 2px 19px; }
+  article[data-target] { background: #ffffe1; }
+  .what span { outline: none; }
+  article:not([data-tried]):not([data-open]) .what span { background: #e6ecfb; }
+  article:not([data-tried]):not([data-open]) .what span:not(:focus) { color: #e6ecfb; cursor: pointer; }
+  article:not([data-tried]):not([data-open]) .what span:not(:focus) :is(a, kbd) { color: inherit; background: none; border-color: transparent; }
+  article .what span::selection, article .what span *::selection { background: #316ac5; color: #fff; }
+  .foot { clear: both; margin: 12px 0 0; color: #e8eeff; text-align: center; }
+  .foot a { color: #fff; }
+</style>
+<div class="site">
+<div class="top"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><path d="M2 5h34v34H2z" fill="#fff" stroke="#062260" stroke-width="2"/><path d="M6 9h26v26H6z" fill="#dfe6f7"/><path d="M8 20l9 10L40 3l-1 9-21 27L7 27z" fill="#35c33f" stroke="#0f6b18" stroke-width="1.5" stroke-linejoin="round"/></svg><div><h1><a href="http://www.astuces-xp.pc/">XP Tips</a></h1>Everything your computer can do and never mentioned</div></div>
+<div class="cols">
+<div class="side">
+<div class="pane"><h2>Your boxes</h2><div>{{tipsProgress}}</div></div>
+<div class="pane"><h2>The notebook</h2><div><ul>{{tipsMenu}}</ul></div></div>
+<div class="pane"><h2>Look up a tip</h2><div><form action="http://www.astuces-xp.pc/recherche"><input type="text" name="q" value="{{query}}" aria-label="Look up a tip"><input type="submit" value="Search"></form></div></div>
+</div>
+<main>
+{{page}}
+</main>
+</div>
+<p class="foot">The boxes are ticked by the XPTips.ocx control, which you installed by clicking Yes. Read what you are asked next time.<br><a href="http://www.toile2000.pc/">Web 2000</a></p>
+</div>

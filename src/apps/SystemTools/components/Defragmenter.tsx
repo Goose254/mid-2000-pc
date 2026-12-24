@@ -5,6 +5,7 @@ import styles from './tools.module.scss';
 import { formatDiskSize, LocalDiskIcon, systemFileSystem, VIRTUAL_DRIVES } from '@/apps/Explorer/model';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { createSettingsStore } from '@/common/stores/settingsStore';
+import { noteMoment, tried } from '@/common/tips/triedStore';
 import { systemNow } from '@/common/utils/systemClock';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { Button } from '@/components/atoms/Button/Button';
@@ -74,6 +75,8 @@ export const DefragmenterMainWindow: React.FC<SingleWindowProps> = ({ windowId }
     }
     setAfter(tidyMap(before));
     setMessage(t('done'));
+    noteMoment('defrag');
+    tried('defragmenter');
   }, [work, before, t]);
 
   const start = (next: Work['kind']) => () => {

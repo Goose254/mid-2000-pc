@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './browser.module.scss';
 
@@ -31,6 +31,7 @@ import { useHistoryButtons } from '@/common/utils/useHistoryButtons';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useResumeArgs } from '@/common/utils/useResumeArgs';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { StatusBarItem } from '@/components/atoms/StatusBarItem/StatusBarItem';
 import { WindowStatusBar } from '@/components/atoms/WindowStatusBar/WindowStatusBar';
 import { Input } from '@/components/atoms/Input/Input';
@@ -54,6 +55,7 @@ import { addFavorite, favoriteName } from '../favorites';
 import type { InternetExplorerLaunchArgs } from '../main';
 import { findInPage, printableHtml } from '../pageText';
 import { useBrowser } from '../useBrowser';
+import { usePopups } from '../usePopups';
 import { SECURITY_LEVELS, useWebOptions } from '../webOptions';
 import { useWebStore } from '../webStore';
 import { DownloadDialogs } from './DownloadDialogs';
@@ -61,6 +63,7 @@ import { ErrorPage } from './ErrorPage';
 import { FavoriteItems } from './FavoriteItems';
 import { PageProperties } from './PageDialogs';
 import { PageView } from './PageView';
+import { BlockedPane, BlockerDialogs, BlockerItem, BlockerMenu, InformationBar } from './PopupBlocker';
 import { SidePanel } from './SidePanel';
 
 const MAX_HISTORY = 9;
@@ -82,7 +85,8 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
   const browser = useBrowser(startUrl);
   /** Au niveau de sécurité « Haute », rien ne se télécharge. */
   const isRefused = useWebOptions((state) => SECURITY_LEVELS[state.settings.security] === 'high');
-  const { url, content, isLoading, back, forward, download, navigate, travel } = browser;
+  const { url, content, isLoading, back, forward, download, navigate, travel, setTitle } = browser;
+  const popups = usePopups(url);
   const { homePage, typed } = useWebStore();
   const [panel, setPanel] = useState<'favorites' | 'history' | null>(null);
   const [dialog, setDialog] = useState<'about' | 'favorite' | 'open' | 'save' | 'find' | 'notFound' | 'properties' | null>(null);
@@ -102,10 +106,20 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
   useResumeArgs(windowId, () => ({ url }) satisfies InternetExplorerLaunchArgs);
 
   const program = 'Microsoft Internet Explorer';
-  const title = content?.kind === 'page' ? content.page.title : content ? t('error.windowTitle') : '';
+  const [live, setLive] = useState<{ title: string; icon?: React.ReactElement }>({ title: '' });
+  const title = content?.kind === 'page' ? content.page.title : content?.kind === 'live' ? live.title : content ? t('error.windowTitle') : '';
+  const pageIcon = content?.kind === 'live' ? live.icon : undefined;
   useEffect(() => {
-    useWindowsStore.getState().updateWindow(windowId, { title: title ? `${title} - ${program}` : program, icon: <img src={HtmlIcon} alt="" /> });
-  }, [windowId, title]);
+    useWindowsStore.getState().updateWindow(windowId, { title: title ? `${title} - ${program}` : program, icon: pageIcon ?? <img src={HtmlIcon} alt="" /> });
+  }, [windowId, title, pageIcon]);
+
+  const rename = useCallback(
+    (next: string, icon?: React.ReactElement) => {
+      setLive({ title: next, icon });
+      setTitle(next);
+    },
+    [setTitle]
+  );
 
   const localPath = pathOfUrl(url);
   const address = localPath ?? url;
@@ -118,20 +132,34 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
     setDialog('favorite');
   };
 
+  const pageBody = () => browserRef.current?.querySelector('[data-page]')?.shadowRoot?.querySelector<HTMLElement>('.page-body') ?? null;
+  const isPage = content?.kind === 'page' || content?.kind === 'live';
+  const pageHtml = () => {
+    if (content?.kind === 'page') return content.html;
+    const page = pageBody();
+    return page && content?.kind === 'live' ? content.site.source(page) : '';
+  };
+
   /** « Source » : la page dans le Bloc-notes, comme un fichier temporaire. */
   const viewSource = () => {
-    if (content?.kind !== 'page') return;
+    if (!isPage) return;
     let path = localPath;
     if (!path) {
       path = 'C:\\WINDOWS\\Temp\\source.txt';
-      useFsStore.getState().writeFile(path, content.html);
+      useFsStore.getState().writeFile(path, pageHtml());
     }
     launchApp('notepad.exe', { path } satisfies DocumentLaunchArgs);
+    tried('source-page');
   };
 
-  const pageBody = () => browserRef.current?.querySelector('[data-page]')?.shadowRoot?.querySelector<HTMLElement>('.page-body') ?? null;
-  const isPage = content?.kind === 'page';
-  const printing = usePrinting({ windowId, name: title || url, getHtml: () => (content?.kind === 'page' ? printableHtml(content.page.root) : '') });
+  const printing = usePrinting({
+    windowId,
+    name: title || url,
+    getHtml: () => {
+      const page = content?.kind === 'page' ? content.page.root : pageBody();
+      return page ? printableHtml(page) : '';
+    },
+  });
 
   const find = () => {
     const page = pageBody();
@@ -184,7 +212,8 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
     const action = actions[shortcut];
     if (!action) return;
     event.preventDefault();
-    action();
+    // F5 maintenu n'actualise pas la page perso dix fois par seconde.
+    if (!event.repeat || content?.kind !== 'live') action();
   };
 
   const travelButton = (icon: string, label: string, entries: typeof back, direction: 1 | -1, showsLabel: boolean) => (
@@ -289,7 +318,7 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
                 ))}
               </FloatingMenu>
             </MenuItem>
-            <MenuItem label={t('menu.source')} disabled={content?.kind !== 'page'} onClick={viewSource} />
+            <MenuItem label={t('menu.source')} disabled={!isPage} onClick={viewSource} />
           </FloatingMenu>
         </WindowToolbarMenuButton>
         <WindowToolbarMenuButton label={t('menu.favorites')}>
@@ -313,6 +342,7 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
                 <MenuItem label={t('menu.sendPageTo')} disabled={!isPage} onClick={sendPage} />
               </FloatingMenu>
             </MenuItem>
+            <BlockerItem onSettings={() => popups.setDialog('settings')} />
             <MenuItem label={t('menu.synchronize')} disabled />
             <MenuItem label="Windows Update" onClick={() => navigate(WEB_SITES.windowsUpdate)} />
             <MenuSeparator />
@@ -333,7 +363,7 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
           {travelButton(BackIcon, t('toolbar.back'), back, -1, true)}
           {travelButton(ForwardIcon, t('toolbar.forward'), forward, 1, false)}
           <WindowToolbarButton icon={StopIcon} title={t('toolbar.stop')} aria-label={t('toolbar.stop')} onClick={browser.stop} />
-          <WindowToolbarButton icon={RefreshIcon} title={t('toolbar.refresh')} aria-label={t('toolbar.refresh')} onClick={browser.refresh} />
+          <WindowToolbarButton icon={RefreshIcon} title={t('toolbar.refresh')} aria-label={t('toolbar.refresh')} onClickCapture={popups.override} onClick={browser.refresh} />
           <WindowToolbarButton icon={HomeIcon} title={t('toolbar.home')} aria-label={t('toolbar.home')} onClick={() => navigate(homePage)} />
           <MenuSeparator direction="vertical" />
           <WindowToolbarButton icon={SearchIcon} label={t('toolbar.search')} onClick={search} />
@@ -360,7 +390,7 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
             </FloatingMenu>
           </WindowToolbarButton>
           <WindowToolbarButton icon={PrintIcon} title={t('toolbar.print')} aria-label={t('toolbar.print')} disabled={!isPage} onClick={printing.print} />
-          <WindowToolbarButton icon={EditIcon} title={t('toolbar.edit')} aria-label={t('toolbar.edit')} disabled={content?.kind !== 'page'} onClick={viewSource} />
+          <WindowToolbarButton icon={EditIcon} title={t('toolbar.edit')} aria-label={t('toolbar.edit')} disabled={!isPage} onClick={viewSource} />
         </WindowToolbar>
       )}
       {bars.address && (
@@ -372,10 +402,14 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
         </AddressBar>
       )}
 
-      <div className={styles.body}>
+      <InformationBar popups={popups} />
+      <div className={styles.body} onClickCapture={popups.override}>
         {panel && <SidePanel kind={panel} onNavigate={navigate} onAddFavorite={() => openFavoriteDialog()} onClose={() => setPanel(null)} />}
         {content?.kind === 'page' && (
-          <PageView page={content.page} url={url} zoom={TEXT_SIZES[textSize]} onNavigate={navigate} onHover={setHovered} onMenu={setMenu} />
+          <PageView root={content.page.root} url={url} zoom={TEXT_SIZES[textSize]} onNavigate={navigate} onHover={setHovered} onMenu={setMenu} />
+        )}
+        {content?.kind === 'live' && (
+          <content.site.Page windowId={windowId} url={url} zoom={TEXT_SIZES[textSize]} onNavigate={navigate} onHover={setHovered} onMenu={setMenu} onTitle={rename} onPopup={popups.request} />
         )}
         {content?.kind === 'unreachable' && <ErrorPage url={url} onRefresh={browser.refresh} onBack={back.length > 0 ? () => travel(-1) : undefined} />}
         {content === null && <div className={styles.view} />}
@@ -390,7 +424,7 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
           <StatusBarItem className={styles.progress}>{isLoading && <span />}</StatusBarItem>
           <StatusBarItem className={styles.pane} />
           <StatusBarItem className={styles.pane} />
-          <StatusBarItem className={styles.pane} />
+          <BlockedPane popups={popups} />
           <StatusBarItem className={styles.zone}>
             <img src={localPath ? IEIcon : ZoneIcon} alt="" />
             <span>{localPath ? tCommon('places.myComputer') : 'Internet'}</span>
@@ -430,6 +464,8 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
         </FormDialog>
       )}
       {printing.dialogs}
+      <BlockerMenu popups={popups} />
+      <BlockerDialogs windowId={windowId} popups={popups} />
       {menu && (
         <ContextMenu x={menu.x} y={menu.y} onClose={() => setMenu(null)}>
           {menu.link ? (
@@ -463,7 +499,7 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
           )}
         </ContextMenu>
       )}
-      {dialog === 'save' && content?.kind === 'page' && (
+      {dialog === 'save' && isPage && (
         <FileDialog
           windowId={windowId}
           mode="save"
@@ -471,7 +507,7 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
           filters={[{ label: t('filter.html'), extensions: ['htm', 'html'] }]}
           onSelect={(path) => {
             setDialog(null);
-            useFsStore.getState().writeFile(path, content.html);
+            useFsStore.getState().writeFile(path, pageHtml());
           }}
           onClose={() => setDialog(null)}
         />
@@ -498,7 +534,7 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
           windowId={windowId}
           title={target ?? title}
           url={target ?? address}
-          size={target === null && content?.kind === 'page' ? new Blob([content.html]).size : undefined}
+          size={target === null && isPage ? new Blob([pageHtml()]).size : undefined}
           onClose={() => setDialog(null)}
         />
       )}

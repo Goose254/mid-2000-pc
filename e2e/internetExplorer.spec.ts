@@ -18,7 +18,7 @@ test('naviguer, revenir, chercher et tomber sur un site introuvable', async ({ x
   const address = browser.getByRole('textbox', { name: 'Adresse' });
   await address.fill('solitaire');
   await address.press('Enter');
-  await browser.getByRole('link', { name: /Astuces XP/ }).click();
+  await browser.getByRole('link', { name: /^Astuces XP - Ce que/ }).click();
   await expect(browser.getByRole('heading', { name: 'Astuces XP' })).toBeVisible();
 
   await address.fill('www.example.com');

@@ -2,8 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import styles from './Screensaver.module.scss';
 
 import { useDisplayStore } from '@/common/stores/displayStore';
+import { useInstalledProgramsStore } from '@/common/stores/installedProgramsStore';
 import { useSystemStore } from '@/common/stores/systemStore';
+import { tried } from '@/common/tips/triedStore';
 import { ACTIVITY, useIdle } from '@/common/utils/useIdle';
+import { availableSavers } from './savers';
 import { ScreensaverCanvas } from './ScreensaverCanvas';
 
 /** Mouvement de souris, en pixels, en deçà duquel l'écran de veille reste. */
@@ -15,12 +18,25 @@ const WAKE_DISTANCE = 8;
  * mouvement.
  */
 export const Screensaver: React.FC = () => {
-  const { screensaver, screensaverDelay, lockOnResume, marqueeText } = useDisplayStore((state) => state.settings);
+  const { screensaver: chosen, screensaverDelay, lockOnResume, marqueeText } = useDisplayStore((state) => state.settings);
+  const programs = useInstalledProgramsStore((state) => state.settings.programs);
+  /** Son programme désinstallé, il n'y a plus rien à lancer. */
+  const screensaver = chosen && availableSavers(programs).includes(chosen) ? chosen : null;
   const preview = useSystemStore((state) => state.screensaverPreview);
   const [isIdle, setIsIdle] = useState(false);
   const origin = useRef<{ x: number; y: number } | null>(null);
   const saver = preview ?? (isIdle ? screensaver : null);
   const isRunning = saver !== null;
+
+  useEffect(() => {
+    useSystemStore.setState({ isScreensaverRunning: isRunning });
+    return () => useSystemStore.setState({ isScreensaverRunning: false });
+  }, [isRunning]);
+
+  useEffect(() => {
+    if (saver === 'marquee') tried('texte-defilant');
+    if (saver === 'pipes') tried('tuyaux-3d');
+  }, [saver]);
 
   useIdle(isRunning || screensaver === null ? null : screensaverDelay, () => setIsIdle(true));
 

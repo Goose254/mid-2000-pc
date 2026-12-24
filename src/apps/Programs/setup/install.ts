@@ -56,7 +56,7 @@ export const prepareInstallation = (path: string, file: ProgramFile, { folder, h
   const uninstaller = childPath(target, UNINSTALLER);
   const readme = childPath(target, t('setup.files.readme'));
   const menuFolder = childPath(START_MENU_PROGRAMS, about.name);
-  const program = programContent(withoutSetup(bytes));
+  const program = programContent(withoutSetup(bytes), file.native?.size);
   const remover = programContent(uninstallerOf(bytes));
 
   const files: { path: string; content: string; dataUrl?: string }[] = [

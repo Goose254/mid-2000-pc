@@ -1,4 +1,5 @@
 import { currentMachine, MachineId } from '../network/machine';
+import { tried } from '../tips/triedStore';
 import { createSettingsStore } from './settingsStore';
 import { logEvent } from './eventLogStore';
 
@@ -71,6 +72,7 @@ export const changeService = (id: ServiceId, changes: Partial<ServiceState>): vo
   const before = serviceState(id);
   const next = { startup: before.startup, isRunning: before.isRunning, ...changes };
   change({ states: { ...settings.states, [id]: next } });
+  if (id === 'AudioSrv' && !next.isRunning) tried('couper-le-son-par-les-services');
   if (next.isRunning !== before.isRunning) logEvent('system', 'info', 'Service Control Manager', 7036, next.isRunning ? 'serviceStarted' : 'serviceStopped', { service: id });
 };
 

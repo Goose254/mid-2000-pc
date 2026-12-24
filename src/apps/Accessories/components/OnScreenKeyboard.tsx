@@ -9,6 +9,7 @@ import { useWindowsStore } from '@/common/stores/windowsStore';
 import { getWorkArea } from '@/common/utils/workArea';
 import { readStored, writeStored } from '@/common/utils/storage';
 import { playFile, soundFile } from '@/common/sound/playSound';
+import { tried } from '@/common/tips/triedStore';
 import { MenuBar } from '@/components/molecules/MenuBar/MenuBar';
 import { FontDialog } from '@/components/organisms/FontDialog/FontDialog';
 import { KeyboardAbout, KeyboardNotice, TypingDialog, TypingSettings } from './KeyboardDialogs';
@@ -133,7 +134,10 @@ export const OnScreenKeyboardMainWindow: React.FC<SingleWindowProps> = ({ window
   const startHover = (key: Key) => {
     if (typing !== 'hover') return;
     stopHover();
-    hoverTimer.current = window.setTimeout(() => pressRef.current(key), settings.hoverDelay * 1000);
+    hoverTimer.current = window.setTimeout(() => {
+      pressRef.current(key);
+      tried('clavier-visuel-survol');
+    }, settings.hoverDelay * 1000);
   };
   useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
 

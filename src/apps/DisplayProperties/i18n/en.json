@@ -79,7 +79,8 @@
         "powerText": "To adjust monitor power settings and save energy, click Power.",
         "powerButton": "Power...",
         "noOptions": "This screen saver has no options that you can set.",
-        "marqueeOptions": "Marquee Setup"
+        "marqueeOptions": "Marquee Setup",
+        "aquarium": "Fish Tank"
     },
     "appearance": {
         "style": "Windows and buttons:",

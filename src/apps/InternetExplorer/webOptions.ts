@@ -7,6 +7,9 @@ export const SECURITY_LEVELS = ['low', 'medium', 'high'] as const;
 /** Niveaux de confidentialité, idem. */
 export const PRIVACY_LEVELS = ['acceptAll', 'medium', 'blockAll'] as const;
 
+/** Niveaux du bloqueur de fenêtres intempestives, du plus strict au plus permissif. */
+export const POPUP_LEVELS = ['high', 'medium', 'low'] as const;
+
 export interface WebOptions {
   underline: Underline;
   showsPictures: boolean;
@@ -14,9 +17,19 @@ export interface WebOptions {
   security: number;
   privacy: number;
   blocksPopups: boolean;
+  popupLevel: (typeof POPUP_LEVELS)[number];
+  /** Sites dont les fenêtres intempestives sont toujours les bienvenues. */
+  popupSites: string[];
+  playsPopupSound: boolean;
+  showsPopupBar: boolean;
+  /** « Avez-vous remarqué la barre d'informations ? » a eu sa réponse. */
+  knowsPopupBar: boolean;
 }
 
-export const DEFAULT_WEB_OPTIONS: WebOptions = { underline: 'always', showsPictures: true, security: 1, privacy: 1, blocksPopups: true };
+export const DEFAULT_WEB_OPTIONS: WebOptions = {
+  underline: 'always', showsPictures: true, security: 1, privacy: 1,
+  blocksPopups: true, popupLevel: 'medium', popupSites: [], playsPopupSound: true, showsPopupBar: true, knowsPopupBar: false,
+};
 
 export const useWebOptions = createSettingsStore<WebOptions>('mid-2000-pc-web-options-v1', DEFAULT_WEB_OPTIONS);
 

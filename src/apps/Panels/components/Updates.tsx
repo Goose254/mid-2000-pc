@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { useSecurityStore } from '@/common/stores/securityStore';
+import { tried } from '@/common/tips/triedStore';
 import { useSettingsDraft } from '@/common/utils/useSettingsDraft';
 import { SheetWindow } from '@/components/organisms/PropertySheet/SheetWindow';
 import { UpdatesPage } from './UpdatesPage';
@@ -11,5 +12,9 @@ import { UpdatesPage } from './UpdatesPage';
 export const UpdatesMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
   const { t } = useTranslation('Panels', { keyPrefix: 'updates' });
   const { draft, edit, hasChanges, apply } = useSettingsDraft(useSecurityStore);
-  return <SheetWindow windowId={windowId} hasChanges={hasChanges} onApply={apply} tabs={[{ label: t('tab'), content: <UpdatesPage settings={draft} onEdit={edit} /> }]} />;
+  const submit = () => {
+    apply();
+    if (draft.updates === 'off') tried('couper-les-mises-a-jour');
+  };
+  return <SheetWindow windowId={windowId} hasChanges={hasChanges} onApply={submit} tabs={[{ label: t('tab'), content: <UpdatesPage settings={draft} onEdit={edit} /> }]} />;
 };

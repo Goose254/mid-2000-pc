@@ -1,0 +1,461 @@
+/** Publicités de 2005 : chacune a son style, et aucune n'a de goût. */
+.window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  user-select: none;
+
+  > :first-child {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  > :last-child {
+    flex-shrink: 0;
+  }
+
+  h1 {
+    margin: 0;
+    white-space: pre-line;
+  }
+}
+
+.zone {
+  flex: 0 0 96px;
+}
+
+.million {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px;
+  background: radial-gradient(#e0119b, #5b0f8f);
+  color: #fff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+
+  // Rampe d'ampoules, qui passent toutes d'une couleur à l'autre.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 8px dotted #fff3a0;
+    animation: bulbs 1s step-end infinite;
+  }
+
+  h1 {
+    color: #ffee2e;
+    font: 900 27px/30px 'Arial Black', Arial, sans-serif;
+    text-shadow: 2px 2px 0 #7a0000;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+  }
+
+  button {
+    z-index: 1;
+    padding: 9px 18px;
+    border: 3px outset #7dff7d;
+    background: #11b911;
+    color: #fff;
+    font: 900 17px 'Arial Black', Arial, sans-serif;
+    text-shadow: 1px 1px 0 #064b06;
+    cursor: pointer;
+    animation: pulse 0.9s ease-in-out infinite alternate;
+
+    &:active {
+      border-style: inset;
+    }
+  }
+}
+
+.frontpage {
+  display: grid;
+  grid-template: auto 1fr / 168px 1fr;
+  gap: 0 14px;
+  background: #fff;
+  font: 11px/15px Verdana, Arial, sans-serif;
+
+  header {
+    grid-column: 1 / -1;
+    padding: 6px 12px;
+    background: linear-gradient(90deg, #039, #36c 60%, #9cf);
+    color: #fff;
+    font: italic bold 22px 'Arial Black', Arial, sans-serif;
+    letter-spacing: -1px;
+
+    i {
+      color: #fc0;
+    }
+  }
+
+  figure {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 128px;
+    margin: 16px 0 0 12px;
+    padding: 9px 6px;
+    border: 3px double #036;
+    background: #1d0b5c repeating-linear-gradient(0deg, transparent 0 9px, #ffffff14 9px 10px);
+    color: #ffe95c;
+    font: bold 12px 'Comic Sans MS', cursive;
+    text-align: center;
+    overflow: hidden;
+
+    b {
+      max-width: 92px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    hr {
+      width: 100%;
+      height: 5px;
+      border: 0;
+      background: linear-gradient(90deg, red, orange, yellow, lime, cyan, magenta);
+    }
+  }
+
+  div {
+    padding: 16px 14px 0 0;
+  }
+
+  h1 {
+    color: #039;
+    font: bold 17px/20px Verdana, Arial, sans-serif;
+  }
+
+  p {
+    margin: 8px 0 14px;
+  }
+
+  button {
+    padding: 4px 16px;
+    border: 1px solid #039;
+    background: #fc0;
+    color: #039;
+    font: bold 12px Verdana, Arial, sans-serif;
+    cursor: pointer;
+  }
+}
+
+.buzz {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #e5e9f2;
+  color: #1c2b45;
+  font: 11px/15px Verdana, Arial, sans-serif;
+
+  h1 {
+    margin: -10px -12px 0;
+    padding: 8px 12px;
+    background: linear-gradient(#5a7fb8, #2c4a7c);
+    color: #fff;
+    font: bold 15px Verdana, Arial, sans-serif;
+  }
+
+  ul {
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #98a9c6;
+    background: #fff;
+    list-style: none;
+    overflow: hidden;
+  }
+
+  li {
+    padding: 5px 8px;
+    border-bottom: 1px solid #d6deec;
+    animation: typing 1.4s ease-in-out infinite;
+  }
+
+  li i {
+    color: #8b97ad;
+    font-size: 15px;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  button {
+    align-self: center;
+    padding: 5px 18px;
+    border: 2px outset #ffb27a;
+    background: #f60;
+    color: #fff;
+    font: bold 13px Verdana, Arial, sans-serif;
+    cursor: pointer;
+  }
+}
+
+.duck {
+  position: relative;
+  background: linear-gradient(#bfe9ff 0 58%, #2f8fd0 58%, #1a5f9c);
+  color: #7a0000;
+  text-align: center;
+  cursor: crosshair;
+
+  // Roseaux.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 40% 0 34%;
+    background:
+      radial-gradient(ellipse at 50% 0, #7a4a1c 0 3px, transparent 3.5px) 0 0 / 34px 100%,
+      linear-gradient(90deg, transparent 16px, #3f8a35 16px 18px, transparent 18px) 0 0 / 34px 100%;
+  }
+
+  h1 {
+    padding-top: 10px;
+    font: 900 24px 'Arial Black', Arial, sans-serif;
+    text-shadow: 0 0 4px #fff, 0 0 4px #fff;
+  }
+
+  p {
+    position: absolute;
+    inset: auto 0 10px;
+    margin: 0;
+    color: #fff;
+    font: bold 13px Verdana, Arial, sans-serif;
+  }
+
+  button {
+    position: absolute;
+    z-index: 1;
+    top: 66px;
+    left: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: crosshair;
+    animation: swim 3.4s linear infinite;
+
+    svg {
+      display: block;
+      animation: bob 0.42s ease-in-out infinite alternate;
+    }
+  }
+}
+
+.chain,
+.storm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px;
+  // Même clarté pour toutes les teintes : le texte noir reste lisible.
+  background: oklch(85% 0.17 calc(95deg + var(--turn)));
+  color: #111;
+  font: bold 11px/15px Verdana, Arial, sans-serif;
+  text-align: center;
+
+  h1 {
+    color: #c00;
+    font: 900 24px 'Arial Black', Arial, sans-serif;
+    text-shadow: 1px 1px 0 #fff;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  button {
+    padding: 3px 14px;
+    border: 2px outset #fff;
+    background: #ece9d8;
+    color: #000;
+    font: bold 12px Verdana, Arial, sans-serif;
+    cursor: pointer;
+  }
+}
+
+.storm h1 {
+  animation: blink 1s step-end infinite;
+}
+
+// Boîte d'un Windows plus ancien, dessinée par la page.
+.alert {
+  display: grid;
+  place-items: center;
+  background: #008080;
+  font: 11px/14px 'MS Sans Serif', Arial, sans-serif;
+
+  > div {
+    width: 372px;
+    padding: 3px;
+    border: 2px outset #eee;
+    background: #c0c0c0;
+    text-align: center;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 3px 2px 5px;
+    background: linear-gradient(90deg, #000080, #1084d0);
+    color: #fff;
+
+    button {
+      width: 17px;
+      height: 15px;
+      min-width: 0;
+      padding: 0;
+      border-width: 1px;
+      font: bold 13px/11px Arial, sans-serif;
+    }
+  }
+
+  p {
+    display: flex;
+    gap: 12px;
+    margin: 14px 12px;
+    text-align: left;
+  }
+
+  img {
+    width: 32px;
+    height: 32px;
+  }
+
+  span b {
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  button {
+    min-width: 76px;
+    margin-bottom: 0;
+    padding: 3px;
+    border: 2px outset #eee;
+    background: #c0c0c0;
+    color: #000;
+    font: inherit;
+
+    &:active {
+      border-style: inset;
+    }
+  }
+
+  div > button {
+    margin-bottom: 10px;
+  }
+}
+
+// La barre qui s'installe toute seule.
+.spyBar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 6px;
+  border-bottom: 1px solid #a65b00;
+  background: linear-gradient(#fff3a8, #ffc21f);
+  color: #5b3200;
+  font: 11px Tahoma, sans-serif;
+  overflow: hidden;
+  white-space: nowrap;
+
+  input {
+    flex: 0 1 150px;
+    min-width: 40px;
+    height: 18px;
+    padding: 0 4px;
+    border: 1px solid #a65b00;
+    background: #fff;
+    font: inherit;
+  }
+
+  button {
+    padding: 2px 7px;
+    border: 1px solid transparent;
+    background: none;
+    color: inherit;
+    font: inherit;
+
+    &:hover {
+      border-color: #a65b00;
+      background: #fff3a8;
+    }
+  }
+
+  button:last-of-type {
+    margin-left: auto;
+    text-decoration: underline;
+  }
+}
+
+@keyframes bulbs {
+  50% {
+    border-color: #ff8a00;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  to {
+    transform: scale(1.07);
+  }
+}
+
+@keyframes typing {
+  50% {
+    background: #eef3fb;
+  }
+}
+
+// Va, se retourne, revient.
+@keyframes swim {
+  0% {
+    transform: translateX(6px);
+  }
+
+  48% {
+    transform: translateX(396px);
+  }
+
+  50% {
+    transform: translateX(396px) scaleX(-1);
+  }
+
+  98% {
+    transform: translateX(6px) scaleX(-1);
+  }
+}
+
+@keyframes bob {
+  to {
+    transform: translateY(6px) rotate(4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window *,
+  .window *::before,
+  .window *::after {
+    animation: none !important;
+  }
+}

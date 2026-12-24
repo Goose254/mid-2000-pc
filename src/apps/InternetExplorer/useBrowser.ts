@@ -3,13 +3,18 @@ import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import type { MailLaunchArgs } from '@/apps/Mail/main';
 import { openPath } from '@/apps/openPath';
 import { useAppsStore } from '@/common/stores/appsStore';
+import { pageOpened } from '@/common/tips/detect';
+import { tried } from '@/common/tips/triedStore';
 import { BLANK_URL, urlOfInput } from './address';
 import { preparePage, PreparedPage } from './sanitize';
 import { DownloadFile, fetchPage, inspectAddress } from './sites';
+import type { LiveSite } from './liveSite';
 import { useWebStore } from './webStore';
 
 /** Le temps d'un aller-retour sur le réseau de l'époque, en accéléré. */
 const LATENCY = 450;
+/** Temps pendant lequel le drapeau de Windows s'agite quand une page vivante s'actualise. */
+const LIVE_REFRESH = 300;
 
 interface Travel {
   entries: { url: string; title: string }[];
@@ -31,7 +36,7 @@ export const travelReducer = (state: Travel, action: TravelAction): Travel => {
   }
 };
 
-export type Content = { kind: 'page'; page: PreparedPage; html: string } | { kind: 'unreachable' };
+export type Content = { kind: 'page'; page: PreparedPage; html: string } | { kind: 'live'; site: LiveSite } | { kind: 'unreachable' };
 
 export interface Browser {
   url: string;
@@ -46,6 +51,8 @@ export interface Browser {
   submitAddress: (text: string) => void;
   travel: (steps: number) => void;
   refresh: () => void;
+  /** Titre que se donne une page vivante. */
+  setTitle: (title: string) => void;
   stop: () => void;
   closeDownload: () => void;
 }
@@ -68,6 +75,12 @@ export const useBrowser = (initialUrl: string): Browser => {
     void Promise.all([fetchPage(url).catch(() => ({ kind: 'unreachable' }) as const), wait]).then(([page]) => {
       if (request !== requestRef.current) return;
       setIsLoading(false);
+      pageOpened(url);
+      if (page.kind === 'live') {
+        setContent({ kind: 'live', site: page.site });
+        useWebStore.getState().addVisit(url, page.site.title());
+        return;
+      }
       if (page.kind !== 'html') {
         setContent({ kind: 'unreachable' });
         return;
@@ -81,11 +94,24 @@ export const useBrowser = (initialUrl: string): Browser => {
   }, [url, version]);
   useEffect(() => () => void requestRef.current++, []);
 
+  const setTitle = useCallback((title: string) => dispatch({ type: 'title', title }), []);
+  const refresh = () => {
+    if (content?.kind !== 'live') {
+      setVersion((current) => current + 1);
+      return;
+    }
+    const request = ++requestRef.current;
+    content.site.refresh();
+    setIsLoading(true);
+    window.setTimeout(() => request === requestRef.current && setIsLoading(false), LIVE_REFRESH);
+  };
+
   /** Un fichier à télécharger ou un dossier du disque ne remplacent pas la page. */
   const navigate = useCallback((next: string) => {
     if (next.startsWith('mailto:')) {
       const to = decodeURIComponent(next.slice('mailto:'.length).replace(/\?.*$/, ''));
       void useAppsStore.getState().launchApp('msimn.exe', { to } satisfies MailLaunchArgs);
+      tried('lien-mailto');
       return;
     }
     void inspectAddress(next)
@@ -108,11 +134,12 @@ export const useBrowser = (initialUrl: string): Browser => {
     submitAddress: (text) => {
       const next = urlOfInput(text);
       useWebStore.getState().addTyped(next);
-      if (next === url) setVersion((current) => current + 1);
+      if (next === url) refresh();
       else navigate(next);
     },
     travel: (steps) => dispatch({ type: 'travel', steps }),
-    refresh: () => setVersion((current) => current + 1),
+    refresh,
+    setTitle,
     stop: () => {
       requestRef.current++;
       setIsLoading(false);

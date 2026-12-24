@@ -8,6 +8,7 @@ import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { WEB_SITES } from '@/common/constants/webSites';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { SecuritySettings, useSecurityStore } from '@/common/stores/securityStore';
+import { tried } from '@/common/tips/triedStore';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { At, PageGroup, PageLink } from '@/components/organisms/DialogPage/DialogPage';
@@ -184,8 +185,12 @@ const RecommendationDialog: React.FC<{ windowId: string; kind: 'firewall' | 'vir
   const { settings, change } = useSecurityStore();
   const key = kind === 'firewall' ? 'hasOwnFirewall' : 'hasOwnAntivirus';
   const [hasOwn, setHasOwn] = useState(settings[key]);
+  const submit = () => {
+    change({ [key]: hasOwn });
+    if (hasOwn && kind === 'virus') tried('infobulle-securite');
+  };
   return (
-    <PageDialog windowId={windowId} title={t('recommendation')} size={[393, 372]} ok={[226, 338]} cancel={[308, 338]} onSubmit={() => change({ [key]: hasOwn })} onClose={onClose}>
+    <PageDialog windowId={windowId} title={t('recommendation')} size={[393, 372]} ok={[226, 338]} cancel={[308, 338]} onSubmit={submit} onClose={onClose}>
       <At box={[20, 10, 357, 32]}><StatusBar id={kind} state={stateOf(kind, settings)} /></At>
       <At box={[24, 50, 348, 29]}>{t(`advice.${kind}`)}</At>
       <PageGroup box={[20, 86, 357, 172]} label={t('recommendation')}>

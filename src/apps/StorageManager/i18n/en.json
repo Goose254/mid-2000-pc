@@ -195,6 +195,9 @@
         "dialer": "Phone Dialer",
         "help": "Help Center favorites",
         "clipbook": "ClipBook Viewer",
+        "licences": "Essayez-Moi program licenses",
+        "shareware": "Settings of the Essayez-Moi programs",
+        "tried": "Tips already tried",
         "browser": "Internet Explorer history and home page",
         "web": "Site counters and guestbook",
         "web-options": "Internet Options",
@@ -207,6 +210,7 @@
         "zone-spades": "Internet Spades",
         "zone-backgammon": "Internet Backgammon",
         "heavy-weather": "Heavy Weather: settings and scores",
+        "home-page": "The home page, its visits and its points",
         "freecell": "FreeCell statistics",
         "freecell-options": "FreeCell options",
         "spider": "Spider Solitaire difficulty",
@@ -256,6 +260,8 @@
         "content": "The virtual disk files that use it will be deleted without going to the Recycle Bin.",
         "link": "This temporary state between the two computers will be recreated as needed.",
         "language": "The site will use the browser's language again.",
+        "licences": "The Essayez-Moi programs will go back to one-minute trials.",
+        "tried": "The tips already tried will no longer be ticked.",
         "unknown": "This item comes from another version of the simulator; its contents will be lost.",
         "several": "Everything these items contain will be lost: settings will go back to their original values; lists, scores and documents will disappear."
     }

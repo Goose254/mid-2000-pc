@@ -16,6 +16,7 @@ import { useSecurityStore } from '@/common/stores/securityStore';
 import { createSettingsStore } from '@/common/stores/settingsStore';
 import { useTaskbarSettingsStore } from '@/common/stores/taskbarSettingsStore';
 import { useUsersStore } from '@/common/stores/usersStore';
+import { tried } from '@/common/tips/triedStore';
 import { formatRegFile, parseRegFile } from './regFile';
 
 export type ValueType = 'REG_SZ' | 'REG_BINARY' | 'REG_DWORD' | 'REG_MULTI_SZ' | 'REG_EXPAND_SZ';
@@ -171,6 +172,7 @@ export const childKeys = (path: string): string[] => {
 /** Modifie une valeur ; `false` si sa donnée est refusée. */
 export const writeValue = (value: RegistryValue): boolean => {
   const live = LIVE.find((other) => isSame(other, value));
+  if (live?.name === 'MouseTrails' && Number(value.data) > 0) tried('registre-trainees-souris');
   if (live) return live.write(value.data) !== false;
   const values = custom().settings.values.filter((other) => !isSame(other, value));
   custom().change({ values: [...values, value] });

@@ -1,0 +1,23 @@
+.body {
+  position: relative;
+  width: 275px;
+  height: 116px;
+
+  canvas {
+    display: block;
+    image-rendering: pixelated;
+  }
+
+  button {
+    position: absolute;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: inherit;
+
+    &:focus-visible {
+      outline: 1px dotted #c9cfe6;
+      outline-offset: -2px;
+    }
+  }
+}

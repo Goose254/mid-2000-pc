@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 type Tree = { [key: string]: string | Tree };
 
-const files = import.meta.glob<Tree>('/src/**/i18n/**/*.json', { eager: true, import: 'default' });
+const files = import.meta.glob<Tree>(['/src/**/i18n/**/*.json', '/src/**/texts/*.json'], { eager: true, import: 'default' });
 
 const flatten = (tree: Tree, prefix = ''): Record<string, string> =>
   Object.entries(tree).reduce<Record<string, string>>(

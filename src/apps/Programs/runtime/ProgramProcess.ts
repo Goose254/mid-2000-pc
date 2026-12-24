@@ -11,6 +11,7 @@ import { useAppsStore } from '@/common/stores/appsStore';
 import { logEvent } from '@/common/stores/eventLogStore';
 import { useProcessesStore } from '@/common/stores/processesStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { tried } from '@/common/tips/triedStore';
 import { getWindowIdForInstance } from '@/common/utils/windowId';
 import { bytesOf, writeBytes } from '../exe/binary';
 import { isProgramData, loadProgramData } from '../exe/data';
@@ -145,6 +146,7 @@ export class ProgramProcess {
     if (file.size > dialog.most) return reply('tooBig');
     try {
       reply('done', new Uint8Array(await file.arrayBuffer()));
+      tried('doom-mes-niveaux');
     } catch {
       reply('failed');
     }
@@ -377,11 +379,15 @@ export class ProgramProcess {
     this.lastBusy = busy;
     useProcessesStore.getState().update(this.options.pid, { memory: Math.round(memory / 1024), cpu });
     if (this.isHung) this.setHung(false);
+    if (this.options.file.about.id === 'souffrepc' && memory > 100 * 2 ** 20) tried('souffrepc-memoire');
   }
 
   private setHung(isHung: boolean): void {
     const { pid, path } = this.options;
     this.isHung = isHung;
+    const { id } = this.options.file.about;
+    if (isHung && id === 'rondepi') tried('rondepi-tirage');
+    if (isHung && id === 'souffrepc') tried('souffrepc-boucle');
     useProcessesStore.getState().update(pid, { isHung, ...(isHung && { cpu: 99 }) });
     if (isHung) logEvent('application', 'error', 'Application Hang', 1002, 'programHang', { ns: 'Programs', name: fileNameOf(path), version: this.options.file.about.version });
     else useProgramNoticesStore.getState().forget(pid, 'endProgram');
@@ -407,6 +413,7 @@ export class ProgramProcess {
     });
     playSound('error');
     useProgramNoticesStore.getState().show({ type: 'crash', pid, name: fileNameOf(path), fault });
+    if (file.about.id === 'souffrepc') tried('souffrepc-plantage');
   }
 }
 

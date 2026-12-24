@@ -97,6 +97,16 @@ Tout est décrit dans `sdk/src/lib.rs`. À savoir :
   programme.
 - Un programme dispose de 256 Mo au plus, et sa fenêtre garde sa taille.
 
+## Programmes sans code WebAssembly
+
+Certains programmes d'« Essayez-Moi » agissent sur le Bureau lui-même (Pixel,
+Casse-bureau, Cube...), ce qu'un module isolé ne peut pas faire. Leur `.exe` est
+fabriqué au moment du téléchargement, sans code : une section `xp.native` nomme le
+dossier de `src/apps/Shareware` à lancer. Pour en ajouter un : une ligne dans
+`catalog.ts`, une icône dans `icons`, un dossier avec `setup.ts` (nom, licence,
+Lisez-moi) et `main.tsx` (un `NativeProgram`), puis sa page `shareware-<id>.html`.
+Le lanceur, `run.tsx`, compte la minute d'essai et arrête tout.
+
 Un programme en C passe par `sdk/xp.h`, qui décrit aussi ce qui sert aux jeux :
 images entières, touches enfoncées et relâchées, souris retenue, son, plein
 écran, et fichier choisi sur le vrai ordinateur.
