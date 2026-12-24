@@ -1,0 +1,37 @@
+<title>Étude 2 : migrer Symfony 5 vers 7 sans arrêter le produit - Vincent Douay</title>
+<meta name="description" content="Six mois par produit, 20 % du code retiré, une soixantaine d'écrans refondus et aucune interruption de service.">
+<h1>Migrer Symfony 5 vers 7 et React 18 sans arrêter le produit</h1>
+<p>Deux produits en exploitation continue, un framework en fin de support, un code qui a beaucoup vécu et pas encore de tests automatisés. La migration qu'on repousse toujours, menée ici en six mois par produit, refonte de l'interface comprise.</p>
+<table class="grid">
+<tr><td class="key">Mon rôle</td><td>Lead : architecture, pilotage et développement</td></tr>
+<tr><td class="key">Durée</td><td>Environ 6 mois par produit, en parallèle du run</td></tr>
+<tr><td class="key">Périmètre</td><td>BeSTTnet et Candidathèque, deux SaaS en production chez Logiciel Bestt (groupe Aurior)</td></tr>
+<tr><td class="key">Outils</td><td>Symfony 7, React 18, Mantine, PHPUnit, Vitest, Playwright</td></tr>
+</table>
+<h2>Les résultats</h2>
+<table class="grid">
+<tr><td class="figure">&gt; 80 %</td><td>de couverture de tests (front, back et e2e) sur des produits qui n'en avaient pas encore</td></tr>
+<tr><td class="figure">0</td><td>interruption de service : le run et le support ont continué en parallèle</td></tr>
+<tr><td class="figure">~20 %</td><td>du code retiré avant de migrer : code mort et commentaires périmés</td></tr>
+<tr><td class="figure">~60 écrans</td><td>refondus sous Mantine sur les deux produits</td></tr>
+</table>
+<h2>Le problème</h2>
+<p>Les deux produits tournaient sur Symfony 5, avec des dépendances qui ne pouvaient plus être mises à jour sans risque, y compris pour des correctifs de sécurité. Le code portait des milliers de lignes devenues inutiles : fonctionnalités retirées, chantiers interrompus.</p>
+<p>Et surtout : pas encore de tests automatisés. Chaque mise en production reposait sur des vérifications manuelles. Migrer dans ces conditions, c'est le scénario classique du big bang qui dérape. Il fallait une autre approche.</p>
+<h2>Les décisions</h2>
+<h3>1. Supprimer avant de migrer</h3>
+<p>Des milliers de lignes en moins, c'est autant de surface qu'on ne migre pas, qu'on ne teste pas, qu'on ne débogue pas.</p>
+<h3>2. Des paliers, pas un big bang</h3>
+<p>Des lots courts mergés en continu, pas de branche longue qui diverge pendant des mois. À chaque palier, le produit reste livrable.</p>
+<table class="chain"><tr><td><b>Tri du code</b><br>lignes inutiles retirées</td><td class="to">&gt;</td><td><b>Symfony 5.4</b><br>palier 1</td><td class="to">&gt;</td><td><b>Symfony 6.4</b><br>palier 2</td><td class="to">&gt;</td><td><b>Symfony 7</b><br>cible</td></tr></table>
+<h3>3. Mantine plutôt qu'un design system maison</h3>
+<p>Des composants accessibles, un thème propre et de la vitesse tout de suite pour une petite équipe. Construire notre propre bibliothèque aurait coûté des mois pour un résultat moins robuste.</p>
+<h3>4. Les tests comme prérequis, pas comme finition</h3>
+<p>Chaque module migré devait arriver testé : PHPUnit côté back, Vitest côté front, Playwright sur les parcours critiques. On refond l'écran, le parcours doit rester vert.</p>
+<h2>La mise en œuvre</h2>
+<p>Le rythme : des lots courts, cadrés par des spécifications techniques que je rédigeais puis répartissais dans l'équipe, avec revue de code systématique. La CI exécutait toutes les suites à chaque merge request.</p>
+<p>La refonte s'est faite écran par écran, à périmètre fonctionnel constant, en lots regroupés par métier : administrateur, recruteur ou employé d'agence, intérimaire ou candidat, entreprise cliente. Les demandes d'évolution étaient notées, priorisées, et traitées après stabilisation de chaque module.</p>
+<p>La mise en production a été préparée autant que le code : une recette menée par la hotline, des supports de formation, une communication régulière, et une migration progressive des clients plutôt qu'une bascule générale.</p>
+<h2>Avec le recul</h2>
+<div class="quote">« Le duo gagnant : supprimer d'abord, migrer ensuite. La seule chose que je ferais plus tôt, c'est embarquer l'équipe sur Playwright dès la première semaine : les e2e ont changé notre rapport au risque. »</div>
+<p class="pages"><a href="http://vincent.douay.pc/etudes/reprise">&lt;&lt; Étude 1 : la reprise</a> | <a href="http://vincent.douay.pc/etudes">Toutes les études</a> | <a href="http://vincent.douay.pc/etudes/lizee">Étude 3 : l'entrepôt &gt;&gt;</a></p>

@@ -1,0 +1,50 @@
+<title>Jalon, la gestion de projet auto-hébergée - Vincent Douay</title>
+<meta name="description" content="Tickets, tableaux, sprints et documents sur son propre serveur : un remplaçant libre de Jira, déjà en production.">
+<h1>Jalon : un remplaçant libre de Jira, déjà en production</h1>
+<img class="shot" src="{{vincent_jalon}}" width="120" height="90" alt="Des jalons d'arpenteur">
+<p>Jalon est une application de gestion de projet : tickets, tableaux, sprints, feuille de route et documents, sur son propre serveur. Je l'ai écrite pour remplacer Jira et Confluence par un outil gratuit qui couvre l'essentiel de nos besoins, et elle sert déjà dans mon entreprise.</p>
+<p>Son nom vient du jalon de l'arpenteur, ce piquet rayé qui marque une ligne sur le terrain.</p>
+<table class="grid">
+<tr><td class="key">Version</td><td>1.0.0 du 9 décembre 2026</td></tr>
+<tr><td class="key">Licence</td><td>AGPL-3.0 ; le dépôt est privé pour l'instant</td></tr>
+<tr><td class="key">Mon rôle</td><td>L'idée, le périmètre, l'architecture et chaque arbitrage, jusqu'à la mise en production. Les agents de code ont été un outil d'exécution.</td></tr>
+</table>
+<h2>En chiffres, au 18 décembre 2026</h2>
+<table class="grid">
+<tr><td class="figure">4 178</td><td>tests dans 654 fichiers : unitaires, API contre un vrai PostgreSQL, navigateur</td></tr>
+<tr><td class="figure">66</td><td>modules NestJS dans l'API, chacun avec ses dépôts et ses contrôles d'accès</td></tr>
+<tr><td class="figure">20</td><td>outils MCP pour les assistants IA, sans aucun outil destructeur</td></tr>
+<tr><td class="figure">176 000</td><td>lignes de TypeScript applicatif, pour 96 000 lignes de tests</td></tr>
+</table>
+<h2>Ce qu'on y fait</h2>
+<table class="grid">
+<tr><td class="key">Tickets</td><td>Workflows, types et champs personnalisés par projet ; sous-tâches, epics, liens, historique ; filtres enregistrés, export CSV ou JSON.</td></tr>
+<tr><td class="key">Planification</td><td>Backlog, sprints, tableau avec limites d'en-cours, versions, feuille de route, burndown, vélocité, temps de cycle.</td></tr>
+<tr><td class="key">Documents</td><td>Espaces et base de connaissance par projet, co-édition en temps réel, versions, commentaires, import et export Markdown.</td></tr>
+<tr><td class="key">Comptes</td><td>Sur invitation seulement, second facteur, passkeys, connexion par une instance GitLab, rôles et groupes, journal d'audit.</td></tr>
+</table>
+<h2>Comment c'est fait</h2>
+<table class="grid">
+<tr><td class="key">Interface</td><td>React 19, Vite, Mantine, TanStack Query, Zustand, i18next ; éditeur Tiptap</td></tr>
+<tr><td class="key">API</td><td>NestJS 12, configuration validée par Zod au démarrage</td></tr>
+<tr><td class="key">Temps réel</td><td>Yjs et Hocuspocus, sur un WebSocket</td></tr>
+<tr><td class="key">Données</td><td>PostgreSQL par Prisma 7 ; Valkey pour les sessions et les files</td></tr>
+<tr><td class="key">Livraison</td><td>Docker Compose derrière Caddy (HTTPS automatique) ou Traefik</td></tr>
+</table>
+<h3>Les assistants IA tiennent les tickets à jour</h3>
+<p>Par le Model Context Protocol, un assistant de code découpe une fonctionnalité en tickets, fait avancer leur statut et commente ce qu'il a changé. Il n'a jamais plus de droits que la personne qui l'a connecté, et aucun outil ne supprime. Le contenu qu'il lit lui est présenté comme une donnée, pas comme une consigne.</p>
+<h3>GitLab garde le code, Jalon garde les tickets</h3>
+<p>Une branche, un commit ou une merge request qui cite la clé d'un ticket s'affiche sur ce ticket, et des règles le font avancer. Un événement qui échoue est réessayé, puis montré aux administrateurs du projet, qui le rejouent d'un clic.</p>
+<h3>Une mise à jour qui se défait toute seule</h3>
+<p>La mise à jour vérifie la signature de la publication, sauvegarde la base et les pièces jointes, migre, puis attend le contrôle de santé. Si une étape échoue, tout est remis en place, base comprise.</p>
+<h3>Rien n'est ouvert par oubli</h3>
+<p>Chaque route de l'API déclare qui peut l'appeler, et l'API refuse de démarrer quand il en manque une. Un projet qu'on ne peut pas lire répond comme s'il n'existait pas.</p>
+<h2>Ce qui n'est pas fait</h2>
+<ul>
+<li>Pas de haute disponibilité : une instance de chaque service, sur une machine.</li>
+<li>Pas de restauration à un instant donné : une sauvegarde est un dump complet.</li>
+<li>Pas de stockage objet pour les pièces jointes : ce sont des fichiers sur un volume Docker.</li>
+<li>Une interface et des mails en français seulement.</li>
+<li>La première publication signée n'est pas encore prête, d'où le dépôt privé.</li>
+</ul>
+<p class="pages"><a href="http://vincent.douay.pc/realisations">&lt;&lt; Toutes les réalisations</a> | <a href="https://vincent.douay.me/projets/jalon">Essayer le tableau sur mon site d'aujourd'hui</a></p>

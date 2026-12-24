@@ -1,0 +1,33 @@
+<title>Étude 3 : préparer les commandes à plusieurs - Vincent Douay</title>
+<meta name="description" content="Chez Lizee, remplacer le logiciel d'entrepôt AS/400 et supprimer les collisions entre opérateurs.">
+<h1>Préparer les commandes à plusieurs sans se gêner</h1>
+<p>Chez Lizee, l'entrepôt de la plateforme de location tournait sur un WMS IBM AS/400. Quand deux commandes contenaient le même article, il arrivait que le second opérateur ne le trouve plus. Le remplacement du WMS a été l'occasion de traiter le problème à la racine.</p>
+<table class="grid">
+<tr><td class="key">Mon rôle</td><td>Développeur fullstack dans une équipe de 5</td></tr>
+<tr><td class="key">Période</td><td>2021 - 2023, Paris</td></tr>
+<tr><td class="key">Contexte</td><td>20 à 50 commandes par jour, 2 à 3 opérateurs en simultané</td></tr>
+<tr><td class="key">Outils</td><td>NestJS, Socket.IO, React, TypeScript, PostgreSQL</td></tr>
+</table>
+<h2>Les résultats</h2>
+<table class="grid">
+<tr><td class="figure">0 collision</td><td>entre opérateurs depuis la mise en service de la pré-réservation</td></tr>
+<tr><td class="figure">÷ 2</td><td>sur le temps de préparation des commandes</td></tr>
+<tr><td class="figure">Étiquetage</td><td>les erreurs de picking qui restent tiennent aux étiquettes des articles, plus à l'organisation</td></tr>
+</table>
+<h2>Le problème</h2>
+<p>L'AS/400 gérait tout le flux logistique, de la réception d'une commande à son envoi. La volumétrie restait celle d'une startup, mais il y avait assez d'opérateurs pour se gêner.</p>
+<p>Un même article pouvait se trouver dans plusieurs rayonnages. Chaque opérateur prenait l'exemplaire le plus proche de lui ; le suivant, qui faisait le même raisonnement, ne le trouvait plus. Et comme les articles prélevés n'étaient enregistrés qu'à la validation complète du picking, rien ne lui disait que quelqu'un l'avait déjà en main.</p>
+<h2>Les décisions</h2>
+<h3>1. Réserver avant de marcher</h3>
+<p>Les articles sont pré-réservés au moment où un picking est généré, avec un parcours optimisé dans l'entrepôt. Ils sortent du stock disponible pour la génération suivante : deux opérateurs ne peuvent plus viser le même exemplaire.</p>
+<table class="chain"><tr><td><b>Commandes</b><br>20 à 50 par jour</td><td class="to">&gt;</td><td><b>Picking</b><br>articles réservés,<br>parcours optimisé</td><td class="to">&gt;</td><td><b>Opérateur A</b> : ses articles<br><b>Opérateur B</b> : d'autres exemplaires</td></tr></table>
+<h3>2. Le temps réel pour l'affichage, la réservation pour la cohérence</h3>
+<p>Une passerelle NestJS et Socket.IO tient les écrans à jour pour tout le monde : j'ai défendu ce choix pour sa réactivité. Mais la cohérence ne repose pas sur la connexion. Un terminal qui perd le réseau dans un rayonnage ne crée aucune collision.</p>
+<h3>3. Des décisions prises à cinq, avec le produit et le design</h3>
+<p>Je n'étais pas lead : les choix se faisaient en équipe complète, avec le product owner et les designers. Ma part propre tient à ce choix du temps réel et au travail quotidien de conception et de développement.</p>
+<h2>La mise en œuvre</h2>
+<p>La bascule s'est faite d'un coup, le jour où la version React et NestJS couvrait le flux complet. Les opérateurs ont été formés sur le terrain, avec leur responsable et un ou deux développeurs de l'équipe ; j'en faisais partie.</p>
+<p>Les articles portent des étiquettes QR Code et NFC. En parallèle, nous avons livré les tableaux de bord dont la direction se servait pour présenter ses résultats aux investisseurs.</p>
+<h2>Avec le recul</h2>
+<div class="quote">« Ce que je referais autrement, c'est le découpage. Nous avons souvent passé un mois et demi à deux mois sur une même fonctionnalité, en enchaînant les allers-retours sans pouvoir fusionner ni déployer. Découper en segments livrables et testables chaque fois que c'est possible : c'est devenu ma règle. »</div>
+<p class="pages"><a href="http://vincent.douay.pc/etudes/migration">&lt;&lt; Étude 2 : la migration</a> | <a href="http://vincent.douay.pc/etudes">Toutes les études</a> | <a href="http://vincent.douay.pc/etudes/sncf">Étude 4 : la SNCF &gt;&gt;</a></p>

@@ -1,0 +1,37 @@
+<title>Case study 2: migrating Symfony 5 to 7 without stopping the product - Vincent Douay</title>
+<meta name="description" content="Six months per product, 20% of the code removed, about sixty screens redesigned and no service interruption.">
+<h1>Migrating Symfony 5 to 7 and React 18 without stopping the product</h1>
+<p>Two products in constant use, a framework near end of support, code that has lived a lot and no automated tests yet. The migration everyone keeps putting off, done here in six months per product, interface redesign included.</p>
+<table class="grid">
+<tr><td class="key">My role</td><td>Lead: architecture, steering and development</td></tr>
+<tr><td class="key">Duration</td><td>About 6 months per product, alongside daily operations</td></tr>
+<tr><td class="key">Scope</td><td>BeSTTnet and Candidathèque, two SaaS products in production at Logiciel Bestt (Aurior group)</td></tr>
+<tr><td class="key">Tools</td><td>Symfony 7, React 18, Mantine, PHPUnit, Vitest, Playwright</td></tr>
+</table>
+<h2>The results</h2>
+<table class="grid">
+<tr><td class="figure">&gt; 80%</td><td>test coverage (front end, back end and e2e) on products that had none yet</td></tr>
+<tr><td class="figure">0</td><td>service interruptions: operations and support went on in parallel</td></tr>
+<tr><td class="figure">~20%</td><td>of the code removed before migrating: dead code and outdated comments</td></tr>
+<tr><td class="figure">~60 screens</td><td>redesigned with Mantine across both products</td></tr>
+</table>
+<h2>The problem</h2>
+<p>Both products ran on Symfony 5, with dependencies that could no longer be updated safely, even for security fixes. The code carried thousands of lines that had become useless: removed features, abandoned work.</p>
+<p>And above all: no automated tests yet. Every release relied on manual checks. Migrating in these conditions is the classic big bang that goes wrong. Another approach was needed.</p>
+<h2>The decisions</h2>
+<h3>1. Delete before migrating</h3>
+<p>Thousands of lines less is that much you do not migrate, do not test and do not debug.</p>
+<h3>2. Steps, not a big bang</h3>
+<p>Short batches merged continuously, no long branch that drifts for months. At every step, the product stays shippable.</p>
+<table class="chain"><tr><td><b>Code sorted</b><br>useless lines removed</td><td class="to">&gt;</td><td><b>Symfony 5.4</b><br>step 1</td><td class="to">&gt;</td><td><b>Symfony 6.4</b><br>step 2</td><td class="to">&gt;</td><td><b>Symfony 7</b><br>target</td></tr></table>
+<h3>3. Mantine rather than a home-made design system</h3>
+<p>Accessible components, clean theming and speed right away for a small team. Building our own library would have cost months for a less solid result.</p>
+<h3>4. Tests as a requirement, not a finishing touch</h3>
+<p>Every migrated module had to arrive tested: PHPUnit on the back end, Vitest on the front end, Playwright on critical paths. The screen is redesigned, the path must stay green.</p>
+<h2>How it went</h2>
+<p>The pace: short batches, framed by technical specifications I wrote and then shared out in the team, with systematic code review. The CI ran every suite on each merge request.</p>
+<p>The redesign was done screen by screen, with the same features, in batches grouped by role: administrator, recruiter or agency employee, temp worker or candidate, client company. Change requests were written down, prioritized, and handled once each module was stable.</p>
+<p>The release was prepared as much as the code: acceptance testing led by the hotline, training material, regular communication, and clients moved over gradually rather than all at once.</p>
+<h2>Looking back</h2>
+<div class="quote">"The winning pair: delete first, migrate next. The only thing I would do sooner is get the team on Playwright from the first week: the e2e tests changed how we deal with risk."</div>
+<p class="pages"><a href="http://vincent.douay.pc/etudes/reprise">&lt;&lt; Case study 1: the takeover</a> | <a href="http://vincent.douay.pc/etudes">All case studies</a> | <a href="http://vincent.douay.pc/etudes/lizee">Case study 3: the warehouse &gt;&gt;</a></p>

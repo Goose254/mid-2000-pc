@@ -1,9 +1,10 @@
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import i18n from '@/i18n';
 import { useFsStore } from '@/common/fs';
 import { BLANK_URL, HOME_URL, pathOfUrl, readShortcut, resolveLink, shortcutContent, urlOfInput, urlOfPath } from '../address';
 import { favoriteName, listFavorites } from '../favorites';
+import { PORTFOLIO_PAGES } from '../portfolio';
 import { fetchPage, inspectAddress, searchPages } from '../sites';
 import { travelReducer } from '../useBrowser';
 
@@ -55,7 +56,9 @@ describe('sites', () => {
   });
 
   it('n’ont aucun lien mort', async () => {
+    // Le courrier et les vraies adresses, en `https`, s'ouvrent hors de la simulation.
     for (const url of new Set(Object.keys(pages).flatMap(links))) {
+      if (/^(mailto|https):/.test(url)) continue;
       expect((await inspectAddress(url)).kind, url).not.toBe('unreachable');
     }
   });
@@ -78,9 +81,44 @@ describe('sites', () => {
     expect(page.kind === 'html' && page.html.split('Coucou').length - 1).toBeLessThanOrEqual(1);
   });
 
+  it('tiennent chacun leur livre d’or', async () => {
+    const stored = new Map<string, string>();
+    vi.stubGlobal('window', { localStorage: { getItem: (key: string) => stored.get(key) ?? null, setItem: (key: string, value: string) => stored.set(key, value) } });
+    await fetchPage('http://membres.toile2000.pc/kevin/?pseudo=Zoé&message=Coucou');
+    await fetchPage('http://vincent.douay.pc/contact?pseudo=Ana&message=Joli+labyrinthe');
+    const signed = await fetchPage('http://vincent.douay.pc/contact');
+    const other = await fetchPage('http://membres.toile2000.pc/kevin/');
+    expect(signed.kind === 'html' && signed.html).toContain('Joli labyrinthe');
+    expect(signed.kind === 'html' && signed.html).not.toContain('Coucou');
+    expect(other.kind === 'html' && other.html).toContain('Coucou');
+    expect(other.kind === 'html' && other.html).not.toContain('Joli labyrinthe');
+    vi.unstubAllGlobals();
+  });
+
   it('un dossier du disque revient à l’Explorateur', async () => {
     expect(await inspectAddress('file:///C:/WINDOWS')).toEqual({ kind: 'folder', path: 'C:\\WINDOWS' });
     expect(await fetchPage('http://www.example.com/')).toEqual({ kind: 'unreachable' });
+  });
+});
+
+describe('portfolio', () => {
+  it.each(['fr', 'en'])('montre chaque page dans son cadre, sans valeur oubliée (%s)', async (language) => {
+    await i18n.changeLanguage(language);
+    for (const address of Object.keys(PORTFOLIO_PAGES)) {
+      const page = await fetchPage(`http://${address}`);
+      const html = page.kind === 'html' ? page.html : '';
+      expect(html, address).toMatch(/^<title>[^<]*Vincent Douay[^<]*<\/title>\s+<meta name="description" content="[^"]+">\s+<style>/);
+      expect(html, address).not.toMatch(/\{\{|undefined/);
+      expect(html.match(/class="here"/g), address).toHaveLength(1);
+      expect(html, address).toContain('<h1>');
+    }
+    await i18n.changeLanguage('fr');
+  });
+
+  it('se trouve par la recherche de Toile 2000', async () => {
+    const urls = (await searchPages('vincent douay')).map(({ url }) => url);
+    expect(urls).toContain('http://vincent.douay.pc/');
+    expect((await searchPages('candidathèque')).map(({ url }) => url)).toContain('http://vincent.douay.pc/parcours');
   });
 });
 

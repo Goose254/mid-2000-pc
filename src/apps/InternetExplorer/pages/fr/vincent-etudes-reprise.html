@@ -1,0 +1,40 @@
+<title>Étude 1 : reprendre seul deux SaaS critiques - Vincent Douay</title>
+<meta name="description" content="Cinq jours de passation, deux produits, un hook Git qui déploie tout : comment industrialiser la livraison.">
+<h1>Reprendre seul deux SaaS critiques, puis industrialiser leur livraison</h1>
+<p>Le seul développeur en poste s'en va. Cinq jours de passation pour deux produits à forte volumétrie, dont la connaissance tient dans une seule tête, et des déploiements qui partent directement du dépôt vers la production. Voilà où ça commence.</p>
+<table class="grid">
+<tr><td class="key">Mon rôle</td><td>Lead développeur fullstack, seul développeur au départ</td></tr>
+<tr><td class="key">Période</td><td>2025 - 2026, depuis ma prise de poste chez Logiciel Bestt (groupe Aurior)</td></tr>
+<tr><td class="key">Périmètre</td><td>BeSTTnet (~180 sites clients) et Candidathèque (plus de 100 000 candidats)</td></tr>
+<tr><td class="key">Outils</td><td>Symfony, React, GitLab, Jenkins, Portainer, Traefik</td></tr>
+</table>
+<h2>Les résultats</h2>
+<table class="grid">
+<tr><td class="figure">&lt; 30 min</td><td>d'un merge à la production ; les ~180 sites basculent en trois minutes environ</td></tr>
+<tr><td class="figure">~11 min</td><td>de pipeline, pour environ 3 500 tests backend et 1 800 tests frontend</td></tr>
+<tr><td class="figure">~30 s</td><td>pour revenir en arrière : migrations inverses et retour à l'artefact précédent</td></tr>
+<tr><td class="figure">1 ou 2</td><td>correctifs urgents sur les six derniers mois, sur de l'ancien code ; ils étaient fréquents auparavant</td></tr>
+<tr><td class="figure">2 devs</td><td>encadrés au quotidien, aujourd'hui autonomes : une équipe de trois reconstruite</td></tr>
+</table>
+<h2>Le problème</h2>
+<p>Deux logiciels métier, utilisés chaque jour par des agences d'intérim, des entreprises et des candidats. Un seul développeur les connaissait, et il partait. J'ai eu cinq jours pour absorber l'ensemble : architecture, hébergement, particularités clients, historique des choix techniques.</p>
+<p>Le point le plus sensible n'était pas le code, mais la livraison : un hook Git déployait chaque push directement en production. Un fonctionnement simple, adapté à un développeur seul, mais sans étape de validation ni retour arrière. Il fallait donc deux choses à la fois : ne rien casser pendant que j'apprenais le système, et construire au plus vite un filet de sécurité.</p>
+<h2>Les décisions</h2>
+<h3>1. Stabiliser avant de refondre</h3>
+<p>Premier réflexe : cartographier et documenter l'existant plutôt que le réécrire. Geler les interventions risquées, noter chaque découverte. En quelques semaines, cette documentation m'a fait passer de « nouveau » à référence technique de l'équipe.</p>
+<h3>2. Un GitLab auto-hébergé et Jenkins</h3>
+<p>Un GitLab chez nous plutôt qu'un service en ligne, pour garder la main sur les données clients et les coûts, et Jenkins pour l'orchestration des builds et des déploiements. La forge et la chaîne de déploiement restent séparées : l'une peut évoluer sans toucher l'autre.</p>
+<h3>3. Conteneuriser et rendre observable</h3>
+<p>Portainer pour les conteneurs, Traefik en reverse proxy, Grafana pour le monitoring : des environnements reproductibles et des métriques visibles par toute l'équipe.</p>
+<h2>La chaîne de livraison</h2>
+<p><b>Avant</b> : chaque push part en production.</p>
+<table class="chain"><tr><td><b>Poste</b><br>git push</td><td class="to">&gt;</td><td><b>Dépôt Git</b><br>hook de déploiement</td><td class="to">&gt;</td><td><b>Production</b></td></tr></table>
+<p><b>Après</b> : chaque déploiement est validé avant de partir, et peut être annulé.</p>
+<table class="chain"><tr><td><b>Merge request</b><br>revue de code</td><td class="to">&gt;</td><td><b>GitLab</b><br>auto-hébergé</td><td class="to">&gt;</td><td><b>Jenkins</b><br>build et tests</td><td class="to">&gt;</td><td><b>Production</b><br>conteneurs, Traefik</td><td class="to">&gt;</td><td><b>Grafana</b><br>métriques</td></tr></table>
+<h2>La mise en œuvre</h2>
+<p>Tout s'est fait par étapes, sans interrompre le service : j'assurais en parallèle le support expert, en lien direct avec la hotline. Les deux premiers mois ont servi à prendre les produits en main ; le premier pipeline tournait au bout de ce délai. D'abord la forge et les builds, puis les déploiements à la demande sur un produit pilote, enfin les deux produits.</p>
+<p>Dernière étape en date : le déploiement par artefacts. Un artefact est construit, contrôlé de bout en bout avant d'être activé, puis les quelque 180 sites basculent. Le précédent reste sur les serveurs : revenir en arrière, c'est jouer les migrations inverses et repointer dessus. On livre désormais à chaque fonctionnalité validée par la CI.</p>
+<p>Cette base a permis d'accueillir deux développeurs. Chacun a livré sa première merge request en quelques jours pour une petite modification, en deux à trois semaines pour un sujet conséquent.</p>
+<h2>Avec le recul</h2>
+<div class="quote">« La meilleure décision n'était pas technique : c'était de documenter avant d'agir. Sur du legacy critique, la connaissance partagée est le premier filet de sécurité, avant même la CI. »</div>
+<p class="pages"><a href="http://vincent.douay.pc/etudes">Toutes les études</a> | <a href="http://vincent.douay.pc/etudes/migration">Étude 2 : la migration Symfony &gt;&gt;</a></p>

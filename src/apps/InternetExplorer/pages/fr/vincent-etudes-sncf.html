@@ -1,0 +1,34 @@
+<title>Étude 4 : plus de dix flux pour les approvisionneurs - Vincent Douay</title>
+<meta name="description" content="Quatre ans sur Collector+ à la SNCF : consolider des flux XML, SOAP et XLSX pour anticiper les stocks de pièces de trains.">
+<h1>Consolider plus de dix flux hétérogènes pour les approvisionneurs</h1>
+<p>Au technicentre de Nevers, l'anticipation des stocks de pièces de trains reposait sur des croisements manuels de fichiers. Quatre ans sur Collector+, depuis le technicentre d'Hellemmes, pour transformer ça en analyses automatiques, et moderniser la plateforme au passage.</p>
+<table class="grid">
+<tr><td class="key">Mon rôle</td><td>Ingénieur d'études, en mission pour Extia : conception et développement du module</td></tr>
+<tr><td class="key">Période</td><td>2017 - 2021, basé au technicentre SNCF d'Hellemmes</td></tr>
+<tr><td class="key">Produit</td><td>Collector+, gestion de la réparation des pièces du matériel roulant</td></tr>
+<tr><td class="key">Outils</td><td>PHP, XML/SOAP, XLSX, MySQL puis PostgreSQL, Jenkins, Docker</td></tr>
+</table>
+<h2>Les résultats</h2>
+<table class="grid">
+<tr><td class="figure">10+ flux</td><td>consolidés automatiquement : le croisement manuel des données a disparu</td></tr>
+<tr><td class="figure">~20 %</td><td>du temps des 5 à 6 approvisionneurs partait dans le croisement manuel, selon mon estimation</td></tr>
+<tr><td class="figure">Des millions</td><td>de lignes consolidées : pièces, mouvements prévus, réservations, ordres de fabrication, maintenances</td></tr>
+<tr><td class="figure">4-5 devs</td><td>accompagnés sur la stack, et une équipe passée en télétravail sans friction en 2020</td></tr>
+</table>
+<h2>Le problème</h2>
+<p>Pour anticiper les besoins en pièces, les approvisionneurs croisaient à la main plus d'une dizaine de sources : des flux XML/SOAP d'applications du siège, des fichiers XLSX produits par les technicentres, chacun avec son format, ses colonnes, ses pièges. Un travail long, répétitif, propice aux erreurs, et aucune vue consolidée.</p>
+<p>En parallèle, l'application vivait sur une version obsolète de Windows Server et une base MySQL vieillissante.</p>
+<h2>Les décisions</h2>
+<h3>1. Partir du terrain, pas du cahier des charges</h3>
+<p>Avant d'écrire une ligne de code : des sessions « vis ma vie » avec les approvisionneurs, pour comprendre leurs croisements réels, leur vocabulaire ferroviaire et ce qu'ils vérifient vraiment.</p>
+<h3>2. Un modèle pivot, un connecteur par flux</h3>
+<p>Chaque source est normalisée vers un modèle de données commun par un connecteur dédié. Ajouter un flux, c'est écrire un connecteur, pas toucher au cœur. Les imports sont planifiés, journalisés et rejouables ; les données douteuses partent en quarantaine plutôt que de polluer l'analyse.</p>
+<table class="chain"><tr><td><b>Siège</b> : XML / SOAP<br><b>Technicentres</b> : XLSX</td><td class="to">&gt;</td><td><b>Un connecteur<br>par flux</b></td><td class="to">&gt;</td><td><b>Modèle pivot</b><br>données communes</td><td class="to">&gt;</td><td><b>Écrans d'analyse</b><br>approvisionneurs</td></tr></table>
+<h3>3. Moderniser le socle</h3>
+<p>J'ai piloté la migration des serveurs vers Linux et de la base vers PostgreSQL : pour sortir d'un Windows Server obsolète, disposer de procédures stockées, que la version de MySQL utilisée n'offrait pas, et aligner l'application sur le reste du parc. Docker a uniformisé les environnements, et la CI Jenkins exécutait les tests unitaires à chaque livraison.</p>
+<h2>La mise en œuvre</h2>
+<p>Le module a été livré flux par flux, avec validation des approvisionneurs à chaque étape : d'abord les sources les plus douloureuses à croiser, puis les cas particuliers. Les écrans reprenaient exactement leur vocabulaire.</p>
+<p>Docker, pensé pour accélérer l'arrivée des nouveaux, a eu un bénéfice imprévu : lors du premier confinement, l'équipe est passée en télétravail du jour au lendemain, environnements identiques à la maison.</p>
+<h2>Avec le recul</h2>
+<div class="quote">« La normalisation vers un modèle pivot est la décision qui a tout simplifié : elle a rendu le système extensible, testable, et compréhensible par ceux qui l'utilisent. Les meilleures architectures naissent souvent d'une journée passée à côté des utilisateurs. »</div>
+<p class="pages"><a href="http://vincent.douay.pc/etudes/lizee">&lt;&lt; Étude 3 : l'entrepôt</a> | <a href="http://vincent.douay.pc/etudes">Toutes les études</a></p>

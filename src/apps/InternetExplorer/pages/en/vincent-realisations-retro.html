@@ -1,0 +1,40 @@
+<title>Reverse engineering: Project I.G.I. and Gruntz - Vincent Douay</title>
+<meta name="description" content="Rebuilding two games from 1999 and 2000 with Godot, without source code or documentation, and proving the result.">
+<h1>Taking over a binary from 2000 without documentation, and proving the result</h1>
+<img class="shot" src="{{vincent_retro}}" width="120" height="90" alt="Some bytes, and the terrain they hold">
+<p>In my spare time, I am rebuilding two games with Godot: Project I.G.I. (2000) and Gruntz (1999). I show them not for the games but for the method: it is my job, taking over something that exists, pushed to the extreme. No source code, no documentation, nobody to ask.</p>
+<p class="tech">As of November 11, 2026. Private repositories. A copy of the original game is needed to play.</p>
+<h2>Project I.G.I. and I.G.I. 2</h2>
+<p>The remaster reads the binary formats of the games and replays their data in a modern engine. In parallel, the original executable is rebuilt in C, function by function: it is the reference the remaster is compared with. The repository holds more checking scripts (786) than game scripts (752).</p>
+<table class="grid">
+<tr><td class="figure">653</td><td>behaviours of the original game listed, 383 of them ported and proven (August 2026)</td></tr>
+<tr><td class="figure">2,991</td><td>checks against the original binary (August 2026)</td></tr>
+<tr><td class="figure">130+</td><td>tests that lied, analysed one by one</td></tr>
+<tr><td class="figure">5,542</td><td>C sources of the rebuilt executable, out of 5,550, that compile and link (August 2026)</td></tr>
+</table>
+<ul>
+<li><b>The original is the authority, inventions are removed.</b> Every rule I port cites the address in the binary it comes from.</li>
+<li><b>A check must have been seen to fail.</b> Out of 2,991 checks, only 101 had a counter-test in August 2026. It is now a rule for all new ones.</li>
+<li><b>Suspect the instrument before the code it accuses.</b> A catalogue records every test or measurement that lied, with its cause.</li>
+<li><b>The player's path comes first.</b> An import wizard reads the player's own installation: 281 archives and 50,001 files for I.G.I. 2.</li>
+<li><b>A repository shared between AI agents.</b> Every rule for working side by side comes from a dated incident.</li>
+</ul>
+<h2>Gruntz</h2>
+<p>A puzzle and real-time strategy game by Monolith. Here, everything is measured in the 1999 game before it is written, and the simulation is deterministic to the tick.</p>
+<table class="grid">
+<tr><td class="figure">2,521</td><td>tests in 231 scripts, or 1.57 lines of test per line of code</td></tr>
+<tr><td class="figure">377</td><td>values measured in the 1999 game, pinned in a conformance register</td></tr>
+<tr><td class="figure">8 levels</td><td>won by scripted orders, twice, with the same trace fingerprint</td></tr>
+<tr><td class="figure">23</td><td>written architecture decisions, each with its trade-off</td></tr>
+</table>
+<h2>What is not done</h2>
+<ul>
+<li>I.G.I.: the C rebuild is not byte-identical, and not all comparison benches pass.</li>
+<li>I.G.I.: the list of behaviours dates from August 2026 and has not been redone since.</li>
+<li>I.G.I.: a fidelity audit in November 2026 gave 562 verdicts, 409 of them real differences from the original games; only one is blocking.</li>
+<li>Gruntz: the other 29 campaign levels start, with no proof that they can be won.</li>
+<li>Gruntz: the level editor, multiplayer and distribution have not been started.</li>
+</ul>
+<h2>The framework</h2>
+<p>The code cites addresses in the original executables: these are not "clean room" rewrites, which is why the repositories stay private. Neither project ships the original levels, models, textures or sounds (Innerloop Studios and Monolith Productions): they are read from the player's own installation.</p>
+<p class="pages"><a href="http://vincent.douay.pc/realisations">&lt;&lt; All projects</a> | <a href="https://vincent.douay.me/projets/retro-ingenierie">Pictures and videos on my present-day site (in French)</a></p>

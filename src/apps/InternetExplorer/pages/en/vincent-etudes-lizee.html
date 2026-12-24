@@ -1,0 +1,33 @@
+<title>Case study 3: preparing orders together - Vincent Douay</title>
+<meta name="description" content="At Lizee, replacing the AS/400 warehouse software and ending collisions between operators.">
+<h1>Preparing orders together without getting in each other's way</h1>
+<p>At Lizee, the warehouse of the rental platform ran on an IBM AS/400 WMS. When two orders held the same item, the second operator sometimes could not find it. Replacing the WMS was the chance to fix the problem at its root.</p>
+<table class="grid">
+<tr><td class="key">My role</td><td>Full-stack developer in a team of 5</td></tr>
+<tr><td class="key">Period</td><td>2021 - 2023, Paris</td></tr>
+<tr><td class="key">Context</td><td>20 to 50 orders a day, 2 to 3 operators at the same time</td></tr>
+<tr><td class="key">Tools</td><td>NestJS, Socket.IO, React, TypeScript, PostgreSQL</td></tr>
+</table>
+<h2>The results</h2>
+<table class="grid">
+<tr><td class="figure">0 collisions</td><td>between operators since reservation went live</td></tr>
+<tr><td class="figure">÷ 2</td><td>on order preparation time</td></tr>
+<tr><td class="figure">Labels</td><td>the picking errors that remain come from item labels, no longer from the organization</td></tr>
+</table>
+<h2>The problem</h2>
+<p>The AS/400 handled the whole flow, from receiving an order to shipping it. The volume was still that of a start-up, but there were enough operators to get in each other's way.</p>
+<p>The same item could be on several shelves. Each operator took the nearest one; the next, thinking the same way, could not find it any more. And since picked items were only recorded when the whole picking was validated, nothing said that someone already had it in hand.</p>
+<h2>The decisions</h2>
+<h3>1. Reserve before walking</h3>
+<p>Items are reserved when a picking is generated, with an optimized route through the warehouse. They leave the stock available to the next one: two operators can no longer aim for the same item.</p>
+<table class="chain"><tr><td><b>Orders</b><br>20 to 50 a day</td><td class="to">&gt;</td><td><b>Picking</b><br>items reserved,<br>optimized route</td><td class="to">&gt;</td><td><b>Operator A</b>: one set of items<br><b>Operator B</b>: other items</td></tr></table>
+<h3>2. Real time for display, reservation for consistency</h3>
+<p>A NestJS and Socket.IO gateway keeps the screens up to date for everyone: I argued for this choice because it is responsive. But consistency does not depend on the connection. A terminal that loses the network between two shelves causes no collision.</p>
+<h3>3. Decisions made by five people, with product and design</h3>
+<p>I was not the lead: choices were made by the whole team, with the product owner and the designers. My own share is this real-time choice and the daily design and development work.</p>
+<h2>How it went</h2>
+<p>The switch happened all at once, the day the React and NestJS version covered the full flow. Operators were trained on site, with their manager and one or two developers of the team; I was one of them.</p>
+<p>Items carry QR code and NFC labels. Alongside, we delivered the dashboards that management used to present its results to investors.</p>
+<h2>Looking back</h2>
+<div class="quote">"What I would do differently is the slicing. We often spent a month and a half to two months on a single feature, going back and forth without being able to merge or deploy. Cutting work into pieces that can be shipped and tested whenever possible: that became my rule."</div>
+<p class="pages"><a href="http://vincent.douay.pc/etudes/migration">&lt;&lt; Case study 2: the migration</a> | <a href="http://vincent.douay.pc/etudes">All case studies</a> | <a href="http://vincent.douay.pc/etudes/sncf">Case study 4: SNCF &gt;&gt;</a></p>

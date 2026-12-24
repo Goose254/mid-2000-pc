@@ -1,0 +1,34 @@
+<title>Réalisations - Vincent Douay</title>
+<meta name="description" content="Jalon, Tandem, deux jeux refaits sous Godot, QR Tetris et le PC sur lequel vous lisez cette page.">
+<h1>Réalisations</h1>
+<p>Des projets menés jusqu'au bout, code ouvert quand c'est possible. C'est aussi comme ça que je fais ma veille.</p>
+<h2>Jalon</h2>
+<img class="shot" src="{{vincent_jalon}}" width="120" height="90" alt="Des jalons d'arpenteur">
+<p><b>En production dans mon entreprise.</b> Une gestion de projet libre et auto-hébergée, écrite pour remplacer Jira : tickets, tableaux, sprints, feuille de route et documents co-édités. Un serveur MCP laisse les assistants IA tenir les tickets à jour, une liaison GitLab fait avancer un ticket quand sa merge request est fusionnée, et un installeur met à jour avec retour arrière automatique.</p>
+<p class="tech">NestJS, React 19, PostgreSQL, MCP, GitLab, Docker</p>
+<p><a href="http://vincent.douay.pc/realisations/jalon"><b>La visite de Jalon</b></a></p>
+<h2>Tandem</h2>
+<img class="shot" src="{{vincent_tandem}}" width="120" height="90" alt="Le même son sur trois sorties, avec trois retards">
+<p>Une application Windows qui joue le son du PC sur plusieurs sorties à la fois, synchronisées. Un moteur audio en Rust retarde chaque sortie et corrige en continu la dérive d'horloge entre périphériques ; une calibration au micro mesure le décalage par déconvolution. Sur mon installation, elle a corrigé de 4 ms un réglage fait à l'oreille. Livrée comme un produit : installeur, mises à jour signées, français et anglais.</p>
+<p class="tech">Rust, Tauri 2, React, WASAPI</p>
+<p><a href="https://github.com/Goose254/tandem">Le code</a> - <a href="https://github.com/Goose254/tandem/releases">Télécharger</a></p>
+<h2>Project I.G.I. et Gruntz</h2>
+<img class="shot" src="{{vincent_retro}}" width="120" height="90" alt="Des octets, et le relief qu'on en tire">
+<p>Deux jeux de 2000 et 1999 refaits sous Godot, sans code source ni documentation. Ce que je montre ici est la méthode : chaque règle portée cite son adresse dans l'exécutable d'origine, chaque contrôle doit avoir été vu échouer, et je tiens le catalogue des tests qui ont menti.</p>
+<p class="tech">Godot, GDScript, C, Ghidra, agents IA</p>
+<p><a href="http://vincent.douay.pc/realisations/retro"><b>Lire la méthode</b></a></p>
+<h2>QR Tetris</h2>
+<img class="shot" src="{{vincent_tetris}}" width="120" height="90" alt="Un QR code et sa pièce manquante">
+<p>Un QR code découpé en tétrominos qu'il faut reposer soi-même. Derrière le jeu, un solveur de couverture exacte : backtracking, heuristique MRV, cache d'impasses, et la vérification que chaque pièce peut réellement descendre jusqu'à sa place.</p>
+<p class="tech">Next.js, TypeScript, Web Worker, Vitest</p>
+<p><a href="https://qr-tetris.douay.me/">Jouer</a> - <a href="https://github.com/Goose254/qr-tetris">Le code</a></p>
+<h2>Mid-2000 PC</h2>
+<p>Un PC sous Windows XP, dans le navigateur : séquence de démarrage, gestionnaire de fenêtres, Explorateur adossé à un système de fichiers virtuel testé, Gestionnaire des tâches. Vous êtes dedans ! Le Démineur est signé <a href="https://florian.douay.me">Florian Douay</a>.</p>
+<p class="tech">React, Zustand, Canvas 2D, Vitest</p>
+<p><a href="https://github.com/Goose254/mid-2000-pc">Le code</a></p>
+<h2>Et aussi</h2>
+<ul>
+<li><b>Pallet</b>, un carnet de parties de jeux de société, que je construis avec mon frère Florian.</li>
+<li><b>Teams Suggest</b>, pour rire : un générateur de suggestions de réponse absurdes. <a href="https://teams-suggest.douay.me/">L'essayer</a> - <a href="https://github.com/Goose254/teams-suggest">le code</a></li>
+<li><b>La version arcade</b> de mon portfolio : un labyrinthe et des fantômes. <a href="https://vincent.douay.me/arcade">Y jouer</a></li>
+</ul>

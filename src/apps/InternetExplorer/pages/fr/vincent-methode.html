@@ -1,0 +1,48 @@
+<title>Méthode - Vincent Douay</title>
+<meta name="description" content="Six principes : comprendre avant de changer, petits lots, tests qui peuvent échouer, décisions écrites, équipe, agents IA.">
+<h1>Comment je travaille</h1>
+<p>Une bonne architecture est celle que l'équipe comprend. Voici six principes que j'applique en équipe comme sur mes projets personnels.</p>
+<h2>1. Comprendre avant de changer</h2>
+<p>Sur un existant critique, la connaissance partagée est le premier filet de sécurité, avant même la CI.</p>
+<ul>
+<li>Je commence par cartographier et documenter ce qui tourne, en gelant les interventions risquées. C'est cette documentation qui permet d'accueillir quelqu'un sans dépendre d'une seule tête.</li>
+<li>Avant de concevoir, je vais voir les utilisateurs travailler. Leur vocabulaire et leurs vérifications réelles décident de l'interface et du modèle de données, pas l'inverse.</li>
+</ul>
+<p>À voir : <a href="http://vincent.douay.pc/etudes/reprise">étude 1</a>, <a href="http://vincent.douay.pc/etudes/sncf">étude 4</a></p>
+<h2>2. De petits lots, toujours livrables</h2>
+<p>Une migration se mène par paliers mergés en continu, jamais sur une branche qui diverge pendant des mois.</p>
+<ul>
+<li>Je supprime avant de migrer : chaque ligne retirée est une ligne qu'on ne migre pas, qu'on ne teste pas, qu'on ne débogue pas.</li>
+<li>Chaque lot a un périmètre fonctionnel constant. Les idées qui surgissent en route sont notées, et traitées après stabilisation.</li>
+<li>Le produit reste livrable à chaque palier : le run et le support continuent en parallèle.</li>
+</ul>
+<p>À voir : <a href="http://vincent.douay.pc/etudes/migration">étude 2</a>, <a href="http://vincent.douay.pc/etudes/lizee">étude 3</a></p>
+<h2>3. Un test doit pouvoir échouer</h2>
+<p>Un contrôle qui ne peut pas devenir rouge ne protège de rien : je le vérifie avant de m'y fier.</p>
+<ul>
+<li>Les tests sont un prérequis du lot, pas une finition : un module migré arrive testé.</li>
+<li>Sur mes projets de <a href="http://vincent.douay.pc/realisations/retro">rétro-ingénierie</a>, je tiens le catalogue des cas où un test a menti : ce qu'il affirmait, pourquoi c'était faux, ce qui a changé depuis.</li>
+<li>Je dis ce qui a été vérifié et ce qui ne l'a pas été. Ce qu'un test automatique ne peut pas couvrir fait l'objet d'une <a href="https://github.com/Goose254/tandem/blob/main/docs/hardware-test.md">liste de vérifications manuelles</a>.</li>
+</ul>
+<h2>4. Les décisions s'écrivent</h2>
+<p>Ce qui n'est pas écrit se perd au premier départ.</p>
+<ul>
+<li>Chaque lot part d'une spécification technique courte : le problème, l'arbitrage retenu, ce qu'on ne fait pas.</li>
+<li>Les opérations rares et risquées (publier une version, restaurer, migrer une base) ont une <a href="https://github.com/Goose254/tandem/blob/main/docs/RELEASING.md">procédure pas à pas</a>, avec ses contrôles et ses pannes connues.</li>
+<li>Un sujet, un seul point d'entrée : je mets à jour le document existant plutôt que d'en créer un second.</li>
+</ul>
+<h2>5. Faire grandir l'équipe</h2>
+<p>Mon objectif de lead est l'autonomie de l'équipe sur l'ensemble du périmètre, pas ma présence sur chaque sujet.</p>
+<ul>
+<li>Je rédige les spécifications, puis je les répartis : chacun porte un sujet de bout en bout, avec une revue de code systématique dans les deux sens.</li>
+<li>L'arrivée d'un développeur se prépare : environnement reproductible, documentation, premier sujet à sa portée.</li>
+<li>La revue de code sert à transmettre autant qu'à contrôler : j'y explique le pourquoi, pas seulement le quoi.</li>
+</ul>
+<h2>6. Travailler avec des agents IA</h2>
+<p>Je confie du travail à des agents comme à une équipe : un cadre écrit, des preuves exigées, et la décision qui reste humaine.</p>
+<ul>
+<li>Chaque tâche part d'un brief autonome. Si je ne sais pas l'écrire, c'est que je n'ai pas encore compris la tâche.</li>
+<li>Un agent ne déclare rien « fait » sans la commande exécutée et son résultat. Je relis le diff avant toute fusion.</li>
+<li>Les règles viennent des incidents : chacune porte le nom de celui qui l'a fait naître. Un exemple : les <a href="https://github.com/Goose254/tandem/blob/main/AGENTS.md">notes remises aux agents de Tandem</a>.</li>
+<li>Ce qui engage reste entre mes mains : fusionner, publier une version, changer une dépendance majeure, toucher à la production.</li>
+</ul>

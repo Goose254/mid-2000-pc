@@ -1,0 +1,50 @@
+<title>Jalon, self-hosted project management - Vincent Douay</title>
+<meta name="description" content="Tickets, boards, sprints and documents on your own server: a free Jira replacement, already in production.">
+<h1>Jalon: a free Jira replacement, already in production</h1>
+<img class="shot" src="{{vincent_jalon}}" width="120" height="90" alt="Surveyor's ranging poles">
+<p>Jalon is a project management application: tickets, boards, sprints, roadmap and documents, on your own server. I wrote it to replace Jira and Confluence with a free tool that covers most of what we need, and my company already uses it.</p>
+<p>It is named after the surveyor's "jalon", the striped pole that marks a line on the ground.</p>
+<table class="grid">
+<tr><td class="key">Version</td><td>1.0.0, December 9, 2026</td></tr>
+<tr><td class="key">License</td><td>AGPL-3.0; the repository is private for now</td></tr>
+<tr><td class="key">My role</td><td>The idea, the scope, the architecture and every trade-off, all the way to production. Coding agents were a tool to carry it out.</td></tr>
+</table>
+<h2>In figures, on December 18, 2026</h2>
+<table class="grid">
+<tr><td class="figure">4,178</td><td>tests in 654 files: unit, API against a real PostgreSQL, browser</td></tr>
+<tr><td class="figure">66</td><td>NestJS modules in the API, each with its own repositories and access checks</td></tr>
+<tr><td class="figure">20</td><td>MCP tools for AI assistants, none of them destructive</td></tr>
+<tr><td class="figure">176,000</td><td>lines of application TypeScript, for 96,000 lines of tests</td></tr>
+</table>
+<h2>What it does</h2>
+<table class="grid">
+<tr><td class="key">Tickets</td><td>Workflows, types and custom fields per project; subtasks, epics, links, history; saved filters, CSV or JSON export.</td></tr>
+<tr><td class="key">Planning</td><td>Backlog, sprints, board with work-in-progress limits, versions, roadmap, burndown, velocity, cycle time.</td></tr>
+<tr><td class="key">Documents</td><td>Spaces and a knowledge base per project, real-time co-editing, versions, comments, Markdown import and export.</td></tr>
+<tr><td class="key">Accounts</td><td>By invitation only, second factor, passkeys, sign-in through a GitLab instance, roles and groups, audit log.</td></tr>
+</table>
+<h2>How it is made</h2>
+<table class="grid">
+<tr><td class="key">Interface</td><td>React 19, Vite, Mantine, TanStack Query, Zustand, i18next; Tiptap editor</td></tr>
+<tr><td class="key">API</td><td>NestJS 12, configuration checked by Zod at startup</td></tr>
+<tr><td class="key">Real time</td><td>Yjs and Hocuspocus, over a WebSocket</td></tr>
+<tr><td class="key">Data</td><td>PostgreSQL through Prisma 7; Valkey for sessions and queues</td></tr>
+<tr><td class="key">Delivery</td><td>Docker Compose behind Caddy (automatic HTTPS) or Traefik</td></tr>
+</table>
+<h3>AI assistants keep the tickets up to date</h3>
+<p>Through the Model Context Protocol, a coding assistant splits a feature into tickets, moves their status and comments on what it changed. It never has more rights than the person who connected it, and no tool deletes anything. What it reads is handed to it as data, not as instructions.</p>
+<h3>GitLab keeps the code, Jalon keeps the tickets</h3>
+<p>A branch, a commit or a merge request that cites a ticket key shows up on that ticket, and rules move it forward. An event that fails is retried, then shown to the project administrators, who can replay it in one click.</p>
+<h3>An update that undoes itself</h3>
+<p>The update checks the signature of the release, backs up the database and the attachments, migrates, then waits for the health check. If a step fails, everything is put back, database included.</p>
+<h3>Nothing is left open by mistake</h3>
+<p>Every API route declares who may call it, and the API refuses to start when one does not. A project you may not read answers as if it did not exist.</p>
+<h2>What is not done</h2>
+<ul>
+<li>No high availability: one instance of each service, on one machine.</li>
+<li>No point-in-time recovery: a backup is a full dump.</li>
+<li>No object storage for attachments: they are files on a Docker volume.</li>
+<li>Interface and e-mails in French only.</li>
+<li>The first signed release is not ready yet, which is why the repository is private.</li>
+</ul>
+<p class="pages"><a href="http://vincent.douay.pc/realisations">&lt;&lt; All projects</a> | <a href="https://vincent.douay.me/projets/jalon">Try the board on my present-day site (in French)</a></p>

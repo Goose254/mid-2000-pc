@@ -1,0 +1,48 @@
+<title>How I work - Vincent Douay</title>
+<meta name="description" content="Six principles: understand before changing, small batches, tests that can fail, written decisions, the team, AI agents.">
+<h1>How I work</h1>
+<p>Good architecture is one the team understands. Here are six principles I apply with a team and on my own projects.</p>
+<h2>1. Understand before changing</h2>
+<p>On a critical system, shared knowledge is the first safety net, even before CI.</p>
+<ul>
+<li>I start by mapping and documenting what runs, and I freeze risky changes. That documentation is what makes it possible to welcome someone without depending on a single person.</li>
+<li>Before designing, I go and watch the users work. Their vocabulary and their real checks decide the interface and the data model, not the other way round.</li>
+</ul>
+<p>See: <a href="http://vincent.douay.pc/etudes/reprise">case study 1</a>, <a href="http://vincent.douay.pc/etudes/sncf">case study 4</a></p>
+<h2>2. Small batches, always shippable</h2>
+<p>A migration moves in steps that are merged continuously, never on a branch that drifts for months.</p>
+<ul>
+<li>I delete before migrating: every line removed is a line you do not migrate, test or debug.</li>
+<li>Each batch keeps the same features. Ideas that come up on the way are written down, and handled once things are stable.</li>
+<li>The product stays shippable at every step: operations and support go on in parallel.</li>
+</ul>
+<p>See: <a href="http://vincent.douay.pc/etudes/migration">case study 2</a>, <a href="http://vincent.douay.pc/etudes/lizee">case study 3</a></p>
+<h2>3. A test must be able to fail</h2>
+<p>A check that can never turn red protects nothing. I verify that before I rely on it.</p>
+<ul>
+<li>Tests are a requirement of the batch, not a finishing touch: a migrated module arrives tested.</li>
+<li>On my <a href="http://vincent.douay.pc/realisations/retro">reverse engineering</a> projects, I keep a catalogue of the cases where a test lied: what it claimed, why it was wrong, what has changed since.</li>
+<li>I say what was checked and what was not. What an automated test cannot cover goes into a <a href="https://github.com/Goose254/tandem/blob/main/docs/hardware-test.md">list of manual checks</a>.</li>
+</ul>
+<h2>4. Decisions are written down</h2>
+<p>What is not written is lost the first time someone leaves.</p>
+<ul>
+<li>Each batch starts from a short technical specification: the problem, the trade-off chosen, what we will not do.</li>
+<li>Rare and risky operations (publishing a version, restoring, migrating a database) have a <a href="https://github.com/Goose254/tandem/blob/main/docs/RELEASING.md">step-by-step procedure</a>, with its checks and known failures.</li>
+<li>One subject, one place to look: I update the existing document rather than write a second one.</li>
+</ul>
+<h2>5. Grow the team</h2>
+<p>My goal as a lead is a team that owns the whole scope without needing me on every topic.</p>
+<ul>
+<li>I write the specifications, then share them out: everyone carries a subject from end to end, with systematic code review both ways.</li>
+<li>A new developer's arrival is prepared: reproducible environment, documentation, a first subject within reach.</li>
+<li>Code review is for passing on knowledge as much as for checking: I explain the why, not only the what.</li>
+</ul>
+<h2>6. Work with AI agents</h2>
+<p>I hand work to agents as I would to a team: a written brief, evidence for every claim, and decisions that stay human.</p>
+<ul>
+<li>Each task starts from a self-contained brief. If I cannot write it, I have not understood the task yet.</li>
+<li>An agent never says "done" without the command it ran and its result. I read the diff before any merge.</li>
+<li>Rules come from incidents: each one bears the name of the incident behind it. An example: the <a href="https://github.com/Goose254/tandem/blob/main/AGENTS.md">notes given to Tandem's agents</a>.</li>
+<li>What commits us stays in my hands: merging, publishing a version, changing a major dependency, touching production.</li>
+</ul>
