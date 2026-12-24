@@ -415,7 +415,41 @@
         "accessibility": "Accessibility",
         "communications": "Communications",
         "entertainment": "Entertainment",
-        "disconnect": "Disconnect"
+        "disconnect": "Disconnect",
+        "title": "Start Menu",
+        "restoreClient": "If you want to restore the Internet or E-mail icons on the Start menu, right-click the Start menu, select Properties, click the Start Menu tab, and then select the appropriate check box.",
+        "context": {
+            "runAs": "Run as...",
+            "pin": "Pin to Start menu",
+            "unpin": "Unpin from Start menu",
+            "unlist": "Remove from This List",
+            "sortByName": "Sort by Name",
+            "showOnDesktop": "Show on Desktop",
+            "manage": "Manage",
+            "internet": "Browse the Internet",
+            "mail": "Read e-mail",
+            "internetProperties": "Internet Properties",
+            "addPrinter": "Add Printer",
+            "properties": "Properties"
+        },
+        "rename": {
+            "title": "Rename",
+            "newName": "New name:"
+        },
+        "runAs": {
+            "title": "Run As",
+            "question": "Which user account do you want to use to run this program?",
+            "current": "Current user ({{name}})",
+            "other": "The following user:",
+            "userName": "User name:",
+            "password": "Password:",
+            "refused": "Logon failure: unknown user name or bad password."
+        },
+        "options": {
+            "show": "Show on Start menu",
+            "internet": "Internet",
+            "mail": "E-mail"
+        }
     },
     "shutdown": {
         "title": "Turn off computer",

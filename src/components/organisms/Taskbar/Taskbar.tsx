@@ -23,6 +23,7 @@ import { NotificationArea } from './NotificationArea';
 import { StartMenu } from '../StartMenu/StartMenu';
 import { TaskbarGroup } from './TaskbarGroup';
 import { groupTaskbarWindows } from './taskbarGroups';
+import { StartMenuDialogs } from '@/components/organisms/StartMenu/StartMenuDialogs';
 import { TaskbarProperties } from './TaskbarProperties';
 import { VolumeControl } from './VolumeControl';
 
@@ -170,6 +171,7 @@ export const Taskbar: React.FC = () => {
           <MenuItem label={t('properties')} onClick={() => setShowsTaskbarProperties(true)} />
         </ContextMenu>
       )}
+      <StartMenuDialogs />
       {showsTaskbarProperties && <TaskbarProperties onClose={() => setShowsTaskbarProperties(false)} />}
     </div>
   );

@@ -5,6 +5,8 @@ import { handleMenuKey, MenuKeyboardOptions } from './menuNavigation';
 interface MenuBehaviorOptions extends MenuKeyboardOptions {
   /** Bouton qui ouvre le menu : il le referme lui-même, on ignore ses clics. */
   triggerRef?: RefObject<HTMLElement | null>;
+  /** Un menu contextuel est ouvert par-dessus : souris et clavier sont pour lui. */
+  isSuspended?: boolean;
 }
 
 /**
@@ -30,9 +32,11 @@ export const useMenuBehavior = (menuRef: RefObject<HTMLElement | null>, options:
     const handlePointerDown = (event: PointerEvent) => {
       const target = event.target as Node;
       if (menuRef.current?.contains(target) || latest.current.triggerRef?.current?.contains(target)) return;
+      if (latest.current.isSuspended && (event.target as Element).closest('[data-popup]')) return;
       latest.current.close();
     };
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (latest.current.isSuspended) return;
       if (!menuRef.current || !handleMenuKey(event, menuRef.current, latest.current)) return;
       event.preventDefault();
       event.stopPropagation();
