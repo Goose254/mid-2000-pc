@@ -3,6 +3,8 @@
  * son écran à la fenêtre du Bureau à distance avec ses programmes.
  */
 import type { BootStage } from '@/App';
+import type { ProgramLaunchArgs } from '@/apps/Programs/launch';
+import { getAppById } from '@/apps/registry';
 import { flushFs } from '../fs';
 import { useAppsStore } from '../stores/appsStore';
 import { useSystemStore } from '../stores/systemStore';
@@ -66,6 +68,11 @@ const saveSession = (isLocked: boolean): void => {
 /** Rouvre les programmes, chacun à sa place. */
 const openAgain = async (programs: SavedProgram[]): Promise<void> => {
   for (const { appId, args, position, size, isMinimized, isMaximized } of programs) {
+    // Un programme installé n'est pas au registre : c'est son fichier que l'on rouvre.
+    if (!getAppById(appId)) {
+      if (args) void import('@/apps/Programs/launch').then(({ launchProgram }) => launchProgram(args as ProgramLaunchArgs));
+      continue;
+    }
     const pid = await useAppsStore.getState().openApp(appId, args);
     const id = pid && getWindowIdForInstance(pid);
     const { windows, updateWindow, toggleMaximizeWindow, toggleMinimizeWindow, keepWindowsInWorkArea } = useWindowsStore.getState();

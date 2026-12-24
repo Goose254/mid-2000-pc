@@ -43,10 +43,10 @@ export const TaskbarGroup: React.FC<TaskbarGroupProps> = ({ appId, windows }) =>
       >
         <span className={styles.taskbarButtonContent}>
           <span className={styles.taskbarButtonIcon}>
-            <img src={app?.icons.xsmall} alt="" />
+            {app ? <img src={app.icons.xsmall} alt="" /> : windows[0].icon}
           </span>
           <span className={styles.taskbarButtonCount}>{windows.length}</span>
-          <span className={styles.taskbarButtonContentLabel}>{app && getAppName(app)}</span>
+          <span className={styles.taskbarButtonContentLabel}>{app ? getAppName(app) : windows[0].title}</span>
           <span className={styles.taskbarButtonArrow} />
         </span>
       </button>

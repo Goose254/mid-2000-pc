@@ -94,6 +94,7 @@
         "task": "Tâche",
         "status": "État",
         "running": "En cours d'exécution",
+        "hung": "Ne répond pas",
         "endTask": "Fin de tâche",
         "switchTo": "Basculer vers",
         "newTask": "Nouvelle tâche...",

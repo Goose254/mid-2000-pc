@@ -11,6 +11,7 @@
 import { systemNow } from '../utils/systemClock';
 import { create } from 'zustand';
 import { FsError } from './errors';
+import { isInUse } from './locks';
 import { AnyDisk, DRIVE_OF, emptyVolume, isRecordable, isRemovable, isValidLabel, mediumIn, occupiedBytes, shareRoot, volumeRoot } from './media';
 import { createInitialFs, loadFs, saveFs } from './persistence';
 import { applyChanges, diffFolder, findShares, FsChange, sameName, stopSharing } from './shares';
@@ -62,6 +63,11 @@ const freshCopy = (node: FsNode): FsNode => {
   const copy = cloneNode(node);
   reassignIds(copy, systemNow());
   return copy;
+};
+
+/** Un programme qui tourne ne se laisse ni effacer, ni remplacer. */
+const assertFree = (node: FsNode, path: string): void => {
+  if (isInUse(node)) throw new FsError('EBUSY', `Fichier en cours d'utilisation : ${path}`, path);
 };
 
 /** Nom d'un élément à venir, dont on ne demande que s'il aurait le droit d'exister. */
@@ -319,6 +325,7 @@ export const useFsStore = create<FsState>((set, get) => {
         if (existing) {
           if (existing.type !== 'file') throw new FsError('EISDIR', `N'est pas un fichier : ${path}`, path);
           if (existing.readOnly) throw new FsError('EREADONLY', `Fichier en lecture seule : ${path}`, path);
+          assertFree(existing, path);
           existing.content = content;
           existing.dataUrl = file.dataUrl;
           existing.size = file.size;
@@ -433,6 +440,7 @@ export const useFsStore = create<FsState>((set, get) => {
         if (dest === srcParent) return { ...disk, trash };
 
         const replaced = findChild(dest, node.name);
+        if (replaced && isReplacing) assertFree(replaced, destDir);
         if (replaced && isReplacing && replaced.type === node.type) dest.children = dest.children.filter((child) => child !== replaced);
         else if (replaced) {
           throw new FsError('EEXIST', `Le nom existe déjà dans la destination : ${node.name}`, destDir);
@@ -474,6 +482,7 @@ export const useFsStore = create<FsState>((set, get) => {
         }
         const replaced = findChild(dest, targetName);
         if (replaced === node && isReplacing) return { ...disk, trash };
+        if (replaced && isReplacing) assertFree(replaced, destDir);
         if (replaced && isReplacing && replaced.type === node.type) dest.children = dest.children.filter((child) => child !== replaced);
         else if (replaced) {
           throw new FsError('EEXIST', `Le nom existe déjà dans la destination : ${targetName}`, destDir);
@@ -504,6 +513,7 @@ export const useFsStore = create<FsState>((set, get) => {
         const node = findChild(parent, segments[segments.length - 1]);
         if (!node) throw new FsError('ENOENT', `Élément introuvable : ${path}`, path);
 
+        assertFree(node, path);
         const now = systemNow();
         parent.children = parent.children.filter((child) => child !== node);
         parent.modifiedAt = now;
@@ -671,6 +681,7 @@ export const useFsStore = create<FsState>((set, get) => {
         const node = findChild(parent, segments[segments.length - 1]);
         if (!node) throw new FsError('ENOENT', `Élément introuvable : ${path}`, path);
 
+        assertFree(node, path);
         const now = systemNow();
         parent.children = parent.children.filter((child) => child !== node);
         parent.modifiedAt = now;

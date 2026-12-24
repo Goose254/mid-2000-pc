@@ -18,6 +18,7 @@ export type FsErrorCode =
   | 'EREADONLYDISK' // CD : rien ne s'y change
   | 'ENOSPC' // plus de place sur le disque
   | 'EACCES' // dossier partagé en lecture seule
+  | 'EBUSY' // programme en cours d'exécution
   | 'ENETPATH'; // l'autre ordinateur ne répond pas
 
 /** Erreur porteuse d'un code et, si pertinent, du chemin fautif. */

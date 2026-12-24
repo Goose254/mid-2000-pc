@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
+import { programAt } from '@/apps/Programs/exe/programFile';
 import { createInitialFs, useFsStore } from '../../fs';
 import { DEVICES, driverOf, installedDevice, isDeviceWorking, setDeviceEnabled, useDevicesStore, useDeviceStatusStore } from '../../stores/devicesStore';
 import { useNetworkCardStore, useNetworkStore } from '../../stores/networkStore';
@@ -99,6 +100,13 @@ describe('installation', () => {
     expect(fs().readFile(MINIPORT)).not.toContain('8.4.2.0');
     uninstallDriver(shown());
     expect(fs().exists(MINIPORT)).toBe(false);
+  });
+
+  it('est installé par un vrai programme, pas par un fichier endommagé', () => {
+    fs().writeFile('C:\\pilote.exe', setupContent(PACKAGES[0]));
+    expect(programAt('C:\\pilote.exe')).toBeUndefined();
+    fs().writeFile('C:\\pilote.exe', 'abîmé');
+    expect(programAt('C:\\pilote.exe')).toBeNull();
   });
 
   it('revient deux fois en arrière sans se tromper de version', () => {

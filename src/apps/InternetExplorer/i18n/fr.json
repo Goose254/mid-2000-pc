@@ -126,6 +126,9 @@
         "seconds_other": "{{count}} s ({{done}} Ko sur {{total}} copiés)",
         "target": "Télécharger vers :",
         "closeWhenDone": "Fermer la boîte de dialogue une fois le téléchargement terminé",
+        "errorTitle": "Erreur lors de la copie d'un fichier",
+        "error": "Impossible de copier {{name}} : {{error}}",
+        "lost": "la connexion avec le serveur a été interrompue.",
         "batch": "@echo off\r\ntitle Salut\r\ncolor 1f\r\necho.\r\necho   Salut %USERNAME% !\r\necho   Ton ordinateur s'appelle %COMPUTERNAME%.\r\necho.\r\nver\r\necho.\r\npause\r\n"
     },
     "options": {

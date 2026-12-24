@@ -5,11 +5,12 @@ import styles from './browser.module.scss';
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import { openPath } from '@/apps/openPath';
 import HtmlIcon from '@/assets/icons/html-file.svg';
-import { childPath, getBaseName, getParentPath, useFsStore } from '@/common/fs';
+import { childPath, FsError, getBaseName, getParentPath, useFsStore } from '@/common/fs';
+import { fsErrorMessage } from '@/common/fs/operations';
 import { Button } from '@/components/atoms/Button/Button';
 import { Checkbox } from '@/components/atoms/Checkbox/Checkbox';
 import { Dialog } from '@/components/organisms/Dialog/Dialog';
-import { DialogIcon } from '@/components/organisms/Dialog/MessageBox';
+import { DialogIcon, MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
 import type { DownloadFile } from '../sites';
 
@@ -34,21 +35,38 @@ export const DownloadDialogs: React.FC<DownloadDialogsProps> = ({ windowId, file
   const [closesWhenDone, setClosesWhenDone] = useState(false);
   const [received, setReceived] = useState(0);
   const speed = Math.max(SPEED, file.size / LONGEST_SECONDS);
+  const [error, setError] = useState<string | null>(null);
   const isDone = received >= file.size;
 
   useEffect(() => {
     if (step !== 'transfer' || isDone) return;
+    let isCancelled = false;
     const timer = window.setTimeout(() => {
       const next = Math.min(file.size, received + (speed * TICK) / 1000);
-      if (next === file.size) {
-        useFsStore.getState().writeFile(target, file.content);
-        if (opensWhenDone) openPath(target);
-        if (opensWhenDone || closesWhenDone) onClose();
+      if (next < file.size) {
+        setReceived(next);
+        return;
       }
-      setReceived(next);
+      void (file.load ? file.load() : Promise.resolve({ content: file.content, dataUrl: undefined }))
+        .then(({ content, dataUrl }) => {
+          if (isCancelled) return;
+          const fs = useFsStore.getState();
+          fs.writeFile(target, content, dataUrl);
+          // Windows demandera confirmation avant d'exécuter ce qui vient d'Internet.
+          if (dataUrl) fs.setAttributes(target, { fromInternet: true });
+          if (opensWhenDone) openPath(target);
+          if (opensWhenDone || closesWhenDone) onClose();
+          setReceived(next);
+        })
+        .catch((failure: unknown) => {
+          if (!isCancelled) setError(failure instanceof FsError ? fsErrorMessage(failure) : t('download.lost'));
+        });
     }, TICK);
-    return () => window.clearTimeout(timer);
-  }, [step, isDone, received, speed, file, target, opensWhenDone, closesWhenDone, onClose]);
+    return () => {
+      isCancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [step, isDone, received, speed, file, target, opensWhenDone, closesWhenDone, onClose, t]);
 
   const start = (path: string) => {
     setTarget(path);
@@ -102,6 +120,8 @@ export const DownloadDialogs: React.FC<DownloadDialogsProps> = ({ windowId, file
       </Dialog>
     );
   }
+
+  if (error) return <MessageBox windowId={windowId} title={t('download.errorTitle')} icon="error" message={t('download.error', { name: file.name, error })} confirmLabel={t('download.close')} onConfirm={onClose} />;
 
   const percent = Math.round((received / file.size) * 100);
   return (

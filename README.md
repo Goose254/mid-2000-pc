@@ -47,6 +47,13 @@ complet avec ses fenêtres, sa barre des tâches et son menu Démarrer.
   distance montre son vrai bureau, programmes en cours compris.
 - **Internet Explorer** : un petit Web d'époque livré avec le PC, historique,
   favoris, téléchargements vers le disque virtuel, options de sécurité.
+- **L'écran et les pilotes** : la résolution, les couleurs et la fréquence
+  s'appliquent à tout le site. Les pilotes viennent de Pilotes.pc ou d'un CD ; un
+  mauvais arrête Windows, que le mode sans échec répare.
+- **De vrais programmes à installer** : le site « Essayez-Moi » propose des
+  partagiciels écrits en Rust pour ce projet. On télécharge, on installe, on
+  désinstalle ; chacun tourne à part, peut ne plus répondre ou planter, et se
+  termine depuis le Gestionnaire des tâches.
 - **Courrier et messagerie** : Outlook Express, Carnet d'adresses et Windows
   Messenger, avec des correspondants qui vivent dans le PC.
 - **Jeux** : Démineur, Solitaire, FreeCell, Spider Solitaire, Dame de Pique,
@@ -89,6 +96,7 @@ src/
 │   └── i18n/          catalogues fr / en
 ├── components/        composants du shell : atoms, molecules, organisms, templates
 └── i18n.ts            initialisation d'i18next
+programs/              programmes en Rust, compilés en WebAssembly
 ```
 
 **Du démarrage au bureau.** `src/App.tsx` tient une machine à états
@@ -145,6 +153,12 @@ comme un arbre de dossiers et de fichiers, avec une Corbeille, et les lecteurs
 dans le `localStorage` (clé `mid-2000-pc-fs-v1`) ; au premier lancement, une
 arborescence initiale est créée. L'Explorateur et tous les programmes qui
 ouvrent un document s'appuient dessus.
+
+**Programmes en Rust.** `src/apps/Programs` lance des modules WebAssembly posés
+sur le disque virtuel, chacun dans son Web Worker, et affiche leurs contrôles
+avec les composants du simulateur. Les `.wasm` sont versionnés : Rust ne sert
+qu'à les refaire (`npm run programs`). Pour en écrire un, voir
+[programs/README.md](programs/README.md).
 
 **Tests.** Vitest couvre la logique sans interface : système de fichiers,
 fenêtres, registre, commandes, formats de documents, règles des jeux.

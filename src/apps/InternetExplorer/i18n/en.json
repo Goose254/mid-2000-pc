@@ -126,6 +126,9 @@
         "seconds_other": "{{count}} sec ({{done}} KB of {{total}} KB copied)",
         "target": "Download to:",
         "closeWhenDone": "Close this dialog box when download completes",
+        "errorTitle": "Error Copying File",
+        "error": "Cannot copy {{name}}: {{error}}",
+        "lost": "the connection with the server was reset.",
         "batch": "@echo off\r\ntitle Hello\r\ncolor 1f\r\necho.\r\necho   Hello %USERNAME%!\r\necho   Your computer is called %COMPUTERNAME%.\r\necho.\r\nver\r\necho.\r\npause\r\n"
     },
     "options": {

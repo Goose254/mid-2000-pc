@@ -2,6 +2,7 @@
 import i18n from 'i18next';
 
 import { openPath } from '@/apps/openPath';
+import { programAt } from '@/apps/Programs/exe/programFile';
 import { findAppByExecutable } from '@/apps/registry';
 import { runCommand } from '@/components/organisms/RunDialog/runCommand';
 import { driveAt } from '@/apps/Explorer/model';
@@ -195,6 +196,8 @@ export class Shell {
     if (file && ['bat', 'cmd'].includes(extensionOf(file))) return this.runBatch(file, args);
     // « notepad notes.txt » cherche le document dans le dossier courant.
     const document = args.length > 0 ? resolvePath(this.cwd, args.join(' ')) : null;
+    // Un vrai programme passe avant celui de Windows dont il porterait le nom.
+    if (file && programAt(file)) return openPath(file) === 'opened' ? {} : error('notProgram');
     const target = document && fs.exists(document) ? `"${document}"` : args.join(' ');
     if (findAppByExecutable(program) || findAppByExecutable(getBaseNameOrEmpty(file))) {
       return runCommand(`${file ? getBaseName(file) : program} ${target}`) === 'opened' ? {} : unknown;

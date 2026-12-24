@@ -35,7 +35,7 @@ export const RunDialog: React.FC<RunDialogProps> = ({ windowId }) => {
       addHistoryEntry(typed);
       close();
     } else {
-      setError(result === 'missing' ? t('notFound', { name: typed }) : tCommon('files.noProgram', { name: typed }));
+      setError(result === 'missing' ? t('notFound', { name: typed }) : tCommon(`files.${result}`, { name: typed }));
     }
   };
 

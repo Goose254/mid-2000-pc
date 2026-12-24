@@ -342,6 +342,7 @@
         "networkPlaces": "Favoris réseau"
     },
     "files": {
+        "invalid": "« {{name}} » n'est pas une application Win32 valide.",
         "newFolder": "Nouveau dossier",
         "newTextDocument": "Nouveau document texte",
         "copyOf": "Copie de {{name}}",
@@ -360,6 +361,7 @@
             "EUNFORMATTED": "le disque dans le lecteur n'est pas formaté.",
             "EREADONLYDISK": "les fichiers sur ce CD-ROM sont en lecture seule. Vous ne pouvez pas copier ou déplacer des fichiers vers ce CD-ROM.",
             "ENOSPC": "l'espace disque est insuffisant.\n\nSupprimez un ou plusieurs fichiers pour libérer de l'espace disque, puis essayez à nouveau.",
+            "EBUSY": "l'accès est refusé.\n\nVérifiez que le fichier n'est pas en cours d'utilisation : fermez le programme, puis essayez à nouveau.",
             "EACCES": "l'accès est refusé.\n\nVous n'avez pas l'autorisation de modifier les fichiers de ce dossier partagé. Contactez l'administrateur de ce serveur.",
             "ENETPATH": "le chemin réseau n'a pas été trouvé."
         },

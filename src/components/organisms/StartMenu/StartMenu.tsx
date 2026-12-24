@@ -22,6 +22,7 @@ import { Avatar } from '@/components/atoms/Avatar/Avatar';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
 import { MenuSeparator } from '@/components/atoms/MenuSeparator/MenuSeparator';
 import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
+import { InstalledPrograms } from './InstalledPrograms';
 import { MenuCloseContext } from '@/components/molecules/PopupMenu/menuContext';
 import { useMenuBehavior } from '@/components/molecules/PopupMenu/useMenuBehavior';
 import { openRunDialog } from '@/components/organisms/RunDialog/openRunDialog';
@@ -212,6 +213,7 @@ export const StartMenu: React.FC<StartMenuProps> = ({ triggerRef }) => {
                 {renderProgramFolder('accessories')}
                 {renderProgramFolder('games')}
                 <StartupItem />
+                <InstalledPrograms />
                 {renderProgram('iexplore.exe', IEIcon)}
                 {renderProgram('wmplayer.exe', WMPSmallIcon)}
                 {renderProgram('msimn.exe', OEIcon)}

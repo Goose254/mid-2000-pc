@@ -1,0 +1,19 @@
+{
+  "rustc": "1.99.0",
+  "programs": [
+    {
+      "id": "rondepi",
+      "name": "Rondépi",
+      "version": "2.1",
+      "file": "rondepi21.exe",
+      "size": 124224
+    },
+    {
+      "id": "souffrepc",
+      "name": "SouffrePC",
+      "version": "1.3",
+      "file": "souffrepc13.exe",
+      "size": 34250
+    }
+  ]
+}

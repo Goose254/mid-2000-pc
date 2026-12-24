@@ -1,0 +1,18 @@
+RONDÉPI 2.1
+Contrat de licence d'utilisation
+
+Rondépi est un partagiciel. Vous pouvez l'essayer aussi longtemps que vous
+voulez, le copier et le donner autour de vous, à condition de donner le
+fichier rondepi21.exe entier.
+
+Si vous vous en servez pour de bon, il coûte 12 euros. Rien n'est bloqué
+dans le programme : un rappel s'affiche tous les dix lancements, et c'est
+tout.
+
+Rondépi dessine des champs. Il ne donne pas le droit d'entrer dans celui
+d'un autre. Demandez au fermier avant, même la nuit, surtout la nuit.
+
+Le programme est fourni tel quel. Je ne réponds ni des blés couchés, ni des
+nuits blanches, ni de ce que pourront écrire les journaux.
+
+Nadège Talvard

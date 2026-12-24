@@ -1,0 +1,104 @@
+{
+    "hungTitle": "{{title}} (Not Responding)",
+    "event": {
+        "programCrash": "Faulting application {{name}}, version {{version}}, faulting module {{name}}, exception {{code}}, fault address {{address}}.",
+        "programHang": "Hanging application {{name}}, version {{version}}, hang module hungapp, version 0.0.0.0, hang address 0x00000000."
+    },
+    "crash": {
+        "title": "{{name}} - Application Error",
+        "text": "The exception {{fault}} ({{code}}) occurred in the application at location {{address}}.",
+        "missingImport": "The application failed to start: it asks Windows for a function that does not exist in this version.",
+        "end": "Click on OK to terminate the program.",
+        "kind": {
+            "accessViolation": "Access violation",
+            "divideByZero": "Integer division by zero",
+            "overflow": "Integer overflow",
+            "breakpoint": "Breakpoint",
+            "stackOverflow": "Stack overflow"
+        }
+    },
+    "endProgram": {
+        "title": "End Program - {{name}}",
+        "waiting": "Ending Program... Please wait.",
+        "text": "This program is not responding. To return to Windows and check the status of the program, click Cancel.",
+        "loss": "If you choose to end the program immediately, you will lose any unsaved data. To end the program now, click End Now.",
+        "endNow": "End Now"
+    },
+    "untrusted": {
+        "title": "Open File - Security Warning",
+        "question": "The publisher could not be verified. Are you sure you want to run this software?",
+        "name": "Name:",
+        "publisher": "Publisher:",
+        "unknown": "Unknown Publisher",
+        "kind": "Type:",
+        "application": "Application",
+        "from": "From:",
+        "run": "Run",
+        "always": "Always ask before opening this file",
+        "advice": "This file does not have a valid digital signature that verifies its publisher. You should only run software from publishers you trust."
+    },
+    "setup": {
+        "title": "{{name}} Setup",
+        "welcome": "Welcome to {{name}} Setup",
+        "intro": "This wizard will install {{name}} {{version}} on your computer.",
+        "closeOthers": "It is recommended that you close other programs before continuing.",
+        "goOn": "Click Next to continue, or Cancel to exit Setup.",
+        "licenceTitle": "License Agreement",
+        "licenceHelp": "Please read this information before continuing.",
+        "accept": "I understand and accept the agreement",
+        "refuse": "I do not accept the agreement",
+        "folderTitle": "Destination Folder",
+        "folderHelp": "Where should {{name}} be installed?",
+        "folderText": "{{name}} will be installed in the following folder. To choose another one, click Browse.",
+        "browse": "Browse...",
+        "browseTitle": "Browse For Folder",
+        "browseHelp": "Choose a folder, then click OK.",
+        "space": "The program needs at least {{size}} KB of free disk space.",
+        "badFolder": "This folder is not valid. Type a full path with the drive letter, for example C:\\Program Files\\Folder.",
+        "existsTitle": "Folder Exists",
+        "exists": "The folder {{folder}} already exists. Do you want to install the program there anyway?",
+        "iconsTitle": "Shortcuts",
+        "iconsHelp": "Where do you want to start {{name}} from?",
+        "iconsText": "Choose the shortcuts to create, then click Next to copy the files.",
+        "desktopIcon": "Create a desktop icon",
+        "startMenu": "Create a folder in the Start menu",
+        "ready": "The program will be copied to {{folder}}.",
+        "workTitle": "Installing",
+        "workHelp": "{{name}} is being installed on your computer.",
+        "copying": "Copying files...",
+        "registering": "Registering the program...",
+        "stopped": "Setup has stopped. Click Back to try again.",
+        "failed": "Setup could not continue: {{error}}\n\nThe files already copied have been removed.",
+        "cancelTitle": "Exit Setup",
+        "cancel": "Setup is not complete. If you exit now, the files already copied will be removed.\n\nDo you want to exit Setup?",
+        "doneTitle": "{{name}} is installed",
+        "done": "{{name}} is now on your computer. You can start it from the shortcuts that were created.",
+        "launch": "Launch {{name}}",
+        "showReadme": "Read the Readme file",
+        "finish": "Click Finish to exit Setup.",
+        "files": {
+            "licence": "license.txt",
+            "readme": "readme.txt"
+        },
+        "shortcuts": {
+            "readme": "Read me",
+            "uninstall": "Uninstall {{name}}"
+        }
+    },
+    "uninstall": {
+        "title": "{{name}} Uninstall",
+        "ask": "Are you sure you want to completely remove {{name}} and all of its components?",
+        "running": "{{name}} is running. Close the program, then click Retry.",
+        "work": "{{name}} is being removed...",
+        "done": "{{name}} was removed from your computer.",
+        "leftovers": "{{name}} was removed from your computer.\n\nFiles created after the installation are still in its folder. You can delete them yourself.",
+        "unknown": "{{name}} is not installed on this computer: there is nothing to remove.",
+        "retry": "Retry"
+    },
+    "addRemove": {
+        "hint": "To change this program or remove it from your computer, click Change/Remove.",
+        "change": "Change/Remove",
+        "missingTitle": "Uninstaller Error",
+        "missing": "An error occurred while trying to remove {{name}}. It may have already been uninstalled.\n\nWould you like to remove it from the list of programs?"
+    }
+}

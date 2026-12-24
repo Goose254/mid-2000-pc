@@ -94,6 +94,7 @@
         "task": "Task",
         "status": "Status",
         "running": "Running",
+        "hung": "Not Responding",
         "endTask": "End Task",
         "switchTo": "Switch To",
         "newTask": "New Task...",

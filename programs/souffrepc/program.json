@@ -1,0 +1,12 @@
+{
+  "id": "souffrepc",
+  "name": "SouffrePC",
+  "version": "1.3",
+  "publisher": "Kévin_du_38",
+  "description": {
+    "fr": "Fait souffrir le PC pour voir s'il tient",
+    "en": "Makes the PC suffer to see if it holds"
+  },
+  "exe": "souffrepc.exe",
+  "setup": { "file": "souffrepc13.exe", "folder": "SouffrePC" }
+}

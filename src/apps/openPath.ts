@@ -10,14 +10,21 @@ import type { InternetExplorerLaunchArgs } from './InternetExplorer/main';
 import { useRecentDocumentsStore } from '@/common/stores/recentDocumentsStore';
 import type { DocumentLaunchArgs } from '@/components/organisms/FileDialog/useFileDocument';
 import { isInstalled } from '@/common/stores/componentsStore';
+import { programForExtension } from '@/common/stores/installedProgramsStore';
 import { runControl } from './controlCommand';
+import type { ProgramLaunchArgs } from './Programs/launch';
+import { programAt } from './Programs/exe/programFile';
 import { findAppByExecutable, getAppsForFile } from './registry';
 
 /**
  * Résultat d'une ouverture : `noProgram` si aucune application ne lit ce type
- * de fichier, `missing` si le chemin (ou la cible du raccourci) n'existe pas.
+ * de fichier, `missing` si le chemin (ou la cible du raccourci) n'existe pas,
+ * `invalid` si le programme est endommagé ou n'en est pas un.
  */
-export type OpenResult = 'opened' | 'noProgram' | 'missing';
+export type OpenResult = 'opened' | 'noProgram' | 'missing' | 'invalid';
+
+/** Vrai programme du disque : son code n'est chargé qu'à la première demande. */
+const launchProgram = (args: ProgramLaunchArgs): void => void import('./Programs/launch').then((programs) => programs.launchProgram(args));
 
 const isWebAddress = (text: string): boolean => /^(https?:\/\/|www\.)\S+$/i.test(text);
 
@@ -54,6 +61,13 @@ export const openPath = (path: string): OpenResult => {
   const name = getBaseName(target);
   switch (fileKind(name)) {
     case 'program': {
+      // Ce que le fichier contient compte plus que son nom.
+      const program = programAt(target);
+      if (program === null) return 'invalid';
+      if (program) {
+        launchProgram({ path: target });
+        return 'opened';
+      }
       if (name.toLowerCase() === 'control.exe') {
         runControl();
         return 'opened';
@@ -74,6 +88,11 @@ export const openPath = (path: string): OpenResult => {
       return extensionOf(destination) === 'lnk' ? 'missing' : openPath(destination);
     }
     default: {
+      const owner = programForExtension(extensionOf(name));
+      if (owner && programAt(owner.exe)) {
+        launchProgram({ path: owner.exe, document: target });
+        return 'opened';
+      }
       const app = getAppsForFile(name).find(({ id }) => isInstalled(id));
       if (!app) return 'noProgram';
       useRecentDocumentsStore.getState().add(target);

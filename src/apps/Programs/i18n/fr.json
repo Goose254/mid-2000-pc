@@ -1,0 +1,104 @@
+{
+    "hungTitle": "{{title}} (Ne répond pas)",
+    "event": {
+        "programCrash": "Application défaillante {{name}}, version {{version}}, module défaillant {{name}}, exception {{code}}, adresse de défaillance {{address}}.",
+        "programHang": "Application bloquée {{name}}, version {{version}}, module bloqué hungapp, version 0.0.0.0, adresse de blocage 0x00000000."
+    },
+    "crash": {
+        "title": "{{name}} - Erreur d'application",
+        "text": "L'exception {{fault}} ({{code}}) s'est produite dans l'application à l'emplacement {{address}}.",
+        "missingImport": "L'application n'a pas pu démarrer : elle demande à Windows une fonction qui n'existe pas dans cette version.",
+        "end": "Cliquez sur OK pour terminer le programme.",
+        "kind": {
+            "accessViolation": "Violation d'accès",
+            "divideByZero": "Division entière par zéro",
+            "overflow": "Dépassement de capacité",
+            "breakpoint": "Point d'arrêt",
+            "stackOverflow": "Dépassement de capacité de la pile"
+        }
+    },
+    "endProgram": {
+        "title": "Fin du programme - {{name}}",
+        "waiting": "Fin du programme... Veuillez patienter.",
+        "text": "Ce programme ne répond pas. Pour revenir à Windows et vérifier l'état du programme, cliquez sur Annuler.",
+        "loss": "Si vous choisissez de terminer immédiatement le programme, vous perdrez les données non enregistrées. Pour terminer le programme maintenant, cliquez sur Terminer maintenant.",
+        "endNow": "Terminer maintenant"
+    },
+    "untrusted": {
+        "title": "Fichier ouvert - Avertissement de sécurité",
+        "question": "L'éditeur n'a pas pu être vérifié. Voulez-vous vraiment exécuter ce logiciel ?",
+        "name": "Nom :",
+        "publisher": "Éditeur :",
+        "unknown": "Éditeur inconnu",
+        "kind": "Type :",
+        "application": "Application",
+        "from": "De :",
+        "run": "Exécuter",
+        "always": "Toujours demander avant d'ouvrir ce fichier",
+        "advice": "Ce fichier ne comporte pas de signature numérique valide permettant de vérifier son éditeur. N'exécutez que les logiciels des éditeurs en qui vous avez confiance."
+    },
+    "setup": {
+        "title": "Installation de {{name}}",
+        "welcome": "Bienvenue dans l'installation de {{name}}",
+        "intro": "Cet assistant va installer {{name}} {{version}} sur votre ordinateur.",
+        "closeOthers": "Il est conseillé de fermer les autres programmes avant de continuer.",
+        "goOn": "Cliquez sur Suivant pour continuer, ou sur Annuler pour quitter l'installation.",
+        "licenceTitle": "Contrat de licence",
+        "licenceHelp": "Lisez ces informations avant de continuer.",
+        "accept": "Je comprends et j'accepte le contrat de licence",
+        "refuse": "Je refuse le contrat de licence",
+        "folderTitle": "Dossier de destination",
+        "folderHelp": "Où {{name}} doit-il être installé ?",
+        "folderText": "{{name}} sera installé dans le dossier suivant. Pour en choisir un autre, cliquez sur Parcourir.",
+        "browse": "Parcourir...",
+        "browseTitle": "Rechercher un dossier",
+        "browseHelp": "Choisissez un dossier, puis cliquez sur OK.",
+        "space": "Le programme a besoin d'au moins {{size}} Ko d'espace disque disponible.",
+        "badFolder": "Ce dossier n'est pas valide. Écrivez un chemin complet avec la lettre du lecteur, par exemple C:\\Program Files\\Dossier.",
+        "existsTitle": "Le dossier existe déjà",
+        "exists": "Le dossier {{folder}} existe déjà. Voulez-vous y installer le programme quand même ?",
+        "iconsTitle": "Raccourcis",
+        "iconsHelp": "D'où voulez-vous lancer {{name}} ?",
+        "iconsText": "Choisissez les raccourcis à créer, puis cliquez sur Suivant pour copier les fichiers.",
+        "desktopIcon": "Créer une icône sur le Bureau",
+        "startMenu": "Créer un dossier dans le menu Démarrer",
+        "ready": "Le programme va être copié dans {{folder}}.",
+        "workTitle": "Installation en cours",
+        "workHelp": "{{name}} est en cours d'installation sur votre ordinateur.",
+        "copying": "Copie des fichiers...",
+        "registering": "Inscription du programme...",
+        "stopped": "L'installation s'est arrêtée. Cliquez sur Précédent pour recommencer.",
+        "failed": "L'installation n'a pas pu continuer : {{error}}\n\nLes fichiers déjà copiés ont été retirés.",
+        "cancelTitle": "Quitter l'installation",
+        "cancel": "L'installation n'est pas terminée. Si vous la quittez maintenant, les fichiers déjà copiés seront retirés.\n\nVoulez-vous quitter l'installation ?",
+        "doneTitle": "{{name}} est installé",
+        "done": "{{name}} est maintenant sur votre ordinateur. Vous pouvez le lancer avec les raccourcis créés.",
+        "launch": "Lancer {{name}}",
+        "showReadme": "Lire le fichier Lisez-moi",
+        "finish": "Cliquez sur Terminer pour quitter l'installation.",
+        "files": {
+            "licence": "licence.txt",
+            "readme": "lisezmoi.txt"
+        },
+        "shortcuts": {
+            "readme": "Lisez-moi",
+            "uninstall": "Désinstaller {{name}}"
+        }
+    },
+    "uninstall": {
+        "title": "Désinstallation de {{name}}",
+        "ask": "Voulez-vous vraiment retirer complètement {{name}} et tous ses composants ?",
+        "running": "{{name}} est en cours d'exécution. Fermez le programme, puis cliquez sur Réessayer.",
+        "work": "{{name}} est en cours de suppression...",
+        "done": "{{name}} a été retiré de votre ordinateur.",
+        "leftovers": "{{name}} a été retiré de votre ordinateur.\n\nDes fichiers créés après l'installation sont restés dans son dossier. Vous pouvez les supprimer vous-même.",
+        "unknown": "{{name}} n'est pas installé sur cet ordinateur : il n'y a rien à retirer.",
+        "retry": "Réessayer"
+    },
+    "addRemove": {
+        "hint": "Pour modifier ou supprimer ce programme de votre ordinateur, cliquez sur Modifier/Supprimer.",
+        "change": "Modifier/Supprimer",
+        "missingTitle": "Erreur du programme de désinstallation",
+        "missing": "Une erreur est survenue lors de la suppression de {{name}}. Il a peut-être déjà été désinstallé.\n\nVoulez-vous le retirer de la liste des programmes ?"
+    }
+}
