@@ -54,7 +54,7 @@ export const systemPlaceName = (place: SystemPlace): string =>
   place === 'workgroup' ? useComputerStore.getState().workgroup : text(`${place}.name`);
 
 /** Raccourcis des « Outils d'administration ». */
-const ADMINISTRATIVE_APPS = ['compmgmt.msc', 'devmgmt.msc', 'dfrg.msc', 'eventvwr.msc', 'msinfo32.exe', 'services.msc', 'msconfig.exe'];
+const ADMINISTRATIVE_APPS = ['compmgmt.msc', 'devmgmt.msc', 'dfrg.msc', 'eventvwr.msc', 'msinfo32.exe', 'services.msc', 'msconfig.exe', 'stormgmt.msc'];
 
 const makeItem = (key: string, label: string, icon: string, rest: Partial<ExplorerItem>): ExplorerItem => ({
   key: `system:${key}`,

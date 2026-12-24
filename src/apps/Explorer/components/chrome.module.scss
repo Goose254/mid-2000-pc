@@ -74,6 +74,10 @@
   box-sizing: border-box;
 }
 
+.taskScroll {
+  overflow: auto;
+}
+
 // Comme sous XP, une fenêtre trop étroite se passe du volet des tâches.
 @container explorer-body (max-width: 430px) {
   .taskScroll {
@@ -91,7 +95,7 @@
 
 .taskSection {
   position: relative;
-  border: solid #fff;
+  border: solid var(--explorer-group-edge, #fff);
   border-width: 0 1px 1px;
   border-radius: 4px 4px 0 0;
   background: var(--explorer-group, #d6dff7);
@@ -110,14 +114,14 @@
   border: 0;
   border-radius: 4px 4px 0 0;
   background: linear-gradient(90deg, var(--explorer-header, #fff) 46%, var(--explorer-group-end, #c6d3f7) 100%);
-  color: var(--explorer-link, #215dc6);
+  color: var(--explorer-heading, var(--explorer-link, #215dc6));
   font: bold 11px var(--font-ui);
   text-align: left;
   cursor: var(--cursor-pointer);
   user-select: none;
 
   &:hover {
-    color: var(--explorer-link-hover, #428eff);
+    color: var(--explorer-heading-hover, var(--explorer-link-hover, #428eff));
   }
 
   &:focus-visible {
@@ -149,11 +153,12 @@
 
 /* Tâches propres à l'emplacement (Panneau de configuration, Mes images…) : titre blanc sur fond foncé. */
 .primary {
+  border-color: var(--explorer-primary-edge, #fff);
   background: var(--explorer-primary-group, #eff3ff);
 
   .taskSectionHeader {
     background: linear-gradient(90deg, var(--explorer-primary, #0049b5) 0%, var(--explorer-primary-end, #295dce) 100%);
-    color: #fff;
+    color: var(--explorer-primary-heading, #fff);
 
     &:hover {
       color: var(--explorer-primary-hover, #b9d3ff);
@@ -300,6 +305,7 @@
 .treeBody {
   flex: 1 1 auto;
   min-height: 0;
+  overflow: auto;
 }
 
 /* --------------------------------------------------------------------------

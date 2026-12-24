@@ -57,6 +57,7 @@ import MessengerIcon from '@/assets/icons/messenger.svg';
 import ActivationIcon from '@/assets/icons/activation.svg';
 import TourIcon from '@/assets/icons/tour.svg';
 import ManagementIcon from '@/assets/icons/computer-management.svg';
+import StorageIcon from '@/assets/icons/disk-management.svg';
 import DeviceManagerIcon from '@/assets/icons/device-manager.svg';
 import DriverSetupIcon from '@/assets/panels/programs-item.png';
 import EventViewerIcon from '@/assets/icons/event-viewer.png';
@@ -411,6 +412,7 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     executables: ['desk.cpl'],
     nameKey: 'apps.display',
     icons: sameIcon(DisplayIcon),
+    opens: ['theme', 'msstyles'],
     multiInstance: false,
     defaultWindowSize: { width: 404, height: 455 },
     load: () => import('./DisplayProperties/main').then((module) => module.DisplayApp),
@@ -638,6 +640,16 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     load: () => import('./SystemTools/main').then((module) => module.DiskCleanupApp),
   }),
   defineApp({
+    id: 'stormgmt.msc',
+    executables: ['stormgmt.msc', 'stormgmt.exe'],
+    programFolder: 'systemTools',
+    nameKey: 'apps.storageManager',
+    icons: sameIcon(StorageIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 780, height: 500 },
+    load: () => import('./StorageManager/main').then((module) => module.StorageManagerApp),
+  }),
+  defineApp({
     id: 'sndvol32.exe',
     executables: ['sndvol32.exe'],
     programFolder: 'entertainment',
@@ -739,6 +751,15 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     multiInstance: true,
     defaultWindowSize: { width: 503, height: 392 },
     load: () => import('./DriverSetup/main').then((module) => module.DriverSetupApp),
+  }),
+  defineApp({
+    id: 'uxpatch.exe',
+    executables: ['uxpatch.exe'],
+    nameKey: 'apps.stylePatcher',
+    icons: sameIcon(DriverSetupIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 380, height: 268 },
+    load: () => import('./StylePatcher/main').then((module) => module.StylePatcherApp),
   }),
   defineApp({
     id: 'eventvwr.msc',

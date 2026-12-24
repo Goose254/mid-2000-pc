@@ -3,7 +3,7 @@
   min-width: 0;
   padding: 24px 0 20px 21px;
   background: var(--explorer-category, #6375d6) var(--explorer-category-art, url('../../../assets/pictures/control-panel-blue.png')) right bottom no-repeat local;
-  color: #fff;
+  color: var(--explorer-category-text, #fff);
   overflow-y: auto;
 
   button {
@@ -18,7 +18,7 @@
     }
 
     &:focus-visible {
-      outline: 1px dotted #fff;
+      outline: 1px dotted currentColor;
       outline-offset: 2px;
     }
 
@@ -35,7 +35,7 @@
 
 .title {
   margin: 1px 0 15px 3px;
-  color: #d6dff5;
+  color: var(--explorer-category-title, #d6dff5);
   -webkit-text-stroke: 0.5px;
   font: 500 27px/27px var(--font-heading);
 }

@@ -15,7 +15,7 @@ $window-buttons-path: '../../../assets/window-buttons';
 }
 
 .titleBarButton {
-  min-width: 21px;
+  min-width: var(--caption-button-width, 21px);
   min-height: 21px;
   margin-left: 2px;
   background-repeat: no-repeat;

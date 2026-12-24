@@ -1,6 +1,20 @@
 {
   "rustc": "1.99.0",
+  "emscripten": "7.0.5",
   "programs": [
+    {
+      "id": "doom",
+      "name": "DOOM Shareware",
+      "version": "1.9",
+      "file": "doom19s.exe",
+      "size": 4687793,
+      "data": [
+        {
+          "name": "doom1.wad",
+          "size": 4196020
+        }
+      ]
+    },
     {
       "id": "rondepi",
       "name": "Rondépi",

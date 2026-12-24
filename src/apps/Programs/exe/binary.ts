@@ -20,10 +20,10 @@ export const bytesOf = ({ content, dataUrl }: Pick<FsFileNode, 'content' | 'data
 /** Ce que le Bloc-notes montre d'un programme. L'enregistrer de là l'abîme, comme sous Windows. */
 const DOS_STUB = 'MZ\u0090\u0000\u0003\u0000\u0000\u0000\u0004\u0000\u0000\u0000ÿÿ\u0000\u0000¸\u0000\u0000\u0000\u0000\u0000\u0000\u0000@\u0000\u0000º\u000e\u0000´\tÍ!¸\u0001LÍ!This program cannot be run in DOS mode.\r\r\n$\u0000\u0000PE\u0000\u0000L\u0001';
 
-/** Contenu d'un fichier programme, prêt pour `writeFile`. */
-export const programContent = (bytes: Uint8Array): { content: string; dataUrl: string } => ({
+/** Contenu d'un fichier programme, prêt pour `writeFile` ; `size` compte aussi les données qu'il apporte. */
+export const programContent = (bytes: Uint8Array, size?: number): { content: string; dataUrl: string } => ({
   content: DOS_STUB,
-  dataUrl: `data:application/x-msdownload;base64,${toBase64(bytes)}`,
+  dataUrl: `data:application/x-msdownload${size === undefined ? '' : `;size=${size}`};base64,${toBase64(bytes)}`,
 });
 
 const MIME_TYPES: Record<string, string> = { jpg: 'image/jpeg', tif: 'image/tiff', ico: 'image/x-icon', mp3: 'audio/mpeg', mid: 'audio/midi' };

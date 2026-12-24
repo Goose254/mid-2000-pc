@@ -4,6 +4,7 @@
  * de bon : l'ordinateur peut ne plus démarrer (`common/boot`), et c'est le CD de
  * Windows qui les remet.
  */
+import { styleContent, VISUAL_STYLES } from '../visualStyles/catalog';
 import { DEVICES } from '../stores/deviceCatalog';
 import { createFileNode, createFolderNode, findChild } from './tree';
 import type { MachineId } from '../network/machine';
@@ -70,6 +71,9 @@ export const SYSTEM32: Record<string, number> = {
   'wscui.cpl': 148480,
   'wuaucpl.cpl': 162304,
 };
+
+/** Programmes de `system32` dont Windows se passe très bien. */
+const PROGRAMS = { 'mstask.exe': 281600, 'stormgmt.msc': 33464, 'tourstart.exe': 1217024 };
 
 /** Le Registre : une ruche par fichier. */
 const REGISTRY_FILES = { default: 262144, SAM: 262144, SECURITY: 262144, software: 9437184, system: 2621440 };
@@ -155,6 +159,13 @@ const deviceFiles = (isAbove: boolean): Record<string, number> =>
       .map((file) => [file.replace('..\\', ''), 4096 * (6 + ([...file].reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % 60))])
   );
 
+/** Luna, et les styles que Microsoft a signés, prêts à servir. */
+const SIGNED_STYLES = VISUAL_STYLES.filter(({ isSigned }) => isSigned);
+const THEME_FOLDERS: Record<string, FolderSpec> = {
+  Luna: { files: { 'luna.msstyles': 4190352 } },
+  ...Object.fromEntries(SIGNED_STYLES.map(({ file, size }) => [file.replace('.msstyles', ''), { files: { [file]: size } }])),
+};
+
 const SYSTEM_TREE: FolderSpec = {
   folders: {
     'Documents and Settings': {
@@ -163,11 +174,13 @@ const SYSTEM_TREE: FolderSpec = {
     'Program Files': {
       folders: {
         'Internet Explorer': { files: { 'iexplore.exe': 93184 } },
+        'Common Files': { folders: { 'Microsoft Shared': { folders: { MSInfo: { files: { 'msinfo32.exe': 40448 } } } } } },
         Messenger: { files: { 'msmsgs.exe': 1694208 } },
         'Movie Maker': { files: { 'moviemk.exe': 3558912 } },
+        'MSN Gaming Zone': { folders: { Windows: { files: { 'bckgzm.exe': 42577, 'shvlzm.exe': 42573 } } } },
         'Outlook Express': { files: { 'msimn.exe': 60416, 'wab.exe': 46080 } },
         'Windows Media Player': { files: { 'mplayer2.exe': 4639, 'wmplayer.exe': 73728 } },
-        'Windows NT': { folders: { Accessoires: { files: { 'wordpad.exe': 218112 } } } },
+        'Windows NT': { folders: { Accessoires: { files: { 'wordpad.exe': 218112 } }, Pinball: { files: { 'pinball.exe': 284160 } } } },
       },
     },
     WINDOWS: {
@@ -175,7 +188,8 @@ const SYSTEM_TREE: FolderSpec = {
         Fonts: { files: { 'arial.ttf': 367112, 'comic.ttf': 126364, 'tahoma.ttf': 383140, 'times.ttf': 409280 } },
         Media: { files: MEDIA_FILES },
         repair: { files: REGISTRY_FILES },
-        system32: { folders: { config: { files: REGISTRY_FILES }, drivers: { folders: { etc: { files: DRIVER_FILES } }, files: deviceFiles(false) } }, files: { ...deviceFiles(true), ...SYSTEM32 } },
+        Resources: { folders: { Themes: { folders: THEME_FOLDERS } } },
+        system32: { folders: { config: { files: REGISTRY_FILES }, drivers: { folders: { etc: { files: DRIVER_FILES } }, files: deviceFiles(false) }, oobe: { files: { 'msoobe.exe': 29184 } }, Restore: { files: { 'rstrui.exe': 384512 } } }, files: { ...deviceFiles(true), ...SYSTEM32, ...PROGRAMS, 'uxtheme.dll': 219648 } },
       },
       files: { 'explorer.exe': 1036288, 'regedit.exe': 153600 },
     },
@@ -184,6 +198,7 @@ const SYSTEM_TREE: FolderSpec = {
 
 const CONTENTS: Record<string, string> = {
   hosts: HOSTS,
+  ...Object.fromEntries(SIGNED_STYLES.map((style) => [style.file, styleContent(style)])),
   ...Object.fromEntries(Object.entries(SYSTEM_SOUNDS).map(([name, [sound]]) => [name, `builtin:${sound}`])),
 };
 

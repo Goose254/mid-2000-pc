@@ -92,7 +92,7 @@ export interface Category {
   applets?: string[];
 }
 
-const display = (tab: DisplayLaunchArgs['tab']) => launch('desk.cpl', { tab } satisfies DisplayLaunchArgs);
+const display = (tab: NonNullable<DisplayLaunchArgs['tab']>) => launch('desk.cpl', { tab } satisfies DisplayLaunchArgs);
 
 /** Les catégories dans l'ordre de XP, ligne par ligne. */
 export const CATEGORIES: Category[] = [

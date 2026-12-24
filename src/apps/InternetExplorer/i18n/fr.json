@@ -287,5 +287,9 @@
         "notEncrypted": "Non chiffrée",
         "bytes_one": "{{formatted}} octet",
         "bytes_other": "{{formatted}} octets"
+    },
+    "styles": {
+        "readme": "Lisezmoi.txt",
+        "inspirat": "LUNA INSPIRAT\r\nStyle visuel pour Windows XP, par krosavcheg, novembre 2008\r\n\r\nTrois couleurs : Aqua, Graphite et Typha.\r\n\r\nINSTALLATION\r\nCe style n'est pas signé par Microsoft. Windows XP le refuse tant que\r\nuxtheme.dll contrôle les signatures : passez d'abord UXTheme Multi-Patcher\r\net redémarrez.\r\nDouble-cliquez ensuite sur LunaInsp.msstyles dans le dossier de la couleur\r\nvoulue. Il s'ouvre dans Propriétés de Affichage, onglet Apparence.\r\n\r\nPour qu'il reste dans la liste, copiez le dossier dans\r\nC:\\WINDOWS\\Resources\\Themes et donnez au dossier le nom du fichier.\r\n\r\nDROITS\r\nL'auteur a écrit : « Feel free to modify, port, redistribute ».\r\nhttps://archive.org/details/luna_inspirat_vs\r\nLes polices et les fonds d'écran de l'archive d'origine n'y sont pas.\r\n"
     }
 }

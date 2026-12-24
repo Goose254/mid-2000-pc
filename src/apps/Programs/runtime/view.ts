@@ -32,6 +32,7 @@ export interface ProgramMenu {
 
 export type ProgramDialog =
   | { type: 'message'; id: number; icon: (typeof MESSAGE_ICONS)[number]; buttons: MessageButtons; text: string }
+  | { type: 'import'; id: number; extension: string; text: string; most: number }
   | { type: 'file'; id: number; isSave: boolean; name: string; filters: FileFilter[] };
 
 export interface ProgramView {
@@ -46,9 +47,15 @@ export interface ProgramView {
   dialogs: ProgramDialog[];
   /** Contrôle à qui le programme vient de donner le clavier. */
   focus: { id: number } | null;
+  /** Un jeu : il reçoit les touches enfoncées et relâchées, raccourcis compris. */
+  hasGameKeys: boolean;
+  /** Surface qui veut retenir la souris. */
+  captures: number | null;
+  /** Surface étendue à tout l'écran. */
+  fullScreen: number | null;
 }
 
-export const EMPTY_VIEW: ProgramView = { title: '', size: null, menus: [], controls: [], status: null, dialogs: [], focus: null };
+export const EMPTY_VIEW: ProgramView = { title: '', size: null, menus: [], controls: [], status: null, dialogs: [], focus: null, hasGameKeys: false, captures: null, fullScreen: null };
 
 const parseMenus = (text: string): ProgramMenu[] => {
   const menus: ProgramMenu[] = [];
@@ -141,6 +148,14 @@ export const applyCall = (view: ProgramView, call: Call): ProgramView => {
       };
     case 'chooseFile':
       return { ...view, dialogs: [...view.dialogs, { type: 'file', id: call.id, isSave: call.isSave, name: call.fileName, filters: parseFilters(call.filter) }] };
+    case 'importFile':
+      return { ...view, dialogs: [...view.dialogs, { type: 'import', id: call.id, extension: call.extension, text: call.text, most: call.most }] };
+    case 'gameKeys':
+      return { ...view, hasGameKeys: call.isOn };
+    case 'captureMouse':
+      return { ...view, captures: call.isOn ? call.id : null };
+    case 'fullScreen':
+      return { ...view, fullScreen: call.isOn ? call.id : null };
     default:
       return view;
   }

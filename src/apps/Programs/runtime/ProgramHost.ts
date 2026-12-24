@@ -1,6 +1,6 @@
 /**
  * Le côté « programme » : charge le module, lui offre les fonctions de Windows
- * (`programs/sdk/src/lib.rs`) et lui passe les événements. Vit dans le Worker,
+ * (`programs/sdk/src/lib.rs` et `xp.h`) et lui passe les événements. Vit dans le Worker,
  * mais n'en dépend pas : les tests l'emploient directement.
  */
 import { Call, CONTROL_KINDS, ControlKind, Draw, EVENTS, Fault, FaultKind, FromWorker, ProgramEvent } from './protocol';
@@ -115,6 +115,8 @@ export class ProgramHost {
   }
 
   private crash(error: unknown): void {
+    // Un programme en C s'arrête là où il a demandé à finir.
+    if (this.isOver) return;
     this.flush();
     this.stop();
     this.post({ type: 'crash', fault: faultOf(error) });
@@ -164,7 +166,12 @@ export class ProgramHost {
       window: (title, length, width, height) => this.send({ name: 'window', title: text(title, length), width, height }),
       set_title: (title, length) => this.send({ name: 'title', title: text(title, length) }),
       quit: () => {
+        if (this.isOver) return;
         this.send({ name: 'quit' });
+        this.stop();
+      },
+      restart: () => {
+        this.send({ name: 'restart' });
         this.stop();
       },
       menu: (at, length) => this.send({ name: 'menu', text: text(at, length) }),
@@ -210,6 +217,9 @@ export class ProgramHost {
       read_file: (id, at, length) => this.send({ name: 'readFile', id, path: text(at, length) }),
       write_file: (id, at, length, data, dataLength) =>
         this.send({ name: 'writeFile', id, path: text(at, length), data: bytes(data, dataLength).slice() }),
+      delete_file: (at, length) => this.send({ name: 'deleteFile', path: text(at, length) }),
+      import_file: (id, extension, extensionLength, at, length, most) =>
+        this.send({ name: 'importFile', id, extension: text(extension, extensionLength), text: text(at, length), most }),
       get_setting: (key, length, into, capacity) => give(this.settings.get(text(key, length)) ?? '', into, capacity),
       set_setting: (key, length, value, valueLength) => {
         this.settings.set(text(key, length), text(value, valueLength));
@@ -219,6 +229,14 @@ export class ProgramHost {
       is_french: () => (this.isFrench ? 1 : 0),
       clock: () => performance.now(),
       random: () => Math.random(),
+      game_keys: (on) => this.send({ name: 'gameKeys', isOn: on !== 0 }),
+      capture_mouse: (id, on) => this.send({ name: 'captureMouse', id, isOn: on !== 0 }),
+      frame: (id, width, height, at) => {
+        this.calls.push({ name: 'frame', id, width, height, data: new Uint8ClampedArray(memory().slice(at >>> 0, (at >>> 0) + width * height * 4)) });
+        this.flush();
+      },
+      full_screen: (id, on) => this.send({ name: 'fullScreen', id, isOn: on !== 0 }),
+      audio: (rate, frames, at) => this.send({ name: 'audio', rate, data: new Int16Array(memory().slice(at >>> 0, (at >>> 0) + frames * 4)) }),
     };
   }
 }

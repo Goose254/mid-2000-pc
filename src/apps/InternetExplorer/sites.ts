@@ -3,6 +3,9 @@ import { isOnline } from '@/common/stores/networkStore';
 import i18n from 'i18next';
 
 import { findPackage, setupContent } from '@/common/drivers/packages';
+import { archiveFiles, PATCHER_CONTENT, STYLE_ARCHIVES } from '@/common/visualStyles/catalog';
+import { createFileNode } from '@/common/fs/tree';
+import type { FsNode } from '@/common/fs/types';
 import { programDownload, programValues } from '@/apps/Programs/downloads';
 import { getBaseName, useFsStore } from '@/common/fs';
 import { useComputerStore } from '@/common/stores/computerStore';
@@ -25,6 +28,8 @@ const PAGES: Record<string, string> = {
   'www.bidouille.pc/sujet/2': 'topic-blue',
   'www.bidouille.pc/sujet/3': 'topic-driver',
   'www.telecharge.pc/': 'downloads',
+  'www.bidouille.pc/sujet/4': 'topic-styles',
+  'www.habillage-xp.pc/': 'styles',
   'www.pilotes.pc/': 'drivers',
   'www.astuces-xp.pc/': 'tips',
   'www.windowsupdate.pc/': 'update-home',
@@ -37,7 +42,13 @@ const PAGES: Record<string, string> = {
   'www.essayez-moi.pc/rondepi': 'shareware-rondepi',
   'www.essayez-moi.pc/souffrepc': 'shareware-souffrepc',
   ...PORTFOLIO_PAGES,
+  'www.essayez-moi.pc/doom': 'shareware-doom',
 };
+
+/** `{{royaleStyle}}` : l'aperçu de chaque style. */
+const styleShots = Object.fromEntries(
+  Object.entries(import.meta.glob<string>('./styles/*.png', { eager: true, query: '?url', import: 'default' })).map(([path, url]) => [`${path.slice('./styles/'.length, -'.png'.length).replace('-', '_')}Style`, url])
+);
 
 export interface DownloadFile {
   name: string;
@@ -46,6 +57,8 @@ export interface DownloadFile {
   size: number;
   /** Site d'où il vient. */
   host?: string;
+  /** Contenu d'une archive `.zip`. */
+  files?: () => FsNode[];
   /** Contenu d'un programme, demandé au moment du transfert. */
   load?: () => Promise<{ content: string; dataUrl: string }>;
 }
@@ -67,7 +80,17 @@ const DRIVER_FILES: Record<string, string> = {
   'nforce_ethernet_4.89.exe': 'nforce-lan-489',
 };
 
+/** Fichiers de `www.habillage-xp.pc/fichiers/` : des styles visuels, et de quoi les faire accepter. */
+const findStyles = (name: string): DownloadFile | undefined => {
+  if (name === 'uxtheme-multipatcher.exe') return { name: 'UXTheme Multi-Patcher.exe', content: PATCHER_CONTENT, size: 118_784 };
+  const archive = STYLE_ARCHIVES[name];
+  if (!archive) return undefined;
+  const readme = () => (archive.hasReadme ? createFileNode(i18n.t('InternetExplorer:styles.readme'), i18n.t('InternetExplorer:styles.inspirat'), systemNow()) : null);
+  return { name, content: '', size: archive.size, files: () => archiveFiles(archive, readme(), systemNow()) };
+};
+
 const findDownload = (host: string, name: string): DownloadFile | undefined => {
+  if (host === 'www.habillage-xp.pc') return findStyles(name);
   if (host === 'www.telecharge.pc') return DOWNLOADS[name]?.();
   const driver = host === 'www.pilotes.pc' ? findPackage(DRIVER_FILES[name]) : undefined;
   return driver && { name, content: setupContent(driver), size: driver.size };
@@ -187,6 +210,7 @@ const fill = async (name: string, html: string, parameters: URLSearchParams): Pr
     year: String(date.getFullYear()),
     ...programValues(),
     ...portfolioValues(),
+    ...styleShots,
   };
   return html.replace(/\{\{(\w+)\}\}/g, (whole, key: string) => values[key] ?? whole);
 };

@@ -118,7 +118,7 @@ html[data-whats-this] #root * {
   min-width: 41px;
   padding: 2px 4px 0 6px;
   box-sizing: border-box;
-  border: 1px solid #91a7b4;
+  border: 1px solid var(--tab-edge, #91a7b4);
   border-bottom: 0;
   border-radius: 3px 3px 0 0;
   background: var(--tab-face);
@@ -155,9 +155,9 @@ html[data-whats-this] #root * {
   left: -1px;
   height: 3px;
   box-sizing: border-box;
-  border-top: 1px solid #e68b2c;
+  border-top: 1px solid var(--tab-hot-edge, #e68b2c);
   border-radius: 3px 3px 0 0;
-  background: #ffc73c;
+  background: var(--tab-hot, #ffc73c);
 }
 
 .react-tabs__tab:focus-visible {

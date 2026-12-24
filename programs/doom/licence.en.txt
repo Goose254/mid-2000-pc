@@ -1,0 +1,14 @@
+DOOM 1.9, shareware version: "Knee-Deep in the Dead"
+
+Two licences, given in full below:
+
+- the program doom.exe is free software under the GNU GPL version 2 or
+  later, with absolutely no warranty. Engine: id Software, Simon Howard
+  (Chocolate Doom) and ozkl (doomgeneric). Music: Nuke.YKT (Nuked OPL3).
+  Its complete source code is published here:
+  https://github.com/Goose254/mid-2000-pc (programs/doom folder);
+- the file doom1.wad (levels, pictures and sounds) belongs to id Software.
+  It may be given away freely, as it is, but not sold.
+
+DOOM is a trademark of its owner, who neither made nor approved this port.
+Not for the youngest: there are monsters and blood.

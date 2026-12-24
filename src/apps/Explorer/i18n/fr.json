@@ -152,6 +152,8 @@
         "wave": "Son Wave",
         "midi": "Séquence MIDI",
         "application": "Application",
+        "theme": "Fichier de thème Windows",
+        "visualStyle": "Fichier de style visuel Windows",
         "library": "Extension de l'application",
         "controlPanel": "Extension du Panneau de configuration",
         "html": "Document HTML",

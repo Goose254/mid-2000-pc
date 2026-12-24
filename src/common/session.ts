@@ -25,7 +25,7 @@ export const resetSession = (): void => {
   useWindowsStore.getState().resetWindows();
   useAppsStore.getState().resetInstances();
   useTaskbarStore.setState({ toolIcons: [] });
-  useStartMenuStore.setState({ isStartMenuVisible: false });
+  useStartMenuStore.setState({ isStartMenuVisible: false, dialog: null });
   useOverlaysStore.setState({ powerDialog: null, showsTaskbarProperties: false });
   useSystemStore.setState({ isLocked: false, isStandby: false, isHibernating: false, screensaverPreview: null });
   resetListeners.forEach((listener) => listener());

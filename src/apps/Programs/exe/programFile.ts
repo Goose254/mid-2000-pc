@@ -1,5 +1,6 @@
 /** Reconnaît les programmes posés sur le disque virtuel. */
 import { packageOfSetup } from '@/common/drivers/packages';
+import { PATCHER_CONTENT } from '@/common/visualStyles/catalog';
 import { extensionOf, useFsStore } from '@/common/fs';
 import { bytesOf } from './binary';
 import { parseProgram, ProgramFile } from './format';
@@ -16,7 +17,7 @@ export const programAt = (path: string): ProgramFile | null | undefined => {
   if (!['exe', 'com'].includes(extensionOf(path))) return undefined;
   const node = useFsStore.getState().node(path);
   if (node?.type !== 'file' || (!node.content && node.dataUrl === undefined)) return undefined;
-  if (packageOfSetup(node.content)) return undefined;
+  if (packageOfSetup(node.content) || node.content === PATCHER_CONTENT) return undefined;
   const stamp = `${node.modifiedAt}-${node.size}`;
   const found = known.get(node.id);
   if (found?.stamp === stamp) return found.file;

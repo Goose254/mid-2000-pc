@@ -1,0 +1,12 @@
+{
+  "id": "doom",
+  "name": "DOOM Shareware",
+  "version": "1.9",
+  "publisher": "id Software",
+  "description": {
+    "fr": "Knee-Deep in the Dead, le premier épisode",
+    "en": "Knee-Deep in the Dead, the first episode"
+  },
+  "exe": "doom.exe",
+  "setup": { "file": "doom19s.exe", "folder": "DOOM Shareware" }
+}

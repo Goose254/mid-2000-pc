@@ -1,0 +1,26 @@
+DOOM Shareware 1.9
+
+The first episode, "Knee-Deep in the Dead", in nine levels.
+
+- Move forward and back: up and down arrows, or W and S.
+- Turn: left and right arrows, or the mouse.
+- Step aside: A and D, or Alt with the arrow keys.
+- Fire: Ctrl or left click.
+- Open a door, push a button: Space or right click.
+- Run: Shift. Map: Tab. Weapons: 1 to 7, or the wheel.
+- Game menu: Esc. Save: F2. Load: F3.
+- Full screen: Alt+Enter.
+
+Click in the picture to give the mouse to the game. Esc gives it back.
+
+Saved games (doomsav0.dsg to doomsav5.dsg) and settings (doom.ini) are kept
+next to the program. Saved games stay if you uninstall the game: delete them
+yourself if you no longer want them.
+
+Do you own the full game? Levels menu, "Add My Levels": choose your
+DOOM.WAD, DOOM2.WAD, TNT.WAD or PLUTONIA.WAD (version 1.9). The file is
+copied into your browser, next to the game, and is never sent over the
+Internet. Each game has its own saved games. "Remove These Levels" deletes the
+copy; uninstalling leaves it there, with your saved games.
+
+One player only: network games are not included.

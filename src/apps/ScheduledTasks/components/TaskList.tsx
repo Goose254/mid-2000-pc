@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { OverlayScrollbarsComponent } from 'overlayscrollbars-react';
 import styles from '@/apps/Explorer/components/content.module.scss';
 import own from './scheduledTasks.module.scss';
 
@@ -246,7 +245,7 @@ export const TaskList: React.FC<TaskListProps> = (props) => {
   };
 
   return (
-    <OverlayScrollbarsComponent className={`overlayscrollbars-react ${styles.contentScroll}`} options={{ scrollbars: { autoHide: 'never', clickScroll: true } }} defer>
+    <div className={styles.contentScroll}>
       <div
         ref={innerRef}
         role="listbox"
@@ -268,6 +267,6 @@ export const TaskList: React.FC<TaskListProps> = (props) => {
       >
         {content()}
       </div>
-    </OverlayScrollbarsComponent>
+    </div>
   );
 };

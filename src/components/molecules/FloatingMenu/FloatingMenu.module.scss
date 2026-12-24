@@ -7,7 +7,7 @@ $grid-template:
   [shortcut-end right-start] 16px 
   [right-end];
 $grid-template-start-menu: 
-  [left-start] 34px 
+  [left-start] 30px 
   [left-end label-start] auto 
   [label-end shortcut-start] auto 
   [shortcut-end right-start] 16px 
@@ -36,8 +36,12 @@ $menu-box-shadow: 2px 2px 1px rgba(0, 0, 0, 0.4);
 }
 
 .startMenu {
-  // La colonne des icônes, large de 34 px, fait déjà l'écart.
-  --menu-icon-gap: 0;
+  // Entrée survolée et cadre du thème : StartMenu::Toolbar.
+  --selection: var(--start-group-hot);
+  --selection-text: var(--start-group-hot-text, #fff);
+  --menu-icon-gap: 4px;
+  --menu-face: transparent;
+  --menu-text: var(--start-group-text, #000);
 
   display: $menu-display;
   grid-template-columns: $grid-template-start-menu;
@@ -46,23 +50,12 @@ $menu-box-shadow: 2px 2px 1px rgba(0, 0, 0, 0.4);
   background-color: $menu-background;
   font-family: $menu-font-family;
   font-size: $menu-font-size;
-  border: 1px solid #347ee2;
-  padding-left: 1px;
+  border: 1px solid;
+  border-left-width: 6px;
+  border-image: var(--start-group) var(--start-group-slice, 3 5 4 6) fill / var(--start-group-width, 3px 5px 4px 6px);
   box-shadow: $menu-box-shadow;
   z-index: 1;
   outline: none;
-
-  &::after {
-    content: " ";
-    position: absolute;
-    top: 0;
-    left: 1px;
-    right: 0;
-    bottom: 0;
-    border-left: 4px solid #347ee2;
-    pointer-events: none;
-    box-shadow: -1px 0px 0px 0px #83b1ed;
-  }
 
   & > div {
     padding: 3px;

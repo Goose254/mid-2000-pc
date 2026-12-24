@@ -4,7 +4,7 @@
  */
 import i18n from 'i18next';
 import { createStore } from 'zustand';
-import { childPath, extensionOf, FsError, getParentPath, useFsStore } from '@/common/fs';
+import { childPath, extensionOf, flushFs, FsError, getParentPath, useFsStore } from '@/common/fs';
 import { lockFile } from '@/common/fs/locks';
 import { playSound } from '@/common/sound/playSound';
 import { useAppsStore } from '@/common/stores/appsStore';
@@ -13,17 +13,22 @@ import { useProcessesStore } from '@/common/stores/processesStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { getWindowIdForInstance } from '@/common/utils/windowId';
 import { bytesOf, writeBytes } from '../exe/binary';
+import { isProgramData, loadProgramData } from '../exe/data';
 import type { ProgramFile } from '../exe/format';
 import { formatIni, parseIni } from '../exe/ini';
 import { faultAddress, FAULT_CODES } from './faults';
 import { paint } from './drawing';
+import { ProgramAudio } from './ProgramAudio';
 import { useProgramNoticesStore } from './noticesStore';
-import { Answer, ANSWERS, Call, Fault, FromWorker, ProgramEvent, ToWorker } from './protocol';
+import { Answer, ANSWERS, Call, Fault, FromWorker, IMPORTS, ProgramEvent, ToWorker } from './protocol';
 import { applyCall, EMPTY_VIEW, ProgramView, withText, withValue } from './view';
 
 const PING_MS = 1000;
 /** Pings sans réponse avant « Ne répond pas » : cinq secondes, comme Windows. */
 const HUNG_PINGS = 5;
+
+/** Au-delà, on attend de savoir si le navigateur a vraiment gardé le fichier. */
+const HEAVY_BYTES = 1024 * 1024;
 
 /** Codes de `FileError` (`programs/sdk`). */
 const fileErrorCode = (error: unknown): number => {
@@ -42,6 +47,8 @@ export interface ProcessOptions {
   onWindow: () => void;
   /** Il est prêt, fenêtre ouverte ou non : le sablier s'en va. */
   onReady: () => void;
+  /** Le programme a fini, et demande à repartir. */
+  onRestart: () => void;
 }
 
 export class ProgramProcess {
@@ -49,6 +56,7 @@ export class ProgramProcess {
   readonly windowId: string;
   private readonly worker: Worker;
   private readonly surfaces = new Map<number, HTMLCanvasElement>();
+  private readonly audio = new ProgramAudio();
   private readonly watch: ReturnType<typeof setInterval>;
   private readonly unlock: () => void;
   private settings: Record<string, string> = {};
@@ -60,6 +68,8 @@ export class ProgramProcess {
   private closing: (() => void) | null = null;
   private isOver = false;
   isHung = false;
+  /** Le jeu a déjà eu la souris : il la reprend de lui-même après son menu. */
+  hadMouse = false;
 
   constructor(private readonly options: ProcessOptions) {
     const { pid, path, document } = options;
@@ -125,6 +135,21 @@ export class ProgramProcess {
     if (dialog) this.send({ kind: 'chosen', id: dialog.id, b: path === null ? 0 : 1, data: path ?? '' });
   }
 
+  /** Fichier choisi sur le vrai ordinateur ; `null` si l'utilisateur y renonce. Il n'est lu qu'ici. */
+  async importFile(file: File | null): Promise<void> {
+    const dialog = this.view.getState().dialogs[0];
+    if (this.isHung || dialog?.type !== 'import') return;
+    this.closeDialog();
+    const reply = (outcome: (typeof IMPORTS)[number], data?: Uint8Array) => this.deliver({ kind: 'imported', id: dialog.id, b: IMPORTS.indexOf(outcome), data });
+    if (!file) return reply('cancelled');
+    if (file.size > dialog.most) return reply('tooBig');
+    try {
+      reply('done', new Uint8Array(await file.arrayBuffer()));
+    } catch {
+      reply('failed');
+    }
+  }
+
   /** `beforeClose` de la fenêtre : c'est au programme de décider. */
   requestClose(proceed: () => void): boolean {
     if (this.isOver) return true;
@@ -147,6 +172,7 @@ export class ProgramProcess {
     this.isOver = true;
     clearInterval(this.watch);
     this.worker.terminate();
+    this.audio.close();
     this.unlock();
     this.options.onReady();
     useProcessesStore.getState().remove(this.options.pid);
@@ -191,6 +217,7 @@ export class ProgramProcess {
     for (const call of calls) {
       view = applyCall(view, call);
       if (call.name === 'draw') this.draw(view, call);
+      else if (call.name === 'frame') this.showFrame(view, call);
       else actions.push(call);
     }
     this.view.setState(view, true);
@@ -206,10 +233,26 @@ export class ProgramProcess {
     if (context) paint(context, call.draw);
   }
 
+  /** Image entière : la surface l'étire à sa taille. */
+  private showFrame(view: ProgramView, { id, width, height, data }: Extract<Call, { name: 'frame' }>): void {
+    if (width <= 0 || height <= 0 || !view.controls.some((control) => control.id === id)) return;
+    const canvas = this.surface(id, width, height);
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
+    canvas.getContext('2d')?.putImageData(new ImageData(new Uint8ClampedArray(data), width, height), 0, 0);
+  }
+
   private act(call: Call): void {
     switch (call.name) {
+      case 'audio':
+        this.audio.play(call.rate, call.data);
+        return;
       case 'quit':
         this.quit();
+        return;
+      case 'restart':
+        this.quit();
+        this.options.onRestart();
         return;
       case 'sound':
         playSound((['asterisk', 'exclamation', 'error', 'question'] as const)[call.icon] ?? 'asterisk');
@@ -222,7 +265,10 @@ export class ProgramProcess {
         this.readFile(call.id, this.resolve(call.path));
         return;
       case 'writeFile':
-        this.writeFile(call.id, this.resolve(call.path), call.data);
+        void this.writeFile(call.id, this.resolve(call.path), call.data);
+        return;
+      case 'deleteFile':
+        this.deleteFile(this.resolve(call.path));
     }
   }
 
@@ -240,18 +286,40 @@ export class ProgramProcess {
       const node = fs.node(path);
       // Fait lever l'erreur qui convient à un chemin absent ou à un dossier.
       if (node?.type !== 'file') fs.readFile(path);
-      else this.deliver({ kind: 'read', id, data: bytesOf(node) });
+      else if (isProgramData(node.content)) {
+        loadProgramData(node.content).then(
+          (data) => this.deliver({ kind: 'read', id, data }),
+          () => this.deliver({ kind: 'read', id, b: fileErrorCode(null) })
+        );
+      } else this.deliver({ kind: 'read', id, data: bytesOf(node) });
     } catch (error) {
       this.deliver({ kind: 'read', id, b: fileErrorCode(error) });
     }
   }
 
-  private writeFile(id: number, path: string, data: Uint8Array): void {
+  private async writeFile(id: number, path: string, data: Uint8Array): Promise<void> {
+    const fs = useFsStore.getState();
+    const former = fs.node(path);
     try {
       writeBytes(path, data);
+      if (data.length > HEAVY_BYTES && !(await flushFs())) {
+        // Le navigateur est plein : tout redevient comme avant.
+        fs.deletePermanently(path);
+        if (former?.type === 'file') fs.writeFile(path, former.content, former.dataUrl);
+        throw new FsError('ENOSPC', `Plus de place dans le navigateur : ${path}`, path);
+      }
       this.deliver({ kind: 'written', id });
     } catch (error) {
       this.deliver({ kind: 'written', id, b: fileErrorCode(error) });
+    }
+  }
+
+  private deleteFile(path: string): void {
+    const fs = useFsStore.getState();
+    try {
+      if (fs.exists(path)) fs.deletePermanently(path);
+    } catch {
+      // Dossier protégé : le fichier reste.
     }
   }
 
@@ -327,6 +395,7 @@ export class ProgramProcess {
     this.worker.terminate();
     this.isOver = true;
     this.isHung = false;
+    this.audio.close();
     this.options.onReady();
     useProcessesStore.getState().update(pid, { cpu: 0, isHung: false });
     logEvent('application', 'error', 'Application Error', 1000, 'programCrash', {

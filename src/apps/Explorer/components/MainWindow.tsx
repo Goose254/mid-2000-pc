@@ -1,5 +1,4 @@
 import React from 'react';
-import { OverlayScrollbarsComponent } from 'overlayscrollbars-react';
 import styles from './chrome.module.scss';
 
 import { ExplorerProvider } from '../ExplorerContext';
@@ -42,13 +41,9 @@ const ExplorerShell: React.FC = () => {
         {state.pane === 'folders' && <FolderTree />}
         {state.pane === 'search' && <SearchPane />}
         {state.pane === 'tasks' && options.commonTasks && (
-          <OverlayScrollbarsComponent
-            className={`overlayscrollbars-react ${styles.taskScroll}`}
-            options={{ scrollbars: { autoHide: 'never', clickScroll: true } }}
-            defer
-          >
+          <div className={styles.taskScroll}>
             <TaskPane />
-          </OverlayScrollbarsComponent>
+          </div>
         )}
         {showsCategories ? <CategoryView /> : <ContentView />}
       </div>

@@ -527,6 +527,8 @@
     "event": {
         "started": "The Event log service was started.",
         "version": "Microsoft (R) Windows (R) 5.01. 2600 Service Pack 3 Uniprocessor Free.",
+        "fileRestored": "File replacement was attempted on the protected system file {{file}}. This file was restored to the original version to maintain system stability. The file version of the system file is {{version}}.",
+        "fileKept": "The protected system file {{file}} was not restored to its original, valid version because the Windows File Protection restoration process was cancelled by user interaction, user name is {{user}}. The file version of the bad file is {{version}}.",
         "serviceStarted": "The {{service}} service entered the running state.",
         "serviceStopped": "The {{service}} service entered the stopped state.",
         "bsod": "The computer has rebooted from a bugcheck. The process {{process}} terminated unexpectedly. A dump was saved in: C:\\WINDOWS\\Minidump.",

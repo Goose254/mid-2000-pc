@@ -4,6 +4,13 @@ import type { ColorScheme } from '@/common/stores/displayStore';
 const loaders: Record<Exclude<ColorScheme, 'blue'>, () => Promise<unknown>> = {
   olive: () => import('./schemes/olive.css'),
   silver: () => import('./schemes/silver.css'),
+  royale: () => import('./schemes/royale.css'),
+  noir: () => import('./schemes/noir.css'),
+  zune: () => import('./schemes/zune.css'),
+  embedded: () => import('./schemes/embedded.css'),
+  'inspirat-aqua': () => import('./schemes/inspirat-aqua.css'),
+  'inspirat-graphite': () => import('./schemes/inspirat-graphite.css'),
+  'inspirat-typha': () => import('./schemes/inspirat-typha.css'),
 };
 
 /** Charge un modèle sans l'appliquer ; un élément le porte avec `data-color-scheme`. */

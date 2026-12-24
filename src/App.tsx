@@ -39,13 +39,6 @@ import { applyEffects, useEffectsStore } from './common/stores/effectsStore';
 import { logEvent } from './common/stores/eventLogStore';
 import { onWindowsStarted } from './common/windowsStart';
 import { applyColorScheme } from './styles/colorScheme';
-import 'overlayscrollbars/overlayscrollbars.css'
-import { ClickScrollPlugin, OverlayScrollbars } from 'overlayscrollbars';
-import { WindowsXpArrowsPlugin } from '@/plugins/OverlayScrollbars/WindowsXpArrowsPlugin';
-import '@/plugins/OverlayScrollbars/WindowsXpArrowsPlugin.css';
-
-OverlayScrollbars.plugin(ClickScrollPlugin);
-OverlayScrollbars.plugin(WindowsXpArrowsPlugin);
 
 export type BootStage =
   | 'bios'

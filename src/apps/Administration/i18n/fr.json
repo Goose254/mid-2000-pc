@@ -527,6 +527,8 @@
     "event": {
         "started": "Le service d'Enregistrement d'événement a démarré.",
         "version": "Microsoft (R) Windows (R) 5.01. 2600 Service Pack 3 Uniprocessor Free.",
+        "fileRestored": "Tentative de remplacement du fichier système protégé {{file}}. Ce fichier a été restauré en utilisant sa version d'origine afin de maintenir la stabilité du système. La version du fichier système est {{version}}.",
+        "fileKept": "Le fichier système protégé {{file}} n'a pas été restauré à sa version originale et valide car le processus de restauration de la protection des fichiers Windows a été annulé par une action d'un utilisateur. Le nom d'utilisateur est {{user}}. La version du fichier incorrect est {{version}}.",
         "serviceStarted": "Le service {{service}} est entré dans l'état : en cours d'exécution.",
         "serviceStopped": "Le service {{service}} est entré dans l'état : arrêté.",
         "bsod": "L'ordinateur a redémarré après une vérification d'erreur. Le processus {{process}} s'est terminé de façon inattendue. Un cliché mémoire a été enregistré dans : C:\\WINDOWS\\Minidump.",

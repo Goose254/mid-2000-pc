@@ -8,7 +8,8 @@ describe.each(catalog.programs)('fichier $file', ({ id, name, version, size }) =
   const bytes = programBytes(id);
 
   it('est un programme d’installation complet', () => {
-    expect(bytes.length).toBe(size);
+    const data = parseProgram(bytes)?.setup?.data ?? [];
+    expect(data.reduce((total, part) => total + part.size, bytes.length)).toBe(size);
     const file = parseProgram(bytes)!;
     expect(file).toMatchObject({ kind: 'setup', about: { id, name, version } });
     expect(file.setup!.licence.fr).toMatch(new RegExp(name, 'i'));

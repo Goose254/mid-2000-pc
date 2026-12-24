@@ -54,6 +54,9 @@ complet avec ses fenêtres, sa barre des tâches et son menu Démarrer.
   partagiciels écrits en Rust pour ce projet. On télécharge, on installe, on
   désinstalle ; chacun tourne à part, peut ne plus répondre ou planter, et se
   termine depuis le Gestionnaire des tâches.
+- **DOOM** : le premier épisode, à télécharger au même endroit. Clavier, souris,
+  musique, parties enregistrées sur le disque virtuel et plein écran. Qui possède
+  le jeu complet peut y ajouter son fichier de niveaux : il reste dans le navigateur.
 - **Courrier et messagerie** : Outlook Express, Carnet d'adresses et Windows
   Messenger, avec des correspondants qui vivent dans le PC.
 - **Jeux** : Démineur, Solitaire, FreeCell, Spider Solitaire, Dame de Pique,
@@ -96,7 +99,7 @@ src/
 │   └── i18n/          catalogues fr / en
 ├── components/        composants du shell : atoms, molecules, organisms, templates
 └── i18n.ts            initialisation d'i18next
-programs/              programmes en Rust, compilés en WebAssembly
+programs/              programmes en Rust, et DOOM en C, compilés en WebAssembly
 ```
 
 **Du démarrage au bureau.** `src/App.tsx` tient une machine à états
@@ -158,7 +161,8 @@ ouvrent un document s'appuient dessus.
 sur le disque virtuel, chacun dans son Web Worker, et affiche leurs contrôles
 avec les composants du simulateur. Les `.wasm` sont versionnés : Rust ne sert
 qu'à les refaire (`npm run programs`). Pour en écrire un, voir
-[programs/README.md](programs/README.md).
+[programs/README.md](programs/README.md). DOOM est à part, avec son origine et sa
+licence : [programs/doom/README.md](programs/doom/README.md).
 
 **Tests.** Vitest couvre la logique sans interface : système de fichiers,
 fenêtres, registre, commandes, formats de documents, règles des jeux.
@@ -168,7 +172,9 @@ ordinateur et sur téléphone.
 **Ce qui est conservé dans le navigateur.** Tout est local : le système de
 fichiers dans une base IndexedDB (`src/common/fs/diskStorage.ts`), les comptes
 d'utilisateurs, les réglages, l'historique et les scores dans le `localStorage`. Il n'y a ni
-serveur ni compte en ligne.
+serveur ni compte en ligne. « Gestion du stockage local » (`stormgmt.msc`, dans
+Outils système) montre chaque élément, l'exporte, le réimporte et le supprime ;
+une nouvelle clé se déclare dans `src/apps/StorageManager/catalog.ts`.
 
 **Les deux ordinateurs** (`src/common/network/`). Une page est PC-2005 ou SALON
 (`?pc=salon`) ; un verrou du navigateur (Web Locks) garantit qu'un seul écran
@@ -194,6 +200,10 @@ python tools/xp-assets/build.py E:/I386 --only icons,theme
 python tools/xp-assets/clipbook.py E:/I386
 python tools/xp-assets/setup.py E:/I386
 ```
+
+Les autres styles visuels (Royale, Royale Noir, Zune, Embedded, Luna Inspirat)
+viennent de fichiers `.msstyles`, lus par `tools/xp-assets/styles.py` ; leur origine
+et leurs droits sont dans [src/styles/schemes/README.md](src/styles/schemes/README.md).
 
 Le résultat est dans `src/assets` et dans les feuilles `*-art.css` de
 `src/styles` ; il est versionné, l'outil ne sert qu'à le refaire. L'image ISO
@@ -251,3 +261,12 @@ Bliss, thème Luna, sons système, personnages, écrans de démarrage) sont des 
 Microsoft Corporation, utilisés ici uniquement à titre d'hommage/parodie. Le
 code source du projet est publié sous [licence MIT](LICENSE) ; les assets
 évoquant Windows XP en sont exclus.
+
+Les styles Royale, Royale Noir, Zune et Embedded sont aussi des œuvres de Microsoft ;
+Luna Inspirat est une œuvre de krosavcheg. Aucun n'est sous licence MIT :
+[origine et droits](src/styles/schemes/README.md).
+
+DOOM est une œuvre et une marque de ses propriétaires, sans lien avec ce projet.
+Son moteur (`programs/doom` et `src/apps/Programs/wasm/doom.wasm`) est sous
+[licence GNU GPL 2](programs/doom/COPYING), et ses niveaux, ceux de la version
+shareware, sous [la licence d'id Software](programs/doom/wad/copyright.txt).

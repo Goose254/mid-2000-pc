@@ -57,7 +57,8 @@ ICONS = {
     'log-off': ('shell32.dll:45', 24), 'windows-update': ('shell32.dll:47', 32), 'control-panel': ('shell32.dll:137', 24),
     'printers': ('shell32.dll:138', 24), 'run': ('shell32.dll:160', 32), 'msn': ('shell32.dll:239', 32), 'recycle-bin': ('shell32.dll:254', 32),
     'help': ('shell32.dll:263', 24), 'shared-folder': ('shell32.dll:267', 32),
-    'share-overlay': ('shell32.dll:29', 32), 'network-drive': ('shell32.dll:10', 32), 'network-drive-off': ('shell32.dll:11', 32),
+    'share-overlay': ('shell32.dll:29', 32), 'shortcut-overlay': ('shell32.dll:30', 32),
+    'network-drive': ('shell32.dll:10', 32), 'network-drive-off': ('shell32.dll:11', 32),
     'network-folder': ('shell32.dll:172', 32), 'workgroup': ('shell32.dll:19', 32),
     **{f'winchat-{n}': (f'winchat.exe:PHONE{i}', 32) for i, n in ((1, 'idle'), (2, 'talking'), (3, 'ringing'))},
     # Options Internet

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { ColumnDef, getCoreRowModel, getSortedRowModel, SortingState, useReactTable } from '@tanstack/react-table';
-import { OverlayScrollbarsComponent } from 'overlayscrollbars-react';
 import { Table } from '@/components/molecules/Table/Table';
 import styles from './tabs.module.scss';
 
@@ -55,17 +54,13 @@ export const TabTable = <Row,>({
   }
 
   return (
-    <OverlayScrollbarsComponent
-      className={`overlayscrollbars-react ${className}`}
-      options={{ scrollbars: { autoHide: 'never', clickScroll: true } }}
-      defer
-    >
+    <div className={className}>
       <Table
         table={table}
         columnSizeVars={columnSizeVars}
         onRowDoubleClick={onRowDoubleClick}
         onRowContextMenu={onRowContextMenu}
       />
-    </OverlayScrollbarsComponent>
+    </div>
   );
 };

@@ -1,5 +1,6 @@
 // L'entrée surlignée est celle qui a le focus (voir `menuNavigation.ts`) ;
-// `:focus-within` garde aussi surligné le parent d'un sous-menu ouvert.
+// `:focus-within` garde aussi surligné le parent d'un sous-menu ouvert, et
+// `data-open` ce qui l'était quand un menu contextuel prend le focus.
 
 .contextual {
   position: relative;
@@ -7,10 +8,10 @@
   grid-template-columns: subgrid;
   grid-column: left-start / right-end;
   padding: 0 22px 1px 0;
-  background-color: white;
+  background-color: var(--menu-face, white);
   font-family: var(--font-ui);
   font-size: 11px;
-  color: black;
+  color: var(--menu-text, black);
   text-align: start;
   outline: none;
   white-space: nowrap;
@@ -23,6 +24,11 @@
 
   .label {
     align-self: center;
+  }
+
+  // Commande par défaut, celle du double-clic
+  > .primary {
+    font-weight: bold;
   }
 
   // Pour les items ayant un sous-menu
@@ -77,7 +83,7 @@
     transition-property: opacity, visibility;
   }
 
-  &:focus-within {
+  &:is(:focus-within, [data-open]) {
     color: var(--selection-text, #fff);
     background-color: var(--selection, #316ac5);
 
@@ -113,48 +119,45 @@
   display: grid;
   font-family: var(--font-ui);
   font-size: 11px;
-  // 40 px d'une entrée à l'autre, icône de 32.
+  // 40 px d'une entrée à l'autre, dont 36 surlignés ; icône de 32.
   align-content: center;
-  height: 40px;
-  padding: 0 4px 0 6px;
-  color: #373738;
+  flex-shrink: 0;
+  height: 36px;
+  margin-bottom: 4px;
+  padding: 0 2px;
+  color: var(--start-program, #373738);
 
   // Pour les items ayant un sous-menu
   &.hasSubmenu {
-    // Le texte et sa flèche, au milieu de la colonne.
-    grid-template-columns: auto auto auto;
+    // StartPanel.MorePrograms : le texte sous celui des programmes, puis sa flèche.
+    display: flex;
     align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
     height: 24px;
-    margin-bottom: 6px;
+    margin: 0 2px 6px 0;
+    padding: 0;
+
+    // Un texte trop long pour la colonne se rapproche du bord.
+    & > .leftElement {
+      flex: 0 1 38px;
+    }
 
     & > .label {
-      padding: 0 6px 0 0;
+      flex-shrink: 0;
+      padding: 0 2px 0 0;
       font-weight: bold;
       white-space: nowrap;
     }
 
-    > .rightElement {
-      justify-self: start;
+    > .rightElement::before {
+      content: '';
+      display: block;
+      width: var(--start-more-arrow-width, 16px);
+      height: 24px;
+      background: var(--start-more-arrow) center no-repeat;
     }
 
-    > .rightElement {
-      &::before {
-        content: "";
-        display: block;
-        width: 24px;
-        height: 24px;
-        background: url('../../../assets/all-programs-default.png');
-      }
-    }
-
-    &:focus-within {
-      > .rightElement {
-        &::before {
-          background: url('../../../assets/all-programs-hover.png');
-        }
-      }
+    &:is(:focus-within, [data-open]) > .rightElement::before {
+      background-image: var(--start-more-arrow-hot);
     }
   }
 
@@ -195,7 +198,7 @@
     display: -webkit-box;
     align-self: center;
     overflow: hidden;
-    padding-left: 6px;
+    padding-left: 4px;
     line-clamp: 2;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -210,16 +213,16 @@
 
   .info {
     grid-area: info;
-    padding-left: 6px;
+    padding-left: 4px;
     line-height: 13px;
-    color: #808080;
+    color: var(--start-info, #808080);
   }
 
   .rightElement {
     grid-area: right;
   }
 
-  &:focus-within {
+  &:is(:focus-within, [data-open]) {
     background-color: var(--selection, #316ac5);
 
     & > .label, & > .info {
@@ -241,7 +244,7 @@
     }
 
     &,
-    &:focus-within {
+    &:is(:focus-within, [data-open]) {
       background: none;
 
       & > .label,
@@ -258,10 +261,11 @@
   display: flex;
   font-family: var(--font-ui);
   font-size: 11px;
-  // 30 px d'une entrée à l'autre, icône de 24.
+  // 30 px d'une entrée à l'autre, dont 26 surlignés ; icône de 24.
   flex-shrink: 0;
-  height: 30px;
-  padding: 0 0 0 5px;
+  height: 26px;
+  margin-bottom: 4px;
+  padding: 0 0 0 2px;
   align-items: center;
 
   // Sous-menu, à droite de l'entrée
@@ -288,11 +292,11 @@
     }
   }
 
-  &.hasSubmenu:focus-within > .rightElement::before {
+  &.hasSubmenu:is(:focus-within, [data-open]) > .rightElement::before {
     color: white;
   }
 
-  &:focus-within {
+  &:is(:focus-within, [data-open]) {
     background-color: var(--selection, #316ac5);
 
     > .label {
@@ -324,7 +328,7 @@
   > .label {
     color: var(--start-item, #0a246a);
     display: -webkit-box;
-    padding-left: 6px;
+    padding-left: 4px;
     line-clamp: 2;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -348,7 +352,7 @@
     }
 
     &,
-    &:focus-within {
+    &:is(:focus-within, [data-open]) {
       background: none;
 
       & > .label,

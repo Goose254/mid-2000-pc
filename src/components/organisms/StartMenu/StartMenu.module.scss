@@ -23,11 +23,9 @@ $start-menu-bg: var(--chrome-start-menu-background, url(../../../assets/start-me
   align-items: center;
   gap: 10px;
   width: 100%;
-  // Hauteur du bandeau bleu de l'en-tête : DOIT rester à 65px pour que la somme
-  // en-tête (65) + listes (372) + actions (41) = 478 corresponde à l'image de
-  // fond. Toute autre valeur décale les listes sous l'en-tête.
-  height: 65px;
-  padding: 1px 9px 0;
+  // En-tête (64) + listes (373) + actions (41) = 478, comme l'image de fond.
+  height: 64px;
+  padding: 2px 9px 0;
   background: transparent;
   border: none;
   text-align: left;
@@ -54,7 +52,7 @@ $start-menu-bg: var(--chrome-start-menu-background, url(../../../assets/start-me
 .startMenuLists {
   display: flex;
   width: 100%;
-  height: 372px;
+  height: 373px;
 }
 
 .startMenuLeftList,
@@ -65,18 +63,24 @@ $start-menu-bg: var(--chrome-start-menu-background, url(../../../assets/start-me
   height: 100%;
 }
 
-// Marges de StartPanel.ProgList et StartPanel.PlacesList dans le thème.
+// Marges de StartPanel.ProgList (6, 4, 9, 5) et PlacesList (4, 6, 9, 5) dans le
+// thème, plus les deux pixels qu'Explorer laisse de chaque côté des entrées.
 .startMenuLeftList {
-  padding: 9px 4px 0 6px;
+  padding: 9px 6px 0 8px;
 }
 
 .startMenuRightList {
-  padding: 9px 6px 5px 4px;
+  padding: 9px 8px 5px 6px;
 }
 
-// « Tous les programmes » et son trait restent en bas de la colonne.
-.startMenuLeftList > :nth-last-child(2) {
-  margin: auto 13px 0 17px;
+.startMenuPrograms {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+// Le trait est à cinq pixels de « Tous les programmes » (marge basse de ProgList).
+.startMenuMore > :first-child {
+  margin-bottom: 2px;
 }
 
 .startMenuActions {

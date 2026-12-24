@@ -1,7 +1,6 @@
 /* Cadres des fenêtres : quatre filets, trois quand la fenêtre ne se redimensionne
    pas. Les autres modèles de couleurs ont les leurs dans `schemes/`. */
-:where(:root),
-[data-color-scheme='blue'] {
+:where(:root, [data-color-scheme]) {
   /* Matière des fenêtres, des menus et des barres ; l'argent la change en gris. */
   --face: #ece9d8;
   --face-light: #f3f4ed;
@@ -43,8 +42,8 @@
   --frame-bottom-fixed-inactive: linear-gradient(180deg, #7586dc 0px 1px, #6d74cd 1px 2px, #4f53bc 2px 3px);
 }
 
-/* Un aperçu en bleu sous un autre modèle : rien de l'autre ne doit rester. */
-[data-color-scheme='blue'] {
+/* Un aperçu sous un autre modèle : rien de l'autre ne doit rester. */
+:where([data-color-scheme]) {
   --chrome-active-close-button-active: initial;
   --chrome-active-close-button-default: initial;
   --chrome-active-close-button-hover: initial;
@@ -82,4 +81,89 @@
   --title-color-inactive: initial;
   --title-shadow: initial;
   --frame-joint: initial;
+  --button-edge: initial;
+  --caption-button-width: initial;
+  --chrome-start-button-active-background-center: initial;
+  --chrome-start-button-active-background-left: initial;
+  --chrome-start-button-active-background-right: initial;
+  --chrome-start-button-default-background-center: initial;
+  --chrome-start-button-default-background-left: initial;
+  --chrome-start-button-default-background-right: initial;
+  --chrome-start-button-hover-background-center: initial;
+  --chrome-start-button-hover-background-left: initial;
+  --chrome-start-button-hover-background-right: initial;
+  --chrome-start-menu-background: initial;
+  --chrome-taskbar-button-active-default-center: initial;
+  --chrome-taskbar-button-active-default-left: initial;
+  --chrome-taskbar-button-active-default-right: initial;
+  --chrome-taskbar-button-active-hover-center: initial;
+  --chrome-taskbar-button-active-hover-left: initial;
+  --chrome-taskbar-button-active-hover-right: initial;
+  --chrome-taskbar-button-inactive-default-center: initial;
+  --chrome-taskbar-button-inactive-default-left: initial;
+  --chrome-taskbar-button-inactive-default-right: initial;
+  --chrome-taskbar-button-inactive-hover-center: initial;
+  --chrome-taskbar-button-inactive-hover-left: initial;
+  --chrome-taskbar-button-inactive-hover-right: initial;
+  --chrome-taskbar-gradient: initial;
+  --chrome-taskbar-tools-background-center: initial;
+  --chrome-taskbar-tools-background-left: initial;
+  --combo-edge: initial;
+  --explorer-category: initial;
+  --explorer-category-art: initial;
+  --explorer-category-text: initial;
+  --explorer-category-title: initial;
+  --explorer-group: initial;
+  --explorer-group-edge: initial;
+  --explorer-group-end: initial;
+  --explorer-header: initial;
+  --explorer-heading: initial;
+  --explorer-heading-hover: initial;
+  --explorer-link: initial;
+  --explorer-link-hover: initial;
+  --explorer-pane-bottom: initial;
+  --explorer-pane-top: initial;
+  --explorer-primary: initial;
+  --explorer-primary-edge: initial;
+  --explorer-primary-end: initial;
+  --explorer-primary-group: initial;
+  --explorer-primary-heading: initial;
+  --explorer-primary-hover: initial;
+  --face-dark: initial;
+  --field-edge: initial;
+  --grip: initial;
+  --group-text: initial;
+  --header-face: initial;
+  --header-hot: initial;
+  --header-shade: initial;
+  --header-shade-dark: initial;
+  --off-edge: initial;
+  --off-face: initial;
+  --progress-width: initial;
+  --size-grip: initial;
+  --start-actions: initial;
+  --start-button-logo: initial;
+  --start-button-padding: initial;
+  --start-button-text: initial;
+  --start-button-width: initial;
+  --start-group-hot-text: initial;
+  --start-group-slice: initial;
+  --start-group-text: initial;
+  --start-group-width: initial;
+  --start-more-arrow-width: initial;
+  --start-item: initial;
+  --start-program: initial;
+  --tab-edge: initial;
+  --tab-hot: initial;
+  --tab-hot-edge: initial;
+  --taskbar-color: initial;
+  --taskbar-color-active: initial;
+  --taskbar-count-color: initial;
+  --taskbar-shadow: initial;
+  --tool-down: initial;
+  --tool-edge: initial;
+  --tool-edge-down: initial;
+  --tool-hot: initial;
+  --tray-color: initial;
+  --tray-shadow: initial;
 }
