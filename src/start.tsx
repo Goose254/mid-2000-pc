@@ -5,12 +5,14 @@ import { I18nextProvider } from 'react-i18next';
 import i18n from './i18n';
 import './index.css';
 import { watchClipboard } from './apps/ClipBook/clipboard';
+import { awaitCalls } from './apps/WinChat/conversation';
 import { installPixelText } from './common/pixelText/pixelText';
 import { installScrollbars } from './common/scrollbars/scrollbars';
 import { hostInfo } from './common/network/hosts';
 import { currentMachine } from './common/network/machine';
 import { receiveMessages } from './common/network/messages';
 import { reopenPrograms, resumeSession, watchSession } from './common/network/session';
+import { startSharing } from './common/network/shares';
 import { watchShutdown } from './common/network/shutdown';
 import { alignContextMenu } from './common/utils/contextMenuTiming';
 
@@ -21,6 +23,8 @@ export const start = (): void => {
   watchSession();
   watchShutdown();
   receiveMessages();
+  startSharing();
+  awaitCalls();
   if (currentMachine() === 'salon') document.title = hostInfo('salon').name;
   const { stage, programs } = resumeSession();
 

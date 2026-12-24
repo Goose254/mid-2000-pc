@@ -1,5 +1,6 @@
 /** Ouverture d'un fichier, d'un dossier ou d'une adresse Web avec ce qui sait le lire. */
 import { DriveLetter, extensionOf, fileKind, getBaseName, normalizePath, useFsStore } from '@/common/fs';
+import { findHost, sharesFiles } from '@/common/network/hosts';
 import { useAppsStore } from '@/common/stores/appsStore';
 import type { DriveLaunchArgs } from './Drives/launchArgs';
 import type { ExplorerLaunchArgs } from './Explorer/locations';
@@ -28,6 +29,13 @@ export const openPath = (path: string): OpenResult => {
 
   const fs = useFsStore.getState();
   const { launchApp } = useAppsStore.getState();
+  // « \\SALON » : l'ordinateur et ce qu'il partage.
+  const host = /^\\\\[^\\]+\\?$/.test(path) ? findHost(path.replace(/\\$/, '')) : null;
+  if (host) {
+    if (!sharesFiles(host)) return 'missing';
+    launchApp('explorer.exe', { location: { kind: 'host', name: host.name } } satisfies ExplorerLaunchArgs);
+    return 'opened';
+  }
   if (!fs.exists(path)) {
     // Lecteur vide : quel disque y mettre ?
     if (!/^[ade]:\\?$/i.test(path)) return 'missing';

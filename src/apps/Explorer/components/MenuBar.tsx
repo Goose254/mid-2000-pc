@@ -14,6 +14,7 @@ import { MenuBand } from '@/components/molecules/MenuBand/MenuBand';
 
 import { canCustomize, COMPUTER, folderLocation, locationTitle, SPECIAL_PATHS } from '../model';
 import { openHelp } from '@/apps/HelpCenter/openHelp';
+import { mapNetworkDrive, noDriveToUnmap, unmapNetworkDrive } from '@/apps/NetworkDrives/launch';
 import { useExplorer } from '../useExplorer';
 import { canRename } from '../items';
 import { ArchiveItem } from './ArchiveItem';
@@ -24,7 +25,7 @@ export const MenuBar: React.FC = () => {
   const { t } = useTranslation('Explorer');
   const { t: tTrash } = useTranslation('common', { keyPrefix: 'explorer.recycleBin' });
   const explorer = useExplorer();
-  const { state, dispatch, items, selectedItems, setDialog } = explorer;
+  const { state, dispatch, items, selectedItems, setDialog, setMessage } = explorer;
 
   const single = selectedItems.length === 1 ? selectedItems[0] : null;
   const isTrash = state.location.kind === 'trash';
@@ -161,8 +162,8 @@ export const MenuBar: React.FC = () => {
 
       <WindowToolbarMenuButton label={t('menu.tools.label')}>
         <FloatingMenu>
-          <MenuItem label={t('menu.tools.mapDrive')} disabled />
-          <MenuItem label={t('menu.tools.unmapDrive')} disabled />
+          <MenuItem label={t('menu.tools.mapDrive')} onClick={() => mapNetworkDrive()} />
+          <MenuItem label={t('menu.tools.unmapDrive')} onClick={() => noDriveToUnmap() ? setMessage({ title: t('network.unmapTitle'), text: t('network.nothingMapped'), icon: 'info' }) : unmapNetworkDrive()} />
           <MenuItem label={t('menu.tools.synchronize')} disabled />
           <MenuSeparator />
           <MenuItem label={t('menu.tools.folderOptions')} onClick={() => setDialog({ kind: 'folderOptions' })} />

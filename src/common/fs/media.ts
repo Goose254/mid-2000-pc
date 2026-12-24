@@ -3,10 +3,11 @@
  * `E:`. Fonctions pures ; le store (`fsStore.ts`) garde la boîte de disques et
  * ce qui est inséré.
  */
-import { DRIVE, DriveLetter, splitPath } from './paths';
+import { DRIVE, DriveLetter, NetworkLetter, SEPARATOR, splitPath, Volume } from './paths';
 import { BOOT_FILES, SYSTEM32 } from './systemFiles';
-import { byteLength, createFileNode, createFolderNode } from './tree';
-import type { FsFolderNode, FsMedium, FsNode, MediumKind } from './types';
+import { findShares, sameName } from './shares';
+import { byteLength, createFileNode, createFolderNode, resolveNode } from './tree';
+import type { FsFolderNode, FsMedium, FsNode, MediumKind, NetworkDisk } from './types';
 
 export const DRIVE_OF: Record<MediumKind, DriveLetter> = { floppy: 'A:', usb: 'E:', system: 'D:', audio: 'D:', cdr: 'D:', cdrw: 'D:' };
 
@@ -25,16 +26,45 @@ export const isRecordable = ({ kind }: FsMedium): boolean => kind === 'cdr' || k
 export const pendingFiles = (medium: FsMedium | null): FsNode[] =>
   medium && isRecordable(medium) ? (medium.root?.children.filter(({ pending }) => pending) ?? []) : [];
 
-export const mediumIn = (media: FsMedium[], drive: DriveLetter): FsMedium | null =>
+export const mediumIn = (media: FsMedium[], drive: Volume): FsMedium | null =>
   media.find(({ kind, isInserted }) => isInserted && DRIVE_OF[kind] === drive) ?? null;
 
-/** Racine du volume qui porte un chemin ; `null` si le lecteur est vide ou son disque jamais formaté. */
-export const volumeRoot = (disk: { root: FsFolderNode; media: FsMedium[] }, path: string): FsFolderNode | null => {
+/** Ce qu'il faut pour trouver un fichier, où qu'il soit. */
+export type AnyDisk = { root: FsFolderNode; media: FsMedium[]; network?: NetworkDisk };
+
+const isLocal = (drive: Volume): drive is DriveLetter => ['A:', 'C:', 'D:', 'E:'].includes(drive);
+
+/** Partage où mène un chemin du réseau, qu'il commence par un ordinateur ou par la lettre d'un lecteur réseau. */
+export const shareRoot = (disk: AnyDisk, path: string): FsFolderNode | null => {
   const { drive } = splitPath(path);
+  const { network } = disk;
+  if (!network || isLocal(drive)) return null;
+  if (!drive.startsWith(SEPARATOR)) {
+    const target = network.drives[drive as NetworkLetter];
+    return target ? shareRoot(disk, target) : null;
+  }
+  const [host, share] = drive.slice(2).split(SEPARATOR);
+  // Les partages de cet ordinateur sont sur son propre disque.
+  const folders = network.selfNames.some((name) => sameName(name, host))
+    ? findShares(disk.root).map(({ folder }) => folder)
+    : network.names.some((name) => sameName(name, host)) ? network.shares : [];
+  return folders.find((folder) => folder.share && sameName(folder.share.name, share)) ?? null;
+};
+
+/** Racine du volume qui porte un chemin ; `null` si le lecteur est vide, son disque jamais formaté ou l'ordinateur éteint. */
+export const volumeRoot = (disk: AnyDisk, path: string): FsFolderNode | null => {
+  const { drive } = splitPath(path);
+  if (!isLocal(drive)) {
+    const share = shareRoot(disk, path);
+    const target = disk.network?.drives[drive as NetworkLetter];
+    if (!share || !target) return share;
+    const folder = resolveNode(share, splitPath(target).segments);
+    return folder?.type === 'folder' ? folder : null;
+  }
   return drive === DRIVE ? disk.root : mediumIn(disk.media, drive)?.root ?? null;
 };
 
-/** Un lecteur amovible n'a pas de Corbeille : ce qu'on y supprime est perdu. */
+/** Un lecteur amovible, ou un dossier du réseau, n'a pas de Corbeille : ce qu'on y supprime est perdu. */
 export const isRemovable = (path: string): boolean => {
   try {
     return splitPath(path).drive !== DRIVE;

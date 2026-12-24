@@ -1,13 +1,18 @@
-/** Dossiers de Windows sans fichiers : Connexions réseau, Imprimantes et télécopieurs, Polices, Favoris réseau. */
+/** Dossiers de Windows sans fichiers : Connexions réseau, Imprimantes et télécopieurs, Polices, Favoris réseau et ordinateurs du groupe de travail. */
 import i18n from 'i18next';
 import { getAppById, getAppName } from '@/apps/registry';
 import { availableFonts } from '@/common/fonts';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { LanStatus, useNetworkStore } from '@/common/stores/networkStore';
 import { addPrinter, removePrinter, togglePrinter, usePrintersStore } from '@/common/stores/printersStore';
+import { useFsStore } from '@/common/fs';
+import { findShares } from '@/common/fs';
+import { findHost, Host, sharesFiles, visibleHosts } from '@/common/network/hosts';
+import { currentMachine } from '@/common/network/machine';
+import { useComputerStore } from '@/common/stores/computerStore';
 import type { ExplorerItem } from './items';
 import type { Location, SystemPlace } from './locations';
-import { SPECIAL_PATHS } from './locations';
+import { WORKGROUP } from './locations';
 
 import ConnectionIcon from '@/assets/icons/lan.svg';
 import ConnectionOffIcon from '@/assets/icons/lan-off.svg';
@@ -19,13 +24,18 @@ import FontFileIcon from '@/assets/icons/font-file.svg';
 import NetworkIcon from '@/assets/icons/network.svg';
 import PrinterIcon from '@/assets/icons/printer.svg';
 import PropertiesIcon from '@/assets/icons/task-properties.svg';
-import SharedFolderIcon from '@/assets/icons/shared-folder.svg';
+import ComputerIcon from '@/assets/icons/my-computer.svg';
+import NetworkFolderIcon from '@/assets/icons/network-folder.svg';
+import NetworkDriveIcon from '@/assets/icons/network-drive.svg';
+import WorkgroupIcon from '@/assets/icons/workgroup.svg';
 
 /** Action d'un élément : dans son menu contextuel, et dans le volet des tâches quand il est sélectionné. */
 export interface ItemCommand {
   label: string;
   icon: string;
   onClick?: () => void;
+  /** Emplacement où la même fenêtre se rend. */
+  location?: Location;
 }
 
 const text = (key: string, options?: Record<string, unknown>): string => i18n.t(`Explorer:system.${key}`, options);
@@ -34,12 +44,14 @@ const launch = (appId: string, args?: unknown) => () => void useAppsStore.getSta
 export const SYSTEM_ICONS: Record<SystemPlace, string> = {
   network: NetworkIcon,
   networkPlaces: NetworkIcon,
+  workgroup: WorkgroupIcon,
   printers: PrinterIcon,
   fonts: FontsIcon,
   administrative: AdministrativeIcon,
 };
 
-export const systemPlaceName = (place: SystemPlace): string => text(`${place}.name`);
+export const systemPlaceName = (place: SystemPlace): string =>
+  place === 'workgroup' ? useComputerStore.getState().workgroup : text(`${place}.name`);
 
 /** Raccourcis des « Outils d'administration ». */
 const ADMINISTRATIVE_APPS = ['compmgmt.msc', 'devmgmt.msc', 'dfrg.msc', 'eventvwr.msc', 'msinfo32.exe', 'services.msc', 'msconfig.exe'];
@@ -106,6 +118,41 @@ const printerItems = (): ExplorerItem[] => {
   );
 };
 
+/** Dossiers partagés d'un ordinateur ; un nom qui finit par `$` les cache. */
+export const sharesOf = (host: Host): string[] => {
+  if (!sharesFiles(host)) return [];
+  const { root, network } = useFsStore.getState();
+  const folders = host.id === currentMachine() ? findShares(root).map(({ folder }) => folder) : network.shares;
+  return folders.flatMap(({ share }) => (share && !share.name.endsWith('$') ? [share.name] : []));
+};
+
+const shareItem = (host: Host, share: string, hasHost: boolean): ExplorerItem => {
+  const path = `\\\\${host.name}\\${share}`;
+  const label = hasHost ? i18n.t('Explorer:network.shareOn', { share, host: host.name }) : share;
+  const type = text(hasHost ? 'sharedType' : 'shareType');
+  return makeItem(`share:${path}`, label, NetworkFolderIcon, {
+    typeLabel: type,
+    secondary: type,
+    path,
+    navigateTo: { kind: 'folder', path },
+    commands: [{ label: i18n.t('Explorer:menu.tools.mapDrive'), icon: NetworkDriveIcon, onClick: launch('netdrive.exe', { path }) }],
+  });
+};
+
+const hostItem = (host: Host): ExplorerItem =>
+  makeItem(`host:${host.name}`, host.description ? `${host.description} (${host.name})` : host.name, ComputerIcon, {
+    typeLabel: text('hostType'),
+    secondary: host.description ? '' : undefined,
+    comment: host.description,
+    navigateTo: { kind: 'host', name: host.name },
+  });
+
+/** Contenu d'un ordinateur du réseau. */
+export const hostItems = (name: string): ExplorerItem[] => {
+  const host = findHost(name);
+  return host ? sharesOf(host).map((share) => shareItem(host, share, false)) : [];
+};
+
 export const systemItems = (place: SystemPlace, lanStatus: LanStatus): ExplorerItem[] => {
   switch (place) {
     case 'network':
@@ -120,10 +167,10 @@ export const systemItems = (place: SystemPlace, lanStatus: LanStatus): ExplorerI
       return ADMINISTRATIVE_APPS.map(getAppById)
         .filter((app) => app !== undefined)
         .map((app) => makeItem(`tool:${app.id}`, getAppName(app), app.icons.large, { typeLabel: text('shortcutType'), secondary: text('shortcutType'), action: launch(app.id) }));
-    case 'networkPlaces': {
-      const location: Location = { kind: 'folder', path: SPECIAL_PATHS.sharedDocuments };
-      return [makeItem('shared', text('sharedDocs'), SharedFolderIcon, { typeLabel: text('sharedType'), secondary: text('sharedType'), navigateTo: location })];
-    }
+    case 'networkPlaces':
+      return visibleHosts().flatMap((host) => sharesOf(host).map((share) => shareItem(host, share, true)));
+    case 'workgroup':
+      return visibleHosts().map(hostItem);
   }
 };
 
@@ -133,12 +180,16 @@ const openPlace = (place: SystemPlace) => launch('explorer.exe', { location: { k
 export const systemTasks = (place: SystemPlace): ItemCommand[] => {
   switch (place) {
     case 'network':
-    case 'networkPlaces':
       return [
         { label: text('newConnection'), icon: NetworkIcon },
-        place === 'network'
-          ? { label: text('firewall'), icon: FirewallIcon, onClick: launch('firewall.cpl') }
-          : { label: text('viewConnections'), icon: NetworkIcon, onClick: openPlace('network') },
+        { label: text('firewall'), icon: FirewallIcon, onClick: launch('firewall.cpl') },
+      ];
+    case 'networkPlaces':
+    case 'workgroup':
+      return [
+        { label: text('addPlace'), icon: NetworkFolderIcon },
+        { label: text('viewConnections'), icon: ConnectionIcon, onClick: openPlace('network') },
+        ...(place === 'networkPlaces' ? [{ label: text('viewWorkgroup'), icon: WorkgroupIcon, location: WORKGROUP }] : []),
       ];
     case 'printers':
       return [

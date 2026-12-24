@@ -95,6 +95,10 @@
         "WZCSVC": {
             "name": "Wireless Zero Configuration",
             "text": "Provides automatic configuration for 802.11 adapters."
+        },
+        "lanmanserver": {
+            "name": "Server",
+            "text": "Supports file, print, and named-pipe sharing over the network for this computer. If this service is stopped, these functions will be unavailable."
         }
     },
     "console": {

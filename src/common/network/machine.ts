@@ -53,5 +53,5 @@ export const machineStorage = {
     ),
 };
 
-/** Base IndexedDB du disque. */
-export const diskDatabase = (): string => (current === 'salon' ? 'mid-2000-pc-salon' : 'mid-2000-pc');
+/** Base IndexedDB du disque d'un ordinateur. */
+export const diskDatabase = (machine: MachineId = current): string => (machine === 'salon' ? 'mid-2000-pc-salon' : 'mid-2000-pc');

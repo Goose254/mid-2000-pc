@@ -52,6 +52,11 @@ $sel: var(--selection, #316ac5);
   visibility: hidden;
 }
 
+.shareHand {
+  position: absolute;
+  inset: 0;
+}
+
 .shortcutArrow {
   position: absolute;
   left: 0;

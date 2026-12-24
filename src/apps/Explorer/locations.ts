@@ -20,7 +20,7 @@ export interface SearchQuery {
   kinds?: ('pictures' | 'music' | 'documents')[];
 }
 
-export type SystemPlace = 'network' | 'networkPlaces' | 'printers' | 'fonts' | 'administrative';
+export type SystemPlace = 'network' | 'networkPlaces' | 'workgroup' | 'printers' | 'fonts' | 'administrative';
 
 /** Un emplacement navigable de l'Explorateur. */
 export type Location =
@@ -29,12 +29,15 @@ export type Location =
   | { kind: 'trash' } // la Corbeille (liste `trash` du store FS)
   | { kind: 'control'; category?: string } // le Panneau de configuration, ou l'une de ses catégories
   | { kind: 'system'; place: SystemPlace } // un dossier de Windows sans fichiers (Connexions réseau, Polices...)
+  | { kind: 'host'; name: string } // un ordinateur du groupe de travail et ce qu'il partage
   | { kind: 'search'; query?: SearchQuery; folder?: string }; // une recherche faite, ou à faire (dans `folder`)
 
 export const COMPUTER: Location = { kind: 'computer' };
 export const TRASH: Location = { kind: 'trash' };
 export const CONTROL_PANEL: Location = { kind: 'control' };
 export const NETWORK_PLACES: Location = { kind: 'system', place: 'networkPlaces' };
+/** « Voir les ordinateurs du groupe de travail ». */
+export const WORKGROUP: Location = { kind: 'system', place: 'workgroup' };
 export const PRINTERS: Location = { kind: 'system', place: 'printers' };
 
 /** Chemins spéciaux reconnus (icônes + libellés dédiés). */

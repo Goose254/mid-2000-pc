@@ -27,7 +27,8 @@ const inbox = () => Object.keys(machineStorage.entries('salon')).filter((key) =>
 beforeEach(async () => {
   await i18n.changeLanguage('fr');
   vi.stubGlobal('window', { localStorage: createStorage() });
-  useUsersStore.setState({ currentUserId: useUsersStore.getState().users[0].id });
+  // Le compte d'origine porte le nom donné par la langue du premier lancement.
+  useUsersStore.setState(({ users: [user] }) => ({ users: [{ ...user, name: 'Utilisateur' }], currentUserId: user.id }));
 });
 
 afterEach(() => {

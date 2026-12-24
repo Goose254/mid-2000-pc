@@ -1,6 +1,6 @@
 /**
  * Fonctions PURES de normalisation et de manipulation de chemins « façon
- * Windows » (séparateur `\`, lecteur `C:`). Aucune dépendance au store : ces
+ * Windows » (séparateur `\`, lecteur `C:` ou partage `\\SALON\SharedDocs`). Aucune dépendance au store : ces
  * helpers sont directement testables.
  */
 import { FsError } from './errors';
@@ -8,6 +8,14 @@ import { FsError } from './errors';
 /** Disquette, disque dur, CD et clé USB. */
 export type DriveLetter = 'A:' | 'C:' | 'D:' | 'E:';
 export const DRIVES: readonly DriveLetter[] = ['A:', 'C:', 'D:', 'E:'];
+/** Lettres que l'on donne à un dossier partagé (« Connecter un lecteur réseau »), dans l'ordre où Windows les propose. */
+const NETWORK_LETTERS = ['Z', 'Y', 'X', 'W', 'V', 'U', 'T', 'S', 'R', 'Q', 'P', 'O', 'N', 'M', 'L', 'K', 'J', 'I', 'H', 'G', 'F'] as const;
+export type NetworkLetter = `${(typeof NETWORK_LETTERS)[number]}:`;
+export const NETWORK_DRIVES = NETWORK_LETTERS.map((letter): NetworkLetter => `${letter}:`);
+/** Racine d'un partage : `\\ordinateur\partage`. */
+export type ShareRoot = `\\\\${string}`;
+/** Ce qui peut commencer un chemin. */
+export type Volume = DriveLetter | NetworkLetter | ShareRoot;
 /** Le disque dur, où tout se trouve d'ordinaire. */
 export const DRIVE: DriveLetter = 'C:';
 /** Séparateur de chemin Windows. */
@@ -19,15 +27,15 @@ export const ROOT_PATH = `${DRIVE}${SEPARATOR}`;
 const INVALID_NAME_CHARS = /[\\/:*?"<>|]/;
 
 interface SplitPath {
-  /** Lecteur normalisé, ex. `C:`. */
-  drive: DriveLetter;
+  /** Lecteur normalisé, ex. `C:`, ou partage du réseau. */
+  drive: Volume;
   /** Segments normalisés, ex. `['WINDOWS', 'system32']`. */
   segments: string[];
 }
 
 /**
  * Découpe et valide un chemin. Accepte les séparateurs `\` et `/`, exige un
- * lecteur (`C:`) ou un chemin racine (`\...`, rattaché au lecteur par défaut).
+ * lecteur (`C:`), un partage (`\\SALON\SharedDocs`) ou un chemin racine (`\...`, rattaché au lecteur par défaut).
  * Résout `.` et `..`. Lève `FsError('EINVAL')` sur chemin invalide.
  */
 export const splitPath = (input: string): SplitPath => {
@@ -39,16 +47,21 @@ export const splitPath = (input: string): SplitPath => {
   const unified = input.trim().replace(/\//g, SEPARATOR);
 
   let rest = unified;
-  let drive: DriveLetter = DRIVE;
+  let drive: Volume = DRIVE;
 
+  const shareMatch = /^\\\\([^\\]+)\\+([^\\]+)(.*)$/.exec(unified);
   const driveMatch = /^([A-Za-z]):(.*)$/.exec(unified);
-  if (driveMatch) {
-    const known = DRIVES.find((letter) => letter[0] === driveMatch[1].toUpperCase());
+  if (shareMatch) {
+    // Le nom NetBIOS d'un ordinateur s'écrit en capitales.
+    drive = `\\\\${shareMatch[1].toUpperCase()}\\${shareMatch[2]}`;
+    rest = shareMatch[3];
+  } else if (driveMatch) {
+    const known = [...DRIVES, ...NETWORK_DRIVES].find((letter) => letter[0] === driveMatch[1].toUpperCase());
     if (!known) throw new FsError('EINVAL', `Lecteur inconnu : ${driveMatch[1]}:`, input);
     drive = known;
     rest = driveMatch[2];
-  } else if (!rest.startsWith(SEPARATOR)) {
-    // Ni lecteur ni racine : les chemins relatifs ne sont pas supportés.
+  } else if (!rest.startsWith(SEPARATOR) || rest.startsWith(SEPARATOR.repeat(2))) {
+    // Ni lecteur ni racine, ou un ordinateur sans partage.
     throw new FsError('EINVAL', `Chemin non absolu : ${input}`, input);
   }
 
@@ -70,8 +83,12 @@ export const splitPath = (input: string): SplitPath => {
   return { drive, segments };
 };
 
-/** Recompose un chemin normalisé à partir de segments (racine = `C:\`). */
-export const joinSegments = (segments: string[], drive: DriveLetter = DRIVE): string => `${drive}${SEPARATOR}${segments.join(SEPARATOR)}`;
+/** Le chemin commence-t-il par le nom d'un ordinateur ? */
+export const isNetworkPath = (input: string): boolean => /^[\\/]{2}[^\\/]/.test(input.trim());
+
+/** Recompose un chemin normalisé à partir de segments (racine = `C:\`, ou `\\SALON\SharedDocs`). */
+export const joinSegments = (segments: string[], drive: Volume = DRIVE): string =>
+  drive.startsWith(SEPARATOR) && segments.length === 0 ? drive : `${drive}${SEPARATOR}${segments.join(SEPARATOR)}`;
 
 /** Normalise un chemin en forme canonique (`C:\Foo\Bar`, racine = `C:\`). */
 export const normalizePath = (input: string): string => {

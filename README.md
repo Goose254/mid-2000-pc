@@ -40,7 +40,9 @@ complet avec ses fenêtres, sa barre des tâches et son menu Démarrer.
   Connexion Bureau à distance, invite de commandes (`dir`, `copy`, `tree`,
   fichiers `.bat`). Les documents s'impriment, avec mise en page et aperçu.
 - **Un deuxième PC, SALON** : le site ouvert dans un deuxième onglet est un autre
-  ordinateur, avec son disque et ses comptes. On lui envoie un message
+  ordinateur, avec son disque et ses comptes. Les deux se partagent des dossiers
+  (`\\SALON`, lecteurs réseau, onglet « Partage ») et se parlent lettre par
+  lettre dans « Conversation » (`winchat`). On lui envoie un message
   (`net send`), on l'éteint d'ici (`shutdown -s -m \\SALON`), et le Bureau à
   distance montre son vrai bureau, programmes en cours compris.
 - **Internet Explorer** : un petit Web d'époque livré avec le PC, historique,
@@ -158,7 +160,9 @@ serveur ni compte en ligne.
 (`?pc=salon`) ; un verrou du navigateur (Web Locks) garantit qu'un seul écran
 fait marcher chacun. SALON a sa base IndexedDB et ses clés `salon/…`. Chacun lit
 les réglages de l'autre et lui dépose messages et demandes d'arrêt, annoncés par
-l'événement `storage`. Le Bureau à distance est une `iframe` sur la page de
+l'événement `storage`. Les dossiers partagés de l'autre ont leur reflet dans
+`fsStore` ; ce qu'on y change part à sa page par un `BroadcastChannel`, ou va
+droit sur son disque, sous son verrou, si aucune page ne le montre. Le Bureau à distance est une `iframe` sur la page de
 SALON : il range sa session (programmes, places, textes non enregistrés), rend
 le verrou, et la rouvre de l'autre côté.
 

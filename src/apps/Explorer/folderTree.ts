@@ -1,6 +1,8 @@
 /** Arborescence des dossiers : volet « Dossiers » et choix d'un dossier. */
 import i18n from 'i18next';
 import { useFsStore } from '@/common/fs';
+import { visibleHosts } from '@/common/network/hosts';
+import { sharesOf } from './systemFolders';
 import {
   COMPUTER,
   CONTROL_PANEL,
@@ -9,6 +11,7 @@ import {
   driveLabel,
   drives,
   folderDisplayName,
+  hostLabel,
   folderIcon,
   folderLocation,
   Location,
@@ -20,7 +23,9 @@ import {
   sameLocation,
   SPECIAL_PATHS,
   TRASH,
+  WORKGROUP,
 } from './model';
+import WorkgroupIcon from '@/assets/icons/workgroup.svg';
 
 export interface TreeNode {
   /** Unique dans l'arbre, même quand deux nœuds mènent au même dossier. */
@@ -61,6 +66,25 @@ const folderNode = (parentId: string, path: string, showHidden: boolean): TreeNo
   };
 };
 
+/** Ordinateurs du groupe de travail, et ce que chacun partage. */
+const workgroupNode = (showHidden: boolean): TreeNode => ({
+  id: 'workgroup',
+  label: locationTitle(WORKGROUP),
+  icon: WorkgroupIcon,
+  location: WORKGROUP,
+  children: () =>
+    visibleHosts().map((host) => {
+      const id = `host:${host.name}`;
+      return {
+        id,
+        label: hostLabel(host.name),
+        icon: MyComputerIcon,
+        location: { kind: 'host', name: host.name },
+        children: () => sharesOf(host).map((share) => ({ ...folderNode(id, `\\\\${host.name}\\${share}`, showHidden), label: share })),
+      };
+    }),
+});
+
 /** Racine de l'arbre : le Bureau et ce qu'il contient. */
 export const desktopNode = (showHidden: boolean): TreeNode => ({
   id: 'desktop',
@@ -90,7 +114,7 @@ export const desktopNode = (showHidden: boolean): TreeNode => ({
         folderNode('computer', SPECIAL_PATHS.sharedDocuments, showHidden),
       ],
     },
-    { id: 'networkPlaces', label: locationTitle(NETWORK_PLACES), icon: NetworkPlacesIcon, location: NETWORK_PLACES, children: leaf },
+    { id: 'networkPlaces', label: locationTitle(NETWORK_PLACES), icon: NetworkPlacesIcon, location: NETWORK_PLACES, children: () => [workgroupNode(showHidden)] },
     { id: 'trash', label: locationTitle(TRASH), icon: RecycleIcon, location: TRASH, children: leaf },
     ...subfolders('desktop', SPECIAL_PATHS.desktop, showHidden),
   ],
@@ -117,7 +141,7 @@ const contains = (location: Location | null, target: Location): boolean =>
  */
 export const findInTree = (root: TreeNode, target: Location): TreeNode[] => {
   if (root.location && sameLocation(root.location, target)) return [root];
-  const isVirtual = root.id === 'desktop' || root.id === 'computer';
+  const isVirtual = ['desktop', 'computer', 'networkPlaces', 'workgroup'].includes(root.id) || root.id.startsWith('host:');
   if (!isVirtual && !contains(root.location, target)) return [];
   for (const child of root.children()) {
     const path = findInTree(child, target);

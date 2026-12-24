@@ -11,11 +11,14 @@
 import { systemNow } from '../utils/systemClock';
 import { create } from 'zustand';
 import { FsError } from './errors';
-import { DRIVE_OF, emptyVolume, isRecordable, isRemovable, isValidLabel, mediumIn, occupiedBytes, volumeRoot } from './media';
+import { AnyDisk, DRIVE_OF, emptyVolume, isRecordable, isRemovable, isValidLabel, mediumIn, occupiedBytes, shareRoot, volumeRoot } from './media';
 import { createInitialFs, loadFs, saveFs } from './persistence';
+import { applyChanges, diffFolder, findShares, FsChange, sameName, stopSharing } from './shares';
 import {
   DRIVE,
   DriveLetter,
+  DRIVES,
+  NetworkLetter,
   assertValidName,
   childPath,
   isSameOrDescendant,
@@ -32,10 +35,10 @@ import {
   reassignIds,
   resolveNode,
 } from './tree';
-import { FsAttributes, FsDirEntry, FsFolderNode, FolderLook, FsMedium, FsNode, FsStat, TrashItem } from './types';
+import { FsAttributes, FsDirEntry, FsFolderNode, FolderLook, FolderShare, FsMedium, FsNode, FsStat, NetworkDisk, TrashItem } from './types';
 
-/** Le disque dur et la boîte de disques. */
-type Disk = { root: FsFolderNode; media: FsMedium[] };
+/** Le disque dur, la boîte de disques et le reflet du réseau. */
+type Disk = AnyDisk & { network: NetworkDisk };
 
 /** Résout un nœud à partir d'un chemin (peut lever EINVAL si chemin invalide). */
 const resolveByPath = (disk: Disk, path: string): FsNode | null => {
@@ -48,6 +51,8 @@ const readable = (disk: Disk, path: string): FsFolderNode => {
   const { drive } = splitPath(path);
   const volume = volumeRoot(disk, path);
   if (volume) return volume;
+  if (/^[a-z]:$/i.test(drive) && !DRIVES.some((letter) => letter === drive) && !disk.network?.drives[drive as NetworkLetter]) throw new FsError('EINVAL', `Lecteur inconnu : ${drive}`, path);
+  if (!DRIVES.some((letter) => letter === drive)) throw new FsError('ENETPATH', `Partage introuvable : ${drive}`, path);
   throw new FsError(mediumIn(disk.media, drive) ? 'EUNFORMATTED' : 'ENOTREADY', `Lecteur illisible : ${drive}`, path);
 };
 
@@ -69,6 +74,7 @@ const NEW = '\u0000';
 const writable = (disk: Disk, path: string): FsFolderNode => {
   const volume = readable(disk, path);
   const { drive, segments } = splitPath(path);
+  if (shareRoot(disk, path)?.share?.isWritable === false) throw new FsError('EACCES', `Partage en lecture seule : ${drive}`, path);
   const medium = mediumIn(disk.media, drive);
   if (!medium || medium.kind === 'floppy' || medium.kind === 'usb') return volume;
   const burned = segments.length > 0 ? findChild(volume, segments[0]) : undefined;
@@ -99,6 +105,7 @@ const toStat = (node: FsNode, path: string): FsStat => ({
   readOnly: node.readOnly ?? false,
   hidden: node.hidden ?? false,
   ...(node.pending && { pending: true }),
+  ...(node.type === 'folder' && node.share && { isShared: true }),
   path,
 });
 
@@ -108,6 +115,14 @@ const compareNodes = (a: FsNode, b: FsNode): number => {
   return a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' });
 };
 
+const NO_NETWORK: NetworkDisk = { selfNames: [], names: [], shares: [], drives: {} };
+
+/** Prévenu de ce qui change dans un dossier partagé de l'autre ordinateur ; `common/network/shares.ts` le lui fait savoir. */
+let reportToNetwork: (share: string, changes: FsChange[]) => void = () => undefined;
+export const onNetworkWrite = (listener: typeof reportToNetwork): void => {
+  reportToNetwork = listener;
+};
+
 export interface FsState {
   /** Racine du lecteur `C:`. */
   root: FsFolderNode;
@@ -115,6 +130,8 @@ export interface FsState {
   trash: TrashItem[];
   /** Disquettes, CD et clé USB, insérés ou dans leur boîte. */
   media: FsMedium[];
+  /** Dossiers partagés de l'autre ordinateur, et lecteurs réseau. */
+  network: NetworkDisk;
 
   // --- Lecture ---
   /** Nœud à ce chemin, `null` s'il n'existe pas ou si le lecteur est vide. */
@@ -164,6 +181,14 @@ export interface FsState {
   /** Onglet « Personnaliser » : l'apparence d'un dossier, et au besoin de tout ce qu'il contient. */
   setFolderLook: (path: string, look: FolderLook, isRecursive?: boolean) => void;
 
+  // --- Réseau ---
+  /** Partage un dossier du disque dur, ou cesse de le partager. */
+  setShare: (path: string, share: FolderShare | null) => void;
+  /** Applique ce que l'autre ordinateur a fait dans un dossier partagé d'ici. */
+  receiveChanges: (share: string, changes: FsChange[]) => void;
+  /** Le reflet du réseau a changé. */
+  setNetwork: (network: Partial<NetworkDisk>) => void;
+
   // --- Lecteurs amovibles ---
   /** Glisse un disque dans son lecteur, à la place de celui qui y était. */
   insertMedium: (id: string) => void;
@@ -200,11 +225,15 @@ export const useFsStore = create<FsState>((set, get) => {
     mutate: (disk: Disk, trash: TrashItem[]) => Disk & { trash: TrashItem[] },
   ): void => {
     set((state) => {
-      const disk = { root: cloneNode(state.root), media: structuredClone(state.media) };
+      const disk = { root: cloneNode(state.root), media: structuredClone(state.media), network: { ...state.network, shares: state.network.shares.map(cloneNode) } };
       const trash = state.trash.slice();
       const next = mutate(disk, trash);
       settle(state.media, next.media);
       saveFs(next);
+      next.network?.shares.forEach((folder, index) => {
+        const changes = diffFolder(state.network.shares[index], folder);
+        if (changes.length > 0) reportToNetwork(folder.share!.name, changes);
+      });
       return next;
     });
   };
@@ -213,6 +242,7 @@ export const useFsStore = create<FsState>((set, get) => {
     root: initial.root,
     trash: initial.trash,
     media: initial.media,
+    network: NO_NETWORK,
     node: (path) => {
       try {
         return resolveByPath(get(), path);
@@ -395,6 +425,7 @@ export const useFsStore = create<FsState>((set, get) => {
         srcParent.modifiedAt = now;
         // « À graver » ne vaut que sur le CD.
         delete node.pending;
+        stopSharing(node);
         dest.children.push(node);
         dest.modifiedAt = now;
         return { ...disk, trash };
@@ -435,6 +466,7 @@ export const useFsStore = create<FsState>((set, get) => {
         reassignIds(copyNode, now);
         copyNode.name = targetName;
         delete copyNode.pending;
+        stopSharing(copyNode);
         dest.children.push(copyNode);
         dest.modifiedAt = now;
         return { ...disk, trash };
@@ -457,7 +489,8 @@ export const useFsStore = create<FsState>((set, get) => {
         const now = systemNow();
         parent.children = parent.children.filter((child) => child !== node);
         parent.modifiedAt = now;
-        // Disquette, CD et clé n'ont pas de Corbeille.
+        stopSharing(node);
+        // Disquette, CD, clé et réseau n'ont pas de Corbeille.
         if (isRemovable(path)) return { ...disk, trash };
 
         const trashItem: TrashItem = {
@@ -517,6 +550,30 @@ export const useFsStore = create<FsState>((set, get) => {
         if (isRecursive) spread(node);
         return { ...disk, trash };
       }),
+
+    setShare: (path, share) =>
+      applyMutation((disk, trash) => {
+        const node = resolveNode(disk.root, splitPath(path).segments);
+        if (splitPath(path).drive !== DRIVE || node?.type !== 'folder') throw new FsError('ENOTDIR', `Ne se partage pas : ${path}`, path);
+        if (!share) delete node.share;
+        else {
+          if (findShares(disk.root).some(({ folder }) => folder !== node && sameName(folder.share.name, share.name))) {
+            throw new FsError('EEXIST', `Nom de partage déjà pris : ${share.name}`, path);
+          }
+          node.share = share;
+        }
+        return { ...disk, trash };
+      }),
+
+    receiveChanges: (share, changes) =>
+      applyMutation((disk, trash) => {
+        const target = findShares(disk.root).find(({ folder }) => sameName(folder.share.name, share));
+        if (target?.folder.share.isWritable) applyChanges(target.folder, changes);
+        return { ...disk, trash };
+      }),
+
+    // Les vues relisent les dossiers quand `root` change : il change avec tout ce qu'on peut y voir.
+    setNetwork: (network) => set((state) => ({ network: { ...state.network, ...network }, root: { ...state.root } })),
 
     insertMedium: (id) =>
       applyMutation((disk, trash) => {

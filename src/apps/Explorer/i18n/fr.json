@@ -23,7 +23,9 @@
             "autoPlay": "Exécution automatique",
             "extractAll": "Extraire tout...",
             "burn": "Graver ces fichiers sur le CD-ROM",
-            "eraseDisc": "Effacer ce CD-RW"
+            "eraseDisc": "Effacer ce CD-RW",
+            "share": "Partage et sécurité...",
+            "disconnect": "Déconnecter"
         },
         "edit": {
             "label": "Edition",
@@ -116,7 +118,8 @@
         "lastWeek": "La semaine dernière",
         "older": "Plus ancien",
         "pending": "Fichiers prêts à être gravés sur le CD",
-        "burned": "Fichiers actuellement sur le CD"
+        "burned": "Fichiers actuellement sur le CD",
+        "network": "Lecteurs réseau"
     },
     "drive": {
         "C": "Disque local (C:)",
@@ -127,7 +130,9 @@
         "cd": "Lecteur CD",
         "E": "Disque amovible (E:)",
         "removable": "Disque amovible",
-        "audio": "CD audio (D:)"
+        "audio": "CD audio (D:)",
+        "network": "Lecteur réseau",
+        "networkOff": "Lecteur réseau déconnecté"
     },
     "type": {
         "system": "Dossier système",
@@ -226,7 +231,8 @@
         "extract": "Extraire tous les fichiers",
         "discardQuestion": "Voulez-vous vraiment supprimer les fichiers du CD ?",
         "videos": "Gestion des vidéos",
-        "playVideos": "Lire tout"
+        "playVideos": "Lire tout",
+        "disconnect": "Déconnecter ce lecteur"
     },
     "details": {
         "fileSystem": "Système de fichiers : {{value}}",
@@ -543,13 +549,19 @@
         "duplicate": "Créer une copie",
         "deletePrinter": "Supprimer cette imprimante",
         "fontType": "Fichier de police TrueType",
-        "sharedDocs": "Documents partagés sur Ordinateur local",
         "sharedType": "Réseau local",
         "administrative": {
             "name": "Outils d'administration",
             "tasks": "Outils d'administration"
         },
-        "shortcutType": "Raccourci"
+        "shortcutType": "Raccourci",
+        "workgroup": {
+            "tasks": "Tâches du réseau"
+        },
+        "viewWorkgroup": "Voir les ordinateurs du groupe de travail",
+        "addPlace": "Ajouter un Favori réseau",
+        "shareType": "Dossier partagé",
+        "hostType": "Ordinateur"
     },
     "userDocuments": "Documents de {{name}}",
     "mail": {
@@ -584,5 +596,29 @@
             "musicAlbum": "Album de musique (préférable pour les pistes d'un album)",
             "videos": "Vidéos"
         }
+    },
+    "network": {
+        "shareOn": "{{share}} sur {{host}}",
+        "driveOn": "{{share}} sur '{{host}}'",
+        "notAccessible": "{{path}} n'est pas accessible. Vous ne disposez peut-être pas des autorisations nécessaires pour utiliser cette ressource réseau. Contactez l'administrateur de ce serveur pour savoir si vous disposez des autorisations d'accès.\n\nLe chemin réseau n'a pas été trouvé.",
+        "nothingMapped": "Vous n'avez aucun lecteur en réseau à déconnecter.",
+        "unmapTitle": "Déconnecter un lecteur réseau"
+    },
+    "sharing": {
+        "tab": "Partage",
+        "local": "Partage local et sécurité",
+        "localText": "Pour partager ce dossier avec d'autres utilisateurs de cet ordinateur uniquement, placez-le dans le dossier <documents>Documents partagés</documents>.",
+        "privateText": "Pour rendre ce dossier et ses sous-dossiers confidentiels et être le seul à y avoir accès, sélectionnez la case à cocher suivante.",
+        "private": "Rendre ce dossier confidentiel",
+        "network": "Partage réseau et sécurité",
+        "networkText": "Pour partager ce dossier avec des utilisateurs réseau et d'autres utilisateurs de cet ordinateur, sélectionnez la première case à cocher et entrez le nom du partage.",
+        "share": "Partager ce dossier sur le réseau",
+        "name": "Nom du partage :",
+        "writable": "Autoriser les utilisateurs réseau à modifier mes fichiers",
+        "system": "Toutes les options de cet onglet sont désactivées car ce dossier est utilisé par le système d'exploitation.",
+        "rootWarning": "Pour protéger votre ordinateur des accès non autorisés, le partage de la racine d'un lecteur est déconseillé.",
+        "rootAnyway": "Si, malgré les risques, vous souhaitez quand même partager la racine du lecteur, cliquez ici",
+        "badName": "Le nom de partage que vous avez spécifié n'est pas valide. Vous devez entrer un nom de partage valide pour créer le partage.",
+        "usedName": "Ce nom de partage existe déjà."
     }
 }

@@ -34,7 +34,7 @@ describe('normalisation des chemins', () => {
 
   it('rejette un chemin vide, un lecteur inconnu, un chemin relatif et une remontée hors racine', () => {
     expect(() => normalizePath('   ')).toThrow(FsError);
-    expect(() => normalizePath('Z:\\x')).toThrow(FsError);
+    expect(() => normalizePath('B:\\x')).toThrow(FsError);
     expect(() => normalizePath('dossier\\relatif')).toThrow(FsError);
     expect(() => normalizePath('C:\\..')).toThrow(FsError);
   });

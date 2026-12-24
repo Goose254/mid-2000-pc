@@ -12,7 +12,8 @@ import React, { useEffect, useMemo, useReducer, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { openPath } from '@/apps/openPath';
-import { FsError, getBaseName, getParentPath, isRecordable, useFsStore } from '@/common/fs';
+import { FsError, getBaseName, getParentPath, isNetworkPath, isRecordable, useFsStore } from '@/common/fs';
+import { findHost, sharesFiles } from '@/common/network/hosts';
 import type { FsDirEntry } from '@/common/fs';
 import {
   createEntry,
@@ -43,6 +44,7 @@ import {
   COMPUTER,
   CONTROL_PANEL,
   driveAt,
+  driveLabel,
   drives,
   FOLDER_ICONS,
   folderLocation,
@@ -51,6 +53,7 @@ import {
   Location,
   locationIcon,
   locationTitle,
+  NETWORK_PLACES,
   parentLocation,
   SPECIAL_PATHS,
   TRASH,
@@ -58,7 +61,7 @@ import {
 } from './model';
 import type { ExplorerLaunchArgs } from './locations';
 import { searchFiles } from './search';
-import { systemItems } from './systemFolders';
+import { hostItems, systemItems } from './systemFolders';
 import { explorerReducer, initialExplorerState } from './state';
 import { isTrashItem, restoreTrashItems, trashItemId } from './trash';
 import { ContextMenuState, DialogState, ExplorerContext, ExplorerContextValue, MessageState } from './useExplorer';
@@ -91,6 +94,8 @@ const readItems = (location: Location, showHidden: boolean, lanStatus: LanStatus
       return useFolderOptionsStore.getState().options.classicControlPanel ? APPLETS.map(appletToItem) : [];
     case 'system':
       return systemItems(location.place, lanStatus);
+    case 'host':
+      return hostItems(location.name);
     case 'search':
       return location.query
         ? searchFiles(location.query, showHidden).map((entry) => ({ ...entryToItem(entry), origin: getParentPath(entry.path) ?? '' }))
@@ -149,6 +154,7 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({
         { title: t('group.files'), items: all.filter((item) => item.kind === 'folder'), isSorted: true },
         { title: t('group.hardDisks'), items: all.filter((item) => item.drive?.group === 'hdd') },
         { title: t('group.removable'), items: all.filter((item) => item.drive?.group === 'removable') },
+        { title: t('group.network'), items: all.filter((item) => item.drive?.group === 'network') },
       ].map(({ title, items: found, isSorted }) => ({ title, items: isSorted ? found : sortItems(found, sortKey, sortDir) }));
       return { groups: computerGroups, items: computerGroups.flatMap((group) => group.items) };
     }
@@ -187,9 +193,13 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({
     const fs = useFsStore.getState();
     let existing: string | null = currentFolderPath;
     while (existing !== null && !fs.exists(existing)) existing = getParentPath(existing);
+    if (existing === currentFolderPath) return;
+    // L'autre ordinateur ne répond plus : la fenêtre reste où elle en était, avec un message.
+    const isAway = existing === null && (isNetworkPath(currentFolderPath) || driveAt(currentFolderPath)?.target !== undefined);
+    if (isAway) setMessage({ title: locationTitle(folderLocation(currentFolderPath)), text: t('network.notAccessible', { path: currentFolderPath }), icon: 'error' });
     // Disque retiré : il ne reste que le Poste de travail.
-    if (existing !== currentFolderPath) dispatch({ type: 'replace', location: existing === null ? COMPUTER : folderLocation(existing) });
-  }, [root, currentFolderPath]);
+    dispatch({ type: 'replace', location: existing !== null ? folderLocation(existing) : isAway ? NETWORK_PLACES : COMPUTER });
+  }, [root, currentFolderPath, t]);
 
   const showError = (title: string, text: string | null) => {
     if (text !== null) setMessage({ title, text, icon: 'error' });
@@ -209,6 +219,10 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({
 
   /** Lecteur vide : quel disque y mettre ? Disque neuf : on propose de le formater. */
   const prepareDrive = (drive: VirtualDrive) => {
+    if (drive.target) {
+      showError(driveLabel(drive), t('network.notAccessible', { path: `${drive.id}:\\` }));
+      return;
+    }
     const letter = letterOf(drive);
     if (!drive.medium) {
       askMedium(letter, true);
@@ -249,7 +263,11 @@ export const ExplorerProvider: React.FC<ExplorerProviderProps> = ({
       return fs.exists(typed) ? fs.stat(typed) : null;
     })();
 
+    const host = /^\\\\[^\\]+\\?$/.test(typed) ? findHost(typed.replace(/\\$/, '')) : null;
+
     if (known) navigate(known);
+    else if (host && sharesFiles(host)) navigate({ kind: 'host', name: host.name });
+    else if (isNetworkPath(typed) && !stat) showError(typed, t('network.notAccessible', { path: typed }));
     else if (stat?.type === 'folder') navigate(folderLocation(stat.path));
     else if (stat) openFile(stat.path);
     else if (/^(https?:\/\/|www\.)/i.test(typed)) openPath(typed);

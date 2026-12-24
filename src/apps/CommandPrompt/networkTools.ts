@@ -6,11 +6,15 @@ import { changeService, serviceState, ServiceId, SERVICES } from '@/common/store
 import { useSystemStore } from '@/common/stores/systemStore';
 import { useUsersStore } from '@/common/stores/usersStore';
 import { systemNow } from '@/common/utils/systemClock';
-import { findHost, Host, hostInfo, isReachable, isRemoteAdmin, visibleHosts } from '@/common/network/hosts';
+import { findHost, Host, hostInfo, isReachable, isRemoteAdmin, sharesFiles, visibleHosts } from '@/common/network/hosts';
 import { currentMachine } from '@/common/network/machine';
 import { sendMessage } from '@/common/network/messages';
 import type { PendingShutdown } from '@/common/network/power';
 import { abortShutdown, scheduleShutdown } from '@/common/network/shutdown';
+import { applySharing, canShare, isUsedByWindows } from '@/components/organisms/PropertiesDialog/sharing';
+import { sharesOf } from '@/apps/Explorer/systemFolders';
+import { findShares, NETWORK_DRIVES, NetworkLetter, sameName, useFsStore } from '@/common/fs';
+import { mapDrive, unmapDrive } from '@/common/network/shares';
 import type { CommandResult } from './shell';
 
 const t = (key: string, options: Record<string, unknown> = {}): string =>
@@ -19,7 +23,7 @@ const t = (key: string, options: Record<string, unknown> = {}): string =>
 const serviceName = (id: ServiceId): string => i18n.t(`Administration:service.${id}.name`);
 
 /** Erreurs expliquées par `net helpmsg`. */
-const NET_ERRORS = [5, 53, 1058, 2182, 2185, 2191, 2273, 3521, 3722];
+const NET_ERRORS = [5, 53, 67, 85, 1058, 2116, 2118, 2250, 2310, 2182, 2185, 2191, 2273, 3521, 3722];
 
 const failure = (lines: string[]): CommandResult => ({ text: lines.join('\n\n'), failed: true });
 
@@ -77,10 +81,79 @@ const stop = (name: string): CommandResult => {
 const view = (target: string): CommandResult => {
   if (target !== '') {
     const host = findHost(target);
-    return host && isReachable(host) ? { text: t('net.empty') } : systemError(53);
+    if (!host || !sharesFiles(host)) return systemError(53);
+    const { drives } = useFsStore.getState().network;
+    const rows = sharesOf(host).map((share) => {
+      const used = NETWORK_DRIVES.find((letter) => drives[letter] && sameName(drives[letter], `\\\\${host.name}\\${share}`)) ?? '';
+      return share.padEnd(16) + t('net.disk').padEnd(9) + used;
+    });
+    if (rows.length === 0) return { text: t('net.empty') };
+    return { text: [t('net.sharedOn', { name: `\\\\${host.name}` }), '', host.description, '', t('net.shareColumns'), '', '-'.repeat(79), ...rows, t('net.done')].join('\n') };
   }
   const rows = visibleHosts().map(({ name, description }) => `\\\\${name}`.padEnd(23) + description);
   return { text: [t('net.servers'), '', '-'.repeat(79), ...rows, t('net.done')].join('\n') };
+};
+
+/** `net use` : les lecteurs réseau. */
+const networkUse = (args: string[]): CommandResult => {
+  const options = args.filter((arg) => arg.startsWith('/')).map((arg) => arg.toLowerCase());
+  const [device = '', path = ''] = args.filter((arg) => !arg.startsWith('/'));
+  const { network, stat } = useFsStore.getState();
+  const isMapped = (letter: string): letter is NetworkLetter => network.drives[letter as NetworkLetter] !== undefined;
+  const isKept = !options.includes('/persistent:no');
+
+  if (device === '') {
+    const used = [...NETWORK_DRIVES].reverse().filter(isMapped);
+    if (used.length === 0) return { text: [t('net.remembered'), '', t('net.empty')].join('\n') };
+    const rows = used.map((letter) =>
+      (stat(`${letter}\\`) ? 'OK' : t('net.unavailable')).padEnd(13) + letter.padEnd(10) + `${network.drives[letter]} `.padEnd(26) + t('net.microsoft'));
+    return { text: [t('net.remembered'), '', '', t('net.useColumns'), '', '-'.repeat(79), ...rows, t('net.done')].join('\n') };
+  }
+
+  const letter = device.toUpperCase();
+  if (options.some((option) => /^\/d(el(ete)?)?$/.test(option))) {
+    const removed = device === '*' ? NETWORK_DRIVES.filter(isMapped) : NETWORK_DRIVES.filter((known) => isMapped(known) && (known === letter || sameName(network.drives[known]!, device)));
+    if (removed.length === 0) return netError(2250);
+    removed.forEach(unmapDrive);
+    return { text: removed.map((known) => t('net.deleted', { name: known })).join('\n') };
+  }
+
+  const target = (path || device).replace(/\\+$/, '');
+  if (!/^\\\\[^\\]+\\[^\\]/.test(target)) return usage('use');
+  const host = findHost(target.slice(2).split('\\')[0]);
+  if (!host || !sharesFiles(host)) return systemError(53);
+  if (stat(target)?.type !== 'folder') return systemError(67);
+  if (path === '') return { text: t('net.done') };
+  const chosen = device === '*' ? NETWORK_DRIVES.find((known) => !isMapped(known)) : NETWORK_DRIVES.find((known) => known === letter);
+  if (!chosen) return /^[a-z]:$/i.test(device) ? systemError(85) : usage('use');
+  if (isMapped(chosen)) return systemError(85);
+  mapDrive(chosen, target, isKept);
+  return { text: device === '*' ? `${t('net.connected', { letter: chosen, path: useFsStore.getState().network.drives[chosen] })}\n\n${t('net.done')}` : t('net.done') };
+};
+
+/** `net share` : ce que cet ordinateur partage. */
+const share = (args: string[], rest: string): CommandResult => {
+  const shares = findShares(useFsStore.getState().root);
+  const definition = rest.replace(/\s\/\S+/g, '').trim().replace(/"/g, '');
+  if (definition === '') {
+    const rows = shares.map(({ folder, path }) => (folder.share.name.length > 12 ? `${folder.share.name}\n${' '.repeat(13)}` : folder.share.name.padEnd(13)) + path);
+    return { text: ['', t('net.ownColumns'), '', '-'.repeat(79), ...rows, t('net.done')].join('\n') };
+  }
+  const [name, path] = definition.split(/=(.*)/s);
+  const known = shares.find(({ folder }) => sameName(folder.share.name, name));
+  if (args.some((arg) => /^\/d(el(ete)?)?$/i.test(arg))) {
+    if (!known) return netError(2310);
+    useFsStore.getState().setShare(known.path, null);
+    return { text: t('net.deleted', { name: known.folder.share.name }) };
+  }
+  if (path === undefined) {
+    return known ? { text: `${t('net.shareName').padEnd(21)}${known.folder.share.name}\n${t('net.path').padEnd(21)}${known.path}\n${t('net.done')}` } : netError(2310);
+  }
+  if (known) return netError(2118);
+  if (useFsStore.getState().stat(path)?.type !== 'folder') return netError(2116);
+  if (!canShare(path) || isUsedByWindows(path)) return systemError(5);
+  const failed = applySharing(path, { isShared: true, name, isWritable: false });
+  return failed ? failure([failed]) : { text: t('net.shared', { name }) };
 };
 
 export const net = (args: string[], rest: string): CommandResult => {
@@ -89,12 +162,14 @@ export const net = (args: string[], rest: string): CommandResult => {
   // « net help send » vaut « net send /? ».
   const asksHelp = verb.toLowerCase() === 'help' || others.some((arg) => arg === '/?' || arg.toLowerCase() === '/help');
   const topic = (verb.toLowerCase() === 'help' ? others[0] ?? '' : verb).toLowerCase();
-  if (asksHelp) return usage(['send', 'start', 'stop', 'view', 'helpmsg'].includes(topic) ? topic : 'net');
+  if (asksHelp) return usage(['send', 'share', 'start', 'stop', 'use', 'view', 'helpmsg'].includes(topic) ? topic : 'net');
   const name = after.trim().replace(/^"|"$/g, '');
   switch (verb.toLowerCase()) {
     case 'send': return send(others, after);
+    case 'share': return share(others, after);
     case 'start': return start(name);
     case 'stop': return stop(name);
+    case 'use': return networkUse(others);
     case 'view': return view(name);
     case 'helpmsg': {
       const code = Number(others[0]);

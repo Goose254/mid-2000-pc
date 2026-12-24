@@ -33,6 +33,8 @@ import OnScreenKeyboardIcon from '@/assets/icons/on-screen-keyboard.svg';
 import KeyboardIcon from '@/assets/icons/keyboard.svg';
 import MouseIcon from '@/assets/icons/mouse.svg';
 import AccessibilityIcon from '@/assets/icons/accessibility.svg';
+import NetworkDriveIcon from '@/assets/icons/network-drive.svg';
+import WinChatIcon from '@/assets/icons/winchat-idle.png';
 import PowerIcon from '@/assets/icons/power.svg';
 import GamepadIcon from '@/assets/icons/gamepad.svg';
 import SecurityIcon from '@/assets/icons/security.svg';
@@ -82,6 +84,7 @@ import NewShortcutIcon from '@/assets/icons/program.svg';
 import SafeRemovalIcon from '@/assets/icons/safe-removal.svg';
 import type { ExtractLaunchArgs, ShortcutLaunchArgs } from './ShellWizards/launchArgs';
 import type { BurnLaunchArgs, DriveLaunchArgs } from './Drives/launchArgs';
+import type { MapDriveLaunchArgs } from './NetworkDrives/launchArgs';
 import type { PictureViewerLaunchArgs } from './PictureViewer/main';
 import type { CommandPromptLaunchArgs } from './CommandPrompt/main';
 import HelpIcon from '@/assets/icons/help.svg';
@@ -931,6 +934,35 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     multiInstance: false,
     defaultWindowSize: { width: 411, height: 212 },
     load: () => import('./RemoteDesktop/main').then((module) => module.RemoteDesktopApp),
+  }),
+  // Comme sous Windows XP, elle ne se lance que par « Exécuter ».
+  defineApp({
+    id: 'winchat.exe',
+    executables: ['winchat.exe'],
+    nameKey: 'apps.winChat',
+    icons: sameIcon(WinChatIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 460, height: 340 },
+    load: () => import('./WinChat/main').then((module) => module.WinChatApp),
+  }),
+  // Ouvertes par le menu Outils de l'Explorateur.
+  defineApp<MapDriveLaunchArgs>({
+    id: 'netdrive.exe',
+    executables: ['netdrive.exe'],
+    nameKey: 'apps.mapDrive',
+    icons: sameIcon(NetworkDriveIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 546, height: 330 },
+    load: () => import('./NetworkDrives/main').then((module) => module.MapDriveApp),
+  }),
+  defineApp({
+    id: 'netunmap.exe',
+    executables: ['netunmap.exe'],
+    nameKey: 'apps.unmapDrive',
+    icons: sameIcon(NetworkDriveIcon),
+    multiInstance: false,
+    defaultWindowSize: { width: 456, height: 357 },
+    load: () => import('./NetworkDrives/main').then((module) => module.UnmapDriveApp),
   }),
   // Ouverte par « shutdown -i ».
   defineApp({

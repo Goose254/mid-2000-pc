@@ -1,0 +1,18 @@
+{
+    "mapTitle": "Map Network Drive",
+    "intro": "Windows can help you connect to a shared network folder and assign a drive letter to the connection so that you can access the folder using My Computer.",
+    "prompt": "Specify the drive letter for the connection and the folder that you want to connect to:",
+    "drive": "Drive:",
+    "folder": "Folder:",
+    "browse": "Browse...",
+    "example": "Example: \\\\server\\share",
+    "reconnect": "Reconnect at logon",
+    "finish": "Finish",
+    "browseTitle": "Browse For Folder",
+    "browseText": "Select a shared network folder",
+    "badFolder": "The folder you entered does not appear to be valid. Please choose another.",
+    "notFound": "The network path {{path}} could not be found.",
+    "replace": "The device {{letter}} is already connected to {{current}}. Do you want to replace the current connection with {{path}}?",
+    "unmapPrompt": "Select the network drive(s) you want to disconnect, then click OK.",
+    "unmapList": "Network Drives:"
+}

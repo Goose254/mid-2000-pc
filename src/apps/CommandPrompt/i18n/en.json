@@ -73,7 +73,9 @@
         "formatDrive": "Required parameter missing -",
         "formatInUse": "Format cannot run because the volume is in use by another process.",
         "formatDisc": "This disc cannot be formatted: use CD writing in Windows Explorer.",
-        "badLabel": "Invalid characters in volume label"
+        "badLabel": "Invalid characters in volume label",
+        "network": "The network path was not found.",
+        "unc": "'{{path}}'\nCMD does not support UNC paths as current directories."
     },
     "version": "Version",
     "dirMark": "<DIR>",
@@ -133,12 +135,14 @@
         "empty": "There are no entries in the list.",
         "noMessage": "{{code}} is not a valid Windows network message number.",
         "syntax": {
-            "net": "NET [ HELPMSG | SEND | START | STOP | VIEW ]",
+            "net": "NET [ HELPMSG | SEND | SHARE | START | STOP | USE | VIEW ]",
             "send": "NET SEND\n{name | *} message",
             "start": "NET START\n[service]",
             "stop": "NET STOP\nservice",
             "view": "NET VIEW\n[\\\\computername]",
-            "helpmsg": "NET HELPMSG\nmessage#"
+            "helpmsg": "NET HELPMSG\nmessage#",
+            "share": "NET SHARE\nsharename\n          sharename=drive:path\n          sharename /DELETE",
+            "use": "NET USE\n[devicename | *] [\\\\computername\\sharename[\\volume]]\n        [/PERSISTENT:{YES | NO}]\n\nNET USE\n{devicename | *} /DELETE"
         },
         "error": {
             "5": "Access is denied.",
@@ -151,8 +155,27 @@
             "2191": "The requested pause or stop is not valid for this service.",
             "2273": "The message alias could not be found on the network.",
             "3521": "The {{name}} service is not started.",
-            "3722": "An error occurred while sending a message to {{name}}."
-        }
+            "3722": "An error occurred while sending a message to {{name}}.",
+            "67": "The network name cannot be found.",
+            "85": "The local device name is already in use.",
+            "2116": "The device or directory does not exist.",
+            "2118": "The name has already been shared.",
+            "2250": "The network connection could not be found.",
+            "2310": "This shared resource does not exist."
+        },
+        "disk": "Disk",
+        "sharedOn": "Shared resources at {{name}}",
+        "shareColumns": "Share name      Type     Used as        Comment",
+        "remembered": "New connections will be remembered.",
+        "unavailable": "Unavailable",
+        "microsoft": "Microsoft Windows Network",
+        "useColumns": "Status       Local     Remote                    Network",
+        "deleted": "{{name}} was deleted successfully.",
+        "connected": "Drive {{letter}} is now connected to {{path}}.",
+        "ownColumns": "Share name   Resource                        Remark",
+        "shareName": "Share name",
+        "path": "Path",
+        "shared": "{{name}} was shared successfully."
     },
     "shutdown": {
         "usage": "Usage: shutdown.exe [-i | -l | -s | -r | -a] [-f] [-m \\\\computername] [-t xx] [-c \"comment\"] [-d up:xx:yy]\n\n        No args                 Display this message (same as -?)\n        -i                      Display GUI interface, must be the first option\n        -l                      Log off (cannot be used with -m option)\n        -s                      Shutdown the computer\n        -r                      Shutdown and restart the computer\n        -a                      Abort a system shutdown\n        -m \\\\computername        Remote computer to shutdown/restart/abort\n        -t xx                   Set timeout for shutdown to xx seconds\n        -c \"comment\"            Shutdown comment (maximum of 127 characters)\n        -f                      Forces running applications to close without warning\n        -d [u][p]:xx:yy         The reason code for the shutdown\n                                u is the user code\n                                p is a planned shutdown code\n                                xx is the major reason code (positive integer less than 256)\n                                yy is the minor reason code (positive integer less than 65536)"

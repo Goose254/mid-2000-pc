@@ -13,6 +13,8 @@ export type {
   FsStat,
   FsAttributes,
   FolderLook,
+  FolderShare,
+  NetworkDisk,
   FolderTemplate,
   FsMedium,
   MediumKind,
@@ -34,10 +36,14 @@ export {
   getBaseName,
   childPath,
   isSameOrDescendant,
+  isNetworkPath,
   isValidName,
+  NETWORK_DRIVES,
 } from './paths';
-export type { DriveLetter } from './paths';
-export { DRIVE_OF, isRecordable, isRemovable, isValidLabel, mediumIn, occupiedBytes, pendingFiles, volumeRoot } from './media';
+export type { DriveLetter, NetworkLetter, Volume } from './paths';
+export { DRIVE_OF, isRecordable, isRemovable, isValidLabel, mediumIn, occupiedBytes, pendingFiles, shareRoot, volumeRoot } from './media';
+export { findShares, sameName } from './shares';
+export type { SharedFolder } from './shares';
 export { cloneNode, createFileNode, createFolderNode, findChild, resolveNode } from './tree';
 export { compressedName } from './media';
 export { BOOT_INI, restoreSystemFiles, SYSTEM32 } from './systemFiles';

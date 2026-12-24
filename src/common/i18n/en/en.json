@@ -321,7 +321,10 @@
         "extract": "Extraction Wizard",
         "newShortcut": "Create Shortcut",
         "desktopCleanup": "Desktop Cleanup Wizard",
-        "remoteShutdown": "Remote Shutdown Dialog"
+        "remoteShutdown": "Remote Shutdown Dialog",
+        "mapDrive": "Map Network Drive",
+        "unmapDrive": "Disconnect Network Drives",
+        "winChat": "Chat"
     },
     "places": {
         "myComputer": "My Computer",
@@ -354,7 +357,9 @@
             "ENOTREADY": "there is no disk in the drive.",
             "EUNFORMATTED": "the disk in the drive is not formatted.",
             "EREADONLYDISK": "the files on this CD-ROM drive are read-only. You cannot copy or move files to this CD-ROM drive.",
-            "ENOSPC": "there is not enough free disk space.\n\nDelete one or more files to free disk space, and then try again."
+            "ENOSPC": "there is not enough free disk space.\n\nDelete one or more files to free disk space, and then try again.",
+            "EACCES": "access is denied.\n\nYou do not have permission to modify the files in this shared folder. Contact the administrator of this server.",
+            "ENETPATH": "the network path was not found."
         },
         "noProgram": "Windows cannot open \"{{name}}\": no program is associated with this type of file.",
         "deleteTitle": "Confirm File Delete",

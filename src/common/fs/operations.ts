@@ -74,7 +74,7 @@ export const createShortcuts = (targets: string[], dir: string): string | null =
 
 /** Message lisible pour une erreur du système de fichiers. */
 export const fsErrorMessage = (error: unknown): string => {
-  const known = ['EEXIST', 'EINVAL', 'EPERM', 'ENOENT', 'EREADONLY', 'ENOTREADY', 'EUNFORMATTED', 'EREADONLYDISK', 'ENOSPC'];
+  const known = ['EEXIST', 'EINVAL', 'EPERM', 'ENOENT', 'EREADONLY', 'ENOTREADY', 'EUNFORMATTED', 'EREADONLYDISK', 'ENOSPC', 'EACCES', 'ENETPATH'];
   const code = error instanceof FsError && known.includes(error.code) ? error.code : 'unknown';
   return i18n.t(`common:files.error.${code}`);
 };

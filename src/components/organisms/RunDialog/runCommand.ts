@@ -69,6 +69,7 @@ export const runCommand = (input: string): OpenResult => {
   if (/^shell:/i.test(command)) return shellFolder ? openPath(shellFolder) : 'missing';
 
   // Un chemin sans guillemets peut contenir des espaces.
+  if (/^\\\\[^\\]+\\?$/.test(command)) return openPath(command);
   const wholePath = existingPath(command.replace(/^"|"$/g, ''));
   if (wholePath) return openPath(wholePath);
   if (/^(https?:\/\/|www\.)/i.test(program)) return openPath(program);

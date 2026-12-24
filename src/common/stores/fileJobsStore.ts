@@ -47,11 +47,16 @@ interface FileJobsState {
 
 /** Octets par seconde, sans quoi une disquette irait aussi vite que le disque dur. */
 const SPEED: Record<string, number> = { 'A:': 60_000, 'D:': 3_000_000, 'E:': 4_000_000, 'C:': 40_000_000 };
+/** Le réseau à 100 Mbit/s. */
+const NETWORK_SPEED = 10_000_000;
+const speedOf = (path: string): number => SPEED[splitPath(path).drive] ?? NETWORK_SPEED;
 /** Le temps que le lecteur trouve le fichier. */
 const SEEK_MS = 700;
 const MAX_MS = 12_000;
 /** En dessous, la fenêtre n'aurait pas le temps de s'ouvrir. */
 const MIN_SHOWN_MS = 600;
+
+const isSlow = (path: string): boolean => splitPath(path).drive in SPEED && isRemovable(path);
 
 const durationOf = (paths: string[], dir: string): number => {
   const fs = useFsStore.getState();
@@ -59,8 +64,8 @@ const durationOf = (paths: string[], dir: string): number => {
     MAX_MS,
     paths.reduce((sum, path) => {
       const node = fs.node(path);
-      const speed = Math.min(SPEED[splitPath(path).drive], SPEED[splitPath(dir).drive]);
-      return sum + (node ? (occupiedBytes(node) / speed) * 1000 : 0) + (isRemovable(path) || isRemovable(dir) ? SEEK_MS : 0);
+      const speed = Math.min(speedOf(path), speedOf(dir));
+      return sum + (node ? (occupiedBytes(node) / speed) * 1000 : 0) + (isSlow(path) || isSlow(dir) ? SEEK_MS : 0);
     }, 0)
   );
 };

@@ -11,6 +11,7 @@ import { FileMenuItems } from '@/components/organisms/FileMenu/FileMenuItems';
 import type { ExplorerItem } from '../items';
 import type { ExplorerLaunchArgs } from '../locations';
 import { canCustomize, folderLocation } from '../model';
+import { canShare } from '@/components/organisms/PropertiesDialog/sharing';
 import { useExplorer } from '../useExplorer';
 import { canRename } from '../items';
 import { ArchiveItem } from './ArchiveItem';
@@ -52,6 +53,7 @@ const ItemMenu: React.FC<{ item: ExplorerItem }> = ({ item }) => {
   }
 
   const { navigateTo } = item;
+  const isSharable = item.kind !== 'file' && navigateTo?.kind === 'folder' && canShare(navigateTo.path);
   const isResult = state.location.kind === 'search';
   const isDrive = item.kind === 'drive';
   const args: ExplorerLaunchArgs = { location: navigateTo ?? undefined, showTree: true };
@@ -78,6 +80,7 @@ const ItemMenu: React.FC<{ item: ExplorerItem }> = ({ item }) => {
       {isResult && item.origin && (
         <MenuItem label={t('menu.file.openContaining')} onClick={() => navigate(folderLocation(item.origin ?? ''))} />
       )}
+      {isSharable && <MenuItem label={t('menu.file.share')} onClick={() => setDialog({ kind: 'properties', item, tab: 'sharing' })} />}
       {item.drive ? <DriveItems drive={item.drive} /> : <MenuSeparator />}
       {!isDrive && (
         <>
@@ -108,6 +111,7 @@ const BackgroundMenu: React.FC = () => {
     useExplorer();
   const canPaste = clipboard !== null && currentFolderPath !== null;
   const isCustomizable = currentFolderPath !== null && canCustomize(currentFolderPath);
+  const isSharable = currentFolderPath !== null && canShare(currentFolderPath);
   return (
     <>
       <MenuItem label={t('menu.view.label')}>
@@ -128,13 +132,14 @@ const BackgroundMenu: React.FC = () => {
           <MenuItem label={t('menu.edit.pasteShortcut')} disabled={!canPaste} onClick={pasteShortcut} />
           {undoKind && <MenuItem label={t(`menu.edit.undoKind.${undoKind}`)} info="Ctrl+Z" onClick={undo} />}
           <MenuSeparator />
+          {isSharable && <MenuItem label={t('menu.file.share')} onClick={() => setDialog({ kind: 'properties', item: null, tab: 'sharing' })} />}
           <NewMenu />
         </>
       )}
       <MenuSeparator />
       <MenuItem
         label={t('menu.file.properties')}
-        disabled={state.location.kind === 'control' || state.location.kind === 'system'}
+        disabled={state.location.kind === 'control' || state.location.kind === 'system' || state.location.kind === 'host'}
         onClick={() => showProperties(null)}
       />
     </>

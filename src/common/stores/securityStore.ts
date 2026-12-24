@@ -52,7 +52,7 @@ export interface FirewallSettings {
 export const FIREWALL_DEFAULTS: FirewallSettings = {
   isFirewallOn: true,
   blocksAll: false,
-  exceptions: { remoteAssistance: true, remoteDesktop: false, upnp: false, fileSharing: false, messenger: true },
+  exceptions: { remoteAssistance: true, remoteDesktop: false, upnp: false, fileSharing: true, messenger: true },
   added: [],
   notifiesBlocks: true,
   protectsLan: true,

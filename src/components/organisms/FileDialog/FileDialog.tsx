@@ -5,8 +5,10 @@ import styles from './FileDialog.module.scss';
 
 import { entryToItem, ExplorerItem } from '@/apps/Explorer/items';
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
+import { sharesOf } from '@/apps/Explorer/systemFolders';
+import { visibleHosts } from '@/common/network/hosts';
 import { COMPUTER_ICONS, drives, folderDisplayName, folderIcon, MYDOCS_ICONS } from '@/apps/Explorer/model';
-import { childPath, extensionOf, getBaseName, getParentPath, isRoot, isValidName, normalizePath, ROOT_PATH, rootOf, useFsStore } from '@/common/fs';
+import { childPath, extensionOf, getBaseName, getParentPath, isNetworkPath, isRoot, isValidName, normalizePath, ROOT_PATH, rootOf, useFsStore } from '@/common/fs';
 import { createEntry, fsErrorMessage } from '@/common/fs/operations';
 import { Button } from '@/components/atoms/Button/Button';
 import { Input } from '@/components/atoms/Input/Input';
@@ -98,6 +100,12 @@ export const FileDialog: React.FC<FileDialogProps> = ({
     return drives().flatMap(({ location }) => (location?.kind === 'folder' ? [location.path] : []));
   }, [root]);
 
+  /** Dossiers partagés des Favoris réseau. */
+  const shares = useMemo(() => {
+    void root;
+    return visibleHosts().flatMap((host) => sharesOf(host).map((share) => `\\\\${host.name}\\${share}`));
+  }, [root]);
+
   const items = useMemo(() => {
     void root; // relit le dossier quand le disque change
     const fs = useFsStore.getState();
@@ -108,12 +116,13 @@ export const FileDialog: React.FC<FileDialogProps> = ({
     const entries =
       directory === RECENT ? recentPaths.flatMap(stat)
       : directory === COMPUTER ? roots.flatMap(stat)
-      : directory === NETWORK || !fs.exists(directory) ? []
+      : directory === NETWORK ? shares.flatMap(stat)
+      : !fs.exists(directory) ? []
       : fs.readDir(directory);
     return entries
       .filter((entry) => entry.type === 'folder' || (filter.extensions?.includes(extensionOf(entry.name)) ?? true))
       .map(entryToItem);
-  }, [root, roots, directory, filter, recentPaths]);
+  }, [root, roots, shares, directory, filter, recentPaths]);
 
   // « Regarder dans » : les grands lieux, et les dossiers qui mènent à celui affiché.
   const places = useMemo(() => {
@@ -135,8 +144,9 @@ export const FileDialog: React.FC<FileDialogProps> = ({
         ...(start || isPlace(directory) || rootOf(directory) !== drive ? [] : chain.map((path, index) => ({ path, depth: index + 3 }))),
       ]),
       { path: NETWORK, depth: 1 },
+      ...shares.flatMap((share) => (isPlace(directory) || rootOf(directory).toLowerCase() !== share.toLowerCase() ? [] : [{ path: share, depth: 2 }, ...chain.map((path, index) => ({ path, depth: index + 3 }))])),
     ];
-  }, [directory, roots]);
+  }, [directory, roots, shares]);
   const placeName = (path: string): string =>
     path === RECENT ? t('recent') : path === NETWORK ? t('network') : path === COMPUTER ? tCommon('places.myComputer') : folderDisplayName(path);
   const placeIcon = (path: string): string =>
@@ -219,7 +229,7 @@ export const FileDialog: React.FC<FileDialogProps> = ({
     { path: COMPUTER, icon: COMPUTER_ICONS[32] },
     { path: NETWORK, icon: NetworkIcon },
   ];
-  const parent = isPlace(directory) ? null : isRoot(directory) ? COMPUTER : parentOf(directory);
+  const parent = isPlace(directory) ? null : isRoot(directory) ? (isNetworkPath(directory) ? NETWORK : COMPUTER) : parentOf(directory);
 
   return (
     <>

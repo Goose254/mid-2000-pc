@@ -24,7 +24,7 @@ describe('chemins', () => {
     expect(resolvePath('C:\\WINDOWS', '..\\essai\\.')).toBe('C:\\essai');
     expect(resolvePath('C:\\WINDOWS', '..\\..\\..')).toBe('C:\\');
     expect(resolvePath('C:\\WINDOWS', '\\Program Files')).toBe('C:\\Program Files');
-    expect(resolvePath('C:\\', 'Z:\\x')).toBeNull();
+    expect(resolvePath('C:\\', 'B:\\x')).toBeNull();
     expect(resolvePath('C:\\essai', 'A:un.txt')).toBe('A:\\un.txt');
   });
 

@@ -3,6 +3,7 @@ import React from 'react';
 import { askMedium, ejectMedium, openBurnWizard, openFormat } from '@/apps/Drives/actions';
 import { autoPlay } from '@/apps/Drives/autoPlay';
 import { isRecordable, pendingFiles } from '@/common/fs';
+import { unmapDrive } from '@/common/network/shares';
 import { useTranslation } from 'react-i18next';
 
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
@@ -11,7 +12,7 @@ import { FloatingMenu } from '@/components/molecules/FloatingMenu/FloatingMenu';
 import { NewFileMenu } from '@/components/organisms/FileMenu/NewFileMenu';
 import { SendToMenu as SendToFileMenu } from '@/components/organisms/FileMenu/SendToMenu';
 import { columnLabelKey, columnsFor } from '../items';
-import { letterOf, VIEW_MODES, VirtualDrive } from '../model';
+import { letterOf, networkLetterOf, VIEW_MODES, VirtualDrive } from '../model';
 import { useExplorer } from '../useExplorer';
 
 export const ViewModeItems: React.FC = () => {
@@ -61,6 +62,14 @@ export const DriveItems: React.FC<{ drive: VirtualDrive }> = ({ drive }) => {
   const { medium } = drive;
   const letter = letterOf(drive);
   const isDisc = drive.id === 'D';
+  if (drive.target) {
+    return (
+      <>
+        <MenuItem label={t('menu.file.disconnect')} onClick={() => unmapDrive(networkLetterOf(drive))} />
+        <MenuSeparator />
+      </>
+    );
+  }
   return (
     <>
       {medium && drive.id !== 'A' && <MenuItem label={t('menu.file.autoPlay')} onClick={() => autoPlay(medium)} />}

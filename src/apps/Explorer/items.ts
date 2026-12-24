@@ -6,7 +6,7 @@
  */
 import i18n from 'i18next';
 import { systemDate } from '@/common/utils/systemClock';
-import { fileKind, occupiedBytes, useFsStore } from '@/common/fs';
+import { fileKind, isNetworkPath, isRoot, occupiedBytes, useFsStore } from '@/common/fs';
 import type { FsDirEntry, TrashItem } from '@/common/fs';
 import { Applet, AppletAction, appletName } from './controlPanel';
 import type { ItemCommand } from './systemFolders';
@@ -68,6 +68,8 @@ export interface ExplorerItem {
   freeBytes?: number;
   /** Raccourci : son icône porte une flèche. */
   shortcut?: boolean;
+  /** Dossier partagé : une main sous son icône. */
+  isShared?: boolean;
   /** Fichier caché, montré estompé. */
   hidden?: boolean;
   /** Icône du Panneau de configuration : son action et sa description. */
@@ -116,9 +118,10 @@ export const entryToItem = (entry: FsDirEntry): ExplorerItem => ({
   modifiedAt: entry.modifiedAt,
   navigateTo: entry.type === 'folder' ? folderLocation(entry.path) : null,
   path: entry.path,
-  editable: !isSystemFolder(entry.path),
+  editable: !isSystemFolder(entry.path) && !(isNetworkPath(entry.path) && isRoot(entry.path)),
   secondary: entry.type === 'folder' ? '' : undefined,
   hidden: entry.hidden,
+  isShared: entry.isShared,
   isPending: entry.pending,
   shortcut: fileKind(entry.name) === 'shortcut',
 });
@@ -148,6 +151,7 @@ export const driveToItem = (drive: VirtualDrive): ExplorerItem => ({
   totalBytes: drive.totalBytes,
   freeBytes: drive.freeBytes,
   notReady: drive.location === null,
+  isShared: drive.id === 'C' && useFsStore.getState().root.share !== undefined,
   drive,
 });
 
@@ -209,6 +213,7 @@ export const columnsFor = (location: Location): SortKey[] => {
     case 'control':
       return ['name', 'comment'];
     case 'system':
+    case 'host':
       return ['name', 'type', 'comment'];
     case 'search':
       return ['name', 'origin', 'size', 'type', 'modifiedAt'];

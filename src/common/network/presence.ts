@@ -9,10 +9,13 @@ import { removeStored, writeStored } from '../utils/storage';
 
 /** Le temps qu'une page rechargée rende le verrou qu'elle tenait. */
 const RELOAD_MS = 500;
+/** Et celui que l'autre ordinateur finisse d'écrire sur le disque de SALON. */
+const SALON_MS = 2000;
 /** Le temps que l'écran de SALON lui laisse la place. */
 const HAND_OVER_MS = 10_000;
 
-const lockName = (machine: MachineId) => `mid-2000-pc:${machine}`;
+/** Verrou tenu par la page qui fait marcher un ordinateur. */
+export const lockName = (machine: MachineId) => `mid-2000-pc:${machine}`;
 
 /** Prend l'ordinateur et le garde jusqu'à la fermeture de la page ; faux s'il est resté pris. */
 const take = (machine: MachineId, timeout?: number): Promise<boolean> =>
@@ -53,7 +56,7 @@ export const settle = async (): Promise<boolean> => {
     return true;
   }
   // Le Bureau à distance arrive : on lui laisse la place.
-  if (isExpected() || !(await take('salon', RELOAD_MS))) return false;
+  if (isExpected() || !(await take('salon', SALON_MS))) return false;
   removeStored(LINK.remote);
   return true;
 };

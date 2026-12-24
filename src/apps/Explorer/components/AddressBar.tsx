@@ -26,7 +26,7 @@ export const AddressBar: React.FC = () => {
     <AddressField
       label={t('address.label')}
       icon={locationIcon(location)}
-      address={location.kind === 'folder' && options.pathInAddressBar ? location.path : locationTitle(location)}
+      address={location.kind === 'folder' && options.pathInAddressBar ? location.path : location.kind === 'host' ? `\\\\${location.name}` : locationTitle(location)}
       suggestions={places().map(locationTitle)}
       onNavigate={navigatePath}
     />

@@ -23,7 +23,9 @@
             "autoPlay": "AutoPlay",
             "extractAll": "Extract All...",
             "burn": "Write these files to CD",
-            "eraseDisc": "Erase this CD-RW"
+            "eraseDisc": "Erase this CD-RW",
+            "share": "Sharing and Security...",
+            "disconnect": "Disconnect"
         },
         "edit": {
             "label": "Edit",
@@ -116,7 +118,8 @@
         "lastWeek": "Last week",
         "older": "Older",
         "pending": "Files Ready to Be Written to the CD",
-        "burned": "Files Currently on the CD"
+        "burned": "Files Currently on the CD",
+        "network": "Network Drives"
     },
     "drive": {
         "C": "Local Disk (C:)",
@@ -127,7 +130,9 @@
         "cd": "CD Drive",
         "E": "Removable Disk (E:)",
         "removable": "Removable Disk",
-        "audio": "Audio CD (D:)"
+        "audio": "Audio CD (D:)",
+        "network": "Network Drive",
+        "networkOff": "Disconnected Network Drive"
     },
     "type": {
         "system": "System Folder",
@@ -226,7 +231,8 @@
         "extract": "Extract all files",
         "discardQuestion": "Are you sure you want to delete the files from the CD?",
         "videos": "Video Tasks",
-        "playVideos": "Play all"
+        "playVideos": "Play all",
+        "disconnect": "Disconnect this drive"
     },
     "details": {
         "fileSystem": "File System: {{value}}",
@@ -543,13 +549,19 @@
         "duplicate": "Create a copy",
         "deletePrinter": "Delete this printer",
         "fontType": "TrueType Font file",
-        "sharedDocs": "SharedDocs on Local Computer",
         "sharedType": "Local Network",
         "administrative": {
             "name": "Administrative Tools",
             "tasks": "Administrative Tools"
         },
-        "shortcutType": "Shortcut"
+        "shortcutType": "Shortcut",
+        "workgroup": {
+            "tasks": "Network Tasks"
+        },
+        "viewWorkgroup": "View workgroup computers",
+        "addPlace": "Add a network place",
+        "shareType": "Shared folder",
+        "hostType": "Computer"
     },
     "userDocuments": "{{name}}'s Documents",
     "mail": {
@@ -584,5 +596,29 @@
             "musicAlbum": "Music Album (best for tracks from one album)",
             "videos": "Videos"
         }
+    },
+    "network": {
+        "shareOn": "{{share}} on {{host}}",
+        "driveOn": "{{share}} on '{{host}}'",
+        "notAccessible": "{{path}} is not accessible. You might not have permission to use this network resource. Contact the administrator of this server to find out if you have access permissions.\n\nThe network path was not found.",
+        "nothingMapped": "You have no network drives to disconnect.",
+        "unmapTitle": "Disconnect Network Drive"
+    },
+    "sharing": {
+        "tab": "Sharing",
+        "local": "Local sharing and security",
+        "localText": "To share this folder with other users of this computer only, drag it to the <documents>Shared Documents</documents> folder.",
+        "privateText": "To make this folder and its subfolders private so that only you have access, select the following check box.",
+        "private": "Make this folder private",
+        "network": "Network sharing and security",
+        "networkText": "To share this folder with both network users and other users of this computer, select the first check box below and type a share name.",
+        "share": "Share this folder on the network",
+        "name": "Share name:",
+        "writable": "Allow network users to change my files",
+        "system": "All the options on this tab are disabled because this folder is used by the operating system.",
+        "rootWarning": "To protect your computer from unauthorized access, sharing the root of a drive is not recommended.",
+        "rootAnyway": "If you understand the risk but still want to share the root of the drive, click here",
+        "badName": "The share name you specified is not valid. You must enter a valid share name to create the share.",
+        "usedName": "This share name already exists."
     }
 }

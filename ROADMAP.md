@@ -64,7 +64,9 @@ ferait Windows.
 - [x] `net send`, `net start`, `net view`, `shutdown` d'un ordinateur à l'autre.
 - [x] Bureau à distance sur le vrai bureau de SALON ; la session passe d'un écran
   à l'autre.
-- [ ] Dossiers partagés dans les Favoris réseau.
+- [x] Dossiers partagés : Favoris réseau, `\\SALON`, onglet « Partage », lecteurs
+  réseau, `net use` et `net share`, dans les deux sens.
+- [x] « Conversation » (`winchat`) : un appel d'un ordinateur à l'autre.
 - [ ] Dame de Pique en réseau.
 
 ### Bureau et Explorateur
@@ -166,8 +168,8 @@ construit sur ordinateur et sur téléphone, CI GitHub Actions.
   en étaient ; les autres programmes se rouvrent au début (une partie en cours ou
   un message pas encore envoyé est perdu).
 - Restent grisés : Collage spécial et Liaisons (WordPad), Autorisations
-  (Registre), Connecter un lecteur réseau (Explorateur), Travailler hors
-  connexion (Internet Explorer).
+  (Registre), Ajouter un Favori réseau (Explorateur), Travailler hors connexion
+  (Internet Explorer).
 - Le build affiche des avertissements de dépréciation de Sass.
 
 ## Ajouter une application

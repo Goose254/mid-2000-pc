@@ -16,7 +16,9 @@ export type FsErrorCode =
   | 'ENOTREADY' // lecteur vide
   | 'EUNFORMATTED' // disque jamais formaté
   | 'EREADONLYDISK' // CD : rien ne s'y change
-  | 'ENOSPC'; // plus de place sur le disque
+  | 'ENOSPC' // plus de place sur le disque
+  | 'EACCES' // dossier partagé en lecture seule
+  | 'ENETPATH'; // l'autre ordinateur ne répond pas
 
 /** Erreur porteuse d'un code et, si pertinent, du chemin fautif. */
 export class FsError extends Error {

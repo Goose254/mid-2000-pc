@@ -11,6 +11,8 @@
  *    persistance localStorage triviale.
  */
 
+import type { NetworkLetter } from './paths';
+
 /** Nature d'un nœud du système de fichiers. */
 export type FsNodeType = 'file' | 'folder';
 
@@ -70,6 +72,13 @@ export interface FsFileNode extends FsAttributes {
   modifiedAt: number;
 }
 
+/** Partage d'un dossier sur le réseau. */
+export interface FolderShare {
+  name: string;
+  /** « Autoriser les utilisateurs réseau à modifier mes fichiers ». */
+  isWritable: boolean;
+}
+
 /** Nœud dossier : contient ses enfants. */
 export interface FsFolderNode extends FsAttributes {
   /** Nom de volume, à la racine d'un disque. */
@@ -80,6 +89,8 @@ export interface FsFolderNode extends FsAttributes {
   capacity?: number;
   /** Onglet « Personnaliser » des propriétés. */
   look?: FolderLook;
+  /** Onglet « Partage ». */
+  share?: FolderShare;
   id: string;
   name: string;
   type: 'folder';
@@ -102,6 +113,8 @@ export interface FsDirEntry {
   readOnly: boolean;
   hidden: boolean;
   pending?: boolean;
+  /** Dossier partagé sur le réseau. */
+  isShared?: boolean;
   /** Chemin absolu normalisé de l'entrée. */
   path: string;
 }
@@ -116,6 +129,8 @@ export interface FsStat {
   readOnly: boolean;
   hidden: boolean;
   pending?: boolean;
+  /** Dossier partagé sur le réseau. */
+  isShared?: boolean;
   /** Chemin absolu normalisé du nœud. */
   path: string;
 }
@@ -132,6 +147,17 @@ export interface TrashItem {
   originalParent: string;
   /** Date de mise en corbeille (millisecondes epoch). */
   deletedAt: number;
+}
+
+/** Ce que cet ordinateur voit de l'autre ; jamais enregistré avec son disque. */
+export interface NetworkDisk {
+  /** Nom et adresse de cet ordinateur, puis de l'autre. */
+  selfNames: string[];
+  names: string[];
+  /** Reflet des dossiers partagés de l'autre ; vide s'il ne répond pas. */
+  shares: FsFolderNode[];
+  /** Lecteurs réseau : la lettre, et le dossier partagé qu'elle désigne. */
+  drives: Partial<Record<NetworkLetter, string>>;
 }
 
 /** Forme persistée dans le localStorage. */

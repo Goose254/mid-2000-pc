@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import styles from './FolderPicker.module.scss';
 
 import { TreeView } from '@/apps/Explorer/components/TreeView';
-import { folderLocation } from '@/apps/Explorer/model';
+import { folderLocation, WORKGROUP } from '@/apps/Explorer/model';
 import type { Location } from '@/apps/Explorer/locations';
 import { Button } from '@/components/atoms/Button/Button';
 import { Dialog } from '@/components/organisms/Dialog/Dialog';
@@ -13,7 +13,10 @@ interface FolderPickerProps {
   title: string;
   message: string;
   confirmLabel: string;
-  initialDirectory: string;
+  /** Absent, l'arbre s'ouvre sur le groupe de travail. */
+  initialDirectory?: string;
+  /** Dossiers que l'on peut choisir ; tous par défaut. */
+  isAllowed?: (path: string) => boolean;
   onSelect: (path: string) => void;
   onClose: () => void;
 }
@@ -25,13 +28,15 @@ export const FolderPicker: React.FC<FolderPickerProps> = ({
   message,
   confirmLabel,
   initialDirectory,
+  isAllowed = () => true,
   onSelect,
   onClose,
 }) => {
   const { t } = useTranslation();
-  const [location, setLocation] = useState<Location>(() => folderLocation(initialDirectory));
+  const [location, setLocation] = useState<Location>(() => (initialDirectory === undefined ? WORKGROUP : folderLocation(initialDirectory)));
+  const chosen = location.kind === 'folder' && isAllowed(location.path) ? location.path : null;
   const confirm = () => {
-    if (location.kind === 'folder') onSelect(location.path);
+    if (chosen !== null) onSelect(chosen);
   };
 
   return (
@@ -47,7 +52,7 @@ export const FolderPicker: React.FC<FolderPickerProps> = ({
           />
         </div>
         <div className={styles.buttons}>
-          <Button disabled={location.kind !== 'folder'} onClick={confirm}>
+          <Button disabled={chosen === null} onClick={confirm}>
             {confirmLabel}
           </Button>
           <Button onClick={onClose}>{t('dialog.cancel')}</Button>

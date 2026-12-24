@@ -95,6 +95,10 @@
         "WZCSVC": {
             "name": "Configuration automatique sans fil",
             "text": "Fournit une configuration automatique aux cartes 802.11."
+        },
+        "lanmanserver": {
+            "name": "Serveur",
+            "text": "Prend en charge le partage de fichiers, d'impression et des canaux nommés via le réseau pour cet ordinateur. Si ce service est arrêté, ces fonctions ne seront pas disponibles."
         }
     },
     "console": {

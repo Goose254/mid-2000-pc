@@ -7,7 +7,7 @@
  * modélisée par la liste `trash` du store (le modèle authentique de la Recycle
  * Bin), initialement vide.
  */
-import { currentMachine } from '../network/machine';
+import { currentMachine, MachineId } from '../network/machine';
 import { createFileNode, createFolderNode } from './tree';
 import { FsFolderNode, FsNode } from './types';
 
@@ -45,6 +45,12 @@ const SALON_NOTE = [
   '  mstsc',
   '      ouvre ce Bureau dans une fenêtre, avec ses programmes',
   '',
+  '  \\\\SALON',
+  '      montre les dossiers partagés de cet ordinateur',
+  '',
+  '  winchat',
+  '      appelle cet ordinateur et bavarde avec lui, lettre par lettre',
+  '',
   "PC-2005 a l'Édition familiale : on ne peut ni l'éteindre d'ici, ni s'y",
   'connecter. Pour lui envoyer des messages, il faut y activer le service',
   '« Affichage des messages » (services.msc).',
@@ -65,12 +71,12 @@ const folderWith = (name: string, now: number, children: FsNode[]): FsFolderNode
 };
 
 /** Construit une arborescence neuve pour le lecteur `C:`. */
-export const createInitialRoot = (now: number): FsFolderNode => {
+export const createInitialRoot = (now: number, machine: MachineId = currentMachine()): FsFolderNode => {
   const root = createFolderNode('C:', now);
   root.children = [
     folderWith('Documents and Settings', now, [
       folderWith('Utilisateur', now, [
-        folderWith('Bureau', now, currentMachine() === 'salon' ? [createFileNode('SALON et PC-2005.txt', SALON_NOTE, now)] : []),
+        folderWith('Bureau', now, machine === 'salon' ? [createFileNode('SALON et PC-2005.txt', SALON_NOTE, now)] : []),
         createFolderNode('Favoris', now),
         createFolderNode('Mes documents', now),
       ]),

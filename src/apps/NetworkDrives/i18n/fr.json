@@ -1,0 +1,18 @@
+{
+    "mapTitle": "Connecter un lecteur réseau",
+    "intro": "Windows vous permet de vous connecter à un dossier réseau partagé et d'assigner une lettre à la connexion afin d'accéder à ce dossier depuis le Poste de travail.",
+    "prompt": "Spécifiez la lettre désignant le lecteur et le dossier auxquels vous souhaitez vous connecter :",
+    "drive": "Lecteur :",
+    "folder": "Dossier :",
+    "browse": "Parcourir...",
+    "example": "Exemple : \\\\serveur\\partage",
+    "reconnect": "Se reconnecter à l'ouverture de session",
+    "finish": "Terminer",
+    "browseTitle": "Rechercher un dossier",
+    "browseText": "Sélectionnez un dossier réseau partagé",
+    "badFolder": "Le dossier que vous avez entré ne semble pas être valide. Choisissez-en un autre.",
+    "notFound": "Impossible de trouver le chemin d'accès réseau {{path}}.",
+    "replace": "Le périphérique {{letter}} est déjà connecté à {{current}}. Voulez-vous remplacer la connexion actuelle avec {{path}} ?",
+    "unmapPrompt": "Sélectionnez les lecteurs réseau dont vous voulez vous déconnecter, puis cliquez sur OK.",
+    "unmapList": "Lecteurs réseau :"
+}

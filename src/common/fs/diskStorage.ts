@@ -6,7 +6,8 @@
  * changent. Une écriture porte l'arbre et ses contenus dans la même
  * transaction : le disque relu est toujours celui d'un instant précis.
  */
-import { diskDatabase } from '../network/machine';
+import { diskDatabase, MachineId } from '../network/machine';
+import { findShares } from './shares';
 import type { FsFolderNode, FsNode, PersistedFs } from './types';
 
 const DISK = 'disk';
@@ -65,13 +66,14 @@ export const detachContents = (disk: PersistedFs, known: Map<string, string> = n
   return { tree, contents };
 };
 
+const attach = (contents: Map<string, string>) => ({ links, ...file }: StoredNode): StoredNode => ({
+  ...file,
+  ...(links?.content && { content: contents.get(links.content) ?? '' }),
+  ...(links?.dataUrl && { dataUrl: contents.get(links.dataUrl) }),
+}) as StoredNode;
+
 /** Remet les contenus dans l'arbre. */
-export const attachContents = (tree: PersistedFs, contents: Map<string, string>): PersistedFs =>
-  mapDisk(tree, ({ links, ...file }) => ({
-    ...file,
-    ...(links?.content && { content: contents.get(links.content) ?? '' }),
-    ...(links?.dataUrl && { dataUrl: contents.get(links.dataUrl) }),
-  }) as StoredNode);
+export const attachContents = (tree: PersistedFs, contents: Map<string, string>): PersistedFs => mapDisk(tree, attach(contents));
 
 const result = <T>(request: IDBRequest<T>): Promise<T> =>
   new Promise((resolve, reject) => {
@@ -79,8 +81,8 @@ const result = <T>(request: IDBRequest<T>): Promise<T> =>
     request.onerror = () => reject(request.error);
   });
 
-const openDatabase = (): Promise<IDBDatabase> => {
-  const request = window.indexedDB.open(diskDatabase(), 1);
+const openDatabase = (machine?: MachineId): Promise<IDBDatabase> => {
+  const request = window.indexedDB.open(diskDatabase(machine), 1);
   request.onupgradeneeded = () => {
     request.result.createObjectStore(DISK);
     request.result.createObjectStore(CONTENTS);
@@ -96,14 +98,38 @@ export interface DiskStorage {
   save: (disk: PersistedFs) => void;
   /** Attend la fin des écritures ; faux si la dernière a échoué. */
   flush: () => Promise<boolean>;
+  close: () => void;
 }
+
+/** Contenus déjà lus sur le disque de l'autre ordinateur ; seuls les nouveaux le sont encore. */
+let known = new Map<string, string>();
+
+/** Dossiers partagés du disque d'un ordinateur, tel qu'il est enregistré ; `state` dit s'ils ont changé. */
+export const readShares = async (machine: MachineId): Promise<{ shares: FsFolderNode[]; state: string }> => {
+  const database = await openDatabase(machine);
+  try {
+    const reading = database.transaction([DISK, CONTENTS]);
+    const tree = (await result(reading.objectStore(DISK).get(DISK))) as PersistedFs | undefined;
+    const shares = tree ? findShares(tree.root).map(({ folder }) => folder) : [];
+    const keys = new Set<string>();
+    shares.forEach((share) => mapNode(share, (file) => {
+      Object.values(file.links ?? {}).forEach((key) => keys.add(key));
+      return file;
+    }));
+    const store = reading.objectStore(CONTENTS);
+    known = new Map(await Promise.all([...keys].map(async (key): Promise<[string, string]> => [key, known.get(key) ?? ((await result(store.get(key))) as string)])));
+    return { shares: shares.map((share) => mapNode(share, attach(known)) as FsFolderNode), state: JSON.stringify(shares) };
+  } finally {
+    database.close();
+  }
+};
 
 /**
  * Ouvre le stockage et lit le disque. Rejette si le navigateur n'a pas
  * d'IndexedDB (navigation privée de certains d'entre eux).
  */
-export const openDiskStorage = async (onSaved: (isSaved: boolean) => void): Promise<DiskStorage> => {
-  const database = await openDatabase();
+export const openDiskStorage = async (onSaved: (isSaved: boolean) => void, machine?: MachineId): Promise<DiskStorage> => {
+  const database = await openDatabase(machine);
   const reading = database.transaction([DISK, CONTENTS]);
   const [tree, keys, texts] = await Promise.all([
     result(reading.objectStore(DISK).get(DISK)) as Promise<PersistedFs | undefined>,
@@ -151,5 +177,6 @@ export const openDiskStorage = async (onSaved: (isSaved: boolean) => void): Prom
       void last.then(onSaved);
     },
     flush: () => last,
+    close: () => database.close(),
   };
 };

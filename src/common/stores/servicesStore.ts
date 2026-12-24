@@ -26,6 +26,7 @@ export const SERVICES = {
   Dnscache: { ...auto, account: 'network' },
   Eventlog: { ...auto, isVital: true },
   helpsvc: auto,
+  lanmanserver: auto,
   lanmanworkstation: auto,
   Messenger: { startup: 'disabled', isRunning: false },
   PlugPlay: { ...auto, isVital: true },

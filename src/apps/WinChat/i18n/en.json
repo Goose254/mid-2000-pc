@@ -1,0 +1,52 @@
+{
+    "titleWith": "Chat - [{{name}}]",
+    "dialTitle": "Select Computer",
+    "computer": "Computer name:",
+    "mine": "Your text",
+    "theirs": "Partner's text",
+    "menu": {
+        "conversation": "Conversation",
+        "dial": "Dial...",
+        "answer": "Answer",
+        "hangUp": "Hang Up",
+        "quit": "Exit",
+        "edit": "Edit",
+        "cut": "Cut",
+        "copy": "Copy",
+        "paste": "Paste",
+        "selectAll": "Select All",
+        "options": "Options",
+        "preferences": "Preferences...",
+        "font": "Font...",
+        "color": "Background Color...",
+        "toolbar": "Toolbar",
+        "statusBar": "Status Bar",
+        "sound": "Sound",
+        "help": "Help Topics",
+        "about": "About Chat..."
+    },
+    "tip": {
+        "dial": "Dial",
+        "answer": "Answer",
+        "hang-up": "Hang Up"
+    },
+    "status": {
+        "calling": "Now dialing {{name}} ...",
+        "called": "{{name}} is calling you",
+        "connected": "Connected to {{name}}",
+        "noAnswer": "The other computer did not answer",
+        "noConnection": "Not connected to {{name}}",
+        "hungUp": "Hung up",
+        "otherHungUp": "{{name}} has hung up",
+        "abandoned": "Connection attempt abandoned"
+    },
+    "preferences": {
+        "title": "Preferences",
+        "style": "Window Style:",
+        "stacked": "Top and Bottom",
+        "sideBySide": "Side by Side",
+        "partner": "Partner's Message:",
+        "partnerFont": "Use Partner's Font",
+        "localFont": "Use Own Font"
+    }
+}

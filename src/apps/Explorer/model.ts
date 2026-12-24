@@ -12,16 +12,17 @@
  */
 import i18n from 'i18next';
 import { SYSTEM_ICONS, systemPlaceName } from './systemFolders';
-import { extensionOf, fileKind, getBaseName, getParentPath, isRoot, mediumIn, normalizePath, occupiedBytes, ROOT_PATH, splitPath, useFsStore } from '@/common/fs';
-import type { DriveLetter, FolderTemplate, FsDirEntry, FsMedium, FsNodeType } from '@/common/fs';
+import { extensionOf, fileKind, getBaseName, getParentPath, isNetworkPath, isRoot, mediumIn, NETWORK_DRIVES, normalizePath, occupiedBytes, ROOT_PATH, splitPath, useFsStore } from '@/common/fs';
+import type { DriveLetter, FolderTemplate, FsDirEntry, FsMedium, FsNodeType, NetworkLetter } from '@/common/fs';
+import { findHost } from '@/common/network/hosts';
 import { useFolderOptionsStore } from '@/common/stores/folderOptionsStore';
 import { FOLDER_ICON_CHOICES } from './folderIcons';
-import { COMPUTER, CONTROL_PANEL, NETWORK_PLACES, SPECIAL_PATHS, TRASH } from './locations';
+import { COMPUTER, CONTROL_PANEL, NETWORK_PLACES, SPECIAL_PATHS, TRASH, WORKGROUP } from './locations';
 import type { Location } from './locations';
 
 // Types et constantes d'emplacement : définis dans `locations.ts` (module sans
 // dépendance, utilisable par le registre des applications) et réexportés ici.
-export { COMPUTER, CONTROL_PANEL, NETWORK_PLACES, SPECIAL_PATHS, TRASH };
+export { COMPUTER, CONTROL_PANEL, NETWORK_PLACES, SPECIAL_PATHS, TRASH, WORKGROUP };
 export type { Location };
 
 const text = (key: string, values?: Record<string, unknown>): string => i18n.t(`Explorer:${key}`, values);
@@ -51,6 +52,9 @@ import MyPictures from '@/assets/icons/my-pictures.svg';
 import Music from '@/assets/icons/my-music.svg';
 import Favoris from '@/assets/icons/favorites.svg';
 import LocalDisk from '@/assets/icons/local-disk.svg';
+import NetworkDrive from '@/assets/icons/network-drive.svg';
+import NetworkDriveOff from '@/assets/icons/network-drive-off.svg';
+import NetworkFolder from '@/assets/icons/network-folder.svg';
 import Floppy from '@/assets/icons/floppy-drive.svg';
 import Cd from '@/assets/icons/cd-drive.svg';
 import CdAudio from '@/assets/icons/cd-audio.svg';
@@ -137,6 +141,7 @@ export const sameLocation = (a: Location, b: Location): boolean => {
   if (a.kind === 'folder' && b.kind === 'folder') return a.path === b.path;
   if (a.kind === 'control' && b.kind === 'control') return a.category === b.category;
   if (a.kind === 'system' && b.kind === 'system') return a.place === b.place;
+  if (a.kind === 'host' && b.kind === 'host') return a.name === b.name;
   if (a.kind === 'search' && b.kind === 'search') return JSON.stringify(a.query) === JSON.stringify(b.query);
   return true;
 };
@@ -157,7 +162,7 @@ export const isSystemFolder = (path: string): boolean =>
 
 /** Un lecteur, un dossier de Windows, un CD gravé ou un dossier compressé gardent leur apparence. */
 export const canCustomize = (path: string): boolean =>
-  !isDriveRoot(path) && !isSystemFolder(path) && !isArchive(path) && !path.toLowerCase().startsWith('d:');
+  !isDriveRoot(path) && !isSystemFolder(path) && !isArchive(path) && /^[ace]:/i.test(path);
 
 /** Apparence choisie dans l'onglet « Personnaliser » ; `undefined` pour un dossier ordinaire. */
 export const folderLook = (path: string) => {
@@ -185,7 +190,7 @@ export const isMusicFolder = (path: string): boolean => folderTemplate(path).sta
 // Lecteurs virtuels du Poste de travail
 // ---------------------------------------------------------------------------
 
-export type DriveGroup = 'hdd' | 'removable';
+export type DriveGroup = 'hdd' | 'removable' | 'network';
 
 export interface VirtualDrive {
   id: string;
@@ -196,6 +201,8 @@ export interface VirtualDrive {
   group: DriveGroup;
   /** Disque inséré. */
   medium?: FsMedium;
+  /** Lecteur réseau : le dossier partagé qu'il désigne. */
+  target?: string;
   /** Nom de volume. */
   volume?: string;
   /** Emplacement ouvert au double-clic (null = lecteur non prêt). */
@@ -255,6 +262,35 @@ const DISC_ICONS: Partial<Record<FsMedium['kind'], string>> = { audio: CdAudio, 
 
 /** `A` → `A:`. */
 export const letterOf = ({ id }: Pick<VirtualDrive, 'id'>): DriveLetter => `${id}:` as DriveLetter;
+export const networkLetterOf = ({ id }: Pick<VirtualDrive, 'id'>): NetworkLetter => `${id}:` as NetworkLetter;
+
+/** Dossier partagé qui porte un chemin du réseau : son nom, puis son ordinateur. */
+export const shareOf = (path: string): { host: string; share: string } => {
+  const [host, share] = splitPath(path).drive.slice(2).split('\\');
+  return { host, share };
+};
+
+/** Lettres données à des dossiers partagés ; l'icône est barrée si l'ordinateur ne répond pas. */
+const networkDrives = (): VirtualDrive[] => {
+  const { network, exists } = useFsStore.getState();
+  return NETWORK_DRIVES.flatMap((letter): VirtualDrive[] => {
+    const target = network.drives[letter];
+    if (!target) return [];
+    const isReady = exists(`${letter}\\`);
+    const icon = isReady ? NetworkDrive : NetworkDriveOff;
+    return [{
+      id: letter[0],
+      labelKey: '',
+      icon,
+      icons: uniform(icon),
+      group: 'network',
+      target,
+      location: isReady ? folderLocation(`${letter}\\`) : null,
+      typeKey: isReady ? 'drive.network' : 'drive.networkOff',
+      ...(isReady && { totalBytes: VIRTUAL_DRIVES[0].totalBytes, freeBytes: VIRTUAL_DRIVES[0].freeBytes }),
+    }];
+  }).reverse();
+};
 
 export const mediumIcon = ({ kind }: FsMedium): string => DISC_ICONS[kind] ?? (kind === 'usb' ? RemovableDrive : Floppy);
 
@@ -264,7 +300,7 @@ const WINDOWS_BYTES = 1.4 * 1024 ** 3;
 /** Les lecteurs tels qu'ils sont : disque inséré, nom de volume, espace libre. Une clé retirée n'a plus de lecteur. */
 export const drives = (): VirtualDrive[] => {
   const { media, root } = useFsStore.getState();
-  return VIRTUAL_DRIVES.flatMap((drive): VirtualDrive[] => {
+  const local = VIRTUAL_DRIVES.flatMap((drive): VirtualDrive[] => {
     const letter = letterOf(drive);
     if (letter === 'C:') {
       const { capacity } = root;
@@ -286,10 +322,12 @@ export const drives = (): VirtualDrive[] => {
       freeBytes: medium.root ? (isPressed ? 0 : medium.capacity - used) : undefined,
     }];
   });
+  return [...local, ...networkDrives()];
 };
 
-/** Lecteur qui porte un chemin. */
+/** Lecteur qui porte un chemin ; aucun pour un dossier désigné par son ordinateur. */
 export const driveAt = (path: string): VirtualDrive | undefined => {
+  if (isNetworkPath(path)) return undefined;
   const letter = splitPath(path).drive[0];
   return drives().find(({ id }) => id === letter) ?? VIRTUAL_DRIVES.find(({ id }) => id === letter);
 };
@@ -298,11 +336,16 @@ export const driveAt = (path: string): VirtualDrive | undefined => {
 export const systemFileSystem = (): string => useFsStore.getState().root.fileSystem ?? 'NTFS';
 
 /** Système de fichiers d'un lecteur ; `RAW` s'il est vide ou jamais formaté. */
-export const fileSystemOf = ({ id, medium }: VirtualDrive): string =>
-  id === 'C' ? systemFileSystem() : !medium?.root ? 'RAW' : id === 'D' ? 'CDFS' : 'FAT';
+export const fileSystemOf = ({ id, medium, target }: VirtualDrive): string =>
+  target ? 'NTFS' : id === 'C' ? systemFileSystem() : !medium?.root ? 'RAW' : id === 'D' ? 'CDFS' : 'FAT';
 
 /** Le nom de volume remplace le nom du lecteur, sauf pour une disquette. */
 export const driveLabel = (drive: VirtualDrive): string => {
+  if (drive.target) {
+    const { host, share } = shareOf(drive.target);
+    // Au-delà du partage, c'est le nom du dossier qui parle.
+    return `${text('network.driveOn', { share: getBaseName(drive.target) || share, host })} (${drive.id}:)`;
+  }
   if (drive.medium?.kind === 'audio') return text('drive.audio');
   return drive.volume && drive.id !== 'A' ? `${drive.volume} (${drive.id}:)` : text(drive.labelKey);
 };
@@ -358,6 +401,7 @@ export const fileTypeLabel = (name: string): string => {
 
 /** Libellé de type d'un dossier (racine d'un lecteur, ou dossier). */
 export const folderTypeLabel = (path: string): string => {
+  if (isNetworkPath(path) && isDriveRoot(path)) return text('type.folder');
   if (isDriveRoot(path)) return text(driveAt(path)?.typeKey ?? 'drive.localDisk');
   return text(isArchive(path) ? 'type.compressed' : 'type.folder');
 };
@@ -425,7 +469,7 @@ export const folderIconSet = (path: string): IconSet => {
   if (p === SPECIAL_PATHS.myMusic.toLowerCase()) return MUSIC_ICONS;
   if (p === SPECIAL_PATHS.favoris.toLowerCase()) return FAVORIS_ICONS;
   if (p === SPECIAL_PATHS.sharedDocuments.toLowerCase()) return SHARED_ICONS;
-  if (isDriveRoot(p)) return driveAt(p)?.icons ?? LOCALDISK_ICONS;
+  if (isDriveRoot(p)) return isNetworkPath(p) ? uniform(NetworkFolder) : driveAt(p)?.icons ?? LOCALDISK_ICONS;
   if (isArchive(p)) return COMPRESSED_ICONS;
   const icon = folderLook(path)?.icon;
   if (icon && FOLDER_ICON_CHOICES[icon]) return uniform(FOLDER_ICON_CHOICES[icon]);
@@ -462,6 +506,7 @@ const SPECIAL_NAMES: Record<string, string> = {
 export const folderDisplayName = (path: string): string => {
   const normalized = normalizePath(path);
   if (isDriveRoot(normalized)) {
+    if (isNetworkPath(normalized)) return text('network.shareOn', shareOf(normalized));
     const drive = driveAt(normalized);
     return drive ? driveLabel(drive) : normalized;
   }
@@ -469,6 +514,12 @@ export const folderDisplayName = (path: string): string => {
   if (special) return i18n.t(`common:places.${special}`);
   const name = getBaseName(normalized);
   return isArchive(normalized) && useFolderOptionsStore.getState().options.hideExtensions ? name.slice(0, -'.zip'.length) : name;
+};
+
+/** « Le PC du salon (SALON) », ou le nom seul sans description. */
+export const hostLabel = (name: string): string => {
+  const description = findHost(name)?.description;
+  return description ? `${description} (${name})` : name;
 };
 
 /** Nom affiché d'un emplacement (barre de titre, barre d'adresse, onglet…). */
@@ -482,6 +533,8 @@ export const locationTitle = (loc: Location): string => {
       return i18n.t(loc.category ? `Explorer:category.${loc.category}` : 'common:apps.controlPanel');
     case 'system':
       return systemPlaceName(loc.place);
+    case 'host':
+      return hostLabel(loc.name);
     case 'folder':
       return folderDisplayName(loc.path);
     case 'search':
@@ -493,6 +546,7 @@ export const locationTitle = (loc: Location): string => {
 export const locationIconSet = (loc: Location): IconSet => {
   switch (loc.kind) {
     case 'computer':
+    case 'host':
       return COMPUTER_ICONS;
     case 'trash':
       return RECYCLE_ICONS;
@@ -524,9 +578,11 @@ export const parentLocation = (loc: Location): Location | null => {
     case 'control':
       return loc.category ? CONTROL_PANEL : COMPUTER;
     case 'system':
-      return loc.place === 'networkPlaces' ? COMPUTER : CONTROL_PANEL;
+      return loc.place === 'workgroup' ? NETWORK_PLACES : loc.place === 'networkPlaces' ? COMPUTER : CONTROL_PANEL;
+    case 'host':
+      return WORKGROUP;
     case 'folder': {
-      if (isDriveRoot(loc.path)) return COMPUTER; // C:\ remonte vers Poste de travail
+      if (isDriveRoot(loc.path)) return isNetworkPath(loc.path) ? { kind: 'host', name: shareOf(loc.path).host } : COMPUTER; // C:\ remonte vers Poste de travail
       const parent = getParentPath(loc.path);
       return parent ? folderLocation(parent) : COMPUTER;
     }

@@ -10,6 +10,7 @@ import { useWindowsStore } from '@/common/stores/windowsStore';
 import { IconLabel } from '@/components/atoms/IconLabel/IconLabel';
 import { RenameInput } from '@/components/atoms/RenameInput/RenameInput';
 import { startFileDrag } from '@/components/organisms/FileDrag/startFileDrag';
+import ShareHand from '@/assets/icons/share-overlay.svg';
 import ShortcutArrow from '@/assets/ui/shortcut-overlay-xp.png';
 
 import { findByPrefix, isArrowKey, ItemBox, neighbourBox } from '../contentNavigation';
@@ -38,6 +39,7 @@ const ItemIcon: React.FC<{ item: ExplorerItem; size: IconSize }> = ({ item, size
     <span className={styles.iconWrap} style={{ width: size, height: size }}>
       <img src={src} width={size} height={size} alt="" draggable={false} />
       <span className={styles.iconSelOverlay} style={{ '--m': `url(${src})` } as React.CSSProperties} />
+      {item.isShared && <img src={ShareHand} width={size} height={size} className={styles.shareHand} alt="" draggable={false} />}
       {item.shortcut && <img src={ShortcutArrow} className={styles.shortcutArrow} alt="" draggable={false} />}
       {item.isDefault && <span className={styles.defaultMark} />}
     </span>

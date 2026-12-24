@@ -82,3 +82,90 @@ test('Le Bureau à distance ouvre le vrai bureau de SALON, avec ses programmes',
   await expect(xp.dialog('Bureau à distance déconnecté')).toContainText("un autre utilisateur s'est connecté");
   await expect(salon.page.locator('textarea')).toHaveValue('Liste de courses : pain', { timeout: 15_000 });
 });
+
+test('Un dossier partagé : ce que l’un y écrit, l’autre le lit, et un lecteur réseau y mène', async ({ xp, page }) => {
+  // SALON n'a pas encore sa page : on écrit directement sur son disque.
+  await xp.run('\\\\SALON');
+  const host = xp.window('SALON');
+  await host.getByText('SharedDocs').dblclick();
+  const shared = xp.window('SharedDocs sur SALON');
+  await expect(shared.getByText('Courses')).toBeVisible();
+  await xp.run('cmd');
+  const prompt = xp.window('Invite de commandes');
+  await expect(prompt).toBeVisible();
+  await page.keyboard.type('echo pain de mie > \\\\SALON\\SharedDocs\\note.txt');
+  await page.keyboard.press('Enter');
+  await expect(shared.getByText('note', { exact: true })).toBeVisible();
+
+  const salon = await openSalon(page);
+  await salon.run('C:\\Documents and Settings\\All Users');
+  const own = salon.window('Documents partagés');
+  await expect(own.getByText('note', { exact: true })).toBeVisible();
+
+  // Sa page ouverte, c'est elle qui écrit.
+  await page.keyboard.type('net use Z: \\\\SALON\\SharedDocs');
+  await page.keyboard.press('Enter');
+  await expect(prompt).toContainText("La commande s'est terminée correctement.");
+  await page.keyboard.type('md Z:\\Vacances');
+  await page.keyboard.press('Enter');
+  await expect(own.getByText('Vacances')).toBeVisible();
+  await salon.run('\\\\PC-2005\\SharedDocs');
+  await expect(salon.window('SharedDocs sur PC-2005').getByText('Musique partagée')).toBeVisible();
+
+  // Le lecteur se retrouve au Poste de travail ; SALON éteint, il ne répond plus.
+  await xp.openIcon('Poste de travail');
+  const computer = xp.window('Poste de travail');
+  await expect(computer.getByText("SharedDocs sur 'SALON' (Z:)")).toBeVisible();
+  await xp.run('shutdown -s -m \\\\SALON -t 0');
+  await expect(xp.dialog('SharedDocs sur SALON')).toContainText("n'est pas accessible", { timeout: 30_000 });
+});
+
+test('L’onglet « Partage » met un dossier sur le réseau, en lecture seule par défaut', async ({ xp, page }) => {
+  const salon = await openSalon(page);
+  await xp.run('cmd');
+  await expect(xp.window('Invite de commandes')).toBeVisible();
+  await page.keyboard.type('md C:\\Jeux');
+  await page.keyboard.press('Enter');
+  await xp.run('C:\\');
+  await xp.window('Disque local (C:)').locator('[data-itemkey]').filter({ hasText: 'Jeux' }).click({ button: 'right' });
+  await xp.menuItem('Partage et sécurité...').click();
+  const properties = xp.dialog('Propriétés de Jeux');
+  await properties.getByText('Partager ce dossier sur le réseau', { exact: true }).click();
+  await expect(properties.getByRole('checkbox', { name: 'Partager ce dossier sur le réseau' })).toBeChecked();
+  await expect(properties.getByRole('textbox', { name: 'Nom du partage' })).toHaveValue('Jeux');
+  await properties.getByRole('button', { name: 'OK' }).click();
+
+  // Le partage met un instant à se voir d'ici.
+  await salon.run('\\\\PC-2005');
+  await salon.window('PC-2005').getByText('Jeux', { exact: true }).dblclick();
+  await expect(salon.window('Jeux sur PC-2005')).toBeVisible();
+  await salon.run('cmd');
+  const prompt = salon.window('Invite de commandes');
+  await expect(prompt).toBeVisible();
+  await salon.page.keyboard.type('md \\\\PC-2005\\Jeux\\essai');
+  await salon.page.keyboard.press('Enter');
+  await expect(prompt).toContainText('Accès refusé.');
+});
+
+test('« Conversation » : on appelle SALON, et chaque lettre arrive aussitôt', async ({ xp, page }) => {
+  const salon = await openSalon(page);
+  await xp.run('winchat');
+  const chat = xp.window('Conversation');
+  await chat.getByRole('button', { name: 'Numéroter' }).click();
+  await xp.dialog('Sélectionner un ordinateur').getByRole('textbox').fill('salon');
+  await page.keyboard.press('Enter');
+  await expect(chat).toContainText('Appel de SALON ...');
+
+  // La fenêtre s'est ouverte réduite, là-bas.
+  await salon.taskbarButton('Conversation - [PC-2005]').click();
+  const other = salon.window('Conversation');
+  await expect(other).toContainText('PC-2005 vous appelle');
+  await other.getByRole('button', { name: 'Décrocher' }).click();
+  await expect(chat).toContainText('Connecté à SALON');
+  await chat.getByRole('textbox', { name: 'Votre texte' }).pressSequentially('à tabl');
+  await expect(other.getByRole('textbox', { name: 'Texte du correspondant' })).toHaveValue('à tabl');
+  await other.getByRole('textbox', { name: 'Votre texte' }).pressSequentially('oui !');
+  await expect(chat.getByRole('textbox', { name: 'Texte du correspondant' })).toHaveValue('oui !');
+  await salon.close(other);
+  await expect(chat).toContainText('SALON a raccroché');
+});

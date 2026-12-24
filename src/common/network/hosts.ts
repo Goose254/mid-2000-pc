@@ -3,6 +3,7 @@ import i18n from 'i18next';
 import { useComputerStore } from '../stores/computerStore';
 import { isOnline } from '../stores/networkStore';
 import { defaultService, serviceState, ServiceId } from '../stores/servicesStore';
+import { FIREWALL_DEFAULTS, FirewallSettings } from '../stores/securityStore';
 import type { UserAccount } from '../stores/usersStore';
 import { useUsersStore } from '../stores/usersStore';
 import { readStored } from '../utils/storage';
@@ -50,6 +51,16 @@ export const hasService = (host: Host, id: ServiceId): boolean => {
   const states = settingsOf('mid-2000-pc-services-v1', host.id).states as Partial<Record<ServiceId, { isRunning: boolean }>> | undefined;
   return (states?.[id] ?? defaultService(id, host.id)).isRunning;
 };
+
+/** Son Pare-feu Windows laisse-t-il passer « Partage de fichiers et d'imprimantes » ? */
+const acceptsFiles = (host: Host): boolean => {
+  const firewall = { ...FIREWALL_DEFAULTS, ...settingsOf('mid-2000-pc-security-v1', host.id) } as FirewallSettings;
+  return !firewall.isFirewallOn || !firewall.protectsLan || (!firewall.blocksAll && firewall.exceptions.fileSharing);
+};
+
+/** Peut-on ouvrir ses dossiers partagés ? */
+export const sharesFiles = (host: Host): boolean =>
+  isReachable(host) && hasService(host, 'lanmanserver') && (isSelf(host) || (serviceState('lanmanworkstation').isRunning && acceptsFiles(host)));
 
 export const allowsRemoteDesktop = (host: Host): boolean =>
   MACHINES[host.id].isProfessional && hasService(host, 'TermService') && settingsOf('mid-2000-pc-system-v1', host.id).allowsRemoteDesktop !== false;

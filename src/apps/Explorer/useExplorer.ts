@@ -20,7 +20,7 @@ import type { TransferOp } from '@/common/stores/fileJobsStore';
 import type { ExplorerAction, ExplorerState } from './state';
 
 /** Onglet montré à l'ouverture des propriétés. */
-export type PropertiesTab = 'customize' | 'autoPlay' | 'recording';
+export type PropertiesTab = 'sharing' | 'customize' | 'autoPlay' | 'recording';
 
 export type DialogState =
   /** Propriétés d'un élément, ou de l'emplacement courant (`null`). */

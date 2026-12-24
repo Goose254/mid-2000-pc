@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import styles from './Desktop.module.scss';
 
 import type { ExplorerItem } from '@/apps/Explorer/items';
+import type { PropertiesTab } from '@/apps/Explorer/useExplorer';
+import { canShare } from '@/components/organisms/PropertiesDialog/sharing';
 import { openPath } from '@/apps/openPath';
 import { useFsStore } from '@/common/fs';
 import {
@@ -103,7 +105,7 @@ export const DesktopIcons: React.FC = () => {
   const [marquee, setMarquee] = useState<Rect | null>(null);
   const [menu, setMenu] = useState<{ x: number; y: number; item: DesktopItem | null } | null>(null);
   const [message, setMessage] = useState<Message | null>(null);
-  const [properties, setProperties] = useState<ExplorerItem | 'recycleBin' | null>(null);
+  const [properties, setProperties] = useState<{ target: ExplorerItem | 'recycleBin'; tab?: PropertiesTab } | null>(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   const bounds = useMemo(() => getGridBounds(size.width, size.height), [size]);
@@ -473,6 +475,7 @@ export const DesktopIcons: React.FC = () => {
                 icon={item.icon}
                 label={item.label}
                 shortcut={item.shortcut}
+                shared={item.file?.isShared}
                 selected={isSelected}
                 dragging={drag !== null && isSelected}
                 cut={item.hidden || isCutPath(clipboard, item.path)}
@@ -538,6 +541,9 @@ export const DesktopIcons: React.FC = () => {
           {menu.item.file && <ArchiveItem item={menu.item.file} />}
           {menu.item.file?.kind === 'file' && menu.item.file.path && <FileMenuItems path={menu.item.file.path} />}
           <MenuSeparator />
+          {menuTarget && menuTarget !== 'recycleBin' && menuTarget.kind === 'folder' && menuTarget.path && canShare(menuTarget.path) && (
+            <MenuItem label={t('Explorer:menu.file.share')} onClick={() => setProperties({ target: menuTarget, tab: 'sharing' })} />
+          )}
           <SendToMenu paths={selectedPaths} onDone={showPasteError} />
           <MenuSeparator />
           <MenuItem
@@ -572,13 +578,13 @@ export const DesktopIcons: React.FC = () => {
             disabled={!menuTarget && menu.item.id !== 'my-computer'}
             onClick={() => {
               if (menu.item?.id === 'my-computer') void useAppsStore.getState().launchApp('sysdm.cpl');
-              else setProperties(menuTarget);
+              else setProperties(menuTarget && { target: menuTarget });
             }}
           />
         </ContextMenu>
       )}
 
-      {properties && <PropertiesDialog target={properties} onClose={() => setProperties(null)} />}
+      {properties && <PropertiesDialog {...properties} onClose={() => setProperties(null)} />}
       {message && (
         <MessageBox
           title={message.title}

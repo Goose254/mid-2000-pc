@@ -7,11 +7,11 @@
  * repris, puis effacé une fois recopié.
  */
 import { COMPOSITIONS } from '../sound/score';
-import { machineStorage } from '../network/machine';
+import { currentMachine, MachineId, machineStorage } from '../network/machine';
 import { useDiskSpaceStore } from '../stores/diskSpaceStore';
 import { DiskStorage, openDiskStorage } from './diskStorage';
 import { createInitialRoot } from './initialTree';
-import { addSampleFavorites, addSampleMusic, addSamplePictures, removeFormerSamples, restoreSystemFiles } from './systemFiles';
+import { addSampleFavorites, addSampleMusic, addSamplePictures, removeFormerSamples, restoreSystemFiles, shareDocuments } from './systemFiles';
 import { createMedia, DRIVE_OF, refreshSystemDisc } from './media';
 import { FsFolderNode, FsMedium, FsNode, PersistedFs, TrashItem } from './types';
 
@@ -86,24 +86,25 @@ export const deserializeFs = (raw: string): PersistedFs | null => {
 };
 
 /** Version du contenu fourni ; à augmenter quand de nouveaux exemples s'ajoutent. */
-const CONTENT_VERSION = 6;
+const CONTENT_VERSION = 7;
 
 /** Pistes du CD audio, composées par le projet (`common/sound/score.ts`). */
 const DISC_TRACKS = Object.keys(COMPOSITIONS);
 
 /** Construit un état de FS neuf (arborescence initiale + corbeille vide). */
-export const createInitialFs = (): LoadedFs => {
+export const createInitialFs = (machine: MachineId = currentMachine()): LoadedFs => {
   const now = Date.now();
-  const root = createInitialRoot(now);
+  const root = createInitialRoot(now, machine);
   restoreSystemFiles(root, now);
   addSamplePictures(root, now);
   addSampleMusic(root, now);
   addSampleFavorites(root, now);
+  shareDocuments(root, now, machine);
   return { root, trash: [], media: createMedia(now, DISC_TRACKS), version: CONTENT_VERSION };
 };
 
 /** Complète un disque enregistré par une version précédente du site. */
-export const upgradeFs = (fs: PersistedFs): LoadedFs => {
+export const upgradeFs = (fs: PersistedFs, machine: MachineId = currentMachine()): LoadedFs => {
   const now = Date.now();
   const isOutdated = (fs.version ?? 1) < CONTENT_VERSION;
   if (isOutdated && fs.root.fileSystem !== 'none') restoreSystemFiles(fs.root, now);
@@ -112,6 +113,7 @@ export const upgradeFs = (fs: PersistedFs): LoadedFs => {
   if (hadSamples || (fs.version ?? 1) < 2) addSamplePictures(fs.root, now);
   if ((fs.version ?? 1) < 3) addSampleMusic(fs.root, now);
   if ((fs.version ?? 1) < 4) addSampleFavorites(fs.root, now);
+  if ((fs.version ?? 1) < 7) shareDocuments(fs.root, now, machine);
   const media = fs.media ?? createMedia(now, DISC_TRACKS);
   return { ...fs, media: isOutdated ? media.map((medium) => refreshSystemDisc(medium, now)) : media, version: CONTENT_VERSION };
 };
@@ -134,8 +136,15 @@ const formerDisk = (): PersistedFs | null => {
   }
 };
 
+/** Prévenu quand le disque vient d'être écrit. */
+let onSaved: () => void = () => undefined;
+export const onDiskSaved = (listener: () => void): void => {
+  onSaved = listener;
+};
+
 /** Un enregistrement vient de réussir ou d'échouer. */
 const report = (isSaved: boolean): void => {
+  if (isSaved) onSaved();
   if (useDiskSpaceStore.getState().isFull === isSaved) useDiskSpaceStore.setState({ isFull: !isSaved });
 };
 
@@ -164,9 +173,9 @@ export const loadFs = (): LoadedFs => {
 };
 
 /** Enregistre le disque ; un échec se voit dans `diskSpaceStore`. */
-export const saveFs = (disk: PersistedFs): void => {
+export const saveFs = ({ root, trash, media }: PersistedFs): void => {
   if (typeof window === 'undefined' || isReadOnly) return;
-  const state = { ...disk, version: CONTENT_VERSION };
+  const state = { root, trash, media, version: CONTENT_VERSION };
   if (storage) {
     storage.save(state);
     return;
@@ -176,6 +185,24 @@ export const saveFs = (disk: PersistedFs): void => {
     report(true);
   } catch {
     report(false);
+  }
+};
+
+/**
+ * Travaille sur le disque d'un autre ordinateur, dont aucune page ne s'occupe :
+ * il est créé ou complété s'il le faut, puis `change` le modifie. Faux si rien n'a pu être écrit.
+ */
+export const changeDiskOf = async (machine: MachineId, change?: (disk: PersistedFs) => void): Promise<boolean> => {
+  const other = await openDiskStorage(() => undefined, machine);
+  const isReady = isPersistedFs(other.stored) && other.stored.version === CONTENT_VERSION;
+  try {
+    if (isReady && !change) return true;
+    const disk = isPersistedFs(other.stored) ? upgradeFs(other.stored, machine) : createInitialFs(machine);
+    change?.(disk);
+    other.save(disk);
+    return await other.flush();
+  } finally {
+    other.close();
   }
 };
 

@@ -30,6 +30,22 @@ import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { SheetDialog } from '@/components/organisms/PropertySheet/SheetDialog';
 import { CustomizePage } from './CustomizePage';
 import { AutoPlayDraft, AutoPlayPage, RecordingPage } from './DrivePages';
+import { applySharing, canShare, SharingDraft, sharingOf } from './sharing';
+import { SharingPage } from './SharingPage';
+
+/** Réglages de l'onglet « Partage », enregistrés avec le reste de la boîte. */
+const useSharing = (path: string) => {
+  const [initial, setInitial] = useState<SharingDraft>(() => sharingOf(path));
+  const [draft, setDraft] = useState(initial);
+  const hasChanges = JSON.stringify(draft) !== JSON.stringify(initial);
+  /** Rend le message d'erreur, ou `null`. */
+  const apply = (): string | null => {
+    const failure = hasChanges ? applySharing(path, draft) : null;
+    if (failure === null) setInitial(draft);
+    return failure;
+  };
+  return { draft, setDraft, hasChanges, apply };
+};
 
 /** Taille d'un bloc du disque : un fichier en occupe un nombre entier. */
 const CLUSTER = 4096;
@@ -94,7 +110,7 @@ const Sheet: React.FC<{
     <SheetDialog
       {...sheet}
       width={340}
-      panelHeight={others.some(({ id }) => id === 'customize') ? 410 : 354}
+      panelHeight={others.some(({ id }) => id === 'customize') ? 410 : others.some(({ id }) => id === 'sharing') ? 371 : 354}
       initialTab={1 + others.findIndex(({ id }) => id === tab)}
       tabs={[{ label: t('properties.general'), content: children }, ...others]}
     />
@@ -131,20 +147,26 @@ const DriveProperties: React.FC<{ windowId?: string; item: ExplorerItem; tab?: P
   const [label, setLabel] = useState(drive?.volume ?? '');
   const [actions, setActions] = useState<AutoPlayDraft>(autoPlay.settings);
   const [recordingDraft, setRecordingDraft] = useState(recording.settings);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<{ title: string; text: string } | null>(null);
   const isRenamed = canRename(item) && label.trim() !== (drive?.volume ?? '');
   const hasNewActions = CONTENTS.some((content) => actions[content] !== autoPlay.settings[content]);
   const hasNewRecording = JSON.stringify(recordingDraft) !== JSON.stringify(recording.settings);
   const isOptical = drive?.id === 'D';
+  const sharing = useSharing('C:\\');
   const apply = (): boolean => {
     if (hasNewActions) autoPlay.change(actions);
     if (hasNewRecording) recording.change(recordingDraft);
+    const failure = sharing.apply();
+    if (failure) {
+      setError({ title: t('sharing.tab'), text: failure });
+      return false;
+    }
     if (!isRenamed || !drive) return true;
     try {
       useFsStore.getState().setVolumeLabel(letterOf(drive), label.trim());
       return true;
     } catch {
-      setError(t('message.badVolume'));
+      setError({ title: tCommon('files.renameErrorTitle'), text: t('message.badVolume') });
       return false;
     }
   };
@@ -152,11 +174,12 @@ const DriveProperties: React.FC<{ windowId?: string; item: ExplorerItem; tab?: P
     <Sheet
       windowId={windowId}
       title={t('properties.title', { name: item.label })}
-      hasChanges={isRenamed || hasNewActions || hasNewRecording}
+      hasChanges={isRenamed || hasNewActions || hasNewRecording || sharing.hasChanges}
       onApply={apply}
       onClose={onClose}
       tab={tab}
       others={[
+        ...(drive?.id === 'C' ? [{ id: 'sharing' as const, label: t('sharing.tab'), content: <SharingPage path={'C:\\'} draft={sharing.draft} onChange={sharing.setDraft} /> }] : []),
         ...(isOptical || drive?.id === 'E' ? [{ id: 'autoPlay' as const, label: tDrives('autoPlay.tab'), content: <AutoPlayPage draft={actions} onChange={setActions} /> }] : []),
         ...(isOptical ? [{ id: 'recording' as const, label: tDrives('burn.tab'), content: <RecordingPage draft={recordingDraft} onChange={setRecordingDraft} /> }] : []),
       ]}
@@ -194,7 +217,7 @@ const DriveProperties: React.FC<{ windowId?: string; item: ExplorerItem; tab?: P
           <Button onClick={() => void useAppsStore.getState().launchApp('cleanmgr.exe')}>{t('properties.cleanup')}</Button>
         )}
       </div>
-      {error && <MessageBox windowId={windowId} title={tCommon('files.renameErrorTitle')} icon="error" message={error} confirmLabel={tCommon('dialog.ok')} onConfirm={() => setError(null)} />}
+      {error && <MessageBox windowId={windowId} title={error.title} icon="error" message={error.text} confirmLabel={tCommon('dialog.ok')} onConfirm={() => setError(null)} />}
     </Sheet>
   );
 };
@@ -235,6 +258,7 @@ const EntryProperties: React.FC<{ windowId?: string; item: ExplorerItem; path: s
   const [look, setLook] = useState<FolderLook>(() => ({ ...folderLook(path), template: folderTemplate(path) }));
   const [isRecursive, setIsRecursive] = useState(false);
   const [initialLook, setInitialLook] = useState(look);
+  const sharing = useSharing(path);
 
   // Supprimé pendant que la boîte est ouverte.
   if (!node) return null;
@@ -244,9 +268,15 @@ const EntryProperties: React.FC<{ windowId?: string; item: ExplorerItem; path: s
 
   const hasNewLook = look !== initialLook || isRecursive;
   const isCustomizable = node.type === 'folder' && canCustomize(path);
+  const isSharable = node.type === 'folder' && canShare(path);
 
   const apply = (): boolean => {
     try {
+      const failure = isSharable ? sharing.apply() : null;
+      if (failure) {
+        setError(failure);
+        return false;
+      }
       if (hasNewLook && isCustomizable) {
         useFsStore.getState().setFolderLook(path, look, isRecursive);
         setInitialLook(look);
@@ -275,17 +305,18 @@ const EntryProperties: React.FC<{ windowId?: string; item: ExplorerItem; path: s
       <Sheet
         windowId={windowId}
         title={t('properties.title', { name: item.label })}
-        hasChanges={isRenamed || hasNewAttributes || hasNewLook}
+        hasChanges={isRenamed || hasNewAttributes || hasNewLook || sharing.hasChanges}
         tab={tab}
-        others={
-          isCustomizable
+        others={[
+          ...(isSharable ? [{ id: 'sharing' as const, label: t('sharing.tab'), content: <SharingPage path={path} draft={sharing.draft} onChange={sharing.setDraft} /> }] : []),
+          ...(isCustomizable
             ? [{
-                id: 'customize',
+                id: 'customize' as const,
                 label: t('customize.tab'),
                 content: <CustomizePage windowId={windowId} path={path} look={look} isRecursive={isRecursive} onChange={setLook} onRecursiveChange={setIsRecursive} />,
               }]
-            : []
-        }
+            : []),
+        ]}
         onApply={apply}
         onClose={onClose}
       >

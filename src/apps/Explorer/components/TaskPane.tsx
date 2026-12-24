@@ -31,6 +31,8 @@ import NetworkIcon from '@/assets/icons/task-network.png';
 import SoftwareIcon from '@/assets/icons/task-software.png';
 
 import { extractAll } from '@/apps/ShellWizards/launch';
+import { unmapDrive } from '@/common/network/shares';
+import { canShare } from '@/components/organisms/PropertiesDialog/sharing';
 import {
   COMPRESSED_ICONS,
   COMPUTER,
@@ -49,6 +51,7 @@ import {
   isMusicFolder,
   isPictureFolder,
   letterOf,
+  networkLetterOf,
   Location,
   locationIcon,
   locationTitle,
@@ -70,6 +73,8 @@ interface Task {
   icon: string;
   /** Absent : tâche sans équivalent ici, grisée. */
   onClick?: () => void;
+  /** Emplacement où mène la tâche. */
+  location?: Location;
 }
 
 /** Section repliable du volet des tâches ; `isPrimary` : celle qui est propre à l'emplacement, au titre foncé. */
@@ -126,8 +131,15 @@ export const TaskPane: React.FC = () => {
   const single = selectedItems.length === 1 ? selectedItems[0] : null;
   const isMultiple = selectedItems.length > 1;
 
+  const withLocation = (list: Task[]): Task[] =>
+    list.map((task) => {
+      const { location: place } = task;
+      return place ? { ...task, onClick: () => navigate(place) } : task;
+    });
+
   /** Poste de travail : ce que l'on fait au lecteur choisi. */
   const driveTasks = (drive?: VirtualDrive): Task[] => {
+    if (drive?.target) return [{ label: t('task.disconnect'), icon: drive.icon, onClick: () => unmapDrive(networkLetterOf(drive)) }];
     if (!drive || drive.id === 'C') return [{ label: t('task.insert'), icon: CdIcon, onClick: () => askMedium() }];
     const letter = letterOf(drive);
     return [
@@ -180,8 +192,11 @@ export const TaskPane: React.FC = () => {
       };
     }
     if (location.kind === 'system') {
-      const commands = [...systemTasks(location.place), ...(single?.commands ?? [])];
+      const commands = withLocation([...systemTasks(location.place), ...(single?.commands ?? [])]);
       return { title: t(`system.${location.place}.tasks`), list: commands, picture: locationIcon(location, 32) };
+    }
+    if (location.kind === 'host') {
+      return { title: t('system.networkPlaces.tasks'), list: withLocation([...systemTasks('networkPlaces'), ...(single?.commands ?? [])]), picture: locationIcon(NETWORK_PLACES, 32) };
     }
     if (location.kind === 'trash') {
       const restore: Task = isMultiple
@@ -233,6 +248,9 @@ export const TaskPane: React.FC = () => {
           },
           { label: t(`task.copy.${target}`), icon: CopyIcon, onClick: () => setDialog({ kind: 'transfer', op: 'copy' }) },
           { label: t(`task.publish.${target}`), icon: PublishIcon },
+          ...(single?.kind === 'folder' && single.path && canShare(single.path)
+            ? [{ label: t('task.share'), icon: SharedFolderIcon, onClick: () => setDialog({ kind: 'properties', item: single, tab: 'sharing' }) }]
+            : []),
           { label: t(`task.delete.${target}`), icon: DeleteIcon, onClick: isEditable ? () => explorer.deleteSelection() : undefined },
         ],
       };
@@ -242,7 +260,11 @@ export const TaskPane: React.FC = () => {
       list: [
         { label: t('task.newFolder'), icon: NewFolderIcon, onClick: () => explorer.create('folder') },
         { label: t('task.publish.folder'), icon: PublishIcon },
-        { label: t('task.share'), icon: SharedFolderIcon },
+        {
+          label: t('task.share'),
+          icon: SharedFolderIcon,
+          onClick: explorer.currentFolderPath && canShare(explorer.currentFolderPath) ? () => setDialog({ kind: 'properties', item: null, tab: 'sharing' }) : undefined,
+        },
       ],
     };
   };
@@ -302,7 +324,7 @@ export const TaskPane: React.FC = () => {
   if (location.kind === 'computer') {
     otherPlaces.unshift(network);
     otherPlaces.push({ label: tCommon('apps.controlPanel'), icon: ControlPanelIcon, onClick: () => navigate(CONTROL_PANEL) });
-  } else if (!sameLocation(location, NETWORK_PLACES)) {
+  } else if (![...places, location].some((place) => sameLocation(place, NETWORK_PLACES))) {
     otherPlaces.push(network);
   }
 
@@ -348,7 +370,7 @@ const Details: React.FC = () => {
   const item = selectedItems.length === 1 ? selectedItems[0] : null;
 
   let title = locationTitle(location);
-  let lines = [location.kind === 'folder' ? folderTypeLabel(location.path) : t('type.system')];
+  let lines = [location.kind === 'folder' ? folderTypeLabel(location.path) : t(location.kind === 'host' ? 'system.hostType' : 'type.system')];
 
   if (selectedItems.length > 1) {
     const bytes = selectedItems.reduce((sum, selected) => sum + selected.size, 0);

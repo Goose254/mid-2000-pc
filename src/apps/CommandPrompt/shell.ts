@@ -5,7 +5,7 @@ import { openPath } from '@/apps/openPath';
 import { findAppByExecutable } from '@/apps/registry';
 import { runCommand } from '@/components/organisms/RunDialog/runCommand';
 import { driveAt } from '@/apps/Explorer/model';
-import { childPath, DriveLetter, extensionOf, FsDirEntry, FsError, getBaseName, getParentPath, isRoot, isValidLabel, mediumIn, useFsStore } from '@/common/fs';
+import { childPath, DriveLetter, extensionOf, FsDirEntry, FsError, getBaseName, getParentPath, isNetworkPath, isRoot, isValidLabel, mediumIn, rootOf, useFsStore } from '@/common/fs';
 import { editionName, findHost, isReachable, ROUTER_ADDRESS } from '@/common/network/hosts';
 import { localAddress } from '@/common/network/machine';
 import { useAppsStore } from '@/common/stores/appsStore';
@@ -159,7 +159,7 @@ export class Shell {
         return command(args, rest.replace(/^\s/, ''));
       } catch (failure) {
         if (!(failure instanceof FsError)) throw failure;
-        return error({ ENOENT: 'notFound', EEXIST: 'exists', EINVAL: 'syntax', ENOTREADY: 'drive', EUNFORMATTED: 'unformatted', EREADONLYDISK: 'writeProtected', ENOSPC: 'space' }[failure.code as string] ?? 'denied');
+        return error({ ENOENT: 'notFound', EEXIST: 'exists', EINVAL: 'syntax', ENOTREADY: 'drive', EUNFORMATTED: 'unformatted', EREADONLYDISK: 'writeProtected', ENOSPC: 'space', ENETPATH: 'network' }[failure.code as string] ?? 'denied');
       }
     }
     return line === '' ? {} : this.launch(line);
@@ -382,6 +382,7 @@ export class Shell {
   private changeDirectory(rest: string): CommandResult {
     const target = rest.replace(/^\s*\/d\b/i, '').trim().replace(/"/g, '');
     if (target === '') return { text: this.cwd };
+    if (target.startsWith('\\\\')) return error('unc', { path: target });
     const isElsewhere = /^[a-z]:/i.test(target) && target[0].toUpperCase() !== this.cwd[0];
     if (isElsewhere && !isReady(target)) return error('drive');
     // « cd D: » dit où l'on en est sur l'autre lecteur.
@@ -459,6 +460,7 @@ export class Shell {
     const fs = useFsStore.getState();
     const isFolder = !hasWildcard(target) && fs.stat(path)?.type === 'folder';
     const folder = isFolder ? path : getParentPath(path) ?? path;
+    if (isNetworkPath(folder) && !fs.exists(rootOf(folder))) return error('network');
     if (fs.stat(folder)?.type !== 'folder') return error('notFound');
 
     const pattern = isFolder ? null : wildcard(getBaseName(path));
@@ -512,7 +514,7 @@ export class Shell {
     if (options.includes('/s') && !isEmpty) {
       lines.push(`\n     ${t('total')}`, `${String(fileCount).padStart(16)} ${t('files')} ${formatNumber(byteCount).padStart(14)} ${t('bytes')}`);
     }
-    if (!isEmpty) lines.push(`${String(folderCount).padStart(16)} ${t('folders')} ${formatNumber(driveAt(folder)?.freeBytes ?? 0).padStart(16)} ${t('bytesFree')}`);
+    if (!isEmpty) lines.push(`${String(folderCount).padStart(16)} ${t('folders')} ${formatNumber(driveAt(isNetworkPath(folder) ? 'C:\\' : folder)?.freeBytes ?? 0).padStart(16)} ${t('bytesFree')}`);
     return { text: `${volumeText(folder)}\n${lines.join('\n')}`, failed: isEmpty };
   }
 
@@ -727,6 +729,7 @@ const serialOf = (id = ''): string => {
 };
 
 const volumeText = (path: string): string => {
+  if (isNetworkPath(path)) return t('volume', { drive: rootOf(path), serial: serialOf(rootOf(path)) });
   const drive = driveAt(path);
   if (!drive || !isReady(path)) return t('error.drive');
   return t(drive.volume ? 'volumeNamed' : 'volume', { drive: drive.id, name: drive.volume, serial: serialOf(drive.medium?.id) });

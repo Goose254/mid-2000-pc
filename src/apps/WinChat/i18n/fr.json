@@ -1,0 +1,52 @@
+{
+    "titleWith": "Conversation - [{{name}}]",
+    "dialTitle": "Sélectionner un ordinateur",
+    "computer": "Nom de l'ordinateur :",
+    "mine": "Votre texte",
+    "theirs": "Texte du correspondant",
+    "menu": {
+        "conversation": "Communication",
+        "dial": "Numéroter...",
+        "answer": "Décrocher",
+        "hangUp": "Raccrocher",
+        "quit": "Quitter",
+        "edit": "Edition",
+        "cut": "Couper",
+        "copy": "Copier",
+        "paste": "Coller",
+        "selectAll": "Sélectionner tout",
+        "options": "Options",
+        "preferences": "Préférences...",
+        "font": "Police...",
+        "color": "Couleur d'arrière-plan...",
+        "toolbar": "Barre d'outils",
+        "statusBar": "Barre d'état",
+        "sound": "Son",
+        "help": "Rubriques d'aide",
+        "about": "À propos de Conversation..."
+    },
+    "tip": {
+        "dial": "Numéroter",
+        "answer": "Décrocher",
+        "hang-up": "Raccrocher"
+    },
+    "status": {
+        "calling": "Appel de {{name}} ...",
+        "called": "{{name}} vous appelle",
+        "connected": "Connecté à {{name}}",
+        "noAnswer": "L'autre ordinateur n'a pas répondu",
+        "noConnection": "Pas de connexion à {{name}}",
+        "hungUp": "Raccroché",
+        "otherHungUp": "{{name}} a raccroché",
+        "abandoned": "Tentative de connexion abandonnée"
+    },
+    "preferences": {
+        "title": "Préférences",
+        "style": "Style des fenêtres :",
+        "stacked": "L'une au-dessus de l'autre",
+        "sideBySide": "Côte à côte",
+        "partner": "Message du correspondant :",
+        "partnerFont": "Utiliser sa police",
+        "localFont": "Utiliser une police locale"
+    }
+}

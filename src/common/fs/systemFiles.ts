@@ -5,6 +5,7 @@
  * Windows qui les remet.
  */
 import { createFileNode, createFolderNode, findChild } from './tree';
+import type { MachineId } from '../network/machine';
 import { FsFolderNode, FsNode } from './types';
 
 /** Taille vraisemblable de chaque fichier, en octets : leur contenu n'est pas reproduit. */
@@ -253,6 +254,24 @@ export const addSampleFavorites = (root: FsFolderNode, now: number): void => {
     if (!findChild(folder, name)) folder.children.push(createFileNode(name, `[InternetShortcut]\r\nURL=${url}\r\n`, now));
   }
 };
+
+/** Le dossier « Documents partagés », ouvert au réseau comme après l'Assistant Configuration du réseau. */
+export const shareDocuments = (root: FsFolderNode, now: number, machine: MachineId): void => {
+  const folder = findFolder(root, ['Documents and Settings', 'All Users']);
+  if (!folder) return;
+  folder.share = { name: 'SharedDocs', isWritable: true };
+  for (const name of ['Images partagées', 'Musique partagée']) if (!findChild(folder, name)) folder.children.push(createFolderNode(name, now));
+  if (machine === 'salon' && !findChild(folder, 'Courses.txt')) folder.children.push(createFileNode('Courses.txt', SHOPPING_LIST, now));
+};
+
+const SHOPPING_LIST = [
+  'pain',
+  'lait (2)',
+  'cartouche noire pour l\'imprimante',
+  'piles LR6 pour la souris',
+  '',
+  '(complétez la liste ici, tout le monde y a accès)',
+].join('\r\n');
 
 /** Contenus des premières versions du site, dessinés ou composés avant d'avoir les originaux. */
 const FORMER_SAMPLES: Record<string, string> = { 'Crépuscule.jpg': 'dusk', 'Lagon.jpg': 'lagoon', 'Nuit étoilée.jpg': 'night' };
