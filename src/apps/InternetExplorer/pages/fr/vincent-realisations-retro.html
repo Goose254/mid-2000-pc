@@ -1,0 +1,40 @@
+<title>Rétro-ingénierie : Project I.G.I. et Gruntz - Vincent Douay</title>
+<meta name="description" content="Refaire deux jeux de 1999 et 2000 sous Godot, sans code source ni documentation, et prouver ce qu'on en a fait.">
+<h1>Reprendre un binaire de 2000 sans documentation, et prouver ce qu'on en a fait</h1>
+<img class="shot" src="{{vincent_retro}}" width="120" height="90" alt="Des octets, et le relief qu'on en tire">
+<p>Sur mon temps libre, je refais sous Godot deux jeux : Project I.G.I. (2000) et Gruntz (1999). Je ne les montre pas pour les jeux, mais pour la méthode : c'est mon métier, reprendre un existant, poussé à l'extrême. Pas de code source, pas de documentation, personne à qui demander.</p>
+<p class="tech">État au 11 novembre 2026. Dépôts privés. Une copie du jeu d'origine est nécessaire pour y jouer.</p>
+<h2>Project I.G.I. et I.G.I. 2</h2>
+<p>Le remaster relit les formats binaires des jeux et rejoue leurs données dans un moteur moderne. En parallèle, l'exécutable d'origine est reconstruit en C, fonction par fonction : c'est la référence à laquelle le remaster est comparé. Le dépôt compte plus de scripts de vérification (786) que de scripts de jeu (752).</p>
+<table class="grid">
+<tr><td class="figure">653</td><td>comportements du jeu d'origine inventoriés, dont 383 portés et prouvés (août 2026)</td></tr>
+<tr><td class="figure">2 991</td><td>contrôles de concordance contre le binaire (août 2026)</td></tr>
+<tr><td class="figure">130+</td><td>tests qui ont menti, analysés un par un</td></tr>
+<tr><td class="figure">5 542</td><td>sources C de l'exécutable reconstruit, sur 5 550, qui compilent et se lient (août 2026)</td></tr>
+</table>
+<ul>
+<li><b>L'original fait autorité, une invention se supprime.</b> Chaque règle portée cite l'adresse du binaire d'où elle vient.</li>
+<li><b>Un contrôle doit avoir été vu échouer.</b> Sur 2 991 contrôles, 101 seulement avaient une contre-épreuve en août 2026. C'est devenu une règle pour tous les nouveaux.</li>
+<li><b>L'instrument est suspect avant le code qu'il accuse.</b> Un catalogue consigne chaque test ou mesure qui a menti, avec sa cause.</li>
+<li><b>Le chemin du joueur d'abord.</b> Un assistant d'import lit l'installation du joueur : 281 archives et 50 001 fichiers pour I.G.I. 2.</li>
+<li><b>Un dépôt partagé entre agents IA.</b> Chaque règle de cohabitation vient d'un incident daté.</li>
+</ul>
+<h2>Gruntz</h2>
+<p>Un jeu de réflexion et de stratégie en temps réel de Monolith. Ici, tout est mesuré dans le jeu de 1999 avant d'être écrit, et la simulation est déterministe au tick près.</p>
+<table class="grid">
+<tr><td class="figure">2 521</td><td>tests dans 231 scripts, soit 1,57 ligne de test par ligne de code</td></tr>
+<tr><td class="figure">377</td><td>valeurs mesurées sur le jeu de 1999, épinglées dans un registre de conformité</td></tr>
+<tr><td class="figure">8 niveaux</td><td>gagnés par des ordres scriptés, deux fois, avec la même empreinte de trace</td></tr>
+<tr><td class="figure">23</td><td>décisions d'architecture écrites, chacune avec son compromis</td></tr>
+</table>
+<h2>Ce qui n'est pas fait</h2>
+<ul>
+<li>I.G.I. : la reconstruction en C n'est pas identique à l'octet, et tous les bancs de comparaison ne passent pas.</li>
+<li>I.G.I. : le recensement des comportements date d'août 2026 et n'a pas été refait depuis.</li>
+<li>I.G.I. : un audit de fidélité de novembre 2026 a rendu 562 verdicts, dont 409 divergences réelles avec les jeux d'origine ; une seule est bloquante.</li>
+<li>Gruntz : les 29 autres niveaux de la campagne démarrent, sans preuve de victoire.</li>
+<li>Gruntz : l'éditeur de niveaux, le multijoueur et la distribution ne sont pas commencés.</li>
+</ul>
+<h2>Le cadre</h2>
+<p>Le code cite les adresses des exécutables d'origine : ce ne sont pas des réécritures « en salle blanche », et c'est pourquoi les dépôts restent privés. Aucun des deux projets ne distribue les niveaux, modèles, textures ou sons d'origine (Innerloop Studios et Monolith Productions) : ils sont lus depuis l'installation du joueur.</p>
+<p class="pages"><a href="http://vincent.douay.pc/realisations">&lt;&lt; Toutes les réalisations</a> | <a href="https://vincent.douay.me/projets/retro-ingenierie">Images et vidéos sur mon site d'aujourd'hui</a></p>

@@ -1,0 +1,40 @@
+<title>Case study 1: taking over two critical SaaS products alone - Vincent Douay</title>
+<meta name="description" content="Five days of handover, two products, a Git hook that deploys everything: how to build a real delivery chain.">
+<h1>Taking over two critical SaaS products alone, then building their delivery chain</h1>
+<p>The only developer is leaving. Five days of handover for two high-volume products, with all the knowledge in one head, and deployments that go straight from the repository to production. This is where it starts.</p>
+<table class="grid">
+<tr><td class="key">My role</td><td>Lead full-stack developer, the only developer at first</td></tr>
+<tr><td class="key">Period</td><td>2025 - 2026, since I joined Logiciel Bestt (Aurior group)</td></tr>
+<tr><td class="key">Scope</td><td>BeSTTnet (~180 client sites) and Candidathèque (over 100,000 candidates)</td></tr>
+<tr><td class="key">Tools</td><td>Symfony, React, GitLab, Jenkins, Portainer, Traefik</td></tr>
+</table>
+<h2>The results</h2>
+<table class="grid">
+<tr><td class="figure">&lt; 30 min</td><td>from merge to production; the ~180 sites switch over in about three minutes</td></tr>
+<tr><td class="figure">~11 min</td><td>of pipeline, for about 3,500 back-end tests and 1,800 front-end tests</td></tr>
+<tr><td class="figure">~30 s</td><td>to roll back: reverse migrations and return to the previous artifact</td></tr>
+<tr><td class="figure">1 or 2</td><td>urgent fixes over the last six months, in old code; they used to be frequent</td></tr>
+<tr><td class="figure">2 devs</td><td>mentored daily, autonomous today: a team of three rebuilt</td></tr>
+</table>
+<h2>The problem</h2>
+<p>Two business applications, used every day by temp agencies, companies and candidates. Only one developer knew them, and that person was leaving. I had five days to take it all in: architecture, hosting, client specifics, the history of technical choices.</p>
+<p>The most sensitive point was not the code but the delivery: a Git hook deployed every push straight to production. A simple setup that suits a lone developer, but with no validation step and no way back. So two things were needed at once: break nothing while I was learning the system, and build a safety net as fast as possible.</p>
+<h2>The decisions</h2>
+<h3>1. Stabilize before rebuilding</h3>
+<p>First move: map and document what was there rather than rewrite it. Freeze risky changes, write down every discovery. In a few weeks, that documentation took me from "new" to the technical reference of the team.</p>
+<h3>2. Self-hosted GitLab and Jenkins</h3>
+<p>Our own GitLab rather than an online service, to keep control of client data and costs, and Jenkins to orchestrate builds and deployments. The forge and the deployment chain stay separate: one can change without touching the other.</p>
+<h3>3. Containers and monitoring</h3>
+<p>Portainer for the containers, Traefik as a reverse proxy, Grafana for monitoring: reproducible environments and metrics the whole team can see.</p>
+<h2>The delivery chain</h2>
+<p><b>Before</b>: every push goes to production.</p>
+<table class="chain"><tr><td><b>Workstation</b><br>git push</td><td class="to">&gt;</td><td><b>Git repository</b><br>deployment hook</td><td class="to">&gt;</td><td><b>Production</b></td></tr></table>
+<p><b>After</b>: every deployment is checked before it leaves, and can be undone.</p>
+<table class="chain"><tr><td><b>Merge request</b><br>code review</td><td class="to">&gt;</td><td><b>GitLab</b><br>self-hosted</td><td class="to">&gt;</td><td><b>Jenkins</b><br>build and tests</td><td class="to">&gt;</td><td><b>Production</b><br>containers, Traefik</td><td class="to">&gt;</td><td><b>Grafana</b><br>metrics</td></tr></table>
+<h2>How it went</h2>
+<p>Everything was done in steps, without interrupting the service: I also handled expert support, working directly with the hotline. The first two months went into getting to know the products; the first pipeline was running by then. First the forge and the builds, then on-demand deployments on a pilot product, then both products.</p>
+<p>The latest step: deployment by artifacts. An artifact is built, checked end to end before it is activated, then the 180 or so sites switch over. The previous one stays on the servers: rolling back means playing the reverse migrations and pointing back to it. We now ship each time a feature is validated by the CI.</p>
+<p>This made it possible to welcome two developers. Each shipped a first merge request in a few days for a small change, and in two to three weeks for a larger subject.</p>
+<h2>Looking back</h2>
+<div class="quote">"The best decision was not a technical one: it was to document before acting. On critical legacy software, shared knowledge is the first safety net, even before CI."</div>
+<p class="pages"><a href="http://vincent.douay.pc/etudes">All case studies</a> | <a href="http://vincent.douay.pc/etudes/migration">Case study 2: the Symfony migration &gt;&gt;</a></p>

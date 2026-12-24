@@ -1,0 +1,34 @@
+<title>Projects - Vincent Douay</title>
+<meta name="description" content="Jalon, Tandem, two games rebuilt with Godot, QR Tetris and the PC on which you are reading this page.">
+<h1>Projects</h1>
+<p>Projects taken all the way, with open source code when possible. This is also how I keep up to date.</p>
+<h2>Jalon</h2>
+<img class="shot" src="{{vincent_jalon}}" width="120" height="90" alt="Surveyor's ranging poles">
+<p><b>In production at my company.</b> Free, self-hosted project management, written to replace Jira: tickets, boards, sprints, roadmap and shared documents. An MCP server lets AI assistants keep tickets up to date, a GitLab link moves a ticket when its merge request is merged, and an installer handles updates with automatic rollback.</p>
+<p class="tech">NestJS, React 19, PostgreSQL, MCP, GitLab, Docker</p>
+<p><a href="http://vincent.douay.pc/realisations/jalon"><b>A tour of Jalon</b></a></p>
+<h2>Tandem</h2>
+<img class="shot" src="{{vincent_tandem}}" width="120" height="90" alt="The same sound on three outputs, with three delays">
+<p>A Windows application that plays the PC's sound on several outputs at once, in sync. An audio engine in Rust delays each output and keeps correcting the clock drift between devices; a microphone calibration measures the offset by deconvolution. On my setup, it corrected by 4 ms a setting made by ear. Shipped as a product: installer, signed updates, French and English.</p>
+<p class="tech">Rust, Tauri 2, React, WASAPI</p>
+<p><a href="https://github.com/Goose254/tandem">Source code</a> - <a href="https://github.com/Goose254/tandem/releases">Download</a></p>
+<h2>Project I.G.I. and Gruntz</h2>
+<img class="shot" src="{{vincent_retro}}" width="120" height="90" alt="Some bytes, and the terrain they hold">
+<p>Two games from 2000 and 1999 rebuilt with Godot, without source code or documentation. What I show here is the method: every rule I port cites its address in the original executable, every check must have been seen to fail, and I keep a catalogue of the tests that lied.</p>
+<p class="tech">Godot, GDScript, C, Ghidra, AI agents</p>
+<p><a href="http://vincent.douay.pc/realisations/retro"><b>Read about the method</b></a></p>
+<h2>QR Tetris</h2>
+<img class="shot" src="{{vincent_tetris}}" width="120" height="90" alt="A QR code and its missing piece">
+<p>A QR code cut into tetrominoes that you have to put back yourself. Behind the game, an exact cover solver: backtracking, MRV heuristic, a cache of dead ends, and a check that every piece can really fall into its place.</p>
+<p class="tech">Next.js, TypeScript, Web Worker, Vitest</p>
+<p><a href="https://qr-tetris.douay.me/">Play</a> - <a href="https://github.com/Goose254/qr-tetris">Source code</a></p>
+<h2>Mid-2000 PC</h2>
+<p>A Windows XP PC in the browser: boot sequence, window manager, an Explorer built on a tested virtual file system, Task Manager. You are in it! Minesweeper is signed <a href="https://florian.douay.me">Florian Douay</a>.</p>
+<p class="tech">React, Zustand, Canvas 2D, Vitest</p>
+<p><a href="https://github.com/Goose254/mid-2000-pc">Source code</a></p>
+<h2>And also</h2>
+<ul>
+<li><b>Pallet</b>, a logbook for board game sessions, which I am building with my brother Florian.</li>
+<li><b>Teams Suggest</b>, for fun: a generator of absurd reply suggestions. <a href="https://teams-suggest.douay.me/">Try it</a> - <a href="https://github.com/Goose254/teams-suggest">source code</a></li>
+<li><b>The arcade version</b> of my portfolio: a maze and some ghosts. <a href="https://vincent.douay.me/arcade">Play it</a></li>
+</ul>

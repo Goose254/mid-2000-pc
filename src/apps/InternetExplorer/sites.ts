@@ -10,6 +10,7 @@ import { useUsersStore } from '@/common/stores/usersStore';
 import { readStored, writeStored } from '@/common/utils/storage';
 import { systemDate, systemNow } from '@/common/utils/systemClock';
 import { BLANK_URL, pathOfUrl } from './address';
+import { framePage, PORTFOLIO_FRAME, PORTFOLIO_GUESTBOOK, PORTFOLIO_PAGES, portfolioValues } from './portfolio';
 import { updateHtml } from './windowsUpdate';
 
 const sources = import.meta.glob<string>('./pages/*/*.html', { query: '?raw', import: 'default' });
@@ -35,6 +36,7 @@ const PAGES: Record<string, string> = {
   'www.essayez-moi.pc/': 'shareware',
   'www.essayez-moi.pc/rondepi': 'shareware-rondepi',
   'www.essayez-moi.pc/souffrepc': 'shareware-souffrepc',
+  ...PORTFOLIO_PAGES,
 };
 
 export interface DownloadFile {
@@ -81,7 +83,12 @@ export type Page =
 
 const STATE_KEY = 'mid-2000-pc-web-v1';
 
+/** Pages qui ont un livre d'or. */
+const GUESTBOOKS = ['kevin', PORTFOLIO_GUESTBOOK];
+
 interface GuestbookEntry {
+  /** Page signée ; celle de Kévin si rien n'est dit. */
+  page?: string;
   name: string;
   message: string;
   time: number;
@@ -141,23 +148,26 @@ const resultsHtml = async (query: string): Promise<string> => {
     .join('')}</ol>`;
 };
 
-const guestbookHtml = (): string =>
+const isSignedOn = (page: string) => (entry: GuestbookEntry): boolean => (entry.page ?? 'kevin') === page;
+
+const guestbookHtml = (page: string): string =>
   loadState()
-    .guestbook.map(({ name, message, time }) => {
+    .guestbook.filter(isSignedOn(page))
+    .map(({ name, message, time }) => {
       const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'short', timeStyle: 'short' }).format(time);
       return `<div class="entry"><b>${escapeHtml(name)}</b> <small>${date}</small><br>${escapeHtml(message)}</div>`;
     })
     .join('');
 
-const sign = (parameters: URLSearchParams): void => {
+const sign = (page: string, parameters: URLSearchParams): void => {
   const message = parameters.get('message')?.trim().slice(0, 300);
   if (!message) return;
   const state = loadState();
   const name = parameters.get('pseudo')?.trim().slice(0, 30) || '???';
   // Actualiser la page renvoie le formulaire : un même message ne s'inscrit qu'une fois.
-  const [last] = state.guestbook;
+  const last = state.guestbook.find(isSignedOn(page));
   if (last?.name === name && last.message === message) return;
-  writeStored(STATE_KEY, { ...state, guestbook: [{ name, message, time: systemNow() }, ...state.guestbook].slice(0, 20) });
+  writeStored(STATE_KEY, { ...state, guestbook: [{ page, name, message, time: systemNow() }, ...state.guestbook].slice(0, 20) });
 };
 
 /** Remplit les `{{...}}` d'une page. */
@@ -168,7 +178,7 @@ const fill = async (name: string, html: string, parameters: URLSearchParams): Pr
   const values: Record<string, string> = {
     query: escapeHtml(query),
     results: name === 'search' ? await resultsHtml(query) : '',
-    guestbook: name === 'kevin' ? guestbookHtml() : '',
+    guestbook: GUESTBOOKS.includes(name) ? guestbookHtml(name) : '',
     visits: html.includes('{{visits}}') ? countVisit(name) : '',
     update: updateHtml(name, parameters),
     user: escapeHtml(users.find(({ id }) => id === currentUserId)?.name ?? ''),
@@ -176,6 +186,7 @@ const fill = async (name: string, html: string, parameters: URLSearchParams): Pr
     date: new Intl.DateTimeFormat(i18n.language, { dateStyle: 'full' }).format(date),
     year: String(date.getFullYear()),
     ...programValues(),
+    ...portfolioValues(),
   };
   return html.replace(/\{\{(\w+)\}\}/g, (whole, key: string) => values[key] ?? whole);
 };
@@ -218,6 +229,7 @@ export const fetchPage = async (url: string): Promise<Page> => {
   }
   if (target.kind !== 'web') return target;
   const { searchParams } = new URL(url);
-  if (target.name === 'kevin') sign(searchParams);
-  return { kind: 'html', html: await fill(target.name, await load(target.name), searchParams) };
+  if (GUESTBOOKS.includes(target.name)) sign(target.name, searchParams);
+  const html = await framePage(target.name, await load(target.name), () => load(PORTFOLIO_FRAME));
+  return { kind: 'html', html: await fill(target.name, html, searchParams) };
 };

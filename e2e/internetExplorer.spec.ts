@@ -58,3 +58,40 @@ test('télécharger un programme et le lancer', async ({ xp }) => {
   await done.getByRole('button', { name: 'Ouvrir', exact: true }).click();
   await expect(xp.window('Salut')).toContainText('Salut Utilisateur !');
 });
+
+test('visiter le portfolio depuis l\'annuaire, jusqu\'au livre d\'or', async ({ xp }) => {
+  await xp.run('iexplore');
+  const browser = xp.window(TITLE);
+  await browser.getByRole('link', { name: 'Vincent Douay' }).click();
+  await expect(browser.getByRole('heading', { name: /Je reprends des produits critiques/ })).toBeVisible();
+
+  // Aucune image cassée, et rien qui dépasse de la fenêtre par défaut.
+  const view = await browser.locator('[data-page]').evaluate((host) => {
+    const view = host.parentElement!;
+    const images = [...host.shadowRoot!.querySelectorAll('img')];
+    return { broken: images.filter((image) => image.complete && image.naturalWidth === 0).length, images: images.length, overflow: view.scrollWidth - view.clientWidth };
+  });
+  expect(view).toEqual({ broken: 0, images: 6, overflow: 0 });
+
+  const menu = browser.getByRole('list').first();
+  for (const [entry, title] of [
+    ['Parcours', 'Parcours'],
+    ['Réalisations', 'Réalisations'],
+    ['Méthode', 'Comment je travaille'],
+    ['Liens', 'Liens'],
+  ]) {
+    await menu.getByRole('link', { name: entry, exact: true }).click();
+    await expect(browser.getByRole('heading', { name: title, exact: true, level: 1 })).toBeVisible();
+  }
+
+  // Une vraie adresse : la page d'erreur propose de l'ouvrir au-dehors.
+  await browser.getByRole('link', { name: 'github.com/Goose254' }).click();
+  await expect(browser.getByRole('button', { name: 'ouvrez-le dans votre vrai navigateur' })).toBeVisible();
+  await browser.getByRole('button', { name: 'Précédente', exact: true }).first().click();
+
+  await menu.getByRole('link', { name: 'Contact' }).click();
+  await browser.getByRole('textbox', { name: 'Votre nom' }).fill('Ana');
+  await browser.getByRole('textbox', { name: 'Votre message' }).fill('Sortie trouvée');
+  await browser.getByRole('button', { name: "Signer le livre d'or" }).click();
+  await expect(browser.getByText('Sortie trouvée')).toBeVisible();
+});
