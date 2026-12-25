@@ -26,6 +26,10 @@ its windows, taskbar and Start menu.
   folders and the Search Companion, all on a virtual disk kept in the browser.
 - **Floppy, CD and USB key**: disks to insert and eject, formatting, AutoPlay,
   CD burning, safe removal.
+- **The noises of the machine**: a fan that speeds up under load, a hard disk that
+  scratches when a program opens or while defragmenting, the floppy drive, the CD tray,
+  and the cell phone next to the speakers that buzzes before some messages. It is all
+  computed; "Sounds and Audio Devices" turns it up, down or off.
 - **Accessories**: Notepad, WordPad (RTF documents), Paint, standard and
   scientific Calculator, Picture Viewer, Windows Media Player with
   visualizations, Windows Movie Maker, Sound Recorder, Character Map,
@@ -96,6 +100,7 @@ src/
 ├── common/
 │   ├── stores/        global Zustand state (windows, applications, session, accounts...)
 │   ├── fs/            virtual file system and its tests
+│   ├── machine/       noises of the fan, the disk and the phone
 │   ├── types/         shared types (AppTemplate, WindowInfo)
 │   ├── constants/     layout constants (taskbar height)
 │   └── i18n/          fr / en catalogues
@@ -182,6 +187,13 @@ mouse's Back button from leaving the simulation. The tests answer in archive.org
 of files like any other; `src/common/fs/fat12.ts` turns it into a real image at boot,
 then reads back what KolibriOS wrote on it. Origin, licences and inner workings:
 [programs/kolibrios/README.md](programs/kolibrios/README.md) (in French).
+
+**The noises of the machine.** `src/common/machine` first decides when the disk head
+moves and how fast the fan spins (`disk.ts`, `fan.ts`, `crackle.ts`, tested without any
+sound), then plays it with Web Audio (`synth.ts`). The virtual disk and the programs
+report their work with one line (`activity.ts`); a long job calls `startWork`.
+`setMachineProfile('worn')` gives a tired tower. Nothing is played before the first
+gesture, nor while the tab is hidden.
 
 **Inventory.** A new feature comes with its entry in `A-ESSAYER.md` and
 `A-ESSAYER.en.md`, and with a call to `tried('identifier')` where it happens. The

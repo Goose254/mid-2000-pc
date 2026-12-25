@@ -8,6 +8,7 @@
  * puis remplacent l'état (immutabilité à la frontière du store), ce qui rend les
  * mutations d'un arbre profondément imbriqué à la fois simples et sûres.
  */
+import { noteRead, noteWrite } from '../machine/activity';
 import { systemNow } from '../utils/systemClock';
 import { create } from 'zustand';
 import { FsError } from './errors';
@@ -246,6 +247,7 @@ export const useFsStore = create<FsState>((set, get) => {
       const next = mutate(disk, trash);
       settle(state.media, next.media);
       saveFs(next);
+      noteWrite();
       next.network?.shares.forEach((folder, index) => {
         const changes = diffFolder(state.network.shares[index], folder);
         if (changes.length > 0) reportToNetwork(folder.share!.name, changes);
@@ -291,6 +293,7 @@ export const useFsStore = create<FsState>((set, get) => {
       const node = resolveNode(readable(get(), path), splitPath(path).segments);
       if (!node) throw new FsError('ENOENT', `Dossier introuvable : ${path}`, path);
       if (node.type !== 'folder') throw new FsError('ENOTDIR', `N'est pas un dossier : ${path}`, path);
+      noteRead(normalized);
       return [...node.children].sort(compareNodes).map((child) => toStat(child, childPath(normalized, child.name)));
     },
 
@@ -298,6 +301,7 @@ export const useFsStore = create<FsState>((set, get) => {
       const node = resolveByPath(get(), path);
       if (!node) throw new FsError('ENOENT', `Fichier introuvable : ${path}`, path);
       if (node.type !== 'file') throw new FsError('EISDIR', `N'est pas un fichier : ${path}`, path);
+      noteRead(normalizePath(path), node.size);
       return node.content;
     },
 

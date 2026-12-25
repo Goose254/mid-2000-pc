@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import styles from './WindowsXPShutdownScreen.module.scss';
 
 import WindowsLogo from '@/assets/xp-boot-logo.png';
+import { playDriveNoise } from '@/common/sound/driveNoise';
 import Display from '@/components/wrapper/Display';
 
 interface WindowsXPShutdownScreenProps {
@@ -26,7 +27,15 @@ export const WindowsXPShutdownScreen: React.FC<WindowsXPShutdownScreenProps> = (
               <p>{t('poweroff.message')}</p>
             </>
           )}
-          <button type="button" onClick={onPowerOn} aria-label={t('poweroff.restart')} title={t('poweroff.restart')}>
+          <button
+            type="button"
+            aria-label={t('poweroff.restart')}
+            title={t('poweroff.restart')}
+            onClick={() => {
+              playDriveNoise('button');
+              onPowerOn();
+            }}
+          >
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
               <path d="M12 3v9M7.600 6.400a7 7 0 1 0 8.800 0" fill="none" stroke="currentColor" strokeWidth="2.400" strokeLinecap="round" />
             </svg>

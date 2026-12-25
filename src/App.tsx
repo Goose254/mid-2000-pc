@@ -26,6 +26,7 @@ import { missingProcess } from './common/boot/bootTarget';
 import { finishSetup, isFirstRun, pendingSetup } from './common/boot/install';
 import { confirmDrivers, loadDrivers } from './common/drivers/install';
 import { useFsStore } from './common/fs';
+import { enterStage } from './common/machine';
 import { useSystemStore } from './common/stores/systemStore';
 import { detectDevices } from './common/stores/devicesStore';
 import { useDisplayStore } from './common/stores/displayStore';
@@ -111,6 +112,9 @@ function App({ initialStage }: { initialStage: BootStage }) {
 
   // L'autre ordinateur de la maison sait si celui-ci répond, et qui s'en sert.
   useEffect(() => reportStage(power, bootStage), [power, bootStage, currentUserId]);
+
+  // Le ventilateur et le disque suivent la machine, d'un écran à l'autre.
+  useEffect(() => enterStage(bootStage), [bootStage, resetCount]);
 
   // L'écran est noir entre l'arrêt de Windows et le BIOS : la page se recharge sans que ça se voie.
   useEffect(() => {

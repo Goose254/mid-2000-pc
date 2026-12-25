@@ -222,6 +222,7 @@
         "restore": "List of restore points",
         "restore-point": "Restore point no. {{id}}",
         "cmos": "BIOS settings",
+        "machine-noise": "Computer noise",
         "clock-offset": "Clock offset",
         "fs": "Virtual disk (former location)",
         "link-power": "Power state",

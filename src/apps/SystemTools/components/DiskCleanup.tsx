@@ -8,6 +8,7 @@ import { useWebStore } from '@/apps/InternetExplorer/webStore';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { FsNode, useFsStore } from '@/common/fs';
 import { emptyRecycleBin } from '@/common/fs/operations';
+import { startWork } from '@/common/machine/activity';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { createSettingsStore } from '@/common/stores/settingsStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
@@ -67,6 +68,7 @@ export const DiskCleanupMainWindow: React.FC<SingleWindowProps> = ({ windowId })
     const timer = window.setInterval(() => setProgress((current) => Math.min(1, current + 100 / WORK_MS)), 100);
     return () => window.clearInterval(timer);
   }, [isWorking]);
+  useEffect(() => (isWorking ? startWork('analysis') : undefined), [isWorking]);
 
   useEffect(() => {
     if (progress < 1) return;

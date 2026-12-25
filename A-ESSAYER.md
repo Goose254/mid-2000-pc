@@ -1022,6 +1022,12 @@ qu'elle a été essayée par `src/common/tips/detect.ts` (ouvrir le programme ou
 - **Comment** : Taper (@) (^) (H) ou cliquer sur « Émoticônes », envoyer, puis Fichier > Enregistrer sous...
 - **Résultat** : Les codes deviennent un chat, un gâteau et des lunettes noires. La conversation est enregistrée en fichier texte.
 
+<!-- telephone-pres-des-enceintes : msmsgs.exe -->
+### Entendre un message avant qu'il arrive
+- **Où** : Fenêtre de conversation de Windows Messenger, le son du vrai ordinateur allumé
+- **Comment** : Discuter avec Sophie ou Kévin : quelques messages suffisent. Écouter pendant qu'ils écrivent.
+- **Résultat** : « Tac-tac-tac, tac-tac-tac, bzz » : un téléphone portable posé près des enceintes, une seconde avant certains messages.
+
 <!-- messenger-bloquer : msmsgs.exe -->
 ### Bloquer un contact
 - **Où** : Fenêtre de conversation de Windows Messenger
@@ -1138,6 +1144,12 @@ qu'elle a été essayée par `src/common/tips/detect.ts` (ouvrir le programme ou
 - **Où** : Double-clic sur le haut-parleur près de l'horloge
 - **Comment** : Sous « Son Wave », cocher « Muet ». Puis provoquer un son, par exemple en vidant la Corbeille.
 - **Résultat** : Plus un bruit de Windows. Le réglage général, lui, n'a pas bougé.
+
+<!-- bruits-de-l-ordinateur : mmsys.cpl, dfrg.msc -->
+### Régler le ventilateur et le disque dur
+- **Où** : Démarrer > Exécuter > mmsys.cpl > Volume
+- **Comment** : Sous « Bruits de l'ordinateur », pousser le curseur vers « Haut », « Appliquer », puis lancer dfrg.msc et défragmenter. Décocher la case pour le silence.
+- **Résultat** : Le disque gratte tant qu'il travaille et le ventilateur monte peu à peu. Le volume de Windows n'y change rien.
 
 <!-- retirer-les-jeux : appwiz.cpl -->
 ### Désinstaller les jeux de Windows
@@ -1354,6 +1366,12 @@ qu'elle a été essayée par `src/common/tips/detect.ts` (ouvrir le programme ou
 - **Où** : Redémarrer, puis Suppr pendant les tests du BIOS
 - **Comment** : Ouvrir Standard CMOS Features, changer la date ou l'heure avec les touches Page précédente et Page suivante, puis F10 et Y.
 - **Résultat** : Au retour dans Windows, l'horloge de la barre des tâches donne la nouvelle heure.
+
+<!-- ecouter-le-demarrage -->
+### Écouter le PC se mettre en marche
+- **Où** : Démarrer > Arrêter l'ordinateur > Arrêter, puis le bouton de l'écran noir
+- **Comment** : Rallumer et tendre l'oreille, sans rien toucher jusqu'au Bureau.
+- **Résultat** : Le bouton claque, le ventilateur part à fond puis se calme, le disque prend sa vitesse, le lecteur de disquettes grogne, et Windows fait gratter le disque.
 
 <!-- bios-mot-de-passe-oublie -->
 ### Oublier le mot de passe du BIOS

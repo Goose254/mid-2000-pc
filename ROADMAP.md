@@ -63,6 +63,15 @@ ferait Windows.
   recharge, puis l'explique. Pour un programme, Windows l'annonce, et recharge la
   page en redémarrant.
 
+### Les bruits de la machine
+
+- [x] Ventilateur, plateau et tête du disque dur, liés à ce que fait la simulation :
+  démarrage, programmes, fichiers, recherche, défragmentation, arrêt, veille.
+- [x] Lecteur de disquettes (« Boot Up Floppy Seek » du BIOS compris), CD, tiroir et
+  boutons de la façade ; parasites d'un portable avant certains messages de Messenger.
+- [x] « Arrêt des disques durs » des Options d'alimentation : le plateau s'arrête et repart.
+- [x] Réglage à part du volume de Windows, dans « Sons et périphériques audio ».
+
 ### Le deuxième ordinateur
 
 - [x] SALON : un PC complet dans un deuxième onglet, avec son disque, ses comptes
@@ -196,6 +205,8 @@ construit sur ordinateur et sur téléphone, CI GitHub Actions.
   formulaires ne marchent pas, le menu d'une page en cadres reste souvent sans effet
   (Internet Explorer propose alors le vrai navigateur), et certaines pages sont
   incomplètes. L'archive est lente, et refuse un moment qui la sollicite trop.
+- Les bruits de la machine sont calculés, sans enregistrement : ils évoquent un vrai PC
+  sans en copier un.
 - Le build affiche des avertissements de dépréciation de Sass.
 
 ## Ajouter une application

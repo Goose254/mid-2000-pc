@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { blankPartition, finishTextSetup, HARD_DISK_BYTES, hasWindows, SetupMode } from '@/common/boot/install';
 import { SYSTEM32, useFsStore } from '@/common/fs';
 import type { FsFolderNode } from '@/common/fs';
+import { startWork } from '@/common/machine/activity';
 import { tried } from '@/common/tips/triedStore';
 import { KeyHandler, TextScreen } from '../TextScreen/TextScreen';
 import { ROWS, TextGrid, wrapText } from '../TextScreen/textGrid';
@@ -107,6 +108,9 @@ export const TextSetup: React.FC<TextSetupProps> = ({ onConsole, onQuit }) => {
     const timer = setTimeout(next, wait);
     return () => clearTimeout(timer);
   }, [screen, isQuitting, drivers.length, applyFormat]);
+
+  const isDiskBusy = !isQuitting && ['loading', 'formatting', 'copying', 'initialising'].includes(screen.kind);
+  useEffect(() => (isDiskBusy ? startWork('setup') : undefined), [isDiskBusy]);
 
   const toPartitions = () => setScreen({ kind: 'partitions', row: 0 });
   const createPartition = (megabytes: number) => {

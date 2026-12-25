@@ -6,6 +6,7 @@ import type { InternetExplorerLaunchArgs } from '@/apps/InternetExplorer/main';
 import { HOME_URL } from '@/apps/InternetExplorer/address';
 import { openHelp } from '@/apps/HelpCenter/openHelp';
 import { ROOT_PATH } from '@/common/fs';
+import { startWork } from '@/common/machine/activity';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { isInstalled } from '@/common/stores/componentsStore';
 import { SearchCharacterId, useSearchStore } from '@/common/stores/searchStore';
@@ -94,6 +95,7 @@ export const SearchPane: React.FC = () => {
     // La recherche part avec ce que contenait le formulaire au clic.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isSearching]);
+  useEffect(() => (isSearching ? startWork('search') : undefined), [isSearching]);
 
   const close = () => dispatch({ type: 'togglePane', pane: 'search' });
 

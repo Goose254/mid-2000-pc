@@ -222,6 +222,7 @@
         "restore": "Liste des points de restauration",
         "restore-point": "Point de restauration n° {{id}}",
         "cmos": "Réglages du BIOS",
+        "machine-noise": "Bruits de l'ordinateur",
         "clock-offset": "Décalage de l'horloge",
         "fs": "Disque virtuel (ancien emplacement)",
         "link-power": "État de marche",

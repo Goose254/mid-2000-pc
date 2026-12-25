@@ -4,6 +4,7 @@ import styles from './sounds.module.scss';
 
 import { HardwareTab } from '@/apps/Panels/components/HardwareTab';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
+import { MachineNoiseSettings, useMachineNoiseStore } from '@/common/machine';
 import { EVENT_SOUNDS, playSound, SOUND_EVENTS, SoundEvent } from '@/common/sound/playSound';
 import { SoundSettings, useSoundStore } from '@/common/sound/soundStore';
 import { useAppsStore } from '@/common/stores/appsStore';
@@ -23,6 +24,10 @@ export const SoundsMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
   const { t } = useTranslation('Sounds');
   const { settings, change } = useSoundStore();
   const [draft, setDraft] = useState<SoundSettings>(settings);
+  const noise = useMachineNoiseStore();
+  const [noiseDraft, setNoiseDraft] = useState<MachineNoiseSettings>(noise.settings);
+  const editNoise = (changes: Partial<MachineNoiseSettings>) => setNoiseDraft((current) => ({ ...current, ...changes }));
+  const hasNoiseChanges = noiseDraft.isOn !== noise.settings.isOn || noiseDraft.level !== noise.settings.level;
   const [event, setEvent] = useState<SoundEvent>('startup');
   const edit = (changes: Partial<SoundSettings>) => setDraft((current) => ({ ...current, ...changes }));
   const hasChanges = (Object.keys(draft) as (keyof SoundSettings)[]).some((key) => draft[key] !== settings[key]);
@@ -30,8 +35,13 @@ export const SoundsMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
   return (
     <SheetWindow
       windowId={windowId}
-      hasChanges={hasChanges}
-      onApply={() => change(draft)}
+      hasChanges={hasChanges || hasNoiseChanges}
+      onApply={() => {
+        change(draft);
+        if (!hasNoiseChanges) return;
+        noise.change(noiseDraft);
+        tried('bruits-de-l-ordinateur');
+      }}
       tabs={[
         {
           label: t('volume'),
@@ -57,6 +67,23 @@ export const SoundsMainWindow: React.FC<SingleWindowProps> = ({ windowId }) => {
                 </div>
                 <Checkbox label={t('mute')} checked={draft.isMuted} onChange={({ target }) => edit({ isMuted: target.checked })} />
                 <Checkbox label={t('trayIcon')} checked={draft.showTrayIcon} onChange={({ target }) => edit({ showTrayIcon: target.checked })} />
+              </fieldset>
+              <fieldset>
+                <legend>{t('machineNoise')}</legend>
+                <Checkbox label={t('machineNoiseOn')} checked={noiseDraft.isOn} onChange={({ target }) => editNoise({ isOn: target.checked })} />
+                <div className={styles.slider}>
+                  <span>{t('low')}</span>
+                  <input
+                    type="range"
+                    min={5}
+                    max={100}
+                    disabled={!noiseDraft.isOn}
+                    aria-label={t('machineNoiseLevel')}
+                    value={Math.round(noiseDraft.level * 100)}
+                    onChange={({ target }) => editNoise({ level: Number(target.value) / 100 })}
+                  />
+                  <span>{t('high')}</span>
+                </div>
               </fieldset>
             </div>
           ),

@@ -121,7 +121,7 @@ export const Kolibri: React.FC<KolibriProps> = ({ onRestart, onPowerOff }) => {
   const quit = () => {
     sessionRef.current?.end();
     if (inserted()) useFsStore.getState().ejectDrive(FLOPPY);
-    playDriveNoise('tray');
+    playDriveNoise('floppyOut');
     onRestart();
   };
   const handleKey: KeyHandler = (key) => {

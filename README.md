@@ -33,6 +33,10 @@ complet avec ses fenêtres, sa barre des tâches et son menu Démarrer.
   virtuel conservé dans le navigateur.
 - **Disquette, CD et clé USB** : des disques à insérer et à éjecter, formatage,
   exécution automatique, gravure de CD, retrait en toute sécurité.
+- **Les bruits de la machine** : un ventilateur qui monte quand on travaille, un disque
+  dur qui gratte quand on ouvre un programme ou qu'on défragmente, le lecteur de
+  disquettes, le tiroir du CD, et le portable posé près des enceintes qui crépite avant
+  certains messages. Tout est calculé ; « Sons et périphériques audio » les règle ou les coupe.
 - **Accessoires** : Bloc-notes, WordPad (documents RTF), Paint, Calculatrice
   standard et scientifique, Aperçu des images, Lecteur Windows Media et ses
   visualisations, Windows Movie Maker, Magnétophone, Table des caractères,
@@ -115,6 +119,7 @@ src/
 │   ├── boot/          amorçage, pannes et installation de Windows
 │   ├── stores/        état global Zustand (fenêtres, applications, session, comptes...)
 │   ├── fs/            système de fichiers virtuel et ses tests
+│   ├── machine/       bruits du ventilateur, du disque et du téléphone
 │   ├── types/         types partagés (AppTemplate, WindowInfo)
 │   ├── constants/     constantes de mise en page (hauteur de la barre des tâches)
 │   └── i18n/          catalogues fr / en
@@ -209,6 +214,13 @@ tests répondent à la place d'archive.org.
 disquette reste un arbre de fichiers comme les autres ; `src/common/fs/fat12.ts` en
 fait une vraie image au démarrage, puis relit ce que KolibriOS y a écrit. Origine,
 licences et fonctionnement : [programs/kolibrios/README.md](programs/kolibrios/README.md).
+
+**Les bruits de la machine.** `src/common/machine` décide d'abord quand la tête du
+disque bouge et à quelle vitesse tourne le ventilateur (`disk.ts`, `fan.ts`,
+`crackle.ts`, testés sans son), puis le fait entendre avec Web Audio (`synth.ts`).
+Le disque virtuel et les programmes signalent leur travail d'une ligne (`activity.ts`) ;
+un long travail s'annonce par `startWork`. `setMachineProfile('worn')` donne une
+tour fatiguée. Rien ne sort avant le premier geste ni quand l'onglet est caché.
 
 **Inventaire.** Une nouvelle fonctionnalité arrive avec sa fiche dans `A-ESSAYER.md`
 et `A-ESSAYER.en.md`, et avec un appel à `tried('identifiant')` là où elle a lieu.
