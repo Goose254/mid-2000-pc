@@ -40,6 +40,8 @@ const REACH = 300;
 const HALF = 20;
 /** Vitesse d'une fenêtre qu'on secoue, au-delà de laquelle elle lâche. */
 const SHAKEN = 3200;
+/** Pixels dont la barre des tâches peut descendre d'un coup sans se dérober sous elle. */
+const STEP_DOWN = 8;
 /** Hauteur, en pixels, dont le museau dépasse quand elle épie. */
 export const PEEK_HEIGHT = 34;
 const PEEK_SECONDS = 0.22;
@@ -417,6 +419,7 @@ export class Cat {
   private follow(ground: Ledge, step: number): boolean {
     const dx = ground.x - this.ground.x;
     const dy = ground.y - this.ground.y;
+    if (ground.id === TASKBAR && dy > STEP_DOWN) return false;
     this.ground = { x: ground.x, y: ground.y };
     this.x += dx;
     this.y = ground.y;

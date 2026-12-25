@@ -1,5 +1,6 @@
 import { useAppsStore } from './stores/appsStore';
 import { useOverlaysStore } from './stores/overlaysStore';
+import { useShellStore } from './stores/shellStore';
 import { useStartMenuStore } from './stores/startMenuStore';
 import { useSystemStore } from './stores/systemStore';
 import { useTaskbarStore } from './stores/taskbarStore';
@@ -28,5 +29,6 @@ export const resetSession = (): void => {
   useStartMenuStore.setState({ isStartMenuVisible: false, dialog: null });
   useOverlaysStore.setState({ powerDialog: null, showsTaskbarProperties: false });
   useSystemStore.setState({ isLocked: false, isStandby: false, isHibernating: false, screensaverPreview: null });
+  useShellStore.setState({ isRunning: !useSystemStore.getState().isPromptShell });
   resetListeners.forEach((listener) => listener());
 };

@@ -67,7 +67,8 @@ its windows, taskbar and Start menu.
   Manager, Event Viewer), Registry Editor, `msconfig` and safe mode, Disk
   Defragmenter, System Restore, Scheduled Tasks, Performance Monitor, DirectX
   Diagnostic Tool, Help and Support Center, and a blue
-  screen if you end the wrong process.
+  screen if you end the wrong process. End `explorer.exe` and the desktop and the
+  taskbar are gone until you start it again.
 - **Session and shutdown**: passwords, fast user switching, stand by, log off,
   shut down and restart.
 
@@ -145,7 +146,7 @@ folders and text files, with a Recycle Bin, and the `A:`, `D:` and `E:` drives a
 disks you insert (`media.ts`). The `useFsStore` store exposes an
 API close to a real file system (`stat`, `readDir`, `readFile`, `writeFile`,
 `mkdir`, `rename`, `move`, `copy`, `remove`...). Every change is applied to a
-copy and then saved to `localStorage` (key `mid-2000-pc-fs-v1`); on first
+copy and then saved to an IndexedDB database (`diskStorage.ts`); on first
 launch an initial tree is created. Explorer and every program that
 opens a document are built on it.
 
@@ -177,8 +178,9 @@ forgotten.
 registry, commands, document formats, game rules. Playwright (`e2e/`) checks the
 built site in a real browser, on desktop and phone.
 
-**What is kept in the browser.** Everything is local, in `localStorage`: the
-file system, the user accounts, the settings, the history and the scores. There is no server and no online account.
+**What is kept in the browser.** Everything is local: the file system in an
+IndexedDB database (`src/common/fs/diskStorage.ts`), the user accounts, the
+settings, the history and the scores in `localStorage`. There is no server and no online account.
 "Local Storage Management" (`stormgmt.msc`, under System Tools) shows, exports,
 imports and deletes each item; declare new keys in
 `src/apps/StorageManager/catalog.ts`.

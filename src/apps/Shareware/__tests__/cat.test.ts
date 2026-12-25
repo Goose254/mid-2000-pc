@@ -69,6 +69,16 @@ describe('Pixel', () => {
     expect(cat.y).toBe(AREA.height);
   });
 
+  it('tombe au bas de l’écran quand la barre des tâches disparaît, et remonte avec elle', () => {
+    const cat = landed();
+    const screen = { ...AREA, height: AREA.height + 30 };
+    const seen = live(cat, 1, { ...world(), ...screen, grounds: groundsOf([], screen), ledges: ledgesOf([], screen) }, () => cat.action === 'land');
+    expect([...seen]).toEqual(['fall', 'land']);
+    expect(cat.y).toBe(screen.height);
+    live(cat, 0.3, world());
+    expect([cat.ledge, cat.y]).toEqual([TASKBAR, AREA.height]);
+  });
+
   it('se lave après une grande chute, comme si de rien n’était', () => {
     const cat = new Cat(640, dice(3));
     const seen = live(cat, 4, world(), () => cat.action === 'wash');

@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { playSound } from '../sound/playSound';
 import { onSessionReset } from '../session';
+import { useShellStore } from './shellStore';
 
 export interface Balloon {
   /** Icône de la zone de notification que la bulle désigne (`data-tray`). */
@@ -26,6 +27,8 @@ export const useBalloonStore = create<BalloonState>((set, get) => ({
   balloon: null,
   waiting: [],
   show: (balloon) => {
+    // Sans barre des tâches, il n'y a pas d'icône d'où la sortir : elle est perdue.
+    if (!useShellStore.getState().isRunning) return;
     if (get().balloon) {
       set({ waiting: [...get().waiting, balloon] });
       return;

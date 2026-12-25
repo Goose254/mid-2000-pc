@@ -85,7 +85,8 @@ complet avec ses fenêtres, sa barre des tâches et son menu Démarrer.
   Observateur d'événements), Éditeur du Registre, `msconfig` et mode sans
   échec, Défragmenteur, Restauration du système, Tâches planifiées, Analyseur
   de performances, Outil de diagnostic DirectX, Centre d'aide et de support, et un écran bleu si l'on termine
-  le mauvais processus.
+  le mauvais processus. Terminer `explorer.exe` emporte le Bureau et la barre des
+  tâches, jusqu'à ce qu'on le relance.
 - **Session et arrêt** : mots de passe, changement rapide d'utilisateur, mise
   en veille, fermeture de session, arrêt et redémarrage.
 
@@ -170,7 +171,7 @@ comme un arbre de dossiers et de fichiers, avec une Corbeille, et les lecteurs
 `useFsStore` expose une API proche d'un vrai système de fichiers (`stat`,
 `readDir`, `readFile`, `writeFile`, `mkdir`, `rename`, `move`, `copy`,
 `remove`...). Chaque modification est appliquée sur une copie puis enregistrée
-dans le `localStorage` (clé `mid-2000-pc-fs-v1`) ; au premier lancement, une
+dans une base IndexedDB (`diskStorage.ts`) ; au premier lancement, une
 arborescence initiale est créée. L'Explorateur et tous les programmes qui
 ouvrent un document s'appuient dessus.
 

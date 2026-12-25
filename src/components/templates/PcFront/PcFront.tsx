@@ -11,7 +11,7 @@ const KEYS: [key: string, label: string][] = [
 ];
 const BAYS: DriveLetter[] = ['D:', 'A:'];
 
-const pressKey = (key: string) => window.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+const pressKey = (key: string, held?: KeyboardEventInit) => window.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...held }));
 
 /** Après un clic, le clavier revient à l'écran ; au clavier, le bouton garde le focus. */
 const releaseKeyboard = ({ detail }: React.MouseEvent) => {
@@ -20,6 +20,8 @@ const releaseKeyboard = ({ detail }: React.MouseEvent) => {
 
 interface PcFrontProps {
   isOn: boolean;
+  /** Windows tourne, mais sans barre des tâches : une seule combinaison y sert encore. */
+  isWindows?: boolean;
   onReset: () => void;
   /** Bouton de mise en marche : allume, ou coupe le courant. */
   onPower: () => void;
@@ -27,9 +29,10 @@ interface PcFrontProps {
 
 /**
  * La façade du boîtier, tant que Windows n'est pas là pour ouvrir ses propres
- * fenêtres : on y change la disquette et le CD, et on y redémarre.
+ * fenêtres, ou qu'il a perdu son menu Démarrer : on y change la disquette et le
+ * CD, et on y redémarre.
  */
-export const PcFront: React.FC<PcFrontProps> = ({ isOn, onReset, onPower }) => {
+export const PcFront: React.FC<PcFrontProps> = ({ isOn, isWindows = false, onReset, onPower }) => {
   const { t } = useTranslation('PcFront');
   const media = useFsStore((state) => state.media);
   const { insertMedium, ejectDrive } = useFsStore.getState();
@@ -77,7 +80,7 @@ export const PcFront: React.FC<PcFrontProps> = ({ isOn, onReset, onPower }) => {
   };
 
   return (
-    <aside className={styles.front} data-pc-front="" aria-label={t('title')} onClick={releaseKeyboard}>
+    <aside className={styles.front} data-pc-front="" data-windows={isWindows ? '' : undefined} aria-label={t('title')} onClick={releaseKeyboard}>
       {isOpen && (
         <div className={styles.case}>
           {BAYS.map(renderBay)}
@@ -86,13 +89,26 @@ export const PcFront: React.FC<PcFrontProps> = ({ isOn, onReset, onPower }) => {
             <button type="button" className={styles.reset} disabled={!isOn} onClick={onReset}>{t('reset')}</button>
           </div>
           <div className={styles.keys} role="group" aria-label={t('keys')}>
-            {KEYS.map(([key, label]) => (
-              <button key={key} type="button" disabled={!isOn} onClick={() => pressKey(key)}>
-                {/^[a-z]/.test(label) ? t(`key.${label}`) : label}
+            {isWindows ? (
+              <button
+                type="button"
+                onClick={() => {
+                  // Elle cacherait la fenêtre qu'on vient d'appeler.
+                  setIsOpen(false);
+                  pressKey('Delete', { ctrlKey: true, altKey: true });
+                }}
+              >
+                {t('key.security')}
               </button>
-            ))}
+            ) : (
+              KEYS.map(([key, label]) => (
+                <button key={key} type="button" disabled={!isOn} onClick={() => pressKey(key)}>
+                  {/^[a-z]/.test(label) ? t(`key.${label}`) : label}
+                </button>
+              ))
+            )}
           </div>
-          <p>{t('hint')}</p>
+          <p>{t(isWindows ? 'windowsHint' : 'hint')}</p>
         </div>
       )}
       <button type="button" className={styles.toggle} aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>{t('title')}</button>

@@ -29,7 +29,9 @@ import { useFsStore } from './common/fs';
 import { useSystemStore } from './common/stores/systemStore';
 import { detectDevices } from './common/stores/devicesStore';
 import { useDisplayStore } from './common/stores/displayStore';
+import { useShellStore } from './common/stores/shellStore';
 import { useUsersStore } from './common/stores/usersStore';
+import { isRemoteSession } from './common/network/link';
 import { powerOf } from './common/network/power';
 import { reportStage } from './common/network/session';
 import { resetSession } from './common/session';
@@ -93,6 +95,7 @@ function App({ initialStage }: { initialStage: BootStage }) {
   const bsodProcessName = useSystemStore((state) => state.bsodProcessName);
   const clearBsod = useSystemStore((state) => state.clearBsod);
   const isLocked = useSystemStore((state) => state.isLocked);
+  const hasShell = useShellStore((state) => state.isRunning);
   const unlock = useSystemStore((state) => state.unlock);
   const login = useUsersStore((state) => state.login);
   const logout = useUsersStore((state) => state.logout);
@@ -165,6 +168,13 @@ function App({ initialStage }: { initialStage: BootStage }) {
   const powerOn = () => {
     setIsPowerCut(false);
     restart();
+  };
+  /** Sans `explorer.exe`, plus de menu Démarrer : il reste les boutons du PC, pour qui est assis devant. */
+  const isStranded = bootStage === 'desktop' && !hasShell && !isLocked && !isRemoteSession();
+  /** Reset ou courant coupé pendant que Windows tourne : la session se perd. */
+  const pull = (button: () => void) => () => {
+    if (isStranded) endSession();
+    button();
   };
 
   /** Windows est chargé : son logo s'efface devant ce qui l'attend. */
@@ -314,8 +324,8 @@ function App({ initialStage }: { initialStage: BootStage }) {
         {renderStage()}
         {power === 'up' && bootStage !== 'logoff' && <ShutdownNotice />}
         {bootStage === 'desktop' && !isLocked && <MessengerService />}
-        {FRONT_STAGES.includes(bootStage) && (
-          <PcFront isOn={bootStage !== 'poweroff'} onReset={restart} onPower={bootStage === 'poweroff' ? powerOn : cutPower} />
+        {(FRONT_STAGES.includes(bootStage) || isStranded) && (
+          <PcFront isOn={bootStage !== 'poweroff'} isWindows={isStranded} onReset={pull(restart)} onPower={bootStage === 'poweroff' ? powerOn : pull(cutPower)} />
         )}
       </DisplayProvider>
     </div>

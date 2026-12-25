@@ -3,11 +3,12 @@ import { useTranslation } from 'react-i18next';
 import styles from './pixel.module.scss';
 
 import { hearFrom } from '@/apps/Messenger/messengerStore';
+import { useShellStore } from '@/common/stores/shellStore';
 import { useStartMenuStore } from '@/common/stores/startMenuStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { tried } from '@/common/tips/triedStore';
 import { systemDate } from '@/common/utils/systemClock';
-import { getWorkArea } from '@/common/utils/workArea';
+import { getWorkArea, WorkArea } from '@/common/utils/workArea';
 import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
 import { MessageBox } from '@/components/organisms/Dialog/MessageBox';
 import { space } from '../apesanteur/space';
@@ -38,6 +39,12 @@ const place = (element: HTMLElement | null, x: number, y: number, z: number, ext
   if (!element) return;
   element.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)${extra}`;
   element.style.zIndex = String(z);
+};
+
+/** La barre des tâches la porte ; quand il n'y en a plus, c'est le bas de l'écran. */
+const floorArea = (): WorkArea => {
+  const area = getWorkArea();
+  return useShellStore.getState().isRunning ? area : { ...area, height: window.innerHeight };
 };
 
 /** La chatte, sa pelote et son bol, par-dessus le Bureau. */
@@ -124,7 +131,7 @@ export const Scene: React.FC<{ onQuit: () => void }> = ({ onQuit }) => {
       before = now;
       age += step;
       pointer.update(step);
-      const area = getWorkArea();
+      const area = floorArea();
       // Les fenêtres qui flottent, ou d'un autre bureau, ne la portent plus.
       const windows = space.world ? [] : useWindowsStore.getState().windows.filter(({ isElsewhere }) => !isElsewhere);
       const isMenuOpen = useStartMenuStore.getState().isStartMenuVisible;

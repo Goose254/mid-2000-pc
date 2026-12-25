@@ -1194,7 +1194,7 @@ qu'elle a été essayée par `src/common/tips/detect.ts` (ouvrir le programme ou
 ### Démarrer sur l'invite de commandes
 - **Où** : Redémarrer, puis F8 pendant les tests du BIOS
 - **Comment** : Choisir « Invite de commandes en mode sans échec » et ouvrir la session.
-- **Résultat** : Le Bureau noir s'ouvre avec l'Invite de commandes déjà lancée.
+- **Résultat** : Un écran noir et une seule fenêtre, l'Invite de commandes : ni icônes, ni barre des tâches. Taper explorer les fait venir.
 
 <!-- f8-mode-vga -->
 ### Démarrer en mode VGA
@@ -1255,6 +1255,12 @@ qu'elle a été essayée par `src/common/tips/detect.ts` (ouvrir le programme ou
 - **Où** : Clic droit sur la barre des tâches > Gestionnaire des tâches
 - **Comment** : Onglet Processus, cliquer sur csrss.exe, puis « Terminer le processus ».
 - **Résultat** : Écran bleu immédiat, sans demande de confirmation. L'ordinateur redémarre après une touche ou quelques secondes.
+
+<!-- sans-explorateur : taskmgr.exe, explorer.exe -->
+### Terminer explorer.exe
+- **Où** : Clic droit sur la barre des tâches > Gestionnaire des tâches
+- **Comment** : Onglet Processus, cliquer sur explorer.exe, « Terminer le processus », puis Oui. Pour tout retrouver : Fichier > Nouvelle tâche (Exécuter...), taper explorer, puis OK.
+- **Résultat** : Plus d'icônes, plus de barre des tâches, plus de menu Démarrer. Les autres fenêtres restent, et celles qu'on réduit se rangent en bas à gauche. Ctrl+Alt+Fin rouvre le Gestionnaire des tâches.
 
 <!-- pilote-beta-ecran-bleu : drvsetup.exe, iexplore.exe, www.pilotes.pc/, www.bidouille.pc/sujet/3 -->
 ### Installer un pilote bêta

@@ -3,6 +3,7 @@ import { AppTemplate, AppInstance, AppInstanceControl } from '../types/appTempla
 import { getAppById } from '@/apps/registry';
 import { generatePid } from '../utils/pidGenerator';
 import { recordUse } from './programUseStore';
+import { SHELL_APP, useShellStore } from './shellStore';
 import { useWindowsStore } from './windowsStore';
 import { getWindowIdForInstance } from '../utils/windowId';
 
@@ -64,6 +65,12 @@ export const useAppsStore = create<AppsState>((set, get) => ({
   openApp: async (appId, args) => {
     const definition = getAppById(appId);
     if (!definition) return null;
+
+    // L'Explorateur ramène d'abord le Bureau ; si aucun dossier n'est demandé, il s'en tient là.
+    if (appId === SHELL_APP && !useShellStore.getState().isRunning) {
+      useShellStore.setState({ isRunning: true });
+      if (args === undefined) return null;
+    }
 
     recordUse(appId);
     set((state) => ({ pendingLaunches: state.pendingLaunches + 1 }));

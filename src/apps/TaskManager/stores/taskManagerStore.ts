@@ -3,8 +3,10 @@ import { create } from 'zustand';
 import { onSessionReset } from '@/common/session';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useProcessesStore } from '@/common/stores/processesStore';
+import { SHELL_APP, SHELL_PID } from '@/common/stores/shellStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { readStored, writeStored } from '@/common/utils/storage';
+import { getAppIdFromPid } from '@/common/utils/windowId';
 
 import {
   computeNetworkUsage,
@@ -273,7 +275,8 @@ export const useTaskManagerStore = create<TaskManagerState>((set, get) => ({
 
   setActiveTabIndex: (index) => set({ activeTabIndex: index }),
 
-  goToProcess: (pid) => set({ activeTabIndex: TAB_PROCESSES, processToSelect: pid }),
+  // Un dossier est une fenêtre d'`explorer.exe`, qui tient aussi le Bureau.
+  goToProcess: (pid) => set({ activeTabIndex: TAB_PROCESSES, processToSelect: getAppIdFromPid(pid) === SHELL_APP ? SHELL_PID : pid }),
 
   clearProcessToSelect: () => set({ processToSelect: null }),
 

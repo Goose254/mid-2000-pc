@@ -9,8 +9,10 @@ import { useAppsStore } from '@/common/stores/appsStore';
 import { useDisplayStore } from '@/common/stores/displayStore';
 import { useLayersStore } from '@/common/stores/layersStore';
 import { useOverlaysStore } from '@/common/stores/overlaysStore';
+import { useShellStore } from '@/common/stores/shellStore';
 import { useSystemStore } from '@/common/stores/systemStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
+import { isSecurityKeys } from '@/common/utils/securityKeys';
 import { wallpaperImage } from '@/common/wallpapers';
 import { ErrorBoundary } from '@/components/organisms/ErrorBoundary/ErrorBoundary';
 import { WindowErrorBoundary } from '@/components/organisms/ErrorBoundary/WindowErrorBoundary';
@@ -18,6 +20,7 @@ import { FileJobsLayer } from '@/components/organisms/FileJobs/FileJobsLayer';
 import { FileDragLayer } from '@/components/organisms/FileDrag/FileDragLayer';
 import { Taskbar } from '@/components/organisms/Taskbar/Taskbar';
 import { TooltipLayer } from '@/components/organisms/TooltipLayer/TooltipLayer';
+import { MinimizedWindows } from '@/components/organisms/Window/MinimizedWindows';
 import { Window } from '@/components/organisms/Window/Window';
 import { Screensaver } from '@/components/templates/Screensaver/Screensaver';
 import { Standby } from '@/components/templates/Screensaver/Standby';
@@ -45,6 +48,7 @@ export const Desktop: React.FC = () => {
   const windows = useWindowsStore((state) => state.windows);
   const layers = useLayersStore((state) => state.layers);
   const powerDialog = useOverlaysStore((state) => state.powerDialog);
+  const hasShell = useShellStore((state) => state.isRunning);
   const isStandby = useSystemStore((state) => state.isStandby);
   const { wallpaper, position, color } = useDisplayStore((state) => state.settings);
   const isSafeMode = useSystemStore((state) => state.isSafeMode);
@@ -67,10 +71,13 @@ export const Desktop: React.FC = () => {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'F1') return;
+      const isSecurity = isSecurityKeys(event);
+      if (event.key !== 'F1' && !isSecurity) return;
       // Le navigateur ouvrirait sa propre aide.
       event.preventDefault();
-      if (!event.repeat) openHelpOfActiveWindow();
+      if (event.repeat) return;
+      if (!isSecurity) openHelpOfActiveWindow();
+      else if (!useSystemStore.getState().isLocked) useAppsStore.getState().launchApp('taskmgr.exe');
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -89,9 +96,11 @@ export const Desktop: React.FC = () => {
           [TASKBAR_HEIGHT_CSS_VAR]: `${TASKBAR_HEIGHT}px`,
         } as CSSProperties
       }
+      // Sans `explorer.exe`, le papier peint nu n'a pas de menu : celui du navigateur ne doit pas s'ouvrir.
+      onContextMenu={(event) => event.target === event.currentTarget && event.preventDefault()}
     >
       {isSafeMode && <SafeMode />}
-      <DesktopIcons />
+      {hasShell && <DesktopIcons />}
 
       {/* Fenêtres : les réduites restent montées, `Window` les masque. */}
       {windows.map((window) => (
@@ -102,7 +111,7 @@ export const Desktop: React.FC = () => {
         </Window>
       ))}
 
-      <Taskbar />
+      {hasShell ? <Taskbar /> : <MinimizedWindows />}
       {layers.map(({ id, content }) => (
         <ErrorBoundary key={id}>{content}</ErrorBoundary>
       ))}

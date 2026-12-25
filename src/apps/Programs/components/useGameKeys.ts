@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { isSecurityKeys } from '@/common/utils/securityKeys';
 
 import type { ProgramProcess } from '../runtime/ProgramProcess';
 
@@ -17,7 +18,7 @@ export const useGameKeys = (process: ProgramProcess, isOn: boolean): void => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const { code, key, repeat } = event;
       // Un menu ouvert se sert des flèches ; la touche Windows et Ctrl+Alt+Suppr sont à Windows.
-      if (!code || event.metaKey || code.startsWith('Meta') || (event.ctrlKey && event.altKey && key === 'Delete') || document.querySelector('[data-popup]')) return;
+      if (!code || event.metaKey || code.startsWith('Meta') || isSecurityKeys(event) || document.querySelector('[data-popup]')) return;
       event.preventDefault();
       event.stopPropagation();
       held.set(code, key);

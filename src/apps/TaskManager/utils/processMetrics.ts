@@ -1,5 +1,6 @@
 import i18n from 'i18next';
 import type { ProcessState } from '@/common/stores/processesStore';
+import { SHELL_APP, SHELL_PID, useShellStore } from '@/common/stores/shellStore';
 import { AppInstance } from '@/common/types/appTemplate';
 
 /**
@@ -190,7 +191,7 @@ export const SYSTEM_PROCESSES: SystemProcessDef[] = [
   { pid: 'svchost-3', imageName: 'svchost.exe', category: 'normal', account: 'system' },
   { pid: 'svchost-4', imageName: 'svchost.exe', category: 'normal', account: 'local' },
   { pid: 'spoolsv-0', imageName: 'spoolsv.exe', category: 'normal', account: 'system' },
-  { pid: 'explorer-shell', imageName: 'explorer.exe', category: 'normal', account: 'user' },
+  { pid: SHELL_PID, imageName: SHELL_APP, category: 'normal', account: 'user' },
   { pid: 'ctfmon-0', imageName: 'ctfmon.exe', category: 'normal', account: 'user' },
   { pid: 'alg-0', imageName: 'alg.exe', category: 'normal', account: 'local' },
   { pid: 'wuauclt-0', imageName: 'wuauclt.exe', category: 'normal', account: 'user' },
@@ -304,13 +305,14 @@ export function computeSystemMetrics(
 ): SystemMetrics {
   // Processus système « de base » (hors processus inactif, traité à part) et
   // hors ceux que l'utilisateur a terminés.
+  const isEnded = (pid: string) => (pid === SHELL_PID ? !useShellStore.getState().isRunning : terminatedPids.has(pid));
   const baseProcesses = SYSTEM_PROCESSES.filter(
-    (def) => def.pid !== IDLE_PID && !terminatedPids.has(def.pid)
+    (def) => def.pid !== IDLE_PID && !isEnded(def.pid)
   ).map((def) => buildMetric(def.pid, def.imageName, def.category, def.account, tick));
 
-  // Applications réellement ouvertes par l'utilisateur (winmine.exe, taskmgr.exe,
-  // explorer.exe si le Poste de travail est ouvert, ...). Toujours « normal ».
-  const userProcesses = userInstances.map((instance) => {
+  // Applications réellement ouvertes par l'utilisateur (winmine.exe, taskmgr.exe...),
+  // toujours « normal ». Les dossiers n'en sont pas : ils sont à l'`explorer.exe` du Bureau.
+  const userProcesses = userInstances.filter(({ appId }) => appId !== SHELL_APP).map((instance) => {
     const metric = buildMetric(instance.pid, instance.appId, 'normal', undefined, tick);
     const real = measured[instance.pid];
     if (!real) return metric;

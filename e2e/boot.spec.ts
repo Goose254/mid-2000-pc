@@ -80,3 +80,27 @@ test('le bouton « Arrêt » de la façade coupe le courant : Windows n’en dit
   await page.getByRole('button', { name: "Rallumer l'ordinateur" }).click();
   await expect(bios).toBeVisible();
 });
+
+test('l’invite de commandes en mode sans échec s’ouvre sans Bureau, et « explorer » le fait venir', async ({ page }) => {
+  test.slow();
+  await page.goto('/');
+  await expect(page.getByRole('img', { name: 'BIOS' })).toBeVisible();
+  await press(page, 'F8', 'Enter');
+  await expect(page.getByText('Invite de commandes en mode sans échec')).toBeVisible();
+  await press(page, 'ArrowDown', 'ArrowDown', 'Enter');
+  const account = page.locator('[data-logon-account]');
+  await expect(async () => {
+    await page.keyboard.press('Enter');
+    await expect(account).toBeVisible({ timeout: 300 });
+  }).toPass({ timeout: 20_000 });
+  await account.click();
+  const prompt = page.locator('div[data-window-id]').filter({ hasText: 'Microsoft Windows XP' });
+  await expect(prompt).toBeVisible({ timeout: 20_000 });
+  const taskbar = page.locator('[data-taskbar]');
+  await expect(taskbar).toHaveCount(0);
+  await expect(page.locator('[data-icon-id]')).toHaveCount(0);
+  await prompt.click();
+  await page.keyboard.type('explorer');
+  await page.keyboard.press('Enter');
+  await expect(taskbar).toBeVisible();
+});

@@ -11,6 +11,12 @@
   color: #b9bcc0;
   font: 11px/14px var(--font-ui-11, Tahoma, sans-serif);
 
+  /* Sous Windows : à la place de l'horloge, et devant les fenêtres. */
+  &[data-windows] {
+    bottom: 3px;
+    z-index: 9000;
+  }
+
   button {
     padding: 0;
     border: 0;

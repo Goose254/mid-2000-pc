@@ -24,6 +24,10 @@ export interface TitleBarOptions {
    * Fenêtre maximisée ?
    */
   isMaximized?: boolean;
+  /**
+   * Il ne reste que la barre de titre : son premier bouton restaure la fenêtre
+   */
+  isMinimized?: boolean;
 
   /**
    * Options des boutons
@@ -50,6 +54,7 @@ export const TitleBar: React.FC<TitleBarProps> = ({ options }) => {
     icon,
     isActive = true,
     isMaximized = false,
+    isMinimized = false,
     buttons,
   } = options;
 
@@ -60,11 +65,10 @@ export const TitleBar: React.FC<TitleBarProps> = ({ options }) => {
     isActive ? "" : styles.inactive,
   ].join(" ").trim();
 
-  // Double-clic pour maximiser/restaurer (si la prop onMaximize existe)
+  // Double-clic : restaure une fenêtre réduite, agrandit ou restaure les autres.
   const handleDoubleClick = () => {
-    if (buttons?.maximize?.action) {
-      buttons.maximize.action();
-    }
+    const button = isMinimized ? buttons?.minimize : buttons?.maximize;
+    button?.action?.();
   };
 
   return (
@@ -92,7 +96,7 @@ export const TitleBar: React.FC<TitleBarProps> = ({ options }) => {
         {/* Bouton Minimize (facultatif) */}
         {buttons?.minimize?.visible && (
           <WindowControl
-            type="minimize"
+            type={isMinimized ? 'restore' : 'minimize'}
             onClick={() => buttons?.minimize?.action && buttons.minimize.action()}
             isActive={isActive}
             enabled={buttons.minimize.enabled}

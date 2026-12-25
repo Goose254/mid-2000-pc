@@ -1,5 +1,7 @@
+import { useShellStore } from '@/common/stores/shellStore';
 import type { WindowAnimationState } from '@/common/types/window';
 import type { WindowGeometry } from '@/common/utils/windowGeometry';
+import { minimizedPlace } from './minimized';
 
 /** Durée du trajet, la même pour réduire, agrandir et restaurer. */
 export const CAPTION_FLIGHT_MS = 250;
@@ -20,9 +22,9 @@ export const flightOf = (
   if (state !== 'minimizing' && state !== 'restoring') return null;
 
   const name = CSS.escape(id);
-  const button = document
-    .querySelector(`[data-taskbar-button][data-window-id="${name}"], [data-window-group~="${name}"]`)
-    ?.getBoundingClientRect();
+  const button = useShellStore.getState().isRunning
+    ? document.querySelector(`[data-taskbar-button][data-window-id="${name}"], [data-window-group~="${name}"]`)?.getBoundingClientRect()
+    : minimizedPlace(id);
   if (!button) return null;
   const { x, y, width, height } = button;
   return state === 'minimizing' ? { from: current, to: { x, y, width, height } } : { from: { x, y, width, height }, to: current };

@@ -11,7 +11,9 @@
     "key": {
         "delete": "Suppr",
         "escape": "Échap",
-        "enter": "Entrée"
+        "enter": "Entrée",
+        "security": "Ctrl+Alt+Suppr"
     },
-    "hint": "Pendant les tests du BIOS : Suppr ouvre le Setup, F12 choisit le lecteur de démarrage, F8 les options de Windows."
+    "hint": "Pendant les tests du BIOS : Suppr ouvre le Setup, F12 choisit le lecteur de démarrage, F8 les options de Windows.",
+    "windowsHint": "Ctrl+Alt+Suppr ouvre le Gestionnaire des tâches. Sur votre clavier, c'est Ctrl+Alt+Fin."
 }

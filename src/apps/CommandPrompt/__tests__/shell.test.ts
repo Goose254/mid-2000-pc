@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import i18n from '@/i18n';
 import { useFsStore } from '@/common/fs';
 import { usePortsStore } from '@/common/stores/portsStore';
+import { useShellStore } from '@/common/stores/shellStore';
 import { resolvePath, splitArguments, wildcard } from '../shellPaths';
 import { Shell } from '../shell';
 
@@ -147,6 +148,21 @@ describe('mode', () => {
     usePortsStore.getState().change({ com1: { ...port(), number: 3 } });
     expect(run('mode')).toContain('COM3:');
     expect(run('mode com1')).toContain("n'est pas disponible");
+  });
+});
+
+describe('explorer.exe', () => {
+  it('s’arrête avec taskkill, disparaît de tasklist et revient quand on le lance', () => {
+    expect(run('tasklist')).toContain('explorer.exe');
+    expect(run('taskkill /f /im EXPLORER.EXE')).toMatch(/PID \d+ a été arrêté/);
+    expect(useShellStore.getState().isRunning).toBe(false);
+    expect(run('tasklist')).not.toContain('explorer.exe');
+    expect(shell.run('taskkill /im explorer.exe').failed).toBe(true);
+    for (const line of ['explorer', 'start explorer.exe', '\\WINDOWS\\explorer.exe']) {
+      useShellStore.setState({ isRunning: false });
+      expect(run(line), line).toBe('');
+      expect(useShellStore.getState().isRunning, line).toBe(true);
+    }
   });
 });
 

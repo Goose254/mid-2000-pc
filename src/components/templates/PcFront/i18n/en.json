@@ -11,7 +11,9 @@
     "key": {
         "delete": "Del",
         "escape": "Esc",
-        "enter": "Enter"
+        "enter": "Enter",
+        "security": "Ctrl+Alt+Del"
     },
-    "hint": "During the BIOS tests: Del opens Setup, F12 picks the boot device, F8 the Windows options."
+    "hint": "During the BIOS tests: Del opens Setup, F12 picks the boot device, F8 the Windows options.",
+    "windowsHint": "Ctrl+Alt+Del opens Task Manager. On your own keyboard, use Ctrl+Alt+End."
 }

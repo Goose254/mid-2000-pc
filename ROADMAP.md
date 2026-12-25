@@ -56,6 +56,8 @@ ferait Windows.
 - [x] Disquette MS-DOS, Console de récupération, installation depuis le CD
   (partition, formatage, copie, installation graphique, premier démarrage).
 - [x] Disque virtuel dans IndexedDB et bulle « Espace disque insuffisant ».
+- [x] `explorer.exe` terminé : plus de Bureau ni de barre des tâches jusqu'à ce
+  qu'on le relance ; de même en « Invite de commandes en mode sans échec ».
 
 ### Le deuxième ordinateur
 
@@ -173,7 +175,8 @@ construit sur ordinateur et sur téléphone, CI GitHub Actions.
 
 - Les mots de passe des comptes sont un décor : ils sont gardés en clair dans
   le `localStorage` du navigateur.
-- Le `localStorage` limite le disque virtuel à quelques mégaoctets.
+- Le disque virtuel s'arrête à la place que le navigateur accorde au site ; une
+  bulle prévient quand elle vient à manquer.
 - WordPad retient tous les taquets de tabulation, mais n'aligne le texte que sur
   un pas régulier, celui du premier : le navigateur ne connaît rien d'autre.
 - La Loupe recouvre le Bureau au lieu de réduire la zone de travail.

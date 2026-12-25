@@ -9,9 +9,11 @@ import { driveAt } from '@/apps/Explorer/model';
 import { childPath, DriveLetter, extensionOf, FsDirEntry, FsError, getBaseName, getParentPath, isNetworkPath, isRoot, isValidLabel, mediumIn, rootOf, shownText, useFsStore } from '@/common/fs';
 import { editionName, findHost, isReachable, ROUTER_ADDRESS } from '@/common/network/hosts';
 import { localAddress } from '@/common/network/machine';
+import { endShell } from '@/common/shell';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { useComputerStore } from '@/common/stores/computerStore';
 import { isOnline } from '@/common/stores/networkStore';
+import { SHELL_APP, SHELL_PID, useShellStore } from '@/common/stores/shellStore';
 import { useUsersStore } from '@/common/stores/usersStore';
 import { tried } from '@/common/tips/triedStore';
 import { systemDate } from '@/common/utils/systemClock';
@@ -351,16 +353,16 @@ export class Shell {
     }),
     taskkill: (args) => {
       const name = args[args.findIndex((arg) => arg.toLowerCase() === '/im') + 1] ?? '';
-      const { instances, killInstance } = useAppsStore.getState();
-      const killed = instances.filter(({ appId }) => appId.toLowerCase() === name.toLowerCase());
+      const { killInstance } = useAppsStore.getState();
+      const killed = runningPrograms().filter(({ appId }) => appId.toLowerCase() === name.toLowerCase());
       if (killed.length === 0) return error('process', { name });
-      killed.forEach(({ pid }) => killInstance(pid));
+      killed.forEach(({ pid }) => (pid === SHELL_PID ? endShell() : killInstance(pid)));
       tried('cmd-taskkill');
       return { text: killed.map(({ pid }) => t('killed', { name, pid: numericPid(pid) })).join('\n') };
     },
     tasklist: () => {
       const system: [string, number, number][] = [['System', 4, 236], ['smss.exe', 552, 388], ['csrss.exe', 620, 3512], ['winlogon.exe', 644, 5120], ['services.exe', 688, 3348], ['lsass.exe', 700, 1428], ['svchost.exe', 868, 4704], ['spoolsv.exe', 1404, 5232]];
-      const apps = useAppsStore.getState().instances.map(({ appId, pid }): [string, number, number] => [appId, numericPid(pid), 4000 + (numericPid(pid) * 37) % 9000]);
+      const apps = runningPrograms().map(({ appId, pid }): [string, number, number] => [appId, numericPid(pid), 4000 + (numericPid(pid) * 37) % 9000]);
       const row = (name: string, pid: string, size: string) => `${name.padEnd(28)}${pid.padStart(6)}  ${size.padStart(14)}`;
       return {
         text: [
@@ -746,6 +748,12 @@ const volumeText = (path: string): string => {
 };
 
 const getBaseNameOrEmpty = (path: string | null | undefined): string => (path ? getBaseName(path) : '');
+
+/** Programmes en cours ; les dossiers ouverts ne font qu'un avec le Bureau. */
+const runningPrograms = (): { appId: string; pid: string }[] => [
+  ...(useShellStore.getState().isRunning ? [{ appId: SHELL_APP, pid: SHELL_PID }] : []),
+  ...useAppsStore.getState().instances.filter(({ appId }) => appId !== SHELL_APP),
+];
 
 /** Numéro de processus à la mode de Windows, tiré de l'identifiant interne. */
 const numericPid = (pid: string): number =>

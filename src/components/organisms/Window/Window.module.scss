@@ -102,6 +102,15 @@ $resizer-height: 4px;
   }
 }
 
+// Fenêtre réduite sans barre des tâches pour la recevoir : une barre de titre aux
+// quatre coins ronds, posée sur le Bureau.
+.minimized {
+  position: fixed;
+  z-index: 5; // Sous toutes les fenêtres : la plus basse est à 10.
+  overflow: hidden;
+  border-radius: 0 0 5px 5px;
+}
+
 // Zones que l'on fait glisser : le doigt déplace ou redimensionne la fenêtre,
 // il ne fait pas défiler la page.
 .window-title-bar,

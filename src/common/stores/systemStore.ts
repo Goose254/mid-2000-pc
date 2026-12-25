@@ -32,7 +32,7 @@ export interface SystemState {
   isHibernating: boolean;
   /** Démarrage avec `/SAFEBOOT` : Bureau noir, « Mode sans échec » dans les coins. */
   isSafeMode: boolean;
-  /** « Invite de commandes en mode sans échec » : elle s'ouvre avec le Bureau. */
+  /** « Invite de commandes en mode sans échec » : elle s'ouvre à la place du Bureau. */
   isPromptShell: boolean;
   previewScreensaver: (id: ScreensaverId | null) => void;
   lock: () => void;

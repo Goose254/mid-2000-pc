@@ -1194,7 +1194,7 @@ place where the thing happens. Tests check that every program and every page has
 ### Boot straight to the command prompt
 - **Where**: Restart, then press F8 during the BIOS tests
 - **How**: Pick "Safe Mode with Command Prompt" and log on.
-- **Result**: The black desktop comes up with a Command Prompt already open.
+- **Result**: A black screen and a single window, the Command Prompt: no icons, no taskbar. Type explorer to bring them in.
 
 <!-- f8-mode-vga -->
 ### Start in VGA mode
@@ -1255,6 +1255,12 @@ place where the thing happens. Tests check that every program and every page has
 - **Where**: Right-click the taskbar > Task Manager
 - **How**: Processes tab, click csrss.exe, then "End Process".
 - **Result**: An instant blue screen, with no confirmation. The computer restarts on a key press or after a few seconds.
+
+<!-- sans-explorateur : taskmgr.exe, explorer.exe -->
+### End explorer.exe
+- **Where**: Right-click the taskbar > Task Manager
+- **How**: Processes tab, click explorer.exe, "End Process", then Yes. To get everything back: File > New Task (Run...), type explorer, then OK.
+- **Result**: No more icons, no more taskbar, no more Start menu. The other windows stay, and the ones you minimize line up at the bottom left. Ctrl+Alt+End brings Task Manager back.
 
 <!-- pilote-beta-ecran-bleu : drvsetup.exe, iexplore.exe, www.pilotes.pc/, www.bidouille.pc/sujet/3 -->
 ### Install a beta driver

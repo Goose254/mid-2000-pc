@@ -3,7 +3,9 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { useTranslation } from 'react-i18next';
 import styles from './tabs.module.scss';
 
+import { endShell } from '@/common/shell';
 import { useAppsStore } from '@/common/stores/appsStore';
+import { SHELL_PID } from '@/common/stores/shellStore';
 import { useSystemStore } from '@/common/stores/systemStore';
 import { useCurrentUser } from '@/common/stores/usersStore';
 import { Button } from '@/components/atoms/Button/Button';
@@ -130,7 +132,8 @@ export const TaskManagerProcessesTab: React.FC<ProcessesTabProps> = ({ taskManag
     // Contrairement à « Fin de tâche », l'application n'a pas son mot à dire :
     // `killInstance` ferme ses fenêtres sans passer par `beforeClose`.
     const apps = useAppsStore.getState();
-    if (apps.instances.some((instance) => instance.pid === target.pid)) apps.killInstance(target.pid);
+    if (target.pid === SHELL_PID) endShell();
+    else if (apps.instances.some((instance) => instance.pid === target.pid)) apps.killInstance(target.pid);
     else terminateProcess(target.pid);
     tick();
   };
