@@ -20,17 +20,17 @@ const SHAPES: Record<DriveNoise, (time: number, noise: number) => number> = {
   tray: (time, noise) => (time > 0.78 ? noise * 1.4 : 0.14 * Math.sin(2 * Math.PI * (150 + 40 * time) * time) + noise * 0.12),
 };
 
-export const playDriveNoise = (name: DriveNoise): void => {
+const play = (length: number, shape: (time: number, noise: number) => number): void => {
   const context = getAudioContext();
   const volume = masterVolume();
   if (!context || volume === 0 || useSoundStore.getState().settings.scheme === 'none') return;
   const { sampleRate } = context;
-  const buffer = context.createBuffer(1, Math.round(LENGTH[name] * sampleRate), sampleRate);
+  const buffer = context.createBuffer(1, Math.max(1, Math.round(length * sampleRate)), sampleRate);
   const samples = buffer.getChannelData(0);
   let soft = 0;
   for (let index = 0; index < samples.length; index++) {
     soft += (Math.random() * 2 - 1 - soft) * 0.18;
-    samples[index] = SHAPES[name](index / sampleRate, soft);
+    samples[index] = shape(index / sampleRate, soft);
   }
   const source = context.createBufferSource();
   source.buffer = buffer;
@@ -38,4 +38,15 @@ export const playDriveNoise = (name: DriveNoise): void => {
   gain.gain.value = volume * 0.35;
   source.connect(gain).connect(context.destination);
   source.start();
+};
+
+export const playDriveNoise = (name: DriveNoise): void => play(LENGTH[name], SHAPES[name]);
+
+/** La tête du lecteur de disquettes avance de tant de pistes en tant de secondes : un claquement par piste, sur le ronron du moteur. */
+export const playHeadSteps = (tracks: number, seconds: number): void => {
+  const step = seconds / tracks;
+  play(seconds + 0.05, (time, noise) => {
+    const since = time < seconds ? time % step : 1;
+    return 0.12 * Math.sin(2 * Math.PI * 62 * time) * Math.min(1, (seconds + 0.05 - time) * 20) + (noise * 1.1 + 0.35 * Math.sin(2 * Math.PI * 190 * time)) * Math.exp(-since * 90);
+  });
 };

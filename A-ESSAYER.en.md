@@ -941,6 +941,24 @@ place where the thing happens. Tests check that every program and every page has
 - **How**: Turn the SPIN knob all the way up, choose a song with a heavy beat, then START.
 - **Result**: The machine shakes and creeps across the desktop with every bass drum hit. At the end, one sock is missing.
 
+<!-- disquette-julien : www.essayez-moi.pc/disquette, www.bidouille.pc/sujet/5 -->
+### Start a system that is not Windows
+- **Where**: www.essayez-moi.pc/disquette, then drive A:
+- **How**: Open disquette.exe, click "Insert...", pick the "New floppy disk", then "Write". When it is done, "Restart".
+- **Result**: KolibriOS takes over from Windows, with its desktop, its programs and twenty-five games, Tetris included. To come back: PC front panel, eject the floppy, Reset.
+
+<!-- disquette-en-memoire -->
+### Take the floppy out of a running system
+- **Where**: KolibriOS, started from Julien's floppy
+- **How**: Start TETRIS, then PC front panel > floppy drive > "Eject "Julien" floppy disk".
+- **Result**: The game goes on. The whole system is in memory, it no longer needs its floppy.
+
+<!-- disquette-echange -->
+### Leave Windows a file from another system
+- **Where**: KolibriOS, started from Julien's floppy
+- **How**: With the PC front panel, put in the "School project" floppy. On the desktop, open EOLITE, "Floppy disk /fd/1", then F9 and Enter. Restart into Windows and open A:.
+- **Result**: The school project opened in the other system, and the file made over there is waiting next to it.
+
 <!-- amis -->
 ## Friends
 

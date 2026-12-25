@@ -1,6 +1,6 @@
 /** Recherche de fichiers sur le disque virtuel. */
 import { wildcard } from '@/apps/CommandPrompt/shellPaths';
-import { extensionOf, fileKind, FsDirEntry, useFsStore } from '@/common/fs';
+import { extensionOf, fileKind, FsDirEntry, shownText, useFsStore } from '@/common/fs';
 import { systemNow } from '@/common/utils/systemClock';
 import type { SearchQuery } from './locations';
 
@@ -40,7 +40,7 @@ export const searchFiles = (query: SearchQuery, showHidden: boolean): FsDirEntry
   const visit = (folder: string) => {
     for (const entry of fs.readDir(folder)) {
       if (entry.hidden && !showHidden) continue;
-      const hasText = text === '' || (entry.type === 'file' && fs.readFile(entry.path).toLowerCase().includes(text));
+      const hasText = text === '' || (entry.type === 'file' && shownText(fs.readFile(entry.path)).toLowerCase().includes(text));
       if (hasText && matchesName(entry.name) && isOfKind(entry, query.kinds) && entry.modifiedAt >= oldest) found.push(entry);
       if (entry.type === 'folder') visit(entry.path);
     }

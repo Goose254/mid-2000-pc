@@ -67,6 +67,10 @@ complet avec ses fenêtres, sa barre des tâches et son menu Démarrer.
   et Zicamp, le lecteur à skins. Chacun s'essaie une minute, autant de fois qu'on
   veut. « Tout débloquer », sur leur site ou avec `?tout=1` dans l'adresse, les
   donne tous sans jouer. Rien de ce que contient Windows n'est verrouillé.
+- **La disquette de Julien** : un autre système, pour de vrai. Un outil l'écrit, le
+  PC redémarre dessus, et KolibriOS prend la place de Windows avec son bureau et
+  ses vingt-cinq jeux. On change la disquette par la façade du PC, et les deux
+  systèmes s'y laissent des fichiers.
 - **Que faire ici ?** [A-ESSAYER.md](A-ESSAYER.md) dit, pour chaque chose à
   essayer, où aller, quoi faire et ce qui se passe. Le site « Astuces XP » du
   simulateur montre le même inventaire et coche ce qui a été essayé.
@@ -112,7 +116,7 @@ src/
 │   └── i18n/          catalogues fr / en
 ├── components/        composants du shell : atoms, molecules, organisms, templates
 └── i18n.ts            initialisation d'i18next
-programs/              programmes en Rust, et DOOM en C, compilés en WebAssembly
+programs/              programmes en Rust, et DOOM en C, compilés en WebAssembly ; KolibriOS
 ```
 
 **Du démarrage au bureau.** `src/App.tsx` tient une machine à états
@@ -183,6 +187,11 @@ fait avancer tant qu'une fenêtre montre la page, et `components` la dessine.
 `src/apps/Shareware` range les programmes : leur `.exe` ne fait que nommer un
 dossier, chargé au lancement. Seuls ces deux dossiers connaissent les licences ; un
 test vérifie que Windows n'en dépend nulle part.
+
+**La disquette de Julien.** KolibriOS tourne dans v86, un émulateur de PC. La
+disquette reste un arbre de fichiers comme les autres ; `src/common/fs/fat12.ts` en
+fait une vraie image au démarrage, puis relit ce que KolibriOS y a écrit. Origine,
+licences et fonctionnement : [programs/kolibrios/README.md](programs/kolibrios/README.md).
 
 **Inventaire.** Une nouvelle fonctionnalité arrive avec sa fiche dans `A-ESSAYER.md`
 et `A-ESSAYER.en.md`, et avec un appel à `tried('identifiant')` là où elle a lieu.
@@ -295,3 +304,7 @@ DOOM est une œuvre et une marque de ses propriétaires, sans lien avec ce proje
 Son moteur (`programs/doom` et `src/apps/Programs/wasm/doom.wasm`) est sous
 [licence GNU GPL 2](programs/doom/COPYING), et ses niveaux, ceux de la version
 shareware, sous [la licence d'id Software](programs/doom/wad/copyright.txt).
+
+KolibriOS, v86 et SeaBIOS (`programs/kolibrios`) sont des logiciels libres de leurs
+auteurs, sans lien avec ce projet. Chacun garde sa licence :
+[GNU GPL 2, BSD et GNU LGPL 3](programs/kolibrios/README.md).

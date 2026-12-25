@@ -14,7 +14,8 @@ beforeAll(() => i18n.changeLanguage('fr'));
 describe('Outlook Express', () => {
   beforeEach(() => {
     vi.useFakeTimers();
-    useMailStore.getState().change({ messages: [], coming: [], isSeeded: false, hasPageNews: false });
+    useMailStore.getState().change({ messages: [], coming: [], isSeeded: false, hasPageNews: false, hasFloppyNews: false });
+    useTriedStore.getState().change({ tried: {} });
   });
 
   it('remplit la boîte une seule fois', () => {
@@ -31,6 +32,17 @@ describe('Outlook Express', () => {
     seedMailbox();
     expect(inFolder('inbox')).toHaveLength(1);
     expect(inFolder('inbox')[0].body).toContain(homePageUrl());
+  });
+
+  it('Julien écrit à qui a démarré sa disquette, une fois', () => {
+    const fromJulien = () => inFolder('inbox').filter(({ from }) => from === FRIENDS.julien);
+    seedMailbox();
+    expect(fromJulien()).toHaveLength(0);
+    useTriedStore.getState().change({ tried: { 'disquette-julien': 1 } });
+    seedMailbox();
+    seedMailbox();
+    expect(fromJulien()).toHaveLength(1);
+    expect(fromJulien()[0].body).toContain('troisième tiret');
   });
 
   it('un ami qui reçoit l’adresse de la page perso va la voir', () => {

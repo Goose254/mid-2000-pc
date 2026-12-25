@@ -50,6 +50,10 @@ its windows, taskbar and Start menu.
   and Zicamp, the skinned player. Each can be tried for one minute, as many times as
   you like. "Unlock everything", on their site or with `?tout=1` in the address,
   gives them all without playing. Nothing that belongs to Windows is locked.
+- **Julien's floppy**: another system, for real. A tool writes it, the PC restarts
+  from it, and KolibriOS takes over from Windows with its desktop and its
+  twenty-five games. You swap floppies with the PC front panel, and the two systems
+  leave each other files on them.
 - **What is there to do?** [A-ESSAYER.en.md](A-ESSAYER.en.md) says, for each thing
   to try, where to go, what to do and what happens. The simulator's "XP Tips" site
   shows the same inventory and ticks what has been tried.
@@ -93,7 +97,7 @@ src/
 │   └── i18n/          fr / en catalogues
 ├── components/        shell components: atoms, molecules, organisms, templates
 └── i18n.ts            i18next initialisation
-programs/              programs in Rust, and DOOM in C, compiled to WebAssembly
+programs/              programs in Rust, and DOOM in C, compiled to WebAssembly; KolibriOS
 ```
 
 **From power-on to the desktop.** `src/App.tsx` holds a state machine
@@ -158,6 +162,11 @@ forward while a window shows the page, and `components` draws it. The programs l
 in `src/apps/Shareware`: their `.exe` only names a folder, loaded at launch. Only
 these two folders know about licences; a test checks that nothing in Windows depends
 on them.
+
+**Julien's floppy.** KolibriOS runs in v86, a PC emulator. The floppy remains a tree
+of files like any other; `src/common/fs/fat12.ts` turns it into a real image at boot,
+then reads back what KolibriOS wrote on it. Origin, licences and inner workings:
+[programs/kolibrios/README.md](programs/kolibrios/README.md) (in French).
 
 **Inventory.** A new feature comes with its entry in `A-ESSAYER.md` and
 `A-ESSAYER.en.md`, and with a call to `tried('identifier')` where it happens. The
@@ -255,3 +264,7 @@ DOOM is a work and a trademark of its owners, who have no link with this project
 Its engine (`programs/doom` and `src/apps/Programs/wasm/doom.wasm`) is under the
 [GNU GPL 2](programs/doom/COPYING), and its levels, those of the shareware
 version, under [id Software's licence](programs/doom/wad/copyright.txt).
+
+KolibriOS, v86 and SeaBIOS (`programs/kolibrios`) are free software by their authors,
+who have no link with this project. Each keeps its licence:
+[GNU GPL 2, BSD and GNU LGPL 3](programs/kolibrios/README.md) (in French).

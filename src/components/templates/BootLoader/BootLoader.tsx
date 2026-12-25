@@ -10,7 +10,7 @@ import { TextScreen } from '../TextScreen/TextScreen';
 import { TextGrid } from '../TextScreen/textGrid';
 
 /** Ce que l'ordinateur a trouvé à démarrer. */
-export type BootTarget = { kind: 'dos' } | { kind: 'setup' } | { kind: 'windows'; flags: string[] } | { kind: 'restart' };
+export type BootTarget = { kind: 'dos' } | { kind: 'kolibri' } | { kind: 'setup' } | { kind: 'windows'; flags: string[] } | { kind: 'restart' };
 
 /** Menu demandé pendant les tests du BIOS. */
 export type BootMenu = 'device' | 'advanced';
@@ -98,7 +98,7 @@ export const BootLoader: React.FC<BootLoaderProps> = ({ menu, onBoot }) => {
       const step = bootStep(devices[index], disk);
       if (!step) continue;
       if (step.kind === 'failure') tried(devices[index] === 'Floppy' ? 'disquette-oubliee' : 'effacer-ntldr');
-      if (step.kind === 'dos') onBoot({ kind: 'dos' });
+      if (step.kind === 'dos' || step.kind === 'kolibri') onBoot({ kind: step.kind });
       else if (step.kind === 'failure') setPhase({ kind: 'failure', failure: step.failure });
       else if (step.kind === 'windows' && menu === 'advanced') setPhase({ kind: 'advanced', list: step.list, index: step.list.index, row: ADVANCED_ROWS[0] });
       else if (step.kind === 'windows') setPhase({ kind: 'loader', list: step.list });

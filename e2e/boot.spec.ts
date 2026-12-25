@@ -68,3 +68,15 @@ test('le Setup s’utilise à la souris', async ({ page }) => {
   await expect(page.getByRole('img', { name: 'BIOS' })).toBeVisible();
   expect(await cmos(page)).not.toBeNull();
 });
+
+test('le bouton « Arrêt » de la façade coupe le courant : Windows n’en dit rien', async ({ page }) => {
+  await page.goto('/');
+  const bios = page.getByRole('img', { name: 'BIOS' });
+  await expect(bios).toBeVisible();
+  await page.getByRole('button', { name: 'Façade du PC' }).click();
+  await page.getByRole('button', { name: 'Arrêt', exact: true }).click();
+  await expect(bios).toHaveCount(0);
+  await expect(page.getByText('en toute sécurité')).toHaveCount(0);
+  await page.getByRole('button', { name: "Rallumer l'ordinateur" }).click();
+  await expect(bios).toBeVisible();
+});

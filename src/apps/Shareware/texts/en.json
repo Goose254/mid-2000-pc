@@ -500,5 +500,36 @@
             ]
         },
         "loading": "Warming up..."
+    },
+    "disquette": {
+        "screen": "PC screen, running KolibriOS",
+        "trial": "Julien's floppy, trial copy.\nOne minute, starting when the desktop shows up.",
+        "failed": "Non-System disk or disk error\nReplace and strike any key when ready",
+        "over": "Your minute is up.",
+        "overText": "This is the trial copy of Julien's floppy. It stops after sixty seconds and picks up where it left off, as many times as you like. KolibriOS itself is free and has nothing to do with it.",
+        "again": " Enter   One more minute ",
+        "quit": " Esc     Take the floppy out and restart ",
+        "price": "You earn the license on your home page, for {{price}} visit points. If you have no time to play, there is a box to tick at www.essayez-moi.pc/licences.",
+        "writer": {
+            "system": "KolibriOS 0.7.7",
+            "about": "A whole operating system, with its games, its text editor and its drivers. It takes up 1,440 KB and starts from the floppy, instead of Windows.",
+            "safe": "It does not look at your hard disk. I checked twice.",
+            "inDrive": "In drive A: {{name}}",
+            "empty": "Drive A: is empty.",
+            "writing": "Writing, track {{track}}, side {{side}}",
+            "verifying": "Verifying, track {{track}}, side {{side}}",
+            "ready": "Written and verified. Leave it in the drive and restart.",
+            "readyLater": "Written and verified. At startup, F12 lets you pick the floppy.",
+            "insert": "Insert...",
+            "change": "Change...",
+            "write": "Write",
+            "again": "Write again",
+            "restart": "Restart",
+            "close": "Close",
+            "erase": "{{name}}: everything on it will be erased. Continue?",
+            "removed": "The floppy left the drive during writing. Nothing can read it anymore, you have to start over.",
+            "noImage": "The floppy image did not arrive. Check your connection and try again."
+        },
+        "note": "JULIEN'S FLOPPY\n\nWhat you see is not Windows. It is KolibriOS, a whole\nsystem, with its games, its drivers and its three file\nmanagers. It fits on this floppy, and there is a little\nroom left for you.\n\n- It runs from memory. Take the floppy out with the PC\n  front panel, at the bottom right of the screen: nothing\n  stops.\n- Put in another one: Eolite reads it under \"Floppy disk\".\n  Whatever you save there shows up in Windows.\n- Nothing you change here survives when you turn it off,\n  so you can break everything. To keep a file, copy it to\n  \"Floppy disk\".\n- To go back to Windows, take it out and restart.\n\nTwo icons on the desktop led nowhere. I replaced them with\nthis one and with a game about tanks.\n\nI did not touch any Windows file. I compared.\n\nJulien, moderator\n"
     }
 }

@@ -500,5 +500,36 @@
             ]
         },
         "loading": "Ça chauffe..."
+    },
+    "disquette": {
+        "screen": "Écran du PC, sous KolibriOS",
+        "trial": "Disquette de Julien, copie d'essai.\nUne minute, à partir du moment où le Bureau s'affiche.",
+        "failed": "Disque non système ou erreur disque\nRemplacez et appuyez sur une touche lorsque c'est fait",
+        "over": "Votre minute est passée.",
+        "overText": "Ceci est la copie d'essai de la disquette de Julien. Elle s'arrête au bout de soixante secondes et reprend où elle en était, autant de fois que vous voulez. KolibriOS, lui, est gratuit et n'y est pour rien.",
+        "again": " Entrée   Encore une minute ",
+        "quit": " Échap    Sortir la disquette et redémarrer ",
+        "price": "La licence se gagne sur votre page perso, contre {{price}} points de visites. Pour qui n'a pas le temps de jouer, il y a une case à cocher sur www.essayez-moi.pc/licences.",
+        "writer": {
+            "system": "KolibriOS 0.7.7",
+            "about": "Un système d'exploitation entier, avec ses jeux, son éditeur de texte et ses pilotes. Il prend 1 440 Ko et démarre depuis la disquette, à la place de Windows.",
+            "safe": "Il ne regarde pas votre disque dur. J'ai vérifié deux fois.",
+            "inDrive": "Dans le lecteur A: {{name}}",
+            "empty": "Le lecteur A: est vide.",
+            "writing": "Écriture, piste {{track}}, face {{side}}",
+            "verifying": "Vérification, piste {{track}}, face {{side}}",
+            "ready": "Écrite et vérifiée. Laissez-la dans le lecteur et redémarrez.",
+            "readyLater": "Écrite et vérifiée. Au démarrage, F12 permet de choisir la disquette.",
+            "insert": "Insérer...",
+            "change": "Changer...",
+            "write": "Écrire",
+            "again": "Réécrire",
+            "restart": "Redémarrer",
+            "close": "Fermer",
+            "erase": "{{name}} : tout ce qu'elle contient sera effacé. Continuer ?",
+            "removed": "La disquette a quitté le lecteur pendant l'écriture. Plus rien ne peut la lire, il faut recommencer.",
+            "noImage": "L'image de la disquette n'est pas arrivée. Vérifiez votre connexion et recommencez."
+        },
+        "note": "LA DISQUETTE DE JULIEN\n\nCe que vous voyez n'est pas Windows. C'est KolibriOS, un\nsysteme entier, avec ses jeux, ses pilotes et ses trois\ngestionnaires de fichiers. Il tient sur cette disquette, et\nil y reste un peu de place pour vous.\n\nJ'ecris sans accents : ici, ils se changent en russe. J'ai\nouvert un ticket.\n\n- Il tourne en memoire. Sortez la disquette par la facade\n  du PC, en bas a droite de l'ecran : rien ne s'arrete.\n- Mettez-en une autre : Eolite la lit dans \"Floppy disk\".\n  Ce que vous y enregistrez se retrouve sous Windows.\n- Rien de ce que vous changez ici ne survit a l'arret. On\n  peut donc tout casser. Pour garder un fichier, copiez-le\n  dans \"Floppy disk\".\n- Pour revenir a Windows, sortez-la et redemarrez.\n\nDeux icones du Bureau ne menaient nulle part. Je les ai\nremplacees par celle-ci et par un jeu de tanks.\n\nJe n'ai touche a aucun fichier de Windows. J'ai compare.\n\nJulien, moderateur\n"
     }
 }

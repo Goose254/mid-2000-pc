@@ -35,6 +35,7 @@ export const PAGES: Record<string, string> = {
   'www.bidouille.pc/sujet/3': 'topic-driver',
   'www.telecharge.pc/': 'downloads',
   'www.bidouille.pc/sujet/4': 'topic-styles',
+  'www.bidouille.pc/sujet/5': 'topic-floppy',
   'www.habillage-xp.pc/': 'styles',
   'www.pilotes.pc/': 'drivers',
   ...TIPS_PAGES,
@@ -57,6 +58,7 @@ export const PAGES: Record<string, string> = {
   'www.essayez-moi.pc/cube': 'shareware-cube',
   'www.essayez-moi.pc/demo': 'shareware-demo',
   'www.essayez-moi.pc/skins': 'shareware-skins',
+  'www.essayez-moi.pc/disquette': 'shareware-disquette',
 };
 
 /** `{{royaleStyle}}` : l'aperçu de chaque style. */

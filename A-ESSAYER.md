@@ -941,6 +941,24 @@ qu'elle a été essayée par `src/common/tips/detect.ts` (ouvrir le programme ou
 - **Comment** : Tourner le bouton ESSORAGE à fond, choisir un morceau qui tape, puis DÉPART.
 - **Résultat** : La machine tremble et avance sur le Bureau à chaque coup de grosse caisse. À la fin, il manque une chaussette.
 
+<!-- disquette-julien : www.essayez-moi.pc/disquette, www.bidouille.pc/sujet/5 -->
+### Démarrer un autre système que Windows
+- **Où** : www.essayez-moi.pc/disquette, puis le lecteur A:
+- **Comment** : Ouvrir disquette.exe, cliquer sur « Insérer... », choisir la « Disquette neuve », puis « Écrire ». À la fin, « Redémarrer ».
+- **Résultat** : KolibriOS prend la place de Windows, avec son bureau, ses programmes et vingt-cinq jeux, dont Tetris. Pour revenir : Façade du PC, éjecter la disquette, Reset.
+
+<!-- disquette-en-memoire -->
+### Sortir la disquette d'un système en marche
+- **Où** : KolibriOS, démarré sur la disquette de Julien
+- **Comment** : Lancer TETRIS, puis Façade du PC > lecteur de disquettes > « Éjecter Disquette « Julien » ».
+- **Résultat** : La partie continue. Le système entier est en mémoire, il n'a plus besoin de sa disquette.
+
+<!-- disquette-echange -->
+### Laisser un fichier à Windows depuis un autre système
+- **Où** : KolibriOS, démarré sur la disquette de Julien
+- **Comment** : Par la Façade du PC, mettre la disquette « Exposé ». Sur le Bureau, ouvrir EOLITE, « Floppy disk /fd/1 », puis F9 et Entrée. Redémarrer sous Windows et ouvrir A:.
+- **Résultat** : L'exposé s'ouvrait dans l'autre système, et le fichier créé là-bas attend à côté.
+
 <!-- amis -->
 ## Amis
 

@@ -4,7 +4,7 @@
  */
 import type { BootDevice } from '../bios/cmos';
 import { BOOT_INI_PATH } from '../bootIni';
-import { FsFolderNode, FsMedium, FsNode, mediumIn, resolveNode, splitPath } from '../fs';
+import { FsFolderNode, FsMedium, FsNode, isKolibriDisk, mediumIn, resolveNode, splitPath } from '../fs';
 
 /** Un des systèmes d'exploitation que liste `boot.ini`. */
 export interface BootSystem {
@@ -30,6 +30,8 @@ export type BootFailure = 'noDisk' | 'ntldrFat' | 'ntldrNtfs' | 'ntdetect' | 'ke
 
 export type BootStep =
   | { kind: 'dos' }
+  /** La disquette de Julien : un autre système, pour de vrai. */
+  | { kind: 'kolibri' }
   /** Le CD de Windows ; il n'attend pas de touche si le disque dur est vide. */
   | { kind: 'disc'; asksKey: boolean }
   | { kind: 'windows'; list: BootList }
@@ -62,6 +64,7 @@ export const parseBootIni = (content: string): BootList => {
 const floppyStep = (medium: FsMedium | null): BootStep | null => {
   // Jamais formatée : le BIOS n'y voit pas de secteur de démarrage, et passe au suivant.
   if (!medium?.root) return null;
+  if (isKolibriDisk(medium)) return { kind: 'kolibri' };
   const isSystem = ['IO.SYS', 'MSDOS.SYS', 'COMMAND.COM'].every((name) => hasFile(medium.root!, name));
   return isSystem ? { kind: 'dos' } : { kind: 'failure', failure: 'ntldrFat' };
 };

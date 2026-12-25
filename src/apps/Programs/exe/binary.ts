@@ -28,21 +28,20 @@ export const programContent = (bytes: Uint8Array, size?: number): { content: str
 
 const MIME_TYPES: Record<string, string> = { jpg: 'image/jpeg', tif: 'image/tiff', ico: 'image/x-icon', mp3: 'audio/mpeg', mid: 'audio/midi' };
 
-/** Enregistre ce qu'un programme écrit : un texte reste lisible dans le Bloc-notes. */
-export const writeBytes = (path: string, bytes: Uint8Array): void => {
-  const { writeFile } = useFsStore.getState();
-  const extension = extensionOf(path);
+/** Contenu d'un fichier d'après ses octets : un texte reste lisible dans le Bloc-notes, une image ou un son s'ouvrent. */
+export const contentOf = (name: string, bytes: Uint8Array): Pick<FsFileNode, 'content' | 'dataUrl'> => {
+  const extension = extensionOf(name);
   const kind = IMAGE_EXTENSIONS.includes(extension) ? 'image' : AUDIO_EXTENSIONS.includes(extension) ? 'audio' : null;
-  if (kind) {
-    writeFile(path, '', `data:${MIME_TYPES[extension] ?? `${kind}/${extension}`};base64,${toBase64(bytes)}`);
-    return;
-  }
-  let text: string;
+  if (kind) return { content: '', dataUrl: `data:${MIME_TYPES[extension] ?? `${kind}/${extension}`};base64,${toBase64(bytes)}` };
   try {
-    text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
+    return { content: new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes) };
   } catch {
-    writeFile(path, '', `data:application/octet-stream;base64,${toBase64(bytes)}`);
-    return;
+    return { content: '', dataUrl: `data:application/octet-stream;base64,${toBase64(bytes)}` };
   }
-  writeFile(path, text);
+};
+
+/** Enregistre ce qu'un programme écrit. */
+export const writeBytes = (path: string, bytes: Uint8Array): void => {
+  const { content, dataUrl } = contentOf(path, bytes);
+  useFsStore.getState().writeFile(path, content, dataUrl);
 };

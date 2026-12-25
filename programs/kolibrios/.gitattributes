@@ -1,0 +1,6 @@
+# Fichiers repris tels quels : leurs octets ne changent pas.
+*.img binary
+*.bin binary
+*.wasm binary
+*.mjs -text
+COPYING* -text

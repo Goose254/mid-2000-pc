@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import styles from './notepad.module.scss';
 
 import { openHelp } from '@/apps/HelpCenter/openHelp';
-import { useFsStore } from '@/common/fs';
+import { shownText, useFsStore } from '@/common/fs';
 import { systemDate } from '@/common/utils/systemClock';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { tried } from '@/common/tips/triedStore';
@@ -52,7 +52,7 @@ const loadSettings = (): NotepadSettings => ({
 });
 
 /** Le disque garde les fins de ligne de Windows ; la zone de texte n'a que `\n`. */
-const readText = (path: string): string => useFsStore.getState().readFile(path).replace(/\r\n/g, '\n');
+const readText = (path: string): string => shownText(useFsStore.getState().readFile(path)).replace(/\r\n/g, '\n');
 
 const readInitialText = (path: string | null): string => {
   try {

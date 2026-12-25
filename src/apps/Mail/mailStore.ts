@@ -4,7 +4,7 @@ import { homePageUrl, mentionsHomePage } from '@/apps/HomePage/address';
 import { friendOf, FRIENDS, isAddress, useContactsStore } from '@/common/stores/contactsStore';
 import { createSettingsStore } from '@/common/stores/settingsStore';
 import { useUsersStore } from '@/common/stores/usersStore';
-import { noteGuest, noteMoment, tried } from '@/common/tips/triedStore';
+import { noteGuest, noteMoment, tried, useTriedStore } from '@/common/tips/triedStore';
 import { systemNow } from '@/common/utils/systemClock';
 
 export const FOLDERS = ['inbox', 'outbox', 'sent', 'deleted', 'drafts'] as const;
@@ -44,9 +44,11 @@ interface MailData {
   isSeeded: boolean;
   /** Toile 2000 a annoncé la page perso. */
   hasPageNews: boolean;
+  /** Julien a écrit à qui a démarré sa disquette. */
+  hasFloppyNews: boolean;
 }
 
-export const useMailStore = createSettingsStore<MailData>('mid-2000-pc-mail-v1', { messages: [], coming: [], isSeeded: false, hasPageNews: false });
+export const useMailStore = createSettingsStore<MailData>('mid-2000-pc-mail-v1', { messages: [], coming: [], isSeeded: false, hasPageNews: false, hasFloppyNews: false });
 
 const HOUR = 3_600_000;
 /** Un correspondant met de une à trois minutes à répondre. */
@@ -80,11 +82,13 @@ export const seedMailbox = (): void => {
   const now = systemNow();
   const seed = (key: string, from: string, hours: number, more: Partial<Message> = {}) =>
     incoming({ fromName: t(`seed.${key}.from`), from, subject: t(`seed.${key}.subject`), body: t(`seed.${key}.body`, { user: ownAccount().name, url: homePageUrl() }), time: now - hours * HOUR, ...more });
-  // Les boîtes d'avant la page perso la reçoivent aussi.
-  if (!useMailStore.getState().settings.hasPageNews) {
+  const announce = (news: 'hasPageNews' | 'hasFloppyNews', message: Message) => {
     const { settings, change } = useMailStore.getState();
-    change({ hasPageNews: true, messages: [seed('page', 'lettre@toile2000.pc', 0.2), ...settings.messages] });
-  }
+    if (!settings[news]) change({ [news]: true, messages: [message, ...settings.messages] });
+  };
+  // Les boîtes d'avant la page perso la reçoivent aussi.
+  announce('hasPageNews', seed('page', 'lettre@toile2000.pc', 0.2));
+  if ('disquette-julien' in useTriedStore.getState().settings.tried) announce('hasFloppyNews', seed('floppy', FRIENDS.julien, 0.1));
   const { settings, change } = useMailStore.getState();
   if (settings.isSeeded) return;
   change({

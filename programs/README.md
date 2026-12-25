@@ -107,6 +107,9 @@ dossier de `src/apps/Shareware` à lancer. Pour en ajouter un : une ligne dans
 Lisez-moi) et `main.tsx` (un `NativeProgram`), puis sa page `shareware-<id>.html`.
 Le lanceur, `run.tsx`, compte la minute d'essai et arrête tout.
 
+`kolibrios` est à part : un système entier et son émulateur, repris tels quels
+([origine et licences](kolibrios/README.md)). `npm run programs` n'y touche pas.
+
 Un programme en C passe par `sdk/xp.h`, qui décrit aussi ce qui sert aux jeux :
 images entières, touches enfoncées et relâchées, souris retenue, son, plein
 écran, et fichier choisi sur le vrai ordinateur.

@@ -6,7 +6,7 @@ import { programAt } from '@/apps/Programs/exe/programFile';
 import { findAppByExecutable } from '@/apps/registry';
 import { runCommand } from '@/components/organisms/RunDialog/runCommand';
 import { driveAt } from '@/apps/Explorer/model';
-import { childPath, DriveLetter, extensionOf, FsDirEntry, FsError, getBaseName, getParentPath, isNetworkPath, isRoot, isValidLabel, mediumIn, rootOf, useFsStore } from '@/common/fs';
+import { childPath, DriveLetter, extensionOf, FsDirEntry, FsError, getBaseName, getParentPath, isNetworkPath, isRoot, isValidLabel, mediumIn, rootOf, shownText, useFsStore } from '@/common/fs';
 import { editionName, findHost, isReachable, ROUTER_ADDRESS } from '@/common/network/hosts';
 import { localAddress } from '@/common/network/machine';
 import { useAppsStore } from '@/common/stores/appsStore';
@@ -301,7 +301,7 @@ export class Shell {
       return {
         text: paths
           .map((path) => {
-            const lines = useFsStore.getState().readFile(path).split(/\r?\n/).filter((line) => fold(line).includes(fold(text)));
+            const lines = shownText(useFsStore.getState().readFile(path)).split(/\r?\n/).filter((line) => fold(line).includes(fold(text)));
             return [`\n---------- ${getBaseName(path).toUpperCase()}`, ...lines].join('\n');
           })
           .join('\n'),
@@ -381,7 +381,7 @@ export class Shell {
       if (paths.length === 0) return args.length === 0 ? error('syntax') : error('fileNotFound');
       const fs = useFsStore.getState();
       if (paths.some((path) => fs.stat(path)?.type === 'folder')) return error('denied');
-      return { text: paths.map((path) => (paths.length > 1 ? `\n${getBaseName(path)}\n\n` : '') + fs.readFile(path).replace(/\r\n/g, '\n')).join('\n') };
+      return { text: paths.map((path) => (paths.length > 1 ? `\n${getBaseName(path)}\n\n` : '') + shownText(fs.readFile(path)).replace(/\r\n/g, '\n')).join('\n') };
     },
     ver: () => ({ text: `\nMicrosoft Windows XP [${t('version')} 5.1.2600]` }),
     vol: ([drive = this.cwd]) => ({ text: volumeText(drive) }),

@@ -3,7 +3,7 @@
  * Millennium, en anglais même sur un Windows français. Il ne lit que les
  * disques FAT, avec des noms de huit caractères.
  */
-import { childPath, DriveLetter, FsDirEntry, FsError, FsFolderNode, getParentPath, mediumIn, useFsStore, volumeRoot } from '@/common/fs';
+import { childPath, DriveLetter, FsDirEntry, FsError, FsFolderNode, getParentPath, mediumIn, shownText, useFsStore, volumeRoot } from '@/common/fs';
 import { tried } from '@/common/tips/triedStore';
 import { wildcard } from '@/apps/CommandPrompt/shellPaths';
 import { setSystemTime, systemDate } from '@/common/utils/systemClock';
@@ -251,7 +251,7 @@ export class DosShell implements ConsoleProgram {
       if (!args[0]) return { text: 'Required parameter missing\n' };
       if (!entry || /[*?]/.test(args[0])) return { text: `File not found - ${args[0].toUpperCase()}\n` };
       if (entry.type === 'folder') throw new DosError('Access denied');
-      return { text: `${fs().readFile(entry.path).replace(/\r\n/g, '\n')}\n` };
+      return { text: `${shownText(fs().readFile(entry.path)).replace(/\r\n/g, '\n')}\n` };
     },
     ver: () => ({ text: `\n${VERSION}\n` }),
     verify: () => ({ text: 'VERIFY is off\n' }),

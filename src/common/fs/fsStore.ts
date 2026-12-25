@@ -210,6 +210,8 @@ export interface FsState {
   ejectDrive: (drive: DriveLetter, rest?: FsFolderNode) => void;
   /** Efface tout et prépare le disque inséré, avec `files` pour seul contenu. */
   formatDrive: (drive: DriveLetter, label?: string, files?: FsNode[]) => void;
+  /** Remplace le contenu d'un disque, dans son lecteur ou non : ce qu'un autre système y a écrit, ou plus rien de lisible. */
+  rewriteMedium: (id: string, root: FsFolderNode | null) => void;
   /** Nom de volume d'un lecteur. */
   setVolumeLabel: (drive: DriveLetter, label: string) => void;
   /** Grave ce qui attend sur le CD inséré. */
@@ -632,6 +634,9 @@ export const useFsStore = create<FsState>((set, get) => {
         medium.root = { ...emptyVolume(systemNow(), label), children: files };
         return { ...disk, trash };
       }),
+
+    rewriteMedium: (id, root) =>
+      applyMutation((disk, trash) => ({ ...disk, media: disk.media.map((medium) => (medium.id === id ? { ...medium, root: root && cloneNode(root) } : medium)), trash })),
 
     setVolumeLabel: (drive, label) =>
       applyMutation((disk, trash) => {

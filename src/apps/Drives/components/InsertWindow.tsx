@@ -11,11 +11,11 @@ import { At, DialogPage } from '@/components/organisms/DialogPage/DialogPage';
 import { DetailsList } from '@/components/organisms/DialogPage/lists';
 import { insertMedium, openFormat, pullMedium } from '../actions';
 import type { DriveLaunchArgs } from '../launchArgs';
+import { mediumName } from '../mediumName';
 
 /** « Insérer un disque » : la boîte de disquettes, de CD et la clé USB posées à côté du PC. */
 export const InsertWindow: React.FC<SingleWindowProps<DriveLaunchArgs>> = ({ windowId, args }) => {
   const { t } = useTranslation('Drives', { keyPrefix: 'insert' });
-  const { t: tMedia } = useTranslation('Drives', { keyPrefix: 'media' });
   const { t: tDialog } = useTranslation('common', { keyPrefix: 'dialog' });
   const media = useFsStore((state) => state.media).filter(({ kind }) => !args?.drive || DRIVE_OF[kind] === args.drive);
   const [chosen, setChosen] = useState<string | null>(null);
@@ -46,7 +46,7 @@ export const InsertWindow: React.FC<SingleWindowProps<DriveLaunchArgs>> = ({ win
         <DetailsList
           label={t('list')}
           columns={[{ label: t('disc'), width: 214 }, { label: t('state') }]}
-          rows={media.map((medium) => ({ id: medium.id, icon: mediumIcon(medium), cells: [tMedia(medium.id.replace(/-\d+$/, '')), stateOf(medium)] }))}
+          rows={media.map((medium) => ({ id: medium.id, icon: mediumIcon(medium), cells: [mediumName(medium), stateOf(medium)] }))}
           selected={selected?.id ?? null}
           onSelect={setChosen}
           onOpen={insert}

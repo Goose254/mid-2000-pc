@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { tried } from '@/common/tips/triedStore';
@@ -46,6 +46,7 @@ export type BootStage =
   | 'bios-setup'
   | 'boot'
   | 'dos'
+  | 'kolibri'
   | 'setup'
   | 'recovery'
   | 'windows-boot'
@@ -60,12 +61,15 @@ export type BootStage =
   | 'poweroff';
 
 /** Écrans où Windows n'est pas là : on se sert du PC par sa façade. */
-const FRONT_STAGES: BootStage[] = ['bios', 'bios-setup', 'boot', 'dos', 'setup', 'recovery', 'graphical-setup', 'poweroff'];
+const FRONT_STAGES: BootStage[] = ['bios', 'bios-setup', 'boot', 'dos', 'kolibri', 'setup', 'recovery', 'graphical-setup', 'poweroff'];
 
 /** Écrans qui ont leur propre taille : la résolution de Windows ne vaut pas pour eux. */
 const OWN_SIZE_STAGES: BootStage[] = [...FRONT_STAGES, 'windows-boot', 'bsod'];
 
 const userName = (userId: string): string => useUsersStore.getState().users.find(({ id }) => id === userId)?.name ?? '';
+
+/** La disquette de Julien : l'émulateur ne se charge que si le PC démarre dessus. */
+const Kolibri = lazy(async () => ({ default: (await import('./apps/Shareware/disquette/Kolibri')).Kolibri }));
 
 /** Le programme d'une console vit autant qu'elle. */
 const ConsoleStage: React.FC<{ create: () => ConsoleProgram; label: string; onExit: () => void }> = ({ create, label, onExit }) => {
@@ -78,6 +82,8 @@ function App({ initialStage }: { initialStage: BootStage }) {
   const [bootStage, setBootStage] = useState<BootStage>(initialStage);
   const [bootMenu, setBootMenu] = useState<BootMenu | null>(null);
   const [bootFlags, setBootFlags] = useState<string[]>([]);
+  /** Le bouton de la façade, ou un autre système, a coupé le courant : Windows n'a pas son mot à dire. */
+  const [isPowerCut, setIsPowerCut] = useState(false);
   /** Un « Reset » pendant les tests du BIOS les recommence. */
   const [resetCount, setResetCount] = useState(0);
 
@@ -152,6 +158,14 @@ function App({ initialStage }: { initialStage: BootStage }) {
     setResetCount((count) => count + 1);
     setBootStage('bios');
   }, []);
+  const cutPower = () => {
+    setIsPowerCut(true);
+    setBootStage('poweroff');
+  };
+  const powerOn = () => {
+    setIsPowerCut(false);
+    restart();
+  };
 
   /** Windows est chargé : son logo s'efface devant ce qui l'attend. */
   const enterWindows = useCallback((flags: string[]) => {
@@ -202,6 +216,12 @@ function App({ initialStage }: { initialStage: BootStage }) {
         return <BootLoader menu={bootMenu} onBoot={boot} />;
       case 'dos':
         return <ConsoleStage create={() => new DosShell()} label={t('dos')} onExit={restart} />;
+      case 'kolibri':
+        return (
+          <Suspense fallback={null}>
+            <Kolibri onRestart={restart} onPowerOff={cutPower} />
+          </Suspense>
+        );
       case 'setup':
         return <TextSetup onConsole={() => setBootStage('recovery')} onQuit={restart} />;
       case 'recovery':
@@ -281,7 +301,7 @@ function App({ initialStage }: { initialStage: BootStage }) {
           </Display>
         );
       case 'poweroff':
-        return <WindowsXPShutdownScreen onPowerOn={() => setBootStage('bios')} />;
+        return <WindowsXPShutdownScreen isCut={isPowerCut} onPowerOn={powerOn} />;
       default:
         return null;
     }
@@ -295,7 +315,7 @@ function App({ initialStage }: { initialStage: BootStage }) {
         {power === 'up' && bootStage !== 'logoff' && <ShutdownNotice />}
         {bootStage === 'desktop' && !isLocked && <MessengerService />}
         {FRONT_STAGES.includes(bootStage) && (
-          <PcFront isOn={bootStage !== 'poweroff'} onReset={restart} onPower={() => (bootStage === 'poweroff' ? restart() : setBootStage('poweroff'))} />
+          <PcFront isOn={bootStage !== 'poweroff'} onReset={restart} onPower={bootStage === 'poweroff' ? powerOn : cutPower} />
         )}
       </DisplayProvider>
     </div>

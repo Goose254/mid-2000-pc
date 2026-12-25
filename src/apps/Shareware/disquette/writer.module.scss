@@ -1,0 +1,72 @@
+.writer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 14px;
+  background: var(--xp-face, #ece9d8);
+  font: 11px/14px Tahoma, sans-serif;
+
+  h2 {
+    margin: 4px 0 6px;
+    font: bold 14px/18px 'Trebuchet MS', Tahoma, sans-serif;
+  }
+
+  p {
+    margin: 0 0 8px;
+  }
+}
+
+.top {
+  display: flex;
+  gap: 16px;
+
+  > div {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.disc {
+  flex: none;
+  width: 144px;
+  height: 144px;
+  // Le lecteur, capot ouvert.
+  border: 1px solid;
+  border-color: #808080 #fff #fff #808080;
+  background: radial-gradient(#4a505b, #23262d);
+
+  &[data-missing] {
+    filter: brightness(0) opacity(0.35);
+  }
+}
+
+.small {
+  color: #5a564a;
+}
+
+.writer .status,
+.writer .file {
+  margin: 0;
+  height: 14px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.file {
+  color: #5a564a;
+  font-family: 'Lucida Console', Consolas, monospace;
+  font-size: 10px;
+}
+
+.buttons {
+  display: flex;
+  gap: 6px;
+  margin-top: auto;
+
+  span {
+    flex: 1;
+  }
+}

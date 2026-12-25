@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './PcFront.module.scss';
 
+import { mediumName } from '@/apps/Drives/mediumName';
 import { DriveLetter, DRIVE_OF, mediumIn, useFsStore } from '@/common/fs';
-import type { FsMedium } from '@/common/fs';
 
 /** Touches du démarrage, pour la souris et le doigt. */
 const KEYS: [key: string, label: string][] = [
@@ -31,13 +31,10 @@ interface PcFrontProps {
  */
 export const PcFront: React.FC<PcFrontProps> = ({ isOn, onReset, onPower }) => {
   const { t } = useTranslation('PcFront');
-  const { t: tDrives } = useTranslation('Drives', { keyPrefix: 'media' });
   const media = useFsStore((state) => state.media);
   const { insertMedium, ejectDrive } = useFsStore.getState();
   const [isOpen, setIsOpen] = useState(false);
   const [bay, setBay] = useState<DriveLetter | null>(null);
-
-  const nameOf = ({ id }: FsMedium) => tDrives(id.replace(/-\d+$/, ''));
 
   const renderBay = (drive: DriveLetter) => {
     const inserted = mediumIn(media, drive);
@@ -53,7 +50,7 @@ export const PcFront: React.FC<PcFrontProps> = ({ isOn, onReset, onPower }) => {
           onClick={() => setBay(isChoosing ? null : drive)}
         >
           <span className={styles.slot} />
-          <em>{inserted ? nameOf(inserted) : t('empty')}</em>
+          <em>{inserted ? mediumName(inserted) : t('empty')}</em>
           <i data-lit={inserted ? '' : undefined} />
         </button>
         {isChoosing && (
@@ -69,7 +66,7 @@ export const PcFront: React.FC<PcFrontProps> = ({ isOn, onReset, onPower }) => {
                     setBay(null);
                   }}
                 >
-                  {medium.isInserted ? t('eject', { name: nameOf(medium) }) : nameOf(medium)}
+                  {medium.isInserted ? t('eject', { name: mediumName(medium) }) : mediumName(medium)}
                 </button>
               </li>
             ))}

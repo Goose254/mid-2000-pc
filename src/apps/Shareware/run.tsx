@@ -64,7 +64,7 @@ const control = (program: NativeProgram, id: SharewareId, pid: string, file: Pro
     stopTrial();
     if (!running.get(id)) running.set(id, program.start(host));
     useWindowsStore.getState().closeWindow(overId);
-    if (!hasLicence(id)) startTrial();
+    if (!program.isUnlimited && !hasLicence(id)) startTrial();
   };
 
   // La licence arrive pendant l'essai, ou juste après : le programme repart, pour de bon.

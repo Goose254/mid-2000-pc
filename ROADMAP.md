@@ -80,7 +80,8 @@ ferait Windows.
   démo Gratin, Zicamp et ses cinq habillages.
 - [x] Inventaire de tout ce qu'il y a à essayer (`A-ESSAYER.md`), site « Astuces
   XP » qui coche tout seul, et tests qui refusent un oubli.
-- [ ] La disquette de Julien : un autre vrai système, démarré par le PC.
+- [x] La disquette de Julien : KolibriOS démarre à la place de Windows, dans un
+  émulateur, et les deux systèmes échangent des fichiers par le lecteur A:.
 
 ### Bureau et Explorateur
 

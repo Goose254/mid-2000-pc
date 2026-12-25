@@ -21,6 +21,22 @@ const BLOCK = 512;
 export const occupiedBytes = (node: FsNode): number =>
   node.type === 'file' ? Math.ceil(node.size / BLOCK) * BLOCK : node.children.reduce((sum, child) => sum + occupiedBytes(child), 0);
 
+/** Fichiers de la disquette de KolibriOS : leur contenu n'en est que le nom, les octets viennent du site. */
+export const KOLIBRI = 'builtin:kolibri/';
+
+/** Premiers octets d'un programme de KolibriOS, et d'une photo. */
+const PROGRAM_BYTES = 'KPCK\u0004\u0017\u0000\u0000\u0002\u0000\u0000\u0000]\u0000\u0000@\u0000MENUET01Ï\u0013ÿ·\u000eÈ\u0005Ýö\u0011Ñ‹Zø¾ƒ\u0007';
+const PICTURE_BYTES = 'ÿØÿà\u0000\u0010JFIF\u0000\u0001\u0001\u0001\u0000H\u0000H\u0000\u0000ÿÛ\u0000C\u0000\u0005\u0003\u0004\u0004';
+
+/** Ce qu'un éditeur de texte montre d'un fichier : du charabia, si ses octets sont restés sur le site et que son contenu n'est que son nom. */
+export const shownText = (content: string): string => (!content.startsWith('builtin:') ? content : content.startsWith(KOLIBRI) ? PROGRAM_BYTES : PICTURE_BYTES);
+
+/** Disquette d'où démarre KolibriOS : son noyau y est, et c'est bien le sien. */
+export const isKolibriDisk = ({ root }: FsMedium): boolean => {
+  const kernel = root && resolveNode(root, ['KERNEL.MNT']);
+  return kernel?.type === 'file' && kernel.content.startsWith(`${KOLIBRI}KERNEL.MNT/`);
+};
+
 export const isRecordable = ({ kind }: FsMedium): boolean => kind === 'cdr' || kind === 'cdrw';
 
 /** Fichiers copiés vers un CD, mais pas encore gravés. */

@@ -147,6 +147,11 @@
             "from": "Toile 2000",
             "subject": "[Toile 2000] Votre page perso est en ligne",
             "body": "Bonjour {{user}},\n\nVotre espace de 5 Mo vient d'ouvrir. Il est à votre nom, il est vide et son compteur marque zéro :\n\n   {{url}}\n\nPour avoir des visites, cliquez sur Actualiser. Ensuite, tout ce que vous essayez dans Windows peut faire une astuce à publier : les visiteurs viennent surtout pour ça.\n\nVous n'avez rien demandé ? C'était la deuxième petite case.\n\nToile 2000, service des pages perso"
+        },
+        "floppy": {
+            "from": "Julien",
+            "subject": "Ma disquette",
+            "body": "Bonjour {{user}},\n\nLe compteur de téléchargements de ma disquette vient de passer de zéro à un. C'était donc vous.\n\nEn cas de défaut, écrivez-moi en précisant la piste et la face. Pour les records à Tetris, je vous crois sur parole : le système vit en mémoire et tout s'efface à l'arrêt. C'est au troisième tiret du mode d'emploi.\n\nUn fichier laissé là-bas sur une disquette vous attend dans A:. J'ai essayé avec une recette de crêpes, elle est arrivée entière.\n\nLe jeu de tanks, c'est mon ajout. Personne ne m'en a encore parlé.\n\nJulien\nmodérateur, Bidouille PC"
         }
     },
     "bounce": {

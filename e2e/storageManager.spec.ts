@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import type { Locator, Page } from '@playwright/test';
-import { expect, test, XpDesktop } from './fixtures';
+import { expect, readDisk, test, XpDesktop } from './fixtures';
 
 const TITLE = 'Gestion du stockage local';
 const NOTEPAD = 'mid-2000-pc-notepad-v1';
@@ -35,6 +35,8 @@ const restart = async (xp: XpDesktop) => {
 
 test('compte les fichiers du disque, et oublie pour de bon un réglage supprimé', async ({ xp, page }) => {
   await wrapLines(xp);
+  // Le Planificateur de tâches commence son journal peu après l'ouverture de session : un fichier de plus.
+  await expect.poll(() => readDisk(page)).toContain('SchedLgU.Txt');
   const manager = await open(xp);
   await node(manager, 'Disque virtuel').dblclick();
   await node(manager, 'Arborescence').click();

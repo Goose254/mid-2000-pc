@@ -1,0 +1,30 @@
+// Un moniteur 4:3 : l'image de l'émulateur le remplit, quelle que soit sa définition.
+.room {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+
+  &:not([data-running]) {
+    visibility: hidden;
+  }
+}
+
+.monitor {
+  width: min(100vw, 100vh * 4 / 3);
+  aspect-ratio: 4 / 3;
+  // KolibriOS dessine son propre pointeur, juste là.
+  cursor: none;
+  touch-action: none;
+  user-select: none;
+
+  canvas {
+    display: block;
+    // L'émulateur fixe la taille de son image ; c'est le moniteur qui décide.
+    width: 100% !important;
+    height: 100% !important;
+    image-rendering: auto !important;
+  }
+}

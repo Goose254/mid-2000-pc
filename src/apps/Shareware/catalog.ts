@@ -12,6 +12,7 @@ export const SHAREWARE = [
   { id: 'cube', file: 'cube10.exe', version: '1.0', size: 913_408, price: 1e9, fr: 'Bureau en cube', en: 'Cube Desktop' },
   { id: 'demo', file: 'demo64k.exe', version: '64k', size: 65_536, price: 60e9, fr: 'Gratin, la démo', en: 'Gratin, the demo' },
   { id: 'skins', file: 'skins50.exe', version: '5.0', size: 1_540_096, price: 5e12, fr: 'Zicamp, le lecteur à skins', en: 'Zicamp, the skinned player' },
+  { id: 'disquette', file: 'disquette.exe', version: '1.44', size: 1_622_016, price: 400e12, fr: 'La disquette de Julien', en: "Julien's floppy" },
 ] as const;
 export type SharewareId = (typeof SHAREWARE)[number]['id'];
 

@@ -27,6 +27,8 @@ export interface NativeProgram {
   start: (host: NativeHost) => NativeControl;
   /** Vit sur le Bureau, sans fenêtre principale à fermer. */
   staysInTray?: boolean;
+  /** La minute d'essai se compte dans ce qu'il installe, pas ici. */
+  isUnlimited?: boolean;
 }
 
 /** Ce qu'il faut pour fabriquer son fichier à télécharger ; un module `setup.ts` par programme. */
