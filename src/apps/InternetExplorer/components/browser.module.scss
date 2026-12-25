@@ -57,6 +57,25 @@
   user-select: text;
 }
 
+// Le fond est celui des pages d'alors, qui n'en disaient souvent rien.
+.archive {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  background: #fff;
+
+  iframe {
+    flex: 1;
+    border: 0;
+  }
+}
+
+.pending > * {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .page {
   min-height: 100%;
   // Ce qui se veut « fixe » dans la page n'en sort pas.
@@ -172,6 +191,12 @@
     height: 10px;
     background: repeating-linear-gradient(90deg, #2fc72f 0 6px, transparent 6px 8px);
     animation: fill 0.6s ease-out;
+  }
+
+  // Une vraie page, d'un vrai serveur : la barre avance de moins en moins vite, sans savoir jusqu'où.
+  span[data-slow] {
+    width: 94%;
+    animation: fill 14s cubic-bezier(0.1, 0.7, 0.3, 1);
   }
 }
 

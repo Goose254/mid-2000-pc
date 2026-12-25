@@ -19,6 +19,7 @@ import { useWindowsStore } from '@/common/stores/windowsStore';
 import type { Popups } from '../usePopups';
 import { useWebOptions } from '../webOptions';
 import { PopupSettings } from './PopupSettings';
+import { YellowBar } from './YellowBar';
 
 /** La barre jaune au-dessus de la page : un clic n'importe où ouvre son menu. */
 export const InformationBar: React.FC<{ popups: Popups }> = ({ popups: { notice, isBarOpen, setMenu, closeBar } }) => {
@@ -30,15 +31,7 @@ export const InformationBar: React.FC<{ popups: Popups }> = ({ popups: { notice,
     // Au clavier, le menu s'ouvre au début de la barre.
     setMenu({ x: event.clientX || event.currentTarget.getBoundingClientRect().left, y: event.clientY || top + height, from: 'bar' });
   };
-  return (
-    <div className={styles.informationBar}>
-      <button type="button" onClick={open} onContextMenu={open}>
-        <img src={BlockedIcon} alt="" />
-        <span role="alert">{t(notice === 'blocked' ? 'blocked' : 'temporary')}</span>
-      </button>
-      <button type="button" aria-label={t('closeBar')} title={t('closeBar')} onClick={closeBar} />
-    </div>
-  );
+  return <YellowBar icon={BlockedIcon} text={t(notice === 'blocked' ? 'blocked' : 'temporary')} onOpen={open} onClose={closeBar} />;
 };
 
 /** Troisième case de la barre d'état : une fenêtre vient d'être bloquée. */

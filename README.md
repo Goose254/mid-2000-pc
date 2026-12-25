@@ -48,6 +48,9 @@ complet avec ses fenêtres, sa barre des tâches et son menu Démarrer.
 - **Internet Explorer** : un petit Web d'époque livré avec le PC, historique,
   favoris, téléchargements vers le disque virtuel, options de sécurité, bloqueur de
   fenêtres publicitaires.
+- **Le vrai Web de 2005** : une vraie adresse montre la page telle qu'elle était, le
+  même jour en 2005, d'après la Wayback Machine d'archive.org. L'horloge du PC réglée
+  sur 1999 donne le Web de 1999.
 - **L'écran et les pilotes** : la résolution, les couleurs et la fréquence
   s'appliquent à tout le site. Les pilotes viennent de Pilotes.pc ou d'un CD ; un
   mauvais arrête Windows, que le mode sans échec répare.
@@ -193,6 +196,15 @@ fait avancer tant qu'une fenêtre montre la page, et `components` la dessine.
 dossier, chargé au lancement. Seuls ces deux dossiers connaissent les licences ; un
 test vérifie que Windows n'en dépend nulle part.
 
+**Le vrai Web.** Le Web de la simulation est tout entier en `.pc` ; une autre adresse
+en `http` va à la Wayback Machine (`src/apps/InternetExplorer/wayback.ts`), qui choisit
+la copie la plus proche du jour de l'horloge. `ArchivedPage.tsx` la montre dans une
+`iframe` privée de formulaires, de téléchargements et de fenêtres ; les scripts d'alors,
+qui retardent tout, attendent un clic dans la barre jaune. Le navigateur ne dit
+rien de ce qui s'y passe : le focus trahit les clics, et une étape ajoutée à son
+historique empêche le bouton « précédent » de la souris de quitter la simulation. Les
+tests répondent à la place d'archive.org.
+
 **La disquette de Julien.** KolibriOS tourne dans v86, un émulateur de PC. La
 disquette reste un arbre de fichiers comme les autres ; `src/common/fs/fat12.ts` en
 fait une vraie image au démarrage, puis relit ce que KolibriOS y a écrit. Origine,
@@ -211,7 +223,8 @@ ordinateur et sur téléphone.
 **Ce qui est conservé dans le navigateur.** Tout est local : le système de
 fichiers dans une base IndexedDB (`src/common/fs/diskStorage.ts`), les comptes
 d'utilisateurs, les réglages, l'historique et les scores dans le `localStorage`. Il n'y a ni
-serveur ni compte en ligne. « Gestion du stockage local » (`stormgmt.msc`, dans
+serveur ni compte en ligne. Une seule chose sort du navigateur, après accord : les
+vraies adresses ouvertes dans Internet Explorer, demandées à archive.org. « Gestion du stockage local » (`stormgmt.msc`, dans
 Outils système) montre chaque élément, l'exporte, le réimporte et le supprime ;
 une nouvelle clé se déclare dans `src/apps/StorageManager/catalog.ts`.
 
@@ -290,6 +303,8 @@ npm run preview
 
 - Développé par [Vincent Douay](https://douay.me).
 - Le Démineur est l'œuvre de mon frère [Florian Douay](https://florian.douay.me).
+- Les vraies pages d'époque viennent de la [Wayback Machine](https://web.archive.org/)
+  d'Internet Archive, sans lien avec ce projet.
 
 ## Disclaimer
 

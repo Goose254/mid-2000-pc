@@ -58,6 +58,7 @@ import { useBrowser } from '../useBrowser';
 import { usePopups } from '../usePopups';
 import { SECURITY_LEVELS, useWebOptions } from '../webOptions';
 import { useWebStore } from '../webStore';
+import { ArchivedPage } from './ArchivedPage';
 import { DownloadDialogs } from './DownloadDialogs';
 import { ErrorPage } from './ErrorPage';
 import { FavoriteItems } from './FavoriteItems';
@@ -79,7 +80,7 @@ const initialUrl = (args?: InternetExplorerLaunchArgs): string => {
 
 /** Fenêtre d'Internet Explorer 6. */
 export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExplorerLaunchArgs>> = ({ windowId, args }) => {
-  const { t } = useTranslation('InternetExplorer');
+  const { t, i18n } = useTranslation('InternetExplorer');
   const { t: tCommon } = useTranslation();
   const [startUrl] = useState(() => initialUrl(args));
   const browser = useBrowser(startUrl);
@@ -107,7 +108,8 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
 
   const program = 'Microsoft Internet Explorer';
   const [live, setLive] = useState<{ title: string; icon?: React.ReactElement }>({ title: '' });
-  const title = content?.kind === 'page' ? content.page.title : content?.kind === 'live' ? live.title : content ? t('error.windowTitle') : '';
+  const titles = { page: content?.kind === 'page' ? content.page.title : '', live: live.title, archived: url, question: url, unreachable: t('error.windowTitle') };
+  const title = content ? titles[content.kind] : '';
   const pageIcon = content?.kind === 'live' ? live.icon : undefined;
   useEffect(() => {
     useWindowsStore.getState().updateWindow(windowId, { title: title ? `${title} - ${program}` : program, icon: pageIcon ?? <img src={HtmlIcon} alt="" /> });
@@ -216,14 +218,14 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
     if (!event.repeat || content?.kind !== 'live') action();
   };
 
-  const travelButton = (icon: string, label: string, entries: typeof back, direction: 1 | -1, showsLabel: boolean) => (
+  const travelButton = (icon: string, label: string, entries: typeof back, isEnabled: boolean, direction: 1 | -1, showsLabel: boolean) => (
     <>
       <WindowToolbarButton
         icon={icon}
         label={showsLabel ? label : undefined}
         title={label}
         aria-label={label}
-        disabled={entries.length === 0}
+        disabled={!isEnabled}
         onClick={() => travel(direction)}
       />
       <WindowToolbarButton className={styles.historyArrow} aria-label={`${label} ▾`} disabled={entries.length === 0}>
@@ -243,7 +245,12 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
 
   let status = t('status.done');
   if (isLoading) status = t('status.opening', { url: address });
-  else if (hovered) status = hovered;
+  // Le lien suivi reste sous le pointeur, mais plus dans la page.
+  else if (hovered && isPage) status = hovered;
+  else if (content?.kind === 'archived') {
+    const { time } = content.copy;
+    status = time === null ? t('status.copy') : t('status.datedCopy', { date: new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long' }).format(time) });
+  }
 
   return (
     <div className={styles.browser} ref={browserRef} tabIndex={-1} onKeyDown={handleKeyDown}>
@@ -296,8 +303,8 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
             <MenuSeparator />
             <MenuItem label={t('menu.goTo')}>
               <FloatingMenu>
-                <MenuItem label={t('toolbar.back')} info={t('menu.altLeft')} disabled={back.length === 0} onClick={() => travel(-1)} />
-                <MenuItem label={t('toolbar.forward')} info={t('menu.altRight')} disabled={forward.length === 0} onClick={() => travel(1)} />
+                <MenuItem label={t('toolbar.back')} info={t('menu.altLeft')} disabled={!browser.canGoBack} onClick={() => travel(-1)} />
+                <MenuItem label={t('toolbar.forward')} info={t('menu.altRight')} disabled={!browser.canGoForward} onClick={() => travel(1)} />
                 <MenuSeparator />
                 <MenuItem label={t('menu.homePage')} info={t('menu.altHome')} onClick={() => navigate(homePage)} />
                 {back.length + forward.length > 0 && <MenuSeparator />}
@@ -360,8 +367,8 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
 
       {bars.toolbar && (
         <WindowToolbar variant="gradient" className={styles.navToolbar}>
-          {travelButton(BackIcon, t('toolbar.back'), back, -1, true)}
-          {travelButton(ForwardIcon, t('toolbar.forward'), forward, 1, false)}
+          {travelButton(BackIcon, t('toolbar.back'), back, browser.canGoBack, -1, true)}
+          {travelButton(ForwardIcon, t('toolbar.forward'), forward, browser.canGoForward, 1, false)}
           <WindowToolbarButton icon={StopIcon} title={t('toolbar.stop')} aria-label={t('toolbar.stop')} onClick={browser.stop} />
           <WindowToolbarButton icon={RefreshIcon} title={t('toolbar.refresh')} aria-label={t('toolbar.refresh')} onClickCapture={popups.override} onClick={browser.refresh} />
           <WindowToolbarButton icon={HomeIcon} title={t('toolbar.home')} aria-label={t('toolbar.home')} onClick={() => navigate(homePage)} />
@@ -411,8 +418,22 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
         {content?.kind === 'live' && (
           <content.site.Page windowId={windowId} url={url} zoom={TEXT_SIZES[textSize]} onNavigate={navigate} onHover={setHovered} onMenu={setMenu} onTitle={rename} onPopup={popups.request} />
         )}
-        {content?.kind === 'unreachable' && <ErrorPage url={url} onRefresh={browser.refresh} onBack={back.length > 0 ? () => travel(-1) : undefined} />}
-        {content === null && <div className={styles.view} />}
+        {content?.kind === 'archived' && (
+          <ArchivedPage
+            key={content.request}
+            copy={content.copy}
+            title={url}
+            isShown={content.isSure}
+            hasScripts={content.hasScripts}
+            onScripts={browser.allowScripts}
+            onFollow={browser.follow}
+            onRefusal={browser.refuse}
+          />
+        )}
+        {content?.kind === 'unreachable' && (
+          <ErrorPage url={url} absence={content.absence} onRefresh={browser.refresh} onBack={back.length > 0 ? () => travel(-1) : undefined} onShowCopy={browser.showCopy} />
+        )}
+        {(content === null || content.kind === 'question') && <div className={styles.view} />}
       </div>
 
       {bars.status && (
@@ -421,7 +442,7 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
             <img src={HtmlIcon} alt="" />
             <span role="status">{status}</span>
           </StatusBarItem>
-          <StatusBarItem className={styles.progress}>{isLoading && <span />}</StatusBarItem>
+          <StatusBarItem className={styles.progress}>{isLoading && <span data-slow={content?.kind === 'archived' ? '' : undefined} />}</StatusBarItem>
           <StatusBarItem className={styles.pane} />
           <StatusBarItem className={styles.pane} />
           <BlockedPane popups={popups} />
@@ -432,6 +453,18 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
         </WindowStatusBar>
       )}
 
+      {content?.kind === 'question' && (
+        <MessageBox
+          windowId={windowId}
+          title={t('securityAlert')}
+          icon="question"
+          message={t('archive.question')}
+          confirmLabel={tCommon('dialog.yes')}
+          onConfirm={() => browser.answer(true)}
+          cancelLabel={tCommon('dialog.no')}
+          onCancel={() => browser.answer(false)}
+        />
+      )}
       {download && isRefused && (
         <MessageBox windowId={windowId} title={t('securityAlert')} icon="warning" message={t('downloadRefused')} confirmLabel={tCommon('dialog.ok')} onConfirm={browser.closeDownload} />
       )}

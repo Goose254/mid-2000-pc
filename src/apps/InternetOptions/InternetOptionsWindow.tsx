@@ -244,6 +244,7 @@ export const InternetOptionsWindow: React.FC<SingleWindowProps> = ({ windowId })
                 <strong>{t('multimedia')}</strong>
                 <Checkbox label={t('showPictures')} checked={draft.showsPictures} onChange={({ target }) => edit({ showsPictures: target.checked })} />
                 <strong>{t('browsing')}</strong>
+                <Checkbox label={t('useArchive')} checked={draft.usesArchive} onChange={({ target }) => edit({ usesArchive: target.checked })} />
                 <span>{t('underline')}</span>
                 {UNDERLINES.map((underline) => (
                   <Radio key={underline} name="underline" label={t(`underlined.${underline}`)} checked={draft.underline === underline} onChange={() => edit({ underline })} />

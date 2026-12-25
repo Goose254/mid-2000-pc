@@ -24,8 +24,8 @@ const readFolder = (path: string): Favorite[] => {
 
 export const listFavorites = (): Favorite[] => readFolder(SPECIAL_PATHS.favoris);
 
-/** Titre de page devenu nom de fichier. */
-export const favoriteName = (title: string): string => title.replace(/[\\/:*?"<>|]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+/** Titre de page, ou adresse d'une page qui n'en a pas, devenu nom de fichier. */
+export const favoriteName = (title: string): string => title.replace(/^https?:\/\//, '').replace(/[\\/:*?"<>|]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
 
 export const addFavorite = (name: string, url: string): void => {
   const fs = useFsStore.getState();

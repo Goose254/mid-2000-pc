@@ -17,7 +17,8 @@ ferait Windows.
 - [x] **Invite de commandes** (`cmd.exe`) : `dir`, `cd`, `type`, `copy`,
   `tree`... sur le disque virtuel, historique et complétion.
 - [x] **Internet Explorer** (`iexplore.exe`) : pages d'époque servies
-  localement, historique, favoris, page « introuvable ».
+  localement, historique, favoris, page « introuvable ». Une vraie adresse montre sa
+  copie d'alors, gardée par la Wayback Machine, au jour de l'horloge du PC.
 - [x] **Lecteur Windows Media** (`wmplayer.exe`) : lecture, liste,
   visualisations.
 - [x] **Solitaire** (`sol.exe`) : règles complètes, tirage par une ou trois
@@ -190,6 +191,11 @@ construit sur ordinateur et sur téléphone, CI GitHub Actions.
 - Restent grisés : Collage spécial et Liaisons (WordPad), Autorisations
   (Registre), Ajouter un Favori réseau (Explorateur), Travailler hors connexion
   (Internet Explorer).
+- Une vraie page d'époque vient d'un autre site : la barre d'adresses n'y suit pas les
+  liens, et le clic droit y ouvre le menu du vrai navigateur. Ses recherches et ses
+  formulaires ne marchent pas, le menu d'une page en cadres reste souvent sans effet
+  (Internet Explorer propose alors le vrai navigateur), et certaines pages sont
+  incomplètes. L'archive est lente, et refuse un moment qui la sollicite trop.
 - Le build affiche des avertissements de dépréciation de Sass.
 
 ## Ajouter une application

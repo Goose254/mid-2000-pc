@@ -2,15 +2,22 @@ import React from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import styles from './browser.module.scss';
 
+import { useAppsStore } from '@/common/stores/appsStore';
+import type { Absence, Copy } from '../wayback';
+
 interface ErrorPageProps {
   url: string;
+  /** Ce que l'archive a dit d'une vraie adresse. */
+  absence?: Absence;
   onRefresh: () => void;
   onBack?: () => void;
+  onShowCopy: (copy: Copy) => void;
 }
 
-/** « Impossible d'afficher la page » : tout ce qui n'est pas du Web de la simulation. */
-export const ErrorPage: React.FC<ErrorPageProps> = ({ url, onRefresh, onBack }) => {
-  const { t } = useTranslation('InternetExplorer', { keyPrefix: 'error' });
+/** « Impossible d'afficher la page » : ni dans le Web de la simulation, ni dans les copies d'époque. */
+export const ErrorPage: React.FC<ErrorPageProps> = ({ url, absence, onRefresh, onBack, onShowCopy }) => {
+  const { t, i18n } = useTranslation('InternetExplorer', { keyPrefix: 'error' });
+  const dated = (time: number) => new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long' }).format(time);
   const isRealAddress = /^https?:/.test(url);
   return (
     <div className={styles.error}>
@@ -33,7 +40,7 @@ export const ErrorPage: React.FC<ErrorPageProps> = ({ url, onRefresh, onBack }) 
         </svg>
         {t('title')}
       </h1>
-      <p>{t('description')}</p>
+      <p>{absence ? t(`absence.${absence.kind}`, absence.kind === 'unborn' ? { day: dated(absence.day) } : undefined) : t('description')}</p>
       <hr />
       <p>{t('try')}</p>
       <ul>
@@ -45,6 +52,16 @@ export const ErrorPage: React.FC<ErrorPageProps> = ({ url, onRefresh, onBack }) 
           <li>
             <Trans t={t} i18nKey="back" components={{ action: <button type="button" onClick={onBack} /> }} />
           </li>
+        )}
+        {absence?.kind === 'unborn' && (
+          <>
+            <li>
+              <Trans t={t} i18nKey="clock" components={{ action: <button type="button" onClick={() => void useAppsStore.getState().launchApp('timedate.cpl')} /> }} />
+            </li>
+            <li>
+              <Trans t={t} i18nKey="nearest" values={{ date: dated(absence.copy.time!) }} components={{ action: <button type="button" onClick={() => onShowCopy(absence.copy)} /> }} />
+            </li>
+          </>
         )}
         {isRealAddress && (
           <li>

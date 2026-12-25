@@ -569,6 +569,24 @@ qu'elle a été essayée par `src/common/tips/detect.ts` (ouvrir le programme ou
 - **Comment** : Cliquer dans la barre d'adresses, taper démineur, puis Entrée.
 - **Résultat** : La page de recherche de Toile 2000 liste les pages du petit Web qui contiennent ce mot, avec leur adresse.
 
+<!-- vrai-web : iexplore.exe, www.toile2000.pc/ -->
+### Retrouver un vrai site de 2005
+- **Où** : Internet Explorer > barre d'adresses
+- **Comment** : Taper l'adresse d'un vrai site, www.skyrock.com ou celui de son ancien lycée, et répondre « Oui ». Suivre un lien, puis « Précédente ».
+- **Résultat** : La page telle qu'elle était, le même jour en 2005. La barre d'état donne sa date. S'il en manque un morceau, la barre jaune propose d'activer ses scripts.
+
+<!-- web-autre-annee : timedate.cpl, iexplore.exe, www.toile2000.pc/ -->
+### Remonter au Web de 1999
+- **Où** : Double-clic sur l'horloge, puis Internet Explorer
+- **Comment** : Mettre l'année à 1999, OK. Sur l'accueil de www.toile2000.pc, cliquer sur « Le Monde ».
+- **Résultat** : Le portail annonce « Le vrai Web de 1999 », et le journal qui s'ouvre est celui de cette année-là. Le Web suit l'horloge du PC.
+
+<!-- site-pas-encore-ne : iexplore.exe -->
+### Demander un site qui n'existe pas encore
+- **Où** : Internet Explorer > barre d'adresses
+- **Comment** : Taper www.github.com, puis cliquer sur « la copie la plus proche ».
+- **Résultat** : « La page que vous recherchez n'est pas encore née. » Sa toute première copie, de 2008, s'affiche quand même.
+
 <!-- portail-msn : iexplore.exe, www.msn.pc/, www.catalogue-windows.pc/ -->
 ### Feuilleter MSN et le Catalogue Windows
 - **Où** : Démarrer > Internet

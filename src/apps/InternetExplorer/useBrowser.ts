@@ -7,8 +7,10 @@ import { pageOpened } from '@/common/tips/detect';
 import { tried } from '@/common/tips/triedStore';
 import { BLANK_URL, urlOfInput } from './address';
 import { preparePage, PreparedPage } from './sanitize';
-import { DownloadFile, fetchPage, inspectAddress } from './sites';
+import { DownloadFile, fetchPage, inspectAddress, Page } from './sites';
 import type { LiveSite } from './liveSite';
+import { Absence, Copy, isTimeTravel, oldAddress } from './wayback';
+import { useWebOptions } from './webOptions';
 import { useWebStore } from './webStore';
 
 /** Le temps d'un aller-retour sur le réseau de l'époque, en accéléré. */
@@ -36,7 +38,16 @@ export const travelReducer = (state: Travel, action: TravelAction): Travel => {
   }
 };
 
-export type Content = { kind: 'page'; page: PreparedPage; html: string } | { kind: 'live'; site: LiveSite } | { kind: 'unreachable' };
+export type Content =
+  | { kind: 'page'; page: PreparedPage; html: string }
+  | { kind: 'live'; site: LiveSite }
+  /** `request` distingue deux affichages de la même copie ; `isSure` une fois que l'archive a dit l'avoir. */
+  | { kind: 'archived'; copy: Copy; request: number; isSure: boolean; hasScripts?: boolean }
+  | { kind: 'question' }
+  | { kind: 'unreachable'; absence?: Absence };
+
+/** Liens suivis dans une vraie page, que seul le navigateur connaît : où l'on en est, et le dernier. */
+const FIRST_STEP = { at: 0, last: 0 };
 
 export interface Browser {
   url: string;
@@ -45,6 +56,8 @@ export interface Browser {
   /** Pages avant et après, la plus proche en tête. */
   back: Travel['entries'];
   forward: Travel['entries'];
+  canGoBack: boolean;
+  canGoForward: boolean;
   download: DownloadFile | null;
   navigate: (url: string) => void;
   /** Ce que l'utilisateur a tapé dans la barre d'adresse. */
@@ -53,6 +66,16 @@ export interface Browser {
   refresh: () => void;
   /** Titre que se donne une page vivante. */
   setTitle: (title: string) => void;
+  /** Vraie page affichée : elle vient d'arriver, ou un moment a passé. */
+  follow: (isArrival: boolean) => void;
+  /** Recharge une vraie page, cette fois avec ses scripts. */
+  allowScripts: () => void;
+  /** L'archive ne répond plus. */
+  refuse: () => void;
+  /** Montre une copie d'une autre époque que celle du PC. */
+  showCopy: (copy: Copy) => void;
+  /** Réponse à la question sur archive.org. */
+  answer: (isYes: boolean) => void;
   stop: () => void;
   closeDownload: () => void;
 }
@@ -67,31 +90,57 @@ export const useBrowser = (initialUrl: string): Browser => {
   /** Rechargement demandé, à adresse égale. */
   const [version, setVersion] = useState(0);
   const requestRef = useRef(0);
+  const [step, setStep] = useState(FIRST_STEP);
+  /** Le peu que le navigateur dit d'une vraie page : la longueur de son historique, et si la prochaine arrivée compte déjà dans `step`. */
+  const seen = useRef({ hasArrived: false, length: 0, isCounted: true });
+  const show = useCallback((next: Content) => {
+    seen.current = { hasArrived: false, length: 0, isCounted: true };
+    setStep(FIRST_STEP);
+    setContent(next);
+  }, []);
 
   useEffect(() => {
     const request = ++requestRef.current;
     setIsLoading(true);
     const wait = new Promise((resolve) => setTimeout(resolve, url === BLANK_URL ? 0 : LATENCY));
-    void Promise.all([fetchPage(url).catch(() => ({ kind: 'unreachable' }) as const), wait]).then(([page]) => {
+    void Promise.all([fetchPage(url).catch((): Page => ({ kind: 'unreachable' })), wait]).then(([page]) => {
       if (request !== requestRef.current) return;
+      if (page.kind === 'archived') {
+        const { copy } = page;
+        show({ kind: 'archived', copy, request, isSure: false });
+        useWebStore.getState().addVisit(url, url);
+        void page.verdict.then((found) => {
+          if (request !== requestRef.current) return;
+          if (found.kind === 'archived') {
+            setContent({ kind: 'archived', copy: { ...copy, time: found.copy.time }, request, isSure: true });
+            tried('vrai-web');
+            if (isTimeTravel()) tried('web-autre-annee');
+            return;
+          }
+          setIsLoading(false);
+          show(found);
+          if (found.absence.kind === 'unborn') tried('site-pas-encore-ne');
+        });
+        return;
+      }
       setIsLoading(false);
       pageOpened(url);
       if (page.kind === 'live') {
-        setContent({ kind: 'live', site: page.site });
+        show({ kind: 'live', site: page.site });
         useWebStore.getState().addVisit(url, page.site.title());
         return;
       }
       if (page.kind !== 'html') {
-        setContent({ kind: 'unreachable' });
+        show(page.kind === 'question' ? page : { kind: 'unreachable' });
         return;
       }
       const prepared = preparePage(page.html);
-      setContent({ kind: 'page', page: prepared, html: page.html });
+      show({ kind: 'page', page: prepared, html: page.html });
       const title = prepared.title || url;
       dispatch({ type: 'title', title });
       if (url !== BLANK_URL) useWebStore.getState().addVisit(url, title);
     });
-  }, [url, version]);
+  }, [url, version, show]);
   useEffect(() => () => void requestRef.current++, []);
 
   const setTitle = useCallback((title: string) => dispatch({ type: 'title', title }), []);
@@ -123,26 +172,69 @@ export const useBrowser = (initialUrl: string): Browser => {
       });
   }, []);
 
+  const showCopy = (copy: Copy, hasScripts?: boolean) => {
+    const request = ++requestRef.current;
+    setIsLoading(true);
+    show({ kind: 'archived', copy, request, isSure: true, hasScripts });
+  };
+
+  const travel = (steps: number) => {
+    const at = step.at + steps;
+    // Dans une vraie page, c'est le navigateur qui revient au lien d'avant.
+    if (Math.abs(steps) === 1 && at >= 0 && at <= step.last) {
+      seen.current.isCounted = true;
+      setStep({ ...step, at });
+      window.history.go(steps);
+    } else dispatch({ type: 'travel', steps });
+  };
+
   return {
     url,
     content,
-    isLoading,
+    isLoading: isLoading || (content?.kind === 'archived' && !content.isSure),
     back: history.entries.slice(0, history.index).reverse(),
     forward: history.entries.slice(history.index + 1),
+    canGoBack: history.index > 0 || step.at > 0,
+    canGoForward: history.index < history.entries.length - 1 || step.at < step.last,
     download,
     navigate,
     submitAddress: (text) => {
-      const next = urlOfInput(text);
+      const next = oldAddress(urlOfInput(text));
       useWebStore.getState().addTyped(next);
       if (next === url) refresh();
       else navigate(next);
     },
-    travel: (steps) => dispatch({ type: 'travel', steps }),
+    travel,
     refresh,
     setTitle,
+    follow: (isArrival) => {
+      const { hasArrived, length, isCounted } = seen.current;
+      // Un lien suivi dans un cadre de la page ne prévient pas : il allonge seulement l'historique.
+      const grown = hasArrived ? Math.max(0, window.history.length - length) : 0;
+      const added = grown || (isArrival && !isCounted ? 1 : 0);
+      seen.current = { hasArrived: hasArrived || isArrival, length: window.history.length, isCounted: !isArrival && (grown > 0 || isCounted) };
+      if (added > 0) setStep(({ at }) => ({ at: at + added, last: at + added }));
+      if (isArrival) setIsLoading(false);
+    },
+    refuse: () => {
+      requestRef.current++;
+      setIsLoading(false);
+      show({ kind: 'unreachable', absence: { kind: 'silent' } });
+    },
+    showCopy,
+    allowScripts: () => content?.kind === 'archived' && showCopy(content.copy, true),
+    answer: (isYes) => {
+      if (!isYes) {
+        show({ kind: 'unreachable' });
+        return;
+      }
+      useWebOptions.getState().change({ usesArchive: true });
+      setVersion((current) => current + 1);
+    },
     stop: () => {
       requestRef.current++;
       setIsLoading(false);
+      if (content?.kind === 'archived') setContent({ ...content, isSure: true });
     },
     closeDownload: () => setDownload(null),
   };

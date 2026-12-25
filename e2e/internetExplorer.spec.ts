@@ -23,6 +23,7 @@ test('naviguer, revenir, chercher et tomber sur un site introuvable', async ({ x
 
   await address.fill('www.example.com');
   await address.press('Enter');
+  await xp.dialog('Alerte de sécurité').getByRole('button', { name: 'Non' }).click();
   await expect(browser.getByRole('heading', { name: 'Impossible d\'afficher la page' })).toBeVisible();
 
   await address.fill('C:\\WINDOWS');

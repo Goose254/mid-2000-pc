@@ -98,7 +98,13 @@ describe('sites', () => {
 
   it('un dossier du disque revient à l’Explorateur', async () => {
     expect(await inspectAddress('file:///C:/WINDOWS')).toEqual({ kind: 'folder', path: 'C:\\WINDOWS' });
-    expect(await fetchPage('http://www.example.com/')).toEqual({ kind: 'unreachable' });
+    expect(await fetchPage('http://absent.toile2000.pc/')).toEqual({ kind: 'unreachable' });
+  });
+
+  it('une vraie adresse ne part pas chez archive.org sans accord', async () => {
+    expect(await fetchPage('http://www.example.com/')).toEqual({ kind: 'question' });
+    // Celles des pages d'ici mènent au Web d'aujourd'hui, hors de la simulation.
+    expect(await fetchPage('https://www.example.com/')).toEqual({ kind: 'unreachable' });
   });
 });
 
@@ -139,5 +145,6 @@ describe('favoris', () => {
   it('sont les raccourcis du dossier Favoris', () => {
     expect(listFavorites()).toContainEqual(expect.objectContaining({ name: 'Toile 2000', url: HOME_URL }));
     expect(favoriteName('A/B : "C" ?')).toBe('A B C');
+    expect(favoriteName('http://www.google.fr/')).toBe('www.google.fr');
   });
 });

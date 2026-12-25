@@ -116,7 +116,9 @@
     "address": "Address",
     "status": {
         "done": "Done",
-        "opening": "Opening page {{url}}..."
+        "opening": "Opening page {{url}}...",
+        "copy": "Period page, kept by archive.org",
+        "datedCopy": "Page of {{date}}, kept by archive.org"
     },
     "favorites": {
         "add": "Add to Favorites...",
@@ -159,6 +161,13 @@
         "refresh": "Click the <action>Refresh</action> button, or try again later.",
         "spelling": "If you typed the page address in the Address bar, make sure that it is spelled correctly.",
         "back": "Click <action>Back</action> to try another link.",
+        "absence": {
+            "unborn": "The page you are looking for is not born yet. On {{day}}, nobody had kept a copy of it.",
+            "unknown": "The page you are looking for has left no trace. The Wayback Machine has no copy of it, or does not know it under this address.",
+            "silent": "The page you are looking for is currently unavailable. The Wayback Machine, which keeps the period copies, is not answering."
+        },
+        "clock": "Set <action>the PC's clock</action> to a later date: the Web follows it.",
+        "nearest": "Show <action>the nearest copy</action> anyway, from {{date}}.",
         "real": "To see today's site, <action>open it in your real browser</action>.",
         "server": "Cannot find server or DNS Error"
     },
@@ -270,6 +279,7 @@
         "multimedia": "Multimedia",
         "showPictures": "Show pictures",
         "browsing": "Browsing",
+        "useArchive": "Look for real sites on archive.org",
         "underline": "Underline links",
         "underlined": {
             "always": "Always",
@@ -323,6 +333,13 @@
     },
     "downloadRefused": "Your current security settings do not allow this file to be downloaded.",
     "securityAlert": "Security Alert",
+    "archive": {
+        "question": "This is the address of a real site. Internet Explorer can look for a period copy of it in the Wayback Machine, on the real archive.org site.\n\nThe real addresses you open will be sent to archive.org. The pages can be read and their links followed; forms, for searches or passwords, do not work there.\n\nDo you want to continue?",
+        "noScripts": "This page is shown without its scripts, so that it arrives faster. If something is missing, click here for options...",
+        "frames": "This page is made of several frames, whose menus do not always respond. Click here for options...",
+        "allowScripts": "Turn on this page's scripts",
+        "openOutside": "Open this page in your real browser"
+    },
     "links": "Links",
     "context": {
         "open": "Open",

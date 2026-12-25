@@ -3,6 +3,7 @@ import styles from './remoteDesktop.module.scss';
 
 import type { EndReason } from '@/common/network/session';
 import { eventPosition } from '@/common/screen/virtualScreen';
+import { useFrameHold } from '@/common/utils/useFrameHold';
 
 interface RemoteScreenProps {
   title: string;
@@ -17,24 +18,14 @@ export const RemoteScreen = React.forwardRef<HTMLIFrameElement, RemoteScreenProp
   const own = useRef<HTMLIFrameElement | null>(null);
   const latest = useRef(onEnd);
   latest.current = onEnd;
+  useFrameHold(own);
 
   useEffect(() => {
     const receive = (event: MessageEvent) => {
       if (event.source === own.current?.contentWindow && event.data?.type === 'mid2000:remote-ended') latest.current(event.data.reason);
     };
-    // Une fenêtre tirée au-dessus de l'image garderait sinon la souris prisonnière.
-    const release = () => own.current?.style.removeProperty('pointer-events');
-    const hold = (event: PointerEvent) => event.isTrusted && own.current?.style.setProperty('pointer-events', 'none');
     window.addEventListener('message', receive);
-    window.addEventListener('pointerdown', hold, true);
-    window.addEventListener('pointerup', release, true);
-    window.addEventListener('pointercancel', release, true);
-    return () => {
-      window.removeEventListener('message', receive);
-      window.removeEventListener('pointerdown', hold, true);
-      window.removeEventListener('pointerup', release, true);
-      window.removeEventListener('pointercancel', release, true);
-    };
+    return () => window.removeEventListener('message', receive);
   }, []);
 
   const listen = () => {

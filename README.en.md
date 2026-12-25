@@ -34,6 +34,9 @@ its windows, taskbar and Start menu.
   Documents print, with page setup and preview.
 - **Internet Explorer**: a small period Web that ships with the PC, history,
   favorites, downloads to the virtual disk, security options, a pop-up blocker.
+- **The real Web of 2005**: a real address shows the page as it was, on the same day
+  in 2005, from archive.org's Wayback Machine. Set the PC's clock to 1999, and you get
+  the Web of 1999.
 - **Real programs to install**: the "Essayez-Moi" site offers shareware written
   in Rust for this project. You download, install and uninstall it; each program
   runs on its own, can stop responding or crash, and can be ended from Task
@@ -167,6 +170,14 @@ in `src/apps/Shareware`: their `.exe` only names a folder, loaded at launch. Onl
 these two folders know about licences; a test checks that nothing in Windows depends
 on them.
 
+**The real Web.** The simulation's own Web lives entirely under `.pc`; any other `http`
+address goes to the Wayback Machine (`src/apps/InternetExplorer/wayback.ts`), which
+picks the copy nearest to the day on the PC's clock. `ArchivedPage.tsx` shows it in an
+`iframe` without forms, downloads or new windows; the scripts of the time, which slow
+everything down, wait for a click in the yellow bar. The browser says nothing of what
+happens in there: focus gives clicks away, and an extra step in its history keeps the
+mouse's Back button from leaving the simulation. The tests answer in archive.org's place.
+
 **Julien's floppy.** KolibriOS runs in v86, a PC emulator. The floppy remains a tree
 of files like any other; `src/common/fs/fat12.ts` turns it into a real image at boot,
 then reads back what KolibriOS wrote on it. Origin, licences and inner workings:
@@ -184,6 +195,8 @@ built site in a real browser, on desktop and phone.
 **What is kept in the browser.** Everything is local: the file system in an
 IndexedDB database (`src/common/fs/diskStorage.ts`), the user accounts, the
 settings, the history and the scores in `localStorage`. There is no server and no online account.
+Only one thing leaves the browser, once you agree: the real addresses opened in Internet
+Explorer, which are looked up on archive.org.
 "Local Storage Management" (`stormgmt.msc`, under System Tools) shows, exports,
 imports and deletes each item; declare new keys in
 `src/apps/StorageManager/catalog.ts`.
@@ -250,6 +263,8 @@ npm run preview
 
 - Developed by [Vincent Douay](https://douay.me).
 - Minesweeper is the work of my brother [Florian Douay](https://florian.douay.me).
+- The real period pages come from the Internet Archive's
+  [Wayback Machine](https://web.archive.org/), which is not connected with this project.
 
 ## Disclaimer
 

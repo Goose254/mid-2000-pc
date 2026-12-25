@@ -569,6 +569,24 @@ place where the thing happens. Tests check that every program and every page has
 - **How**: Click in the address bar, type Minesweeper, then press Enter.
 - **Result**: The Web 2000 search page lists every page of this little Web that contains the word, with its address.
 
+<!-- vrai-web : iexplore.exe, www.toile2000.pc/ -->
+### Find a real site from 2005
+- **Where**: Internet Explorer > address bar
+- **How**: Type the address of a real site, www.myspace.com or your old school's, and answer "Yes". Follow a link, then click "Back".
+- **Result**: The page as it was, on the same day in 2005. The status bar gives its date. If a piece is missing, the yellow bar offers to turn its scripts on.
+
+<!-- web-autre-annee : timedate.cpl, iexplore.exe, www.toile2000.pc/ -->
+### Go back to the Web of 1999
+- **Where**: Double-click the clock, then Internet Explorer
+- **How**: Set the year to 1999, OK. On the www.toile2000.pc start page, click "BBC News".
+- **Result**: The portal announces "The real Web of 1999", and the news that opens is that year's. The Web follows the PC's clock.
+
+<!-- site-pas-encore-ne : iexplore.exe -->
+### Ask for a site that does not exist yet
+- **Where**: Internet Explorer > address bar
+- **How**: Type www.github.com, then click "the nearest copy".
+- **Result**: "The page you are looking for is not born yet." Its very first copy, from 2008, shows up anyway.
+
 <!-- portail-msn : iexplore.exe, www.msn.pc/, www.catalogue-windows.pc/ -->
 ### Browse MSN and the Windows Catalog
 - **Where**: Start > Internet

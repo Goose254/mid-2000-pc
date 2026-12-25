@@ -20,6 +20,8 @@ import { BLANK_URL, pathOfUrl } from './address';
 import type { LiveSite } from './liveSite';
 import { framePage, inFrame, PORTFOLIO_FRAME, PORTFOLIO_GUESTBOOK, PORTFOLIO_PAGES, portfolioValues } from './portfolio';
 import { findTips, TIPS_PAGES, tipsValues } from './tipsSite';
+import { Absence, Copy, findCopy, Found, isOldAddress, nearestCopy, realWebValues } from './wayback';
+import { useWebOptions } from './webOptions';
 import { updateHtml } from './windowsUpdate';
 
 const sources = import.meta.glob<string>('./pages/*/*.html', { query: '?raw', import: 'default' });
@@ -119,7 +121,11 @@ export type Page =
   /** Dossier du disque : l'Explorateur s'en charge. */
   | { kind: 'folder'; path: string }
   | { kind: 'document'; path: string }
-  | { kind: 'unreachable' };
+  /** Vraie page d'époque, montrée par archive.org ; ce qu'elle en sait arrive à part. */
+  | { kind: 'archived'; copy: Copy; verdict: Promise<Found> }
+  /** Vraie adresse : l'internaute n'a pas encore accepté qu'elle parte chez archive.org. */
+  | { kind: 'question' }
+  | { kind: 'unreachable'; absence?: Absence };
 
 const STATE_KEY = 'mid-2000-pc-web-v1';
 
@@ -275,13 +281,14 @@ const fill = async (name: string, html: string, url: URL): Promise<string> => {
     ...(name === 'shareware-licences' && (await import('@/apps/Shareware/page')).licenceValues(parameters)),
     ...programValues(),
     ...portfolioValues(),
+    ...realWebValues(i18n.language),
     ...styleShots,
   };
   return html.replace(/\{\{(\w+)\}\}/g, (whole, key: string) => values[key] ?? whole);
 };
 
 /** Nature d'une adresse, sans charger la page : `web` si elle se montre dans la fenêtre. */
-type Target = { kind: 'web'; name: string } | { kind: 'homePage' } | { kind: 'local'; path: string } | Exclude<Page, { kind: 'html' | 'live' }>;
+type Target = { kind: 'web'; name: string } | { kind: 'homePage' } | { kind: 'local'; path: string } | { kind: 'old' } | Exclude<Page, { kind: 'html' | 'live' | 'archived' | 'question' }>;
 
 const findTarget = (url: string): Target => {
   const path = pathOfUrl(url);
@@ -298,6 +305,7 @@ const findTarget = (url: string): Target => {
     tried('couper-le-reseau');
     return { kind: 'unreachable' };
   }
+  if (isOldAddress(url)) return { kind: 'old' };
   const { hostname, pathname } = new URL(url);
   const host = /^[\w-]+\.pc$/.test(hostname) ? `www.${hostname}` : hostname;
   const download = findDownload(host, pathname.replace('/fichiers/', ''));
@@ -322,6 +330,7 @@ export const fetchPage = async (url: string): Promise<Page> => {
     return { kind: 'html', html: /<title/i.test(html) ? html : `<title>${escapeHtml(getBaseName(target.path))}</title>${html}` };
   }
   if (target.kind === 'homePage') return { kind: 'live', site: (await import('@/apps/HomePage/main')).homePageSite };
+  if (target.kind === 'old') return useWebOptions.getState().settings.usesArchive ? { kind: 'archived', copy: nearestCopy(url), verdict: findCopy(url) } : { kind: 'question' };
   if (target.kind !== 'web') return target;
   const address = new URL(url);
   if (GUESTBOOKS.includes(target.name)) sign(target.name, address.searchParams);

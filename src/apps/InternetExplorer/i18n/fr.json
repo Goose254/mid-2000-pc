@@ -116,7 +116,9 @@
     "address": "Adresse",
     "status": {
         "done": "Terminé",
-        "opening": "Ouverture de la page {{url}}..."
+        "opening": "Ouverture de la page {{url}}...",
+        "copy": "Page d'époque, gardée par archive.org",
+        "datedCopy": "Page du {{date}}, gardée par archive.org"
     },
     "favorites": {
         "add": "Ajouter aux Favoris...",
@@ -159,6 +161,13 @@
         "refresh": "Cliquez sur le bouton <action>Actualiser</action> ou réessayez plus tard.",
         "spelling": "Si vous avez entré l'adresse dans la barre d'adresses, vérifiez qu'elle est correcte.",
         "back": "Cliquez sur <action>Précédente</action> pour essayer un autre lien.",
+        "absence": {
+            "unborn": "La page que vous recherchez n'est pas encore née. Le {{day}}, personne n'en avait gardé de copie.",
+            "unknown": "La page que vous recherchez n'a laissé aucune trace. La Wayback Machine n'en a pas gardé de copie, ou ne la connaît pas sous cette adresse.",
+            "silent": "La page que vous recherchez est actuellement indisponible. La Wayback Machine, qui garde les copies d'époque, ne répond pas."
+        },
+        "clock": "Mettez <action>l'horloge du PC</action> à une date plus tardive : le Web la suit.",
+        "nearest": "Affichez quand même <action>la copie la plus proche</action>, du {{date}}.",
         "real": "Pour voir le site d'aujourd'hui, <action>ouvrez-le dans votre vrai navigateur</action>.",
         "server": "Impossible de trouver le serveur ou erreur DNS"
     },
@@ -270,6 +279,7 @@
         "multimedia": "Multimédia",
         "showPictures": "Afficher les images",
         "browsing": "Navigation",
+        "useArchive": "Chercher les vrais sites sur archive.org",
         "underline": "Souligner les liens",
         "underlined": {
             "always": "Toujours",
@@ -323,6 +333,13 @@
     },
     "downloadRefused": "Vos paramètres de sécurité actuels ne permettent pas le téléchargement de ce fichier.",
     "securityAlert": "Alerte de sécurité",
+    "archive": {
+        "question": "Cette adresse est celle d'un vrai site. Internet Explorer peut en chercher une copie d'époque dans la Wayback Machine, sur le vrai site archive.org.\n\nLes vraies adresses que vous ouvrirez seront envoyées à archive.org. Les pages se lisent et leurs liens se suivent ; les formulaires, recherche ou mot de passe, n'y marchent pas.\n\nVoulez-vous continuer ?",
+        "noScripts": "Cette page s'affiche sans ses scripts, pour arriver plus vite. S'il y manque quelque chose, cliquez ici pour afficher les options...",
+        "frames": "Cette page est faite de plusieurs cadres, dont les menus ne répondent pas toujours. Cliquez ici pour afficher les options...",
+        "allowScripts": "Activer les scripts de cette page",
+        "openOutside": "Ouvrir cette page dans votre vrai navigateur"
+    },
     "links": "Liens",
     "context": {
         "open": "Ouvrir",

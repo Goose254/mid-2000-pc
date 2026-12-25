@@ -24,11 +24,13 @@ export interface WebOptions {
   showsPopupBar: boolean;
   /** « Avez-vous remarqué la barre d'informations ? » a eu sa réponse. */
   knowsPopupBar: boolean;
+  /** Les vraies adresses peuvent partir chez archive.org, qui en garde des copies d'époque. */
+  usesArchive: boolean;
 }
 
 export const DEFAULT_WEB_OPTIONS: WebOptions = {
   underline: 'always', showsPictures: true, security: 1, privacy: 1,
-  blocksPopups: true, popupLevel: 'medium', popupSites: [], playsPopupSound: true, showsPopupBar: true, knowsPopupBar: false,
+  blocksPopups: true, popupLevel: 'medium', popupSites: [], playsPopupSound: true, showsPopupBar: true, knowsPopupBar: false, usesArchive: false,
 };
 
 export const useWebOptions = createSettingsStore<WebOptions>('mid-2000-pc-web-options-v1', DEFAULT_WEB_OPTIONS);
