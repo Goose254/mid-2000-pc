@@ -34,7 +34,7 @@ export interface SystemState {
   isSafeMode: boolean;
   /** « Invite de commandes en mode sans échec » : elle s'ouvre à la place du Bureau. */
   isPromptShell: boolean;
-  /** Un fichier n'est plus sur le site : le prochain redémarrage recharge la page. */
+  /** Un fichier du site a manqué : le prochain redémarrage recharge la page. */
   needsReload: boolean;
   previewScreensaver: (id: ScreensaverId | null) => void;
   lock: () => void;

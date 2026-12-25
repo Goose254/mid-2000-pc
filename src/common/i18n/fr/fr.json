@@ -239,7 +239,8 @@
     },
     "missingFile": {
         "title": "Composant introuvable",
-        "outdated": "Un fichier nécessaire est introuvable. Le site a sans doute été mis à jour depuis l'ouverture de cette page.\n\nRechargez la page pour corriger ce problème : l'ordinateur redémarrera.",
+        "updated": "Un fichier nécessaire est introuvable : le site a été mis à jour depuis l'ouverture de cette page.\n\nRechargez la page pour corriger ce problème. L'ordinateur redémarrera.",
+        "same": "Un fichier nécessaire n'est pas arrivé.\n\nRéessayez. Si le problème continue, rechargez la page : l'ordinateur redémarrera.",
         "offline": "Un fichier nécessaire n'a pas pu être téléchargé : le site ne répond pas.\n\nVérifiez votre connexion à Internet, puis réessayez.",
         "reload": "Recharger la page"
     },

@@ -141,8 +141,8 @@ Task Manager relies on. The window is opened only once the code and its
 styles have arrived; meanwhile the desktop shows the Windows XP "arrow +
 hourglass" cursor. If a startup file does not arrive, the page would stay empty:
 a script written in `index.html` reloads it, at most twice, then shows a message.
-Later on, Windows reports the missing file (`MissingFile.tsx`): the site has
-probably changed since the page was opened, and the next restart of the PC reloads it.
+Later on, Windows reports the missing file (`MissingFile.tsx`), because the site has
+moved to a new version or the connection failed; the next restart of the PC reloads the page.
 
 **Virtual file system.** `src/common/fs/` models the `C:` drive as a tree of
 folders and text files, with a Recycle Bin, and the `A:`, `D:` and `E:` drives as

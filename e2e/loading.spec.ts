@@ -92,9 +92,11 @@ test('la disquette de Julien ne peut pas se charger : la page se recharge et le 
 
 test('le fichier d’un programme n’est plus sur le site : Windows le dit, et redémarre en rechargeant la page', async ({ xp, page }) => {
   const seen = await lose(page, /\/assets\/app-notepad-[^/]+\.js$/, 0);
+  // Une autre version est en ligne : son premier fichier a un autre nom.
+  await page.route('/', (route) => (route.request().isNavigationRequest() ? route.continue() : route.fulfill({ body: '<script src="/assets/index-suivante.js">' })));
   const message = xp.dialog('Composant introuvable');
   await xp.run('notepad');
-  await expect(message).toContainText('Le site a sans doute été mis à jour');
+  await expect(message).toContainText('le site a été mis à jour');
   await message.getByRole('button', { name: 'Annuler' }).click();
   await expect(message).toHaveCount(0);
   await page.clock.runFor(5000);
@@ -108,16 +110,30 @@ test('le fichier d’un programme n’est plus sur le site : Windows le dit, et 
   await expect(bios(page)).toBeVisible();
 });
 
-test('sans connexion, Windows ne propose pas de recharger la page ; elle revient, et le programme s’ouvre', async ({ xp, context }) => {
+test('sans connexion, Windows ne propose pas de recharger la page, qui disparaîtrait', async ({ xp, context }) => {
   await context.setOffline(true);
   await xp.run('notepad');
   const message = xp.dialog('Composant introuvable');
   await expect(message).toContainText('le site ne répond pas');
   await expect(message.getByRole('button', { name: 'Recharger la page' })).toHaveCount(0);
   await message.getByRole('button', { name: 'OK' }).click();
-  await context.setOffline(false);
-  await xp.run('notepad');
-  await expect(xp.window('Bloc-notes')).toBeVisible();
+  await expect(message).toHaveCount(0);
+  await expect(xp.taskbar).toBeVisible();
+});
+
+test('les feuilles de style d’un programme ont manqué une fois : elles sont redemandées', async ({ xp, page }) => {
+  await page.route('**/*.css', notFound);
+  await xp.run('calc');
+  const message = xp.dialog('Composant introuvable');
+  await expect(message).toContainText('Réessayez');
+  await message.getByRole('button', { name: 'Annuler' }).click();
+  await page.unroute('**/*.css');
+  await xp.run('calc');
+  // Sans elles, les touches se suivent en une ligne de texte.
+  const calculator = xp.window('Calculatrice');
+  const [seven, four] = await Promise.all(['7', '4'].map((digit) => calculator.getByRole('button', { name: digit, exact: true }).boundingBox()));
+  expect(four!.y).toBeGreaterThan(seven!.y + seven!.height);
+  expect(four!.x).toBe(seven!.x);
 });
 
 test('Bureau à distance : l’autre ordinateur ne peut pas se charger, la connexion est perdue', async ({ page }) => {

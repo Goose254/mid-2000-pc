@@ -166,8 +166,8 @@ n'est ouverte qu'une fois le code et ses styles arrivés ; en attendant, le
 bureau affiche le curseur « flèche + sablier » de Windows XP. Si un fichier du
 démarrage n'arrive pas, la page resterait vide : un script écrit dans `index.html`
 la recharge, deux fois au plus, puis affiche un message. Plus tard, Windows annonce
-le fichier manquant (`MissingFile.tsx`) : le site a sans doute changé depuis
-l'ouverture de la page, que le prochain redémarrage du PC recharge.
+le fichier manquant (`MissingFile.tsx`), parce que le site a changé de version ou que
+la connexion a flanché ; le prochain redémarrage du PC recharge la page.
 
 **Système de fichiers virtuel.** `src/common/fs/` modélise le lecteur `C:`
 comme un arbre de dossiers et de fichiers, avec une Corbeille, et les lecteurs
