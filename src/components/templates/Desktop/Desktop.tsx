@@ -27,6 +27,7 @@ import { Standby } from '@/components/templates/Screensaver/Standby';
 import { WindowsShutdownOverlay } from '@/components/templates/WindowsShutdownOverlay/WindowsShutdownOverlay';
 import { DesktopIcons } from './DesktopIcons';
 import { InputEffects } from './InputEffects';
+import { MissingFile } from './MissingFile';
 import { ProgramNotices } from '@/apps/Programs/components/ProgramNotices';
 import { PowerManager } from './PowerManager';
 import { SessionAlerts } from './SessionAlerts';
@@ -122,6 +123,7 @@ export const Desktop: React.FC = () => {
       <PowerManager />
       <SessionAlerts />
       <ProgramNotices />
+      <MissingFile />
 
       {powerDialog && <WindowsShutdownOverlay dialog={powerDialog} />}
       <Screensaver />

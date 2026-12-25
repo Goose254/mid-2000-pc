@@ -35,6 +35,7 @@ import { isRemoteSession } from './common/network/link';
 import { powerOf } from './common/network/power';
 import { reportStage } from './common/network/session';
 import { resetSession } from './common/session';
+import { reloadPage } from './common/utils/site';
 import { MessengerService } from './components/organisms/NetworkNotices/MessengerService';
 import { ScreenMode } from './components/organisms/ScreenMode/ScreenMode';
 import { ShutdownNotice } from './components/organisms/NetworkNotices/ShutdownNotice';
@@ -110,6 +111,11 @@ function App({ initialStage }: { initialStage: BootStage }) {
 
   // L'autre ordinateur de la maison sait si celui-ci répond, et qui s'en sert.
   useEffect(() => reportStage(power, bootStage), [power, bootStage, currentUserId]);
+
+  // L'écran est noir entre l'arrêt de Windows et le BIOS : la page se recharge sans que ça se voie.
+  useEffect(() => {
+    if (bootStage === 'bios' && useSystemStore.getState().needsReload && !isRemoteSession()) void reloadPage();
+  }, [bootStage]);
 
   /** Fin de session : l'utilisateur est déconnecté et son bureau vidé. */
   const endSession = () => {

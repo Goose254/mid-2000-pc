@@ -237,6 +237,12 @@
         "message": "We are sorry for the inconvenience. Your other programs are not affected.",
         "close": "Close"
     },
+    "missingFile": {
+        "title": "Unable To Locate Component",
+        "outdated": "A required file cannot be found. The site has probably been updated since this page was opened.\n\nReload the page to fix this problem: the computer will restart.",
+        "offline": "A required file could not be downloaded: the site is not responding.\n\nCheck your Internet connection, then try again.",
+        "reload": "Reload the page"
+    },
     "apps": {
         "explorer": "Windows Explorer",
         "notepad": "Notepad",

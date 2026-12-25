@@ -34,6 +34,8 @@ export interface SystemState {
   isSafeMode: boolean;
   /** « Invite de commandes en mode sans échec » : elle s'ouvre à la place du Bureau. */
   isPromptShell: boolean;
+  /** Un fichier n'est plus sur le site : le prochain redémarrage recharge la page. */
+  needsReload: boolean;
   previewScreensaver: (id: ScreensaverId | null) => void;
   lock: () => void;
   unlock: () => void;
@@ -42,7 +44,7 @@ export interface SystemState {
   requestLogoff: () => void;
   /** Éteint l'ordinateur (écran d'extinction). */
   requestShutdown: () => void;
-  /** Redémarre l'ordinateur (retour au BIOS, sans recharger la page). */
+  /** Redémarre l'ordinateur (retour au BIOS, sans recharger la page, sauf `needsReload`). */
   requestRestart: () => void;
   /** Réinitialise la demande une fois la transition prise en compte. */
   clearSessionRequest: () => void;
@@ -74,6 +76,7 @@ export const useSystemStore = create<SystemState>((set) => ({
   isHibernating: false,
   isSafeMode: false,
   isPromptShell: false,
+  needsReload: false,
   previewScreensaver: (screensaverPreview) => set({ screensaverPreview }),
   lock: () => set({ isLocked: true }),
   unlock: () => set({ isLocked: false }),

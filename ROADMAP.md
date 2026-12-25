@@ -58,6 +58,9 @@ ferait Windows.
 - [x] Disque virtuel dans IndexedDB et bulle « Espace disque insuffisant ».
 - [x] `explorer.exe` terminé : plus de Bureau ni de barre des tâches jusqu'à ce
   qu'on le relance ; de même en « Invite de commandes en mode sans échec ».
+- [x] Un fichier du site qui n'arrive pas ne laisse plus la page vide : elle se
+  recharge, puis l'explique. Pour un programme, Windows l'annonce, et recharge la
+  page en redémarrant.
 
 ### Le deuxième ordinateur
 

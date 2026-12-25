@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" style="background: #000">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -16,6 +16,60 @@
     />
     <meta property="og:url" content="https://mid-2000-pc.douay.me/" />
     <meta property="og:type" content="website" />
+    <script>
+      // Un fichier du site n'est pas arrivé (connexion coupée, nouvelle version mise en
+      // ligne entre-temps) et la page est restée vide : elle se recharge, puis le dit.
+      // Tout est écrit ici, car n'importe quel autre fichier peut manquer.
+      {
+        /** Le temps que la connexion revienne, et que React retire l'écran qui n'a pas pu se charger. */
+        const WAIT = 1500;
+        const MAX_RELOADS = 2;
+
+        // Rechargements déjà faits d'affilée ; celui que demande le visiteur repart de zéro.
+        const reloads = history.state?.reloads ?? 0;
+        if (reloads) history.replaceState(null, '');
+        const reload = (count) => {
+          history.replaceState({ reloads: count }, '');
+          location.reload();
+        };
+
+        const recover = () => {
+          const root = document.getElementById('root');
+          // Il ne manquait qu'à un programme : Windows, lui, est toujours là.
+          if (root.hasChildNodes()) return;
+          // SALON vu par le Bureau à distance : c'est au client d'annoncer la coupure.
+          if (parent !== window) parent.postMessage({ type: 'mid2000:remote-ended', reason: 'lost' }, location.origin);
+          else if (reloads < MAX_RELOADS && navigator.onLine) return reload(reloads + 1);
+
+          let language = navigator.language;
+          try {
+            language = localStorage.getItem('i18nextLng') ?? language;
+          } catch {
+            // Stockage refusé : reste la langue du navigateur.
+          }
+          const isFrench = language.startsWith('fr');
+          document.documentElement.lang = isFrench ? 'fr' : 'en';
+          const [text, action] = isFrench
+            ? ["Le site n'a pas pu se charger : un de ses fichiers n'est pas arrivé. Vérifiez votre connexion à Internet, ou réessayez dans quelques minutes.", 'Recharger la page']
+            : ['The site could not load: one of its files did not arrive. Check your Internet connection, or try again in a few minutes.', 'Reload the page'];
+          root.innerHTML = `
+            <div role="alert" style="padding: 24px; color: #aaa; font: 16px/1.5 Consolas, monospace">
+              <p lang="en" style="margin: 0 0 24px">DISK BOOT FAILURE, INSERT SYSTEM DISK AND PRESS ENTER</p>
+              <p style="margin: 0 0 24px; max-width: 72ch">${text}</p>
+              <button style="border: 0; padding: 0 9px; background: #aaa; color: #000; font: inherit">${action}</button>
+            </div>`;
+          const button = root.querySelector('button');
+          button.onclick = () => reload(reloads);
+          button.focus();
+          addEventListener('online', button.onclick);
+        };
+
+        const handleMissing = () => setTimeout(recover, WAIT);
+        addEventListener('vite:preloadError', handleMissing);
+        // Le premier fichier de tous, demandé par la balise que Vite ajoute plus bas.
+        addEventListener('error', ({ target }) => target.type === 'module' && handleMissing(), true);
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

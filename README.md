@@ -163,7 +163,11 @@ démarrage, le bureau, le gestionnaire de fenêtres et les fiches du registre.
 appelle `startApp`, qui attribue le `pid`, appelle `init` et garde la liste
 des instances sur laquelle s'appuie le Gestionnaire des tâches. La fenêtre
 n'est ouverte qu'une fois le code et ses styles arrivés ; en attendant, le
-bureau affiche le curseur « flèche + sablier » de Windows XP.
+bureau affiche le curseur « flèche + sablier » de Windows XP. Si un fichier du
+démarrage n'arrive pas, la page resterait vide : un script écrit dans `index.html`
+la recharge, deux fois au plus, puis affiche un message. Plus tard, Windows annonce
+le fichier manquant (`MissingFile.tsx`) : le site a sans doute changé depuis
+l'ouverture de la page, que le prochain redémarrage du PC recharge.
 
 **Système de fichiers virtuel.** `src/common/fs/` modélise le lecteur `C:`
 comme un arbre de dossiers et de fichiers, avec une Corbeille, et les lecteurs

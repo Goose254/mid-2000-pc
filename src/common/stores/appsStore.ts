@@ -84,7 +84,7 @@ export const useAppsStore = create<AppsState>((set, get) => ({
       })
       .catch((error: unknown) => {
         // Fichier de l'application introuvable (hors ligne, site redéployé
-        // pendant la session...) : rien ne s'ouvre, comme un raccourci cassé.
+        // pendant la session...) : rien ne s'ouvre, et `MissingFile` le dit.
         console.error(`Impossible de lancer ${definition.id}`, error);
         return null;
       })
