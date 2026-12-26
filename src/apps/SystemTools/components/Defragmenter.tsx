@@ -4,6 +4,7 @@ import styles from './tools.module.scss';
 
 import { formatDiskSize, LocalDiskIcon, systemFileSystem, VIRTUAL_DRIVES } from '@/apps/Explorer/model';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
+import { startWork } from '@/common/machine/activity';
 import { createSettingsStore } from '@/common/stores/settingsStore';
 import { noteMoment, tried } from '@/common/tips/triedStore';
 import { systemNow } from '@/common/utils/systemClock';
@@ -64,6 +65,7 @@ export const DefragmenterMainWindow: React.FC<SingleWindowProps> = ({ windowId }
     const timer = window.setInterval(() => setWork((current) => current && { ...current, progress: Math.min(1, current.progress + step) }), TICK_MS);
     return () => window.clearInterval(timer);
   }, [isRunning, kind]);
+  useEffect(() => (isRunning ? startWork(kind === 'analyze' ? 'analysis' : 'defrag') : undefined), [isRunning, kind]);
 
   useEffect(() => {
     if (!work || work.progress < 1) return;

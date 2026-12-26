@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { noteProgram } from '../machine/activity';
 import { AppTemplate, AppInstance, AppInstanceControl } from '../types/appTemplate';
 import { getAppById } from '@/apps/registry';
 import { generatePid } from '../utils/pidGenerator';
@@ -73,6 +74,7 @@ export const useAppsStore = create<AppsState>((set, get) => ({
     }
 
     recordUse(appId);
+    noteProgram(appId);
     set((state) => ({ pendingLaunches: state.pendingLaunches + 1 }));
     return definition
       .load()

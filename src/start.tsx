@@ -8,6 +8,7 @@ import { watchClipboard } from './apps/ClipBook/clipboard';
 import { awaitCalls } from './apps/WinChat/conversation';
 import { installPixelText } from './common/pixelText/pixelText';
 import { installScrollbars } from './common/scrollbars/scrollbars';
+import { setMachineProfile } from './common/machine';
 import { hostInfo } from './common/network/hosts';
 import { currentMachine } from './common/network/machine';
 import { receiveMessages } from './common/network/messages';
@@ -28,6 +29,8 @@ export const start = (): void => {
   startSharing();
   awaitCalls();
   if (currentMachine() !== 'bureau') document.title = hostInfo(currentMachine()).name;
+  // Personne n'a jamais ouvert le capot de sa tour.
+  if (currentMachine() === 'josette') setMachineProfile('worn');
   const { stage, programs } = resumeSession();
 
   alignContextMenu();

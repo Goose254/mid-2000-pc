@@ -5,6 +5,7 @@ import styles from './BiosScreen.module.scss';
 import { clearCmos, cmosOption, isPasswordValid, loadCmos, passwordRequired } from '@/common/bios/cmos';
 import BiosLogo from '@/assets/bios-logo.png';
 import BiosEnergyStarLogo from '@/assets/bios-energy-star-logo.png';
+import { playHeadSteps } from '@/common/sound/driveNoise';
 import { playFile } from '@/common/sound/playSound';
 import { tried } from '@/common/tips/triedStore';
 import PostBeep from '@/assets/sounds/post-beep.mp3';
@@ -104,6 +105,12 @@ const BiosScreenCanvas: React.FC<BiosScreenCanvasProps> = ({ onComplete }) => {
   useEffect(() => {
     if (isBeeping) playFile(PostBeep);
   }, [isBeeping]);
+
+  // « Boot Up Floppy Seek » : le lecteur de disquettes vérifie qu'il sait retrouver sa première piste.
+  const seeksFloppy = lineCount === IDE_LINE && cmosOption(cmos, 'advbios', 'floppyseek') === 'Enabled';
+  useEffect(() => {
+    if (seeksFloppy) playHeadSteps(40, 0.36);
+  }, [seeksFloppy]);
 
   /** Quitte le POST ; `isUnlocked` une fois le mot de passe donné. */
   const finish = useCallback(

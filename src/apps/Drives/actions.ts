@@ -80,7 +80,7 @@ export const ejectMedium = (drive: DriveLetter, rest?: FsFolderNode): void => {
     useBalloonStore.getState().dismiss('safeRemoval');
     return;
   }
-  playDriveNoise('tray');
+  playDriveNoise(drive === 'A:' ? 'floppyOut' : 'tray');
   if (pendingFiles(medium).length > 0) {
     useBalloonStore.getState().show({ anchor: 'clock', title: text('burn.waitingTitle'), text: text('burn.waitingText'), icon: 'info', onClick: () => askMedium('D:') });
   }

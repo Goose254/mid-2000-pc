@@ -4,6 +4,7 @@ import styles from './PcFront.module.scss';
 
 import { mediumName } from '@/apps/Drives/mediumName';
 import { DriveLetter, DRIVE_OF, mediumIn, useFsStore } from '@/common/fs';
+import { playDriveNoise } from '@/common/sound/driveNoise';
 
 /** Touches du démarrage, pour la souris et le doigt. */
 const KEYS: [key: string, label: string][] = [
@@ -16,6 +17,12 @@ const pressKey = (key: string, held?: KeyboardEventInit) => window.dispatchEvent
 /** Après un clic, le clavier revient à l'écran ; au clavier, le bouton garde le focus. */
 const releaseKeyboard = ({ detail }: React.MouseEvent) => {
   if (detail > 0 && document.activeElement instanceof HTMLElement) document.activeElement.blur();
+};
+
+/** Un bouton du boîtier s'entend, courant ou pas. */
+const press = (action: () => void) => () => {
+  playDriveNoise('button');
+  action();
 };
 
 interface PcFrontProps {
@@ -66,6 +73,9 @@ export const PcFront: React.FC<PcFrontProps> = ({ isOn, isWindows = false, onRes
                   onClick={() => {
                     if (medium.isInserted) ejectDrive(drive);
                     else insertMedium(medium.id);
+                    // Sans courant, le tiroir et les moteurs ne bougent pas ; le ressort du lecteur de disquettes, si.
+                    if (medium.isInserted && isFloppy) playDriveNoise('floppyOut');
+                    else if (isOn) playDriveNoise(medium.isInserted ? 'tray' : isFloppy ? 'floppy' : 'disc');
                     setBay(null);
                   }}
                 >
@@ -85,8 +95,8 @@ export const PcFront: React.FC<PcFrontProps> = ({ isOn, isWindows = false, onRes
         <div className={styles.case}>
           {BAYS.map(renderBay)}
           <div className={styles.buttons}>
-            <button type="button" className={styles.power} data-lit={isOn ? '' : undefined} onClick={onPower}>{t(isOn ? 'powerOff' : 'powerOn')}</button>
-            <button type="button" className={styles.reset} disabled={!isOn} onClick={onReset}>{t('reset')}</button>
+            <button type="button" className={styles.power} data-lit={isOn ? '' : undefined} onClick={press(onPower)}>{t(isOn ? 'powerOff' : 'powerOn')}</button>
+            <button type="button" className={styles.reset} disabled={!isOn} onClick={press(onReset)}>{t('reset')}</button>
           </div>
           <div className={styles.keys} role="group" aria-label={t('keys')}>
             {isWindows ? (

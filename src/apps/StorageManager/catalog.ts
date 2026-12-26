@@ -86,6 +86,7 @@ export const CATALOG: Record<string, Entry> = {
   [RESTORE_INDEX]: entry('restore', 'restore', { effect: 'restore', counts: 'points' }),
   ...usual('machine', {
     cmos: { effect: 'cmos' },
+    'machine-noise': {},
     'clock-offset': { effect: 'clock', shape: 'number' },
     // Le disque des premières versions, ou d'un navigateur sans IndexedDB.
     fs: { effect: 'disk' },

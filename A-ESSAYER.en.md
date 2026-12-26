@@ -1028,6 +1028,12 @@ place where the thing happens. Tests check that every program and every page has
 - **How**: Type (@) (^) (H) or click "Emoticons", send, then File > Save As...
 - **Result**: The codes turn into a cat, a cake and sunglasses. The conversation is saved as a text file.
 
+<!-- telephone-pres-des-enceintes : msmsgs.exe -->
+### Hear a message before it arrives
+- **Where**: A Windows Messenger conversation window, with the real computer's sound on
+- **How**: Chat with Sophie or Kevin: a few messages are enough. Listen while they type.
+- **Result**: "Tak-tak-tak, tak-tak-tak, bzz": a cell phone lying next to the speakers, a second before some messages.
+
 <!-- messenger-bloquer : msmsgs.exe -->
 ### Block a contact
 - **Where**: A Windows Messenger conversation window
@@ -1144,6 +1150,12 @@ place where the thing happens. Tests check that every program and every page has
 - **Where**: Double-click the speaker next to the clock
 - **How**: Under "Wave", tick "Mute". Then trigger a sound, for instance by emptying the Recycle Bin.
 - **Result**: Windows goes quiet, while the master control is untouched.
+
+<!-- bruits-de-l-ordinateur : mmsys.cpl, dfrg.msc -->
+### Turn the fan and the hard disk up or down
+- **Where**: Start > Run > mmsys.cpl > Volume
+- **How**: Under "Computer noise", push the slider toward "High", click "Apply", then run dfrg.msc and defragment. Untick the box for silence.
+- **Result**: The disk scratches for as long as it works, and the fan slowly speeds up. The Windows volume has no effect on them.
 
 <!-- retirer-les-jeux : appwiz.cpl -->
 ### Uninstall the Windows games
@@ -1384,6 +1396,12 @@ place where the thing happens. Tests check that every program and every page has
 - **Where**: Restart, then press Del during the BIOS tests
 - **How**: Open Standard CMOS Features, change the date or time with Page Up and Page Down, then press F10 and Y.
 - **Result**: Back in Windows, the taskbar clock shows the new time.
+
+<!-- ecouter-le-demarrage -->
+### Listen to the PC starting up
+- **Where**: Start > Turn Off Computer > Turn Off, then the button on the black screen
+- **How**: Turn it back on and listen, without touching anything until the desktop.
+- **Result**: The button clicks, the fan roars then calms down, the disk gets up to speed, the floppy drive grunts, and Windows sets the disk scratching.
 
 <!-- bios-mot-de-passe-oublie -->
 ### Forget the BIOS password

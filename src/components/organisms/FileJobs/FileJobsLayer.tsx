@@ -18,6 +18,7 @@ import { ProgressBar } from '@/components/atoms/ProgressBar/ProgressBar';
 import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
 import { Dialog } from '@/components/organisms/Dialog/Dialog';
 import { At, DialogPage } from '@/components/organisms/DialogPage/DialogPage';
+import { startWork } from '@/common/machine/activity';
 import { playSound } from '@/common/sound/playSound';
 
 /** Un des deux fichiers comparés : icône, taille et date. */
@@ -80,6 +81,7 @@ const ProgressDialog: React.FC<{ job: FileJob; duration: number }> = ({ job, dur
   const { answer, finish } = useFileJobsStore.getState();
   const progress = useProgress(true, duration, () => finish(job.id));
   const current = job.paths[Math.min(job.paths.length - 1, Math.floor(progress * job.paths.length))];
+  useEffect(() => startWork('copy'), []);
   const cancel = () => answer(job.id, 'cancel');
   const isMoving = job.op === 'move';
   return (

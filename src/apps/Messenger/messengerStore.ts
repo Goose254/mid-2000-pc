@@ -3,6 +3,7 @@ import i18n from '@/i18n';
 import { mentionsHomePage } from '@/apps/HomePage/address';
 import { currentMachine } from '@/common/network/machine';
 import { onSessionReset } from '@/common/session';
+import { crackleBefore } from '@/common/machine';
 import { playSound } from '@/common/sound/playSound';
 import { Friend, FRIENDS } from '@/common/stores/contactsStore';
 import { createSettingsStore } from '@/common/stores/settingsStore';
@@ -101,6 +102,9 @@ export const useMessengerStore = create<MessengerState>((set, get) => {
     const text = i18n.t(`Messenger:reply.${friend}.${key}`, { user: nicknameOf(), interpolation: { escapeValue: false } });
     const { read, type } = delaysOf(friend, text);
     later(() => edit(friend, () => ({ isTyping: true })), read);
+    // Le téléphone posé près des enceintes capte certains messages avant nous.
+    const crackle = crackleBefore(read + type);
+    if (crackle) later(() => crackle.play() && tried('telephone-pres-des-enceintes'), crackle.wait);
     later(() => {
       edit(friend, () => ({ isTyping: false }));
       addLine(friend, friend, text);
