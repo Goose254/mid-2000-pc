@@ -1,6 +1,6 @@
 /** Inventaire de ce que le simulateur a enregistré dans ce navigateur. */
 import { getBaseName } from '@/common/fs';
-import { diskDatabase, localKey, MachineId, MACHINES } from '@/common/network/machine';
+import { diskDatabase, localKey, machineOfKey, MachineId, MACHINES } from '@/common/network/machine';
 import { countEntries, describeKey, Entry, Group, GROUPS, LANGUAGE_KEY, pointIdOf } from './catalog';
 import { CONTENT_TABLE, DiskFacts, inspectTree, readDisk, StoredDisk, TREE_TABLE } from './database';
 
@@ -59,11 +59,11 @@ const settingItem = (key: string, name: string, machine: MachineId | null, entry
 
 /** Fiche d'une clé telle que le navigateur la connaît ; `null` si elle n'est pas au simulateur. */
 export const ownerOf = (key: string): { machine: MachineId | null; name: string; entry: Entry } | null => {
-  const isSalon = localKey(key, 'salon') !== null;
-  const name = localKey(key, isSalon ? 'salon' : 'bureau')!;
+  const machine = machineOfKey(key);
+  const name = localKey(key, machine)!;
   const entry = describeKey(name);
-  if (!entry || (isSalon && name === LANGUAGE_KEY)) return null;
-  return { machine: name === LANGUAGE_KEY ? null : isSalon ? 'salon' : 'bureau', name, entry };
+  if (!entry || (machine !== 'bureau' && name === LANGUAGE_KEY)) return null;
+  return { machine: name === LANGUAGE_KEY ? null : machine, name, entry };
 };
 
 /** Clés du simulateur ; le nom des autres est écarté, leur valeur n'est jamais lue. */
@@ -87,7 +87,7 @@ export const listDisk = (machine: MachineId, disk: StoredDisk): (TreeItem | Cont
   return [{ kind: 'tree', id: `${machine}:tree`, machine, key: TREE_TABLE, text, size: byteSize(text), entries: facts.files + facts.folders, disk, facts }, ...contents];
 };
 
-/** Tout ce qui est enregistré : le `localStorage` et les disques des deux ordinateurs. */
+/** Tout ce qui est enregistré : le `localStorage` et les disques des ordinateurs. */
 export const readInventory = async (): Promise<StoredItem[]> => {
   const disks = await Promise.all(
     (Object.keys(MACHINES) as MachineId[]).map(async (machine) => {

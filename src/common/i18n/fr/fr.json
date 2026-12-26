@@ -27,7 +27,9 @@
             "wrongText": "Vérifiez les majuscules, puis entrez à nouveau votre mot de passe.",
             "wrongWithHint": "Vous pouvez cliquer sur le bouton « ? » pour afficher votre indication de mot de passe, ou entrer à nouveau votre mot de passe en vérifiant les majuscules.",
             "programs_one": "{{count}} programme en cours d'exécution",
-            "programs_other": "{{count}} programmes en cours d'exécution"
+            "programs_other": "{{count}} programmes en cours d'exécution",
+            "unread_one": "{{count}} message non lu",
+            "unread_other": "{{count}} messages non lus"
         },
         "loggingOff": "Fermeture de la session...",
         "shuttingDown": "Windows va s'arrêter...",

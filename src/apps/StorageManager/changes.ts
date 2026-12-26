@@ -131,7 +131,7 @@ export const restart = (settings: SettingChange[] = []): void => {
   window.location.reload();
 };
 
-export type Outcome = 'done' | 'inUse' | 'failed';
+export type Outcome = 'done' | 'failed' | { inUse: MachineId };
 
 /** Ordinateurs concernés, sauf celui de cette page. */
 const othersIn = ({ settings, disks, contents }: Changes): MachineId[] => {
@@ -139,7 +139,7 @@ const othersIn = ({ settings, disks, contents }: Changes): MachineId[] => {
   return [...new Set(machines)].filter((machine) => machine !== null && machine !== currentMachine()) as MachineId[];
 };
 
-/** Applique les changements, puis recharge la page ; `inUse` si l'autre ordinateur est ouvert ailleurs. */
+/** Applique les changements, puis recharge la page ; `inUse` si l'un des autres ordinateurs est ouvert ailleurs. */
 export const applyChanges = async (changes: Changes): Promise<Outcome> => {
   const apply = async (): Promise<Outcome> => {
     await flushFs();
@@ -155,9 +155,11 @@ export const applyChanges = async (changes: Changes): Promise<Outcome> => {
     restart(changes.settings);
     return 'done';
   };
-  const [other] = othersIn(changes);
-  if (!other) return apply();
-  // Sans verrous, rien ne dit si l'autre ordinateur est ouvert : on ne touche pas à ce qui est à lui.
-  if (!navigator.locks) return 'inUse';
-  return navigator.locks.request(lockName(other), { ifAvailable: true }, (lock) => (lock ? apply() : 'inUse')) as Promise<Outcome>;
+  const reserve = async ([other, ...others]: MachineId[]): Promise<Outcome> => {
+    if (!other) return apply();
+    // Sans verrous, rien ne dit si l'autre ordinateur est ouvert : on ne touche pas à ce qui est à lui.
+    if (!navigator.locks) return { inUse: other };
+    return navigator.locks.request(lockName(other), { ifAvailable: true }, (lock) => (lock ? reserve(others) : { inUse: other })) as Promise<Outcome>;
+  };
+  return reserve(othersIn(changes));
 };

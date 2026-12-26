@@ -129,10 +129,13 @@ test('une astuce se coche sous les yeux de qui la lit', async ({ xp, page }) => 
   const tip = browser.locator('#winver-proprietaire');
   await expect(tip).toHaveAttribute('data-target', '');
   await expect(tip).not.toHaveAttribute('data-tried');
-  await expect(browser.locator('[data-count=""]')).toHaveText('0');
+  const count = browser.locator('[data-count=""]');
+  await expect(count).toHaveText(/^\d+$/);
+  // Le démarrage a pu cocher la sienne : Playwright y passe pour quelqu'un qui écoute.
+  const before = Number(await count.textContent());
   await xp.run('winver');
   await expect(tip).toHaveAttribute('data-tried', '');
-  await expect(browser.locator('[data-count=""]')).toHaveText('1');
+  await expect(count).toHaveText(String(before + 1));
   await xp.close(xp.window('À propos de Windows'));
 
   await browser.getByRole('link', { name: 'Au hasard' }).click();

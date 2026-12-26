@@ -589,7 +589,6 @@
         "item": "Startup Item",
         "command": "Command",
         "location": "Location",
-        "noItem": "The Startup folder is empty.",
         "mustRestart": "You must restart your computer for some of the changes made by System Configuration to take effect.",
         "restart": "Restart",
         "exitOnly": "Exit Without Restart"

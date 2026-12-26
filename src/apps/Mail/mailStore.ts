@@ -3,9 +3,12 @@ import i18n from '@/i18n';
 import { homePageUrl, mentionsHomePage } from '@/apps/HomePage/address';
 import { friendOf, FRIENDS, isAddress, useContactsStore } from '@/common/stores/contactsStore';
 import { createSettingsStore } from '@/common/stores/settingsStore';
+import { currentMachine } from '@/common/network/machine';
 import { useUsersStore } from '@/common/stores/usersStore';
 import { noteGuest, noteMoment, tried, useTriedStore } from '@/common/tips/triedStore';
 import { systemNow } from '@/common/utils/systemClock';
+import { writeLetter } from '@/josette/letters';
+import { comeAgain, readVisit, takeLetters } from '@/josette/visit';
 
 export const FOLDERS = ['inbox', 'outbox', 'sent', 'deleted', 'drafts'] as const;
 export type MailFolder = (typeof FOLDERS)[number];
@@ -64,7 +67,7 @@ export const ownAccount = (): { name: string; address: string } => {
   const { users, currentUserId } = useUsersStore.getState();
   const name = users.find(({ id }) => id === currentUserId)?.name ?? i18n.t('defaultUser');
   const box = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\.|\.$/g, '');
-  return { name, address: `${box || 'utilisateur'}@toile2000.pc` };
+  return { name, address: currentMachine() === 'josette' ? FRIENDS.josette : `${box || 'utilisateur'}@toile2000.pc` };
 };
 
 const incoming = (message: Pick<Message, 'fromName' | 'from' | 'subject' | 'body' | 'time'> & Partial<Message>): Message => ({
@@ -76,6 +79,19 @@ const incoming = (message: Pick<Message, 'fromName' | 'from' | 'subject' | 'body
   attachments: [],
   ...message,
 });
+
+/** Ce que Mamie Josette a écrit au sujet de son ordinateur ; une lettre encore en route attend son heure. */
+const collectLetters = (): void => {
+  if (currentMachine() !== 'bureau') return;
+  const letters = takeLetters().map((letter) => incoming(writeLetter(letter)));
+  if (letters.length === 0) return;
+  const { settings, change } = useMailStore.getState();
+  const now = systemNow();
+  change({
+    messages: [...letters.filter(({ time }) => time <= now), ...settings.messages],
+    coming: [...settings.coming, ...letters.filter(({ time }) => time > now)],
+  });
+};
 
 /** Premier démarrage : la lettre de bienvenue de Microsoft et quelques nouvelles. */
 export const seedMailbox = (): void => {
@@ -89,6 +105,7 @@ export const seedMailbox = (): void => {
   // Les boîtes d'avant la page perso la reçoivent aussi.
   announce('hasPageNews', seed('page', 'lettre@toile2000.pc', 0.2));
   if ('disquette-julien' in useTriedStore.getState().settings.tried) announce('hasFloppyNews', seed('floppy', FRIENDS.julien, 0.1));
+  collectLetters();
   const { settings, change } = useMailStore.getState();
   if (settings.isSeeded) return;
   change({
@@ -162,6 +179,19 @@ export const formatMailDate = (time: number, style: 'short' | 'full' = 'short'):
 export const prefixSubject = (prefix: 'Re' | 'Fw', subject: string): string =>
   `${prefix}: ${subject.replace(/^((re|fw|tr)\s*:\s*)+/i, '')}`;
 
+/** On lui parle de son ordinateur : il est encore ici, ou Kévin y est repassé. */
+const aboutHerComputer = (message: Message, now: number): Message => {
+  const { isHere } = readVisit();
+  if (!isHere) comeAgain();
+  return incoming({
+    fromName: i18n.t('contacts.josette'),
+    from: FRIENDS.josette,
+    subject: prefixSubject('Re', message.subject),
+    body: `${i18n.t(`josette:letter.${isHere ? 'waiting' : 'again'}`)}\n${quote(message)}`,
+    time: now + REPLY_MS[0],
+  });
+};
+
 /** Réponse d'un ami : elle dépend de ce qu'il a déjà écrit, et d'un mot du message. */
 const replyOf = (message: Message, address: string, answered: number): Message | null => {
   const friend = friendOf(address);
@@ -177,6 +207,8 @@ const replyOf = (message: Message, address: string, answered: number): Message |
     });
   }
   const text = `${message.subject} ${message.body.split('\n-----')[0]}`.toLowerCase();
+  // « .pc » finit toutes les adresses d'ici : elles ne comptent pas.
+  if (friend === 'josette' && currentMachine() === 'bureau' && /\b(ordi(nateur)?|pc|computer)\b/.test(text.replace(/\S+\.pc\S*/g, ''))) return aboutHerComputer(message, now);
   const variant = mentionsHomePage(text) ? 'page' : text.includes('?') ? 'question' : ['first', 'second', 'third'][answered % 3];
   return incoming({
     fromName: i18n.t(`contacts.${friend}`),
@@ -189,6 +221,7 @@ const replyOf = (message: Message, address: string, answered: number): Message |
 
 /** « Envoyer/Recevoir » : vide la Boîte d'envoi, puis relève le courrier arrivé. */
 export const sendAndReceive = (): { sent: number; received: number } => {
+  collectLetters();
   const { settings, change } = useMailStore.getState();
   const now = systemNow();
   const own = ownAccount().address;

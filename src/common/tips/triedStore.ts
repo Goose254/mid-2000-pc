@@ -1,5 +1,7 @@
+import { currentMachine } from '@/common/network/machine';
 import type { Friend } from '@/common/stores/contactsStore';
 import { createSettingsStore } from '@/common/stores/settingsStore';
+import { readStored, writeStored } from '@/common/utils/storage';
 
 /** Gestes dont la page perso profite un moment. */
 export type Moment = 'start' | 'defrag' | 'mail';
@@ -13,12 +15,20 @@ interface Tried {
   guests: Friend[];
 }
 
-export const useTriedStore = createSettingsStore<Tried>('mid-2000-pc-tried-v1', { tried: {}, moments: {}, guests: [] });
+const STORAGE_KEY = 'mid-2000-pc-tried-v1';
+const NOTHING: Tried = { tried: {}, moments: {}, guests: [] };
+
+export const useTriedStore = createSettingsStore<Tried>(STORAGE_KEY, NOTHING);
 
 /** Retient qu'une astuce de l'inventaire vient d'être essayée ; la première fois seulement. */
 export const tried = (id: string): void => {
   const { settings, change } = useTriedStore.getState();
-  if (!(id in settings.tried)) change({ tried: { ...settings.tried, [id]: Date.now() } });
+  if (id in settings.tried) return;
+  change({ tried: { ...settings.tried, [id]: Date.now() } });
+  // Devant l'ordinateur de Josette, c'est toujours vous qui essayez : votre liste le retient.
+  if (currentMachine() !== 'josette') return;
+  const own = { ...NOTHING, ...(readStored(STORAGE_KEY, 'bureau') as Partial<Tried> | null) };
+  if (!(id in own.tried)) writeStored(STORAGE_KEY, { ...own, tried: { ...own.tried, [id]: Date.now() } }, 'bureau');
 };
 
 export const triedCount = (): number => Object.keys(useTriedStore.getState().settings.tried).length;

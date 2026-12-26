@@ -1,0 +1,101 @@
+{
+    "name": {
+        "promo": "Web Comfort (comfort utility)",
+        "oiseau": "The Quarter-Hour Bird"
+    },
+    "description": {
+        "cherche": "Searches faster than its own shadow",
+        "smiley": "10,000 animated smileys",
+        "astro": "Horoscope and weather, in one place",
+        "promo": "Comfort utility",
+        "titan": "Total protection against everything",
+        "platine": "AntiVirus Titan removal",
+        "service": "Service",
+        "oiseau": "A robin that sings the time"
+    },
+    "ad": {
+        "frigo": {
+            "title": "!!! CONGRATULATIONS !!!",
+            "head": "YOU ARE THE\n3rd VISITOR!",
+            "text": "The first two did not want the big American fridge. It is yours.",
+            "button": "I'LL TAKE THE FRIDGE",
+            "small": "Fridge not plugged in, not delivered, not American."
+        },
+        "meuh": {
+            "title": "Ringtones!!",
+            "head": "A REAL COW\nON YOUR PHONE",
+            "text": "Text MOO to 8 12 12",
+            "button": "Listen to the cow",
+            "small": "€3 a week plus the text message. The cow only stops if you change carriers."
+        },
+        "lent": {
+            "title": "System message",
+            "head": "Important warning",
+            "text": "Your computer is TOO SLOW!\nWould you like it to be 300% faster?",
+            "button": "Yes, faster",
+            "small": "This is not a Windows box, but admit it, you wondered."
+        },
+        "irma": {
+            "title": "Madame Irma can see you",
+            "head": "You are going to click.",
+            "text": "I can see it in my crystal ball.\nFirst minute of fortune-telling free.",
+            "button": "How did she know?",
+            "small": "The next minutes are not free, and she had not seen that coming."
+        }
+    },
+    "bar": {
+        "cherche": {
+            "name": "Cherche-Tout Bar",
+            "field": "What are you looking for?",
+            "search": "SEARCH",
+            "ringtones": "Ringtones",
+            "games": "Free games",
+            "love": "Dating"
+        },
+        "smiley": {
+            "name": "Smileyland",
+            "more": "10,000 FREE smileys",
+            "words": "free smileys"
+        },
+        "astro": {
+            "name": "Astro-Weather",
+            "words": "horoscope",
+            "text": "Aries: beware of a click.  ★  Taurus: a toolbar will enter your life.  ★  Gemini: you will see double.  ★  Cancer: tidy up your desktop.  ★  Weather: showers in the north, except next door."
+        }
+    },
+    "titan": {
+        "head": "AntiVirus Titan 2006",
+        "slogan": "It sees viruses nobody else can see.",
+        "tray": "AntiVirus Titan: 847 threats",
+        "list": "Threats found",
+        "scanning": "Scanning {{path}}",
+        "done": "Scan complete. Your computer will not make it through the night.",
+        "found": "{{count}} threats found",
+        "clean": "Clean everything (€49.90)",
+        "later": "Later",
+        "money": {
+            "title": "Trial version",
+            "text": "0 threats removed out of 847.\n\nFor the other 847, upgrade to Platinum: text TITAN to 8 12 12 (€49.90 per message, then per month)."
+        },
+        "balloon": {
+            "title": "Your computer is INFECTED!",
+            "text": "847 threats are waiting for you to look away. Click here to see them."
+        },
+        "refusal": {
+            "text": "Uninstalling is a feature of the Platinum version (€49.90).\n\nIn the meantime, AntiVirus Titan will stay and protect you.",
+            "remove": "Uninstall",
+            "keep": "Keep Titan"
+        }
+    },
+    "bird": {
+        "label": "Quarter-hour bird, it is {{time}}",
+        "hint": "Click: it sings",
+        "sing": "Sing",
+        "quit": "Let the bird go"
+    },
+    "alert": {
+        "head": "WARNING!",
+        "text": "Your computer is in DANGER",
+        "small": "This wallpaper is brought to you by AntiVirus Titan 2006"
+    }
+}

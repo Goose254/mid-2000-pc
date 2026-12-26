@@ -25,3 +25,11 @@ export const install = async (xp: XpDesktop, page: string, name: string) => {
   await setup.getByRole('button', { name: 'Terminer' }).click({ timeout: 20_000 });
   await expect(setup).toHaveCount(0);
 };
+
+export const removeFromControlPanel = async (xp: XpDesktop, name: string) => {
+  await xp.run('appwiz.cpl');
+  const list = xp.window('Ajouter ou supprimer des programmes');
+  await list.getByText(name).first().click();
+  await list.getByRole('button', { name: 'Modifier/Supprimer' }).click();
+  return xp.window(`Désinstallation de ${name}`);
+};

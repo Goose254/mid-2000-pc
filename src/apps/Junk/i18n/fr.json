@@ -1,0 +1,101 @@
+{
+    "name": {
+        "promo": "Confort Web (utilitaire de confort)",
+        "oiseau": "L'oiseau du quart d'heure"
+    },
+    "description": {
+        "cherche": "Recherche plus vite que votre ombre",
+        "smiley": "10 000 smileys animés",
+        "astro": "Horoscope et météo, au même endroit",
+        "promo": "Utilitaire de confort",
+        "titan": "Protection totale contre tout",
+        "platine": "Désinstallation d'AntiVirus Titan",
+        "service": "Service",
+        "oiseau": "Un rouge-gorge qui chante l'heure"
+    },
+    "ad": {
+        "frigo": {
+            "title": "!!! FÉLICITATIONS !!!",
+            "head": "VOUS ÊTES LE\n3e VISITEUR !",
+            "text": "Les deux premiers n'ont pas voulu du frigo américain. Il est à vous.",
+            "button": "JE PRENDS LE FRIGO",
+            "small": "Frigo non branché, non livré, non américain."
+        },
+        "meuh": {
+            "title": "Sonneries !!",
+            "head": "LA VRAIE VACHE\nSUR TON MOBILE",
+            "text": "Envoie MEUH au 8 12 12",
+            "button": "Écouter la vache",
+            "small": "3 € par semaine + prix du SMS. La vache ne s'arrête qu'en changeant d'opérateur."
+        },
+        "lent": {
+            "title": "Message du système",
+            "head": "Avertissement important",
+            "text": "Votre ordinateur est TROP LENT !\nVoulez-vous qu'il aille 300 % plus vite ?",
+            "button": "Oui, plus vite",
+            "small": "Ceci n'est pas une boîte de Windows, mais avouez qu'on s'y tromperait."
+        },
+        "irma": {
+            "title": "Madame Irma vous voit",
+            "head": "Vous allez cliquer.",
+            "text": "Je le vois dans ma boule.\nPremière minute de voyance offerte.",
+            "button": "Comment le savait-elle ?",
+            "small": "Les minutes suivantes ne sont pas offertes, et elle ne l'avait pas vu."
+        }
+    },
+    "bar": {
+        "cherche": {
+            "name": "Cherche-Tout Barre",
+            "field": "Que cherchez-vous ?",
+            "search": "CHERCHER",
+            "ringtones": "Sonneries",
+            "games": "Jeux gratuits",
+            "love": "Rencontres"
+        },
+        "smiley": {
+            "name": "Smileyland",
+            "more": "10 000 smileys GRATUITS",
+            "words": "smileys gratuits"
+        },
+        "astro": {
+            "name": "Astro-Météo",
+            "words": "horoscope",
+            "text": "Bélier : méfiez-vous d'un clic.  ★  Taureau : une barre d'outils entrera dans votre vie.  ★  Gémeaux : vous verrez double.  ★  Cancer : rangez votre Bureau.  ★  Météo : averses sur le Nord, sauf chez les voisins."
+        }
+    },
+    "titan": {
+        "head": "AntiVirus Titan 2006",
+        "slogan": "Il voit des virus que les autres ne voient pas.",
+        "tray": "AntiVirus Titan : 847 menaces",
+        "list": "Menaces trouvées",
+        "scanning": "Analyse de {{path}}",
+        "done": "Analyse terminée. Votre ordinateur ne passera pas la nuit.",
+        "found": "{{count}} menaces trouvées",
+        "clean": "Tout nettoyer (49,90 €)",
+        "later": "Plus tard",
+        "money": {
+            "title": "Version d'essai",
+            "text": "0 menace supprimée sur 847.\n\nPour les 847 autres, passez à la version Platine : envoyez TITAN au 8 12 12 (49,90 € par SMS, puis par mois)."
+        },
+        "balloon": {
+            "title": "Votre ordinateur est INFECTÉ !",
+            "text": "847 menaces attendent que vous tourniez le dos. Cliquez ici pour les voir."
+        },
+        "refusal": {
+            "text": "La désinstallation est une fonction de la version Platine (49,90 €).\n\nEn attendant, AntiVirus Titan reste pour vous protéger.",
+            "remove": "Désinstaller",
+            "keep": "Garder Titan"
+        }
+    },
+    "bird": {
+        "label": "Oiseau du quart d'heure, il est {{time}}",
+        "hint": "Cliquez : il chante",
+        "sing": "Chanter",
+        "quit": "Laisser partir l'oiseau"
+    },
+    "alert": {
+        "head": "ATTENTION !",
+        "text": "Votre ordinateur est en DANGER",
+        "small": "Ce fond d'écran vous est offert par AntiVirus Titan 2006"
+    }
+}

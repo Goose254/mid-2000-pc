@@ -695,6 +695,12 @@ qu'elle a été essayée par `src/common/tips/detect.ts` (ouvrir le programme ou
 - **Comment** : Choisir « Paramètres du bloqueur de fenêtres publicitaires intempestives... », taper l'adresse d'un site, puis « Ajouter ».
 - **Résultat** : Ses annonces s'ouvrent sans passer par la barre d'informations. « Supprimer » les bloque de nouveau.
 
+<!-- cherche-tout : www.cherche-tout.pc/ -->
+### Chercher n'importe quoi sur Cherche-Tout
+- **Où** : Internet Explorer > www.cherche-tout.pc
+- **Comment** : Taper ce qu'on veut dans la case, puis « CHERCHE ! ».
+- **Résultat** : Un frigo, une vache et un fiancé, dans cet ordre, quelle que soit la question.
+
 <!-- page-perso -->
 ## Votre page perso
 
@@ -1346,6 +1352,30 @@ qu'elle a été essayée par `src/common/tips/detect.ts` (ouvrir le programme ou
 - **Comment** : Cliquer sur « Diviser par zéro » ou « Lire à côté de la mémoire ».
 - **Résultat** : « souffrepc.exe - Erreur d'application » avec un code et une adresse. L'erreur s'inscrit aussi dans l'Observateur d'événements.
 
+<!-- pc-josette-brancher -->
+### Démarrer l'ordinateur de Mamie Josette
+- **Où** : L'écran éteint, après « Arrêter » dans le menu Démarrer
+- **Comment** : Cliquer sur la tour beige posée en bas à gauche, puis sur « Brancher l'écran sur sa tour ».
+- **Résultat** : Son ordinateur démarre à la place du vôtre, avec son disque et ses réglages, et s'arrête sur un écran bleu. Le vôtre attend, intact.
+
+<!-- pc-josette-photos -->
+### Retrouver les photos de Minou
+- **Où** : L'ordinateur de Mamie Josette
+- **Comment** : Lire le mot que Kévin a laissé sur le Bureau. Remettre les six photos dans « Mes images », puis rendre l'ordinateur.
+- **Résultat** : Elle n'en parle plus dans sa lettre : c'est qu'elle les regarde.
+
+<!-- pc-josette-rendre -->
+### Rendre à Mamie Josette un ordinateur qui marche
+- **Où** : L'ordinateur de Mamie Josette, une fois éteint
+- **Comment** : Le réparer avec les outils de Windows : mode sans échec, msconfig, Ajout/Suppression, Restauration du système... Éteindre, cliquer sur votre tour, puis « Rendre l'ordinateur ».
+- **Résultat** : Une minute plus tard, elle écrit dans Outlook Express ce qu'elle en pense. S'il est encore malade, son ordinateur revient.
+
+<!-- pc-josette-parfait -->
+### Ne rien oublier sur l'ordinateur de Mamie Josette
+- **Où** : L'ordinateur de Mamie Josette
+- **Comment** : Le rendre avec le son, l'imprimante, un fond d'écran paisible, et l'oiseau toujours sur sa branche.
+- **Résultat** : Une lettre sans un seul reproche. Pour recommencer, lui écrire un message où il est question de son ordinateur : Kévin est repassé.
+
 <!-- coulisses -->
 ## Coulisses
 
@@ -1438,6 +1468,12 @@ qu'elle a été essayée par `src/common/tips/detect.ts` (ouvrir le programme ou
 - **Où** : UXTheme Multi-Patcher
 - **Comment** : Insérer le CD de Windows, fermer son menu, cliquer sur « Patch », puis sur « Recommencer ».
 - **Résultat** : Windows reprend l'original sur le CD. Avec un autre disque : « Le CD que vous avez fourni n'est pas le bon. »
+
+<!-- registre-run : regedit.exe, msconfig.exe -->
+### Lancer un programme au démarrage depuis le Registre
+- **Où** : Démarrer > Exécuter > regedit, clé HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run
+- **Comment** : Créer une valeur chaîne « Démineur », lui donner `winmine.exe`, puis fermer la session et la rouvrir.
+- **Résultat** : Le Démineur s'ouvre tout seul. Il apparaît aussi dans l'onglet Démarrage de msconfig, où une case suffit à l'arrêter.
 
 <!-- deux-pc -->
 ## Avec deux ordinateurs

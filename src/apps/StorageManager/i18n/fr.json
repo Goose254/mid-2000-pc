@@ -45,7 +45,7 @@
         "link": "Liaison entre PC",
         "other": "Autres"
     },
-    "bothMachines": "Commun aux deux ordinateurs",
+    "bothMachines": "Commun à tous les ordinateurs",
     "named": "{{name}} ({{machine}})",
     "more_one": "- et {{count}} autre",
     "more_other": "- et {{count}} autres",
@@ -232,7 +232,8 @@
         "unknown": "Élément non répertorié",
         "tree": "Arborescence du disque virtuel",
         "disk": "Disque virtuel",
-        "orphan": "Contenu sans fichier"
+        "orphan": "Contenu sans fichier",
+        "josette": "L'ordinateur de Mamie Josette"
     },
     "effect": {
         "settings": "Ces réglages reviendront à leur valeur d'origine.",
@@ -263,6 +264,7 @@
         "licences": "Les programmes d'Essayez-Moi redeviendront des versions d'essai d'une minute.",
         "tried": "Les astuces déjà essayées ne seront plus cochées.",
         "unknown": "Cet élément vient d'une autre version du simulateur ; ce qu'il contient sera perdu.",
-        "several": "Tout ce que ces éléments contiennent sera perdu : les réglages reviendront à leur valeur d'origine, les listes, les scores et les documents disparaîtront."
+        "several": "Tout ce que ces éléments contiennent sera perdu : les réglages reviendront à leur valeur d'origine, les listes, les scores et les documents disparaîtront.",
+        "josette": "Son ordinateur reviendra chez vous, en panne comme au premier jour, avec la lettre qui l'annonce."
     }
 }

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { hostInfo } from '@/common/network/hosts';
-import { otherMachine } from '@/common/network/machine';
+import { neighbours } from '@/common/network/machine';
 import { Input } from '@/components/atoms/Input/Input';
 import { Radio } from '@/components/atoms/Radio/Radio';
 import { At, PageGroup } from '@/components/organisms/DialogPage/DialogPage';
@@ -26,7 +26,7 @@ export const DialDialog: React.FC<DialogProps> = ({ windowId, onClose }) => {
           data-autofocus=""
           aria-label={t('computer')}
           value={name}
-          dropdownOptions={[hostInfo(otherMachine()).name]}
+          dropdownOptions={neighbours().slice(1).map((machine) => hostInfo(machine).name)}
           onDropdownValueSelect={setName}
           onChange={({ target }) => setName(target.value)}
         />

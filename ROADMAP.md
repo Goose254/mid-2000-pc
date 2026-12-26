@@ -75,6 +75,15 @@ ferait Windows.
 - [x] « Conversation » (`winchat`) : un appel d'un ordinateur à l'autre.
 - [ ] Dame de Pique en réseau.
 
+### Les ordinateurs des autres
+
+- [x] Celui de Mamie Josette : sa tour à côté du bureau, un pilote qui arrête Windows,
+  un faux antivirus, des publicités, des barres d'outils, une page de démarrage volée et
+  des photos rangées trop bien. On le rend quand on veut ; sa lettre dépend de l'état du PC.
+- [x] Programmes indésirables qu'on retire ou qui refusent, clés `Run` du Registre
+  suivies au démarrage et par `msconfig`.
+- [ ] Celui de Kévin.
+
 ### La page perso et les programmes à gagner
 
 - [x] Le jeu, sans fin : visites, points, ajouts, améliorations, trophées,

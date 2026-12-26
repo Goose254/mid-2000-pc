@@ -589,7 +589,6 @@
         "item": "Élément de démarrage",
         "command": "Commande",
         "location": "Emplacement",
-        "noItem": "Le dossier Démarrage est vide.",
         "mustRestart": "Vous devez redémarrer votre ordinateur pour que certaines des modifications faites par l'Utilitaire de configuration système prennent effet.",
         "restart": "Redémarrer",
         "exitOnly": "Quitter sans redémarrer"

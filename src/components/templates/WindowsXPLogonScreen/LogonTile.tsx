@@ -11,7 +11,7 @@ interface LogonTileProps {
   isSelected: boolean;
   /** Un autre compte est choisi : celui-ci s'estompe. */
   isDimmed: boolean;
-  /** Ligne sous le nom : programmes de la session ouverte. */
+  /** Ligne sous le nom : programmes de la session ouverte, ou courrier non lu. */
   status?: string;
   onSelect: () => void;
   onLogin: () => void;

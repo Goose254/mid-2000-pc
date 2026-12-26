@@ -1,0 +1,109 @@
+{
+    "computer": "L'ordinateur du salon",
+    "photo": {
+        "clavier": "MINOU TAPE À LA MACHINE.jpg",
+        "carton": "MINOU ET LE MINITEL.jpg",
+        "tarte": "MINOU N'A RIEN VOLÉ.jpg",
+        "fenetre": "MINOU ATTEND LE FACTEUR.jpg",
+        "pouce": "MINOU ET MON POUCE.jpg",
+        "sapin": "MINOU EST LE SAPIN.jpg",
+        "merci": "MINOU TE REMERCIE.jpg"
+    },
+    "link": {
+        "fridge": "GAGNEZ UN FRIGO !!.url",
+        "games": "Jeux Gratuits.url",
+        "ringtones": "SONNERIES GRATUITES.url",
+        "love": "Rencontres près de chez vous.url"
+    },
+    "note": {
+        "name": "LIS CA MAMIE (Kevin).txt",
+        "text": "Coucou mamie !\n\nt'inquiète j'ai TOUT optimisé pendant que tu faisais la tarte :-)\n\n- j'ai mis le dernier pilote de la carte graphique, une beta, t'es\n  la seule de la famille à l'avoir. faut juste redémarrer (moi j'ai\n  pas eu le temps)\n- j'ai mis un antivirus, il a trouvé 847 virus dès la première\n  minute, la preuve que t'en avais besoin\n- internet va plus vite avec les barres du haut\n- j'ai coupé le service de l'imprimante ça bouffait de la RAM\n- et le son aussi, vu que papi râlait\n- tes photos du chat prenaient toute la place dans Mes images, je\n  les ai rangées en lieu sûr. si sûr que faut afficher les fichiers\n  cachés lol\n- et je t'ai mis un oiseau\n\nsi y a un souci tu appelles pas moi, j'ai contrôle de maths\n\nKévin"
+    },
+    "document": {
+        "tart": {
+            "name": "TARTE AUX PRUNES.txt",
+            "text": "TARTE AUX PRUNES (CELLE QUE TU AIMES)\n\nLA PÂTE\n  250 G DE FARINE\n  125 G DE BEURRE, SORTI AVANT\n  UN PEU D'EAU, UNE PINCÉE DE SEL\n\nDESSUS\n  UN KILO DE PRUNES\n  DU SUCRE\n  DE LA SEMOULE AU FOND, SINON ÇA DÉTREMPE\n\nON COUPE LES PRUNES EN DEUX, ON LES SERRE BIEN.\nFOUR CHAUD, ET ON REGARDE.\n\nNE PAS LAISSER REFROIDIR PRÈS DE MINOU."
+        },
+        "codes": {
+            "name": "MES CODES.txt",
+            "text": "ORDINATEUR : PAS DE CODE, SINON JE L'OUBLIE\nINTERNET : C'EST DÉJÀ MIS\nPORTE DU GARAGE : LA CLÉ EST SOUS LE POT\nCOFFRE : JE NE L'ÉCRIS PAS ICI, TON GRAND-PÈRE NE VEUT PAS"
+        },
+        "shopping": {
+            "name": "À DEMANDER AU PETIT.txt",
+            "text": "POURQUOI LA FENÊTRE DEVIENT TOUTE PETITE\nOÙ VONT LES PHOTOS QUAND ON LES ENREGISTRE\nCOMMENT ON GAGNE AU SOLITAIRE\nSI ON PEUT ÉTEINDRE L'ÉCRAN PENDANT L'ORAGE"
+        }
+    },
+    "mail": {
+        "titan": {
+            "from": "SecuriMax International",
+            "subject": "DERNIER RAPPEL : 847 MENACES",
+            "body": "Cher(e) JOSETTE,\n\nVos 847 menaces vont bien et vous saluent.\n\nPour 49,90 €, elles seraient déjà parties.\n\nL'équipe AntiVirus Titan 2006"
+        },
+        "irma": {
+            "from": "Madame Irma",
+            "subject": "Josette, j'ai rêvé de vous",
+            "body": "Josette,\n\nCette nuit j'ai vu une tour beige, un chat et un jeune homme pressé.\nJ'ai vu aussi quelqu'un de patient qui répare tout. Je n'ai pas vu son tarif.\n\nPour la suite du rêve : 1,35 € la minute.\n\nMadame Irma"
+        },
+        "kevin": {
+            "from": "Kévin",
+            "subject": "ton ordi est au top",
+            "body": "mamie !\n\nj'ai laissé un fichier sur ton Bureau avec tout ce que j'ai fait, lis-le avant de toucher à quoi que ce soit\n\nles barres dans internet c'est normal, les fenêtres qui s'ouvrent toutes seules c'est normal aussi, c'est le confort\n\nmerci pour la tarte\n\n@++\nKévin"
+        },
+        "welcome": {
+            "from": "Toile 2000",
+            "subject": "Bienvenue sur Toile 2000, Josette",
+            "body": "Bonjour Josette,\n\nVotre connexion est ouverte. Elle sait tout faire, sauf si quelqu'un téléphone.\n\nToile 2000"
+        }
+    },
+    "letter": {
+        "arrival": {
+            "subject": "MON ORDINATEUR",
+            "body": "MON GRAND,\n\nJE T'ÉCRIS DE CHEZ LA VOISINE. DEPUIS QUE KÉVIN EST PASSÉ DIMANCHE, MON ORDINATEUR S'ALLUME, DEVIENT TOUT BLEU, ET RECOMMENCE.\n\nTON GRAND-PÈRE L'A POSÉ CHEZ TOI, À CÔTÉ DE TON BUREAU. TU VERRAS LA TOUR QUAND TU AURAS ÉTEINT LE TIEN : IL N'Y A QU'UN ÉCRAN, IL FAUT LE BRANCHER DESSUS.\n\nJE VOUDRAIS SURTOUT RETROUVER LES PHOTOS DE MINOU. IL Y EN A SIX, EN COMPTANT CELLE AVEC MON POUCE.\n\nFAIS COMME CHEZ TOI, MAIS LAISSE LE PETIT OISEAU. LUI, JE L'AIME BIEN.\n\nGROS BISOUS\nMAMIE"
+        },
+        "happy": {
+            "subject": "IL MARCHE !!!",
+            "start": "MON GRAND,\n\nIL S'ALLUME, IL NE CRIE PLUS, ET J'AI RETROUVÉ MON SOLITAIRE. J'AI GAGNÉ HIER SOIR, POUR LA PREMIÈRE FOIS. MINOU EST TÉMOIN, JE T'ENVOIE LA PHOTO.",
+            "end": "JE T'AI MIS AUSSI LA RECETTE DE LA TARTE. LES PRUNES, C'EST TOI QUI LES AMÈNES.\n\nSI UN JOUR IL RECOMMENCE, JE PEUX TE RÉÉCRIRE ? KÉVIN REVIENT DANS QUINZE JOURS.\n\nGROS BISOUS\nMAMIE"
+        },
+        "back": {
+            "subject": "TON GRAND-PÈRE TE LE RAPPORTE",
+            "start": "MON GRAND,\n\nTU ES GENTIL D'AVOIR REGARDÉ, MAIS IL EST ENCORE UN PEU MALADE.",
+            "end": "TON GRAND-PÈRE EST DÉJÀ DANS LA VOITURE, IL TE LE REPOSE À CÔTÉ DU BUREAU. NE TE PRESSE PAS, J'AI MES MOTS CROISÉS.\n\nGROS BISOUS\nMAMIE"
+        },
+        "waiting": "MON GRAND,\nMON ORDINATEUR EST TOUJOURS CHEZ TOI, À CÔTÉ DE TON BUREAU. PRENDS TON TEMPS, LA VOISINE ME PRÊTE LE SIEN.\nBISOUS\nMAMIE",
+        "again": "MON GRAND,\nTU TOMBES BIEN. KÉVIN EST REVENU POUR « FINIR LE TRAVAIL », ET ÇA RECOMMENCE COMME LA PREMIÈRE FOIS : LE BLEU, LES FENÊTRES, ET PLUS UNE PHOTO.\nTON GRAND-PÈRE TE L'A DÉPOSÉ, IL EST À CÔTÉ DE TON BUREAU.\nBISOUS\nMAMIE",
+        "trouble": {
+            "noBoot": "QUAND JE L'ALLUME, IL NE VA PAS JUSQU'À LA PAGE OÙ IL Y A MON NOM.",
+            "password": "IL ME DEMANDE UN MOT DE PASSE. J'AI ESSAYÉ MINOU, PUIS MINOU EN MAJUSCULES. SI TU EN AS MIS UN, IL FAUDRAIT ME LE DIRE, OU PLUTÔT L'ENLEVER.",
+            "titan": "LE MONSIEUR EN ROUGE EST REVENU DÈS QUE JE ME SUIS ASSISE. IL A COMPTÉ 847 MALADIES ET IL VEUT 49,90 €. TON GRAND-PÈRE CHERCHAIT DÉJÀ SA CARTE.",
+            "ads": "IL S'OUVRE TOUJOURS DES FENÊTRES TOUTES SEULES. J'AI GAGNÉ TROIS FRIGOS. JE NE SAIS PAS OÙ LES METTRE.",
+            "bars": "DANS INTERNET, IL Y A ENCORE DES BARRES EN HAUT, AVEC DES BONSHOMMES QUI SAUTENT. LA PAGE N'A PLUS BEAUCOUP DE PLACE.",
+            "home": "INTERNET COMMENCE TOUJOURS PAR CE CHERCHE-TOUT. JE LUI AI DEMANDÉ LA MÉTÉO, IL M'A PROPOSÉ UN FIANCÉ.",
+            "photos": "ET JE NE TROUVE TOUJOURS PAS TOUTES LES PHOTOS DE MINOU. J'AI REGARDÉ DANS « MES IMAGES », COMME TU M'AVAIS MONTRÉ. KÉVIN DIT QU'ELLES SONT SUR L'ORDINATEUR, « EN LIEU SÛR ».",
+            "photosLost": "POUR LES PHOTOS DE MINOU QUI MANQUENT, NE T'EN FAIS PAS : TON GRAND-PÈRE AVAIT GRAVÉ UN CD SANS ME LE DIRE. ELLES Y SONT TOUTES, MÊME LE POUCE.",
+            "stranger": "JE NE RECONNAIS PLUS RIEN : IL NE M'APPELLE PLUS MAMIE JOSETTE. ON DIRAIT L'ORDINATEUR DE QUELQU'UN D'AUTRE, MAIS IL EST TRÈS PROPRE.",
+            "bird": "LE PETIT OISEAU EST PARTI. JE NE T'EN VEUX PAS. JE METS LE RÉVEIL TOUS LES QUARTS D'HEURE, MAIS IL CHANTE MOINS BIEN.",
+            "sound": "IL NE FAIT PLUS AUCUN BRUIT. TON GRAND-PÈRE TROUVE ÇA TRÈS BIEN.",
+            "printer": "IL NE VEUT PLUS IMPRIMER. J'AI RECOPIÉ TON MESSAGE À LA MAIN POUR LE FRIGO.",
+            "wallpaper": "DERRIÈRE, C'EST TOUJOURS ÉCRIT EN GRAND QUE JE SUIS EN DANGER. J'AI POSÉ UN NAPPERON SUR L'ÉCRAN.",
+            "trails": "LA FLÈCHE A TOUJOURS SES PETITS QUI LA SUIVENT. MINOU LES CHASSE, L'ÉCRAN EST PLEIN DE TRACES."
+        }
+    },
+    "tower": {
+        "label": "L'ordinateur de Mamie Josette",
+        "note": "En panne.\nMerci mon grand !\nMamie",
+        "own": "Votre ordinateur",
+        "ownNote": "Il vous attend, éteint.",
+        "title": "La tour de Mamie Josette",
+        "text": "Son ordinateur est posé à côté du vôtre. Il n'y a qu'un écran et qu'un clavier : branchez-les sur sa tour pour voir ce qu'elle a.",
+        "plug": "Brancher l'écran sur sa tour",
+        "plugging": "Branchement...",
+        "ownTitle": "Votre tour",
+        "ownText": "Votre ordinateur est resté éteint, avec tout ce qu'il contient. Rebranchez-le un moment, ou rendez le sien à Mamie Josette : elle vous écrira ce qu'elle en pense.",
+        "unplug": "Rebrancher l'écran sur votre tour",
+        "giveBack": "Rendre l'ordinateur à Mamie Josette",
+        "close": "Fermer",
+        "inUse": "L'ordinateur de Mamie Josette est déjà allumé dans un autre onglet.",
+        "failed": "Le navigateur n'a plus assez de place pour un ordinateur de plus. « Gestion du stockage local », dans le Panneau de configuration, aide à en faire."
+    }
+}

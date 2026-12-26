@@ -93,7 +93,7 @@ const logIn = (userName: string): boolean => {
 
 /** Premier écran de la page, et ce qu'il reste à rouvrir. */
 export const resumeSession = (): { stage: BootStage; programs: SavedProgram[] } => {
-  if (currentMachine() === 'bureau') {
+  if (currentMachine() !== 'salon') {
     removeStored(LINK.shutdown);
     return { stage: 'bios', programs: [] };
   }
@@ -147,7 +147,7 @@ const handOver = async (): Promise<void> => {
 /** À appeler avant tout autre écouteur de `beforeunload`. */
 export const watchSession = (): void => {
   window.addEventListener('beforeunload', (event) => isLeaving && event.stopImmediatePropagation(), true);
-  if (currentMachine() === 'bureau') {
+  if (currentMachine() !== 'salon') {
     window.addEventListener('pagehide', () => reportPower('off', null));
     return;
   }

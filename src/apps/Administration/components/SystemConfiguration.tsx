@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './administration.module.scss';
 
-import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import { fileIconSet, pickIcon } from '@/apps/Explorer/model';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
+import { startupItems } from '@/apps/SystemTools/startupItems';
 import { useFsStore } from '@/common/fs';
 import { changeService, serviceState, ServiceId, SERVICES, useServicesStore } from '@/common/stores/servicesStore';
 import { useStartupStore } from '@/common/stores/startupStore';
@@ -38,17 +38,17 @@ export const SystemConfigurationWindow: React.FC<SingleWindowProps> = ({ windowI
   const [disabled, setDisabled] = useState(startupSettings.settings.disabled);
   const [asksRestart, setAsksRestart] = useState(false);
 
-  const items = fs.exists(SPECIAL_PATHS.startup) ? fs.readDir(SPECIAL_PATHS.startup) : [];
+  const items = startupItems();
   const nameOf = (id: ServiceId) => t(`service.${id}.name`);
   const sorted = [...SERVICE_IDS].sort((a, b) => nameOf(a).localeCompare(nameOf(b), i18n.language));
   const normal = SERVICE_IDS.filter((id) => (SERVICES[id].startup as string) !== 'disabled');
   const vital = SERVICE_IDS.filter(isVital);
-  const mode = same(services, normal) && disabled.length === 0 ? 'normal' : same(services, vital) && items.every(({ name }) => disabled.includes(name)) ? 'diagnostic' : 'selective';
+  const mode = same(services, normal) && disabled.length === 0 ? 'normal' : same(services, vital) && items.every(({ id }) => disabled.includes(id)) ? 'diagnostic' : 'selective';
   const hasChanges = !same(services, savedServices) || boot !== savedBoot || !same(disabled, startupSettings.settings.disabled);
 
   const choose = (next: 'normal' | 'diagnostic') => () => {
     setServices(next === 'normal' ? normal : vital);
-    setDisabled(next === 'normal' ? [] : items.map(({ name }) => name));
+    setDisabled(next === 'normal' ? [] : items.map(({ id }) => id));
   };
   const save = () => {
     for (const id of SERVICE_IDS) {
@@ -87,9 +87,9 @@ export const SystemConfigurationWindow: React.FC<SingleWindowProps> = ({ windowI
                   <Checkbox label={t('config.loadServices')} checked={services.length > vital.length} onChange={({ target }) => setServices(target.checked ? normal : vital)} />
                   <Checkbox
                     label={t('config.loadStartup')}
-                    checked={items.some(({ name }) => !disabled.includes(name))}
+                    checked={items.some(({ id }) => !disabled.includes(id))}
                     disabled={items.length === 0}
-                    onChange={({ target }) => setDisabled(target.checked ? [] : items.map(({ name }) => name))}
+                    onChange={({ target }) => setDisabled(target.checked ? [] : items.map(({ id }) => id))}
                   />
                   <Radio label={t('config.originalBoot')} checked={boot === savedBoot} onChange={() => setBoot(savedBoot)} />
                 </div>
@@ -171,31 +171,30 @@ export const SystemConfigurationWindow: React.FC<SingleWindowProps> = ({ windowI
                       </tr>
                     </thead>
                     <tbody>
-                      {items.map(({ name, path, type }) => (
-                        <tr key={path}>
+                      {items.map(({ id, name, path, command, location }) => (
+                        <tr key={id}>
                           <td>
                             <Checkbox
                               label={
                                 <>
-                                  {type === 'file' && <img src={pickIcon(fileIconSet(path), 16)} alt="" />}
-                                  {name.replace(/\.lnk$/i, '')}
+                                  <img src={pickIcon(fileIconSet(path ?? command.replace(/"/g, '')), 16)} alt="" />
+                                  {name}
                                 </>
                               }
-                              checked={!disabled.includes(name)}
-                              onChange={({ target }) => setDisabled(target.checked ? disabled.filter((other) => other !== name) : [...disabled, name])}
+                              checked={!disabled.includes(id)}
+                              onChange={({ target }) => setDisabled(target.checked ? disabled.filter((other) => other !== id) : [...disabled, id])}
                             />
                           </td>
-                          <td>{/\.lnk$/i.test(name) ? fs.readFile(path) : path}</td>
-                          <td>Startup</td>
+                          <td>{command}</td>
+                          <td>{location}</td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
-                  {items.length === 0 && <p className={styles.empty}>{t('config.noItem')}</p>}
                 </div>
                 <div className={styles.buttons}>
                   <Button disabled={items.length === 0} onClick={() => setDisabled([])}>{t('config.enableAll')}</Button>
-                  <Button disabled={items.length === 0} onClick={() => setDisabled(items.map(({ name }) => name))}>{t('config.disableAll')}</Button>
+                  <Button disabled={items.length === 0} onClick={() => setDisabled(items.map(({ id }) => id))}>{t('config.disableAll')}</Button>
                 </div>
               </div>
             ),

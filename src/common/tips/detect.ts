@@ -24,6 +24,7 @@ export const BY_PAGE: Record<string, string> = {
   'www.catalogue-windows.pc/': 'portail-msn',
   'www.astuces-xp.pc/': 'astuces-xp',
   'www.bidouille.pc/sujet/2': 'forum-bidouille',
+  'www.cherche-tout.pc/': 'cherche-tout',
   'vincent.douay.pc/contact': 'portfolio-vincent',
   'www.windowsupdate.pc/historique': 'windows-update-historique',
 };

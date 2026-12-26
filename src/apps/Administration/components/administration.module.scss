@@ -593,6 +593,10 @@
   min-height: 0;
 
   .list {
+    // Une longue commande défile dans la liste, sans élargir la fenêtre.
+    width: 0;
+    min-width: 100%;
+    box-sizing: border-box;
     flex: 1 1 0;
     border: 1px solid var(--field-edge, #7f9db9);
   }

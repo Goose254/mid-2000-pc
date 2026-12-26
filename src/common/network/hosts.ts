@@ -7,7 +7,7 @@ import { FIREWALL_DEFAULTS, FirewallSettings } from '../stores/securityStore';
 import type { UserAccount } from '../stores/usersStore';
 import { useUsersStore } from '../stores/usersStore';
 import { readStored } from '../utils/storage';
-import { currentMachine, MachineId, MACHINES, otherMachine } from './machine';
+import { currentMachine, MachineId, MACHINES, neighbours } from './machine';
 import { machinePower } from './power';
 
 export const ROUTER_ADDRESS = '192.168.1.1';
@@ -36,15 +36,15 @@ export const hostInfo = (id: MachineId): Host => {
 export const findHost = (target: string): Host | null => {
   const wanted = target.trim().replace(/^\\\\/, '').toLowerCase();
   if (['localhost', '127.0.0.1', '.'].includes(wanted)) return hostInfo(currentMachine());
-  return [currentMachine(), otherMachine()].map(hostInfo).find(({ name, address }) => wanted === name.toLowerCase() || wanted === address) ?? null;
+  return neighbours().map(hostInfo).find(({ name, address }) => wanted === name.toLowerCase() || wanted === address) ?? null;
 };
 
 /** Répond-il ? Les deux doivent avoir leur connexion au réseau local, et Windows doit tourner. */
 export const isReachable = (host: Host): boolean =>
-  isSelf(host) || (isOnline() && settingsOf('mid-2000-pc-network-v1', host.id).isLanEnabled !== false && machinePower(host.id) === 'up');
+  isSelf(host) || (neighbours().includes(host.id) && isOnline() && settingsOf('mid-2000-pc-network-v1', host.id).isLanEnabled !== false && machinePower(host.id) === 'up');
 
 /** Ordinateurs du groupe de travail qui répondent, celui-ci compris. */
-export const visibleHosts = (): Host[] => [currentMachine(), otherMachine()].map(hostInfo).filter(isReachable).sort((a, b) => a.name.localeCompare(b.name));
+export const visibleHosts = (): Host[] => neighbours().map(hostInfo).filter(isReachable).sort((a, b) => a.name.localeCompare(b.name));
 
 export const hasService = (host: Host, id: ServiceId): boolean => {
   if (isSelf(host)) return serviceState(id).isRunning;

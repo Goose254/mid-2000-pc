@@ -1,19 +1,11 @@
 import type { Page } from '@playwright/test';
 import { expect, readDisk, test, XpDesktop } from './fixtures';
-import { install } from './installs';
+import { install, removeFromControlPanel } from './installs';
 
 /** Entrées du menu Démarrer > Tous les programmes. */
 const openAllPrograms = async (xp: XpDesktop) => {
   await xp.startButton.click();
   await xp.page.getByText('Tous les programmes').click();
-};
-
-const removeFromControlPanel = async (xp: XpDesktop, name: string) => {
-  await xp.run('appwiz.cpl');
-  const list = xp.window('Ajouter ou supprimer des programmes');
-  await list.getByText(name).first().click();
-  await list.getByRole('button', { name: 'Modifier/Supprimer' }).click();
-  return xp.window(`Désinstallation de ${name}`);
 };
 
 /** Un point du champ de Rondépi, en pixels depuis son coin. */

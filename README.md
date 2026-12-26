@@ -74,6 +74,11 @@ complet avec ses fenêtres, sa barre des tâches et son menu Démarrer.
   PC redémarre dessus, et KolibriOS prend la place de Windows avec son bureau et
   ses vingt-cinq jeux. On change la disquette par la façade du PC, et les deux
   systèmes s'y laissent des fichiers.
+- **L'ordinateur de Mamie Josette** : elle écrit que son PC ne marche plus, et sa
+  tour attend à côté du bureau une fois le vôtre éteint. On y branche l'écran, et on
+  répare avec les outils de Windows : mode sans échec, Gestionnaire de périphériques,
+  `msconfig`, Registre, Restauration du système. Aucune liste ne dit quoi faire : on
+  rend l'ordinateur, et elle répond par courrier.
 - **Que faire ici ?** [A-ESSAYER.md](A-ESSAYER.md) dit, pour chaque chose à
   essayer, où aller, quoi faire et ce qui se passe. Le site « Astuces XP » du
   simulateur montre le même inventaire et coche ce qui a été essayé.
@@ -228,8 +233,8 @@ vraies adresses ouvertes dans Internet Explorer, demandées à archive.org. « G
 Outils système) montre chaque élément, l'exporte, le réimporte et le supprime ;
 une nouvelle clé se déclare dans `src/apps/StorageManager/catalog.ts`.
 
-**Les deux ordinateurs** (`src/common/network/`). Une page est PC-2005 ou SALON
-(`?pc=salon`) ; un verrou du navigateur (Web Locks) garantit qu'un seul écran
+**Les ordinateurs** (`src/common/network/`). Une page est PC-2005, SALON
+(`?pc=salon`) ou celui de Mamie Josette (`?pc=josette`) ; un verrou du navigateur (Web Locks) garantit qu'un seul écran
 fait marcher chacun. SALON a sa base IndexedDB et ses clés `salon/…`. Chacun lit
 les réglages de l'autre et lui dépose messages et demandes d'arrêt, annoncés par
 l'événement `storage`. Les dossiers partagés de l'autre ont leur reflet dans
@@ -237,6 +242,12 @@ l'événement `storage`. Les dossiers partagés de l'autre ont leur reflet dans
 droit sur son disque, sous son verrou, si aucune page ne le montre. Le Bureau à distance est une `iframe` sur la page de
 SALON : il range sa session (programmes, places, textes non enregistrés), rend
 le verrou, et la rouvre de l'autre côté.
+
+**Le PC de Mamie Josette.** `src/josette/prepare.ts` écrit son disque et ses réglages
+avant le premier démarrage, avec les programmes indésirables de `src/apps/Junk/`. Ce
+sont de vrais fichiers, de vraies valeurs `Run` et un vrai pilote : rien ne sait qu'on
+répare. `verdict.ts` regarde l'état du PC au moment de le rendre, et `letters.ts` en
+tire la lettre.
 
 **Images et sons d'origine.** Icônes, thème Luna, cartes, sons et personnages
 viennent d'un CD de Windows XP, lus par `tools/xp-assets/` (Python) sans rien

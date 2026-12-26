@@ -2,12 +2,9 @@ import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { UpdateDriverLaunchArgs } from '@/apps/Administration/devices/launchArgs';
-import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
-import { openPath } from '@/apps/openPath';
 import { startScheduler } from '@/apps/ScheduledTasks/scheduler';
 import { startSystemRestore } from '@/apps/SystemRestore/session';
 import { devicesWithoutDriver } from '@/common/drivers/install';
-import { useFsStore } from '@/common/fs';
 import { isRemoteSession } from '@/common/network/link';
 import { BASIC_MODES, isSameSize } from '@/common/screen/screenModes';
 import { changeScreen, useScreenStore } from '@/common/screen/screenStore';
@@ -18,7 +15,6 @@ import { useBalloonStore } from '@/common/stores/balloonStore';
 import { useLanStatus, useNetworkStore } from '@/common/stores/networkStore';
 import { isAtRisk, useSecurityStore } from '@/common/stores/securityStore';
 import { logEvent } from '@/common/stores/eventLogStore';
-import { useStartupStore } from '@/common/stores/startupStore';
 import { useSystemStore } from '@/common/stores/systemStore';
 import { readStored, writeStored } from '@/common/utils/storage';
 
@@ -99,21 +95,24 @@ export const SessionAlerts: React.FC = () => {
   useEffect(startScheduler, []);
   useEffect(startSystemRestore, []);
 
-  // Dossier « Démarrage » ; Maj enfoncée pendant l'ouverture de la session l'ignore.
+  // Dossier « Démarrage » et clés `Run` ; Maj enfoncée pendant l'ouverture de la session l'ignore.
   useEffect(() => {
     let isSkipped = false;
+    let isOpen = true;
     const watch = ({ key }: KeyboardEvent) => {
       isSkipped ||= key === 'Shift';
     };
     window.addEventListener('keydown', watch);
     const timer = window.setTimeout(() => {
       window.removeEventListener('keydown', watch);
-      const fs = useFsStore.getState();
-      const { disabled } = useStartupStore.getState().settings;
-      if (isSkipped || useSystemStore.getState().isSafeMode || !fs.exists(SPECIAL_PATHS.startup)) return;
-      fs.readDir(SPECIAL_PATHS.startup).filter(({ name }) => !disabled.includes(name)).forEach(({ path }) => openPath(path));
+      if (isSkipped || useSystemStore.getState().isSafeMode) return;
+      void import('@/apps/SystemTools/startupItems').then(
+        ({ runStartupItems }) => isOpen && runStartupItems(),
+        (error: unknown) => console.error('Programmes du démarrage introuvables', error)
+      );
     }, STARTUP_MS);
     return () => {
+      isOpen = false;
       window.clearTimeout(timer);
       window.removeEventListener('keydown', watch);
     };

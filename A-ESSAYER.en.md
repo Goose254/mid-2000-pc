@@ -695,6 +695,12 @@ place where the thing happens. Tests check that every program and every page has
 - **How**: Choose "Pop-up Blocker Settings...", type the address of a site, then "Add".
 - **Result**: Its ads open without going through the Information Bar. "Remove" blocks them again.
 
+<!-- cherche-tout : www.cherche-tout.pc/ -->
+### Search for anything on Cherche-Tout
+- **Where**: Internet Explorer > www.cherche-tout.pc
+- **How**: Type whatever you like in the box, then "FIND IT!".
+- **Result**: A fridge, a cow and a fiancé, in that order, whatever the question.
+
 <!-- page-perso -->
 ## Your home page
 
@@ -1346,6 +1352,30 @@ place where the thing happens. Tests check that every program and every page has
 - **How**: Click "Divide by zero" or "Read outside memory".
 - **Result**: "souffrepc.exe - Application Error" with a code and an address. The error is logged in Event Viewer too.
 
+<!-- pc-josette-brancher -->
+### Start Grandma Josette's computer
+- **Where**: The dark screen, after "Turn Off Computer" in the Start menu
+- **How**: Click the beige tower at the bottom left, then "Plug the screen into her tower".
+- **Result**: Her computer starts instead of yours, with its own disk and settings, and stops at a blue screen. Yours waits, untouched.
+
+<!-- pc-josette-photos -->
+### Find the pictures of Minou
+- **Where**: Grandma Josette's computer
+- **How**: Read the note Kévin left on the desktop. Put the six pictures back in "My Pictures", then give the computer back.
+- **Result**: She no longer mentions them in her letter: she is busy looking at them.
+
+<!-- pc-josette-rendre -->
+### Give Grandma Josette a computer that works
+- **Where**: Grandma Josette's computer, once turned off
+- **How**: Repair it with the tools of Windows: safe mode, msconfig, Add or Remove Programs, System Restore... Turn it off, click your tower, then "Give the computer back".
+- **Result**: One minute later, she writes in Outlook Express what she thinks of it. If it is still sick, the computer comes back.
+
+<!-- pc-josette-parfait -->
+### Forget nothing on Grandma Josette's computer
+- **Where**: Grandma Josette's computer
+- **How**: Give it back with sound, the printer, a peaceful wallpaper, and the bird still on its branch.
+- **Result**: A letter without a single complaint. To start over, send her a message about her computer: Kévin has been back.
+
 <!-- coulisses -->
 ## Behind the scenes
 
@@ -1438,6 +1468,12 @@ place where the thing happens. Tests check that every program and every page has
 - **Where**: UXTheme Multi-Patcher
 - **How**: Insert the Windows CD, close its menu, click "Patch", then "Retry".
 - **Result**: Windows takes the original back from the CD. With no Windows CD, it says the CD is wrong.
+
+<!-- registre-run : regedit.exe, msconfig.exe -->
+### Start a program at logon from the Registry
+- **Where**: Start > Run > regedit, key HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run
+- **How**: Create a string value "Minesweeper", set it to `winmine.exe`, then log off and back on.
+- **Result**: Minesweeper opens by itself. It also shows up on the Startup tab of msconfig, where one checkbox stops it.
 
 <!-- deux-pc -->
 ## With two computers

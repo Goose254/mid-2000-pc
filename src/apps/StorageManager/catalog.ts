@@ -6,7 +6,7 @@ export type Group = (typeof GROUPS)[number];
 /** Ce que l'on perd en supprimant l'élément ; chacun a sa phrase dans les catalogues de textes. */
 export type Effect =
   | 'settings' | 'history' | 'scores' | 'game' | 'users' | 'administrator' | 'mail' | 'contacts' | 'web' | 'installed' | 'components' | 'tasks' | 'registry'
-  | 'devices' | 'events' | 'clipbook' | 'marker' | 'restore' | 'point' | 'cmos' | 'clock' | 'disk' | 'content' | 'link' | 'language' | 'licences' | 'tried' | 'unknown';
+  | 'devices' | 'events' | 'clipbook' | 'marker' | 'restore' | 'point' | 'cmos' | 'clock' | 'disk' | 'content' | 'link' | 'language' | 'licences' | 'tried' | 'josette' | 'unknown';
 
 /** `text` n'est pas du JSON : la valeur est lue telle quelle. */
 export type Shape = 'object' | 'array' | 'number' | 'string' | 'boolean' | 'text' | 'any';
@@ -26,7 +26,7 @@ export interface Entry {
 export const hasOwn = (value: object, key: string): boolean => Object.prototype.hasOwnProperty.call(value, key);
 
 const PREFIX = 'mid-2000-pc-';
-/** Langue du site, commune aux deux ordinateurs : seule clé qui n'est à aucun des deux. */
+/** Langue du site, commune à tous les ordinateurs : seule clé qui n'est à aucun d'eux. */
 export const LANGUAGE_KEY = 'i18nextLng';
 export const RESTORE_INDEX = `${PREFIX}restore-v1`;
 
@@ -69,6 +69,7 @@ export const CATALOG: Record<string, Entry> = {
     licences: { effect: 'licences', counts: 'owned' },
     shareware: {},
     tried: { effect: 'tried', counts: 'tried' },
+    josette: { effect: 'josette', counts: 'letters' },
   }),
   ...usual('internet', {
     browser: { effect: 'web', counts: 'visits' }, web: { effect: 'web', counts: 'visits' }, 'web-options': {},

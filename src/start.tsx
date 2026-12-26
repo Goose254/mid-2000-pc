@@ -27,7 +27,7 @@ export const start = (): void => {
   receiveMessages();
   startSharing();
   awaitCalls();
-  if (currentMachine() === 'salon') document.title = hostInfo('salon').name;
+  if (currentMachine() !== 'bureau') document.title = hostInfo(currentMachine()).name;
   const { stage, programs } = resumeSession();
 
   alignContextMenu();

@@ -46,6 +46,7 @@ export const PAGES: Record<string, string> = {
   'www.windowsupdate.pc/installer': 'update-install',
   'www.windowsupdate.pc/historique': 'update-history',
   'www.catalogue-windows.pc/': 'catalog',
+  'www.cherche-tout.pc/': 'cherche-tout',
   'www.msn.pc/': 'msn',
   'www.essayez-moi.pc/': 'shareware',
   'www.essayez-moi.pc/rondepi': 'shareware-rondepi',

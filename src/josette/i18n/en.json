@@ -1,0 +1,109 @@
+{
+    "computer": "The living room computer",
+    "photo": {
+        "clavier": "MINOU TYPES A LETTER.jpg",
+        "carton": "MINOU IN THE OLD BOX.jpg",
+        "tarte": "MINOU STOLE NOTHING.jpg",
+        "fenetre": "MINOU WAITS FOR THE MAILMAN.jpg",
+        "pouce": "MINOU AND MY THUMB.jpg",
+        "sapin": "MINOU IS THE TREE.jpg",
+        "merci": "MINOU SAYS THANK YOU.jpg"
+    },
+    "link": {
+        "fridge": "WIN A FRIDGE !!.url",
+        "games": "Free Games.url",
+        "ringtones": "FREE RINGTONES.url",
+        "love": "Dating in your area.url"
+    },
+    "note": {
+        "name": "READ THIS GRANDMA (Kevin).txt",
+        "text": "Hi grandma!\n\ndon't worry I optimized EVERYTHING while you were making the pie :-)\n\n- I put in the latest graphics driver, it's a beta, you're the only\n  one in the family who has it. just needs a restart (I didn't have\n  time)\n- I put in an antivirus, it found 847 viruses in the first minute,\n  proof you needed it\n- the internet goes faster with the bars at the top\n- I turned off the printer service, it was eating RAM\n- and the sound too, since grandpa was grumbling\n- your cat photos were taking up all the room in My Pictures, I put\n  them somewhere safe. so safe you have to show hidden files lol\n- and I gave you a bird\n\nif there's a problem don't call me, I have a math test\n\nKévin"
+    },
+    "document": {
+        "tart": {
+            "name": "PLUM PIE.txt",
+            "text": "PLUM PIE (THE ONE YOU LIKE)\n\nTHE CRUST\n  2 CUPS OF FLOUR\n  A STICK OF BUTTER, TAKEN OUT EARLY\n  A LITTLE WATER, A PINCH OF SALT\n\nON TOP\n  TWO POUNDS OF PLUMS\n  SUGAR\n  SEMOLINA AT THE BOTTOM, OR IT GOES SOGGY\n\nCUT THE PLUMS IN HALF, PACK THEM TIGHT.\nHOT OVEN, AND KEEP AN EYE ON IT.\n\nDO NOT LEAVE TO COOL NEAR MINOU."
+        },
+        "codes": {
+            "name": "MY CODES.txt",
+            "text": "COMPUTER: NO CODE, OR I FORGET IT\nINTERNET: IT IS ALREADY IN THERE\nGARAGE DOOR: THE KEY IS UNDER THE POT\nSAFE: I AM NOT WRITING IT HERE, YOUR GRANDFATHER SAYS NO"
+        },
+        "shopping": {
+            "name": "ASK THE CHILD.txt",
+            "text": "WHY THE WINDOW GOES ALL SMALL\nWHERE PICTURES GO WHEN YOU SAVE THEM\nHOW YOU WIN AT SOLITAIRE\nWHETHER YOU CAN TURN THE SCREEN OFF DURING A STORM"
+        }
+    },
+    "mail": {
+        "titan": {
+            "from": "SecuriMax International",
+            "subject": "FINAL REMINDER: 847 THREATS",
+            "body": "Dear JOSETTE,\n\nYour 847 threats are doing well and send their regards.\n\nFor €49.90, they would be gone by now.\n\nThe AntiVirus Titan 2006 team"
+        },
+        "irma": {
+            "from": "Madame Irma",
+            "subject": "Josette, I dreamed about you",
+            "body": "Josette,\n\nLast night I saw a beige tower, a cat and a young man in a hurry.\nI also saw someone patient who fixes everything. I did not see their rates.\n\nFor the rest of the dream: €1.35 a minute.\n\nMadame Irma"
+        },
+        "kevin": {
+            "from": "Kévin",
+            "subject": "your computer is awesome now",
+            "body": "grandma!\n\nI left a file on your desktop with everything I did, read it before you touch anything\n\nthe bars in the internet are normal, the windows opening by themselves are normal too, it's called comfort\n\nthanks for the pie\n\nlater\nKévin"
+        },
+        "welcome": {
+            "from": "Toile 2000",
+            "subject": "Welcome to Toile 2000, Josette",
+            "body": "Hello Josette,\n\nYour connection is open. It can do anything, unless somebody is on the phone.\n\nToile 2000"
+        }
+    },
+    "letter": {
+        "arrival": {
+            "subject": "MY COMPUTER",
+            "body": "DEAR,\n\nI AM WRITING FROM THE NEIGHBOR'S. EVER SINCE KÉVIN CAME BY ON SUNDAY, MY COMPUTER TURNS ON, GOES ALL BLUE, AND STARTS OVER.\n\nYOUR GRANDFATHER DROPPED IT OFF NEXT TO YOUR DESK. YOU WILL SEE THE TOWER ONCE YOU HAVE TURNED YOURS OFF: THERE IS ONLY ONE SCREEN, YOU HAVE TO PLUG IT IN THERE.\n\nMOST OF ALL I WOULD LIKE THE PICTURES OF MINOU BACK. THERE ARE SIX, COUNTING THE ONE WITH MY THUMB.\n\nMAKE YOURSELF AT HOME, BUT LEAVE THE LITTLE BIRD. THAT ONE I LIKE.\n\nLOVE\nGRANDMA"
+        },
+        "happy": {
+            "subject": "IT WORKS!!!",
+            "start": "DEAR,\n\nIT TURNS ON, IT HAS STOPPED SHOUTING, AND I HAVE MY SOLITAIRE BACK. I WON LAST NIGHT, FOR THE FIRST TIME. MINOU IS MY WITNESS, I AM SENDING YOU THE PICTURE.",
+            "end": "I PUT IN THE PIE RECIPE TOO. YOU BRING THE PLUMS.\n\nIF IT EVER STARTS AGAIN, MAY I WRITE TO YOU? KÉVIN IS COMING BACK IN TWO WEEKS.\n\nLOVE\nGRANDMA"
+        },
+        "back": {
+            "subject": "YOUR GRANDFATHER IS BRINGING IT BACK",
+            "start": "DEAR,\n\nYOU ARE KIND TO HAVE LOOKED AT IT, BUT IT IS STILL A LITTLE SICK.",
+            "end": "YOUR GRANDFATHER IS ALREADY IN THE CAR, HE WILL PUT IT BACK NEXT TO YOUR DESK. DO NOT RUSH, I HAVE MY CROSSWORDS.\n\nLOVE\nGRANDMA"
+        },
+        "waiting": "DEAR,\nMY COMPUTER IS STILL AT YOUR PLACE, NEXT TO YOUR DESK. TAKE YOUR TIME, THE NEIGHBOR IS LENDING ME HERS.\nLOVE\nGRANDMA",
+        "again": "DEAR,\nWHAT GOOD TIMING. KÉVIN CAME BACK TO \"FINISH THE JOB\", AND IT IS JUST LIKE THE FIRST TIME: THE BLUE, THE WINDOWS, AND NOT ONE PICTURE LEFT.\nYOUR GRANDFATHER DROPPED IT OFF, IT IS NEXT TO YOUR DESK.\nLOVE\nGRANDMA",
+        "trouble": {
+            "noBoot": "WHEN I TURN IT ON, IT NEVER GETS TO THE PAGE WITH MY NAME ON IT.",
+            "password": "IT WANTS A PASSWORD. I TRIED MINOU, THEN MINOU IN CAPITALS. IF YOU SET ONE, YOU SHOULD TELL ME, OR BETTER, TAKE IT AWAY.",
+            "titan": "THE MAN IN RED CAME BACK THE MOMENT I SAT DOWN. HE COUNTED 847 DISEASES AND HE WANTS €49.90. YOUR GRANDFATHER WAS ALREADY LOOKING FOR HIS CARD.",
+            "ads": "WINDOWS STILL OPEN ALL BY THEMSELVES. I HAVE WON THREE FRIDGES. I DO NOT KNOW WHERE TO PUT THEM.",
+            "bars": "ON THE INTERNET THERE ARE STILL BARS AT THE TOP, WITH LITTLE FACES JUMPING UP AND DOWN. THERE IS NOT MUCH ROOM LEFT FOR THE PAGE.",
+            "home": "THE INTERNET STILL STARTS WITH THAT CHERCHE-TOUT. I ASKED IT FOR THE WEATHER, IT OFFERED ME A FIANCÉ.",
+            "photos": "AND I STILL CANNOT FIND ALL THE PICTURES OF MINOU. I LOOKED IN \"MY PICTURES\", LIKE YOU SHOWED ME. KÉVIN SAYS THEY ARE ON THE COMPUTER, \"SOMEWHERE SAFE\".",
+            "photosLost": "ABOUT THE MISSING PICTURES OF MINOU, DO NOT WORRY: YOUR GRANDFATHER HAD BURNED A CD WITHOUT TELLING ME. THEY ARE ALL ON IT, EVEN THE THUMB.",
+            "stranger": "I DO NOT RECOGNIZE A THING: IT NO LONGER CALLS ME MAMIE JOSETTE. IT LOOKS LIKE SOMEBODY ELSE'S COMPUTER, BUT IT IS VERY CLEAN.",
+            "bird": "THE LITTLE BIRD IS GONE. I AM NOT CROSS WITH YOU. I SET THE ALARM CLOCK EVERY QUARTER OF AN HOUR, BUT IT DOES NOT SING AS WELL.",
+            "sound": "IT NO LONGER MAKES ANY NOISE. YOUR GRANDFATHER THINKS THAT IS JUST FINE.",
+            "printer": "IT WILL NOT PRINT ANYMORE. I COPIED YOUR MESSAGE BY HAND FOR THE FRIDGE DOOR.",
+            "wallpaper": "IN THE BACK IT STILL SAYS IN BIG LETTERS THAT I AM IN DANGER. I PUT A DOILY OVER THE SCREEN.",
+            "trails": "THE ARROW STILL HAS ITS LITTLE ONES FOLLOWING IT. MINOU HUNTS THEM, THE SCREEN IS COVERED IN PAW PRINTS."
+        }
+    },
+    "tower": {
+        "label": "Grandma Josette's computer",
+        "note": "Broken.\nThank you dear!\nGrandma",
+        "own": "Your computer",
+        "ownNote": "Waiting for you, turned off.",
+        "title": "Grandma Josette's tower",
+        "text": "Her computer is sitting next to yours. There is only one screen and one keyboard: plug them into her tower to see what is wrong.",
+        "plug": "Plug the screen into her tower",
+        "plugging": "Plugging in...",
+        "ownTitle": "Your tower",
+        "ownText": "Your computer stayed off, with everything in it. Plug it back in for a while, or give hers back to Grandma Josette: she will write to tell you what she thinks.",
+        "unplug": "Plug the screen back into your tower",
+        "giveBack": "Give the computer back to Grandma Josette",
+        "close": "Close",
+        "inUse": "Grandma Josette's computer is already on in another tab.",
+        "failed": "The browser does not have enough room left for one more computer. \"Local Storage Management\", in Control Panel, helps you make some."
+    }
+}

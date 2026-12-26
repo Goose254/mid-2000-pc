@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import styles from './WindowsXPLogonScreen.module.scss';
 import { useTranslation } from 'react-i18next';
+import { unreadCount } from '@/apps/Mail/unread';
 import { useUsersStore } from '@/common/stores/usersStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import ShutdownIcon from '@/assets/icons/shut-down.svg';
@@ -23,6 +24,13 @@ export const WindowsXPLogonScreen: React.FC<WindowsXPLogonScreenProps> = ({ onLo
   // « Changer d'utilisateur » : la session du compte est ouverte derrière cet écran.
   const currentUserId = useUsersStore((state) => state.currentUserId);
   const programCount = useWindowsStore((state) => new Set(state.windows.map((window) => window.appPid)).size);
+
+  const [unread] = useState(unreadCount);
+  const statusOf = (id: string): string | undefined => {
+    if (id === currentUserId && programCount > 0) return t('logon.programs', { count: programCount });
+    // Le courrier est celui de l'ordinateur : le premier compte l'annonce.
+    return id === users[0].id && unread > 0 ? t('logon.unread', { count: unread }) : undefined;
+  };
 
   /** Compte protégé dont on tape le mot de passe. */
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -67,7 +75,7 @@ export const WindowsXPLogonScreen: React.FC<WindowsXPLogonScreenProps> = ({ onLo
             isSelected={user.id === selectedId}
             isDimmed={selectedId !== null && user.id !== selectedId}
             onSelect={() => setSelectedId(user.id)}
-            status={user.id === currentUserId && programCount > 0 ? t('logon.programs', { count: programCount }) : undefined}
+            status={statusOf(user.id)}
             onLogin={() => onLogin(user.id)}
           />
         ))}

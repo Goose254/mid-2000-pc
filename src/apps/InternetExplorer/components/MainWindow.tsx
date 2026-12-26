@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import styles from './browser.module.scss';
 
 import { openHelp } from '@/apps/HelpCenter/openHelp';
+import { ToolBars } from '@/apps/Junk/ToolBars';
 import type { MailLaunchArgs } from '@/apps/Mail/main';
 import { SearchDialog } from '@/apps/Notepad/components/SearchDialog';
 import type { SearchOptions } from '@/apps/Notepad/textSearch';
@@ -409,6 +410,7 @@ export const InternetExplorerMainWindow: React.FC<SingleWindowProps<InternetExpl
         </AddressBar>
       )}
 
+      <ToolBars onNavigate={navigate} />
       <InformationBar popups={popups} />
       <div className={styles.body} onClickCapture={popups.override}>
         {panel && <SidePanel kind={panel} onNavigate={navigate} onAddFavorite={() => openFavoriteDialog()} onClose={() => setPanel(null)} />}

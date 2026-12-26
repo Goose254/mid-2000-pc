@@ -6,6 +6,7 @@ import './index.css';
 import { protectDisk } from './common/fs/persistence';
 import { hostInfo } from './common/network/hosts';
 import { LINK, readRemote } from './common/network/link';
+import { currentMachine } from './common/network/machine';
 import { waitForMachine } from './common/network/presence';
 import type { SavedSession } from './common/network/session';
 import { useUsersStore } from './common/stores/usersStore';
@@ -30,10 +31,10 @@ const resume = (): void => {
   window.location.reload();
 };
 
-/** Cette page montre SALON sans le faire marcher : un autre écran s'en sert. */
+/** Cette page montre l'ordinateur sans le faire marcher : un autre écran s'en sert. */
 export const showAway = (): void => {
   protectDisk();
-  document.title = hostInfo('salon').name;
+  document.title = hostInfo(currentMachine()).name;
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <I18nextProvider i18n={i18n}>

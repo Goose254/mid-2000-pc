@@ -20,7 +20,7 @@ import { onSessionReset } from '../session';
 import { tried } from '../tips/triedStore';
 import { hostInfo, sharesFiles } from './hosts';
 import { LINK } from './link';
-import { currentMachine, localKey, otherMachine } from './machine';
+import { currentMachine, localKey, neighbours, otherMachine } from './machine';
 import { lockName } from './presence';
 import { receive, send } from './wire';
 
@@ -128,7 +128,7 @@ export const startSharing = (): void => {
   reconnect();
   onSessionReset(reconnect);
   // Sans verrous, rien ne dit si l'autre ordinateur est ouvert : son disque pourrait en pâtir.
-  if (!navigator.locks) return;
+  if (!navigator.locks || neighbours().length === 1) return;
 
   receive('write', async ({ id, share, changes }) => {
     if (!applied.has(id)) {

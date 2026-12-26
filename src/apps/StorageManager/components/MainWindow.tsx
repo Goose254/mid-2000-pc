@@ -8,7 +8,7 @@ import type { SingleWindowProps } from '@/apps/singleWindowApp';
 import { Tree } from '@/apps/SystemTools/components/Tree';
 import { flushFs } from '@/common/fs';
 import { isRemoteSession } from '@/common/network/link';
-import { currentMachine, otherMachine } from '@/common/network/machine';
+import { currentMachine } from '@/common/network/machine';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import { useWindowKeys } from '@/common/utils/useWindowKeys';
 import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
@@ -153,7 +153,7 @@ export const StorageManagerMainWindow: React.FC<SingleWindowProps> = ({ windowId
         .then((outcome) => {
           if (outcome === 'done') return;
           setIsBusy(false);
-          if (outcome === 'inUse') show('error', t('inUse', { name: machineName(otherMachine()) }));
+          if (typeof outcome === 'object') show('error', t('inUse', { name: machineName(outcome.inUse) }));
           else show('error', t('failed'), () => restart());
         });
     });

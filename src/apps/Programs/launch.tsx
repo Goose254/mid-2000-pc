@@ -5,6 +5,7 @@ import { recordUse } from '@/common/stores/programUseStore';
 import { useRecentDocumentsStore } from '@/common/stores/recentDocumentsStore';
 import { useWindowsStore } from '@/common/stores/windowsStore';
 import type { AppInstanceControl, AppTemplate } from '@/common/types/appTemplate';
+import { junkOf } from '../Junk/catalog';
 import { FIXED_WINDOW, SingleWindowProps } from '../singleWindowApp';
 import { ProgramWindow } from './components/ProgramWindow';
 import type { ProgramFile } from './exe/format';
@@ -70,6 +71,8 @@ type Run = (pid: string, file: ProgramFile, args: ProgramLaunchArgs) => AppInsta
 const loadNative = async (id: string): Promise<Run | null> => {
   const hideHourglass = showHourglass();
   try {
+    // Les programmes que Kévin a laissés chez Mamie Josette ne se louent pas à la minute.
+    if (junkOf(id)) return await (await import('../Junk/run')).loadJunk(id);
     return await (await import('../Shareware/run')).loadNative(id);
   } finally {
     hideHourglass();

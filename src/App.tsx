@@ -42,6 +42,7 @@ import { ShutdownNotice } from './components/organisms/NetworkNotices/ShutdownNo
 import { applyEffects, useEffectsStore } from './common/stores/effectsStore';
 import { logEvent } from './common/stores/eventLogStore';
 import { onWindowsStarted } from './common/windowsStart';
+import { Tower } from './josette/components/Tower';
 import { applyColorScheme } from './styles/colorScheme';
 
 export type BootStage =
@@ -330,6 +331,7 @@ function App({ initialStage }: { initialStage: BootStage }) {
         {renderStage()}
         {power === 'up' && bootStage !== 'logoff' && <ShutdownNotice />}
         {bootStage === 'desktop' && !isLocked && <MessengerService />}
+        {bootStage === 'poweroff' && <Tower />}
         {(FRONT_STAGES.includes(bootStage) || isStranded) && (
           <PcFront isOn={bootStage !== 'poweroff'} isWindows={isStranded} onReset={pull(restart)} onPower={bootStage === 'poweroff' ? powerOn : pull(cutPower)} />
         )}

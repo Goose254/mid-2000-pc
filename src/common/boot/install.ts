@@ -72,7 +72,7 @@ export const repairedRoot = (before: FsFolderNode, now = systemNow()): FsFolderN
 export const hasWindows = (root: FsFolderNode): boolean => root.fileSystem !== 'none' && system32(root) !== null;
 
 /** Ce qui n'est pas dans Windows : la machine d'abord, puis ce qui est en ligne (page perso, licences, astuces essayées). */
-const KEPT_KEYS = /^mid-2000-pc-(cmos|clock-offset|fs|home-page|licences|tried)-v1$/;
+const KEPT_KEYS = /^mid-2000-pc-(cmos|clock-offset|fs|home-page|josette|licences|tried)-v1$/;
 export const isWindowsKey = (key: string): boolean => /^(mid-2000-pc|desktop|minesweeper)-/.test(key) && !KEPT_KEYS.test(key);
 
 const OOBE_KEY = 'mid-2000-pc-oobe-v1';

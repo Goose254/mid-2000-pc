@@ -1,0 +1,474 @@
+/* Programmes indésirables de 2005 : ils ont chacun leur mauvais goût. */
+.ad {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  height: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  overflow: hidden;
+  font: 13px Verdana, Arial, sans-serif;
+  text-align: center;
+  user-select: none;
+
+  h1 {
+    margin: 0;
+    font: 900 24px/26px 'Arial Black', Arial, sans-serif;
+    white-space: pre-line;
+  }
+
+  p {
+    margin: 0;
+    white-space: pre-line;
+  }
+
+  button {
+    padding: 6px 14px;
+    cursor: var(--cursor-pointer);
+  }
+
+  small {
+    font-size: 7px;
+    opacity: 0.6;
+  }
+}
+
+.frigo {
+  background: repeating-conic-gradient(from 0deg at 50% 50%, #ffef3a 0 15deg, #ff9d00 15deg 30deg);
+  color: #a30000;
+
+  h1 {
+    text-shadow: 2px 2px 0 #fff;
+    animation: blink 0.9s step-end infinite;
+  }
+
+  svg {
+    position: absolute;
+    bottom: 26px;
+    left: 26px;
+    transform: rotate(-7deg);
+  }
+
+  p {
+    align-self: flex-end;
+    width: 58%;
+    padding: 6px;
+    background: rgb(255 255 255 / 85%);
+    font-weight: 700;
+  }
+
+  button {
+    align-self: flex-end;
+    border: 4px outset #ff5a5a;
+    background: #e00000;
+    color: #fff;
+    font: 900 16px 'Arial Black', Arial, sans-serif;
+  }
+}
+
+.meuh {
+  background: linear-gradient(#8fd3ff 0 45%, #6cbf3a 45%);
+  color: #14305c;
+
+  p {
+    padding: 4px 8px;
+    background: #14305c;
+    color: #ffee4a;
+    font: 700 15px Arial, sans-serif;
+  }
+
+  svg {
+    animation: ring 1.2s ease-in-out infinite;
+  }
+
+  button {
+    border: 0;
+    border-radius: 14px;
+    background: #ff4fa0;
+    color: #fff;
+    font-weight: 700;
+  }
+}
+
+/* Une fausse boîte de Windows, un peu trop pressée. */
+.lent {
+  background: #ece9d8;
+  font-family: Tahoma, sans-serif;
+
+  h1 {
+    align-self: stretch;
+    margin: -10px -10px 0;
+    padding: 5px 8px;
+    background: linear-gradient(#e56a5c, #b01212);
+    color: #fff;
+    font: 700 13px Tahoma, sans-serif;
+    text-align: left;
+  }
+
+  p {
+    font-size: 14px;
+  }
+
+  button {
+    border: 1px solid #003c74;
+    border-radius: 3px;
+    background: linear-gradient(#fff, #dcd8c4);
+    animation: blink 0.7s step-end infinite;
+  }
+}
+
+.irma {
+  background: radial-gradient(circle at 50% 40%, #6a1b9a, #1a0733 75%);
+  color: #ffe082;
+
+  h1 {
+    font: italic 700 26px Georgia, serif;
+  }
+
+  button {
+    border: 2px solid #ffe082;
+    background: #4a148c;
+    color: #fff;
+  }
+}
+
+.titan {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding-bottom: 8px;
+  box-sizing: border-box;
+  background: #f4f1ea;
+  font: 11px/14px var(--font-ui-11, Tahoma, sans-serif);
+
+  header {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 12px;
+    background: linear-gradient(90deg, #5e0505, #d42a1c 70%, #ff7a4a);
+    color: #fff;
+  }
+
+  h1 {
+    margin: 0;
+    font: 900 18px/22px 'Arial Black', Arial, sans-serif;
+  }
+
+  p {
+    overflow: hidden;
+    margin: 0;
+    padding: 0 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  header p {
+    padding: 0;
+  }
+
+  .advance {
+    flex-shrink: 0;
+    margin: 0 12px;
+  }
+
+  ul {
+    flex: 1;
+    min-height: 0;
+    margin: 0 12px;
+    padding: 2px;
+    overflow-y: scroll;
+    border: 1px solid #7f9db9;
+    background: #fff;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+    padding: 1px 3px;
+
+    &:nth-child(even) {
+      background: #fff1ee;
+    }
+
+    span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    b {
+      flex-shrink: 0;
+      color: #c01208;
+      font-weight: 400;
+    }
+  }
+
+  footer {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 0 12px;
+
+    strong {
+      flex: 1;
+      color: #c01208;
+      font-weight: 700;
+    }
+
+    button {
+      padding: 4px 10px;
+      border: 1px solid #7a7462;
+      border-radius: 3px;
+      background: linear-gradient(#fff, #dcd8c4);
+      font: inherit;
+    }
+  }
+}
+
+.titan .buy {
+  border-color: #1b5e20;
+  background: linear-gradient(#7edc5a, #2e8b1e);
+  color: #fff;
+  font-weight: 700;
+}
+
+.refusal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px;
+  font: 11px/15px var(--font-ui-11, Tahoma, sans-serif);
+
+  p {
+    flex: 1;
+    margin: 0;
+    white-space: pre-line;
+  }
+
+  div {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    width: 100%;
+  }
+}
+
+.bars {
+  flex-shrink: 0;
+  user-select: none;
+
+  > div {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    height: 26px;
+    padding: 0 8px;
+    overflow: hidden;
+    border-bottom: 1px solid #9a8f78;
+    font: 11px Verdana, Arial, sans-serif;
+  }
+
+  form {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    min-width: 0;
+  }
+
+  input {
+    width: 150px;
+    min-width: 40px;
+    border: 1px solid #c76a00;
+    font: inherit;
+  }
+
+  button {
+    flex-shrink: 0;
+    padding: 1px 7px;
+    border: 1px solid #8a5a10;
+    border-radius: 8px;
+    background: linear-gradient(#fff6d8, #ffb940);
+    color: #5a2a00;
+    font: inherit;
+    cursor: var(--cursor-pointer);
+  }
+
+  [data-bar='cherche'] {
+    background: linear-gradient(#ffe9b0, #ffc24d);
+  }
+
+  [data-bar='smiley'] {
+    background: linear-gradient(#ffd0ea, #ff8fc9);
+  }
+
+  [data-bar='astro'] {
+    background: linear-gradient(#5b2a9a, #2c0f57);
+  }
+}
+
+.faces {
+  display: flex;
+  gap: 3px;
+
+  svg {
+    animation: bounce 0.7s ease-in-out infinite alternate;
+  }
+}
+
+.bars .marquee {
+  flex: 1;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: #ffe25a;
+  white-space: nowrap;
+
+  span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: slide 24s linear infinite;
+  }
+}
+
+/* Dans un coin du Bureau, sous les fenêtres. */
+.bird {
+  position: absolute;
+  right: 26px;
+  bottom: calc(var(--taskbar-height, 30px) + 22px);
+  z-index: 1;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: var(--cursor-pointer);
+  user-select: none;
+
+  time {
+    position: absolute;
+    right: 34px;
+    bottom: 0;
+    padding: 1px 8px;
+    border: 2px solid #6b4522;
+    border-radius: 3px;
+    background: #f7edd2;
+    color: #3a2410;
+    font: 700 15px Georgia, serif;
+  }
+
+  > span {
+    position: absolute;
+    top: -10px;
+    left: 2px;
+    color: #fff;
+    font-size: 18px;
+    text-shadow: 0 0 3px #000;
+    animation: notes 1.6s ease-out forwards;
+  }
+
+  .body {
+    transform-origin: 74px 98px;
+    animation: breathe 3s ease-in-out infinite;
+  }
+
+  .head {
+    transform-origin: 58px 48px;
+    animation: look 7s step-end infinite;
+  }
+
+  .beak {
+    transform-origin: 34px 38px;
+  }
+
+  &[data-singing] .head {
+    animation: none;
+    transform: rotate(14deg);
+  }
+
+  &[data-singing] .beak {
+    animation: beak 0.15s step-end infinite;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes ring {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+
+  70%,
+  90% {
+    transform: rotate(5deg);
+  }
+
+  80% {
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes bounce {
+  to {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes notes {
+  to {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    transform: scaleY(1.025);
+  }
+}
+
+@keyframes look {
+  40% {
+    transform: rotate(-9deg);
+  }
+
+  55% {
+    transform: rotate(6deg);
+  }
+
+  70% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes beak {
+  50% {
+    transform: rotate(16deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad h1,
+  .ad svg,
+  .ad button,
+  .faces svg,
+  .bird * {
+    animation: none;
+  }
+}

@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import i18n from '@/i18n';
 import { mentionsHomePage } from '@/apps/HomePage/address';
+import { currentMachine } from '@/common/network/machine';
 import { onSessionReset } from '@/common/session';
 import { playSound } from '@/common/sound/playSound';
 import { Friend, FRIENDS } from '@/common/stores/contactsStore';
@@ -8,6 +9,7 @@ import { createSettingsStore } from '@/common/stores/settingsStore';
 import { useUsersStore } from '@/common/stores/usersStore';
 import { noteGuest, tried } from '@/common/tips/triedStore';
 import { systemNow } from '@/common/utils/systemClock';
+import { readVisit } from '@/josette/visit';
 import { delaysOf, topicOf } from './conversation';
 
 export const STATUSES = ['online', 'busy', 'brb', 'away', 'phone', 'lunch', 'invisible'] as const;
@@ -121,11 +123,16 @@ export const useMessengerStore = create<MessengerState>((set, get) => {
         playSound('messengerOnline');
       }, 1800);
       later(() => !get().conversations.sophie && receive('sophie', 'first'), SOPHIE_MS);
+      // C'est elle, sur son propre ordinateur.
+      if (currentMachine() === 'josette') return;
       later(() => {
         set({ presence: { ...get().presence, josette: 'online' } });
         announce({ friend: 'josette', kind: 'online', text: '' });
         tried('messenger-mamie');
         playSound('messengerOnline');
+        // Elle prévient quand un courrier attend au sujet de son ordinateur.
+        const letter = currentMachine() === 'bureau' ? readVisit().letters.at(-1) : undefined;
+        if (letter) receive('josette', letter.kind);
       }, JOSETTE_MS);
     },
     signOut: () => {

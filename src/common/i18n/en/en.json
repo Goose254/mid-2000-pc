@@ -27,7 +27,9 @@
             "wrongText": "Please type your password again. Be sure to use the correct uppercase and lowercase letters.",
             "wrongWithHint": "You can click the \"?\" button to see your password hint. Or you can type your password again. Be sure to use the correct uppercase and lowercase letters.",
             "programs_one": "{{count}} program running",
-            "programs_other": "{{count}} programs running"
+            "programs_other": "{{count}} programs running",
+            "unread_one": "{{count}} unread mail message",
+            "unread_other": "{{count}} unread mail messages"
         },
         "loggingOff": "Logging off...",
         "shuttingDown": "Windows is shutting down...",
