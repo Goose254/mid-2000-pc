@@ -73,8 +73,11 @@ test('une partie gagnée fait rebondir les cartes, puis propose de rejouer', asy
   await xp.run('sol');
   const game = xp.window('Solitaire');
   await expect(game.locator('[data-pile="stock"]')).toHaveCount(24);
-  await page.evaluate(() => (window as unknown as { stackDeck: () => void }).stackDeck());
-  await page.keyboard.press('F2');
+  // D'un seul geste : un bruit du disque tirerait au sort entre les deux.
+  await page.evaluate(() => {
+    (window as unknown as { stackDeck: () => void }).stackDeck();
+    (document.activeElement ?? document.body).dispatchEvent(new KeyboardEvent('keydown', { key: 'F2', code: 'F2', bubbles: true, cancelable: true }));
+  });
 
   const home = game.locator('[data-pile^="foundation"]');
   const slot = game.getByRole('button', { name: 'Talon' });

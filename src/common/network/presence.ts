@@ -4,7 +4,7 @@
  * garantit. Une deuxième page ouverte est donc l'autre ordinateur de la maison.
  */
 import { LINK, onLinkChange, readRemote, setRemoteSession } from './link';
-import { currentMachine, MachineId, setMachine } from './machine';
+import { currentMachine, MachineId, MACHINES, setMachine } from './machine';
 import { removeStored, writeStored } from '../utils/storage';
 import { readVisit } from '@/josette/visit';
 
@@ -15,25 +15,44 @@ const SALON_MS = 2000;
 /** Le temps que l'écran de SALON lui laisse la place. */
 const HAND_OVER_MS = 10_000;
 
+/** Entre deux essais. */
+const RETRY_MS = 50;
+
 /** Verrou tenu par la page qui fait marcher un ordinateur. */
 export const lockName = (machine: MachineId) => `mid-2000-pc:${machine}`;
 
-/** Prend l'ordinateur et le garde jusqu'à la fermeture de la page ; faux s'il est resté pris. */
-const take = (machine: MachineId, timeout?: number): Promise<boolean> =>
+/** Ordinateurs qu'une page fait marcher en ce moment. */
+export const openMachines = async (): Promise<MachineId[]> => {
+  const { held = [] } = (await navigator.locks?.query().catch(() => undefined)) ?? {};
+  return (Object.keys(MACHINES) as MachineId[]).filter((id) => held.some(({ name }) => name === lockName(id)));
+};
+
+/** Prend l'ordinateur et le garde jusqu'à la fermeture de la page ; faux s'il est resté pris, ou si le navigateur refuse. */
+const request = (machine: MachineId, options: LockOptions): Promise<boolean> =>
   new Promise((resolve) => {
-    // Sans verrous (navigateur ancien, page non sécurisée), on fait comme si l'on était seul.
-    if (!navigator.locks) {
-      resolve(true);
-      return;
-    }
-    const signal = timeout === undefined || !AbortSignal.timeout ? undefined : AbortSignal.timeout(timeout);
     navigator.locks
-      .request(lockName(machine), { signal }, () => {
-        resolve(true);
-        return new Promise<never>(() => undefined);
+      .request(lockName(machine), options, (lock) => {
+        resolve(lock !== null);
+        return lock && new Promise<never>(() => undefined);
       })
       .catch(() => resolve(false));
   });
+
+/**
+ * Sans `timeout`, attend son tour. Sinon, essaie jusque-là : abandonner une demande
+ * en attente peut croiser son acceptation, et un navigateur débordé tarde à répondre
+ * même pour un ordinateur libre.
+ */
+const take = async (machine: MachineId, timeout?: number): Promise<boolean> => {
+  // Sans verrous (navigateur ancien, page non sécurisée), on fait comme si l'on était seul.
+  if (!navigator.locks) return true;
+  if (timeout === undefined) return request(machine, {});
+  for (let left = timeout; ; left -= RETRY_MS) {
+    if (await request(machine, { ifAvailable: true })) return true;
+    if (left <= 0) return false;
+    await new Promise((resolve) => setTimeout(resolve, RETRY_MS));
+  }
+};
 
 const isExpected = (): boolean => {
   const remote = readRemote();
