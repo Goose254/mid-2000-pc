@@ -367,6 +367,27 @@
   background: var(--face);
 }
 
+// Comme la barre d'information du Service Pack 2, au-dessus du texte.
+.band {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--face-shadow);
+  background: #ffffe1;
+  color: #000;
+
+  span {
+    flex: 1 1 150px;
+  }
+
+  button span {
+    flex: none;
+  }
+}
+
 .fields {
   min-width: 0;
   line-height: 16px;

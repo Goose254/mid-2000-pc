@@ -39,6 +39,7 @@ import PowerIcon from '@/assets/icons/power.svg';
 import GamepadIcon from '@/assets/icons/gamepad.svg';
 import SecurityIcon from '@/assets/icons/security.svg';
 import LanIcon from '@/assets/icons/lan.svg';
+import HomeComputersIcon from '@/assets/icons/home-computers.svg';
 import PrinterIcon from '@/assets/icons/printer.svg';
 import FontFileIcon from '@/assets/icons/font-file.svg';
 import SpeechIcon from '@/assets/icons/speech.svg';
@@ -314,6 +315,16 @@ export const APP_REGISTRY: readonly AppDefinition[] = [
     multiInstance: true,
     defaultWindowSize: { width: 760, height: 540 },
     load: () => import('./InternetExplorer/main').then((module) => module.InternetExplorerApp),
+  }),
+  defineApp({
+    id: 'homepcs.exe',
+    executables: ['homepcs.exe'],
+    nameKey: 'apps.homeComputers',
+    icons: sameIcon(HomeComputersIcon),
+    desktop: [{ id: 'home-computers' }],
+    multiInstance: false,
+    defaultWindowSize: { width: 540, height: 424 },
+    load: () => import('./HomeComputers/main').then((module) => module.HomeComputersApp),
   }),
   defineApp({
     id: 'inetcpl.cpl',

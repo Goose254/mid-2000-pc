@@ -16,7 +16,7 @@ export interface StartMenuItems {
 
 export const useStartMenuItemsStore = createSettingsStore<StartMenuItems>('mid-2000-pc-start-menu-v1', {
   pinned: ['internet', 'mail'],
-  frequent: ['notepad.exe', 'calc.exe', 'winmine.exe', 'taskmgr.exe', 'wmplayer.exe', 'tourstart.exe'],
+  frequent: ['homepcs.exe', 'notepad.exe', 'calc.exe', 'winmine.exe', 'wmplayer.exe', 'tourstart.exe'],
   order: {},
   files: {},
 });

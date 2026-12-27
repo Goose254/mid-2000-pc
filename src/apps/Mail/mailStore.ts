@@ -34,6 +34,8 @@ export interface Message {
   isRead: boolean;
   isFlagged?: boolean;
   isUrgent?: boolean;
+  /** Mamie Josette y confie son ordinateur : le message mène à lui. */
+  isAboutComputer?: boolean;
   attachments: Attachment[];
 }
 
@@ -189,8 +191,13 @@ const aboutHerComputer = (message: Message, now: number): Message => {
     subject: prefixSubject('Re', message.subject),
     body: `${i18n.t(`josette:letter.${isHere ? 'waiting' : 'again'}`)}\n${quote(message)}`,
     time: now + REPLY_MS[0],
+    isAboutComputer: true,
   });
 };
+
+/** Lettre qui mène à l'ordinateur de Mamie Josette ; les plus anciennes ne le disaient que par leur objet. */
+export const isAboutComputer = ({ isAboutComputer: isMarked, from, folder, subject }: Message): boolean =>
+  currentMachine() === 'bureau' && (isMarked || (folder === 'inbox' && from === FRIENDS.josette && ['arrival', 'back'].some((letter) => subject === i18n.t(`josette:letter.${letter}.subject`))));
 
 /** Réponse d'un ami : elle dépend de ce qu'il a déjà écrit, et d'un mot du message. */
 const replyOf = (message: Message, address: string, answered: number): Message | null => {

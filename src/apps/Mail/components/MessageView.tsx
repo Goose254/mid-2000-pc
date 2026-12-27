@@ -4,14 +4,18 @@ import styles from './mail.module.scss';
 
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import { fileIconSet, formatDiskSize, pickIcon } from '@/apps/Explorer/model';
+import { useComputers } from '@/apps/HomeComputers/computers';
+import { useOpenComputer } from '@/apps/HomeComputers/useOpenComputer';
 import { openPath } from '@/apps/openPath';
 import { useFsStore } from '@/common/fs';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { tried } from '@/common/tips/triedStore';
 import { builtInImage } from '@/common/wallpapers';
+import { Button } from '@/components/atoms/Button/Button';
+import { ComputerCase } from '@/components/atoms/ComputerCase/ComputerCase';
 import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
 import type { MailLaunchArgs } from '../main';
-import { Attachment, formatMailDate, Message } from '../mailStore';
+import { Attachment, formatMailDate, isAboutComputer, Message } from '../mailStore';
 
 const LINK = /(https?:\/\/[^\s<>]+|www\.[^\s<>]+|[\w.-]+@[\w-]+\.[a-z]{2,})/gi;
 
@@ -38,6 +42,22 @@ const LinkedText: React.FC<{ text: string }> = ({ text }) => (
 /** Image d'une pièce jointe, celles du site comme celles de l'utilisateur. */
 const pictureOf = ({ content, dataUrl }: Attachment): string | undefined =>
   dataUrl?.startsWith('data:image') ? dataUrl : content.startsWith('builtin:') ? (builtInImage(content.slice('builtin:'.length)) ?? undefined) : undefined;
+
+/** Bandeau des lettres où Mamie Josette parle de son ordinateur, tant qu'il est ici. */
+const ComputerBand: React.FC<{ windowId: string }> = ({ windowId }) => {
+  const { t } = useTranslation('HomeComputers');
+  const computer = useComputers().find(({ id }) => id === 'josette');
+  const { open, notice } = useOpenComputer(windowId);
+  if (!computer || computer.state === 'gone' || computer.state === 'here') return null;
+  return (
+    <div className={styles.band}>
+      <ComputerCase model="beige" isLit={computer.state === 'open'} height={42} />
+      <span>{t('helpText')}</span>
+      <Button onClick={() => open(computer)}>{t(computer.state === 'open' ? 'helpAgain' : 'help')}</Button>
+      {notice}
+    </div>
+  );
+};
 
 interface MessageViewProps {
   windowId: string;
@@ -77,6 +97,7 @@ export const MessageView: React.FC<MessageViewProps> = ({ windowId, message, isF
           </div>
         )}
       </div>
+      {isAboutComputer(message) && <ComputerBand windowId={windowId} />}
       <div className={styles.text} tabIndex={0}>
         <LinkedText text={message.body} />
         {message.attachments.map((attachment) => {

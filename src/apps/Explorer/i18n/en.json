@@ -561,6 +561,7 @@
             "tasks": "Network Tasks"
         },
         "viewWorkgroup": "View workgroup computers",
+        "openComputer": "Use another computer",
         "addPlace": "Add a network place",
         "shareType": "Shared folder",
         "hostType": "Computer"

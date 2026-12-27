@@ -58,7 +58,7 @@
     "letter": {
         "arrival": {
             "subject": "MY COMPUTER",
-            "body": "DEAR,\n\nI AM WRITING FROM THE NEIGHBOR'S. EVER SINCE KÉVIN CAME BY ON SUNDAY, MY COMPUTER TURNS ON, GOES ALL BLUE, AND STARTS OVER.\n\nYOUR GRANDFATHER DROPPED IT OFF NEXT TO YOUR DESK. YOU WILL SEE THE TOWER ONCE YOU HAVE TURNED YOURS OFF: THERE IS ONLY ONE SCREEN, YOU HAVE TO PLUG IT IN THERE.\n\nMOST OF ALL I WOULD LIKE THE PICTURES OF MINOU BACK. THERE ARE SIX, COUNTING THE ONE WITH MY THUMB.\n\nMAKE YOURSELF AT HOME, BUT LEAVE THE LITTLE BIRD. THAT ONE I LIKE.\n\nLOVE\nGRANDMA"
+            "body": "DEAR,\n\nI AM WRITING FROM THE NEIGHBOR'S. EVER SINCE KÉVIN CAME BY ON SUNDAY, MY COMPUTER TURNS ON, GOES ALL BLUE, AND STARTS OVER.\n\nYOUR GRANDFATHER DROPPED IT OFF NEXT TO YOUR DESK, WITH ITS LITTLE SCREEN. YOU CAN TURN IT ON WITHOUT TURNING YOURS OFF, IT IS THE BUTTON ABOVE MY LETTER.\n\nMOST OF ALL I WOULD LIKE THE PICTURES OF MINOU BACK. THERE ARE SIX, COUNTING THE ONE WITH MY THUMB.\n\nMAKE YOURSELF AT HOME, BUT LEAVE THE LITTLE BIRD. THAT ONE I LIKE.\n\nLOVE\nGRANDMA"
         },
         "happy": {
             "subject": "IT WORKS!!!",
@@ -95,11 +95,15 @@
         "own": "Your computer",
         "ownNote": "Waiting for you, turned off.",
         "title": "Grandma Josette's tower",
-        "text": "Her computer is sitting next to yours. There is only one screen and one keyboard: plug them into her tower to see what is wrong.",
+        "text": "Her computer is sitting next to yours. Since yours is off, you can plug your screen and keyboard into her tower.",
         "plug": "Plug the screen into her tower",
         "plugging": "Plugging in...",
         "ownTitle": "Your tower",
         "ownText": "Your computer stayed off, with everything in it. Plug it back in for a while, or give hers back to Grandma Josette: she will write to tell you what she thinks.",
+        "ownLit": "It is turned on.",
+        "ownLitText": "Your computer is on, in its own tab. Go back to it for a while, or give hers back to Grandma Josette: she will write to tell you what she thinks.",
+        "goBack": "Close this tab and go back to yours",
+        "closeTab": "Your computer is on, in another tab. You can close this one.",
         "unplug": "Plug the screen back into your tower",
         "giveBack": "Give the computer back to Grandma Josette",
         "close": "Close",

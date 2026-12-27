@@ -112,6 +112,7 @@ describe('raccourcis', () => {
       ['recycle-bin', 'explorer.exe', 'places.recycleBin'],
       ['task-manager', 'taskmgr.exe', 'apps.taskManagerShort'],
       ['internet-explorer', 'iexplore.exe', 'apps.internetExplorer'],
+      ['home-computers', 'homepcs.exe', 'apps.homeComputers'],
       ['minesweeper', 'winmine.exe', 'apps.minesweeper'],
     ]);
   });

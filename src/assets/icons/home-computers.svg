@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08a5b"/><stop offset="1" stop-color="#b8391a"/></linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf3"/><stop offset="1" stop-color="#e3d9b4"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd0ff"/><stop offset="1" stop-color="#1f5fc4"/></linearGradient>
+  </defs>
+  <path d="M22 4h4v7l-4-3z" fill="#a8553a" stroke="#6b2a14" stroke-width=".8"/>
+  <path d="M5 14 16 4.500 27 14v13H5z" fill="url(#wall)" stroke="#8d7f4e"/>
+  <path d="M16 1.500 1.500 14l2.200 2.500L16 6l12.300 10.500 2.200-2.500z" fill="url(#roof)" stroke="#6b2a14" stroke-width=".9" stroke-linejoin="round"/>
+  <rect x="3" y="15.500" width="15" height="11.500" rx="1.500" fill="#e9e6da" stroke="#5e5b4c"/>
+  <rect x="5" y="17.500" width="11" height="7.500" fill="url(#glass)" stroke="#2b4a7d" stroke-width=".7"/>
+  <path d="M8 27h5l1.500 3h-8z" fill="#cfcbb9" stroke="#5e5b4c" stroke-width=".8"/>
+  <rect x="20.500" y="13.500" width="8.500" height="17" rx="1" fill="#3a3d43" stroke="#15171a"/>
+  <path d="M22.300 16h5M22.300 18.500h5" stroke="#9aa1aa" stroke-width="1.200"/>
+  <circle cx="24.750" cy="23.500" r="1.800" fill="#7dff6a" stroke="#1d5c14" stroke-width=".7"/>
+</svg>

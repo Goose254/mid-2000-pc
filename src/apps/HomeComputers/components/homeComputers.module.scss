@@ -1,0 +1,113 @@
+.window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: auto;
+  background: var(--face);
+}
+
+/* Les tours, posées sur le parquet devant le mur. */
+.shelf {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: safe center;
+  gap: 8px;
+  padding: 16px 8px 8px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--face-shadow);
+  background: linear-gradient(#dfe9f9 0, #f4f8fe 148px, #b98f5f 149px, #d9b483 152px, #e6c89d 170px, #fff 171px);
+}
+
+.computer {
+  display: flex;
+  flex: 0 1 156px;
+  min-width: 104px;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #000;
+  font: inherit;
+  cursor: var(--cursor-default, default);
+
+  svg {
+    margin-bottom: 14px;
+  }
+
+  strong {
+    padding: 1px 4px 2px;
+    border: 1px solid transparent;
+  }
+
+  &[aria-checked='true'] strong {
+    background: var(--selection, #316ac5);
+    color: var(--selection-text, #fff);
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    strong {
+      border: 1px dotted #fff;
+    }
+  }
+
+  &[data-state='gone'] svg {
+    opacity: 0.25;
+  }
+}
+
+.state {
+  margin-top: 2px;
+  color: #555;
+}
+
+.details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 12px 14px;
+  line-height: 15px;
+
+  h2 {
+    margin: 0 0 6px;
+    font: inherit;
+    font-weight: 700;
+
+    small {
+      margin-left: 6px;
+      color: #666;
+      font: inherit;
+      font-weight: 400;
+    }
+  }
+
+  p {
+    margin: 0 0 8px;
+  }
+}
+
+.links button {
+  margin-left: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #00f;
+  font: inherit;
+  text-decoration: underline;
+  cursor: var(--cursor-pointer, pointer);
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+
+  button {
+    flex-shrink: 0;
+    padding: 0 14px;
+  }
+}

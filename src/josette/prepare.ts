@@ -42,6 +42,8 @@ const key = (name: string): string => `${PREFIX}${name}-v1`;
 const healthySettings = (): Record<string, unknown> => ({
   users: { users: [{ id: 'josette', name: i18n.t('contacts.josette'), avatar: 'cat', isAdmin: true }] },
   tour: true,
+  // Les autres ordinateurs de la maison ne sont pas la sienne.
+  components: ['homepcs.exe'],
   computer: { name: 'JOSETTE', description: t('computer'), workgroup: 'DUPUIS', dnsSuffix: '', owner: 'Josette Dupuis', organization: '' },
   display: { wallpaper: 'water-lilies', position: 'stretch', screensaver: 'pipes', desktopIcons: ['my-documents', 'my-computer', 'internet-explorer'] },
 });

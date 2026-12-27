@@ -1364,11 +1364,11 @@ qu'elle a été essayée par `src/common/tips/detect.ts` (ouvrir le programme ou
 - **Comment** : Cliquer sur « Diviser par zéro » ou « Lire à côté de la mémoire ».
 - **Résultat** : « souffrepc.exe - Erreur d'application » avec un code et une adresse. L'erreur s'inscrit aussi dans l'Observateur d'événements.
 
-<!-- pc-josette-brancher -->
+<!-- pc-josette-brancher : msimn.exe, homepcs.exe -->
 ### Démarrer l'ordinateur de Mamie Josette
-- **Où** : L'écran éteint, après « Arrêter » dans le menu Démarrer
-- **Comment** : Cliquer sur la tour beige posée en bas à gauche, puis sur « Brancher l'écran sur sa tour ».
-- **Résultat** : Son ordinateur démarre à la place du vôtre, avec son disque et ses réglages, et s'arrête sur un écran bleu. Le vôtre attend, intact.
+- **Où** : Outlook Express, sa lettre « MON ORDINATEUR »
+- **Comment** : Cliquer sur « S'occuper du PC de Mamie Josette », au-dessus du texte. Ou éteindre le vôtre et cliquer sur la tour beige, en bas à gauche.
+- **Résultat** : Son ordinateur démarre dans un nouvel onglet, avec son disque et ses réglages, et s'arrête sur un écran bleu. Le vôtre reste intact.
 
 <!-- pc-josette-photos -->
 ### Retrouver les photos de Minou
@@ -1496,10 +1496,16 @@ qu'elle a été essayée par `src/common/tips/detect.ts` (ouvrir le programme ou
 <!-- deux-pc -->
 ## Avec deux ordinateurs
 
+<!-- autre-ordinateur : homepcs.exe -->
+### Passer d'un ordinateur à l'autre
+- **Où** : Le Bureau > Ordinateurs de la maison
+- **Comment** : Choisir une tour, puis « Ouvrir dans un nouvel onglet ». Recommencer une fois l'onglet ouvert.
+- **Résultat** : L'autre ordinateur est là, avec son propre disque, et celui-ci reste allumé. La deuxième fois, son onglet passe devant.
+
 <!-- net-send-salon : cmd.exe -->
 ### Envoyer un message à SALON
-- **Où** : Ouvrir le site dans un deuxième onglet : c'est SALON
-- **Comment** : Dans le premier : Démarrer > Exécuter, puis net send SALON "à table".
+- **Où** : Ordinateurs de la maison : ouvrir celui du salon, SALON
+- **Comment** : Dans le premier onglet : Démarrer > Exécuter, puis net send SALON "à table".
 - **Résultat** : SALON affiche une boîte « Service Affichage des messages ». Dans l'autre sens, l'envoi échoue : PC-2005 a ce service arrêté.
 
 <!-- activer-affichage-messages : cmd.exe, services.msc -->

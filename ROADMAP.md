@@ -74,6 +74,7 @@ ferait Windows.
 
 ### Le deuxième ordinateur
 
+- [x] « Ordinateurs de la maison » : ouvrir chaque ordinateur dans son onglet, ou y revenir.
 - [x] SALON : un PC complet dans un deuxième onglet, avec son disque, ses comptes
   et ses réglages.
 - [x] `net send`, `net start`, `net view`, `shutdown` d'un ordinateur à l'autre.
@@ -86,7 +87,7 @@ ferait Windows.
 
 ### Les ordinateurs des autres
 
-- [x] Celui de Mamie Josette : sa tour à côté du bureau, un pilote qui arrête Windows,
+- [x] Celui de Mamie Josette : ouvert depuis sa lettre ou par sa tour à côté du bureau, un pilote qui arrête Windows,
   un faux antivirus, des publicités, des barres d'outils, une page de démarrage volée et
   des photos rangées trop bien. On le rend quand on veut ; sa lettre dépend de l'état du PC.
 - [x] Programmes indésirables qu'on retire ou qui refusent, clés `Run` du Registre

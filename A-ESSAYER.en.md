@@ -1364,11 +1364,11 @@ place where the thing happens. Tests check that every program and every page has
 - **How**: Click "Divide by zero" or "Read outside memory".
 - **Result**: "souffrepc.exe - Application Error" with a code and an address. The error is logged in Event Viewer too.
 
-<!-- pc-josette-brancher -->
+<!-- pc-josette-brancher : msimn.exe, homepcs.exe -->
 ### Start Grandma Josette's computer
-- **Where**: The dark screen, after "Turn Off Computer" in the Start menu
-- **How**: Click the beige tower at the bottom left, then "Plug the screen into her tower".
-- **Result**: Her computer starts instead of yours, with its own disk and settings, and stops at a blue screen. Yours waits, untouched.
+- **Where**: Outlook Express, her letter "MY COMPUTER"
+- **How**: Click "Take care of Grandma Josette's PC", above the text. Or turn yours off and click the beige tower at the bottom left.
+- **Result**: Her computer starts in a new tab, with its own disk and settings, and stops at a blue screen. Yours is untouched.
 
 <!-- pc-josette-photos -->
 ### Find the pictures of Minou
@@ -1496,9 +1496,15 @@ place where the thing happens. Tests check that every program and every page has
 <!-- deux-pc -->
 ## With two computers
 
+<!-- autre-ordinateur : homepcs.exe -->
+### Go from one computer to the other
+- **Where**: The desktop > Household Computers
+- **How**: Pick a tower, then "Open in a new tab". Do it again once the tab is open.
+- **Result**: The other computer is there, with its own disk, and this one stays on. The second time, its tab comes to the front.
+
 <!-- net-send-salon : cmd.exe -->
 ### Send a message to SALON
-- **Where**: Open the site in a second tab: that one is SALON
+- **Where**: Household Computers: open the living room one, SALON
 - **How**: In the first tab: Start > Run, then net send SALON "dinner".
 - **Result**: SALON shows a "Messenger Service" box. The other way round fails: that service is off on PC-2005.
 

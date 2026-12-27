@@ -61,10 +61,15 @@ its windows, taskbar and Start menu.
   from it, and KolibriOS takes over from Windows with its desktop and its
   twenty-five games. You swap floppies with the PC front panel, and the two systems
   leave each other files on them.
-- **Grandma Josette's computer**: she writes that her PC no longer works, and her
-  tower waits by the desk once yours is off. Plug the screen into it and repair it with
-  Windows' own tools: safe mode, Device Manager, `msconfig`, Registry, System Restore.
-  No list says what to do: you give the computer back, and she answers by mail.
+- **Household Computers**: this program, on the desktop, opens each of the other PCs in
+  a new tab, says which ones are on, and takes you back to their tab.
+- **A second PC, SALON**: another computer with its own disk and accounts. The two share
+  folders (`\\SALON`, network drives), send each other messages (`net send`), chat letter
+  by letter (`winchat`), and Remote Desktop shows its real desktop, open programs included.
+- **Grandma Josette's computer**: she writes that her PC no longer works. A button in her
+  letter opens it in a new tab; her tower also waits by the desk once yours is off. Repair
+  it with Windows' own tools: safe mode, Device Manager, `msconfig`, Registry, System
+  Restore. No list says what to do: you give the computer back, and she answers by mail.
 - **What is there to do?** [A-ESSAYER.en.md](A-ESSAYER.en.md) says, for each thing
   to try, where to go, what to do and what happens. The simulator's "XP Tips" site
   shows the same inventory and ticks what has been tried.
@@ -216,6 +221,12 @@ Explorer, which are looked up on archive.org.
 "Local Storage Management" (`stormgmt.msc`, under System Tools) shows, exports,
 imports and deletes each item; declare new keys in
 `src/apps/StorageManager/catalog.ts`.
+
+**The computers** (`src/common/network/`). A page is PC-2005, SALON (`?pc=salon`) or
+Grandma Josette's (`?pc=josette`); a browser lock (Web Locks) makes sure only one screen
+runs each of them. "Household Computers" (`src/apps/HomeComputers/`) reads those locks to
+know which ones are open; a new computer goes into `MACHINES`, then gets a name, a
+description and a tower in that program.
 
 **Grandma Josette's PC.** `src/josette/prepare.ts` writes her disk and settings before
 the first boot, with the unwanted programs of `src/apps/Junk/`. They are real files,

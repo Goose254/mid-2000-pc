@@ -3,6 +3,7 @@ import i18n from 'i18next';
 import { getAppById, getAppName } from '@/apps/registry';
 import { availableFonts } from '@/common/fonts';
 import { useAppsStore } from '@/common/stores/appsStore';
+import { isInstalled } from '@/common/stores/componentsStore';
 import { LanStatus, useNetworkStore } from '@/common/stores/networkStore';
 import { addPrinter, removePrinter, togglePrinter, usePrintersStore } from '@/common/stores/printersStore';
 import { useFsStore } from '@/common/fs';
@@ -17,6 +18,7 @@ import { WORKGROUP } from './locations';
 import ConnectionIcon from '@/assets/icons/lan.svg';
 import ConnectionOffIcon from '@/assets/icons/lan-off.svg';
 import DeleteIcon from '@/assets/program-icons/WMM2RES.dll_14_424.png';
+import HomeComputersIcon from '@/assets/icons/home-computers.svg';
 import FirewallIcon from '@/assets/icons/firewall.svg';
 import AdministrativeIcon from '@/assets/icons/admin-tools.svg';
 import FontsIcon from '@/assets/icons/fonts.svg';
@@ -190,6 +192,7 @@ export const systemTasks = (place: SystemPlace): ItemCommand[] => {
         { label: text('addPlace'), icon: NetworkFolderIcon },
         { label: text('viewConnections'), icon: ConnectionIcon, onClick: openPlace('network') },
         ...(place === 'networkPlaces' ? [{ label: text('viewWorkgroup'), icon: WorkgroupIcon, location: WORKGROUP }] : []),
+        ...(isInstalled('homepcs.exe') ? [{ label: text('openComputer'), icon: HomeComputersIcon, onClick: launch('homepcs.exe') }] : []),
       ];
     case 'printers':
       return [

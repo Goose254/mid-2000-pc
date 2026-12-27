@@ -32,6 +32,7 @@ export const SYSTEM32: Record<string, number> = {
   'firewall.cpl': 80384,
   'freecell.exe': 55296,
   'hal.dll': 134400,
+  'homepcs.exe': 71680,
   'inetcpl.cpl': 358400,
   'intl.cpl': 129536,
   'joy.cpl': 68608,

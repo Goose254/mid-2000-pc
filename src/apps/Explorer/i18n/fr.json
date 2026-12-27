@@ -561,6 +561,7 @@
             "tasks": "Tâches du réseau"
         },
         "viewWorkgroup": "Voir les ordinateurs du groupe de travail",
+        "openComputer": "Se servir d'un autre ordinateur",
         "addPlace": "Ajouter un Favori réseau",
         "shareType": "Dossier partagé",
         "hostType": "Ordinateur"

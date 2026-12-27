@@ -1,0 +1,39 @@
+{
+    "title": "Household Computers",
+    "choose": "Choose a computer",
+    "name": {
+        "bureau": "Your computer",
+        "salon": "The living room computer",
+        "josette": "Grandma Josette's"
+    },
+    "state": {
+        "here": "You are using it",
+        "open": "Open in another tab",
+        "on": "On, nobody using it",
+        "off": "Turned off",
+        "gone": "Back at her place"
+    },
+    "about": {
+        "bureau": "Your documents, your mail and your games are on it.",
+        "salon": "The second PC in the house, on the same network as yours. It has its own disk, accounts and settings; the two share folders and talk to each other.",
+        "josette": "Kévin \"optimized\" it on Sunday. Now it is yours to repair, with the tools of Windows. Once it is turned off, click your tower, next to the screen, to give it back."
+    },
+    "gone": "She has it back. If you write to her about her computer, it may well return.",
+    "fromHere": "Without leaving this one:",
+    "folders": "its shared folders",
+    "remote": "its desktop in a window",
+    "chat": "chat with it",
+    "stays": "It opens alongside: this one stays on.",
+    "alreadyOpen": "It already has a tab at the top of the browser.",
+    "open": "Open in a new tab",
+    "show": "Go to its tab",
+    "write": "Write to Grandma Josette",
+    "help": "Take care of Grandma Josette's PC",
+    "helpAgain": "Go back to Grandma Josette's PC",
+    "helpText": "Her computer is at your place. It opens in a new tab.",
+    "trouble": {
+        "elsewhere": "{{name}} is already open in another tab. Look for it at the top of your browser.",
+        "blocked": "Your browser kept the new tab from opening. Allow pop-ups for this site, next to the address bar, then try again.",
+        "failed": "The browser does not have enough room left for one more computer. \"Local Storage Management\", in Control Panel, helps you make some."
+    }
+}

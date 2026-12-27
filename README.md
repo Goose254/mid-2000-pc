@@ -43,6 +43,8 @@ complet avec ses fenêtres, sa barre des tâches et son menu Démarrer.
   Loupe, Clavier visuel, Gestionnaire de l'Album, Numéroteur téléphonique,
   Connexion Bureau à distance, invite de commandes (`dir`, `copy`, `tree`,
   fichiers `.bat`). Les documents s'impriment, avec mise en page et aperçu.
+- **Les ordinateurs de la maison** : ce programme, sur le Bureau, ouvre chacun des
+  autres PC dans un nouvel onglet, dit lesquels sont allumés et ramène à leur onglet.
 - **Un deuxième PC, SALON** : le site ouvert dans un deuxième onglet est un autre
   ordinateur, avec son disque et ses comptes. Les deux se partagent des dossiers
   (`\\SALON`, lecteurs réseau, onglet « Partage ») et se parlent lettre par
@@ -78,11 +80,11 @@ complet avec ses fenêtres, sa barre des tâches et son menu Démarrer.
   PC redémarre dessus, et KolibriOS prend la place de Windows avec son bureau et
   ses vingt-cinq jeux. On change la disquette par la façade du PC, et les deux
   systèmes s'y laissent des fichiers.
-- **L'ordinateur de Mamie Josette** : elle écrit que son PC ne marche plus, et sa
-  tour attend à côté du bureau une fois le vôtre éteint. On y branche l'écran, et on
-  répare avec les outils de Windows : mode sans échec, Gestionnaire de périphériques,
-  `msconfig`, Registre, Restauration du système. Aucune liste ne dit quoi faire : on
-  rend l'ordinateur, et elle répond par courrier.
+- **L'ordinateur de Mamie Josette** : elle écrit que son PC ne marche plus. Un bouton
+  de sa lettre l'ouvre dans un nouvel onglet ; sa tour attend aussi à côté du bureau,
+  une fois le vôtre éteint. On le répare avec les outils de Windows : mode sans échec,
+  Gestionnaire de périphériques, `msconfig`, Registre, Restauration du système. Aucune
+  liste ne dit quoi faire : on rend l'ordinateur, et elle répond par courrier.
 - **Que faire ici ?** [A-ESSAYER.md](A-ESSAYER.md) dit, pour chaque chose à
   essayer, où aller, quoi faire et ce qui se passe. Le site « Astuces XP » du
   simulateur montre le même inventaire et coche ce qui a été essayé.
@@ -246,9 +248,12 @@ Outils système) montre chaque élément, l'exporte, le réimporte et le supprim
 une nouvelle clé se déclare dans `src/apps/StorageManager/catalog.ts`.
 
 **Les ordinateurs** (`src/common/network/`). Une page est PC-2005, SALON
-(`?pc=salon`) ou celui de Mamie Josette (`?pc=josette`) ; un verrou du navigateur (Web Locks) garantit qu'un seul écran
-fait marcher chacun. SALON a sa base IndexedDB et ses clés `salon/…`. Chacun lit
-les réglages de l'autre et lui dépose messages et demandes d'arrêt, annoncés par
+(`?pc=salon`) ou celui de Mamie Josette (`?pc=josette`) ; un verrou du navigateur
+(Web Locks) garantit qu'un seul écran fait marcher chacun. « Ordinateurs de la maison » (`src/apps/HomeComputers/`) lit ces
+verrous pour savoir lesquels sont ouverts ; un nouvel ordinateur s'ajoute à `MACHINES`,
+puis reçoit un nom, une description et une tour dans ce programme.
+
+SALON a sa base IndexedDB et ses clés `salon/…`. Chacun lit les réglages de l'autre et lui dépose messages et demandes d'arrêt, annoncés par
 l'événement `storage`. Les dossiers partagés de l'autre ont leur reflet dans
 `fsStore` ; ce qu'on y change part à sa page par un `BroadcastChannel`, ou va
 droit sur son disque, sous son verrou, si aucune page ne le montre. Le Bureau à distance est une `iframe` sur la page de

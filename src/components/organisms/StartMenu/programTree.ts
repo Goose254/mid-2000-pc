@@ -21,6 +21,7 @@ import { useStartMenuItemsStore } from '@/common/stores/startMenuItemsStore';
 
 import WindowsActivationIcon from '@/assets/icons/activation.svg';
 import DefaultProgramsIcon from '@/assets/icons/default-programs.svg';
+import HomeComputersIcon from '@/assets/icons/home-computers.svg';
 import IEIcon from '@/assets/icons/internet-explorer.svg';
 import MediaPlayerLargeIcon from '@/assets/icons/media-player-setup.svg';
 import MediaPlayerIcon from '@/assets/icons/media-player.svg';
@@ -153,6 +154,7 @@ const programBuiltins = (): Builtin[] => {
     ...TOP_PROGRAMS.flatMap(top),
     webSite('msn', 'MSN', MSNIcon, WEB_SITES.msn),
     ...top(['moviemk.exe', MovieMakerIcon]),
+    ...(isInstalled('homepcs.exe') ? top(['homepcs.exe', HomeComputersIcon]) : []),
   ];
 };
 

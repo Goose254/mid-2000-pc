@@ -33,6 +33,9 @@ const README_CONTENT = [
 const SALON_NOTE = [
   'SALON et PC-2005 sont sur le même réseau.',
   '',
+  'Le programme « Ordinateurs de la maison », sur le Bureau, ouvre chacun',
+  'dans son onglet.',
+  '',
   'Depuis PC-2005, dans le menu Démarrer, Exécuter :',
   '',
   '  net send SALON "à table"',

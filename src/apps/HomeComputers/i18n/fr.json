@@ -1,0 +1,39 @@
+{
+    "title": "Ordinateurs de la maison",
+    "choose": "Choisissez un ordinateur",
+    "name": {
+        "bureau": "Votre ordinateur",
+        "salon": "L'ordinateur du salon",
+        "josette": "Celui de Mamie Josette"
+    },
+    "state": {
+        "here": "Vous êtes devant",
+        "open": "Ouvert dans un autre onglet",
+        "on": "Allumé, personne devant",
+        "off": "Éteint",
+        "gone": "Reparti chez elle"
+    },
+    "about": {
+        "bureau": "Vos documents, votre courrier et vos jeux sont dessus.",
+        "salon": "Le deuxième PC de la maison, sur le même réseau que le vôtre. Il a son disque, ses comptes et ses réglages ; les deux se partagent des dossiers et se parlent.",
+        "josette": "Kévin l'a « optimisé » dimanche. À vous de le réparer, avec les outils de Windows. Une fois éteint, cliquez sur votre tour, à côté de l'écran, pour le lui rendre."
+    },
+    "gone": "Elle l'a récupéré. Si vous lui écrivez un message au sujet de son ordinateur, il pourrait bien revenir.",
+    "fromHere": "Sans quitter celui-ci :",
+    "folders": "ses dossiers partagés",
+    "remote": "son Bureau dans une fenêtre",
+    "chat": "bavarder avec lui",
+    "stays": "Il s'ouvre à côté : celui-ci reste allumé.",
+    "alreadyOpen": "Il a déjà son onglet en haut du navigateur.",
+    "open": "Ouvrir dans un nouvel onglet",
+    "show": "Aller à son onglet",
+    "write": "Écrire à Mamie Josette",
+    "help": "S'occuper du PC de Mamie Josette",
+    "helpAgain": "Retourner au PC de Mamie Josette",
+    "helpText": "Son ordinateur est chez vous. Il s'ouvre dans un nouvel onglet.",
+    "trouble": {
+        "elsewhere": "{{name}} est déjà ouvert dans un autre onglet. Cherchez-le en haut de votre navigateur.",
+        "blocked": "Votre navigateur a empêché l'ouverture du nouvel onglet. Autorisez les fenêtres de ce site, près de la barre d'adresse, puis recommencez.",
+        "failed": "Le navigateur n'a plus assez de place pour un ordinateur de plus. « Gestion du stockage local », dans le Panneau de configuration, aide à en faire."
+    }
+}

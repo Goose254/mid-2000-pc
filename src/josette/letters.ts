@@ -7,7 +7,7 @@ import { systemNow } from '@/common/utils/systemClock';
 import { photoName, photoUrl } from './photos';
 import { isRepaired, Letter } from './visit';
 
-type Written = Pick<Message, 'fromName' | 'from' | 'subject' | 'body' | 'time' | 'attachments'>;
+type Written = Pick<Message, 'fromName' | 'from' | 'subject' | 'body' | 'time' | 'attachments' | 'isAboutComputer'>;
 
 const t = (key: string): string => i18n.t(`josette:letter.${key}`);
 
@@ -25,7 +25,7 @@ const thanks = (): Attachment[] => {
 
 export const writeLetter = (letter: Letter): Written => {
   const base = { fromName: i18n.t('contacts.josette'), from: FRIENDS.josette };
-  if (letter.kind === 'arrival') return { ...base, subject: t('arrival.subject'), body: t('arrival.body'), time: systemNow() - WRITING_MS, attachments: [] };
+  if (letter.kind === 'arrival') return { ...base, subject: t('arrival.subject'), body: t('arrival.body'), time: systemNow() - WRITING_MS, attachments: [], isAboutComputer: true };
   const { report, time } = letter;
   const outcome = isRepaired(report) ? 'happy' : 'back';
   const remarks = report.troubles.map((trouble) => t(`trouble.${trouble}`));
@@ -33,7 +33,9 @@ export const writeLetter = (letter: Letter): Written => {
     ...base,
     subject: t(`${outcome}.subject`),
     body: [t(`${outcome}.start`), ...remarks, t(`${outcome}.end`)].join('\n\n'),
-    time: time + WRITING_MS,
+    // Rendu à l'heure réelle : l'horloge de son ordinateur n'est pas forcément celle du vôtre.
+    time: time + systemNow() - Date.now() + WRITING_MS,
     attachments: outcome === 'happy' ? thanks() : [],
+    isAboutComputer: outcome === 'back',
   };
 };

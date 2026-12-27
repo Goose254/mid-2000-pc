@@ -16,6 +16,7 @@ import { reopenPrograms, resumeSession, watchSession } from './common/network/se
 import { startSharing } from './common/network/shares';
 import { watchShutdown } from './common/network/shutdown';
 import { unlockFromAddress } from './apps/Shareware/licences';
+import { followTried } from './common/tips/triedStore';
 import { alignContextMenu } from './common/utils/contextMenuTiming';
 
 /** Met l'ordinateur sous tension, une fois son disque ouvert. SALON, lui, est resté allumé. */
@@ -27,6 +28,7 @@ export const start = (): void => {
   watchShutdown();
   receiveMessages();
   startSharing();
+  followTried();
   awaitCalls();
   if (currentMachine() !== 'bureau') document.title = hostInfo(currentMachine()).name;
   // Personne n'a jamais ouvert le capot de sa tour.

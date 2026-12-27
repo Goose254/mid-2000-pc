@@ -1,3 +1,4 @@
+import { onLinkChange } from '@/common/network/link';
 import { currentMachine } from '@/common/network/machine';
 import type { Friend } from '@/common/stores/contactsStore';
 import { createSettingsStore } from '@/common/stores/settingsStore';
@@ -30,6 +31,10 @@ export const tried = (id: string): void => {
   const own = { ...NOTHING, ...(readStored(STORAGE_KEY, 'bureau') as Partial<Tried> | null) };
   if (!(id in own.tried)) writeStored(STORAGE_KEY, { ...own, tried: { ...own.tried, [id]: Date.now() } }, 'bureau');
 };
+
+/** À appeler au démarrage : ce que l'on essaie sur l'ordinateur de Josette, ouvert à côté, arrive aussitôt ici. */
+export const followTried = (): void =>
+  void onLinkChange(STORAGE_KEY, () => useTriedStore.setState(({ settings }) => ({ settings: { ...settings, ...(readStored(STORAGE_KEY) as Partial<Tried> | null) } })));
 
 export const triedCount = (): number => Object.keys(useTriedStore.getState().settings.tried).length;
 

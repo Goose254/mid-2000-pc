@@ -58,7 +58,7 @@
     "letter": {
         "arrival": {
             "subject": "MON ORDINATEUR",
-            "body": "MON GRAND,\n\nJE T'ÉCRIS DE CHEZ LA VOISINE. DEPUIS QUE KÉVIN EST PASSÉ DIMANCHE, MON ORDINATEUR S'ALLUME, DEVIENT TOUT BLEU, ET RECOMMENCE.\n\nTON GRAND-PÈRE L'A POSÉ CHEZ TOI, À CÔTÉ DE TON BUREAU. TU VERRAS LA TOUR QUAND TU AURAS ÉTEINT LE TIEN : IL N'Y A QU'UN ÉCRAN, IL FAUT LE BRANCHER DESSUS.\n\nJE VOUDRAIS SURTOUT RETROUVER LES PHOTOS DE MINOU. IL Y EN A SIX, EN COMPTANT CELLE AVEC MON POUCE.\n\nFAIS COMME CHEZ TOI, MAIS LAISSE LE PETIT OISEAU. LUI, JE L'AIME BIEN.\n\nGROS BISOUS\nMAMIE"
+            "body": "MON GRAND,\n\nJE T'ÉCRIS DE CHEZ LA VOISINE. DEPUIS QUE KÉVIN EST PASSÉ DIMANCHE, MON ORDINATEUR S'ALLUME, DEVIENT TOUT BLEU, ET RECOMMENCE.\n\nTON GRAND-PÈRE L'A POSÉ CHEZ TOI, À CÔTÉ DE TON BUREAU, AVEC SON PETIT ÉCRAN. TU PEUX L'ALLUMER SANS ÉTEINDRE LE TIEN, C'EST LE BOUTON AU-DESSUS DE MA LETTRE.\n\nJE VOUDRAIS SURTOUT RETROUVER LES PHOTOS DE MINOU. IL Y EN A SIX, EN COMPTANT CELLE AVEC MON POUCE.\n\nFAIS COMME CHEZ TOI, MAIS LAISSE LE PETIT OISEAU. LUI, JE L'AIME BIEN.\n\nGROS BISOUS\nMAMIE"
         },
         "happy": {
             "subject": "IL MARCHE !!!",
@@ -95,11 +95,15 @@
         "own": "Votre ordinateur",
         "ownNote": "Il vous attend, éteint.",
         "title": "La tour de Mamie Josette",
-        "text": "Son ordinateur est posé à côté du vôtre. Il n'y a qu'un écran et qu'un clavier : branchez-les sur sa tour pour voir ce qu'elle a.",
+        "text": "Son ordinateur est posé à côté du vôtre. Comme le vôtre est éteint, vous pouvez brancher votre écran et votre clavier sur sa tour.",
         "plug": "Brancher l'écran sur sa tour",
         "plugging": "Branchement...",
         "ownTitle": "Votre tour",
         "ownText": "Votre ordinateur est resté éteint, avec tout ce qu'il contient. Rebranchez-le un moment, ou rendez le sien à Mamie Josette : elle vous écrira ce qu'elle en pense.",
+        "ownLit": "Il est allumé.",
+        "ownLitText": "Votre ordinateur est allumé, dans son onglet. Retournez-y un moment, ou rendez le sien à Mamie Josette : elle vous écrira ce qu'elle en pense.",
+        "goBack": "Fermer cet onglet et revenir au vôtre",
+        "closeTab": "Votre ordinateur est allumé, dans un autre onglet. Vous pouvez fermer celui-ci.",
         "unplug": "Rebrancher l'écran sur votre tour",
         "giveBack": "Rendre l'ordinateur à Mamie Josette",
         "close": "Fermer",
