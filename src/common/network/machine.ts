@@ -1,9 +1,14 @@
 /**
- * Les deux ordinateurs de la maison, et celui que Mamie Josette confie pour le
- * faire réparer (`src/josette`). Une page est l'un d'eux : chacun a son disque,
- * ses comptes et ses réglages, rangés à part dans le navigateur.
+ * Les deux ordinateurs de la maison, et ceux des autres : Mamie Josette confie le
+ * sien pour le faire réparer (`src/josette`), Kévin vous laisse sa place devant le
+ * sien (`src/kevin`). Une page est l'un d'eux : chacun a son disque, ses comptes et
+ * ses réglages, rangés à part dans le navigateur.
  */
-export type MachineId = 'bureau' | 'salon' | 'josette';
+export const GUEST_IDS = ['josette', 'kevin'] as const;
+export type GuestId = (typeof GUEST_IDS)[number];
+export type MachineId = 'bureau' | 'salon' | GuestId;
+
+export const isGuest = (machine: MachineId): machine is GuestId => (GUEST_IDS as readonly string[]).includes(machine);
 
 interface Machine {
   /** Nom d'origine ; « Propriétés système » peut le changer. */
@@ -17,14 +22,15 @@ export const MACHINES: Record<MachineId, Machine> = {
   bureau: { name: 'PC-2005', address: '192.168.1.10', isProfessional: false },
   salon: { name: 'SALON', address: '192.168.1.11', isProfessional: true },
   josette: { name: 'JOSETTE', address: '192.168.1.12', isProfessional: false },
+  kevin: { name: 'KEVIN', address: '192.168.0.38', isProfessional: false },
 };
 
 let current: MachineId = 'bureau';
 
 export const currentMachine = (): MachineId => current;
 export const otherMachine = (): MachineId => (current === 'bureau' ? 'salon' : 'bureau');
-/** Ordinateurs que celui-ci peut voir sur le réseau, lui d'abord. Celui de Josette n'a qu'une prise pour Internet. */
-export const neighbours = (): MachineId[] => (current === 'josette' ? [current] : [current, otherMachine()]);
+/** Ordinateurs que celui-ci peut voir sur le réseau, lui d'abord. Ceux des autres n'ont ici qu'une prise pour Internet. */
+export const neighbours = (): MachineId[] => (isGuest(current) ? [current] : [current, otherMachine()]);
 export const localAddress = (): string => MACHINES[current].address;
 
 /** À appeler avant de lire quoi que ce soit : les stores se remplissent dès qu'ils sont chargés. */

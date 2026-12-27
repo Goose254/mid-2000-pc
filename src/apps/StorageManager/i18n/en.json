@@ -234,7 +234,10 @@
         "tree": "Virtual disk file tree",
         "disk": "Virtual disk",
         "orphan": "Content without a file",
-        "josette": "Grandma Josette's computer"
+        "josette": "Grandma Josette's computer",
+        "kevin": "Kevin's computer",
+        "kevin-site": "Kevin's homepage, modified",
+        "kevin-countdown": "Kevin's countdown"
     },
     "effect": {
         "settings": "These settings will go back to their original values.",
@@ -266,6 +269,8 @@
         "tried": "The tips already tried will no longer be ticked.",
         "unknown": "This item comes from another version of the simulator; its contents will be lost.",
         "several": "Everything these items contain will be lost: settings will go back to their original values; lists, scores and documents will disappear.",
-        "josette": "Her computer will come back to you, as broken as on the first day, with the letter that goes with it."
+        "josette": "Her computer will come back to you, as broken as on the first day, with the letter that goes with it.",
+        "kevin": "His dad will be coming home in twenty minutes again, with the letter that calls for help.",
+        "kevinSite": "Kevin's homepage will go back to the one he made."
     }
 }

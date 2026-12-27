@@ -70,6 +70,10 @@ its windows, taskbar and Start menu.
   letter opens it in a new tab; her tower also waits by the desk once yours is off. Repair
   it with Windows' own tools: safe mode, Device Manager, `msconfig`, Registry, System
   Restore. No list says what to do: you give the computer back, and she answers by mail.
+- **Kevin's computer**: his dad gets home in twenty minutes and is going to check it. You
+  take his seat, tidy up, then watch the mouse move by itself: his dad opens the real menus
+  and finds whatever you forgot. The ending depends on the state of the disk. His homepage
+  is there too: edit it in Notepad and send it with `ftp`.
 - **What is there to do?** [A-ESSAYER.en.md](A-ESSAYER.en.md) says, for each thing
   to try, where to go, what to do and what happens. The simulator's "XP Tips" site
   shows the same inventory and ticks what has been tried.
@@ -222,8 +226,8 @@ Explorer, which are looked up on archive.org.
 imports and deletes each item; declare new keys in
 `src/apps/StorageManager/catalog.ts`.
 
-**The computers** (`src/common/network/`). A page is PC-2005, SALON (`?pc=salon`) or
-Grandma Josette's (`?pc=josette`); a browser lock (Web Locks) makes sure only one screen
+**The computers** (`src/common/network/`). A page is PC-2005, SALON (`?pc=salon`),
+Grandma Josette's (`?pc=josette`) or Kevin's (`?pc=kevin`); a browser lock (Web Locks) makes sure only one screen
 runs each of them. "Household Computers" (`src/apps/HomeComputers/`) reads those locks to
 know which ones are open; a new computer goes into `MACHINES`, then gets a name, a
 description and a tower in that program.
@@ -233,6 +237,12 @@ the first boot, with the unwanted programs of `src/apps/Junk/`. They are real fi
 real `Run` values and a real driver: nothing knows that you are repairing. `verdict.ts`
 looks at the state of the PC when you give it back, and `letters.ts` makes the letter
 from it.
+
+**Kevin's PC.** `src/kevin/` works the same way; what the two share is in
+`src/common/guests/`. When the countdown ends (`countdown.ts`), `verdict.ts` reads the
+state of the PC and the ending is settled. The scene (`father/`) only acts it out:
+`hand.ts` sends real mouse events to the real elements on the screen, and a missed
+gesture changes nothing.
 
 **Original images and sounds.** Icons, the Luna theme, cards, sounds and
 characters come from a Windows XP CD, read by `tools/xp-assets/` (Python)

@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './Tower.module.scss';
 
-import { showComputer, useComputers } from '@/apps/HomeComputers/computers';
-import { flushFs } from '@/common/fs';
+import { useComputers } from '@/apps/HomeComputers/computers';
+import { goHome, switchTo } from '@/common/guests/leave';
 import { currentMachine } from '@/common/network/machine';
 import { tried } from '@/common/tips/triedStore';
 import { ComputerCase } from '@/components/atoms/ComputerCase/ComputerCase';
@@ -11,24 +11,6 @@ import { giveBack, isRepaired, readVisit } from '../visit';
 
 /** Ce qui s'affiche à la place du texte du billet. */
 type Trouble = 'inUse' | 'failed' | 'closeTab' | null;
-
-/** La page devient l'autre ordinateur, une fois celui-ci bien enregistré. */
-const switchTo = async (search: string): Promise<void> => {
-  await flushFs();
-  window.location.assign(`${window.location.pathname}${search}`);
-};
-
-/** Retour chez soi : à l'onglet qui montre déjà l'ordinateur, sinon ici même. Un onglet ouvert à la main ne se ferme pas tout seul. */
-const goHome = async (isOwnLit: boolean): Promise<Trouble> => {
-  if (!isOwnLit) {
-    await switchTo('');
-    return null;
-  }
-  await flushFs();
-  showComputer('bureau');
-  window.close();
-  return 'closeTab';
-};
 
 /**
  * L'autre tour, posée au pied du bureau : celle de Mamie Josette quand on est

@@ -6,7 +6,7 @@ export type Group = (typeof GROUPS)[number];
 /** Ce que l'on perd en supprimant l'élément ; chacun a sa phrase dans les catalogues de textes. */
 export type Effect =
   | 'settings' | 'history' | 'scores' | 'game' | 'users' | 'administrator' | 'mail' | 'contacts' | 'web' | 'installed' | 'components' | 'tasks' | 'registry'
-  | 'devices' | 'events' | 'clipbook' | 'marker' | 'restore' | 'point' | 'cmos' | 'clock' | 'disk' | 'content' | 'link' | 'language' | 'licences' | 'tried' | 'josette' | 'unknown';
+  | 'devices' | 'events' | 'clipbook' | 'marker' | 'restore' | 'point' | 'cmos' | 'clock' | 'disk' | 'content' | 'link' | 'language' | 'licences' | 'tried' | 'josette' | 'kevin' | 'kevinSite' | 'unknown';
 
 /** `text` n'est pas du JSON : la valeur est lue telle quelle. */
 export type Shape = 'object' | 'array' | 'number' | 'string' | 'boolean' | 'text' | 'any';
@@ -70,6 +70,9 @@ export const CATALOG: Record<string, Entry> = {
     shareware: {},
     tried: { effect: 'tried', counts: 'tried' },
     josette: { effect: 'josette', counts: 'letters' },
+    kevin: { effect: 'kevin', counts: 'letters' },
+    'kevin-site': { effect: 'kevinSite', shape: 'string' },
+    'kevin-countdown': { effect: 'marker', shape: 'number' },
   }),
   ...usual('internet', {
     browser: { effect: 'web', counts: 'visits' }, web: { effect: 'web', counts: 'visits' }, 'web-options': {},

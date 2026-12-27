@@ -44,7 +44,8 @@
         "label": "Crée, modifie ou supprime le nom de volume d'un disque.\n\nLABEL [lecteur:] [nom]",
         "net": "Gère le réseau et les services, et envoie des messages aux autres ordinateurs.",
         "shutdown": "Arrête ou redémarre cet ordinateur ou un autre du réseau.",
-        "mode": "Configure les périphériques système.\n\nPort série :                MODE COMm[:] [BAUD=b] [PARITY=p] [DATA=d] [STOP=s]\n                                         [xon=on|off]\n\nÉtat d'un périphérique :    MODE [périphérique] [/STATUS]"
+        "mode": "Configure les périphériques système.\n\nPort série :                MODE COMm[:] [BAUD=b] [PARITY=p] [DATA=d] [STOP=s]\n                                         [xon=on|off]\n\nÉtat d'un périphérique :    MODE [périphérique] [/STATUS]",
+        "ftp": "Transfère des fichiers vers et depuis un ordinateur exécutant un service de\nserveur FTP.\n\nFTP [-s:fichier] [hôte]\n\n  -s:fichier  Spécifie un fichier texte contenant des commandes FTP ;\n              elles s'exécutent au démarrage de FTP.\n  hôte        Spécifie le nom de l'hôte distant."
     },
     "error": {
         "unknown": "'{{name}}' n'est pas reconnu en tant que commande interne\nou externe, un programme exécutable ou un fichier de commandes.",
@@ -210,5 +211,18 @@
             "device": "Le périphérique {{device}} n'est pas disponible actuellement.",
             "unsupported": "L'option spécifiée n'est pas prise en charge."
         }
+    },
+    "ftp": {
+        "help": "Les commandes peuvent être abrégées. Ces commandes sont :\n\n?       bye     cd      close   dir     help    lcd     ls\nopen    put     pwd     quit    user",
+        "connected": "Connecté à {{host}}.",
+        "user": "Utilisateur ({{host}}:(none)) : ",
+        "password": "Mot de passe : ",
+        "unknownHost": "Hôte inconnu {{host}}.",
+        "notConnected": "Non connecté.",
+        "invalid": "Commande non valide.",
+        "noFile": "{{name}} : fichier introuvable",
+        "failed": "L'ouverture de session a échoué.",
+        "folder": "Répertoire local à présent {{path}}.",
+        "sent": "ftp : {{size}} octets envoyés en 0,50 secondes à {{rate}} Ko/sec."
     }
 }

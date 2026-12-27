@@ -26,6 +26,8 @@ interface WebState extends BrowserData {
   addVisit: (url: string, title: string) => void;
   addTyped: (address: string) => void;
   setHomePage: (url: string) => void;
+  /** Oublie des pages de l'historique. */
+  removeVisits: (urls: string[]) => void;
   clearTyped: () => void;
   clearHistory: () => void;
 }
@@ -47,6 +49,7 @@ export const useWebStore = create<WebState>((set, get) => {
     addTyped: (address) =>
       change({ typed: [address, ...get().typed.filter((typed) => typed !== address)].slice(0, MAX_TYPED) }),
     setHomePage: (homePage) => change({ homePage }),
+    removeVisits: (urls) => change({ visits: get().visits.filter(({ url }) => !urls.includes(url)) }),
     clearTyped: () => change({ typed: [] }),
     clearHistory: () => change({ visits: [], typed: [] }),
   };

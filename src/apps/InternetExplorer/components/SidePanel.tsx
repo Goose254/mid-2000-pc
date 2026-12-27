@@ -7,7 +7,10 @@ import HtmlIcon from '@/assets/icons/html-file.svg';
 import ClockIcon from '@/assets/icons/clock.svg';
 import FolderIcon from '@/assets/icons/favorites.svg';
 import { useFsStore } from '@/common/fs';
+import { tried } from '@/common/tips/triedStore';
 import { systemNow } from '@/common/utils/systemClock';
+import { MenuItem } from '@/components/atoms/MenuItem/MenuItem';
+import { ContextMenu } from '@/components/molecules/PopupMenu/ContextMenu';
 import { Favorite, listFavorites } from '../favorites';
 import { useWebStore } from '../webStore';
 
@@ -19,19 +22,25 @@ interface Entry {
   icon: string;
 }
 
-const Branch: React.FC<{ entry: Entry; onNavigate: (url: string) => void }> = ({ entry, onNavigate }) => {
+interface BranchProps {
+  entry: Entry;
+  onNavigate: (url: string) => void;
+  onContextMenu?: (event: React.MouseEvent, entry: Entry) => void;
+}
+
+const Branch: React.FC<BranchProps> = ({ entry, onNavigate, onContextMenu }) => {
   const [isOpen, setIsOpen] = useState(true);
   const { url, children } = entry;
   return (
     <li>
-      <button type="button" title={url} aria-expanded={children && isOpen} onClick={() => (url ? onNavigate(url) : setIsOpen(!isOpen))}>
+      <button type="button" title={url} aria-expanded={children && isOpen} onClick={() => (url ? onNavigate(url) : setIsOpen(!isOpen))} onContextMenu={(event) => onContextMenu?.(event, entry)}>
         <img src={entry.icon} alt="" />
         <span>{entry.label}</span>
       </button>
       {children && isOpen && (
         <ul>
           {children.map((child) => (
-            <Branch key={child.key} entry={child} onNavigate={onNavigate} />
+            <Branch key={child.key} entry={child} onNavigate={onNavigate} onContextMenu={onContextMenu} />
           ))}
         </ul>
       )}
@@ -59,6 +68,18 @@ export const SidePanel: React.FC<SidePanelProps> = ({ kind, onNavigate, onAddFav
   const { t, i18n } = useTranslation('InternetExplorer');
   const root = useFsStore((state) => state.root);
   const visits = useWebStore((state) => state.visits);
+  const [menu, setMenu] = useState<{ x: number; y: number; entry: Entry } | null>(null);
+
+  const showMenu = (event: React.MouseEvent, entry: Entry) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setMenu({ x: event.clientX, y: event.clientY, entry });
+  };
+  /** Une page, ou toutes celles d'un jour. */
+  const forget = ({ url, children = [] }: Entry) => {
+    useWebStore.getState().removeVisits(url ? [url] : children.flatMap((child) => child.url ?? []));
+    tried('historique-une-page');
+  };
 
   const entries = useMemo((): Entry[] => {
     void root; // les favoris sont des fichiers : relus quand le disque change
@@ -83,10 +104,16 @@ export const SidePanel: React.FC<SidePanelProps> = ({ kind, onNavigate, onAddFav
       )}
       <ul>
         {entries.map((entry) => (
-          <Branch key={entry.key} entry={entry} onNavigate={onNavigate} />
+          <Branch key={entry.key} entry={entry} onNavigate={onNavigate} onContextMenu={kind === 'history' ? showMenu : undefined} />
         ))}
       </ul>
       {entries.length === 0 && <p>{t(`panel.empty.${kind}`)}</p>}
+      {menu && (
+        <ContextMenu x={menu.x} y={menu.y} onClose={() => setMenu(null)}>
+          {menu.entry.url && <MenuItem label={t('history.open')} onClick={() => onNavigate(menu.entry.url!)} />}
+          <MenuItem label={t('history.delete')} onClick={() => forget(menu.entry)} />
+        </ContextMenu>
+      )}
     </aside>
   );
 };

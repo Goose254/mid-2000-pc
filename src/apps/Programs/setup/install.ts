@@ -6,7 +6,7 @@ import { forgetProgram, InstalledProgram, registerProgram, useInstalledProgramsS
 import { systemNow } from '@/common/utils/systemClock';
 import { bytesOf, programContent } from '../exe/binary';
 import { programData } from '../exe/data';
-import { ProgramFile, uninstallerOf, withoutSetup } from '../exe/format';
+import { ProgramBytes, ProgramFile, uninstallerOf, withoutSetup } from '../exe/format';
 import { START_MENU_PROGRAMS } from './folders';
 
 export interface InstallOptions {
@@ -42,24 +42,25 @@ const missingFolders = (path: string): string[] => {
   return missing;
 };
 
-/** Prépare l'installation de `path`, un programme d'installation. */
-export const prepareInstallation = (path: string, file: ProgramFile, { folder, hasDesktopIcon, hasStartMenu }: InstallOptions): Installation => {
-  const fs = useFsStore.getState();
-  const node = fs.node(path);
-  const { about, setup } = file;
-  if (node?.type !== 'file' || !setup) throw new FsError('ENOENT', `Programme d'installation introuvable : ${path}`, path);
+interface PlannedFile {
+  path: string;
+  content: string;
+  dataUrl?: string;
+}
 
-  const bytes = bytesOf(node);
+/** Ce qu'une installation pose sur le disque, le programme en tête. */
+export const plannedFiles = (bytes: ProgramBytes, { about, native, setup }: ProgramFile, { folder, hasDesktopIcon, hasStartMenu }: InstallOptions): { files: PlannedFile[]; exe: string; uninstaller: string; menuFolder: string } => {
+  if (!setup) throw new Error(`Sans installation : ${about.name}`);
   const target = normalizePath(folder);
   const t = i18n.getFixedT(null, 'Programs');
   const exe = childPath(target, about.exe);
   const uninstaller = childPath(target, UNINSTALLER);
   const readme = childPath(target, t('setup.files.readme'));
   const menuFolder = childPath(START_MENU_PROGRAMS, about.name);
-  const program = programContent(withoutSetup(bytes), file.native?.size);
+  const program = programContent(withoutSetup(bytes), native?.size);
   const remover = programContent(uninstallerOf(bytes));
 
-  const files: { path: string; content: string; dataUrl?: string }[] = [
+  const files: PlannedFile[] = [
     { path: exe, ...program },
     ...(setup.data ?? []).map(({ name, size }) => ({ path: childPath(target, name), content: programData(name, size) })),
     { path: childPath(target, t('setup.files.licence')), content: windowsLines(setup.licence[language()]) },
@@ -74,6 +75,18 @@ export const prepareInstallation = (path: string, file: ProgramFile, { folder, h
         ]
       : []),
   ];
+  return { files, exe, uninstaller, menuFolder };
+};
+
+/** Prépare l'installation de `path`, un programme d'installation. */
+export const prepareInstallation = (path: string, file: ProgramFile, options: InstallOptions): Installation => {
+  const fs = useFsStore.getState();
+  const node = fs.node(path);
+  const { about, setup } = file;
+  if (node?.type !== 'file' || !setup) throw new FsError('ENOENT', `Programme d'installation introuvable : ${path}`, path);
+  const target = normalizePath(options.folder);
+  const { hasStartMenu } = options;
+  const { files, exe, uninstaller, menuFolder } = plannedFiles(bytesOf(node), file, options);
 
   const createdFolders = [...new Set([...missingFolders(target), ...(hasStartMenu ? missingFolders(menuFolder) : [])])];
   const createdFiles: string[] = [];

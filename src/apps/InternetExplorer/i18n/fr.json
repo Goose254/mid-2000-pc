@@ -136,7 +136,9 @@
         }
     },
     "history": {
-        "today": "Aujourd'hui"
+        "today": "Aujourd'hui",
+        "open": "Ouvrir",
+        "delete": "Supprimer"
     },
     "search": {
         "none": "Aucune page ne contient « {{query}} ».",

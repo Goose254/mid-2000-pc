@@ -1,0 +1,206 @@
+{
+    "computer": "PC de Kévin NE PAS TOUCHER",
+    "wallpaper": {
+        "head": "INTERDIT AUX PARENTS",
+        "small": "(et aux sœurs)"
+    },
+    "note": {
+        "name": "LIS MOI VITE.txt",
+        "text": "MERCIII\n\nmon père rentre dans 20 min. la petite fenêtre avec le chrono c'est moi\nqui l'ai programmée, elle s'efface toute seule quand il arrive, j'ai\npensé à tout.\n\nà virer :\n- DOOM\n- mon bulletin. enfin le nouveau. celui où j'ai 16 en maths\n- ce fichier !!!\n\nà laisser :\n- mon exposé. y en a 3. le bon c'est le dernier je crois. mets-le sur le\n  Bureau et vire les autres, il ouvre ce qu'il voit en premier\n- quelques pages dans internet. la dernière fois j'avais tout effacé, il\n  a dit que c'était trop propre\n\nil regarde PARTOUT. au premier trimestre il a même ouvert la Corbeille.\n\nj'ai sûrement oublié des trucs. je suis à la fenêtre de ma sœur, je\nt'écris depuis son PC.\n\nKévin"
+    },
+    "codes": {
+        "name": "codes DOOM.txt",
+        "text": "à taper pendant le jeu, sans ouvrir de menu :\n\niddqd       = invincible\nidkfa       = toutes les armes et les clés\nidspispopd  = traverser les murs\nidclev13    = niveau 3 direct\n\nNE PAS DIRE A MAXIME"
+    },
+    "excuse": {
+        "name": "mot d'excuse.txt",
+        "text": "Madame,\n\nVeuillez excuser mon fils Kévin qui n'a pas pu faire ses exercices de maths\ncar il était très malade (la grippe) (ou une panne de courant ?)\n\nVeuillez agréer mes salutations distingués.\n\nSon père\n\n>> à signer. sa signature = un K puis un trait, s'entraîner"
+    },
+    "bulletin": {
+        "real": "bulletin 2e trimestre.jpg",
+        "fake": "bulletin (nouveau).jpg",
+        "title": "BULLETIN DU 2e TRIMESTRE",
+        "pupil": "Kévin, classe de 3e B",
+        "subjects": "Français|Mathématiques|Histoire-géographie|Anglais|Technologie|EPS",
+        "remarks": "Peut mieux faire|Kévin dort|Exposé attendu|Good, but in English please|Excellent. Répare mon poste|Court vite",
+        "end": "Avis du conseil : un élève vif, surtout après 17 h."
+    },
+    "essay": {
+        "draft": {
+            "name": "exposé final.rtf",
+            "text": "La houille blanche\npar Kévin, 3e B\n\nLa houille blanche, c'est comme la houille mais blanche.\n\n(vérifier)"
+        },
+        "doom": {
+            "name": "exposé final VRAI.rtf",
+            "text": "La houille blanche\npar Kévin, 3e B\n\nLa houille blanche, c'est la force de l'eau qui descend de la montagne. En Isère, tout commence avec Aristide Bergès, qui avait une papeterie à Lancey.\n\nPour faire descendre l'eau, il faut un tuyau. Pour ouvrir le tuyau il faut la clé bleue, elle est dans la salle avec les trois démons roses. Attention au plafond. Ensuite on prend la tronçonneuse, derrière le mur qui n'a pas la même couleur que les autres.\n\nLe niveau se termine par un ascenseur. C'est ainsi que l'électricité est arrivée dans les campagnes."
+        },
+        "good": {
+            "name": "exposé final VRAI 2.rtf",
+            "text": "La houille blanche\npar Kévin, 3e B\n\nLa houille noire, c'est le charbon. La houille blanche, c'est l'eau des montagnes : la neige et les glaciers fondent, l'eau descend, et sa force fait tourner des machines.\n\nEn 1869, Aristide Bergès installe des machines à Lancey, près de Grenoble. Il fait descendre l'eau dans un tuyau, sur 200 mètres de haut, pour râper du bois. Avec ce bois râpé, on fait de la pâte à papier.\n\nPlus tard, la même eau fait tourner une dynamo, et l'usine a la lumière électrique. En 1889, Bergès présente la houille blanche à l'Exposition universelle de Paris, celle de la tour Eiffel.\n\nEn 1925, Grenoble fait une grande exposition sur le sujet. Il en reste la tour Perret, dans le parc. On n'a plus le droit de monter dedans, on a demandé.\n\nConclusion\n(à faire)"
+        }
+    },
+    "site": {
+        "folder": "mon site",
+        "batch": "mettre en ligne.bat",
+        "script": "envoi.txt"
+    },
+    "history": {
+        "codes": "Recherche : doom codes invincible",
+        "signature": "Recherche : imiter la signature de son père",
+        "doom": "DOOM - Essayez-Moi",
+        "forum": "Bidouille PC, le forum",
+        "essay": "Recherche : houille blanche",
+        "page": "~*~ LA PAGE PERSO DE KÉVIN ~*~"
+    },
+    "mail": {
+        "teacher": {
+            "from": "Mme Ferrand",
+            "subject": "Exposé de vendredi",
+            "body": "Bonjour Kévin,\n\nJe te rappelle ton exposé de vendredi sur la houille blanche : dix minutes, avec une conclusion.\n\n« Voilà » n'est pas une conclusion.\n\nMme Ferrand"
+        },
+        "julien": {
+            "from": "Julien",
+            "subject": "Re: t'es à quel niveau ???",
+            "body": "Je ne joue pas, je lis le code source. La porte secrète du niveau 1 est à la ligne 612.\n\nEt ton exposé ?\n\nJulien"
+        },
+        "josette": {
+            "from": "Mamie Josette",
+            "subject": "DIMANCHE",
+            "body": "MON KÉVIN,\n\nTU PEUX VENIR DIMANCHE, MAIS TU NE TOUCHES PAS À L'ORDINATEUR.\n\nBISOUS\nMAMIE"
+        }
+    },
+    "timer": {
+        "label": "PAPA DANS",
+        "ready": "C'est bon, il peut venir",
+        "about": "v0.2 par Kévin_du_38 - s'efface tout seul"
+    },
+    "lookout": {
+        "start": "c moi. jsuis a la fenetre de ma soeur. la voiture est pas la",
+        "work": "il a appelé la maison. il sort du boulot",
+        "bread": "il prend le pain et il arrive",
+        "car": "VOITURE. il se gare",
+        "stairs": "il est dans l'escalier FERME TOUT. meme ce message",
+        "early": "ok il monte. ferme ce message",
+        "honest": "il fait koi ??? ca fait 1h",
+        "after": "ALORS ??? il a dit koi"
+    },
+    "scene": {
+        "who": "Le père de Kévin",
+        "skip": "Passer",
+        "sit": "Bon. Voyons ça.",
+        "wallpaper": "« Interdit aux parents ». C'est noté.",
+        "window": "Et ça, c'est l'exposé ?",
+        "message": "« {{text}} ». Merci, Sophie.",
+        "note": "« Lis-moi vite ». Je lis.",
+        "noteRead": "« À virer. » Ah oui, quand même.",
+        "game": "DOOM. Tiens.",
+        "noGame": "Pas de jeux. Rien que des choses sérieuses.",
+        "trash": "Et là-dedans ?",
+        "trashEmpty": "Vidée. Celle de sa chambre, il ne la vide jamais.",
+        "trashExcuse": "Un mot d'excuse. De moi. Je n'écris pas « distingués » comme ça.",
+        "trashReal": "Son bulletin. Dans la corbeille.",
+        "trashFake": "Deux bulletins, et un dans la corbeille.",
+        "trashGame": "Il l'a jeté il n'y a pas dix minutes.",
+        "trashNote": "Un mot pour quelqu'un. Dans la corbeille.",
+        "trashFine": "Rien de grave.",
+        "codes": "Des codes. Il en faut, pour la houille blanche ?",
+        "excuse": "Un mot d'excuse, signé par moi. Première nouvelle.",
+        "real": "6 en maths. Bon. Il ne l'a pas caché.",
+        "fake": "16 en maths ? Et le 1 est plus gras que le 6.",
+        "noReport": "Pas de bulletin. Il devait arriver lundi.",
+        "history": "« {{title}} ».",
+        "historyEmpty": "Rien. En trois jours. Bien sûr.",
+        "historyFine": "Le forum, sa page, la houille blanche. Bon.",
+        "essay": "L'exposé, maintenant.",
+        "essayMany": "Il y en a {{count}}. Ils sont tous finals.",
+        "essayMissing": "Je ne le vois pas, cet exposé.",
+        "essayDraft": "« Comme la houille mais blanche. » Trois jours.",
+        "essayDoom": "« La salle avec les trois démons roses. » À Lancey ?",
+        "essayOpen": "C'est bien. Il manque la conclusion.",
+        "essayGood": "C'est bien. Il a même fait la conclusion.",
+        "caught": "KÉVIN ! Tu peux venir voir ?",
+        "suspicious": "C'est propre. C'est très, très propre.",
+        "fooled": "Bon. Eh bien, il a travaillé.",
+        "honest": "J'y jouais en 94, sur le 486 du bureau.",
+        "play": "Voyons si je me souviens."
+    },
+    "end": {
+        "caught": {
+            "title": "Il a tout compris",
+            "text": "On entend Kévin descendre l'escalier, très lentement."
+        },
+        "suspicious": {
+            "title": "Il n'a rien trouvé, et ça l'inquiète",
+            "text": "Il est resté un moment devant l'écran, les bras croisés."
+        },
+        "fooled": {
+            "title": "Il est reparti content",
+            "text": "Il a demandé ce qu'on mangeait. C'est bon signe."
+        },
+        "honest": {
+            "title": "Il est au niveau 1",
+            "text": "Il ne vous a pas entendu vous lever. Il cherche la touche pour courir."
+        },
+        "leave": "Rentrer chez vous",
+        "stay": "Regarder l'écran"
+    },
+    "letter": {
+        "arrival": {
+            "subject": "AU SECOURS mon père rentre",
+            "body": "{{user}} !!!\n\nmon père rentre dans 20 minutes et il va regarder mon ordi. il le fait à chaque bulletin.\n\nj'avais un exposé à finir. j'ai joué à DOOM. pendant 3 jours.\n\nje te laisse ma place, moi je fais le guet à la fenêtre de ma sœur. mon PC est allumé, c'est le bouton au-dessus de ma lettre. je t'ai mis un mot sur le Bureau avec ce qu'il faut faire.\n\nles 20 minutes commencent quand tu t'assois.\n\nKévin"
+        },
+        "caught": {
+            "subject": "PRIVÉ D'ORDI",
+            "start": "une semaine. UNE SEMAINE.\n\nje t'écris du PC de ma sœur, elle me fait payer.",
+            "end": "le pire c'est qu'il revérifie mercredi. je peux te redonner ma place ? promis cette fois je range avant.\n\nKévin"
+        },
+        "suspicious": {
+            "subject": "il a rien trouvé MAIS",
+            "start": "il a rien trouvé. et il est quand même redescendu en faisant « hmm ».\n\nmaintenant y a un cahier à côté du clavier, je dois écrire mes heures dedans.",
+            "end": "merci quand même. si jamais tu veux réessayer t'as qu'à m'écrire au sujet de mon ordi, il trouvera toujours une raison de vérifier.\n\nKévin"
+        },
+        "fooled": {
+            "subject": "T'ES UN GÉNIE",
+            "start": "il est descendu et il a dit « il a travaillé ». à ma mère. À VOIX HAUTE.",
+            "end": "je t'ai mis mes codes en cadeau, ça marche dans DOOM, faut les taper pendant qu'on joue.\n\ns'il recommence je t'appelle. ou alors tu m'écris au sujet de mon ordi.\n\nKévin"
+        },
+        "honest": {
+            "subject": "mon père joue à DOOM",
+            "start": "je sais pas ce que t'as fait mais mon père est assis à MA place et il joue à DOOM.\n\nil a trouvé le passage secret du niveau 1 sans chercher. il y jouait au boulot en 94. il a dit « on parlera du 6 en maths après ce niveau ». c'était y a deux heures.",
+            "end": "ma mère a mis son assiette au four.\n\nje te donne mes codes, lui il dit que c'est pour les faibles. si un jour je récupère mon ordi et que t'en veux encore, écris-moi.\n\nKévin"
+        },
+        "site": {
+            "subject": "QUI A TOUCHÉ À MON SITE ???",
+            "body": "mon cousin vient de m'appeler, il dit que ma page a changé.\n\nj'ai rien changé. j'ai cru à un pirate alors j'ai débranché la prise du téléphone, ma sœur était en ligne, elle a crié.\n\nc'est toi ?? t'es le seul à qui j'ai laissé mon PC.\n\nbon, je laisse comme ça, c'est pas mal en fait. mais la prochaine fois tu demandes au webmaster.\n\nKévin, webmaster"
+        },
+        "waiting": "ben oui mon ordi, dépêche !! ma place est libre, le bouton est au-dessus de cette lettre.\nmon père a pris le bus aujourd'hui, on a encore 20 minutes.\n\nKévin",
+        "again": "t'arrives au bon moment. nouveau bulletin, nouvel exposé pas fini, et j'ai réinstallé DOOM.\nmon père rentre dans 20 minutes. tu connais le chemin.\n\nKévin",
+        "finding": {
+            "game": "il a vu DOOM. il a demandé si c'était un traitement de texte.",
+            "codes": "il a lu mes codes DOOM à table, avec la voix qu'il prend pour les notices.",
+            "excuse": "il a trouvé le mot d'excuse. il l'a corrigé au stylo rouge et il me l'a rendu.",
+            "fake": "il a vu le bulletin avec le 16. il a sorti une règle pour mesurer le 1.",
+            "note": "IL A LU LE MOT QUE JE T'AVAIS LAISSÉ. en entier. « à virer : ce fichier », j'avais mis des points d'exclamation !!!",
+            "trash": "il a ouvert la Corbeille. je l'avais ÉCRIT qu'il ouvrait la Corbeille.",
+            "history": "il a regardé dans l'historique. « imiter la signature de son père », il l'a lu deux fois.",
+            "message": "mon message était encore affiché sur l'écran. il a dit merci à ma sœur de l'avoir prévenu.",
+            "window": "y avait DOOM ouvert. OUVERT.",
+            "essayMissing": "il a pas trouvé l'exposé. moi non plus du coup.",
+            "essayDoom": "l'exposé qu'il a ouvert c'était celui avec la tronçonneuse.",
+            "essayDraft": "il a ouvert le mauvais exposé, celui qui fait trois lignes. il m'a demandé si c'était un poème.",
+            "essayOpen": "par contre il a vu qu'y avait pas de conclusion. je l'ai faite à table, à l'oral. j'ai dit « voilà ».",
+            "historyEmpty": "l'historique était vide. il a demandé à quoi servait internet si je m'en servais pas.",
+            "wallpaper": "il a pas aimé mon fond d'écran. il l'a pris pour lui.",
+            "noReport": "il cherche toujours mon bulletin. il a appelé la poste.",
+            "real": "il a vu mon vrai bulletin, le 6 en maths. il a dit que c'était bien de pas l'avoir caché. j'ai rien dit."
+        }
+    },
+    "tower": {
+        "title": "Votre place est chez vous",
+        "text": "Vous êtes dans la chambre de Kévin et son PC est éteint. Le chrono s'est arrêté avec lui. Vous pouvez rentrer et revenir plus tard.",
+        "over": "Le père de Kévin est reparti et le PC est éteint. Il ne reste qu'à rentrer : Kévin vous écrira.",
+        "goBack": "Rentrer chez vous",
+        "label": "Rentrer chez vous",
+        "closeTab": "Votre ordinateur est allumé, dans un autre onglet. Vous pouvez fermer celui-ci."
+    }
+}

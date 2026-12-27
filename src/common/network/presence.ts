@@ -4,9 +4,9 @@
  * garantit. Une deuxième page ouverte est donc l'autre ordinateur de la maison.
  */
 import { LINK, onLinkChange, readRemote, setRemoteSession } from './link';
-import { currentMachine, MachineId, MACHINES, setMachine } from './machine';
+import { currentMachine, GUEST_IDS, MachineId, MACHINES, setMachine } from './machine';
 import { removeStored, writeStored } from '../utils/storage';
-import { readVisit } from '@/josette/visit';
+import { GUESTS } from '../guests/guests';
 
 /** Le temps qu'une page rechargée rende le verrou qu'elle tenait. */
 const RELOAD_MS = 500;
@@ -62,12 +62,13 @@ const isExpected = (): boolean => {
 /** Choisit l'ordinateur et le met en marche ; faux si un autre écran s'en sert déjà. */
 export const settle = async (): Promise<boolean> => {
   const asked = new URLSearchParams(window.location.search).get('pc');
-  if (asked === 'josette') {
-    if (readVisit().isPrepared) {
-      setMachine('josette');
-      return take('josette', SALON_MS);
+  const guest = GUEST_IDS.find((id) => id === asked);
+  if (guest) {
+    if (GUESTS[guest].readVisit().isPrepared) {
+      setMachine(guest);
+      return take(guest, SALON_MS);
     }
-    // Elle ne l'a pas encore apporté, ou l'a repris.
+    // On ne l'a pas encore confié, ou on l'a repris.
     window.history.replaceState(null, '', window.location.pathname);
   }
   if (asked !== 'salon') {

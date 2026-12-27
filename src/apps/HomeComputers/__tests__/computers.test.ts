@@ -1,11 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import i18n from '@/i18n';
-import { isAboutComputer, Message } from '@/apps/Mail/mailStore';
+import { computerOf, Message } from '@/apps/Mail/mailStore';
+import { GUESTS } from '@/common/guests/guests';
 import { setMachine } from '@/common/network/machine';
 import { openMachines } from '@/common/network/presence';
 import { FRIENDS } from '@/common/stores/contactsStore';
 import { changeVisit } from '@/josette/visit';
+import * as kevin from '@/kevin/visit';
 import { listComputers, openComputer } from '../computers';
 
 const createTab = (search: string) => ({
@@ -32,8 +34,8 @@ afterEach(() => {
 
 describe('ordinateurs de la maison', () => {
   it('dit ce que fait chacun', () => {
-    expect(states()).toEqual({ bureau: 'here', salon: 'on', josette: 'off' });
-    expect(states(['bureau', 'josette'])).toEqual({ bureau: 'here', salon: 'on', josette: 'open' });
+    expect(states()).toEqual({ bureau: 'here', salon: 'on', josette: 'off', kevin: 'off' });
+    expect(states(['bureau', 'josette'])).toEqual({ bureau: 'here', salon: 'on', josette: 'open', kevin: 'off' });
     changeVisit({ isHere: false });
     expect(states().josette).toBe('gone');
     setMachine('salon');
@@ -67,6 +69,22 @@ describe('ordinateurs de la maison', () => {
     expect(opener.focus).toHaveBeenCalledOnce();
   });
 
+  it('remplace l’onglet d’une visite finie quand une autre commence', async () => {
+    const prepare = vi.spyOn(GUESTS.kevin, 'prepare').mockResolvedValue('ready');
+    const [former, next] = ['?pc=kevin', ''].map((search) => ({ ...createTab(search), document: { title: '', documentElement: { style: {} } } }));
+    open.mockReturnValueOnce(former).mockReturnValueOnce(next);
+    kevin.changeVisit({ isHere: true, isPrepared: true });
+    expect(await openComputer(computer('kevin'))).toBe('opened');
+    // Kévin est privé d'ordinateur, puis redonne sa place.
+    kevin.changeVisit({ isHere: false, isPrepared: false });
+    expect(await openComputer(computer('kevin', ['kevin']))).toBe('shown');
+    kevin.comeAgain();
+    expect(await openComputer(computer('kevin', ['kevin']))).toBe('opened');
+    expect(former.close).toHaveBeenCalledOnce();
+    expect(prepare).toHaveBeenCalledOnce();
+    expect(next.location.replace).toHaveBeenCalledWith('http://pc/?pc=kevin');
+  });
+
   it('prévient quand le navigateur refuse', async () => {
     open.mockReturnValue(null);
     expect(await openComputer(computer('salon'))).toBe('blocked');
@@ -77,9 +95,9 @@ describe('lettre de Mamie Josette', () => {
   const message = (changes: Partial<Message>) => ({ from: FRIENDS.josette, folder: 'inbox', subject: 'Bonjour', ...changes }) as Message;
 
   it('mène à son ordinateur, même reçue avant que le bouton existe', () => {
-    expect(isAboutComputer(message({ isAboutComputer: true }))).toBe(true);
-    expect(isAboutComputer(message({ subject: 'MON ORDINATEUR' }))).toBe(true);
-    expect(isAboutComputer(message({}))).toBe(false);
-    expect(isAboutComputer(message({ subject: 'MON ORDINATEUR', folder: 'sent' }))).toBe(false);
+    expect(computerOf(message({ isAboutComputer: true }))).toBe('josette');
+    expect(computerOf(message({ subject: 'MON ORDINATEUR' }))).toBe('josette');
+    expect(computerOf(message({}))).toBeNull();
+    expect(computerOf(message({ subject: 'MON ORDINATEUR', folder: 'sent' }))).toBeNull();
   });
 });

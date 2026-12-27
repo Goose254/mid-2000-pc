@@ -8,14 +8,16 @@ import { useComputers } from '@/apps/HomeComputers/computers';
 import { useOpenComputer } from '@/apps/HomeComputers/useOpenComputer';
 import { openPath } from '@/apps/openPath';
 import { useFsStore } from '@/common/fs';
+import type { GuestId } from '@/common/network/machine';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { tried } from '@/common/tips/triedStore';
 import { builtInImage } from '@/common/wallpapers';
 import { Button } from '@/components/atoms/Button/Button';
+import { CASES } from '@/components/atoms/ComputerCase/cases';
 import { ComputerCase } from '@/components/atoms/ComputerCase/ComputerCase';
 import { FileDialog } from '@/components/organisms/FileDialog/FileDialog';
 import type { MailLaunchArgs } from '../main';
-import { Attachment, formatMailDate, isAboutComputer, Message } from '../mailStore';
+import { Attachment, computerOf, formatMailDate, Message } from '../mailStore';
 
 const LINK = /(https?:\/\/[^\s<>]+|www\.[^\s<>]+|[\w.-]+@[\w-]+\.[a-z]{2,})/gi;
 
@@ -43,17 +45,17 @@ const LinkedText: React.FC<{ text: string }> = ({ text }) => (
 const pictureOf = ({ content, dataUrl }: Attachment): string | undefined =>
   dataUrl?.startsWith('data:image') ? dataUrl : content.startsWith('builtin:') ? (builtInImage(content.slice('builtin:'.length)) ?? undefined) : undefined;
 
-/** Bandeau des lettres où Mamie Josette parle de son ordinateur, tant qu'il est ici. */
-const ComputerBand: React.FC<{ windowId: string }> = ({ windowId }) => {
+/** Bandeau des lettres où quelqu'un parle de son ordinateur, tant qu'on peut s'en servir. */
+const ComputerBand: React.FC<{ windowId: string; guest: GuestId }> = ({ windowId, guest }) => {
   const { t } = useTranslation('HomeComputers');
-  const computer = useComputers().find(({ id }) => id === 'josette');
+  const computer = useComputers().find(({ id }) => id === guest);
   const { open, notice } = useOpenComputer(windowId);
   if (!computer || computer.state === 'gone' || computer.state === 'here') return null;
   return (
     <div className={styles.band}>
-      <ComputerCase model="beige" isLit={computer.state === 'open'} height={42} />
-      <span>{t('helpText')}</span>
-      <Button onClick={() => open(computer)}>{t(computer.state === 'open' ? 'helpAgain' : 'help')}</Button>
+      <ComputerCase model={CASES[guest]} isLit={computer.state === 'open'} height={42} />
+      <span>{t(`help.${guest}.text`)}</span>
+      <Button onClick={() => open(computer)}>{t(`help.${guest}.${computer.state === 'open' ? 'again' : 'go'}`)}</Button>
       {notice}
     </div>
   );
@@ -70,6 +72,7 @@ interface MessageViewProps {
 export const MessageView: React.FC<MessageViewProps> = ({ windowId, message, isFull = false }) => {
   const { t } = useTranslation('Mail');
   const [saving, setSaving] = useState<Attachment | null>(null);
+  const guest = computerOf(message);
   const field = (label: string, value: string) =>
     value && (
       <div>
@@ -97,7 +100,7 @@ export const MessageView: React.FC<MessageViewProps> = ({ windowId, message, isF
           </div>
         )}
       </div>
-      {isAboutComputer(message) && <ComputerBand windowId={windowId} />}
+      {guest && <ComputerBand windowId={windowId} guest={guest} />}
       <div className={styles.text} tabIndex={0}>
         <LinkedText text={message.body} />
         {message.attachments.map((attachment) => {

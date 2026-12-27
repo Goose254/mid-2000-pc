@@ -2,15 +2,15 @@
 import { useEffect, useState } from 'react';
 
 import { hostInfo } from '@/common/network/hosts';
-import { currentMachine, MachineId, MACHINES } from '@/common/network/machine';
+import { GUESTS } from '@/common/guests/guests';
+import { currentMachine, isGuest, MachineId, MACHINES } from '@/common/network/machine';
 import { machinePower } from '@/common/network/power';
 import { openMachines } from '@/common/network/presence';
 import { tried } from '@/common/tips/triedStore';
-import { readVisit } from '@/josette/visit';
 
 /**
  * `here` : c'est celui-ci ; `open` : un onglet le montre ; `on` : allumé, personne
- * devant ; `off` : éteint ; `gone` : reparti chez Mamie Josette.
+ * devant ; `off` : éteint ; `gone` : son propriétaire l'a repris.
  */
 export type ComputerState = 'here' | 'open' | 'on' | 'off' | 'gone';
 
@@ -25,7 +25,7 @@ const IDS = Object.keys(MACHINES) as MachineId[];
 const stateOf = (id: MachineId, open: MachineId[]): ComputerState => {
   if (id === currentMachine()) return 'here';
   if (open.includes(id)) return 'open';
-  if (id === 'josette' && !readVisit().isHere) return 'gone';
+  if (isGuest(id) && !GUESTS[id].readVisit().isHere) return 'gone';
   // Les autres s'éteignent avec leur page, même quand elle n'a pas eu le temps de le dire.
   return id === 'salon' && machinePower(id) !== 'off' ? 'on' : 'off';
 };
@@ -84,19 +84,32 @@ export const showComputer = (id: MachineId): boolean => {
   return tab !== undefined;
 };
 
+/** Le temps qu'un onglet fermé rende son ordinateur. */
+const CLOSING_MS = 3000;
+
+const untilClosed = async (id: MachineId): Promise<void> => {
+  const start = Date.now();
+  while ((await openMachines()).includes(id) && Date.now() - start < CLOSING_MS) await new Promise((resolve) => window.setTimeout(resolve, 50));
+};
+
 /** À appeler dans le clic même : le navigateur n'ouvre un onglet que là. */
 export const openComputer = async ({ id, name, state }: Computer): Promise<Opening> => {
-  if (showComputer(id)) return 'shown';
-  if (state === 'open') return 'elsewhere';
-  const isReady = id !== 'josette' || readVisit().isPrepared;
+  const guest = isGuest(id) ? GUESTS[id] : null;
+  const { isHere, isPrepared } = guest?.readVisit() ?? { isHere: true, isPrepared: true };
+  // Une visite finie reste à l'écran jusqu'à ce qu'on la ferme : la suivante prend sa place.
+  const former = isHere && !isPrepared ? tabOf(id) : undefined;
+  if (!former && showComputer(id)) return 'shown';
+  if (!former && state === 'open') return 'elsewhere';
+  const isReady = !guest || isPrepared;
   const tab = window.open(isReady ? addressOf(id) : '', '_blank');
   if (!tab) return 'blocked';
   tabs.set(id, tab);
   if (!isReady) {
     tab.document.title = name;
     tab.document.documentElement.style.background = '#000';
-    const { prepareComputer } = await import('@/josette/prepare');
-    const outcome = await prepareComputer();
+    former?.close();
+    if (former) await untilClosed(id);
+    const outcome = await guest.prepare();
     if (outcome !== 'ready') {
       tab.close();
       return outcome === 'inUse' ? 'elsewhere' : 'failed';

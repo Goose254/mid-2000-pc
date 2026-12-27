@@ -85,6 +85,10 @@ complet avec ses fenêtres, sa barre des tâches et son menu Démarrer.
   une fois le vôtre éteint. On le répare avec les outils de Windows : mode sans échec,
   Gestionnaire de périphériques, `msconfig`, Registre, Restauration du système. Aucune
   liste ne dit quoi faire : on rend l'ordinateur, et elle répond par courrier.
+- **L'ordinateur de Kévin** : son père rentre dans vingt minutes et va le vérifier. On
+  s'assoit à sa place, on range, puis on regarde la souris bouger toute seule : son père
+  ouvre les vrais menus et tombe sur ce qu'on a oublié. La fin dépend de l'état du disque.
+  Sa page perso est là aussi : on la modifie dans le Bloc-notes et on l'envoie par `ftp`.
 - **Que faire ici ?** [A-ESSAYER.md](A-ESSAYER.md) dit, pour chaque chose à
   essayer, où aller, quoi faire et ce qui se passe. Le site « Astuces XP » du
   simulateur montre le même inventaire et coche ce qui a été essayé.
@@ -248,7 +252,7 @@ Outils système) montre chaque élément, l'exporte, le réimporte et le supprim
 une nouvelle clé se déclare dans `src/apps/StorageManager/catalog.ts`.
 
 **Les ordinateurs** (`src/common/network/`). Une page est PC-2005, SALON
-(`?pc=salon`) ou celui de Mamie Josette (`?pc=josette`) ; un verrou du navigateur
+(`?pc=salon`), celui de Mamie Josette (`?pc=josette`) ou celui de Kévin (`?pc=kevin`) ; un verrou du navigateur
 (Web Locks) garantit qu'un seul écran fait marcher chacun. « Ordinateurs de la maison » (`src/apps/HomeComputers/`) lit ces
 verrous pour savoir lesquels sont ouverts ; un nouvel ordinateur s'ajoute à `MACHINES`,
 puis reçoit un nom, une description et une tour dans ce programme.
@@ -265,6 +269,12 @@ avant le premier démarrage, avec les programmes indésirables de `src/apps/Junk
 sont de vrais fichiers, de vraies valeurs `Run` et un vrai pilote : rien ne sait qu'on
 répare. `verdict.ts` regarde l'état du PC au moment de le rendre, et `letters.ts` en
 tire la lettre.
+
+**Le PC de Kévin.** `src/kevin/` fonctionne pareil ; ce que les deux ont en commun est
+dans `src/common/guests/`. À la fin du compte à rebours (`countdown.ts`), `verdict.ts`
+lit l'état du PC, et l'issue est décidée. La scène (`father/`) ne fait que la jouer :
+`hand.ts` envoie de vrais événements de souris aux vrais éléments de l'écran, et un
+geste qui rate n'y change rien.
 
 **Images et sons d'origine.** Icônes, thème Luna, cartes, sons et personnages
 viennent d'un CD de Windows XP, lus par `tools/xp-assets/` (Python) sans rien

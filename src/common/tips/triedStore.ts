@@ -1,5 +1,5 @@
 import { onLinkChange } from '@/common/network/link';
-import { currentMachine } from '@/common/network/machine';
+import { currentMachine, isGuest } from '@/common/network/machine';
 import type { Friend } from '@/common/stores/contactsStore';
 import { createSettingsStore } from '@/common/stores/settingsStore';
 import { readStored, writeStored } from '@/common/utils/storage';
@@ -26,13 +26,13 @@ export const tried = (id: string): void => {
   const { settings, change } = useTriedStore.getState();
   if (id in settings.tried) return;
   change({ tried: { ...settings.tried, [id]: Date.now() } });
-  // Devant l'ordinateur de Josette, c'est toujours vous qui essayez : votre liste le retient.
-  if (currentMachine() !== 'josette') return;
+  // Devant l'ordinateur de quelqu'un d'autre, c'est toujours vous qui essayez : votre liste le retient.
+  if (!isGuest(currentMachine())) return;
   const own = { ...NOTHING, ...(readStored(STORAGE_KEY, 'bureau') as Partial<Tried> | null) };
   if (!(id in own.tried)) writeStored(STORAGE_KEY, { ...own, tried: { ...own.tried, [id]: Date.now() } }, 'bureau');
 };
 
-/** À appeler au démarrage : ce que l'on essaie sur l'ordinateur de Josette, ouvert à côté, arrive aussitôt ici. */
+/** À appeler au démarrage : ce que l'on essaie sur l'ordinateur de quelqu'un d'autre, ouvert à côté, arrive aussitôt ici. */
 export const followTried = (): void =>
   void onLinkChange(STORAGE_KEY, () => useTriedStore.setState(({ settings }) => ({ settings: { ...settings, ...(readStored(STORAGE_KEY) as Partial<Tried> | null) } })));
 

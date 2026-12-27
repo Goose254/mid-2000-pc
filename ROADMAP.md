@@ -92,7 +92,9 @@ ferait Windows.
   des photos rangées trop bien. On le rend quand on veut ; sa lettre dépend de l'état du PC.
 - [x] Programmes indésirables qu'on retire ou qui refusent, clés `Run` du Registre
   suivies au démarrage et par `msconfig`.
-- [ ] Celui de Kévin.
+- [x] Celui de Kévin : vingt minutes pour ranger avant que son père ne prenne la souris, trois
+  exposés dont un seul est bon, un faux bulletin, et sa page perso à remettre en ligne par `ftp`.
+- [ ] La soirée réseau du vendredi, chez Kévin.
 
 ### La page perso et les programmes à gagner
 

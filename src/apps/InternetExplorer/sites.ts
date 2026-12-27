@@ -8,6 +8,7 @@ import { createFileNode } from '@/common/fs/tree';
 import type { FsNode } from '@/common/fs/types';
 import { currentUserName, HOME_PAGE_HOST, homePagePath, homePageUrl, savedHomePage } from '@/apps/HomePage/address';
 import { formatNumber } from '@/apps/HomePage/engine/numbers';
+import { currentMachine } from '@/common/network/machine';
 import { programDownload, programValues } from '@/apps/Programs/downloads';
 import { getBaseName, useFsStore } from '@/common/fs';
 import { useComputerStore } from '@/common/stores/computerStore';
@@ -16,6 +17,7 @@ import { tried } from '@/common/tips/triedStore';
 import { escapeHtml } from '@/common/utils/escapeHtml';
 import { readStored, writeStored } from '@/common/utils/storage';
 import { systemDate, systemNow } from '@/common/utils/systemClock';
+import { publishedPage } from '@/kevin/site';
 import { BLANK_URL, pathOfUrl } from './address';
 import type { LiveSite } from './liveSite';
 import { framePage, inFrame, PORTFOLIO_FRAME, PORTFOLIO_GUESTBOOK, PORTFOLIO_PAGES, portfolioValues } from './portfolio';
@@ -149,6 +151,9 @@ interface WebState {
 const loadState = (): WebState => ({ visits: {}, guestbook: [], ...(readStored(STATE_KEY) as Partial<WebState> | null) });
 
 const load = async (name: string): Promise<string> => {
+  // Kévin a refait sa page, ou quelqu'un l'a fait pour lui.
+  const own = name === 'kevin' ? publishedPage() : null;
+  if (own !== null) return own;
   const language = i18n.language.startsWith('en') ? 'en' : 'fr';
   return sources[`./pages/${language}/${name}.html`]();
 };
@@ -182,7 +187,11 @@ const ownPage = () => {
   const saved = savedHomePage();
   return { saved, title: saved?.title ?? text('homePage.title', { user: currentUserName() }), visits: formatNumber(saved?.visits ?? 0, i18n.language) };
 };
+/** Chez Kévin, « ma page » est la sienne. */
+const KEVIN_PAGE = `http://${HOME_PAGE_HOST}/kevin/`;
+const ownPageUrl = (): string => (currentMachine() === 'kevin' ? KEVIN_PAGE : homePageUrl());
 const homePageLine = (): string => {
+  if (currentMachine() === 'kevin') return escapeHtml(text('homePage.known', { visits: formatNumber(4144, i18n.language), user: currentUserName() }));
   const { saved, visits } = ownPage();
   return escapeHtml(text(saved && saved.visits > 0 ? 'homePage.known' : 'homePage.new', { visits, user: currentUserName() }));
 };
@@ -275,7 +284,7 @@ const fill = async (name: string, html: string, url: URL): Promise<string> => {
     computer: escapeHtml(useComputerStore.getState().name),
     date: new Intl.DateTimeFormat(i18n.language, { dateStyle: 'full' }).format(date),
     year: String(date.getFullYear()),
-    homePage: homePageUrl(),
+    homePage: ownPageUrl(),
     homePageLine: homePageLine(),
     siteOfTheDay: siteOfTheDay(),
     ...(name.startsWith('tips') && (await tipsValues(name, url))),

@@ -1,0 +1,206 @@
+{
+    "computer": "Kevin's PC DO NOT TOUCH",
+    "wallpaper": {
+        "head": "NO PARENTS ALLOWED",
+        "small": "(or sisters)"
+    },
+    "note": {
+        "name": "READ ME FAST.txt",
+        "text": "THANK YOUUU\n\nmy dad gets home in 20 min. the little window with the countdown, I\nprogrammed it, it deletes itself when he gets here, I thought of\neverything.\n\nget rid of:\n- DOOM\n- my report card. well, the new one. the one where I got 16 in math\n- this file!!!\n\nkeep:\n- my presentation. there are 3. the right one is the last one I think. put\n  it on the desktop and bin the others, he opens the first one he sees\n- a few pages in the internet. last time I erased everything, he said it\n  was too clean\n\nhe looks EVERYWHERE. first term he even opened the Recycle Bin.\n\nI probably forgot stuff. I'm at my sister's window, I'll write to you from\nher PC.\n\nKevin"
+    },
+    "codes": {
+        "name": "DOOM codes.txt",
+        "text": "type these while playing, without opening a menu:\n\niddqd       = invincible\nidkfa       = every weapon and key\nidspispopd  = walk through walls\nidclev13    = straight to level 3\n\nDO NOT TELL MAXIME"
+    },
+    "excuse": {
+        "name": "sick note.txt",
+        "text": "Dear Madam,\n\nPlease excuse my son Kevin who could not do his math homework because he\nwas very ill (the flu) (or a power cut?)\n\nYours sincerly,\n\nHis father\n\n>> to sign. his signature = a K then a line, practice it"
+    },
+    "bulletin": {
+        "real": "report card term 2.jpg",
+        "fake": "report card (new).jpg",
+        "title": "REPORT CARD, SECOND TERM",
+        "pupil": "Kevin, class 9B",
+        "subjects": "French|Mathematics|History and geography|English|Technology|PE",
+        "remarks": "Could do better|Kevin sleeps|Presentation expected|Good, but in English please|Excellent. Fixed my radio|Runs fast",
+        "end": "Overall: a lively pupil, mostly after 5 p.m."
+    },
+    "essay": {
+        "draft": {
+            "name": "presentation final.rtf",
+            "text": "White Coal\nby Kevin, 9B\n\nWhite coal is like coal but white.\n\n(check this)"
+        },
+        "doom": {
+            "name": "presentation final REAL.rtf",
+            "text": "White Coal\nby Kevin, 9B\n\nWhite coal is the power of the water that comes down the mountain. In Isère, it all starts with Aristide Bergès, who had a paper mill in Lancey.\n\nTo bring the water down you need a pipe. To open the pipe you need the blue key, it is in the room with the three pink demons. Watch the ceiling. Then you take the chainsaw, behind the wall that is not the same color as the others.\n\nThe level ends with an elevator. That is how electricity came to the countryside."
+        },
+        "good": {
+            "name": "presentation final REAL 2.rtf",
+            "text": "White Coal\nby Kevin, 9B\n\nBlack coal comes out of a mine. White coal is mountain water: the snow and the glaciers melt, the water comes down, and its force turns machines.\n\nIn 1869, Aristide Bergès sets up machines in Lancey, near Grenoble. He brings the water down in a pipe, from 200 meters up, to grind wood. Ground wood makes paper pulp.\n\nLater, the same water turns a dynamo, and the factory gets electric light. In 1889, Bergès shows white coal at the World's Fair in Paris, the one with the Eiffel Tower.\n\nIn 1925, Grenoble holds a big exhibition about it. The Perret tower is still there, in the park. You are not allowed up it anymore, we asked.\n\nConclusion\n(to do)"
+        }
+    },
+    "site": {
+        "folder": "my site",
+        "batch": "put online.bat",
+        "script": "upload.txt"
+    },
+    "history": {
+        "codes": "Search: doom codes invincible",
+        "signature": "Search: how to copy your dad's signature",
+        "doom": "DOOM - Essayez-Moi",
+        "forum": "Bidouille PC, the forum",
+        "essay": "Search: white coal",
+        "page": "~*~ KEVIN'S HOMEPAGE ~*~"
+    },
+    "mail": {
+        "teacher": {
+            "from": "Mrs. Ferrand",
+            "subject": "Friday's presentation",
+            "body": "Hello Kevin,\n\nA reminder about your presentation on white coal this Friday: ten minutes, with a conclusion.\n\n\"That's it\" is not a conclusion.\n\nMrs. Ferrand"
+        },
+        "julien": {
+            "from": "Julien",
+            "subject": "Re: what level are you on ???",
+            "body": "I don't play it, I read the source code. The secret door in level 1 is on line 612.\n\nWhat about your presentation?\n\nJulien"
+        },
+        "josette": {
+            "from": "Grandma Josette",
+            "subject": "SUNDAY",
+            "body": "MY KEVIN,\n\nYOU MAY COME ON SUNDAY, BUT YOU ARE NOT TOUCHING THE COMPUTER.\n\nKISSES\nGRANDMA"
+        }
+    },
+    "timer": {
+        "label": "DAD IN",
+        "ready": "OK, he can come",
+        "about": "v0.2 by Kevin_du_38 - deletes itself"
+    },
+    "lookout": {
+        "start": "its me. im at my sisters window. no car yet",
+        "work": "he called home. hes leaving work",
+        "bread": "hes buying bread then hes here",
+        "car": "CAR. hes parking",
+        "stairs": "hes on the stairs CLOSE EVERYTHING. even this message",
+        "early": "ok hes coming up. close this message",
+        "honest": "whats he doing ??? its been 1h",
+        "after": "SO ??? what did he say"
+    },
+    "scene": {
+        "who": "Kevin's dad",
+        "skip": "Skip",
+        "sit": "Right. Let's have a look.",
+        "wallpaper": "\"No parents allowed.\" Noted.",
+        "window": "And this is the presentation?",
+        "message": "\"{{text}}\" Thank you, Sophie.",
+        "note": "\"Read me fast.\" Reading.",
+        "noteRead": "\"Get rid of.\" Oh, I see.",
+        "game": "DOOM. Well, well.",
+        "noGame": "No games. Nothing but serious things.",
+        "trash": "And in here?",
+        "trashEmpty": "Emptied. He never empties the one in his room.",
+        "trashExcuse": "A sick note. From me. I can spell \"sincerely\".",
+        "trashReal": "His report card. In the bin.",
+        "trashFake": "Two report cards, and one of them in the bin.",
+        "trashGame": "He threw that away less than ten minutes ago.",
+        "trashNote": "A note for somebody. In the bin.",
+        "trashFine": "Nothing serious.",
+        "codes": "Codes. Do you need those for white coal?",
+        "excuse": "A sick note, signed by me. News to me.",
+        "real": "6 in math. Right. He didn't hide it.",
+        "fake": "16 in math? And the 1 is bolder than the 6.",
+        "noReport": "No report card. It was due on Monday.",
+        "history": "\"{{title}}\"",
+        "historyEmpty": "Nothing. In three days. Of course.",
+        "historyFine": "The forum, his page, white coal. Good.",
+        "essay": "Now, the presentation.",
+        "essayMany": "There are {{count}} of them. They are all final.",
+        "essayMissing": "I don't see any presentation.",
+        "essayDraft": "\"Like coal but white.\" Three days.",
+        "essayDoom": "\"The room with the three pink demons.\" In Lancey?",
+        "essayOpen": "That's good. The conclusion is missing.",
+        "essayGood": "That's good. He even wrote the conclusion.",
+        "caught": "KEVIN! Could you come here?",
+        "suspicious": "It's clean. It's very, very clean.",
+        "fooled": "Right. Well, he did his work.",
+        "honest": "I played this in '94, on the 486 at the office.",
+        "play": "Let's see if I remember."
+    },
+    "end": {
+        "caught": {
+            "title": "He worked it all out",
+            "text": "You can hear Kevin coming down the stairs, very slowly."
+        },
+        "suspicious": {
+            "title": "He found nothing, and it worries him",
+            "text": "He sat in front of the screen for a while with his arms crossed."
+        },
+        "fooled": {
+            "title": "He left happy",
+            "text": "He asked what was for dinner. That is a good sign."
+        },
+        "honest": {
+            "title": "He is on level 1",
+            "text": "He did not hear you get up. He is looking for the run key."
+        },
+        "leave": "Go home",
+        "stay": "Watch the screen"
+    },
+    "letter": {
+        "arrival": {
+            "subject": "HELP my dad is coming home",
+            "body": "{{user}} !!!\n\nmy dad gets home in 20 minutes and he's going to check my computer. he does it at every report card.\n\nI had a presentation to finish. I played DOOM. for 3 days.\n\nyou take my seat, I'll keep watch at my sister's window. my PC is on, it's the button above my letter. I left a note on the desktop with what to do.\n\nthe 20 minutes start when you sit down.\n\nKevin"
+        },
+        "caught": {
+            "subject": "GROUNDED",
+            "start": "one week. ONE WEEK.\n\nI'm writing from my sister's PC, she charges me for it.",
+            "end": "the worst part is he's checking again on Wednesday. can I give you my seat again? I promise I'll tidy up first this time.\n\nKevin"
+        },
+        "suspicious": {
+            "subject": "he found nothing BUT",
+            "start": "he found nothing. and he still went downstairs going \"hmm\".\n\nnow there's a notebook next to the keyboard, I have to write my hours in it.",
+            "end": "thanks anyway. if you want another go just write to me about my computer, he'll always find a reason to check.\n\nKevin"
+        },
+        "fooled": {
+            "subject": "YOU ARE A GENIUS",
+            "start": "he came down and said \"he did his work\". to my mom. OUT LOUD.",
+            "end": "I put in my codes as a present, they work in DOOM, you type them while you play.\n\nif he does it again I'll call you. or write to me about my computer.\n\nKevin"
+        },
+        "honest": {
+            "subject": "my dad is playing DOOM",
+            "start": "I don't know what you did but my dad is sitting in MY seat playing DOOM.\n\nhe found the secret passage in level 1 without looking. he used to play it at work in '94. he said \"we'll talk about the 6 in math after this level\". that was two hours ago.",
+            "end": "my mom put his plate in the oven.\n\nhere are my codes, he says they're for the weak. if I ever get my computer back and you want more, write to me.\n\nKevin"
+        },
+        "site": {
+            "subject": "WHO TOUCHED MY SITE ???",
+            "body": "my cousin just called, he says my page changed.\n\nI didn't change anything. I thought it was a hacker so I pulled out the phone plug, my sister was on the line, she screamed.\n\nis it you?? you're the only one I gave my PC to.\n\nok I'll leave it like that, it's not bad actually. but next time you ask the webmaster.\n\nKevin, webmaster"
+        },
+        "waiting": "yes my computer, hurry!! my seat is free, the button is above this letter.\nmy dad took the bus today, we still have 20 minutes.\n\nKevin",
+        "again": "perfect timing. new report card, new presentation not finished, and I reinstalled DOOM.\nmy dad gets home in 20 minutes. you know the way.\n\nKevin",
+        "finding": {
+            "game": "he saw DOOM. he asked if it was a word processor.",
+            "codes": "he read my DOOM codes out loud at dinner, in the voice he uses for instruction manuals.",
+            "excuse": "he found the sick note. he corrected it in red pen and gave it back to me.",
+            "fake": "he saw the report card with the 16. he got a ruler out to measure the 1.",
+            "note": "HE READ THE NOTE I LEFT YOU. all of it. \"get rid of: this file\", I put exclamation marks!!!",
+            "trash": "he opened the Recycle Bin. I WROTE that he opens the Recycle Bin.",
+            "history": "he looked at the history. \"how to copy your dad's signature\", he read it twice.",
+            "message": "my message was still on the screen. he thanked my sister for the warning.",
+            "window": "DOOM was open. OPEN.",
+            "essayMissing": "he couldn't find the presentation. now I can't either.",
+            "essayDoom": "the presentation he opened was the one with the chainsaw.",
+            "essayDraft": "he opened the wrong presentation, the three-line one. he asked me if it was a poem.",
+            "essayOpen": "but he saw there was no conclusion. I did it at dinner, out loud. I said \"that's it\".",
+            "historyEmpty": "the history was empty. he asked what the internet was for if I never use it.",
+            "wallpaper": "he didn't like my wallpaper. he took it personally.",
+            "noReport": "he's still looking for my report card. he called the post office.",
+            "real": "he saw my real report card, the 6 in math. he said it was good that I didn't hide it. I said nothing."
+        }
+    },
+    "tower": {
+        "title": "Your seat is at home",
+        "text": "You are in Kevin's room and his PC is off. The countdown stopped with it. You can go home and come back later.",
+        "over": "Kevin's dad has left and the PC is off. All that's left is to go home: Kevin will write to you.",
+        "goBack": "Go home",
+        "label": "Go home",
+        "closeTab": "Your own computer is on, in another tab. You can close this one."
+    }
+}

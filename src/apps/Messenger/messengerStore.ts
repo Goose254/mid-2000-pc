@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import i18n from '@/i18n';
 import { mentionsHomePage } from '@/apps/HomePage/address';
-import { currentMachine } from '@/common/network/machine';
+import { currentMachine, isGuest } from '@/common/network/machine';
 import { onSessionReset } from '@/common/session';
 import { crackleBefore } from '@/common/machine';
 import { playSound } from '@/common/sound/playSound';
@@ -127,8 +127,8 @@ export const useMessengerStore = create<MessengerState>((set, get) => {
         playSound('messengerOnline');
       }, 1800);
       later(() => !get().conversations.sophie && receive('sophie', 'first'), SOPHIE_MS);
-      // C'est elle, sur son propre ordinateur.
-      if (currentMachine() === 'josette') return;
+      // C'est elle, sur son propre ordinateur ; et ce n'est pas à Kévin qu'elle veut parler.
+      if (isGuest(currentMachine())) return;
       later(() => {
         set({ presence: { ...get().presence, josette: 'online' } });
         announce({ friend: 'josette', kind: 'online', text: '' });

@@ -33,6 +33,7 @@ import { useDisplayStore } from './common/stores/displayStore';
 import { useShellStore } from './common/stores/shellStore';
 import { useUsersStore } from './common/stores/usersStore';
 import { isRemoteSession } from './common/network/link';
+import { currentMachine } from './common/network/machine';
 import { powerOf } from './common/network/power';
 import { reportStage } from './common/network/session';
 import { resetSession } from './common/session';
@@ -76,6 +77,10 @@ const userName = (userId: string): string => useUsersStore.getState().users.find
 /** La disquette de Julien : l'émulateur ne se charge que si le PC démarre dessus. */
 const Kolibri = lazy(async () => ({ default: (await import('./apps/Shareware/disquette/Kolibri')).Kolibri }));
 
+/** La chambre de Kévin : le temps y passe, et son père finit par entrer. */
+const KevinRoom = lazy(async () => ({ default: (await import('./kevin/components/Room')).Room }));
+const KevinTower = lazy(async () => ({ default: (await import('./kevin/components/Tower')).Tower }));
+
 /** Le programme d'une console vit autant qu'elle. */
 const ConsoleStage: React.FC<{ create: () => ConsoleProgram; label: string; onExit: () => void }> = ({ create, label, onExit }) => {
   const [program] = useState(create);
@@ -105,6 +110,7 @@ function App({ initialStage }: { initialStage: BootStage }) {
   const currentUserId = useUsersStore((state) => state.currentUserId);
   const scheme = useDisplayStore((state) => state.settings.scheme);
   const power = powerOf(bootStage);
+  const [isAtKevins] = useState(() => currentMachine() === 'kevin');
 
   const effects = useEffectsStore((state) => state.settings);
 
@@ -336,6 +342,12 @@ function App({ initialStage }: { initialStage: BootStage }) {
         {power === 'up' && bootStage !== 'logoff' && <ShutdownNotice />}
         {bootStage === 'desktop' && !isLocked && <MessengerService />}
         {bootStage === 'poweroff' && <Tower />}
+        {isAtKevins && (
+          <Suspense fallback={null}>
+            {bootStage === 'desktop' && !isLocked && <KevinRoom />}
+            {bootStage === 'poweroff' && <KevinTower />}
+          </Suspense>
+        )}
         {(FRONT_STAGES.includes(bootStage) || isStranded) && (
           <PcFront isOn={bootStage !== 'poweroff'} isWindows={isStranded} onReset={pull(restart)} onPower={bootStage === 'poweroff' ? powerOn : pull(cutPower)} />
         )}

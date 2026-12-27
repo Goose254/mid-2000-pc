@@ -12,13 +12,11 @@ import type { Message } from '@/apps/Mail/mailStore';
 import { PREFIX, Settings, takeSnapshot } from '@/apps/SystemRestore/restore';
 import { driverStamp } from '@/common/drivers/packages';
 import { createInitialFs, findChild, FsFolderNode } from '@/common/fs';
-import { changeDiskOf } from '@/common/fs/persistence';
-import { machineStorage } from '@/common/network/machine';
-import { lockName } from '@/common/network/presence';
+import { asSettings, createPreparation, GuestComputer } from '@/common/guests/prepare';
 import { FRIENDS } from '@/common/stores/contactsStore';
 import { DEVICES } from '@/common/stores/deviceCatalog';
 import type { InstalledProgram } from '@/common/stores/installedProgramsStore';
-import { folderAt, putFile } from './disk';
+import { folderAt, putFile } from '@/common/guests/disk';
 import { photoName, PHOTOS, photoUrl } from './photos';
 import { changeVisit, readVisit } from './visit';
 
@@ -152,40 +150,20 @@ const kevinWasHere = (root: FsFolderNode, now: number): Record<string, unknown> 
 };
 
 /** Le disque et les réglages, sans rien écrire. */
-export const sickComputer = (now: number) => {
+export const sickComputer = (now: number): GuestComputer => {
   const disk = createInitialFs('josette');
   putDocuments(disk.root, now);
-  const asText = (settings: Record<string, unknown>): Settings => Object.fromEntries(Object.entries(settings).map(([name, value]) => [key(name), JSON.stringify(value)]));
-  const healthy = asText(healthySettings());
+  const healthy = asSettings(healthySettings());
   const point = { id: 1, time: now - POINT_AGE, kind: 'checkpoint' };
   const snapshot = takeSnapshot(healthy, structuredClone(disk.root));
   const settings: Settings = {
     ...healthy,
-    ...asText(kevinWasHere(disk.root, now)),
+    ...asSettings(kevinWasHere(disk.root, now)),
     [`${PREFIX}restore-point-1`]: JSON.stringify(snapshot),
     [key('restore')]: JSON.stringify({ points: [point], lastId: 1, undo: null, result: null }),
   };
   return { disk, settings };
 };
 
-export type Preparation = 'ready' | 'inUse' | 'failed';
-
-const build = async (): Promise<Preparation> => {
-  try {
-    const { disk, settings } = sickComputer(Date.now());
-    Object.keys(machineStorage.entries('josette')).forEach((name) => machineStorage.removeItem(name, 'josette'));
-    Object.entries(settings).forEach(([name, value]) => machineStorage.setItem(name, value, 'josette'));
-    if (!(await changeDiskOf('josette', (former) => Object.assign(former, disk)))) return 'failed';
-    changeVisit({ isPrepared: true });
-    return 'ready';
-  } catch (error) {
-    console.error("L'ordinateur de Mamie Josette n'a pas pu être préparé", error);
-    return 'failed';
-  }
-};
-
 /** Le prépare s'il ne l'est pas déjà ; `inUse` si un autre onglet le montre. */
-export const prepareComputer = async (): Promise<Preparation> => {
-  if (!navigator.locks) return readVisit().isPrepared ? 'ready' : build();
-  return navigator.locks.request(lockName('josette'), { ifAvailable: true }, (lock) => (!lock ? 'inUse' : readVisit().isPrepared ? 'ready' : build())) as Promise<Preparation>;
-};
+export const prepareComputer = createPreparation('josette', { readVisit, changeVisit, make: sickComputer });

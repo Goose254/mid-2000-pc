@@ -2,7 +2,7 @@
 import { SPECIAL_PATHS } from '@/apps/Explorer/locations';
 import { openPath } from '@/apps/openPath';
 import { useFsStore } from '@/common/fs';
-import { currentMachine } from '@/common/network/machine';
+import { currentMachine, isGuest } from '@/common/network/machine';
 import { useStartupStore } from '@/common/stores/startupStore';
 import { tried } from '@/common/tips/triedStore';
 import { runCommand } from '@/components/organisms/RunDialog/runCommand';
@@ -53,5 +53,5 @@ export const runStartupItems = (): void =>
   enabledStartupItems().forEach(({ path, command, isAdded }) => {
     if (path) openPath(path);
     // `ctfmon.exe` et `rundll32.exe` tournent déjà avec Windows.
-    else if (isAdded && runCommand(command) === 'opened' && currentMachine() !== 'josette') tried('registre-run');
+    else if (isAdded && runCommand(command) === 'opened' && !isGuest(currentMachine())) tried('registre-run');
   });

@@ -44,7 +44,8 @@
         "label": "Creates, changes, or deletes the volume label of a disk.\n\nLABEL [drive:] [label]",
         "net": "Manages the network and services, and sends messages to other computers.",
         "shutdown": "Shuts down or restarts this computer or another on the network.",
-        "mode": "Configures system devices.\n\nSerial port:       MODE COMm[:] [BAUD=b] [PARITY=p] [DATA=d] [STOP=s]\n                                [xon=on|off]\n\nDevice Status:     MODE [device] [/STATUS]"
+        "mode": "Configures system devices.\n\nSerial port:       MODE COMm[:] [BAUD=b] [PARITY=p] [DATA=d] [STOP=s]\n                                [xon=on|off]\n\nDevice Status:     MODE [device] [/STATUS]",
+        "ftp": "Transfers files to and from a computer running an FTP server service.\n\nFTP [-s:filename] [host]\n\n  -s:filename  Specifies a text file containing FTP commands; the\n               commands will automatically run after FTP starts.\n  host         Specifies the host name to connect to."
     },
     "error": {
         "unknown": "'{{name}}' is not recognized as an internal or external command,\noperable program or batch file.",
@@ -210,5 +211,18 @@
             "device": "The device {{device}} is not currently available.",
             "unsupported": "The specified option is not supported."
         }
+    },
+    "ftp": {
+        "help": "Commands may be abbreviated.  Commands are:\n\n?       bye     cd      close   dir     help    lcd     ls\nopen    put     pwd     quit    user",
+        "connected": "Connected to {{host}}.",
+        "user": "User ({{host}}:(none)): ",
+        "password": "Password: ",
+        "unknownHost": "Unknown host {{host}}.",
+        "notConnected": "Not connected.",
+        "invalid": "Invalid command.",
+        "noFile": "{{name}}: File not found",
+        "failed": "Login failed.",
+        "folder": "Local directory now {{path}}.",
+        "sent": "ftp: {{size}} bytes sent in 0.50Seconds {{rate}}Kbytes/sec."
     }
 }

@@ -5,19 +5,18 @@ import styles from './homeComputers.module.scss';
 import type { MailLaunchArgs } from '@/apps/Mail/main';
 import { openPath } from '@/apps/openPath';
 import type { SingleWindowProps } from '@/apps/singleWindowApp';
-import { currentMachine, MachineId, MACHINES, neighbours } from '@/common/network/machine';
+import { currentMachine, isGuest, MachineId, MACHINES, neighbours } from '@/common/network/machine';
 import { useAppsStore } from '@/common/stores/appsStore';
 import { FRIENDS } from '@/common/stores/contactsStore';
 import { Button } from '@/components/atoms/Button/Button';
-import { CaseModel, ComputerCase } from '@/components/atoms/ComputerCase/ComputerCase';
+import { CASES } from '@/components/atoms/ComputerCase/cases';
+import { ComputerCase } from '@/components/atoms/ComputerCase/ComputerCase';
 import { Computer, useComputers } from '../computers';
 import { useOpenComputer } from '../useOpenComputer';
 
-const CASES: Record<MachineId, CaseModel> = { bureau: 'black', salon: 'silver', josette: 'beige' };
-
-/** Celui que l'on vient sans doute chercher : la visiteuse d'abord, sinon l'autre ordinateur de la maison. */
+/** Celui que l'on vient sans doute chercher : celui de quelqu'un qui attend, sinon l'autre ordinateur de la maison. */
 const likely = (computers: Computer[]): MachineId =>
-  (computers.find(({ id, state }) => id === 'josette' && state !== 'here' && state !== 'gone') ?? computers.find(({ state }) => state !== 'here') ?? computers[0]).id;
+  (computers.find(({ id, state }) => isGuest(id) && state !== 'here' && state !== 'gone') ?? computers.find(({ state }) => state !== 'here') ?? computers[0]).id;
 
 /** Ce que l'on peut faire de l'autre ordinateur du réseau sans changer d'onglet. */
 const RemoteLinks: React.FC<{ computer: Computer }> = ({ computer: { id, name } }) => {
@@ -71,7 +70,7 @@ export const HomeComputersMainWindow: React.FC<SingleWindowProps> = ({ windowId 
           >
             <ComputerCase model={CASES[other.id]} isLit={['here', 'open', 'on'].includes(other.state)} height={150} />
             <strong>{t(`name.${other.id}`)}</strong>
-            <span className={styles.state}>{t(`state.${other.state}`)}</span>
+            <span className={styles.state}>{t(other.state === 'gone' ? `gone.${other.id}.state` : `state.${other.state}`)}</span>
           </button>
         ))}
       </div>
@@ -79,12 +78,12 @@ export const HomeComputersMainWindow: React.FC<SingleWindowProps> = ({ windowId 
         <h2>
           {t(`name.${chosen}`)} <small>{computer.name}</small>
         </h2>
-        <p>{t(state === 'gone' ? 'gone' : `about.${chosen}`)}</p>
+        <p>{t(state === 'gone' ? `gone.${chosen}.text` : `about.${chosen}`)}</p>
         <RemoteLinks computer={computer} />
         <div className={styles.action}>
           <span>{canOpen && t(state === 'open' ? 'alreadyOpen' : 'stays')}</span>
-          {state === 'gone' && currentMachine() === 'bureau' ? (
-            <Button onClick={() => void useAppsStore.getState().launchApp('msimn.exe', { to: FRIENDS.josette } satisfies MailLaunchArgs)}>{t('write')}</Button>
+          {isGuest(chosen) && state === 'gone' && currentMachine() === 'bureau' ? (
+            <Button onClick={() => void useAppsStore.getState().launchApp('msimn.exe', { to: FRIENDS[chosen] } satisfies MailLaunchArgs)}>{t(`gone.${chosen}.write`)}</Button>
           ) : (
             <Button disabled={!canOpen} onClick={() => open(computer)}>{t(state === 'open' ? 'show' : 'open')}</Button>
           )}

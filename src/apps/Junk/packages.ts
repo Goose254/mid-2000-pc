@@ -27,10 +27,10 @@ export interface PackedFile {
 
 const pack = (id: JunkId): PackedFile => ({ path: JUNK[id].exe, ...programContent(bytesOf(id), JUNK[id].size) });
 
-/** Les fichiers d'un programme et sa fiche dans « Ajout/Suppression de programmes » ; `service` n'en a pas. */
+/** Les fichiers d'un programme et sa fiche dans « Ajout/Suppression de programmes » ; `service` et `papa` n'en ont pas. */
 export const packageOf = (id: JunkId, installedAt: number): { files: PackedFile[]; record: InstalledProgram | null } => {
   const program = pack(id);
-  if (id === 'service') return { files: [program], record: null };
+  if (id === 'service' || id === 'papa') return { files: [program], record: null };
   const folder = getParentPath(program.path)!;
   const remover = id === 'titan' ? pack('platine') : { path: `${folder}\\unins000.exe`, ...programContent(uninstallerOf(bytesOf(id))) };
   const { version, publisher, size } = JUNK[id];

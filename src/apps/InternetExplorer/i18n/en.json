@@ -136,7 +136,9 @@
         }
     },
     "history": {
-        "today": "Today"
+        "today": "Today",
+        "open": "Open",
+        "delete": "Delete"
     },
     "search": {
         "none": "No page contains \"{{query}}\".",

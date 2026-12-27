@@ -17,6 +17,7 @@ import { SHELL_APP, SHELL_PID, useShellStore } from '@/common/stores/shellStore'
 import { useUsersStore } from '@/common/stores/usersStore';
 import { tried } from '@/common/tips/triedStore';
 import { systemDate } from '@/common/utils/systemClock';
+import { ftp } from './ftp';
 import { mode } from './modeCommand';
 import { net, shutdown } from './networkTools';
 import { hasWildcard, matchPaths, resolvePath, splitArguments, wildcard } from './shellPaths';
@@ -310,6 +311,7 @@ export class Shell {
       };
     },
     format: ([drive]) => this.format(drive),
+    ftp: (args) => ftp(args, this.cwd),
     help: ([name]) => {
       if (name) return name.toLowerCase() in this.commands ? { text: t(`help.${name.toLowerCase()}`) } : error('help', { name });
       const list = ['attrib', 'cd', 'cls', 'color', 'copy', 'date', 'del', 'dir', 'echo', 'exit', 'find', 'format', 'help', 'label', 'md', 'mode', 'move', 'prompt', 'rd', 'rem', 'ren', 'set', 'start', 'time', 'title', 'tree', 'type', 'ver', 'vol'];

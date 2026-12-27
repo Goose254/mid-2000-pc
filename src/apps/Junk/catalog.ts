@@ -20,6 +20,8 @@ export const JUNK = {
   /** Remet la page de démarrage de Cherche-Tout ; aucune désinstallation n'en parle. */
   service: { name: 'chtsrv', version: '3.2', publisher: '', exe: 'C:\\WINDOWS\\chtsrv.exe', size: 28_672 },
   oiseau: { name: "L'oiseau du quart d'heure", version: '1.1', publisher: 'Kévin_du_38', exe: `${PROGRAM_FILES}\\Oiseau\\oiseau.exe`, size: 238_592 },
+  /** Le chrono de Kévin (`src/kevin`) : il s'efface quand son père arrive. */
+  papa: { name: 'PAPA.EXE', version: '0.2', publisher: 'Kévin_du_38', exe: `${PROGRAM_FILES}\\PAPA\\papa.exe`, size: 24_576 },
 } as const;
 export type JunkId = keyof typeof JUNK;
 

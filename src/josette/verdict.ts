@@ -15,7 +15,7 @@ import { useDisplayStore } from '@/common/stores/displayStore';
 import { useInputStore } from '@/common/stores/inputStore';
 import { serviceState } from '@/common/stores/servicesStore';
 import { useUsersStore } from '@/common/stores/usersStore';
-import { filesIn } from './disk';
+import { filesIn } from '@/common/guests/disk';
 import { photoIn, PHOTOS } from './photos';
 import { SERIOUS } from './visit';
 

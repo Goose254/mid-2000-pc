@@ -19,7 +19,7 @@ import { useInstalledProgramsStore } from '@/common/stores/installedProgramsStor
 import { useServicesStore } from '@/common/stores/servicesStore';
 import { useStartupStore } from '@/common/stores/startupStore';
 import { useUsersStore } from '@/common/stores/usersStore';
-import { filesIn } from '../disk';
+import { filesIn } from '@/common/guests/disk';
 import { photoIn, PHOTOS } from '../photos';
 import { HIDING_PLACE, sickComputer } from '../prepare';
 import { examine } from '../verdict';
@@ -136,11 +136,12 @@ describe('ses lettres', () => {
   });
 
   it('annoncent son ordinateur, une seule fois', () => {
-    expect(unreadCount()).toBe(1);
+    // Celle de Kévin attend aussi.
+    expect(unreadCount()).toBe(2);
     seedMailbox();
     seedMailbox();
     expect(inbox().map(({ subject }) => subject)).toEqual(['MON ORDINATEUR']);
-    expect(unreadCount()).toBe(1);
+    expect(unreadCount()).toBe(2);
   });
 
   it('une adresse en « .pc » ne parle pas de son ordinateur', () => {

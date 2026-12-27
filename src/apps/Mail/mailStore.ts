@@ -3,12 +3,15 @@ import i18n from '@/i18n';
 import { homePageUrl, mentionsHomePage } from '@/apps/HomePage/address';
 import { friendOf, FRIENDS, isAddress, useContactsStore } from '@/common/stores/contactsStore';
 import { createSettingsStore } from '@/common/stores/settingsStore';
-import { currentMachine } from '@/common/network/machine';
+import { guestAt, GUESTS } from '@/common/guests/guests';
+import { currentMachine, GuestId, isGuest } from '@/common/network/machine';
 import { useUsersStore } from '@/common/stores/usersStore';
 import { noteGuest, noteMoment, tried, useTriedStore } from '@/common/tips/triedStore';
 import { systemNow } from '@/common/utils/systemClock';
-import { writeLetter } from '@/josette/letters';
-import { comeAgain, readVisit, takeLetters } from '@/josette/visit';
+import { writeLetter as writeFromJosette } from '@/josette/letters';
+import { takeLetters as takeFromJosette } from '@/josette/visit';
+import { writeLetter as writeFromKevin } from '@/kevin/letters';
+import { takeLetters as takeFromKevin } from '@/kevin/visit';
 
 export const FOLDERS = ['inbox', 'outbox', 'sent', 'deleted', 'drafts'] as const;
 export type MailFolder = (typeof FOLDERS)[number];
@@ -34,7 +37,7 @@ export interface Message {
   isRead: boolean;
   isFlagged?: boolean;
   isUrgent?: boolean;
-  /** Mamie Josette y confie son ordinateur : le message mène à lui. */
+  /** On y confie son ordinateur : le message mène à lui. */
   isAboutComputer?: boolean;
   attachments: Attachment[];
 }
@@ -69,7 +72,8 @@ export const ownAccount = (): { name: string; address: string } => {
   const { users, currentUserId } = useUsersStore.getState();
   const name = users.find(({ id }) => id === currentUserId)?.name ?? i18n.t('defaultUser');
   const box = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\.|\.$/g, '');
-  return { name, address: currentMachine() === 'josette' ? FRIENDS.josette : `${box || 'utilisateur'}@toile2000.pc` };
+  const machine = currentMachine();
+  return { name, address: isGuest(machine) ? FRIENDS[machine] : `${box || 'utilisateur'}@toile2000.pc` };
 };
 
 const incoming = (message: Pick<Message, 'fromName' | 'from' | 'subject' | 'body' | 'time'> & Partial<Message>): Message => ({
@@ -82,10 +86,10 @@ const incoming = (message: Pick<Message, 'fromName' | 'from' | 'subject' | 'body
   ...message,
 });
 
-/** Ce que Mamie Josette a écrit au sujet de son ordinateur ; une lettre encore en route attend son heure. */
+/** Ce que Mamie Josette et Kévin ont écrit au sujet de leur ordinateur ; une lettre encore en route attend son heure. */
 const collectLetters = (): void => {
   if (currentMachine() !== 'bureau') return;
-  const letters = takeLetters().map((letter) => incoming(writeLetter(letter)));
+  const letters = [...takeFromKevin().map((letter) => writeFromKevin(letter, ownAccount().name)), ...takeFromJosette().map(writeFromJosette)].map(incoming);
   if (letters.length === 0) return;
   const { settings, change } = useMailStore.getState();
   const now = systemNow();
@@ -181,23 +185,26 @@ export const formatMailDate = (time: number, style: 'short' | 'full' = 'short'):
 export const prefixSubject = (prefix: 'Re' | 'Fw', subject: string): string =>
   `${prefix}: ${subject.replace(/^((re|fw|tr)\s*:\s*)+/i, '')}`;
 
-/** On lui parle de son ordinateur : il est encore ici, ou Kévin y est repassé. */
-const aboutHerComputer = (message: Message, now: number): Message => {
-  const { isHere } = readVisit();
-  if (!isHere) comeAgain();
+/** On lui parle de son ordinateur : il est encore là, ou tout est à refaire. */
+const aboutTheirComputer = (guest: GuestId, message: Message, now: number): Message => {
+  const { isHere } = GUESTS[guest].readVisit();
+  if (!isHere) GUESTS[guest].comeAgain();
   return incoming({
-    fromName: i18n.t('contacts.josette'),
-    from: FRIENDS.josette,
+    fromName: i18n.t(`contacts.${guest}`),
+    from: FRIENDS[guest],
     subject: prefixSubject('Re', message.subject),
-    body: `${i18n.t(`josette:letter.${isHere ? 'waiting' : 'again'}`)}\n${quote(message)}`,
+    body: `${i18n.t(`${guest}:letter.${isHere ? 'waiting' : 'again'}`)}\n${quote(message)}`,
     time: now + REPLY_MS[0],
     isAboutComputer: true,
   });
 };
 
-/** Lettre qui mène à l'ordinateur de Mamie Josette ; les plus anciennes ne le disaient que par leur objet. */
-export const isAboutComputer = ({ isAboutComputer: isMarked, from, folder, subject }: Message): boolean =>
-  currentMachine() === 'bureau' && (isMarked || (folder === 'inbox' && from === FRIENDS.josette && ['arrival', 'back'].some((letter) => subject === i18n.t(`josette:letter.${letter}.subject`))));
+/** Ordinateur auquel mène une lettre ; les plus anciennes de Mamie Josette ne le disaient que par leur objet. */
+export const computerOf = ({ isAboutComputer, from, folder, subject }: Message): GuestId | null => {
+  if (currentMachine() !== 'bureau') return null;
+  const isOldLetter = folder === 'inbox' && from === FRIENDS.josette && ['arrival', 'back'].some((letter) => subject === i18n.t(`josette:letter.${letter}.subject`));
+  return isAboutComputer || isOldLetter ? guestAt(from) : null;
+};
 
 /** Réponse d'un ami : elle dépend de ce qu'il a déjà écrit, et d'un mot du message. */
 const replyOf = (message: Message, address: string, answered: number): Message | null => {
@@ -215,7 +222,8 @@ const replyOf = (message: Message, address: string, answered: number): Message |
   }
   const text = `${message.subject} ${message.body.split('\n-----')[0]}`.toLowerCase();
   // « .pc » finit toutes les adresses d'ici : elles ne comptent pas.
-  if (friend === 'josette' && currentMachine() === 'bureau' && /\b(ordi(nateur)?|pc|computer)\b/.test(text.replace(/\S+\.pc\S*/g, ''))) return aboutHerComputer(message, now);
+  const guest = guestAt(address);
+  if (guest && currentMachine() === 'bureau' && /\b(ordi(nateur)?|pc|computer)\b/.test(text.replace(/\S+\.pc\S*/g, ''))) return aboutTheirComputer(guest, message, now);
   const variant = mentionsHomePage(text) ? 'page' : text.includes('?') ? 'question' : ['first', 'second', 'third'][answered % 3];
   return incoming({
     fromName: i18n.t(`contacts.${friend}`),

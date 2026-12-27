@@ -677,6 +677,12 @@ qu'elle a été essayée par `src/common/tips/detect.ts` (ouvrir le programme ou
 - **Comment** : Lire le tableau, puis ouvrir Ajouter ou supprimer des programmes et cocher « Afficher les mises à jour ».
 - **Résultat** : Les mises à jour installées figurent aux deux endroits. Windows répond qu'elles ne peuvent pas être supprimées.
 
+<!-- historique-une-page : iexplore.exe -->
+### Effacer une seule page de l'historique
+- **Où** : Internet Explorer > bouton Historique
+- **Comment** : Clic droit sur une page de la liste, ou sur un jour entier, puis « Supprimer ».
+- **Résultat** : La page quitte la liste. Les autres restent, ce qui se remarque moins qu'un historique vide.
+
 <!-- style-royale : iexplore.exe, desk.cpl, www.habillage-xp.pc/ -->
 ### Habiller Windows avec Royale
 - **Où** : Internet Explorer > www.habillage-xp.pc
@@ -1051,6 +1057,36 @@ qu'elle a été essayée par `src/common/tips/detect.ts` (ouvrir le programme ou
 - **Où** : Numéroteur téléphonique
 - **Comment** : Téléphone > Numéroter..., taper 02 34 56 78 90, numéro noté dans le Carnet d'adresses.
 - **Résultat** : Elle décroche : « Parle plus fort, je t'entends mal. » Un numéro inconnu donne occupé ou sonne dans le vide.
+
+<!-- pc-kevin-place : msimn.exe, homepcs.exe -->
+### Prendre la place de Kévin
+- **Où** : Outlook Express, sa lettre « AU SECOURS mon père rentre »
+- **Comment** : Cliquer sur « S'occuper du PC de Kévin », au-dessus du texte. « Ordinateurs de la maison » y mène aussi.
+- **Résultat** : Son ordinateur s'ouvre dans un nouvel onglet, avec un chrono de vingt minutes. Kévin envoie des messages depuis le PC de sa sœur, puis son père prend la souris.
+
+<!-- pc-kevin-tromper -->
+### Tromper le père de Kévin
+- **Où** : L'ordinateur de Kévin
+- **Comment** : Lire le mot sur le Bureau, puis faire disparaître DOOM, le faux bulletin et le reste. Garder un exposé et quelques pages d'historique. « C'est bon, il peut venir » évite d'attendre.
+- **Résultat** : Son père ouvre la Corbeille, le menu Démarrer, l'historique et les documents, et repart content. La lettre de Kévin raconte la suite.
+
+<!-- pc-kevin-honnete -->
+### Ne rien cacher au père de Kévin
+- **Où** : L'ordinateur de Kévin
+- **Comment** : Laisser DOOM en place. Sortir le vrai bulletin de la Corbeille puis la vider, effacer le faux et les mauvais exposés, et écrire deux lignes de conclusion au bon.
+- **Résultat** : Son père a joué à DOOM en 94. Il le lance, et il ne rend plus la place.
+
+<!-- pc-kevin-parfait -->
+### Ne rien laisser à redire chez Kévin
+- **Où** : L'ordinateur de Kévin
+- **Comment** : Cacher le jeu et le reste, changer le fond d'écran, finir l'exposé, et laisser le vrai bulletin dans « Mes images ».
+- **Résultat** : La lettre de Kévin ne contient plus un seul reproche. Pour recommencer, lui écrire un message où il est question de son ordinateur.
+
+<!-- pc-kevin-site : cmd.exe -->
+### Refaire la page perso de Kévin
+- **Où** : L'ordinateur de Kévin > Mes documents > mon site
+- **Comment** : Modifier index.html dans le Bloc-notes, l'enregistrer, puis lancer « mettre en ligne ».
+- **Résultat** : Une fenêtre noire envoie la page par FTP. Elle change aussitôt sur `membres.toile2000.pc/kevin/`, même depuis votre ordinateur, et Kévin finit par s'en apercevoir.
 
 <!-- reglages -->
 ## Réglages

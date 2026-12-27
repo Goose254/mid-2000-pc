@@ -677,6 +677,12 @@ place where the thing happens. Tests check that every program and every page has
 - **How**: Read the table, then open Add or Remove Programs and tick "Show updates".
 - **Result**: Installed updates are listed in both places, and Windows says they cannot be removed.
 
+<!-- historique-une-page : iexplore.exe -->
+### Erase a single page from the history
+- **Where**: Internet Explorer > History button
+- **How**: Right-click a page in the list, or a whole day, then "Delete".
+- **Result**: The page leaves the list. The others stay, which is less noticeable than an empty history.
+
 <!-- style-royale : iexplore.exe, desk.cpl, www.habillage-xp.pc/ -->
 ### Dress Windows in Royale
 - **Where**: Internet Explorer > www.habillage-xp.pc
@@ -1051,6 +1057,36 @@ place where the thing happens. Tests check that every program and every page has
 - **Where**: Phone Dialer
 - **How**: Phone > Dial..., type 02 34 56 78 90, the number in the Address Book.
 - **Result**: She picks up and asks you to speak up. An unknown number is busy or just rings and rings.
+
+<!-- pc-kevin-place : msimn.exe, homepcs.exe -->
+### Take Kevin's seat
+- **Where**: Outlook Express, his letter "HELP my dad is coming home"
+- **How**: Click "Take care of Kevin's PC", above the text. "Household Computers" leads there too.
+- **Result**: His computer opens in a new tab, with a twenty-minute countdown. Kevin sends messages from his sister's PC, then his dad takes the mouse.
+
+<!-- pc-kevin-tromper -->
+### Fool Kevin's dad
+- **Where**: Kevin's computer
+- **How**: Read the note on the desktop, then get rid of DOOM, the fake report card and the rest. Keep one presentation and a few pages of history. "OK, he can come" saves you the wait.
+- **Result**: His dad opens the Recycle Bin, the Start menu, the history and the documents, and leaves happy. Kevin's letter tells the rest.
+
+<!-- pc-kevin-honnete -->
+### Hide nothing from Kevin's dad
+- **Where**: Kevin's computer
+- **How**: Leave DOOM alone. Take the real report card out of the Recycle Bin and empty the bin, delete the fake one and the wrong presentations, and write a two-line conclusion for the right one.
+- **Result**: His dad played DOOM in '94. He starts it, and keeps the seat.
+
+<!-- pc-kevin-parfait -->
+### Leave nothing to complain about at Kevin's
+- **Where**: Kevin's computer
+- **How**: Hide the game and the rest, change the wallpaper, finish the presentation, and leave the real report card in "My Pictures".
+- **Result**: Kevin's letter has no complaint left in it. To start over, send him a message about his computer.
+
+<!-- pc-kevin-site : cmd.exe -->
+### Redo Kevin's homepage
+- **Where**: Kevin's computer > My Documents > my site
+- **How**: Edit index.html in Notepad, save it, then run "put online".
+- **Result**: A black window sends the page over FTP. It changes at once on `membres.toile2000.pc/kevin/`, even from your own computer, and Kevin ends up noticing.
 
 <!-- reglages -->
 ## Settings

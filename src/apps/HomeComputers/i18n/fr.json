@@ -4,21 +4,21 @@
     "name": {
         "bureau": "Votre ordinateur",
         "salon": "L'ordinateur du salon",
-        "josette": "Celui de Mamie Josette"
+        "josette": "Celui de Mamie Josette",
+        "kevin": "Celui de Kévin"
     },
     "state": {
         "here": "Vous êtes devant",
         "open": "Ouvert dans un autre onglet",
         "on": "Allumé, personne devant",
-        "off": "Éteint",
-        "gone": "Reparti chez elle"
+        "off": "Éteint"
     },
     "about": {
         "bureau": "Vos documents, votre courrier et vos jeux sont dessus.",
         "salon": "Le deuxième PC de la maison, sur le même réseau que le vôtre. Il a son disque, ses comptes et ses réglages ; les deux se partagent des dossiers et se parlent.",
-        "josette": "Kévin l'a « optimisé » dimanche. À vous de le réparer, avec les outils de Windows. Une fois éteint, cliquez sur votre tour, à côté de l'écran, pour le lui rendre."
+        "josette": "Kévin l'a « optimisé » dimanche. À vous de le réparer, avec les outils de Windows. Une fois éteint, cliquez sur votre tour, à côté de l'écran, pour le lui rendre.",
+        "kevin": "Dans sa chambre, chez lui. Son père va vérifier son ordinateur, et il vous laisse sa place. Vous avez vingt minutes, qui ne passent que devant l'écran."
     },
-    "gone": "Elle l'a récupéré. Si vous lui écrivez un message au sujet de son ordinateur, il pourrait bien revenir.",
     "fromHere": "Sans quitter celui-ci :",
     "folders": "ses dossiers partagés",
     "remote": "son Bureau dans une fenêtre",
@@ -27,13 +27,33 @@
     "alreadyOpen": "Il a déjà son onglet en haut du navigateur.",
     "open": "Ouvrir dans un nouvel onglet",
     "show": "Aller à son onglet",
-    "write": "Écrire à Mamie Josette",
-    "help": "S'occuper du PC de Mamie Josette",
-    "helpAgain": "Retourner au PC de Mamie Josette",
-    "helpText": "Son ordinateur est chez vous. Il s'ouvre dans un nouvel onglet.",
     "trouble": {
         "elsewhere": "{{name}} est déjà ouvert dans un autre onglet. Cherchez-le en haut de votre navigateur.",
         "blocked": "Votre navigateur a empêché l'ouverture du nouvel onglet. Autorisez les fenêtres de ce site, près de la barre d'adresse, puis recommencez.",
         "failed": "Le navigateur n'a plus assez de place pour un ordinateur de plus. « Gestion du stockage local », dans le Panneau de configuration, aide à en faire."
+    },
+    "gone": {
+        "josette": {
+            "state": "Reparti chez elle",
+            "text": "Elle l'a récupéré. Si vous lui écrivez un message au sujet de son ordinateur, il pourrait bien revenir.",
+            "write": "Écrire à Mamie Josette"
+        },
+        "kevin": {
+            "state": "Il a repris sa place",
+            "text": "Le contrôle est passé, et Kévin a repris sa place. Si vous lui écrivez un message au sujet de son ordinateur, il pourrait bien avoir encore besoin de vous.",
+            "write": "Écrire à Kévin"
+        }
+    },
+    "help": {
+        "josette": {
+            "text": "Son ordinateur est chez vous. Il s'ouvre dans un nouvel onglet.",
+            "go": "S'occuper du PC de Mamie Josette",
+            "again": "Retourner au PC de Mamie Josette"
+        },
+        "kevin": {
+            "text": "Il vous laisse sa place, dans sa chambre. Son ordinateur s'ouvre dans un nouvel onglet.",
+            "go": "S'occuper du PC de Kévin",
+            "again": "Retourner au PC de Kévin"
+        }
     }
 }
