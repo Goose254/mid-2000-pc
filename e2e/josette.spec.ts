@@ -13,7 +13,10 @@ const ownTower = (page: Page) => page.getByRole('complementary', { name: 'Votre 
 
 const powerOff = async (xp: XpDesktop, page: Page) => {
   await xp.run('shutdown -s -t 0');
-  await forward(page, () => page.getByText('Vous pouvez maintenant éteindre').isVisible());
+  // Chez soi, on recule devant le bureau ; chez elle, l'écran dit qu'on peut éteindre.
+  const isOff = page.locator('[data-desk]').or(page.getByText('Vous pouvez maintenant éteindre'));
+  await forward(page, async () => (await isOff.count()) > 0);
+  await expect(page.locator('[data-desk][data-phase=sitting]').or(page.getByText('Vous pouvez maintenant éteindre'))).toBeVisible({ timeout: 15_000 });
 };
 const plugHers = async (page: Page) => {
   await herTower(page).getByRole('button').click();

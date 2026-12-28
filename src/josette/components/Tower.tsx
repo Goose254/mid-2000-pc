@@ -17,7 +17,10 @@ type Trouble = 'inUse' | 'failed' | 'closeTab' | null;
  * chez soi, la sienne quand on est chez elle. On ne la voit qu'éteint : il n'y a
  * qu'un écran à brancher.
  */
-export const Tower: React.FC = () => {
+export const Tower: React.FC<{
+  /** Sa place sur la photo du bureau, où elle est déjà : il n'y a plus qu'à la toucher. */
+  spot?: { className: string; style: React.CSSProperties };
+}> = ({ spot }) => {
   const { t } = useTranslation('josette', { keyPrefix: 'tower' });
   const [isAway] = useState(() => currentMachine() === 'josette');
   const [isShown] = useState(() => isAway || (currentMachine() === 'bureau' && readVisit().isHere));
@@ -68,7 +71,7 @@ export const Tower: React.FC = () => {
   const title = t(isAway ? 'ownTitle' : 'title');
   const text = t(isAway ? (isOwnLit ? 'ownLitText' : 'ownText') : 'text');
   return (
-    <aside className={styles.tower} aria-label={t(isAway ? 'own' : 'label')} onKeyDown={(event) => event.key === 'Escape' && setIsOpen(false)}>
+    <aside className={spot ? styles.inRoom : styles.tower} aria-label={t(isAway ? 'own' : 'label')} onKeyDown={(event) => event.key === 'Escape' && setIsOpen(false)}>
       {isOpen && (
         <div ref={panel} className={styles.panel} role="dialog" aria-label={title}>
           <h2>{title}</h2>
@@ -84,10 +87,16 @@ export const Tower: React.FC = () => {
           <button type="button" className={styles.close} disabled={isBusy} onClick={() => setIsOpen(false)}>{t('close')}</button>
         </div>
       )}
-      <button type="button" className={styles.box} aria-expanded={isOpen} aria-label={t(isAway ? 'own' : 'label')} onClick={() => setIsOpen(!isOpen)}>
-        <ComputerCase model={isAway ? 'black' : 'beige'} isLit={isAway && isOwnLit} />
-        <span className={isAway ? styles.tag : styles.note}>{t(isAway ? (isOwnLit ? 'ownLit' : 'ownNote') : 'note')}</span>
-      </button>
+      {spot ? (
+        <button type="button" className={spot.className} style={spot.style} data-spot="hers" aria-expanded={isOpen} aria-label={t('label')} onClick={() => setIsOpen(!isOpen)}>
+          <span aria-hidden="true">{t('label')}</span>
+        </button>
+      ) : (
+        <button type="button" className={styles.box} aria-expanded={isOpen} aria-label={t(isAway ? 'own' : 'label')} onClick={() => setIsOpen(!isOpen)}>
+          <ComputerCase model={isAway ? 'black' : 'beige'} isLit={isAway && isOwnLit} />
+          <span className={isAway ? styles.tag : styles.note}>{t(isAway ? (isOwnLit ? 'ownLit' : 'ownNote') : 'note')}</span>
+        </button>
+      )}
     </aside>
   );
 };

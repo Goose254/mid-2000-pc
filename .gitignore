@@ -31,3 +31,6 @@ dist-ssr
 /test-results/
 /playwright-report/
 __pycache__/
+
+# Textures, scenes et rendus de tools/desk
+/tools/desk/.work/

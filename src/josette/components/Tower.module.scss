@@ -129,3 +129,21 @@
     }
   }
 }
+
+/* Sur la photo du bureau : seul le panneau reste à dessiner. */
+.inRoom {
+  display: contents;
+
+  .panel {
+    position: fixed;
+    right: max(18px, 5vw);
+    bottom: 18px;
+    z-index: 2;
+    max-width: calc(100vw - 36px);
+    margin: 0;
+    border-color: #3a3d41;
+    background: rgb(16 17 19 / 92%);
+    box-shadow: 0 6px 24px rgb(0 0 0 / 50%);
+    color: #d9dadc;
+  }
+}

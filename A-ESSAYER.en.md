@@ -1403,7 +1403,7 @@ place where the thing happens. Tests check that every program and every page has
 <!-- pc-josette-brancher : msimn.exe, homepcs.exe -->
 ### Start Grandma Josette's computer
 - **Where**: Outlook Express, her letter "MY COMPUTER"
-- **How**: Click "Take care of Grandma Josette's PC", above the text. Or turn yours off and click the beige tower at the bottom left.
+- **How**: Click "Take care of Grandma Josette's PC", above the text. Or turn yours off and click the beige tower next to it.
 - **Result**: Her computer starts in a new tab, with its own disk and settings, and stops at a blue screen. Yours is untouched.
 
 <!-- pc-josette-photos -->
@@ -1433,9 +1433,21 @@ place where the thing happens. Tests check that every program and every page has
 - **How**: Open Standard CMOS Features, change the date or time with Page Up and Page Down, then press F10 and Y.
 - **Result**: Back in Windows, the taskbar clock shows the new time.
 
+<!-- reculer-chaise -->
+### Push your chair back
+- **Where**: Start > Turn Off Computer > Turn Off
+- **How**: Wait for the screen to go black. Come back at another time: in the morning, late afternoon, evening, then in the middle of the night.
+- **Result**: You move away from the screen and the desk appears, lit according to the time on your clock. The button on the tower turns the computer back on, and you dive into the screen again.
+
+<!-- cd-trombone -->
+### Change CDs with a paper clip
+- **Where**: The desk, computer off > the CD drive on the tower
+- **How**: Click the drive, then pick a disc. To boot from it, turn the computer on and press F12.
+- **Result**: Even without power the tray opens, through the small hole on the front. The disc you picked goes in, and the BIOS finds it at startup.
+
 <!-- ecouter-le-demarrage -->
 ### Listen to the PC starting up
-- **Where**: Start > Turn Off Computer > Turn Off, then the button on the black screen
+- **Where**: Start > Turn Off Computer > Turn Off, then the button on the tower
 - **How**: Turn it back on and listen, without touching anything until the desktop.
 - **Result**: The button clicks, the fan roars then calms down, the disk gets up to speed, the floppy drive grunts, and Windows sets the disk scratching.
 

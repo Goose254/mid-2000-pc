@@ -15,6 +15,9 @@ its windows, taskbar and Start menu.
 - **Full boot sequence**: BIOS screen with POST and memory test (beep
   included), Windows XP boot screen, logon screen, welcome screen with the
   startup sound.
+- **Your desk, computer off**: at shutdown you move back from the screen and see the
+  room, lit according to the real time. You can change the CD and the floppy there, and
+  the button on the tower takes you back into the screen, down to the BIOS.
 - **BIOS Setup**: reachable with the `Del` key during POST, by keyboard or
   mouse; its settings are kept.
 - **Windows XP desktop**: draggable icons, resizable windows, animated

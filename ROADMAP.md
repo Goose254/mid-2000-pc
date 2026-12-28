@@ -72,6 +72,13 @@ ferait Windows.
 - [x] « Arrêt des disques durs » des Options d'alimentation : le plateau s'arrête et repart.
 - [x] Réglage à part du volume de Windows, dans « Sons et périphériques audio ».
 
+### La pièce, ordinateur éteint
+
+- [x] Recul à l'arrêt, plongée dans l'écran au démarrage ; rien autour de Windows tant qu'il tourne.
+- [x] Quatre lumières selon l'heure et la saison : jour, stores, lampe de bureau, nuit.
+- [x] Tour, CD et disquettes qu'on touche ; la tour de Mamie Josette à côté de la vôtre.
+- [x] Cadrage pour les écrans en hauteur, images fixes si le film ne peut pas être lu.
+
 ### Le deuxième ordinateur
 
 - [x] « Ordinateurs de la maison » : ouvrir chaque ordinateur dans son onglet, ou y revenir.
@@ -87,7 +94,7 @@ ferait Windows.
 
 ### Les ordinateurs des autres
 
-- [x] Celui de Mamie Josette : ouvert depuis sa lettre ou par sa tour à côté du bureau, un pilote qui arrête Windows,
+- [x] Celui de Mamie Josette : ouvert depuis sa lettre ou par sa tour à côté de la vôtre, un pilote qui arrête Windows,
   un faux antivirus, des publicités, des barres d'outils, une page de démarrage volée et
   des photos rangées trop bien. On le rend quand on veut ; sa lettre dépend de l'état du PC.
 - [x] Programmes indésirables qu'on retire ou qui refusent, clés `Run` du Registre

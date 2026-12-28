@@ -1,0 +1,282 @@
+/* La pièce occupe tout l'écran : rien de Windows n'est là pour l'encadrer. */
+.desk {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  background: #000;
+  color: #d9dbde;
+  font: 13px/18px var(--font-ui-12, Tahoma, sans-serif);
+  container-type: size;
+}
+
+/* La photo couvre l'écran ; `--x` et `--y` disent ce qu'on garde quand elle dépasse. */
+.scene {
+  --width: max(100cqw, 100cqh * var(--ratio));
+  --height: calc(var(--width) / var(--ratio));
+
+  position: absolute;
+  top: calc((100cqh - var(--height)) * var(--y));
+  left: calc((100cqw - var(--width)) * var(--x));
+  width: var(--width);
+  height: var(--height);
+
+  &[data-view='room'] {
+    --x: 0.5;
+    --y: 0.45;
+  }
+
+  &[data-view='tall'] {
+    --x: 0.61;
+    --y: 0.55;
+  }
+
+  // La liste des disques tient à droite du tiroir ouvert.
+  &[data-view='tower'] {
+    --x: 1;
+    --y: 0.55;
+
+    visibility: hidden;
+    opacity: 0;
+    transform: scale(0.86);
+    transition: opacity 0.35s, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s 0.35s;
+
+    &[data-shown] {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition-delay: 0s;
+    }
+
+    @container (max-aspect-ratio: 1/1) {
+      --x: 0.716;
+    }
+  }
+}
+
+.desk[data-phase='loading'] .scene {
+  opacity: 0;
+}
+
+.photo,
+.film {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.patch,
+.film {
+  opacity: 0;
+  transition: opacity 0.22s;
+
+  &[data-shown] {
+    opacity: 1;
+  }
+}
+
+.patch {
+  position: absolute;
+  display: block;
+}
+
+.film {
+  pointer-events: none;
+}
+
+/* Un objet de la photo dont on se sert. */
+.spot {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  cursor: var(--cursor-pointer);
+
+  /* Un doigt est plus gros qu'un bouton de mise en marche. */
+  &::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    min-width: 30px;
+    height: 100%;
+    min-height: 26px;
+    content: '';
+    transform: translate(-50%, -50%);
+  }
+
+  > span {
+    position: absolute;
+    bottom: calc(100% + 9px);
+    left: 50%;
+    padding: 4px 9px 5px;
+    border-radius: 3px;
+    background: rgb(16 17 19 / 88%);
+    box-shadow: 0 3px 14px rgb(0 0 0 / 40%);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%);
+    transition: opacity 0.25s;
+    white-space: nowrap;
+  }
+
+  &:hover > span,
+  &:focus-visible > span,
+  &[data-named] > span {
+    z-index: 1;
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+
+  &[data-spot='tower'] > span,
+  &[data-spot='hers'] > span {
+    top: 12px;
+    bottom: auto;
+  }
+
+  /* Près du bord, l'étiquette reste dans l'image. */
+  &[data-spot='looseFloppy'] > span,
+  &[data-spot='looseDisc'] > span {
+    left: 0;
+    transform: none;
+  }
+
+  &[data-spot='hers'] > span {
+    right: 12px;
+    left: auto;
+    transform: none;
+  }
+}
+
+.back,
+.panel button {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: var(--cursor-pointer);
+  font: inherit;
+
+  &:focus-visible {
+    outline: 1px solid #fff;
+    outline-offset: -1px;
+  }
+}
+
+.back {
+  position: absolute;
+  bottom: 22px;
+  left: 22px;
+  padding: 8px 14px 9px;
+  border-radius: 3px;
+  background: rgb(16 17 19 / 80%);
+
+  &:hover {
+    background: #3b4048;
+    color: #fff;
+  }
+}
+
+.panel {
+  position: absolute;
+  top: 22cqh;
+  right: max(16px, 2cqw);
+  box-sizing: border-box;
+  width: 290px;
+  padding: 4px;
+  border: 1px solid #3a3d41;
+  border-radius: 4px;
+  background: rgb(16 17 19 / 90%);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 50%);
+
+  h2 {
+    margin: 0;
+    padding: 7px 10px 5px;
+    color: #9aa0a7;
+    font: inherit;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li button {
+    display: flex;
+    width: 100%;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 10px;
+    border-radius: 2px;
+    text-align: left;
+
+    &[aria-pressed='true'] {
+      background: #2b2f35;
+      color: #fff;
+    }
+
+    &:hover {
+      background: #3b4048;
+      color: #fff;
+    }
+  }
+
+  small {
+    color: #aab0b7;
+    font-size: 12px;
+  }
+
+  p {
+    margin: 5px 0 0;
+    padding: 9px 10px 8px;
+    border-top: 1px solid #34373b;
+    color: #aab0b7;
+    font-size: 12px;
+    line-height: 17px;
+  }
+
+  @container (max-aspect-ratio: 1/1) {
+    top: auto;
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    width: auto;
+
+    li button {
+      padding: 11px 10px;
+    }
+
+    // Elle recouvre le bouton : on ferme en touchant le lecteur.
+    & ~ .back {
+      display: none;
+    }
+  }
+}
+
+/* Téléphone couché : la liste passe à gauche, à la place de l'enceinte. */
+@container (min-aspect-ratio: 1/1) and (max-height: 500px) {
+  .panel {
+    top: 12px;
+    right: auto;
+    left: 16px;
+  }
+
+  .back {
+    right: 22px;
+    left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene[data-view='tower'] {
+    transform: none;
+  }
+}

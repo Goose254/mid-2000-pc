@@ -15,6 +15,9 @@ complet avec ses fenêtres, sa barre des tâches et son menu Démarrer.
 - **Séquence de démarrage complète** : écran BIOS avec POST et test mémoire
   (beep inclus), écran de boot Windows XP, écran d'ouverture de session, écran
   de bienvenue avec le son de démarrage.
+- **Votre bureau, ordinateur éteint** : à l'arrêt, on recule de l'écran et on voit la
+  pièce, éclairée selon l'heure réelle. On y change le CD et la disquette, et le bouton
+  de la tour ramène dans l'écran, jusqu'au BIOS.
 - **BIOS Setup** : accessible avec la touche `Suppr` pendant le POST, au
   clavier et à la souris ; ses réglages sont conservés.
 - **Une machine qui tombe en panne et se répare** : supprimer `hal.dll` ou
@@ -81,7 +84,7 @@ complet avec ses fenêtres, sa barre des tâches et son menu Démarrer.
   ses vingt-cinq jeux. On change la disquette par la façade du PC, et les deux
   systèmes s'y laissent des fichiers.
 - **L'ordinateur de Mamie Josette** : elle écrit que son PC ne marche plus. Un bouton
-  de sa lettre l'ouvre dans un nouvel onglet ; sa tour attend aussi à côté du bureau,
+  de sa lettre l'ouvre dans un nouvel onglet ; sa tour attend aussi à côté de la vôtre,
   une fois le vôtre éteint. On le répare avec les outils de Windows : mode sans échec,
   Gestionnaire de périphériques, `msconfig`, Registre, Restauration du système. Aucune
   liste ne dit quoi faire : on rend l'ordinateur, et elle répond par courrier.
@@ -275,6 +278,16 @@ dans `src/common/guests/`. À la fin du compte à rebours (`countdown.ts`), `ver
 lit l'état du PC, et l'issue est décidée. La scène (`father/`) ne fait que la jouer :
 `hand.ts` envoie de vrais événements de souris aux vrais éléments de l'écran, et un
 geste qui rate n'y change rien.
+
+**La pièce.** `src/components/templates/Desk/` ne calcule rien en 3D : ce sont des photos
+(`src/assets/desk/`), une par lumière et par cadrage, et des morceaux d'image posés
+par-dessus pour ce qui change (tiroir, disques, voyants, tour de Mamie Josette).
+`light.ts` choisit la lumière, `scene.json` dit où se trouve chaque objet. La scène 3D
+est écrite en Python pour Blender dans `tools/desk/` ; `build.py` refait tout :
+
+```bash
+python tools/desk/build.py --blender "C:/Program Files/Blender Foundation/Blender 5.1/blender.exe"
+```
 
 **Images et sons d'origine.** Icônes, thème Luna, cartes, sons et personnages
 viennent d'un CD de Windows XP, lus par `tools/xp-assets/` (Python) sans rien

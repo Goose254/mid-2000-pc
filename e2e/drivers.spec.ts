@@ -106,10 +106,12 @@ test('le mode VGA du menu F8 affiche en 640 × 480 et propose mieux', async ({ x
   await page.goto('/');
   const vga = page.getByText('Démarrage en mode VGA');
   // F8 compte dès la fin du BIOS, juste avant le logo.
-  for (let second = 0; second < 40 && !(await vga.isVisible()); second += 1) {
+  // Le menu se charge à part : l'horloge accélérée ne doit pas aller plus vite que lui.
+  await expect(async () => {
     await page.keyboard.press('F8');
     await page.clock.runFor(500);
-  }
+    await expect(vga).toBeVisible({ timeout: 50 });
+  }).toPass({ intervals: [20], timeout: 30_000 });
   // Quatre lignes sous « Mode sans échec », la première.
   for (let row = 0; row < 4; row += 1) await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');

@@ -81,6 +81,15 @@ const Kolibri = lazy(async () => ({ default: (await import('./apps/Shareware/dis
 const KevinRoom = lazy(async () => ({ default: (await import('./kevin/components/Room')).Room }));
 const KevinTower = lazy(async () => ({ default: (await import('./kevin/components/Tower')).Tower }));
 
+/** Votre bureau, quand l'ordinateur est éteint : ses images ne se chargent qu'à ce moment-là. */
+const loadDesk = () => import('./components/templates/Desk/Desk');
+type DeskScreen = React.FC<{ onPowerOn: () => void; onFail: () => void }>;
+const NoDesk: DeskScreen = ({ onFail }) => {
+  useEffect(() => onFail(), [onFail]);
+  return null;
+};
+const Desk = lazy<DeskScreen>(() => loadDesk().then((module) => ({ default: module.Desk }), () => ({ default: NoDesk })));
+
 /** Le programme d'une console vit autant qu'elle. */
 const ConsoleStage: React.FC<{ create: () => ConsoleProgram; label: string; onExit: () => void }> = ({ create, label, onExit }) => {
   const [program] = useState(create);
@@ -111,6 +120,10 @@ function App({ initialStage }: { initialStage: BootStage }) {
   const scheme = useDisplayStore((state) => state.settings.scheme);
   const power = powerOf(bootStage);
   const [isAtKevins] = useState(() => currentMachine() === 'kevin');
+  /** On ne recule sa chaise que chez soi ; sans ses images, l'écran éteint d'avant reprend sa place. */
+  const [hasDesk, setHasDesk] = useState(() => currentMachine() === 'bureau' && !isRemoteSession());
+  const isAtDesk = bootStage === 'poweroff' && hasDesk;
+  const loseDesk = useCallback(() => setHasDesk(false), []);
 
   const effects = useEffectsStore((state) => state.settings);
 
@@ -122,6 +135,12 @@ function App({ initialStage }: { initialStage: BootStage }) {
 
   // Le ventilateur et le disque suivent la machine, d'un écran à l'autre.
   useEffect(() => enterStage(bootStage), [bootStage, resetCount]);
+
+  // Windows s'arrête : la photo du bureau a le temps d'arriver.
+  useEffect(() => {
+    if (bootStage !== 'shutting-down' || !hasDesk) return;
+    Promise.all([import('./components/templates/Desk/scene'), loadDesk()]).then(([{ preloadDesk }]) => preloadDesk(), loseDesk);
+  }, [bootStage, hasDesk, loseDesk]);
 
   // L'écran est noir entre l'arrêt de Windows et le BIOS : la page se recharge sans que ça se voie.
   useEffect(() => {
@@ -328,6 +347,13 @@ function App({ initialStage }: { initialStage: BootStage }) {
           </Display>
         );
       case 'poweroff':
+        if (hasDesk) {
+          return (
+            <Suspense fallback={null}>
+              <Desk onPowerOn={powerOn} onFail={loseDesk} />
+            </Suspense>
+          );
+        }
         return <WindowsXPShutdownScreen isCut={isPowerCut} onPowerOn={powerOn} />;
       default:
         return null;
@@ -341,14 +367,14 @@ function App({ initialStage }: { initialStage: BootStage }) {
         {renderStage()}
         {power === 'up' && bootStage !== 'logoff' && <ShutdownNotice />}
         {bootStage === 'desktop' && !isLocked && <MessengerService />}
-        {bootStage === 'poweroff' && <Tower />}
+        {bootStage === 'poweroff' && !hasDesk && <Tower />}
         {isAtKevins && (
           <Suspense fallback={null}>
             {bootStage === 'desktop' && !isLocked && <KevinRoom />}
             {bootStage === 'poweroff' && <KevinTower />}
           </Suspense>
         )}
-        {(FRONT_STAGES.includes(bootStage) || isStranded) && (
+        {((FRONT_STAGES.includes(bootStage) && !isAtDesk) || isStranded) && (
           <PcFront isOn={bootStage !== 'poweroff'} isWindows={isStranded} onReset={pull(restart)} onPower={bootStage === 'poweroff' ? powerOn : pull(cutPower)} />
         )}
       </DisplayProvider>

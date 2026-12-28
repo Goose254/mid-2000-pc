@@ -1,0 +1,12 @@
+{
+    "title": "Votre bureau",
+    "tower": "Se rapprocher de la tour",
+    "back": "Reculer",
+    "discs": "Vos CD",
+    "floppies": "Vos disquettes",
+    "note": "Suppr = BIOS, F12 = CD, F8 = sans échec",
+    "remove": "retirer",
+    "clip": "Sans courant, le tiroir s'ouvre avec un trombone, enfoncé dans le petit trou de la façade.",
+    "boot": "Pour démarrer dessus : F12 pendant les tests du BIOS.",
+    "spring": "Le lecteur de disquettes n'a pas besoin de courant : un ressort suffit."
+}

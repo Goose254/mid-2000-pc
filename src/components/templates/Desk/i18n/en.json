@@ -1,0 +1,12 @@
+{
+    "title": "Your desk",
+    "tower": "Move closer to the tower",
+    "back": "Lean back",
+    "discs": "Your CDs",
+    "floppies": "Your floppy disks",
+    "note": "Del = BIOS, F12 = CD, F8 = safe mode",
+    "remove": "take out",
+    "clip": "With the power off, the tray opens with a paper clip pushed into the small hole on the front.",
+    "boot": "To boot from it: F12 during the BIOS tests.",
+    "spring": "The floppy drive needs no power: a spring does the job."
+}

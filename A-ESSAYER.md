@@ -1403,7 +1403,7 @@ qu'elle a été essayée par `src/common/tips/detect.ts` (ouvrir le programme ou
 <!-- pc-josette-brancher : msimn.exe, homepcs.exe -->
 ### Démarrer l'ordinateur de Mamie Josette
 - **Où** : Outlook Express, sa lettre « MON ORDINATEUR »
-- **Comment** : Cliquer sur « S'occuper du PC de Mamie Josette », au-dessus du texte. Ou éteindre le vôtre et cliquer sur la tour beige, en bas à gauche.
+- **Comment** : Cliquer sur « S'occuper du PC de Mamie Josette », au-dessus du texte. Ou éteindre le vôtre et cliquer sur la tour beige, à côté de la vôtre.
 - **Résultat** : Son ordinateur démarre dans un nouvel onglet, avec son disque et ses réglages, et s'arrête sur un écran bleu. Le vôtre reste intact.
 
 <!-- pc-josette-photos -->
@@ -1433,9 +1433,21 @@ qu'elle a été essayée par `src/common/tips/detect.ts` (ouvrir le programme ou
 - **Comment** : Ouvrir Standard CMOS Features, changer la date ou l'heure avec les touches Page précédente et Page suivante, puis F10 et Y.
 - **Résultat** : Au retour dans Windows, l'horloge de la barre des tâches donne la nouvelle heure.
 
+<!-- reculer-chaise -->
+### Reculer sa chaise
+- **Où** : Démarrer > Arrêter l'ordinateur > Arrêter
+- **Comment** : Attendre l'écran noir. Revenir à une autre heure : le matin, en fin d'après-midi, le soir, puis tard dans la nuit.
+- **Résultat** : On s'éloigne de l'écran et le bureau apparaît, éclairé selon l'heure de votre horloge. Le bouton de la tour rallume l'ordinateur, et l'on replonge dans l'écran.
+
+<!-- cd-trombone -->
+### Changer de CD avec un trombone
+- **Où** : Le bureau, ordinateur éteint > le lecteur de CD de la tour
+- **Comment** : Cliquer sur le lecteur, puis choisir un disque. Pour démarrer dessus, rallumer et appuyer sur F12.
+- **Résultat** : Sans courant, le tiroir s'ouvre quand même, par le petit trou de la façade. Le CD choisi s'y pose, et le BIOS le trouve au démarrage.
+
 <!-- ecouter-le-demarrage -->
 ### Écouter le PC se mettre en marche
-- **Où** : Démarrer > Arrêter l'ordinateur > Arrêter, puis le bouton de l'écran noir
+- **Où** : Démarrer > Arrêter l'ordinateur > Arrêter, puis le bouton de la tour
 - **Comment** : Rallumer et tendre l'oreille, sans rien toucher jusqu'au Bureau.
 - **Résultat** : Le bouton claque, le ventilateur part à fond puis se calme, le disque prend sa vitesse, le lecteur de disquettes grogne, et Windows fait gratter le disque.
 
